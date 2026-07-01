@@ -1,0 +1,19 @@
+{
+  "name": "domain-identity",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/domain/identity/src",
+  "projectType": "library",
+  "tags": ["scope:domain", "type:lib"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/domain/identity",
+        "main": "libs/domain/identity/src/index.ts",
+        "tsConfig": "libs/domain/identity/tsconfig.lib.json",
+        "assets": ["libs/domain/identity/*.md"]
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "domain-billing",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/domain/billing/src",
+  "projectType": "library",
+  "tags": ["scope:domain", "type:lib"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/domain/billing",
+        "main": "libs/domain/billing/src/index.ts",
+        "tsConfig": "libs/domain/billing/tsconfig.lib.json",
+        "assets": ["libs/domain/billing/*.md"]
+      }
+    }
+  }
+}

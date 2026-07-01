@@ -1,0 +1,9 @@
+{
+  "name": "backend-marketplace",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/backend/marketplace/src",
+  "projectType": "library",
+  "tags": ["scope:backend", "type:lib"],
+  "// targets": "to see all targets run: nx show project marketplace --web",
+  "targets": {}
+}

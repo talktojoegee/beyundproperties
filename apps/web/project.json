@@ -1,0 +1,19 @@
+{
+  "name": "web",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/web",
+  "projectType": "application",
+  "tags": ["scope:app", "type:app", "platform:frontend"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["^build"],
+      "cache": true,
+      "options": {
+        "cwd": "apps/web",
+        "command": "NODE_ENV=production next build"
+      },
+      "outputs": ["{projectRoot}/.next"]
+    }
+  }
+}

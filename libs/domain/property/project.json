@@ -1,0 +1,19 @@
+{
+  "name": "domain-property",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/domain/property/src",
+  "projectType": "library",
+  "tags": ["scope:domain", "type:lib"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/domain/property",
+        "main": "libs/domain/property/src/index.ts",
+        "tsConfig": "libs/domain/property/tsconfig.lib.json",
+        "assets": ["libs/domain/property/*.md"]
+      }
+    }
+  }
+}

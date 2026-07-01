@@ -1,0 +1,9 @@
+{
+  "name": "feature-documents",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/features/documents/src",
+  "projectType": "library",
+  "tags": ["scope:feature", "type:lib"],
+  "// targets": "to see all targets run: nx show project feature-documents --web",
+  "targets": {}
+}

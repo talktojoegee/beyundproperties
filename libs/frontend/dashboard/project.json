@@ -1,0 +1,19 @@
+{
+  "name": "web-dashboard",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/frontend/dashboard/src",
+  "projectType": "library",
+  "tags": ["scope:frontend", "type:lib"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/frontend/dashboard",
+        "main": "libs/frontend/dashboard/src/index.ts",
+        "tsConfig": "libs/frontend/dashboard/tsconfig.lib.json",
+        "assets": ["libs/frontend/dashboard/*.md"]
+      }
+    }
+  }
+}

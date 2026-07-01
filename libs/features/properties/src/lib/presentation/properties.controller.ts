@@ -1,0 +1,217 @@
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  Patch,
+  Post,
+  Query,
+  UploadedFiles,
+  UseInterceptors,
+} from '@nestjs/common';
+import { FilesInterceptor } from '@nestjs/platform-express';
+import { ZodBody } from '@saas/backend-core';
+import { MAX_PROPERTY_IMAGES, PERMISSIONS } from '@saas/constants';
+import { RequirePermissions } from '@saas/permissions';
+import { CurrentTenant, RequireTenant } from '@saas/tenancy';
+import { TenantContextData } from '@saas/utils';
+import {
+  createBuildingSchema,
+  createOwnerSchema,
+  createPropertySchema,
+  createUnitSchema,
+  linkPropertyOwnerSchema,
+  listPropertiesSchema,
+  paginationSchema,
+  updatePropertySchema,
+  updateUnitSchema,
+} from '@saas/validation';
+import { PropertyService } from '../application/property.service';
+import { UploadedImageFile } from '../application/property-image.service';
+
+@Controller('properties')
+@RequireTenant()
+export class PropertiesController {
+  constructor(private readonly properties: PropertyService) {}
+
+  @Get()
+  @RequirePermissions(PERMISSIONS.PROPERTY_READ)
+  list(
+    @CurrentTenant() tenant: TenantContextData,
+    @Query() query: Record<string, string>,
+  ) {
+    const parsed = listPropertiesSchema.parse(query);
+    return this.properties.list(tenant.tenantId!, parsed);
+  }
+
+  @Get('next-code')
+  @RequirePermissions(PERMISSIONS.PROPERTY_READ)
+  getNextCode(@CurrentTenant() tenant: TenantContextData) {
+    return this.properties.getNextPropertyCode(tenant.tenantId!);
+  }
+
+  @Post()
+  @RequirePermissions(PERMISSIONS.PROPERTY_CREATE)
+  create(
+    @CurrentTenant() tenant: TenantContextData,
+    @Body(ZodBody(createPropertySchema))
+    body: ReturnType<typeof createPropertySchema.parse>,
+  ) {
+    return this.properties.create(tenant.tenantId!, body);
+  }
+
+  @Get(':id')
+  @RequirePermissions(PERMISSIONS.PROPERTY_READ)
+  getById(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.properties.getById(tenant.tenantId!, id);
+  }
+
+  @Patch(':id')
+  @RequirePermissions(PERMISSIONS.PROPERTY_UPDATE)
+  update(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body(ZodBody(updatePropertySchema))
+    body: ReturnType<typeof updatePropertySchema.parse>,
+  ) {
+    return this.properties.update(tenant.tenantId!, id, body);
+  }
+
+  @Delete(':id')
+  @RequirePermissions(PERMISSIONS.PROPERTY_DELETE)
+  remove(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.properties.remove(tenant.tenantId!, id);
+  }
+
+  @Post(':id/images')
+  @RequirePermissions(PERMISSIONS.PROPERTY_UPDATE)
+  @UseInterceptors(
+    FilesInterceptor('images', MAX_PROPERTY_IMAGES, {
+      limits: { fileSize: 5 * 1024 * 1024 },
+    }),
+  )
+  uploadImages(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id', ParseUUIDPipe) id: string,
+    @UploadedFiles() files: UploadedImageFile[],
+  ) {
+    return this.properties.uploadImages(tenant.tenantId!, id, files ?? []);
+  }
+
+  @Get(':id/buildings')
+  @RequirePermissions(PERMISSIONS.PROPERTY_READ)
+  listBuildings(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id', ParseUUIDPipe) propertyId: string,
+  ) {
+    return this.properties.listBuildings(tenant.tenantId!, propertyId);
+  }
+
+  @Post(':id/buildings')
+  @RequirePermissions(PERMISSIONS.PROPERTY_CREATE)
+  createBuilding(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id', ParseUUIDPipe) propertyId: string,
+    @Body(ZodBody(createBuildingSchema))
+    body: ReturnType<typeof createBuildingSchema.parse>,
+  ) {
+    return this.properties.createBuilding(tenant.tenantId!, propertyId, body);
+  }
+
+  @Post(':id/owners')
+  @RequirePermissions(PERMISSIONS.PROPERTY_UPDATE)
+  linkOwner(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id', ParseUUIDPipe) propertyId: string,
+    @Body(ZodBody(linkPropertyOwnerSchema))
+    body: ReturnType<typeof linkPropertyOwnerSchema.parse>,
+  ) {
+    return this.properties.linkOwner(tenant.tenantId!, propertyId, body);
+  }
+}
+
+@Controller('buildings')
+@RequireTenant()
+export class BuildingsController {
+  constructor(private readonly properties: PropertyService) {}
+
+  @Get(':id/units')
+  @RequirePermissions(PERMISSIONS.PROPERTY_READ)
+  listUnits(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id') buildingId: string,
+  ) {
+    return this.properties.listUnits(tenant.tenantId!, buildingId);
+  }
+
+  @Post(':id/units')
+  @RequirePermissions(PERMISSIONS.PROPERTY_CREATE)
+  createUnit(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id') buildingId: string,
+    @Body(ZodBody(createUnitSchema))
+    body: ReturnType<typeof createUnitSchema.parse>,
+  ) {
+    return this.properties.createUnit(tenant.tenantId!, buildingId, body);
+  }
+}
+
+@Controller('units')
+@RequireTenant()
+export class UnitsController {
+  constructor(private readonly properties: PropertyService) {}
+
+  @Patch(':id')
+  @RequirePermissions(PERMISSIONS.PROPERTY_UPDATE)
+  update(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id') unitId: string,
+    @Body(ZodBody(updateUnitSchema))
+    body: ReturnType<typeof updateUnitSchema.parse>,
+  ) {
+    return this.properties.updateUnit(tenant.tenantId!, unitId, body);
+  }
+
+  @Delete(':id')
+  @RequirePermissions(PERMISSIONS.PROPERTY_DELETE)
+  remove(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id') unitId: string,
+  ) {
+    return this.properties.removeUnit(tenant.tenantId!, unitId);
+  }
+}
+
+@Controller('owners')
+@RequireTenant()
+export class OwnersController {
+  constructor(private readonly properties: PropertyService) {}
+
+  @Get()
+  @RequirePermissions(PERMISSIONS.PROPERTY_READ)
+  list(
+    @CurrentTenant() tenant: TenantContextData,
+    @Query() query: Record<string, string>,
+  ) {
+    const parsed = paginationSchema.parse(query);
+    return this.properties.listOwners(tenant.tenantId!, parsed);
+  }
+
+  @Post()
+  @RequirePermissions(PERMISSIONS.PROPERTY_CREATE)
+  create(
+    @CurrentTenant() tenant: TenantContextData,
+    @Body(ZodBody(createOwnerSchema))
+    body: ReturnType<typeof createOwnerSchema.parse>,
+  ) {
+    return this.properties.createOwner(tenant.tenantId!, body);
+  }
+}

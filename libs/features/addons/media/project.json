@@ -1,0 +1,8 @@
+{
+  "name": "addon-media",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/features/addons/media/src",
+  "projectType": "library",
+  "tags": ["scope:addon", "type:lib"],
+  "targets": {}
+}

@@ -1,0 +1,19 @@
+{
+  "name": "web-marketplace",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/frontend/marketplace/src",
+  "projectType": "library",
+  "tags": ["scope:frontend", "type:lib"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/frontend/marketplace",
+        "main": "libs/frontend/marketplace/src/index.ts",
+        "tsConfig": "libs/frontend/marketplace/tsconfig.lib.json",
+        "assets": ["libs/frontend/marketplace/*.md"]
+      }
+    }
+  }
+}

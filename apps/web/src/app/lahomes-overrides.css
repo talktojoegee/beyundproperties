@@ -1,0 +1,164 @@
+/* Lahomes + app fixes (load after template CSS) */
+
+/* ── Auth logo (theme via data-bs-theme only) ── */
+.auth-logo .logo-dark {
+  display: block !important;
+}
+
+.auth-logo .logo-light {
+  display: none !important;
+}
+
+html[data-bs-theme='dark'] .auth-logo .logo-dark {
+  display: none !important;
+}
+
+html[data-bs-theme='dark'] .auth-logo .logo-light {
+  display: block !important;
+}
+
+/* ── Sidebar brand ── */
+.main-nav .saas-sidebar-brand-box {
+  overflow: visible !important;
+  padding: 0 1.25rem !important;
+}
+
+.main-nav .saas-sidebar-brand {
+  gap: 0.625rem;
+  min-height: var(--bs-topbar-height, 70px);
+  color: #ffffff !important;
+}
+
+.main-nav .saas-brand-name {
+  display: inline-block !important;
+  height: auto !important;
+  font-size: 0.9375rem !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: #ffffff !important;
+}
+
+html[data-menu-color='light'] .main-nav .saas-sidebar-brand,
+html[data-menu-color='light'] .main-nav .saas-brand-name {
+  color: #323a46 !important;
+}
+
+/* Condensed sidebar: hide name, keep icon */
+html[data-menu-size='condensed'] .main-nav .saas-brand-name,
+html[data-menu-size='sm-hover'] .main-nav:not(:hover) .saas-brand-name {
+  display: none !important;
+}
+
+/* ── Auth logo (theme via data-bs-theme only) ── */
+body.auth-page {
+  background: transparent !important;
+}
+
+.authentication-bg {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    hsl(260deg 29% 36%) 0%,
+    hsl(205deg 46% 30%) 50%,
+    hsl(260deg 40% 28%) 100%
+  ) !important;
+}
+
+.auth-card {
+  border: none;
+  box-shadow: 0 20px 60px rgb(15 23 42 / 0.18);
+  border-radius: 1rem;
+}
+
+/* ── Dashboard ── */
+.wrapper .page-content > .container-fluid {
+  padding-bottom: 1.5rem;
+}
+
+.main-nav .nav-link.active {
+  color: #fff !important;
+  background: rgb(96 74 227 / 0.22);
+}
+
+/* ── Onboarding tour (driver.js v1.6 class names) ── */
+.driver-popover.saas-tour-popover {
+  padding: 0 !important;
+  overflow: hidden;
+  border: none !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 20px 50px rgb(15 23 42 / 0.22) !important;
+  background: #ffffff !important;
+  color: #323a46 !important;
+  min-width: 280px !important;
+  max-width: 340px !important;
+}
+
+.saas-tour-popover .driver-popover-title {
+  margin: 0 !important;
+  padding: 0.875rem 1rem !important;
+  background: #604ae3 !important;
+  color: #ffffff !important;
+  font-size: 0.9375rem !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+}
+
+.saas-tour-popover .driver-popover-close-btn {
+  color: rgb(255 255 255 / 0.75) !important;
+  top: 0.35rem !important;
+  right: 0.25rem !important;
+}
+
+.saas-tour-popover .driver-popover-close-btn:hover,
+.saas-tour-popover .driver-popover-close-btn:focus {
+  color: #ffffff !important;
+}
+
+.saas-tour-popover .driver-popover-description {
+  margin: 0 !important;
+  padding: 1rem 1rem 0.5rem !important;
+  color: #687d92 !important;
+  font-size: 0.875rem !important;
+  line-height: 1.55 !important;
+}
+
+.saas-tour-popover .driver-popover-footer {
+  margin: 0 !important;
+  padding: 0.75rem 1rem 1rem !important;
+  background: #ffffff !important;
+}
+
+.saas-tour-popover .driver-popover-progress-text {
+  color: #8486a7 !important;
+  font-size: 0.75rem !important;
+}
+
+.saas-tour-popover .driver-popover-footer-btn {
+  border-radius: 0.5rem !important;
+  font-size: 0.8125rem !important;
+  font-weight: 500 !important;
+  padding: 0.45rem 0.9rem !important;
+  border: none !important;
+  text-shadow: none !important;
+}
+
+.saas-tour-popover .driver-popover-prev-btn {
+  background: #eef2f7 !important;
+  color: #323a46 !important;
+}
+
+.saas-tour-popover .driver-popover-next-btn,
+.saas-tour-popover .driver-popover-close-btn-text {
+  background: #604ae3 !important;
+  color: #ffffff !important;
+}
+
+.saas-tour-popover .driver-popover-footer-btn:hover,
+.saas-tour-popover .driver-popover-footer-btn:focus {
+  opacity: 0.92;
+}
+
+.saas-tour-popover .driver-popover-arrow {
+  border-color: #ffffff !important;
+}

@@ -1,0 +1,42 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build outputs
+dist
+.next
+out
+out-tsc
+tmp
+
+# Nx
+.nx/cache
+.nx/workspace-data
+
+# Git / IDE
+.git
+.github
+.husky
+.vscode
+.idea
+*.md
+!README.md
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Tests & reports
+coverage
+test-results
+playwright-report
+apps/web-e2e
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker (avoid recursive context)
+docker/docker-compose*.yml

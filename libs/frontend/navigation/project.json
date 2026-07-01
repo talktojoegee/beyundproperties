@@ -1,0 +1,19 @@
+{
+  "name": "web-navigation",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/frontend/navigation/src",
+  "projectType": "library",
+  "tags": ["scope:frontend", "type:lib"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/frontend/navigation",
+        "main": "libs/frontend/navigation/src/index.ts",
+        "tsConfig": "libs/frontend/navigation/tsconfig.lib.json",
+        "assets": ["libs/frontend/navigation/*.md"]
+      }
+    }
+  }
+}

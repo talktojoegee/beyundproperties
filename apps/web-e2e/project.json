@@ -1,0 +1,24 @@
+{
+  "name": "web-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/web-e2e/src",
+  "projectType": "application",
+  "tags": ["scope:app", "type:e2e", "platform:frontend"],
+  "implicitDependencies": ["web", "api"],
+  "targets": {
+    "e2e": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/web-e2e",
+        "command": "playwright test -c playwright.config.ts"
+      }
+    },
+    "e2e-ui": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/web-e2e",
+        "command": "playwright test -c playwright.config.ts --ui"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "web-hooks",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/frontend/hooks/src",
+  "projectType": "library",
+  "tags": ["scope:frontend", "type:lib"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/frontend/hooks",
+        "main": "libs/frontend/hooks/src/index.ts",
+        "tsConfig": "libs/frontend/hooks/tsconfig.lib.json",
+        "assets": ["libs/frontend/hooks/*.md"]
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "domain-marketplace",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/domain/marketplace/src",
+  "projectType": "library",
+  "implicitDependencies": ["shared-constants"],
+  "tags": ["scope:domain", "type:lib"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/domain/marketplace",
+        "main": "libs/domain/marketplace/src/index.ts",
+        "tsConfig": "libs/domain/marketplace/tsconfig.lib.json",
+        "assets": ["libs/domain/marketplace/*.md"]
+      }
+    }
+  }
+}

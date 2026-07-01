@@ -1,0 +1,314 @@
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import {
+  BILLING_CURRENCY,
+  BILLING_GRACE_DAYS,
+  BillingProvider,
+} from '@saas/constants';
+import { PrismaService } from '@saas/database';
+import {
+  AddonSubscriptionSummary,
+  CheckoutSessionResult,
+  ParsedWebhookEvent,
+  SubscriptionStatus,
+} from '@saas/domain-billing';
+import { AddonLifecycleService } from '@saas/marketplace';
+import { CheckoutInput } from '@saas/validation';
+import { BillingCustomerService } from './billing-customer.service';
+import { PaymentGatewayRegistry } from './payment-gateway.registry';
+import { StripePaymentGateway } from '../infrastructure/stripe-payment.gateway';
+
+@Injectable()
+export class SubscriptionService {
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly configService: ConfigService,
+    private readonly gateways: PaymentGatewayRegistry,
+    private readonly billingCustomers: BillingCustomerService,
+    private readonly addonLifecycle: AddonLifecycleService,
+  ) {}
+
+  listProviders() {
+    return this.gateways.listProviders();
+  }
+
+  async listSubscriptions(
+    tenantId: string,
+  ): Promise<AddonSubscriptionSummary[]> {
+    const rows = await this.prisma.addonSubscription.findMany({
+      where: { tenantId },
+      include: {
+        tenantAddon: { include: { addon: true } },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+
+    return rows.map((row) => ({
+      id: row.id,
+      addonSlug: row.tenantAddon.addon.slug,
+      addonName: row.tenantAddon.addon.name,
+      provider: row.provider as BillingProvider,
+      status: row.status as SubscriptionStatus,
+      externalSubscriptionId: row.externalSubscriptionId,
+      currentPeriodEnd: row.currentPeriodEnd?.toISOString() ?? null,
+      cancelAtPeriodEnd: row.cancelAtPeriodEnd,
+    }));
+  }
+
+  async createCheckout(
+    tenantId: string,
+    email: string,
+    input: CheckoutInput,
+  ): Promise<CheckoutSessionResult> {
+    const addon = await this.prisma.addon.findUnique({
+      where: { slug: input.addonSlug },
+    });
+
+    if (!addon) {
+      throw new NotFoundException(`Addon "${input.addonSlug}" not found`);
+    }
+
+    const price = Number(addon.price);
+    if (price <= 0) {
+      throw new BadRequestException(
+        'This addon is free — use marketplace activate instead',
+      );
+    }
+
+    const tenantAddon = await this.prisma.tenantAddon.findFirst({
+      where: { tenantId, addon: { slug: input.addonSlug } },
+    });
+
+    if (!tenantAddon) {
+      throw new BadRequestException(
+        `Install addon "${input.addonSlug}" before checkout`,
+      );
+    }
+
+    const provider = input.provider
+      ? (input.provider as BillingProvider)
+      : this.gateways.resolve().provider;
+
+    const gateway = this.gateways.get(provider);
+    const billingCustomer = await this.billingCustomers.getOrCreate(
+      tenantId,
+      email,
+      provider,
+    );
+
+    const metadata = (addon.metadata as Record<string, string>) ?? {};
+    const appUrl = this.configService.get<string>(
+      'APP_URL',
+      'http://localhost:4200',
+    );
+    const currency =
+      provider === BillingProvider.Paystack
+        ? BILLING_CURRENCY.PAYSTACK
+        : BILLING_CURRENCY.STRIPE;
+
+    const session = await gateway.createCheckoutSession({
+      customerId: billingCustomer.externalCustomerId,
+      email,
+      tenantId,
+      addonSlug: addon.slug,
+      addonName: addon.name,
+      amount: price,
+      currency,
+      successUrl:
+        input.successUrl ??
+        `${appUrl}/marketplace?checkout=success&addon=${addon.slug}`,
+      cancelUrl:
+        input.cancelUrl ??
+        `${appUrl}/marketplace?checkout=cancelled&addon=${addon.slug}`,
+      stripePriceId: metadata['stripePriceId'],
+      paystackPlanCode: metadata['paystackPlanCode'],
+    });
+
+    await this.prisma.addonSubscription.upsert({
+      where: { tenantAddonId: tenantAddon.id },
+      create: {
+        tenantId,
+        tenantAddonId: tenantAddon.id,
+        billingCustomerId: billingCustomer.id,
+        provider,
+        externalReference: session.reference ?? session.sessionId,
+        status: 'incomplete',
+      },
+      update: {
+        provider,
+        externalReference: session.reference ?? session.sessionId,
+        status: 'incomplete',
+      },
+    });
+
+    return session;
+  }
+
+  async syncCheckoutCompletion(tenantId: string, addonSlug: string) {
+    const subscription = await this.prisma.addonSubscription.findFirst({
+      where: {
+        tenantId,
+        tenantAddon: { addon: { slug: addonSlug } },
+      },
+    });
+
+    if (!subscription) {
+      throw new NotFoundException(
+        `No subscription found for addon "${addonSlug}"`,
+      );
+    }
+
+    if (
+      subscription.status === SubscriptionStatus.Active ||
+      subscription.status === SubscriptionStatus.Trialing
+    ) {
+      await this.addonLifecycle.activate(tenantId, addonSlug, {
+        skipBillingCheck: true,
+      });
+      return {
+        addonSlug,
+        status: subscription.status,
+        activated: true,
+      };
+    }
+
+    if (
+      subscription.provider === BillingProvider.Stripe &&
+      subscription.externalReference
+    ) {
+      const gateway = this.gateways.get(BillingProvider.Stripe);
+      if ('retrieveCompletedCheckout' in gateway) {
+        const event = await (
+          gateway as StripePaymentGateway
+        ).retrieveCompletedCheckout(subscription.externalReference);
+
+        if (event) {
+          await this.handleWebhookEvent(event);
+          return {
+            addonSlug,
+            status: event.status ?? SubscriptionStatus.Active,
+            activated: true,
+          };
+        }
+      }
+    }
+
+    return {
+      addonSlug,
+      status: subscription.status,
+      activated: false,
+    };
+  }
+
+  async cancelSubscription(tenantId: string, addonSlug: string) {
+    const subscription = await this.findSubscription(tenantId, addonSlug);
+    const gateway = this.gateways.get(subscription.provider as BillingProvider);
+
+    if (subscription.externalSubscriptionId) {
+      await gateway.cancelSubscription(subscription.externalSubscriptionId);
+    }
+
+    await this.prisma.addonSubscription.update({
+      where: { id: subscription.id },
+      data: {
+        status: 'cancelled',
+        cancelAtPeriodEnd: true,
+      },
+    });
+
+    await this.addonLifecycle.markCancelled(tenantId, addonSlug);
+
+    return { message: 'Subscription cancelled' };
+  }
+
+  async handleWebhookEvent(event: ParsedWebhookEvent): Promise<void> {
+    if (!event.tenantId || !event.addonSlug) {
+      return;
+    }
+
+    const tenantAddon = await this.prisma.tenantAddon.findFirst({
+      where: {
+        tenantId: event.tenantId,
+        addon: { slug: event.addonSlug },
+      },
+    });
+
+    if (!tenantAddon) {
+      return;
+    }
+
+    const subscription = await this.prisma.addonSubscription.findUnique({
+      where: { tenantAddonId: tenantAddon.id },
+    });
+
+    if (subscription) {
+      await this.prisma.addonSubscription.update({
+        where: { id: subscription.id },
+        data: {
+          externalSubscriptionId:
+            event.subscriptionId ?? subscription.externalSubscriptionId,
+          externalReference: event.reference ?? subscription.externalReference,
+          status: event.status ?? subscription.status,
+          currentPeriodEnd:
+            event.currentPeriodEnd ?? subscription.currentPeriodEnd,
+        },
+      });
+    }
+
+    if (
+      event.type === 'checkout.session.completed' ||
+      event.type === 'charge.success'
+    ) {
+      await this.addonLifecycle.activate(event.tenantId, event.addonSlug, {
+        skipBillingCheck: true,
+      });
+      return;
+    }
+
+    switch (event.status) {
+      case SubscriptionStatus.Active:
+      case SubscriptionStatus.Trialing:
+        await this.addonLifecycle.activate(event.tenantId, event.addonSlug, {
+          skipBillingCheck: true,
+        });
+        break;
+      case SubscriptionStatus.PastDue:
+      case SubscriptionStatus.Unpaid:
+        await this.addonLifecycle.enterGracePeriod(
+          event.tenantId,
+          event.addonSlug,
+          BILLING_GRACE_DAYS,
+        );
+        break;
+      case SubscriptionStatus.Cancelled:
+        await this.addonLifecycle.markCancelled(
+          event.tenantId,
+          event.addonSlug,
+        );
+        break;
+      default:
+        break;
+    }
+  }
+
+  private async findSubscription(tenantId: string, addonSlug: string) {
+    const subscription = await this.prisma.addonSubscription.findFirst({
+      where: {
+        tenantId,
+        tenantAddon: { addon: { slug: addonSlug } },
+      },
+    });
+
+    if (!subscription) {
+      throw new NotFoundException(
+        `No subscription found for addon "${addonSlug}"`,
+      );
+    }
+
+    return subscription;
+  }
+}
