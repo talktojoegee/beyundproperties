@@ -43,7 +43,7 @@ export function SelectionToolbar({
         onClick={onCheckoutSelected}
       >
         {checkoutPending
-          ? 'Redirecting...'
+          ? 'Opening payment…'
           : `Checkout selected${selectedCount > 0 ? ` (${selectedCount})` : ''}`}
       </Button>
     </div>

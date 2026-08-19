@@ -1,3 +1,23 @@
+/** Default expected work day length when settings are unavailable (8 hours). */
+export const HR_STANDARD_WORK_MINUTES = 480;
+
+export const HR_ATTENDANCE_ENTRY_STATUSES = [
+  { value: 'open', label: 'In progress' },
+  { value: 'closed', label: 'Completed' },
+] as const;
+
+export const HR_DEFAULT_WORK_DAY_START = '09:00';
+export const HR_DEFAULT_WORK_DAY_END = '17:00';
+export const HR_DEFAULT_ATTENDANCE_TIMEZONE = 'Africa/Lagos';
+
+export const HR_ATTENDANCE_TIMEZONE_OPTIONS = [
+  { value: 'Africa/Lagos', label: 'West Africa (Lagos)' },
+  { value: 'Africa/Johannesburg', label: 'South Africa (Johannesburg)' },
+  { value: 'Europe/London', label: 'UK (London)' },
+  { value: 'America/New_York', label: 'US Eastern' },
+  { value: 'UTC', label: 'UTC' },
+] as const;
+
 export const HR_EMPLOYEE_STATUSES = [
   { value: 'active', label: 'Active' },
   { value: 'inactive', label: 'Inactive' },
@@ -79,17 +99,16 @@ export const HR_NAV_OPERATIONS: HrNavItem[] = [
     href: '/hr/public-holidays',
   },
   {
+    id: 'hr-attendance',
+    label: 'Attendance',
+    href: '/hr/attendance',
+  },
+  {
     id: 'hr-leave',
     label: 'Leave management',
     href: '/leave',
     premiumAddonSlug: 'leave',
     children: LEAVE_NAV_OPERATIONS,
-  },
-  {
-    id: 'hr-payroll',
-    label: 'Payroll',
-    href: '/payroll',
-    premiumAddonSlug: 'payroll',
   },
 ];
 

@@ -22,12 +22,10 @@ export class RoleService implements OnModuleInit {
   constructor(private readonly prisma: PrismaService) {}
 
   async onModuleInit(): Promise<void> {
-    const count = await this.prisma.permission.count();
-    if (count === 0) {
-      await this.prisma.$transaction(async (tx: Prisma.TransactionClient) => {
-        await seedPermissionsAndRoles(tx);
-      });
-    }
+    // Keep permission + system-role definitions up to date across runs.
+    await this.prisma.$transaction(async (tx: Prisma.TransactionClient) => {
+      await seedPermissionsAndRoles(tx);
+    });
   }
 
   async assignSystemRoleBySlug(
@@ -344,52 +342,72 @@ export class RoleService implements OnModuleInit {
       }
     });
 
-    const managerRoleSlugs = [
-      SYSTEM_ROLES.TENANT_OWNER,
-      SYSTEM_ROLES.ADMINISTRATOR,
-    ];
+    await this.syncTenantMembershipAccess(tenantId);
+  }
 
-    const managerRoles = await this.prisma.role.findMany({
-      where: {
-        slug: { in: managerRoleSlugs },
-        tenantId: null,
-        isSystem: true,
-        deletedAt: null,
-      },
-    });
-
-    const managerRoleIds = managerRoles.map((managerRole) => managerRole.id);
-    if (managerRoleIds.length === 0) {
-      return;
-    }
-
-    const managerMemberships = await this.prisma.userRole.findMany({
-      where: {
-        roleId: { in: managerRoleIds },
-        membership: {
+  /** Ensures non-owner memberships can browse marketplace and use installed addons. */
+  async syncMembershipAccess(
+    membershipId: string,
+    tenantId: string,
+    isOwner?: boolean,
+  ): Promise<void> {
+    let owner = isOwner;
+    if (owner === undefined) {
+      const membership = await this.prisma.tenantMembership.findFirst({
+        where: {
+          id: membershipId,
           tenantId,
           deletedAt: null,
           status: 'active',
         },
+        select: { isOwner: true },
+      });
+
+      if (!membership) {
+        return;
+      }
+
+      owner = membership.isOwner;
+    }
+
+    if (!owner) {
+      await this.assignSystemRoleBySlug(membershipId, SYSTEM_ROLES.EMPLOYEE);
+    }
+
+    const addonRoles = await this.prisma.role.findMany({
+      where: {
+        tenantId,
+        slug: { startsWith: 'addon-' },
+        deletedAt: null,
       },
-      select: { membershipId: true },
-      distinct: ['membershipId'],
+      select: { id: true },
     });
 
-    for (const assignment of managerMemberships) {
-      await this.prisma.userRole.upsert({
-        where: {
-          membershipId_roleId: {
-            membershipId: assignment.membershipId,
-            roleId: role.id,
-          },
-        },
-        create: {
-          membershipId: assignment.membershipId,
-          roleId: role.id,
-        },
-        update: {},
-      });
+    if (addonRoles.length === 0) {
+      return;
+    }
+
+    await this.prisma.userRole.createMany({
+      data: addonRoles.map((role) => ({
+        membershipId,
+        roleId: role.id,
+      })),
+      skipDuplicates: true,
+    });
+  }
+
+  async syncTenantMembershipAccess(tenantId: string): Promise<void> {
+    const memberships = await this.prisma.tenantMembership.findMany({
+      where: { tenantId, deletedAt: null, status: 'active' },
+      select: { id: true, isOwner: true },
+    });
+
+    for (const membership of memberships) {
+      await this.syncMembershipAccess(
+        membership.id,
+        tenantId,
+        membership.isOwner,
+      );
     }
   }
 

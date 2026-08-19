@@ -1,13 +1,26 @@
 'use client';
 
+import { useMemo } from 'react';
+
 import {
   AddonCatalogItemDto,
   AddonRegistrySnapshotDto,
   AddonSubscriptionDto,
   BillingProviderDto,
+  CalendarEntryDto,
+  PropertyAgentAssignmentDto,
+  PropertyAgentCommissionDto,
+  PropertyAgentDto,
+  PropertyAgentOverviewDto,
+  PropertyAgentPayoutDto,
+  PropertyAgentProfileDto,
+  PropertyAgentTerritoryDto,
+  PropertyAgentVisitDto,
   CheckoutSessionDto,
   CrmActivityDto,
   CrmContactDto,
+  CrmContactDocumentDto,
+  CrmContactStatsDto,
   CrmInventoryAlertDto,
   CrmInventoryStatsDto,
   CrmLocationDto,
@@ -16,6 +29,7 @@ import {
   CrmInvoiceOverviewDto,
   CrmInvoiceStatsDto,
   CrmLeadDto,
+  CrmPipelineColumnDto,
   CrmPaymentDto,
   CrmPaymentStatsDto,
   AccountingJournalEntryDto,
@@ -38,12 +52,24 @@ import {
   CrmProductDto,
   CrmStatsDto,
   CrmStockMovementDto,
+  HrAttendanceSettingsDto,
+  HrAttendanceTodayDto,
+  HrAttendanceOverviewDto,
+  HrAttendanceEntryDto,
+  HrClockActionDto,
   HrDepartmentDto,
   HrEmployeeDto,
   HrPublicHolidayDto,
   HrEmployeeDocumentDto,
   HrEmployeeAuditLogDto,
   HrEmployeeMediaListingDto,
+  HrEmployeeMediaShareDto,
+  MediaLibraryEmployeeDto,
+  MediaShareTargetDto,
+  TenantMediaShareDto,
+  HrEmployeeMediaFileDto,
+  HrEmployeeMediaFolderDto,
+  MediaUnlockResponseDto,
   HrEmployeeProfileDto,
   HrEmployeeStatusCountDto,
   HrLeaveApplicationDto,
@@ -56,16 +82,90 @@ import {
   LeaveTypeSummaryDto,
   MembershipAuthorizationDto,
   PaginatedDto,
+  PayrollOverviewDto,
+  PayrollRunDetailDto,
+  PayrollRunDto,
+  PayrollSettingsDto,
+  PayrollStatutoryDeductionDto,
+  PayrollTaxBandDto,
+  PayrollTaxReliefDto,
+  NigeriaPayeBreakdownDto,
+  SalaryStructureDto,
+  PayrollEmployeeOptionDto,
+  PayrollGlAccountDto,
   PropertyDetailDto,
+  ProjectBoardColumnDto,
+  ProjectDetailDto,
+  ProjectExpenseDto,
+  ProjectFinanceSummaryDto,
+  ProjectIncomeDto,
+  ProjectMemberDto,
+  ProjectMilestoneDto,
+  ProjectMilestonesOverviewDto,
+  ProjectMilestoneDetailDto,
+  ProjectScheduleDto,
+  ProjectSummaryDto,
+  ProjectTaskDetailDto,
+  ProjectTaskDto,
+  ProjectsOverviewDto,
+  PropertyLookupOptionDto,
   PropertyStatusOptionDto,
+  PropertyEstateDetailDto,
+  PropertyEstateOverviewDto,
+  PropertyEstateSummaryDto,
+  PropertyCoOwnershipDto,
+  PropertyOwnerDetailDto,
+  PropertyOwnerDto,
+  PropertyOwnershipEventDto,
+  PropertyOwnershipGroupedDto,
+  PropertyOwnershipOverviewDto,
+  PropertyOwnershipRecordDto,
+  PropertyListingDetailDto,
+  PropertyListingStatsDto,
+  PropertyListingSummaryDto,
+  PropertyStatusStatsDto,
+  PropertyAllocationResultDto,
+  PropertyOwnershipAuditLogDto,
+  PropertyOwnershipDocumentDto,
+  PropertyOwnershipDocumentsListDto,
+  PropertyOwnershipRequestDetailDto,
+  PropertyOwnershipRequestSummaryDto,
+  ContactOwnedPropertyDto,
+  ContactOwnershipDocumentsDto,
+  BulkImportResultDto,
   PropertySummaryDto,
   TenantAddonDto,
   TenantSettingsDto,
+  WorkflowActionDto,
+  WorkflowAttachmentDto,
+  WorkflowEligibleApproverDto,
+  WorkflowOverviewDto,
+  WorkflowRequestDetailDto,
+  WorkflowRequestSummaryDto,
+  WorkflowStepDto,
+  WorkflowTypeDto,
+  AiChatResponseDto,
+  AiConversationDetailDto,
+  AiConversationSummaryDto,
+  AiDailyBriefingDto,
+  AiSettingsDto,
+  AiUsageSummaryDto,
+  AiAuditLogDto,
+  AiKnowledgeDocumentDto,
 } from '@saas/types';
 import {
   CheckoutInput,
   CreateCrmActivityInput,
+  CreateCalendarEntryInput,
+  CreatePropertyAgentAssignmentInput,
+  CreatePropertyAgentInput,
+  CreatePropertyAgentPayoutInput,
+  CreatePropertyAgentTerritoryInput,
+  CreatePropertyAgentVisitInput,
+  CreateManualAgentCommissionInput,
   CreateCrmContactInput,
+  BulkImportCrmContactsInput,
+  BulkImportPropertiesInput,
   CreateCrmInvoiceInput,
   CreateCrmLeadInput,
   CreateCrmLocationInput,
@@ -75,17 +175,52 @@ import {
   CreateCrmProductInput,
   CreateCrmStockMovementInput,
   CreatePropertyInput,
+  CreatePropertyListingInput,
+  CreateOwnerInput,
+  CreatePropertyEstateInput,
+  AssignPropertyEstatePropertiesInput,
+  AllocatePropertyOwnerInput,
+  AllocatePropertyContactsInput,
+  CreatePropertyOwnershipDeallocationRequestInput,
+  ReviewPropertyOwnershipRequestInput,
   CreateHrDepartmentInput,
   CreateHrPublicHolidayInput,
   CreateHrEmployeeInput,
   ChangePasswordInput,
   CreateLeaveApplicationInput,
   CreateLeaveTypeInput,
+  CreatePayrollRunInput,
+  CreatePayrollStatutoryDeductionInput,
+  CreatePayrollTaxBandInput,
+  CreatePayrollTaxReliefInput,
+  CreateProjectInput,
+  CreateProjectMilestoneInput,
+  CreateProjectMemberInput,
+  CreateProjectTaskCommentInput,
+  CreateProjectTaskInput,
+  CreateSalaryStructureInput,
+  SimulatePayeInput,
+  UpdatePayrollSettingsInput,
+  UpdatePayrollStatutoryDeductionInput,
+  UpdatePayrollTaxBandInput,
+  UpdatePayrollTaxReliefInput,
+  UpdateProjectInput,
+  UpdateProjectMemberInput,
+  UpdateProjectMilestoneInput,
+  UpdateProjectTaskInput,
+  UpdateProjectTaskStatusInput,
+  UpdateSalaryStructureInput,
   UpdateLeaveApplicationStatusInput,
   UpdateLeaveTypeInput,
   CreatePropertyStatusOptionInput,
+  CreatePropertyKindOptionInput,
+  CreatePropertyCategoryOptionInput,
   MoveCrmLeadStageInput,
   UpdateCrmActivityInput,
+  UpdateCalendarEntryInput,
+  UpdatePropertyAgentAssignmentInput,
+  UpdatePropertyAgentInput,
+  UpdatePropertyAgentTerritoryInput,
   UpdateCrmContactInput,
   UpdateCrmInvoiceInput,
   UpdateCrmLeadInput,
@@ -95,11 +230,38 @@ import {
   UpdateCrmProductCategoryInput,
   UpdateCrmProductInput,
   UpdatePropertyInput,
+  UpdatePropertyListingInput,
+  SubmitPropertyListingInquiryInput,
+  UpdatePropertyEstateInput,
   UpdateHrDepartmentInput,
   UpdateHrPublicHolidayInput,
   UpdateHrEmployeeInput,
   UpdatePropertyStatusOptionInput,
+  UpdatePropertyKindOptionInput,
+  UpdatePropertyCategoryOptionInput,
+  TransferPropertyOwnershipInput,
+  CreatePropertyOwnershipTransferRequestInput,
+  UpdatePropertyAllocationInput,
+  UpdateOwnerInput,
   UpdateTenantSettingsInput,
+  ApproveWorkflowRequestInput,
+  CancelWorkflowRequestInput,
+  ClarificationWorkflowRequestInput,
+  CreateWorkflowRequestInput,
+  CreateWorkflowTypeInput,
+  DelegateWorkflowRequestInput,
+  FinalApproveWorkflowRequestInput,
+  ReassignWorkflowRequestInput,
+  RejectWorkflowRequestInput,
+  ReturnWorkflowRequestInput,
+  SubmitWorkflowRequestInput,
+  UpdateWorkflowRequestInput,
+  UpdateWorkflowTypeInput,
+  AiChatInput,
+  ConfirmAiActionInput,
+  CreateAiConversationInput,
+  UpdateAiConversationInput,
+  UpdateAiSettingsInput,
 } from '@saas/validation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError } from '@saas/api-client';
@@ -109,7 +271,7 @@ import {
   notifyTransactionSuccess,
 } from '@saas/ui';
 import { getApiClient, useAuth } from '@saas/web-auth';
-import { ADDON_SLUGS, READABLE_ADDON_STATUSES } from '@saas/constants';
+import { ADDON_SLUGS, isReadableAddonEntitlement } from '@saas/constants';
 
 function useAuthQueryEnabled(extra = true): boolean {
   const { accessToken, hydrated } = useAuth();
@@ -123,7 +285,10 @@ export function useProperties(
     search?: string;
     status?: string;
     type?: string;
+    kind?: string;
+    category?: string;
     city?: string;
+    estateId?: string;
   },
   enabled = true,
 ) {
@@ -134,7 +299,10 @@ export function useProperties(
   if (params?.search) searchParams.set('search', params.search);
   if (params?.status) searchParams.set('status', params.status);
   if (params?.type) searchParams.set('type', params.type);
+  if (params?.kind) searchParams.set('kind', params.kind);
+  if (params?.category) searchParams.set('category', params.category);
   if (params?.city) searchParams.set('city', params.city);
+  if (params?.estateId) searchParams.set('estateId', params.estateId);
   const query = searchParams.toString();
 
   return useQuery({
@@ -143,6 +311,16 @@ export function useProperties(
       getApiClient().get<PaginatedDto<PropertySummaryDto>>(
         `/properties${query ? `?${query}` : ''}`,
       ),
+    enabled: canFetch,
+  });
+}
+
+export function usePropertyStatusStats(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['properties', 'stats'],
+    queryFn: () =>
+      getApiClient().get<PropertyStatusStatsDto>('/properties/stats'),
     enabled: canFetch,
   });
 }
@@ -199,6 +377,359 @@ export function useDeleteProperty() {
       getApiClient().delete<{ message: string }>(`/properties/${id}`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['properties'] });
+    },
+  });
+}
+
+export function usePropertyListings(
+  params?: {
+    page?: number;
+    limit?: number;
+    search?: string;
+    status?: string;
+    listingType?: string;
+    propertyId?: string;
+    estateId?: string;
+    featured?: boolean;
+  },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.search) searchParams.set('search', params.search);
+  if (params?.status) searchParams.set('status', params.status);
+  if (params?.listingType) searchParams.set('listingType', params.listingType);
+  if (params?.propertyId) searchParams.set('propertyId', params.propertyId);
+  if (params?.estateId) searchParams.set('estateId', params.estateId);
+  if (params?.featured) searchParams.set('featured', 'true');
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['property-listings', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<PropertyListingSummaryDto>>(
+        `/property-listings${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function usePropertyListingStats(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+
+  return useQuery({
+    queryKey: ['property-listings', 'stats'],
+    queryFn: () =>
+      getApiClient().get<PropertyListingStatsDto>('/property-listings/stats'),
+    enabled: canFetch,
+  });
+}
+
+export function usePropertyListing(id: string) {
+  const canFetch = useAuthQueryEnabled(Boolean(id));
+
+  return useQuery({
+    queryKey: ['property-listing', id],
+    queryFn: () =>
+      getApiClient().get<PropertyListingDetailDto>(`/property-listings/${id}`),
+    enabled: canFetch,
+  });
+}
+
+export function useCreatePropertyListing() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreatePropertyListingInput) =>
+      getApiClient().post<PropertyListingSummaryDto>(
+        '/property-listings',
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['property-listings'] });
+    },
+  });
+}
+
+export function useUpdatePropertyListing() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: UpdatePropertyListingInput;
+    }) =>
+      getApiClient().patch<PropertyListingSummaryDto>(
+        `/property-listings/${id}`,
+        input,
+      ),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['property-listings'] });
+      queryClient.invalidateQueries({
+        queryKey: ['property-listing', variables.id],
+      });
+    },
+  });
+}
+
+export function usePublishPropertyListing() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().post<PropertyListingSummaryDto>(
+        `/property-listings/${id}/publish`,
+      ),
+    onSuccess: (_, id) => {
+      queryClient.invalidateQueries({ queryKey: ['property-listings'] });
+      queryClient.invalidateQueries({ queryKey: ['property-listing', id] });
+    },
+  });
+}
+
+export function useUnpublishPropertyListing() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().post<PropertyListingSummaryDto>(
+        `/property-listings/${id}/unpublish`,
+      ),
+    onSuccess: (_, id) => {
+      queryClient.invalidateQueries({ queryKey: ['property-listings'] });
+      queryClient.invalidateQueries({ queryKey: ['property-listing', id] });
+    },
+  });
+}
+
+export function useArchivePropertyListing() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().post<PropertyListingSummaryDto>(
+        `/property-listings/${id}/archive`,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['property-listings'] });
+    },
+  });
+}
+
+export function useRecordPropertyListingView() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().post<{ message: string }>(`/property-listings/${id}/view`),
+    onSuccess: (_, id) => {
+      queryClient.invalidateQueries({ queryKey: ['property-listing', id] });
+      queryClient.invalidateQueries({ queryKey: ['property-listings'] });
+    },
+  });
+}
+
+export function useSubmitPropertyListingInquiry() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: SubmitPropertyListingInquiryInput;
+    }) =>
+      getApiClient().post<{ message: string; leadId: string }>(
+        `/property-listings/${id}/inquiries`,
+        input,
+      ),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({
+        queryKey: ['property-listing', variables.id],
+      });
+      queryClient.invalidateQueries({ queryKey: ['property-listings'] });
+    },
+  });
+}
+
+export function usePropertyEstates(
+  params?: {
+    page?: number;
+    limit?: number;
+    search?: string;
+    isActive?: boolean;
+  },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.search) searchParams.set('search', params.search);
+  if (params?.isActive !== undefined) {
+    searchParams.set('isActive', String(params.isActive));
+  }
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['property-estates', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<PropertyEstateSummaryDto>>(
+        `/properties/estates${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function usePropertyEstatesAll(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['property-estates', 'all'],
+    queryFn: async () => {
+      try {
+        const all = await getApiClient().get<
+          PropertyEstateSummaryDto[] | PaginatedDto<PropertyEstateSummaryDto>
+        >('/properties/estates/all');
+        if (Array.isArray(all)) {
+          return all.filter((estate) => estate.isActive);
+        }
+        if (all && Array.isArray(all.data)) {
+          return all.data.filter((estate) => estate.isActive);
+        }
+      } catch {
+        // Fall back to paginated list below.
+      }
+
+      const paginated = await getApiClient().get<
+        PaginatedDto<PropertyEstateSummaryDto>
+      >('/properties/estates?page=1&limit=100&isActive=true');
+      return paginated.data.filter((estate) => estate.isActive);
+    },
+    enabled: canFetch,
+    retry: 2,
+    refetchOnMount: 'always',
+  });
+}
+
+export function usePropertyEstate(id: string) {
+  const canFetch = useAuthQueryEnabled(Boolean(id));
+  return useQuery({
+    queryKey: ['property-estates', id],
+    queryFn: () =>
+      getApiClient().get<PropertyEstateDetailDto>(`/properties/estates/${id}`),
+    enabled: canFetch,
+  });
+}
+
+export function usePropertyEstateOverview(id: string, enabled = true) {
+  const canFetch = useAuthQueryEnabled(Boolean(id) && enabled);
+  return useQuery({
+    queryKey: ['property-estates', id, 'overview'],
+    queryFn: () =>
+      getApiClient().get<PropertyEstateOverviewDto>(
+        `/properties/estates/${id}/overview`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useCreatePropertyEstate() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreatePropertyEstateInput) =>
+      getApiClient().post<PropertyEstateSummaryDto>(
+        '/properties/estates',
+        input,
+      ),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['property-estates'] });
+    },
+  });
+}
+
+export function useUpdatePropertyEstate() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: UpdatePropertyEstateInput;
+    }) =>
+      getApiClient().patch<PropertyEstateSummaryDto>(
+        `/properties/estates/${id}`,
+        input,
+      ),
+    onSuccess: async (_, variables) => {
+      await queryClient.invalidateQueries({ queryKey: ['property-estates'] });
+      await queryClient.invalidateQueries({
+        queryKey: ['property-estates', variables.id],
+      });
+    },
+  });
+}
+
+export function useDeletePropertyEstate() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().delete<{ message: string }>(`/properties/estates/${id}`),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['property-estates'] });
+      await queryClient.invalidateQueries({ queryKey: ['properties'] });
+    },
+  });
+}
+
+export function useAssignPropertyEstateProperties() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: AssignPropertyEstatePropertiesInput;
+    }) =>
+      getApiClient().post<PropertyEstateDetailDto>(
+        `/properties/estates/${id}/properties`,
+        input,
+      ),
+    onSuccess: async (_, variables) => {
+      await queryClient.invalidateQueries({ queryKey: ['property-estates'] });
+      await queryClient.invalidateQueries({
+        queryKey: ['property-estates', variables.id],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ['property-estates', variables.id, 'overview'],
+      });
+      await queryClient.invalidateQueries({ queryKey: ['properties'] });
+    },
+  });
+}
+
+export function useUnassignPropertyEstateProperty() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      estateId,
+      propertyId,
+    }: {
+      estateId: string;
+      propertyId: string;
+    }) =>
+      getApiClient().delete<PropertyEstateDetailDto>(
+        `/properties/estates/${estateId}/properties/${propertyId}`,
+      ),
+    onSuccess: async (_, variables) => {
+      await queryClient.invalidateQueries({ queryKey: ['property-estates'] });
+      await queryClient.invalidateQueries({
+        queryKey: ['property-estates', variables.estateId],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ['property-estates', variables.estateId, 'overview'],
+      });
+      await queryClient.invalidateQueries({ queryKey: ['properties'] });
     },
   });
 }
@@ -285,6 +816,764 @@ export function useDeletePropertyStatusOption() {
   });
 }
 
+export function usePropertyKindOptionsPaginated(params?: {
+  page?: number;
+  limit?: number;
+  search?: string;
+}) {
+  const canFetch = useAuthQueryEnabled(true);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.search) searchParams.set('search', params.search);
+  const query = searchParams.toString();
+  return useQuery({
+    queryKey: ['property-kind-options', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<PropertyLookupOptionDto>>(
+        `/property-kind-options${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+async function fetchPropertyKindOptionsAll(): Promise<PropertyLookupOptionDto[]> {
+  try {
+    const all = await getApiClient().get<
+      PropertyLookupOptionDto[] | PaginatedDto<PropertyLookupOptionDto>
+    >('/property-kind-options/all');
+    if (Array.isArray(all)) {
+      return all.filter((option) => option.isActive);
+    }
+    if (all && Array.isArray(all.data)) {
+      return all.data.filter((option) => option.isActive);
+    }
+  } catch {
+    // Fall back to the paginated list endpoint below.
+  }
+
+  const paginated = await getApiClient().get<PaginatedDto<PropertyLookupOptionDto>>(
+    '/property-kind-options?page=1&limit=100',
+  );
+  return paginated.data.filter((option) => option.isActive);
+}
+
+export function usePropertyKindOptionsAll(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['property-kind-options', 'all'],
+    queryFn: fetchPropertyKindOptionsAll,
+    enabled: canFetch,
+    retry: 2,
+    refetchOnMount: 'always',
+  });
+}
+
+export function useCreatePropertyKindOption() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreatePropertyKindOptionInput) =>
+      getApiClient().post<PropertyLookupOptionDto>(
+        '/property-kind-options',
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['property-kind-options'] });
+    },
+  });
+}
+
+export function useUpdatePropertyKindOption() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: UpdatePropertyKindOptionInput;
+    }) =>
+      getApiClient().patch<PropertyLookupOptionDto>(
+        `/property-kind-options/${id}`,
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['property-kind-options'] });
+    },
+  });
+}
+
+export function useDeletePropertyKindOption() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().delete<{ message: string }>(
+        `/property-kind-options/${id}`,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['property-kind-options'] });
+    },
+  });
+}
+
+export function usePropertyCategoryOptionsPaginated(params?: {
+  page?: number;
+  limit?: number;
+  search?: string;
+}) {
+  const canFetch = useAuthQueryEnabled(true);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.search) searchParams.set('search', params.search);
+  const query = searchParams.toString();
+  return useQuery({
+    queryKey: ['property-category-options', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<PropertyLookupOptionDto>>(
+        `/property-category-options${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+async function fetchPropertyCategoryOptionsAll(): Promise<
+  PropertyLookupOptionDto[]
+> {
+  try {
+    const all = await getApiClient().get<
+      PropertyLookupOptionDto[] | PaginatedDto<PropertyLookupOptionDto>
+    >('/property-category-options/all');
+    if (Array.isArray(all)) {
+      return all.filter((option) => option.isActive);
+    }
+    if (all && Array.isArray(all.data)) {
+      return all.data.filter((option) => option.isActive);
+    }
+  } catch {
+    // Fall back to the paginated list endpoint below.
+  }
+
+  const paginated = await getApiClient().get<PaginatedDto<PropertyLookupOptionDto>>(
+    '/property-category-options?page=1&limit=100',
+  );
+  return paginated.data.filter((option) => option.isActive);
+}
+
+export function usePropertyCategoryOptionsAll(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['property-category-options', 'all'],
+    queryFn: fetchPropertyCategoryOptionsAll,
+    enabled: canFetch,
+    retry: 2,
+    refetchOnMount: 'always',
+  });
+}
+
+export function useCreatePropertyCategoryOption() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreatePropertyCategoryOptionInput) =>
+      getApiClient().post<PropertyLookupOptionDto>(
+        '/property-category-options',
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['property-category-options'] });
+    },
+  });
+}
+
+export function useUpdatePropertyCategoryOption() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: UpdatePropertyCategoryOptionInput;
+    }) =>
+      getApiClient().patch<PropertyLookupOptionDto>(
+        `/property-category-options/${id}`,
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['property-category-options'] });
+    },
+  });
+}
+
+export function useDeletePropertyCategoryOption() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().delete<{ message: string }>(
+        `/property-category-options/${id}`,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['property-category-options'] });
+    },
+  });
+}
+
+export function usePropertyOwners(params?: {
+  page?: number;
+  limit?: number;
+  search?: string;
+  withPropertiesOnly?: boolean;
+}) {
+  const canFetch = useAuthQueryEnabled(true);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.search) searchParams.set('search', params.search);
+  if (params?.withPropertiesOnly === false) {
+    searchParams.set('withPropertiesOnly', 'false');
+  }
+  const query = searchParams.toString();
+  return useQuery({
+    queryKey: ['property-owners', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<PropertyOwnerDto>>(
+        `/owners${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function usePropertyOwner(id: string) {
+  const canFetch = useAuthQueryEnabled(Boolean(id));
+  return useQuery({
+    queryKey: ['property-owners', id],
+    queryFn: () =>
+      getApiClient().get<PropertyOwnerDetailDto>(`/owners/${id}`),
+    enabled: canFetch,
+  });
+}
+
+export function useCreatePropertyOwner() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreateOwnerInput) =>
+      getApiClient().post<PropertyOwnerDto>('/owners', input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['property-owners'] });
+      queryClient.invalidateQueries({ queryKey: ['property-ownership'] });
+      queryClient.invalidateQueries({ queryKey: ['crm', 'contacts'] });
+      queryClient.invalidateQueries({ queryKey: ['crm', 'stats'] });
+    },
+  });
+}
+
+export function useUpdatePropertyOwner() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, input }: { id: string; input: UpdateOwnerInput }) =>
+      getApiClient().patch<PropertyOwnerDto>(`/owners/${id}`, input),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['property-owners'] });
+      queryClient.invalidateQueries({
+        queryKey: ['property-owners', variables.id],
+      });
+      queryClient.invalidateQueries({ queryKey: ['crm', 'contacts'] });
+    },
+  });
+}
+
+export function useDeletePropertyOwner() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().delete<{ message: string }>(`/owners/${id}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['property-owners'] });
+      queryClient.invalidateQueries({ queryKey: ['property-ownership'] });
+      queryClient.invalidateQueries({ queryKey: ['crm', 'contacts'] });
+      queryClient.invalidateQueries({ queryKey: ['crm', 'stats'] });
+    },
+  });
+}
+
+export function usePropertyOwnershipOverview() {
+  const canFetch = useAuthQueryEnabled(true);
+  return useQuery({
+    queryKey: ['property-ownership', 'overview'],
+    queryFn: () =>
+      getApiClient().get<PropertyOwnershipOverviewDto>(
+        '/property-ownership/overview',
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function usePropertyOwnershipRecords(params?: {
+  page?: number;
+  limit?: number;
+  search?: string;
+}) {
+  const canFetch = useAuthQueryEnabled(true);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.search) searchParams.set('search', params.search);
+  const query = searchParams.toString();
+  return useQuery({
+    queryKey: ['property-ownership', 'records', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<PropertyOwnershipRecordDto>>(
+        `/property-ownership/records${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function usePropertyOwnershipRecordsGrouped(params?: {
+  page?: number;
+  limit?: number;
+  search?: string;
+}) {
+  const canFetch = useAuthQueryEnabled(true);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.search) searchParams.set('search', params.search);
+  const query = searchParams.toString();
+  return useQuery({
+    queryKey: ['property-ownership', 'records/grouped', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<PropertyOwnershipGroupedDto>>(
+        `/property-ownership/records/grouped${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function usePropertyOwnershipHistory(params?: {
+  page?: number;
+  limit?: number;
+  search?: string;
+  propertyId?: string;
+}) {
+  const canFetch = useAuthQueryEnabled(true);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.search) searchParams.set('search', params.search);
+  if (params?.propertyId) searchParams.set('propertyId', params.propertyId);
+  const query = searchParams.toString();
+  return useQuery({
+    queryKey: ['property-ownership', 'history', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<PropertyOwnershipEventDto>>(
+        `/property-ownership/history${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function usePropertyCoOwnership(params?: {
+  page?: number;
+  limit?: number;
+  search?: string;
+}) {
+  const canFetch = useAuthQueryEnabled(true);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.search) searchParams.set('search', params.search);
+  const query = searchParams.toString();
+  return useQuery({
+    queryKey: ['property-ownership', 'co-ownership', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<PropertyCoOwnershipDto>>(
+        `/property-ownership/co-ownership${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function usePropertyOwnershipRequests(params?: {
+  page?: number;
+  limit?: number;
+  status?: string;
+  requestType?: string;
+  propertyId?: string;
+  pendingApprovals?: boolean;
+}) {
+  const canFetch = useAuthQueryEnabled(true);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.status) searchParams.set('status', params.status);
+  if (params?.requestType) searchParams.set('requestType', params.requestType);
+  if (params?.propertyId) searchParams.set('propertyId', params.propertyId);
+  if (params?.pendingApprovals) searchParams.set('pendingApprovals', 'true');
+  const query = searchParams.toString();
+  const path = params?.pendingApprovals
+    ? '/property-ownership/requests/pending'
+    : '/property-ownership/requests';
+  return useQuery({
+    queryKey: ['property-ownership', 'requests', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<PropertyOwnershipRequestSummaryDto>>(
+        `${path}${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function usePropertyOwnershipRequest(requestId: string) {
+  const canFetch = useAuthQueryEnabled(Boolean(requestId));
+  return useQuery({
+    queryKey: ['property-ownership', 'requests', requestId],
+    queryFn: () =>
+      getApiClient().get<PropertyOwnershipRequestDetailDto>(
+        `/property-ownership/requests/${requestId}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function usePropertyOwnershipAuditLogs(params?: {
+  page?: number;
+  limit?: number;
+  propertyId?: string;
+  ownerId?: string;
+  requestId?: string;
+  contactId?: string;
+}) {
+  const canFetch = useAuthQueryEnabled(true);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.propertyId) searchParams.set('propertyId', params.propertyId);
+  if (params?.ownerId) searchParams.set('ownerId', params.ownerId);
+  if (params?.requestId) searchParams.set('requestId', params.requestId);
+  if (params?.contactId) searchParams.set('contactId', params.contactId);
+  const query = searchParams.toString();
+  return useQuery({
+    queryKey: ['property-ownership', 'audit-logs', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<PropertyOwnershipAuditLogDto>>(
+        `/property-ownership/audit-logs${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useContactOwnedProperties(contactId: string, enabled = true) {
+  const canFetch = useAuthQueryEnabled(Boolean(contactId) && enabled);
+  return useQuery({
+    queryKey: ['property-ownership', 'contacts', contactId, 'properties'],
+    queryFn: () =>
+      getApiClient().get<{ contactId: string; properties: ContactOwnedPropertyDto[] }>(
+        `/property-ownership/contacts/${contactId}/properties`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useContactOwnershipDocuments(contactId: string, enabled = true) {
+  const canFetch = useAuthQueryEnabled(Boolean(contactId) && enabled);
+  return useQuery({
+    queryKey: ['property-ownership', 'contacts', contactId, 'documents'],
+    queryFn: () =>
+      getApiClient().get<ContactOwnershipDocumentsDto>(
+        `/property-ownership/contacts/${contactId}/documents`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function usePropertyOwnershipDocuments(
+  filters: {
+    propertyId?: string;
+    ownerId?: string;
+    requestId?: string;
+    eventId?: string;
+    contactId?: string;
+  },
+  enabled = true,
+) {
+  const hasFilter = Boolean(
+    filters.propertyId ||
+      filters.ownerId ||
+      filters.requestId ||
+      filters.eventId ||
+      filters.contactId,
+  );
+  const canFetch = useAuthQueryEnabled(hasFilter && enabled);
+  const searchParams = new URLSearchParams();
+  if (filters.propertyId) searchParams.set('propertyId', filters.propertyId);
+  if (filters.ownerId) searchParams.set('ownerId', filters.ownerId);
+  if (filters.requestId) searchParams.set('requestId', filters.requestId);
+  if (filters.eventId) searchParams.set('eventId', filters.eventId);
+  if (filters.contactId) searchParams.set('contactId', filters.contactId);
+  const query = searchParams.toString();
+  return useQuery({
+    queryKey: ['property-ownership', 'documents', filters],
+    queryFn: () =>
+      getApiClient().get<PropertyOwnershipDocumentsListDto>(
+        `/property-ownership/documents${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export async function downloadPropertyOwnershipDocument(
+  documentId: string,
+  fallbackFileName?: string,
+) {
+  const data = await getApiClient().get<{
+    file: string;
+    fileName: string;
+    contentType: string;
+  }>(`/property-ownership/documents/${documentId}/download`);
+  const binary = atob(data.file);
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index += 1) {
+    bytes[index] = binary.charCodeAt(index);
+  }
+  const blob = new Blob([bytes], {
+    type: data.contentType || 'application/octet-stream',
+  });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = data.fileName || fallbackFileName || 'document';
+  anchor.click();
+  URL.revokeObjectURL(url);
+}
+
+export function useSubmitPropertyAllocationRequest() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      payload,
+      files,
+      documentTypes,
+    }: {
+      payload: AllocatePropertyContactsInput;
+      files: File[];
+      documentTypes: string[];
+    }) => {
+      const formData = new FormData();
+      formData.append('payload', JSON.stringify(payload));
+      for (const file of files) {
+        formData.append('files', file);
+      }
+      for (const documentType of documentTypes) {
+        formData.append('documentTypes', documentType);
+      }
+      return getApiClient().postForm<PropertyOwnershipRequestDetailDto>(
+        '/property-ownership/requests/allocation',
+        formData,
+      );
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['property-ownership'] });
+      queryClient.invalidateQueries({ queryKey: ['crm', 'contacts'] });
+    },
+  });
+}
+
+export function useSubmitPropertyDeallocationRequest() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreatePropertyOwnershipDeallocationRequestInput) =>
+      getApiClient().post<PropertyOwnershipRequestDetailDto>(
+        '/property-ownership/requests/deallocation',
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['property-ownership'] });
+    },
+  });
+}
+
+export function useReviewPropertyOwnershipRequest() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      requestId,
+      input,
+    }: {
+      requestId: string;
+      input: ReviewPropertyOwnershipRequestInput;
+    }) =>
+      getApiClient().patch<PropertyOwnershipRequestDetailDto>(
+        `/property-ownership/requests/${requestId}/review`,
+        input,
+      ),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['property-ownership'] });
+      queryClient.invalidateQueries({
+        queryKey: ['property-ownership', 'requests', variables.requestId],
+      });
+      queryClient.invalidateQueries({ queryKey: ['property-owners'] });
+      queryClient.invalidateQueries({ queryKey: ['properties'] });
+      queryClient.invalidateQueries({ queryKey: ['property'] });
+      queryClient.invalidateQueries({ queryKey: ['crm', 'contacts'] });
+    },
+  });
+}
+
+export function useCancelPropertyOwnershipRequest() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (requestId: string) =>
+      getApiClient().patch<PropertyOwnershipRequestDetailDto>(
+        `/property-ownership/requests/${requestId}/cancel`,
+        {},
+      ),
+    onSuccess: (_, requestId) => {
+      queryClient.invalidateQueries({ queryKey: ['property-ownership'] });
+      queryClient.invalidateQueries({
+        queryKey: ['property-ownership', 'requests', requestId],
+      });
+    },
+  });
+}
+
+export function useAllocatePropertyOwner() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: AllocatePropertyOwnerInput) =>
+      getApiClient().post<PropertyOwnershipRecordDto>(
+        '/property-ownership/allocate',
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['property-ownership'] });
+      queryClient.invalidateQueries({ queryKey: ['property-owners'] });
+      queryClient.invalidateQueries({ queryKey: ['properties'] });
+      queryClient.invalidateQueries({ queryKey: ['property'] });
+    },
+  });
+}
+
+export function useAllocatePropertyWithDocuments() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      payload,
+      files,
+      documentTypes,
+    }: {
+      payload: AllocatePropertyContactsInput;
+      files: File[];
+      documentTypes: string[];
+    }) => {
+      const formData = new FormData();
+      formData.append('payload', JSON.stringify(payload));
+      for (const file of files) {
+        formData.append('files', file);
+      }
+      for (const documentType of documentTypes) {
+        formData.append('documentTypes', documentType);
+      }
+      return getApiClient().postForm<PropertyAllocationResultDto>(
+        '/property-ownership/allocate-with-documents',
+        formData,
+      );
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['property-ownership'] });
+      queryClient.invalidateQueries({ queryKey: ['property-owners'] });
+      queryClient.invalidateQueries({ queryKey: ['properties'] });
+      queryClient.invalidateQueries({ queryKey: ['properties', 'stats'] });
+      queryClient.invalidateQueries({ queryKey: ['property'] });
+      queryClient.invalidateQueries({ queryKey: ['crm', 'contacts'] });
+    },
+  });
+}
+
+export function useUpdatePropertyAllocation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      propertyId,
+      ownerId,
+      input,
+    }: {
+      propertyId: string;
+      ownerId: string;
+      input: UpdatePropertyAllocationInput;
+    }) =>
+      getApiClient().patch<PropertyOwnershipRecordDto>(
+        `/property-ownership/properties/${propertyId}/owners/${ownerId}`,
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['property-ownership'] });
+      queryClient.invalidateQueries({ queryKey: ['property-owners'] });
+      queryClient.invalidateQueries({ queryKey: ['properties'] });
+      queryClient.invalidateQueries({ queryKey: ['property'] });
+    },
+  });
+}
+
+export function useRemovePropertyAllocation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      propertyId,
+      ownerId,
+      notes,
+    }: {
+      propertyId: string;
+      ownerId: string;
+      notes?: string;
+    }) =>
+      getApiClient().post<PropertyOwnershipRequestDetailDto>(
+        '/property-ownership/requests/deallocation',
+        { propertyId, ownerId, notes },
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['property-ownership'] });
+      queryClient.invalidateQueries({ queryKey: ['property-owners'] });
+      queryClient.invalidateQueries({ queryKey: ['properties'] });
+      queryClient.invalidateQueries({ queryKey: ['property'] });
+    },
+  });
+}
+
+export function useSubmitPropertyTransferRequest() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreatePropertyOwnershipTransferRequestInput) =>
+      getApiClient().post<PropertyOwnershipRequestDetailDto>(
+        '/property-ownership/requests/transfer',
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['property-ownership'] });
+      queryClient.invalidateQueries({ queryKey: ['property-owners'] });
+      queryClient.invalidateQueries({ queryKey: ['properties'] });
+      queryClient.invalidateQueries({ queryKey: ['property'] });
+    },
+  });
+}
+
+export function useTransferPropertyOwnership() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: TransferPropertyOwnershipInput) =>
+      getApiClient().post<PropertyOwnershipRequestDetailDto>(
+        '/property-ownership/requests/transfer',
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['property-ownership'] });
+      queryClient.invalidateQueries({ queryKey: ['property-owners'] });
+      queryClient.invalidateQueries({ queryKey: ['properties'] });
+      queryClient.invalidateQueries({ queryKey: ['property'] });
+    },
+  });
+}
+
 export function useUploadPropertyImages() {
   return useMutation({
     mutationFn: ({
@@ -350,16 +1639,41 @@ export function useInstalledAddons(enabled = true) {
   });
 }
 
+export function useAddonAccess(slug: string, enabled = true) {
+  const { data: installed, isLoading } = useInstalledAddons(enabled);
+  const addon = installed?.find((item) => item.addonSlug === slug);
+  const hasAccess = addon ? isReadableAddonEntitlement(addon) : false;
+
+  return {
+    hasAccess,
+    needsRenewal: Boolean(addon && !hasAccess),
+    isLoading,
+    addon,
+  };
+}
+
 export function useHasAccountingAddon(enabled = true) {
   const { data: installed, isLoading } = useInstalledAddons(enabled);
   const hasAccounting =
     installed?.some(
       (addon) =>
         addon.addonSlug === ADDON_SLUGS.ACCOUNTING &&
-        READABLE_ADDON_STATUSES.has(addon.status),
+        isReadableAddonEntitlement(addon),
     ) ?? false;
 
   return { hasAccounting, isLoading };
+}
+
+export function useHasCrmAddon(enabled = true) {
+  const { data: installed, isLoading } = useInstalledAddons(enabled);
+  const hasCrm =
+    installed?.some(
+      (addon) =>
+        addon.addonSlug === ADDON_SLUGS.CRM &&
+        isReadableAddonEntitlement(addon),
+    ) ?? false;
+
+  return { hasCrm, isLoading };
 }
 
 export function useHasHrAddon(enabled = true) {
@@ -368,7 +1682,7 @@ export function useHasHrAddon(enabled = true) {
     installed?.some(
       (addon) =>
         addon.addonSlug === ADDON_SLUGS.HR &&
-        READABLE_ADDON_STATUSES.has(addon.status),
+        isReadableAddonEntitlement(addon),
     ) ?? false;
 
   return { hasHr, isLoading };
@@ -380,7 +1694,7 @@ export function useHasLeaveAddon(enabled = true) {
     installed?.some(
       (addon) =>
         addon.addonSlug === ADDON_SLUGS.LEAVE &&
-        READABLE_ADDON_STATUSES.has(addon.status),
+        isReadableAddonEntitlement(addon),
     ) ?? false;
 
   return { hasLeave, isLoading };
@@ -496,20 +1810,39 @@ export function useLeaveTypeSummaries(enabled = true) {
 }
 
 export function useLeaveCalendar(
-  params: { month: number; year: number },
+  params: {
+    month?: number;
+    year?: number;
+    dateFrom?: string;
+    dateTo?: string;
+  },
   enabled = true,
 ) {
   const canFetch = useAuthQueryEnabled(enabled);
-  const searchParams = new URLSearchParams({
-    month: String(params.month),
-    year: String(params.year),
-  });
+  const searchParams = new URLSearchParams();
+  if (params.month) searchParams.set('month', String(params.month));
+  if (params.year) searchParams.set('year', String(params.year));
+  if (params.dateFrom) searchParams.set('dateFrom', params.dateFrom);
+  if (params.dateTo) searchParams.set('dateTo', params.dateTo);
 
   return useQuery({
     queryKey: ['leave', 'calendar', params],
     queryFn: () =>
       getApiClient().get<LeaveCalendarItemDto[]>(
         `/leave/calendar?${searchParams.toString()}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useLeavePublicHolidays(year: number, enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+
+  return useQuery({
+    queryKey: ['leave', 'public-holidays', year],
+    queryFn: () =>
+      getApiClient().get<HrPublicHolidayDto[]>(
+        `/leave/public-holidays?year=${year}`,
       ),
     enabled: canFetch,
   });
@@ -566,10 +1899,400 @@ export function useHasPayrollAddon(enabled = true) {
     installed?.some(
       (addon) =>
         addon.addonSlug === ADDON_SLUGS.PAYROLL &&
-        READABLE_ADDON_STATUSES.has(addon.status),
+        isReadableAddonEntitlement(addon),
     ) ?? false;
 
   return { hasPayroll, isLoading };
+}
+
+export function usePayrollOverview(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['payroll', 'overview'],
+    queryFn: () =>
+      getApiClient().get<PayrollOverviewDto>('/payroll/overview'),
+    enabled: canFetch,
+  });
+}
+
+export function usePayrollSettings(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['payroll', 'settings'],
+    queryFn: () =>
+      getApiClient().get<PayrollSettingsDto>('/payroll/settings'),
+    enabled: canFetch,
+  });
+}
+
+export function useUpdatePayrollSettings() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: UpdatePayrollSettingsInput) =>
+      getApiClient().patch<PayrollSettingsDto>('/payroll/settings', input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['payroll'] });
+    },
+  });
+}
+
+export function usePayrollRuns(
+  params?: { page?: number; limit?: number; status?: string },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.status) searchParams.set('status', params.status);
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['payroll', 'runs', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<PayrollRunDto>>(
+        `/payroll/runs${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function usePayrollRun(id: string | null, enabled = true) {
+  const canFetch = useAuthQueryEnabled(Boolean(id) && enabled);
+  return useQuery({
+    queryKey: ['payroll', 'runs', id],
+    queryFn: () =>
+      getApiClient().get<PayrollRunDetailDto>(`/payroll/runs/${id}`),
+    enabled: canFetch,
+  });
+}
+
+export function useCreatePayrollRun() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreatePayrollRunInput) =>
+      getApiClient().post<PayrollRunDto>('/payroll/runs', input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['payroll'] });
+    },
+  });
+}
+
+export function useProcessPayrollRun() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().post<PayrollRunDetailDto>(`/payroll/runs/${id}/process`, {}),
+    onSuccess: (_, id) => {
+      queryClient.invalidateQueries({ queryKey: ['payroll'] });
+      queryClient.invalidateQueries({ queryKey: ['payroll', 'runs', id] });
+    },
+  });
+}
+
+export function useApprovePayrollRun() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().post<PayrollRunDto>(`/payroll/runs/${id}/approve`, {}),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['payroll'] });
+    },
+  });
+}
+
+export function usePayPayrollRun() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().post<PayrollRunDto>(`/payroll/runs/${id}/pay`, {}),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['payroll'] });
+      queryClient.invalidateQueries({ queryKey: ['hr'] });
+    },
+  });
+}
+
+export function useCancelPayrollRun() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().post<PayrollRunDto>(`/payroll/runs/${id}/cancel`, {}),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['payroll'] });
+      queryClient.invalidateQueries({ queryKey: ['hr'] });
+    },
+  });
+}
+
+export function usePayrollPayslips(
+  params?: { page?: number; limit?: number; payrollRunId?: string },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.payrollRunId) searchParams.set('payrollRunId', params.payrollRunId);
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['payroll', 'payslips', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<HrPayslipDto>>(
+        `/payroll/payslips${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function usePayrollTaxBands(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['payroll', 'tax-bands'],
+    queryFn: () =>
+      getApiClient().get<PayrollTaxBandDto[]>('/payroll/tax-bands'),
+    enabled: canFetch,
+  });
+}
+
+export function useCreatePayrollTaxBand() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreatePayrollTaxBandInput) =>
+      getApiClient().post<PayrollTaxBandDto>('/payroll/tax-bands', input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['payroll', 'tax-bands'] });
+    },
+  });
+}
+
+export function useUpdatePayrollTaxBand() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, input }: { id: string; input: UpdatePayrollTaxBandInput }) =>
+      getApiClient().patch<PayrollTaxBandDto>(`/payroll/tax-bands/${id}`, input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['payroll', 'tax-bands'] });
+    },
+  });
+}
+
+export function useDeletePayrollTaxBand() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().delete<{ success: boolean }>(`/payroll/tax-bands/${id}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['payroll', 'tax-bands'] });
+    },
+  });
+}
+
+export function usePayrollTaxReliefs(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['payroll', 'tax-reliefs'],
+    queryFn: () =>
+      getApiClient().get<PayrollTaxReliefDto[]>('/payroll/tax-reliefs'),
+    enabled: canFetch,
+  });
+}
+
+export function useCreatePayrollTaxRelief() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreatePayrollTaxReliefInput) =>
+      getApiClient().post<PayrollTaxReliefDto>('/payroll/tax-reliefs', input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['payroll', 'tax-reliefs'] });
+    },
+  });
+}
+
+export function useUpdatePayrollTaxRelief() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, input }: { id: string; input: UpdatePayrollTaxReliefInput }) =>
+      getApiClient().patch<PayrollTaxReliefDto>(`/payroll/tax-reliefs/${id}`, input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['payroll', 'tax-reliefs'] });
+    },
+  });
+}
+
+export function useDeletePayrollTaxRelief() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().delete<{ success: boolean }>(`/payroll/tax-reliefs/${id}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['payroll', 'tax-reliefs'] });
+    },
+  });
+}
+
+export function usePayrollStatutoryDeductions(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['payroll', 'deductions'],
+    queryFn: () =>
+      getApiClient().get<PayrollStatutoryDeductionDto[]>('/payroll/deductions'),
+    enabled: canFetch,
+  });
+}
+
+export function useCreatePayrollStatutoryDeduction() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreatePayrollStatutoryDeductionInput) =>
+      getApiClient().post<PayrollStatutoryDeductionDto>('/payroll/deductions', input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['payroll', 'deductions'] });
+    },
+  });
+}
+
+export function useUpdatePayrollStatutoryDeduction() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: UpdatePayrollStatutoryDeductionInput;
+    }) =>
+      getApiClient().patch<PayrollStatutoryDeductionDto>(
+        `/payroll/deductions/${id}`,
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['payroll', 'deductions'] });
+    },
+  });
+}
+
+export function useDeletePayrollStatutoryDeduction() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().delete<{ success: boolean }>(`/payroll/deductions/${id}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['payroll', 'deductions'] });
+    },
+  });
+}
+
+export function useSalaryStructures(
+  params?: { page?: number; limit?: number; search?: string },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.search) searchParams.set('search', params.search);
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['payroll', 'salary-structures', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<SalaryStructureDto>>(
+        `/payroll/salary-structures${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useSalaryStructure(id: string | null, enabled = true) {
+  const canFetch = useAuthQueryEnabled(Boolean(id) && enabled);
+  return useQuery({
+    queryKey: ['payroll', 'salary-structures', id],
+    queryFn: () =>
+      getApiClient().get<SalaryStructureDto>(`/payroll/salary-structures/${id}`),
+    enabled: canFetch,
+  });
+}
+
+export function useCreateSalaryStructure() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreateSalaryStructureInput) =>
+      getApiClient().post<SalaryStructureDto>('/payroll/salary-structures', input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['payroll', 'salary-structures'] });
+    },
+  });
+}
+
+export function useUpdateSalaryStructure() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, input }: { id: string; input: UpdateSalaryStructureInput }) =>
+      getApiClient().patch<SalaryStructureDto>(
+        `/payroll/salary-structures/${id}`,
+        input,
+      ),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: ['payroll', 'salary-structures'] });
+      queryClient.invalidateQueries({ queryKey: ['payroll', 'salary-structures', id] });
+    },
+  });
+}
+
+export function useDeleteSalaryStructure() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().delete<{ success: boolean }>(
+        `/payroll/salary-structures/${id}`,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['payroll', 'salary-structures'] });
+    },
+  });
+}
+
+export function useSimulatePaye() {
+  return useMutation({
+    mutationFn: (input: SimulatePayeInput) =>
+      getApiClient().post<{ breakdown: NigeriaPayeBreakdownDto; settings: PayrollSettingsDto }>(
+        '/payroll/simulate',
+        input,
+      ),
+  });
+}
+
+export function usePayrollEmployees(
+  params?: { page?: number; limit?: number; search?: string },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.search) searchParams.set('search', params.search);
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['payroll', 'employees', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<PayrollEmployeeOptionDto>>(
+        `/payroll/employees${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function usePayrollGlAccounts(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['payroll', 'gl-accounts'],
+    queryFn: () =>
+      getApiClient().get<PayrollGlAccountDto[]>('/payroll/gl-accounts'),
+    enabled: canFetch,
+  });
 }
 
 export function useHasMediaAddon(enabled = true) {
@@ -578,7 +2301,7 @@ export function useHasMediaAddon(enabled = true) {
     installed?.some(
       (addon) =>
         addon.addonSlug === ADDON_SLUGS.MEDIA &&
-        READABLE_ADDON_STATUSES.has(addon.status),
+        isReadableAddonEntitlement(addon),
     ) ?? false;
 
   return { hasMedia, isLoading };
@@ -614,6 +2337,67 @@ export function usePostCrmPaymentToLedger() {
       ),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ['crm', 'payments'] });
+      await queryClient.invalidateQueries({
+        queryKey: ['accounting', 'journal'],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ['accounting', 'postings'],
+      });
+    },
+  });
+}
+
+export function usePostProjectExpenseToLedger() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (expenseId: string) =>
+      getApiClient().post<AccountingJournalEntryDto>(
+        `/accounting/journal/projects/expenses/${expenseId}/post`,
+        {},
+      ),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['projects', 'finance'] });
+      await queryClient.invalidateQueries({
+        queryKey: ['accounting', 'journal'],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ['accounting', 'postings'],
+      });
+    },
+  });
+}
+
+export function usePostProjectIncomeToLedger() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (incomeId: string) =>
+      getApiClient().post<AccountingJournalEntryDto>(
+        `/accounting/journal/projects/incomes/${incomeId}/post`,
+        {},
+      ),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['projects', 'finance'] });
+      await queryClient.invalidateQueries({
+        queryKey: ['accounting', 'journal'],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ['accounting', 'postings'],
+      });
+    },
+  });
+}
+
+export function usePostPayrollRunToLedger() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (runId: string) =>
+      getApiClient().post<AccountingJournalEntryDto>(
+        `/accounting/journal/payroll/runs/${runId}/post`,
+        {},
+      ),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['payroll', 'runs'] });
+      await queryClient.invalidateQueries({ queryKey: ['payroll', 'overview'] });
       await queryClient.invalidateQueries({
         queryKey: ['accounting', 'journal'],
       });
@@ -1091,7 +2875,11 @@ export function useAccountingPendingPostings(
   params?: {
     page?: number;
     limit?: number;
-    sourceType?: 'crm_invoice' | 'crm_payment';
+    sourceType?:
+      | 'crm_invoice'
+      | 'crm_payment'
+      | 'project_expense'
+      | 'project_income';
     search?: string;
   },
   enabled = true,
@@ -1206,17 +2994,17 @@ export function useCheckout() {
       if (input.provider) {
         payload.provider = input.provider;
       }
+      if (input.termMonths) {
+        payload.termMonths = input.termMonths;
+      }
 
       return getApiClient().post<CheckoutSessionDto>(
         '/billing/checkout',
         payload,
       );
     },
-    onSuccess: (session) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['billing'] });
-      if (typeof window !== 'undefined' && session.url) {
-        window.location.href = session.url;
-      }
     },
   });
 }
@@ -1262,66 +3050,66 @@ function normalizeTenantSettings(raw: unknown): TenantSettingsDto {
   const obj = raw as Record<string, unknown>;
 
   if ('settings' in obj && !('branding' in obj) && !('profile' in obj)) {
-    const config = asRecord(obj.settings);
+    const config = asRecord(obj['settings']);
     return {
       ...emptyTenantSettings(),
       profile: {
-        legalName: asOptionalString(asRecord(config.profile).legalName),
-        supportEmail: asOptionalString(asRecord(config.profile).supportEmail),
-        supportPhone: asOptionalString(asRecord(config.profile).supportPhone),
-        websiteUrl: asOptionalString(asRecord(config.profile).websiteUrl),
-        address: asOptionalString(asRecord(config.profile).address),
-        timezone: asOptionalString(asRecord(config.profile).timezone),
+        legalName: asOptionalString(asRecord(config['profile'])['legalName']),
+        supportEmail: asOptionalString(asRecord(config['profile'])['supportEmail']),
+        supportPhone: asOptionalString(asRecord(config['profile'])['supportPhone']),
+        websiteUrl: asOptionalString(asRecord(config['profile'])['websiteUrl']),
+        address: asOptionalString(asRecord(config['profile'])['address']),
+        timezone: asOptionalString(asRecord(config['profile'])['timezone']),
       },
       seo: {
-        metaTitle: asOptionalString(asRecord(config.seo).metaTitle),
-        metaDescription: asOptionalString(asRecord(config.seo).metaDescription),
-        keywords: asOptionalString(asRecord(config.seo).keywords),
-        ogImageUrl: asOptionalString(asRecord(config.seo).ogImageUrl),
+        metaTitle: asOptionalString(asRecord(config['seo'])['metaTitle']),
+        metaDescription: asOptionalString(asRecord(config['seo'])['metaDescription']),
+        keywords: asOptionalString(asRecord(config['seo'])['keywords']),
+        ogImageUrl: asOptionalString(asRecord(config['seo'])['ogImageUrl']),
         allowIndexing:
-          typeof asRecord(config.seo).allowIndexing === 'boolean'
-            ? (asRecord(config.seo).allowIndexing as boolean)
+          typeof asRecord(config['seo'])['allowIndexing'] === 'boolean'
+            ? (asRecord(config['seo'])['allowIndexing'] as boolean)
             : true,
       },
     };
   }
 
-  const branding = asRecord(obj.branding);
-  const profile = asRecord(obj.profile);
-  const seo = asRecord(obj.seo);
-  const payments = asRecord(obj.payments);
+  const branding = asRecord(obj['branding']);
+  const profile = asRecord(obj['profile']);
+  const seo = asRecord(obj['seo']);
+  const payments = asRecord(obj['payments']);
 
   return {
-    name: asOptionalString(obj.name) ?? '',
-    slug: asOptionalString(obj.slug) ?? '',
+    name: asOptionalString(obj['name']) ?? '',
+    slug: asOptionalString(obj['slug']) ?? '',
     branding: {
-      tagline: asOptionalString(branding.tagline),
-      primaryColor: asOptionalString(branding.primaryColor),
-      logoUrl: asOptionalString(branding.logoUrl),
-      faviconUrl: asOptionalString(branding.faviconUrl),
+      tagline: asOptionalString(branding['tagline']),
+      primaryColor: asOptionalString(branding['primaryColor']),
+      logoUrl: asOptionalString(branding['logoUrl']),
+      faviconUrl: asOptionalString(branding['faviconUrl']),
     },
     profile: {
-      legalName: asOptionalString(profile.legalName),
-      supportEmail: asOptionalString(profile.supportEmail),
-      supportPhone: asOptionalString(profile.supportPhone),
-      websiteUrl: asOptionalString(profile.websiteUrl),
-      address: asOptionalString(profile.address),
-      timezone: asOptionalString(profile.timezone),
+      legalName: asOptionalString(profile['legalName']),
+      supportEmail: asOptionalString(profile['supportEmail']),
+      supportPhone: asOptionalString(profile['supportPhone']),
+      websiteUrl: asOptionalString(profile['websiteUrl']),
+      address: asOptionalString(profile['address']),
+      timezone: asOptionalString(profile['timezone']),
     },
     seo: {
-      metaTitle: asOptionalString(seo.metaTitle),
-      metaDescription: asOptionalString(seo.metaDescription),
-      keywords: asOptionalString(seo.keywords),
-      ogImageUrl: asOptionalString(seo.ogImageUrl),
+      metaTitle: asOptionalString(seo['metaTitle']),
+      metaDescription: asOptionalString(seo['metaDescription']),
+      keywords: asOptionalString(seo['keywords']),
+      ogImageUrl: asOptionalString(seo['ogImageUrl']),
       allowIndexing:
-        typeof seo.allowIndexing === 'boolean' ? seo.allowIndexing : true,
+        typeof seo['allowIndexing'] === 'boolean' ? (seo['allowIndexing'] as boolean) : true,
     },
     payments: {
-      enabled: typeof payments.enabled === 'boolean' ? payments.enabled : false,
-      paystackPublicKey: asOptionalString(payments.paystackPublicKey),
+      enabled: typeof payments['enabled'] === 'boolean' ? (payments['enabled'] as boolean) : false,
+      paystackPublicKey: asOptionalString(payments['paystackPublicKey']),
       hasSecretKey:
-        typeof payments.hasSecretKey === 'boolean'
-          ? payments.hasSecretKey
+        typeof payments['hasSecretKey'] === 'boolean'
+          ? (payments['hasSecretKey'] as boolean)
           : false,
     },
   };
@@ -1350,10 +3138,10 @@ export function useTenantSettings(enabled = true) {
           if (!normalized.branding.tagline && !normalized.branding.logoUrl) {
             const branding = asRecord(tenant.branding);
             normalized.branding = {
-              tagline: asOptionalString(branding.tagline),
-              primaryColor: asOptionalString(branding.primaryColor),
-              logoUrl: asOptionalString(branding.logoUrl),
-              faviconUrl: asOptionalString(branding.faviconUrl),
+              tagline: asOptionalString(branding['tagline']),
+              primaryColor: asOptionalString(branding['primaryColor']),
+              logoUrl: asOptionalString(branding['logoUrl']),
+              faviconUrl: asOptionalString(branding['faviconUrl']),
             };
           }
         } catch {
@@ -1469,6 +3257,95 @@ export function useDeleteCrmPipelineStage() {
   });
 }
 
+export function useCrmContactStats(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['crm', 'contacts', 'stats'],
+    queryFn: () =>
+      getApiClient().get<CrmContactStatsDto>('/crm/contacts/stats'),
+    enabled: canFetch,
+    retry: 1,
+  });
+}
+
+export function useCrmContactStatsDisplay(enabled = true) {
+  const statsQuery = useCrmContactStats(enabled);
+  const useFallback =
+    statsQuery.isError ||
+    (!statsQuery.isLoading &&
+      statsQuery.isFetched &&
+      statsQuery.data == null);
+
+  const { data: allContacts } = useCrmContacts(
+    { page: 1, limit: 1 },
+    enabled && useFallback,
+  );
+  const { data: clientContacts } = useCrmContacts(
+    { page: 1, limit: 1, type: 'client' },
+    enabled && useFallback,
+  );
+  const { data: leadContacts } = useCrmContacts(
+    { page: 1, limit: 1, type: 'lead' },
+    enabled && useFallback,
+  );
+  const { data: vendorContacts } = useCrmContacts(
+    { page: 1, limit: 1, type: 'vendor' },
+    enabled && useFallback,
+  );
+  const { data: otherContacts } = useCrmContacts(
+    { page: 1, limit: 1, type: 'other' },
+    enabled && useFallback,
+  );
+  const { data: sampleContacts } = useCrmContacts(
+    { page: 1, limit: 100 },
+    enabled && useFallback,
+  );
+
+  const stats = useMemo((): CrmContactStatsDto | undefined => {
+    if (statsQuery.data) {
+      return statsQuery.data;
+    }
+    if (!useFallback || !allContacts?.meta) {
+      return undefined;
+    }
+
+    const rows = sampleContacts?.data ?? [];
+    return {
+      totalContacts: allContacts.meta.total,
+      clientCount: clientContacts?.meta.total ?? 0,
+      leadCount: leadContacts?.meta.total ?? 0,
+      vendorCount: vendorContacts?.meta.total ?? 0,
+      otherCount: otherContacts?.meta.total ?? 0,
+      withLeads: rows.filter((contact) => contact.leadCount > 0).length,
+      withCompany: rows.filter((contact) => Boolean(contact.company?.trim()))
+        .length,
+    };
+  }, [
+    statsQuery.data,
+    useFallback,
+    allContacts,
+    clientContacts,
+    leadContacts,
+    vendorContacts,
+    otherContacts,
+    sampleContacts,
+  ]);
+
+  return {
+    data: stats,
+    isLoading:
+      statsQuery.isLoading ||
+      (useFallback &&
+        (!allContacts ||
+          !clientContacts ||
+          !leadContacts ||
+          !vendorContacts ||
+          !otherContacts ||
+          !sampleContacts)),
+    isError: statsQuery.isError && !stats,
+  };
+}
+
 export function useCrmContacts(
   params?: {
     page?: number;
@@ -1531,14 +3408,128 @@ export function useUpdateCrmContact() {
   });
 }
 
-export function useDeleteCrmContact() {
+export function useArchiveCrmContact() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) =>
-      getApiClient().delete<{ message: string }>(`/crm/contacts/${id}`),
+      getApiClient().post<{ message: string }>(`/crm/contacts/${id}/archive`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['crm', 'contacts'] });
       queryClient.invalidateQueries({ queryKey: ['crm', 'stats'] });
+    },
+  });
+}
+
+/** @deprecated Use useArchiveCrmContact */
+export const useDeleteCrmContact = useArchiveCrmContact;
+
+export function useCrmContactDocuments(contactId: string, enabled = true) {
+  const canFetch = useAuthQueryEnabled(Boolean(contactId) && enabled);
+  return useQuery({
+    queryKey: ['crm', 'contact', contactId, 'documents'],
+    queryFn: () =>
+      getApiClient().get<{ documents: CrmContactDocumentDto[] }>(
+        `/crm/contacts/${contactId}/documents`,
+      ),
+    enabled: canFetch,
+    select: (data) => data.documents,
+  });
+}
+
+export function useUploadCrmContactDocuments() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      contactId,
+      files,
+      documentTypes,
+    }: {
+      contactId: string;
+      files: File[];
+      documentTypes: string[];
+    }) => {
+      const formData = new FormData();
+      for (const file of files) {
+        formData.append('files', file);
+      }
+      for (const documentType of documentTypes) {
+        formData.append('documentTypes', documentType);
+      }
+      return getApiClient().postForm<CrmContactDocumentDto[]>(
+        `/crm/contacts/${contactId}/documents`,
+        formData,
+      );
+    },
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({
+        queryKey: ['crm', 'contact', variables.contactId, 'documents'],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ['crm', 'contact', variables.contactId],
+      });
+    },
+  });
+}
+
+export function useUploadCrmContactProfilePicture() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ contactId, file }: { contactId: string; file: File }) => {
+      const formData = new FormData();
+      formData.append('file', file);
+      return getApiClient().postForm<{ profilePictureUrl: string | null }>(
+        `/crm/contacts/${contactId}/profile-picture`,
+        formData,
+      );
+    },
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({
+        queryKey: ['crm', 'contact', variables.contactId],
+      });
+    },
+  });
+}
+
+export async function downloadCrmContactDocument(documentId: string) {
+  const payload = await getApiClient().get<{
+    file: string;
+    fileName: string;
+    contentType: string;
+  }>(`/crm/contacts/documents/${documentId}/download`);
+
+  const binary = atob(payload.file);
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index += 1) {
+    bytes[index] = binary.charCodeAt(index);
+  }
+  const blob = new Blob([bytes], { type: payload.contentType });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = payload.fileName;
+  anchor.click();
+  URL.revokeObjectURL(url);
+}
+
+export function useBulkImportCrmContacts() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: BulkImportCrmContactsInput) =>
+      getApiClient().post<BulkImportResultDto>('/crm/contacts/import', input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['crm', 'contacts'] });
+      queryClient.invalidateQueries({ queryKey: ['crm', 'stats'] });
+    },
+  });
+}
+
+export function useBulkImportProperties() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: BulkImportPropertiesInput) =>
+      getApiClient().post<BulkImportResultDto>('/properties/import', input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['properties'] });
     },
   });
 }
@@ -1581,25 +3572,21 @@ export function useCrmLead(id: string) {
   });
 }
 
-export function useCrmPipelineBoard(enabled = true) {
+export function useCrmPipelineBoard(
+  params?: { limit?: number },
+  enabled = true,
+) {
   const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  const query = searchParams.toString();
+
   return useQuery({
-    queryKey: ['crm', 'leads', 'pipeline'],
+    queryKey: ['crm', 'leads', 'pipeline', params],
     queryFn: () =>
-      getApiClient().get<
-        Array<{
-          stage: {
-            id: string;
-            slug: string;
-            label: string;
-            color: string;
-            sortOrder: number;
-            isWon: boolean;
-            isLost: boolean;
-          };
-          leads: CrmLeadDto[];
-        }>
-      >('/crm/leads/pipeline'),
+      getApiClient().get<CrmPipelineColumnDto[]>(
+        `/crm/leads/pipeline${query ? `?${query}` : ''}`,
+      ),
     enabled: canFetch,
   });
 }
@@ -1856,16 +3843,19 @@ export function useUpdateCrmInvoice() {
   });
 }
 
-export function useDeleteCrmInvoice() {
+export function useArchiveCrmInvoice() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) =>
-      getApiClient().delete<{ message: string }>(`/crm/invoices/${id}`),
+      getApiClient().post<{ message: string }>(`/crm/invoices/${id}/archive`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['crm', 'invoices'] });
     },
   });
 }
+
+/** @deprecated Use useArchiveCrmInvoice */
+export const useDeleteCrmInvoice = useArchiveCrmInvoice;
 
 export function useSendCrmInvoiceEmail() {
   const queryClient = useQueryClient();
@@ -2503,6 +4493,130 @@ export function useHrOverview(enabled = true) {
   });
 }
 
+export function useHrAttendanceToday(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['hr', 'attendance', 'today'],
+    queryFn: () =>
+      getApiClient().get<HrAttendanceTodayDto>('/hr/attendance/today'),
+    enabled: canFetch,
+    refetchInterval: 60_000,
+  });
+}
+
+export function useHrAttendanceOverview(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['hr', 'attendance', 'overview'],
+    queryFn: () =>
+      getApiClient().get<HrAttendanceOverviewDto>('/hr/attendance/overview'),
+    enabled: canFetch,
+    refetchInterval: 60_000,
+  });
+}
+
+export function useHrAttendanceEntries(
+  params?: {
+    page?: number;
+    limit?: number;
+    search?: string;
+    status?: string;
+    employeeId?: string;
+    departmentId?: string;
+    dateFrom?: string;
+    dateTo?: string;
+  },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.search) searchParams.set('search', params.search);
+  if (params?.status) searchParams.set('status', params.status);
+  if (params?.employeeId) searchParams.set('employeeId', params.employeeId);
+  if (params?.departmentId) searchParams.set('departmentId', params.departmentId);
+  if (params?.dateFrom) searchParams.set('dateFrom', params.dateFrom);
+  if (params?.dateTo) searchParams.set('dateTo', params.dateTo);
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['hr', 'attendance', 'entries', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<HrAttendanceEntryDto>>(
+        `/hr/attendance/entries${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useHrClockIn() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () =>
+      getApiClient().post<HrClockActionDto>('/hr/attendance/clock-in', {}),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ['hr', 'attendance', 'today'],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ['hr', 'attendance', 'overview'],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ['hr', 'attendance', 'entries'],
+      });
+    },
+  });
+}
+
+export function useHrClockOut() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () =>
+      getApiClient().post<HrClockActionDto>('/hr/attendance/clock-out', {}),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ['hr', 'attendance', 'today'],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ['hr', 'attendance', 'overview'],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ['hr', 'attendance', 'entries'],
+      });
+    },
+  });
+}
+
+export function useHrAttendanceSettings(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['hr', 'attendance', 'settings'],
+    queryFn: () =>
+      getApiClient().get<HrAttendanceSettingsDto>('/hr/attendance/settings'),
+    enabled: canFetch,
+  });
+}
+
+export function useUpdateHrAttendanceSettings() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Partial<HrAttendanceSettingsDto>) =>
+      getApiClient().patch<HrAttendanceSettingsDto>(
+        '/hr/attendance/settings',
+        body,
+      ),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ['hr', 'attendance', 'settings'],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ['hr', 'attendance', 'today'],
+      });
+    },
+  });
+}
+
 export function useHrDepartments(
   params?: {
     page?: number;
@@ -2625,6 +4739,9 @@ export function useCreateHrPublicHoliday() {
       await queryClient.invalidateQueries({
         queryKey: ['hr', 'public-holidays'],
       });
+      await queryClient.invalidateQueries({
+        queryKey: ['leave', 'public-holidays'],
+      });
     },
   });
 }
@@ -2647,6 +4764,9 @@ export function useUpdateHrPublicHoliday() {
       await queryClient.invalidateQueries({
         queryKey: ['hr', 'public-holidays'],
       });
+      await queryClient.invalidateQueries({
+        queryKey: ['leave', 'public-holidays'],
+      });
     },
   });
 }
@@ -2659,6 +4779,9 @@ export function useDeleteHrPublicHoliday() {
     onSuccess: async () => {
       await queryClient.invalidateQueries({
         queryKey: ['hr', 'public-holidays'],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ['leave', 'public-holidays'],
       });
     },
   });
@@ -2729,6 +4852,16 @@ export function useHrEmployeeProfile(id: string) {
   });
 }
 
+export function useMyHrEmployeeProfile(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['hr', 'employees', 'me', 'profile'],
+    queryFn: () =>
+      getApiClient().get<HrEmployeeProfileDto | null>('/hr/employees/me/profile'),
+    enabled: canFetch,
+  });
+}
+
 export function useHrEmployeeAuditLogs(
   employeeId: string,
   params?: { page?: number; limit?: number },
@@ -2752,7 +4885,18 @@ export function useHrEmployeeAuditLogs(
 
 export function useHrEmployeeMedia(
   employeeId: string,
-  params?: { page?: number; limit?: number; folderId?: string | null },
+  params?: {
+    page?: number;
+    limit?: number;
+    folderId?: string | null;
+    search?: string;
+    mimeCategory?: string;
+    uploadedFrom?: string;
+    uploadedTo?: string;
+    sortBy?: string;
+    sortOrder?: string;
+    unlockToken?: string;
+  },
   enabled = true,
 ) {
   const canFetch = useAuthQueryEnabled(Boolean(employeeId) && enabled);
@@ -2760,15 +4904,593 @@ export function useHrEmployeeMedia(
   if (params?.page) searchParams.set('page', String(params.page));
   if (params?.limit) searchParams.set('limit', String(params.limit));
   if (params?.folderId) searchParams.set('folderId', params.folderId);
+  if (params?.search) searchParams.set('search', params.search);
+  if (params?.mimeCategory && params.mimeCategory !== 'all') {
+    searchParams.set('mimeCategory', params.mimeCategory);
+  }
+  if (params?.uploadedFrom) {
+    searchParams.set('uploadedFrom', params.uploadedFrom);
+  }
+  if (params?.uploadedTo) {
+    searchParams.set('uploadedTo', params.uploadedTo);
+  }
+  if (params?.sortBy) {
+    searchParams.set('sortBy', params.sortBy);
+  }
+  if (params?.sortOrder) {
+    searchParams.set('sortOrder', params.sortOrder);
+  }
+  if (params?.unlockToken) {
+    searchParams.set('unlockToken', params.unlockToken);
+  }
   const query = searchParams.toString();
 
   return useQuery({
-    queryKey: ['hr', 'employees', employeeId, 'media', params],
+    queryKey: ['media', 'employees', employeeId, params],
     queryFn: () =>
       getApiClient().get<HrEmployeeMediaListingDto>(
-        `/hr/employees/${employeeId}/media${query ? `?${query}` : ''}`,
+        `/media/employees/${employeeId}${query ? `?${query}` : ''}`,
       ),
     enabled: canFetch,
+  });
+}
+
+export function useSharedEmployeeMedia(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+
+  return useQuery({
+    queryKey: ['media', 'shared-with-me'],
+    queryFn: () =>
+      getApiClient().get<TenantMediaShareDto[]>('/media/shared-with-me'),
+    enabled: canFetch,
+  });
+}
+
+export function useSharedEmployeeLibraryItems(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+
+  return useQuery({
+    queryKey: ['media', 'employee-shared-with-me'],
+    queryFn: () =>
+      getApiClient().get<HrEmployeeMediaShareDto[]>('/media/employee-shared-with-me'),
+    enabled: canFetch,
+  });
+}
+
+export function useTenantMedia(
+  params?: {
+    page?: number;
+    limit?: number;
+    folderId?: string | null;
+    search?: string;
+    mimeCategory?: string;
+    uploadedFrom?: string;
+    uploadedTo?: string;
+    sortBy?: string;
+    sortOrder?: string;
+    unlockToken?: string;
+  },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.folderId) searchParams.set('folderId', params.folderId);
+  if (params?.search) searchParams.set('search', params.search);
+  if (params?.mimeCategory && params.mimeCategory !== 'all') {
+    searchParams.set('mimeCategory', params.mimeCategory);
+  }
+  if (params?.uploadedFrom) {
+    searchParams.set('uploadedFrom', params.uploadedFrom);
+  }
+  if (params?.uploadedTo) {
+    searchParams.set('uploadedTo', params.uploadedTo);
+  }
+  if (params?.sortBy) {
+    searchParams.set('sortBy', params.sortBy);
+  }
+  if (params?.sortOrder) {
+    searchParams.set('sortOrder', params.sortOrder);
+  }
+  if (params?.unlockToken) {
+    searchParams.set('unlockToken', params.unlockToken);
+  }
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['media', 'storage', params],
+    queryFn: () =>
+      getApiClient().get<HrEmployeeMediaListingDto>(
+        `/media/storage${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useMediaShareTargets(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+
+  return useQuery({
+    queryKey: ['media', 'storage', 'share-targets'],
+    queryFn: () =>
+      getApiClient().get<MediaShareTargetDto[]>('/media/storage/share-targets'),
+    enabled: canFetch,
+  });
+}
+
+function invalidateTenantMedia(queryClient: ReturnType<typeof useQueryClient>) {
+  return queryClient.invalidateQueries({ queryKey: ['media', 'storage'] });
+}
+
+export function useCreateTenantMediaFolder() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (input: { name: string; parentId?: string | null }) =>
+      getApiClient().post<HrEmployeeMediaFolderDto>(
+        '/media/storage/folders',
+        input,
+      ),
+    onSuccess: async () => {
+      await invalidateTenantMedia(queryClient);
+    },
+  });
+}
+
+export function useUploadTenantMediaFiles() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (input: {
+      files: File[];
+      folderId?: string | null;
+      fileNames?: string[];
+    }) => {
+      const formData = new FormData();
+      for (const file of input.files) {
+        formData.append('files', file);
+      }
+      if (input.fileNames?.length) {
+        formData.append('fileNames', JSON.stringify(input.fileNames));
+      }
+      const params = new URLSearchParams();
+      if (input.folderId) {
+        params.set('folderId', input.folderId);
+      }
+      const query = params.toString();
+      return getApiClient().postForm<HrEmployeeMediaFileDto[]>(
+        `/media/storage/files${query ? `?${query}` : ''}`,
+        formData,
+      );
+    },
+    onSuccess: async () => {
+      await invalidateTenantMedia(queryClient);
+    },
+  });
+}
+
+export function useDeleteTenantMediaFolder() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (folderId: string) =>
+      getApiClient().delete<{ message: string }>(
+        `/media/storage/folders/${folderId}`,
+      ),
+    onSuccess: async () => {
+      await invalidateTenantMedia(queryClient);
+    },
+  });
+}
+
+export function useDeleteTenantMediaFile() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (fileId: string) =>
+      getApiClient().delete<{ message: string }>(
+        `/media/storage/files/${fileId}`,
+      ),
+    onSuccess: async () => {
+      await invalidateTenantMedia(queryClient);
+    },
+  });
+}
+
+export function useLockTenantMediaFolder() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (input: { folderId: string; pin: string }) =>
+      getApiClient().post<{ message: string }>(
+        `/media/storage/folders/${input.folderId}/lock`,
+        { pin: input.pin },
+      ),
+    onSuccess: async () => {
+      await invalidateTenantMedia(queryClient);
+    },
+  });
+}
+
+export function useUnlockTenantMediaFolder() {
+  return useMutation({
+    mutationFn: (input: {
+      folderId: string;
+      pin: string;
+      unlockToken?: string;
+    }) => {
+      const query = input.unlockToken
+        ? `?unlockToken=${encodeURIComponent(input.unlockToken)}`
+        : '';
+      return getApiClient().post<MediaUnlockResponseDto>(
+        `/media/storage/folders/${input.folderId}/unlock${query}`,
+        { pin: input.pin },
+      );
+    },
+  });
+}
+
+export function useLockTenantMediaFile() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (input: { fileId: string; pin: string }) =>
+      getApiClient().post<{ message: string }>(
+        `/media/storage/files/${input.fileId}/lock`,
+        { pin: input.pin },
+      ),
+    onSuccess: async () => {
+      await invalidateTenantMedia(queryClient);
+    },
+  });
+}
+
+export function useUnlockTenantMediaFile() {
+  return useMutation({
+    mutationFn: (input: {
+      fileId: string;
+      pin: string;
+      unlockToken?: string;
+    }) => {
+      const query = input.unlockToken
+        ? `?unlockToken=${encodeURIComponent(input.unlockToken)}`
+        : '';
+      return getApiClient().post<MediaUnlockResponseDto>(
+        `/media/storage/files/${input.fileId}/unlock${query}`,
+        { pin: input.pin },
+      );
+    },
+  });
+}
+
+export function useRemoveTenantMediaFolderLock() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (folderId: string) =>
+      getApiClient().delete<{ message: string }>(
+        `/media/storage/folders/${folderId}/lock`,
+      ),
+    onSuccess: async () => {
+      await invalidateTenantMedia(queryClient);
+    },
+  });
+}
+
+export function useRemoveTenantMediaFileLock() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (fileId: string) =>
+      getApiClient().delete<{ message: string }>(
+        `/media/storage/files/${fileId}/lock`,
+      ),
+    onSuccess: async () => {
+      await invalidateTenantMedia(queryClient);
+    },
+  });
+}
+
+export function useCreateTenantMediaShare() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (input: {
+      sharedWithMembershipId?: string;
+      sharedWithEmployeeId?: string;
+      folderId?: string;
+      fileId?: string;
+    }) =>
+      getApiClient().post<TenantMediaShareDto>('/media/storage/shares', input),
+    onSuccess: async () => {
+      await Promise.all([
+        invalidateTenantMedia(queryClient),
+        queryClient.invalidateQueries({ queryKey: ['media', 'shared-with-me'] }),
+      ]);
+    },
+  });
+}
+
+export function useTenantMediaShares(
+  input: { folderId?: string; fileId?: string } | null,
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled && Boolean(input));
+
+  return useQuery({
+    queryKey: ['media', 'storage', 'shares', input],
+    queryFn: () => {
+      const params = new URLSearchParams();
+      if (input?.folderId) {
+        params.set('folderId', input.folderId);
+      }
+      if (input?.fileId) {
+        params.set('fileId', input.fileId);
+      }
+      const query = params.toString();
+      return getApiClient().get<TenantMediaShareDto[]>(
+        `/media/storage/shares${query ? `?${query}` : ''}`,
+      );
+    },
+    enabled: canFetch,
+  });
+}
+
+export function useDeleteTenantMediaShare() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (shareId: string) =>
+      getApiClient().delete<{ message: string }>(`/media/storage/shares/${shareId}`),
+    onSuccess: async () => {
+      await Promise.all([
+        invalidateTenantMedia(queryClient),
+        queryClient.invalidateQueries({ queryKey: ['media', 'storage', 'shares'] }),
+        queryClient.invalidateQueries({ queryKey: ['media', 'shared-with-me'] }),
+      ]);
+    },
+  });
+}
+
+export function useMediaLibraries(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+
+  return useQuery({
+    queryKey: ['media', 'libraries'],
+    queryFn: () =>
+      getApiClient().get<MediaLibraryEmployeeDto[]>('/media/libraries'),
+    enabled: canFetch,
+  });
+}
+
+export function useEmployeeMediaShares(employeeId: string, enabled = true) {
+  const canFetch = useAuthQueryEnabled(Boolean(employeeId) && enabled);
+
+  return useQuery({
+    queryKey: ['media', 'employees', employeeId, 'shares'],
+    queryFn: () =>
+      getApiClient().get<HrEmployeeMediaShareDto[]>(
+        `/media/employees/${employeeId}/shares`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+function invalidateEmployeeMedia(
+  queryClient: ReturnType<typeof useQueryClient>,
+  employeeId: string,
+) {
+  return queryClient.invalidateQueries({
+    queryKey: ['media', 'employees', employeeId],
+  });
+}
+
+export function useCreateEmployeeMediaFolder(employeeId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (input: { name: string; parentId?: string | null }) =>
+      getApiClient().post<HrEmployeeMediaFolderDto>(
+        `/media/employees/${employeeId}/folders`,
+        input,
+      ),
+    onSuccess: async () => {
+      await invalidateEmployeeMedia(queryClient, employeeId);
+    },
+  });
+}
+
+export function useUploadEmployeeMediaFiles(employeeId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (input: { files: File[]; folderId?: string | null }) => {
+      const formData = new FormData();
+      for (const file of input.files) {
+        formData.append('files', file);
+      }
+      const query = input.folderId ? `?folderId=${input.folderId}` : '';
+      return getApiClient().postForm<HrEmployeeMediaFileDto[]>(
+        `/media/employees/${employeeId}/files${query}`,
+        formData,
+      );
+    },
+    onSuccess: async () => {
+      await invalidateEmployeeMedia(queryClient, employeeId);
+    },
+  });
+}
+
+export function useDeleteEmployeeMediaFolder(employeeId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (folderId: string) =>
+      getApiClient().delete<{ message: string }>(
+        `/media/employees/${employeeId}/folders/${folderId}`,
+      ),
+    onSuccess: async () => {
+      await invalidateEmployeeMedia(queryClient, employeeId);
+    },
+  });
+}
+
+export function useDeleteEmployeeMediaFile(employeeId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (fileId: string) =>
+      getApiClient().delete<{ message: string }>(
+        `/media/employees/${employeeId}/files/${fileId}`,
+      ),
+    onSuccess: async () => {
+      await invalidateEmployeeMedia(queryClient, employeeId);
+    },
+  });
+}
+
+export function useLockEmployeeMediaFolder(employeeId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (input: { folderId: string; pin: string }) =>
+      getApiClient().post<{ message: string }>(
+        `/media/employees/${employeeId}/folders/${input.folderId}/lock`,
+        { pin: input.pin },
+      ),
+    onSuccess: async () => {
+      await invalidateEmployeeMedia(queryClient, employeeId);
+    },
+  });
+}
+
+export function useUnlockEmployeeMediaFolder(employeeId: string) {
+  return useMutation({
+    mutationFn: (input: {
+      folderId: string;
+      pin: string;
+      unlockToken?: string;
+    }) => {
+      const query = input.unlockToken
+        ? `?unlockToken=${encodeURIComponent(input.unlockToken)}`
+        : '';
+      return getApiClient().post<MediaUnlockResponseDto>(
+        `/media/employees/${employeeId}/folders/${input.folderId}/unlock${query}`,
+        { pin: input.pin },
+      );
+    },
+  });
+}
+
+export function useLockEmployeeMediaFile(employeeId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (input: { fileId: string; pin: string }) =>
+      getApiClient().post<{ message: string }>(
+        `/media/employees/${employeeId}/files/${input.fileId}/lock`,
+        { pin: input.pin },
+      ),
+    onSuccess: async () => {
+      await invalidateEmployeeMedia(queryClient, employeeId);
+    },
+  });
+}
+
+export function useUnlockEmployeeMediaFile(employeeId: string) {
+  return useMutation({
+    mutationFn: (input: {
+      fileId: string;
+      pin: string;
+      unlockToken?: string;
+    }) => {
+      const query = input.unlockToken
+        ? `?unlockToken=${encodeURIComponent(input.unlockToken)}`
+        : '';
+      return getApiClient().post<MediaUnlockResponseDto>(
+        `/media/employees/${employeeId}/files/${input.fileId}/unlock${query}`,
+        { pin: input.pin },
+      );
+    },
+  });
+}
+
+export function useRemoveEmployeeMediaFolderLock(employeeId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (folderId: string) =>
+      getApiClient().delete<{ message: string }>(
+        `/media/employees/${employeeId}/folders/${folderId}/lock`,
+      ),
+    onSuccess: async () => {
+      await invalidateEmployeeMedia(queryClient, employeeId);
+    },
+  });
+}
+
+export function useRemoveEmployeeMediaFileLock(employeeId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (fileId: string) =>
+      getApiClient().delete<{ message: string }>(
+        `/media/employees/${employeeId}/files/${fileId}/lock`,
+      ),
+    onSuccess: async () => {
+      await invalidateEmployeeMedia(queryClient, employeeId);
+    },
+  });
+}
+
+export function useCreateEmployeeMediaShare(employeeId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (input: {
+      sharedWithEmployeeId: string;
+      folderId?: string | null;
+      fileId?: string | null;
+    }) =>
+      getApiClient().post<HrEmployeeMediaShareDto>(
+        `/media/employees/${employeeId}/shares`,
+        input,
+      ),
+    onSuccess: async () => {
+      await Promise.all([
+        invalidateEmployeeMedia(queryClient, employeeId),
+        queryClient.invalidateQueries({ queryKey: ['media', 'shared-with-me'] }),
+        queryClient.invalidateQueries({
+          queryKey: ['media', 'employee-shared-with-me'],
+        }),
+        queryClient.invalidateQueries({
+          queryKey: ['media', 'employees', employeeId, 'shares'],
+        }),
+      ]);
+    },
+  });
+}
+
+export function useDeleteEmployeeMediaShare(employeeId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (shareId: string) =>
+      getApiClient().delete<{ message: string }>(
+        `/media/employees/${employeeId}/shares/${shareId}`,
+      ),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: ['media', 'employees', employeeId, 'shares'],
+        }),
+        queryClient.invalidateQueries({ queryKey: ['media', 'shared-with-me'] }),
+        queryClient.invalidateQueries({
+          queryKey: ['media', 'employee-shared-with-me'],
+        }),
+      ]);
+    },
   });
 }
 
@@ -2825,6 +5547,45 @@ export function useHrEmployeePayslips(
       ),
     enabled: canFetch,
   });
+}
+
+export async function downloadHrEmployeePayslipPdf(
+  employeeId: string,
+  payslipId: string,
+) {
+  try {
+    const data = await getApiClient().get<{
+      pdf: string;
+      filename: string;
+      contentType: string;
+    }>(`/hr/employees/${employeeId}/payslips/${payslipId}/pdf`);
+    const binary = atob(data.pdf);
+    const bytes = new Uint8Array(binary.length);
+    for (let index = 0; index < binary.length; index += 1) {
+      bytes[index] = binary.charCodeAt(index);
+    }
+    const blob = new Blob([bytes], {
+      type: data.contentType || 'application/pdf',
+    });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = data.filename;
+    anchor.click();
+    URL.revokeObjectURL(url);
+    notifyTransactionSuccess(
+      'Payslip downloaded',
+      'Your payslip PDF has been saved.',
+    );
+  } catch (error) {
+    notifyTransactionError(
+      'Payslip download failed',
+      error instanceof ApiError
+        ? error.message
+        : 'Could not download the payslip PDF. Please try again.',
+    );
+    throw error;
+  }
 }
 
 export function useChangePassword() {
@@ -2929,6 +5690,1658 @@ export function useUploadTenantAsset() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['tenant', 'settings'] });
+    },
+  });
+}
+
+export function useHasProjectsAddon(enabled = true) {
+  const { data: installed, isLoading } = useInstalledAddons(enabled);
+  const hasProjects =
+    installed?.some(
+      (addon) =>
+        addon.addonSlug === ADDON_SLUGS.PROJECTS &&
+        isReadableAddonEntitlement(addon),
+    ) ?? false;
+
+  return { hasProjects, isLoading };
+}
+
+export function useHasPropertiesAddon(enabled = true) {
+  const { data: installed, isLoading } = useInstalledAddons(enabled);
+  const hasProperties =
+    installed?.some(
+      (addon) =>
+        addon.addonSlug === ADDON_SLUGS.PROPERTIES &&
+        isReadableAddonEntitlement(addon),
+    ) ?? false;
+
+  return { hasProperties, isLoading };
+}
+
+export function useHasAgentsAddon(enabled = true) {
+  const { data: installed, isLoading } = useInstalledAddons(enabled);
+  const hasAgents =
+    installed?.some(
+      (addon) =>
+        addon.addonSlug === ADDON_SLUGS.AGENTS &&
+        isReadableAddonEntitlement(addon),
+    ) ?? false;
+
+  return { hasAgents, isLoading };
+}
+
+export function useAgentsOverview(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['agents', 'overview'],
+    queryFn: () =>
+      getApiClient().get<PropertyAgentOverviewDto>('/agents/overview'),
+    enabled: canFetch,
+  });
+}
+
+export function usePropertyAgents(
+  params?: { page?: number; limit?: number; search?: string; status?: string },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.search) searchParams.set('search', params.search);
+  if (params?.status) searchParams.set('status', params.status);
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['agents', 'list', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<PropertyAgentDto>>(
+        `/agents${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function usePropertyAgentsAll(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['agents', 'all'],
+    queryFn: () =>
+      getApiClient().get<PropertyAgentDto[]>('/agents/all'),
+    enabled: canFetch,
+  });
+}
+
+export function usePropertyAgent(id: string | null, enabled = true) {
+  const canFetch = useAuthQueryEnabled(Boolean(id) && enabled);
+  return useQuery({
+    queryKey: ['agents', id],
+    queryFn: () =>
+      getApiClient().get<PropertyAgentDto>(`/agents/${id}`),
+    enabled: canFetch,
+  });
+}
+
+export function usePropertyAgentProfile(id: string | null, enabled = true) {
+  const canFetch = useAuthQueryEnabled(Boolean(id) && enabled);
+  return useQuery({
+    queryKey: ['agents', id, 'profile'],
+    queryFn: () =>
+      getApiClient().get<PropertyAgentProfileDto>(`/agents/${id}/profile`),
+    enabled: canFetch,
+  });
+}
+
+export function useCreatePropertyAgent() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreatePropertyAgentInput) =>
+      getApiClient().post<PropertyAgentDto>('/agents', input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['agents'] });
+    },
+  });
+}
+
+export function useUpdatePropertyAgent() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: UpdatePropertyAgentInput;
+    }) => getApiClient().patch<PropertyAgentDto>(`/agents/${id}`, input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['agents'] });
+    },
+  });
+}
+
+export function useArchivePropertyAgent() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().post<{ success: boolean }>(`/agents/${id}/archive`),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['agents'] });
+    },
+  });
+}
+
+export function usePropertyAgentAssignments(
+  params?: {
+    page?: number;
+    limit?: number;
+    agentId?: string;
+    propertyId?: string;
+    listingId?: string;
+    status?: string;
+  },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.agentId) searchParams.set('agentId', params.agentId);
+  if (params?.propertyId) searchParams.set('propertyId', params.propertyId);
+  if (params?.listingId) searchParams.set('listingId', params.listingId);
+  if (params?.status) searchParams.set('status', params.status);
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['agents', 'assignments', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<PropertyAgentAssignmentDto>>(
+        `/agents/assignments/list${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useCreatePropertyAgentAssignment() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreatePropertyAgentAssignmentInput) =>
+      getApiClient().post<PropertyAgentAssignmentDto>(
+        '/agents/assignments',
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['agents'] });
+    },
+  });
+}
+
+export function useUpdatePropertyAgentAssignment() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: UpdatePropertyAgentAssignmentInput;
+    }) =>
+      getApiClient().patch<PropertyAgentAssignmentDto>(
+        `/agents/assignments/${id}`,
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['agents'] });
+    },
+  });
+}
+
+export function usePropertyAgentCommissions(
+  params?: {
+    page?: number;
+    limit?: number;
+    agentId?: string;
+    status?: string;
+    listingId?: string;
+  },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.agentId) searchParams.set('agentId', params.agentId);
+  if (params?.status) searchParams.set('status', params.status);
+  if (params?.listingId) searchParams.set('listingId', params.listingId);
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['agents', 'commissions', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<PropertyAgentCommissionDto>>(
+        `/agents/commissions/list${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useApprovePropertyAgentCommission() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().post<PropertyAgentCommissionDto>(
+        `/agents/commissions/${id}/approve`,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['agents'] });
+    },
+  });
+}
+
+export function useVoidPropertyAgentCommission() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().post<PropertyAgentCommissionDto>(
+        `/agents/commissions/${id}/void`,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['agents'] });
+    },
+  });
+}
+
+export function useAccrueAgentCommissionFromSale() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { listingId: string; saleAmount?: number }) =>
+      getApiClient().post<{ created: PropertyAgentCommissionDto[]; count: number }>(
+        '/agents/commissions/accrue-sale',
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['agents'] });
+    },
+  });
+}
+
+export function usePropertyAgentPayouts(
+  params?: { page?: number; limit?: number; agentId?: string; status?: string },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.agentId) searchParams.set('agentId', params.agentId);
+  if (params?.status) searchParams.set('status', params.status);
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['agents', 'payouts', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<PropertyAgentPayoutDto>>(
+        `/agents/payouts/list${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useCreatePropertyAgentPayout() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreatePropertyAgentPayoutInput) =>
+      getApiClient().post<PropertyAgentPayoutDto>('/agents/payouts', input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['agents'] });
+    },
+  });
+}
+
+export function useMarkPropertyAgentPayoutPaid() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().post<PropertyAgentPayoutDto>(
+        `/agents/payouts/${id}/mark-paid`,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['agents'] });
+    },
+  });
+}
+
+export function usePropertyAgentVisits(
+  params?: { page?: number; limit?: number; agentId?: string; listingId?: string },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.agentId) searchParams.set('agentId', params.agentId);
+  if (params?.listingId) searchParams.set('listingId', params.listingId);
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['agents', 'visits', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<PropertyAgentVisitDto>>(
+        `/agents/visits/list${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useCreatePropertyAgentVisit() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreatePropertyAgentVisitInput) =>
+      getApiClient().post<PropertyAgentVisitDto>('/agents/visits', input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['agents'] });
+    },
+  });
+}
+
+export function usePropertyAgentTerritories(
+  params?: { page?: number; limit?: number; agentId?: string },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.agentId) searchParams.set('agentId', params.agentId);
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['agents', 'territories', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<PropertyAgentTerritoryDto>>(
+        `/agents/territories/list${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useCreatePropertyAgentTerritory() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreatePropertyAgentTerritoryInput) =>
+      getApiClient().post<PropertyAgentTerritoryDto>(
+        '/agents/territories',
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['agents'] });
+    },
+  });
+}
+
+export function useHasInspectionAddon(enabled = true) {
+  const { data: installed, isLoading } = useInstalledAddons(enabled);
+  const hasInspection =
+    installed?.some(
+      (addon) =>
+        addon.addonSlug === ADDON_SLUGS.INSPECTION &&
+        isReadableAddonEntitlement(addon),
+    ) ?? false;
+
+  return { hasInspection, isLoading };
+}
+
+export function useHasCalendarAddon(enabled = true) {
+  const { data: installed, isLoading } = useInstalledAddons(enabled);
+  const hasCalendar =
+    installed?.some(
+      (addon) =>
+        addon.addonSlug === ADDON_SLUGS.CALENDAR &&
+        isReadableAddonEntitlement(addon),
+    ) ?? false;
+
+  return { hasCalendar, isLoading };
+}
+
+export function useCalendarEntries(
+  params: { from: string; to: string } | null,
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled && Boolean(params));
+  const searchParams = new URLSearchParams();
+  if (params?.from) searchParams.set('from', params.from);
+  if (params?.to) searchParams.set('to', params.to);
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['calendar', 'entries', params],
+    queryFn: () =>
+      getApiClient().get<CalendarEntryDto[]>(
+        `/calendar/entries${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useCreateCalendarEntry() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreateCalendarEntryInput) =>
+      getApiClient().post<CalendarEntryDto>('/calendar/entries', input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['calendar', 'entries'] });
+    },
+  });
+}
+
+export function useUpdateCalendarEntry() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: UpdateCalendarEntryInput;
+    }) =>
+      getApiClient().patch<CalendarEntryDto>(`/calendar/entries/${id}`, input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['calendar', 'entries'] });
+    },
+  });
+}
+
+export function useDeleteCalendarEntry() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().delete<{ message: string }>(`/calendar/entries/${id}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['calendar', 'entries'] });
+    },
+  });
+}
+
+export function useProjectsOverview(
+  params?: { dateFrom?: string; dateTo?: string },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.dateFrom) searchParams.set('dateFrom', params.dateFrom);
+  if (params?.dateTo) searchParams.set('dateTo', params.dateTo);
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['projects', 'overview', params],
+    queryFn: () =>
+      getApiClient().get<ProjectsOverviewDto>(
+        `/projects/overview${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useProjects(
+  params?: {
+    page?: number;
+    limit?: number;
+    search?: string;
+    status?: string;
+    priority?: string;
+    dueDateFrom?: string;
+    dueDateTo?: string;
+    dateFrom?: string;
+    dateTo?: string;
+    mine?: boolean;
+  },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.search) searchParams.set('search', params.search);
+  if (params?.status) searchParams.set('status', params.status);
+  if (params?.priority) searchParams.set('priority', params.priority);
+  if (params?.dueDateFrom) searchParams.set('dueDateFrom', params.dueDateFrom);
+  if (params?.dueDateTo) searchParams.set('dueDateTo', params.dueDateTo);
+  if (params?.dateFrom) searchParams.set('dateFrom', params.dateFrom);
+  if (params?.dateTo) searchParams.set('dateTo', params.dateTo);
+  if (params?.mine) searchParams.set('mine', 'true');
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['projects', 'list', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<ProjectSummaryDto>>(
+        `/projects${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useProject(id: string | null, enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled && Boolean(id));
+  return useQuery({
+    queryKey: ['projects', id],
+    queryFn: () => getApiClient().get<ProjectDetailDto>(`/projects/${id}`),
+    enabled: canFetch,
+  });
+}
+
+export function useCreateProject() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreateProjectInput) =>
+      getApiClient().post<ProjectSummaryDto>('/projects', input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['projects'] });
+    },
+  });
+}
+
+export function useUpdateProject() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, input }: { id: string; input: UpdateProjectInput }) =>
+      getApiClient().patch<ProjectSummaryDto>(`/projects/${id}`, input),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: ['projects'] });
+      queryClient.invalidateQueries({ queryKey: ['projects', id] });
+    },
+  });
+}
+
+export function useDeleteProject() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().delete<{ success: boolean }>(`/projects/${id}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['projects'] });
+    },
+  });
+}
+
+export function useProjectTasks(
+  params?: {
+    page?: number;
+    limit?: number;
+    search?: string;
+    projectId?: string;
+    status?: string;
+    priority?: string;
+    dateFrom?: string;
+    dateTo?: string;
+    mine?: boolean;
+  },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.search) searchParams.set('search', params.search);
+  if (params?.projectId) searchParams.set('projectId', params.projectId);
+  if (params?.status) searchParams.set('status', params.status);
+  if (params?.priority) searchParams.set('priority', params.priority);
+  if (params?.dateFrom) searchParams.set('dateFrom', params.dateFrom);
+  if (params?.dateTo) searchParams.set('dateTo', params.dateTo);
+  if (params?.mine) searchParams.set('mine', 'true');
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['projects', 'tasks', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<ProjectTaskDto>>(
+        `/projects/tasks${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useProjectTaskBoard(
+  params?: { projectId?: string; dateFrom?: string; dateTo?: string; limit?: number },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.projectId) searchParams.set('projectId', params.projectId);
+  if (params?.dateFrom) searchParams.set('dateFrom', params.dateFrom);
+  if (params?.dateTo) searchParams.set('dateTo', params.dateTo);
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['projects', 'board', params],
+    queryFn: () =>
+      getApiClient().get<ProjectBoardColumnDto[]>(
+        `/projects/tasks/board${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useProjectTask(id: string | null, enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled && Boolean(id));
+  return useQuery({
+    queryKey: ['projects', 'tasks', id],
+    queryFn: () => getApiClient().get<ProjectTaskDetailDto>(`/projects/tasks/${id}`),
+    enabled: canFetch,
+  });
+}
+
+export function useCreateProjectTask() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreateProjectTaskInput) =>
+      getApiClient().post<ProjectTaskDto>('/projects/tasks', input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['projects'] });
+    },
+  });
+}
+
+export function useUpdateProjectTask() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, input }: { id: string; input: UpdateProjectTaskInput }) =>
+      getApiClient().patch<ProjectTaskDto>(`/projects/tasks/${id}`, input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['projects'] });
+    },
+  });
+}
+
+export function useUpdateProjectTaskStatus() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      status,
+    }: {
+      id: string;
+      status: UpdateProjectTaskStatusInput['status'];
+    }) =>
+      getApiClient().patch<ProjectTaskDto>(`/projects/tasks/${id}/status`, {
+        status,
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['projects'] });
+    },
+  });
+}
+
+export function useCompleteProjectTask() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().post<ProjectTaskDto>(`/projects/tasks/${id}/complete`),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['projects'] });
+    },
+  });
+}
+
+export function useAddProjectTaskComment() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      taskId,
+      input,
+    }: {
+      taskId: string;
+      input: CreateProjectTaskCommentInput;
+    }) =>
+      getApiClient().post(`/projects/tasks/${taskId}/comments`, input),
+    onSuccess: (_, { taskId }) => {
+      queryClient.invalidateQueries({ queryKey: ['projects', 'tasks', taskId] });
+    },
+  });
+}
+
+export function useProjectMilestones(
+  params?: {
+    page?: number;
+    limit?: number;
+    projectId?: string;
+    status?: string;
+    search?: string;
+    dateFrom?: string;
+    dateTo?: string;
+  },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.projectId) searchParams.set('projectId', params.projectId);
+  if (params?.status) searchParams.set('status', params.status);
+  if (params?.search) searchParams.set('search', params.search);
+  if (params?.dateFrom) searchParams.set('dateFrom', params.dateFrom);
+  if (params?.dateTo) searchParams.set('dateTo', params.dateTo);
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['projects', 'milestones', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<ProjectMilestoneDto>>(
+        `/projects/milestones${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useProjectMilestone(id: string | null, enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled && Boolean(id));
+  return useQuery({
+    queryKey: ['projects', 'milestones', id],
+    queryFn: () =>
+      getApiClient().get<ProjectMilestoneDetailDto>(`/projects/milestones/${id}`),
+    enabled: canFetch,
+  });
+}
+
+export function useProjectMilestonesOverview(
+  params?: { projectId?: string; dateFrom?: string; dateTo?: string },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.projectId) searchParams.set('projectId', params.projectId);
+  if (params?.dateFrom) searchParams.set('dateFrom', params.dateFrom);
+  if (params?.dateTo) searchParams.set('dateTo', params.dateTo);
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['projects', 'milestones', 'overview', params],
+    queryFn: () =>
+      getApiClient().get<ProjectMilestonesOverviewDto>(
+        `/projects/milestones/overview${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useCreateProjectMilestone() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreateProjectMilestoneInput) =>
+      getApiClient().post<ProjectMilestoneDto>('/projects/milestones', input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['projects'] });
+    },
+  });
+}
+
+export function useUpdateProjectMilestone() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: UpdateProjectMilestoneInput;
+    }) =>
+      getApiClient().patch<ProjectMilestoneDto>(`/projects/milestones/${id}`, input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['projects'] });
+    },
+  });
+}
+
+export function useProjectOptions(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['projects', 'options'],
+    queryFn: () =>
+      getApiClient().get<
+        { id: string; name: string; code: string | null; status: string }[]
+      >('/projects/options/projects'),
+    enabled: canFetch,
+  });
+}
+
+export function useProjectEmployeeOptions(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['projects', 'employee-options'],
+    queryFn: () =>
+      getApiClient().get<
+        {
+          id: string;
+          label: string;
+          employeeNumber: string | null;
+          jobTitle: string | null;
+        }[]
+      >('/projects/options/employees'),
+    enabled: canFetch,
+  });
+}
+
+export function useProjectSchedule(projectId: string | null, enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled && Boolean(projectId));
+  return useQuery({
+    queryKey: ['projects', projectId, 'schedule'],
+    queryFn: () =>
+      getApiClient().get<ProjectScheduleDto>(`/projects/${projectId}/schedule`),
+    enabled: canFetch,
+    staleTime: 30_000,
+  });
+}
+
+export function useAddProjectMember() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreateProjectMemberInput) =>
+      getApiClient().post<ProjectMemberDto>('/projects/members', input),
+    onSuccess: (_, input) => {
+      queryClient.invalidateQueries({ queryKey: ['projects'] });
+      queryClient.invalidateQueries({ queryKey: ['projects', input.projectId] });
+    },
+  });
+}
+
+export function useUpdateProjectMember() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: UpdateProjectMemberInput;
+    }) =>
+      getApiClient().patch<ProjectMemberDto>(`/projects/members/${id}`, input),
+    onSuccess: (member) => {
+      queryClient.invalidateQueries({ queryKey: ['projects'] });
+      queryClient.invalidateQueries({
+        queryKey: ['projects', member.projectId],
+      });
+    },
+  });
+}
+
+export function useProjectFinanceSummary(
+  projectId: string | null,
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(Boolean(projectId) && enabled);
+  return useQuery({
+    queryKey: ['projects', 'finance', 'summary', projectId],
+    queryFn: () =>
+      getApiClient().get<ProjectFinanceSummaryDto>(
+        `/projects/${projectId}/finance/summary`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useProjectExpenses(
+  projectId: string | null,
+  params?: { page?: number; limit?: number; status?: string },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(Boolean(projectId) && enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.status) searchParams.set('status', params.status);
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['projects', 'finance', 'expenses', projectId, params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<ProjectExpenseDto>>(
+        `/projects/${projectId}/expenses${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useProjectIncomes(
+  projectId: string | null,
+  params?: { page?: number; limit?: number; status?: string },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(Boolean(projectId) && enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.status) searchParams.set('status', params.status);
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['projects', 'finance', 'incomes', projectId, params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<ProjectIncomeDto>>(
+        `/projects/${projectId}/incomes${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useCreateProjectExpense() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      projectId,
+      ...body
+    }: {
+      projectId: string;
+      description: string;
+      vendorName?: string;
+      amount: number;
+      expenseDate: string;
+      paymentMethod?: 'accrual' | 'cash';
+      expenseAccountId?: string;
+      notes?: string;
+    }) =>
+      getApiClient().post<ProjectExpenseDto>(
+        `/projects/${projectId}/expenses`,
+        body,
+      ),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['projects', 'finance'] });
+      await queryClient.invalidateQueries({ queryKey: ['projects'] });
+    },
+  });
+}
+
+export function useCreateProjectIncome() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      projectId,
+      ...body
+    }: {
+      projectId: string;
+      description: string;
+      payerName?: string;
+      amount: number;
+      incomeDate: string;
+      revenueAccountId?: string;
+      notes?: string;
+    }) =>
+      getApiClient().post<ProjectIncomeDto>(
+        `/projects/${projectId}/incomes`,
+        body,
+      ),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['projects', 'finance'] });
+      await queryClient.invalidateQueries({ queryKey: ['projects'] });
+    },
+  });
+}
+
+export function useUpdateProjectExpense() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: Record<string, unknown>;
+    }) =>
+      getApiClient().patch<ProjectExpenseDto>(`/projects/expenses/${id}`, input),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['projects', 'finance'] });
+    },
+  });
+}
+
+export function useUpdateProjectIncome() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: Record<string, unknown>;
+    }) =>
+      getApiClient().patch<ProjectIncomeDto>(`/projects/incomes/${id}`, input),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['projects', 'finance'] });
+    },
+  });
+}
+
+export function useApproveProjectExpense() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().post<ProjectExpenseDto>(`/projects/expenses/${id}/approve`, {}),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['projects', 'finance'] });
+      await queryClient.invalidateQueries({ queryKey: ['projects'] });
+      await queryClient.invalidateQueries({ queryKey: ['accounting', 'postings'] });
+    },
+  });
+}
+
+export function useReceiveProjectIncome() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().post<ProjectIncomeDto>(`/projects/incomes/${id}/receive`, {}),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['projects', 'finance'] });
+      await queryClient.invalidateQueries({ queryKey: ['accounting', 'postings'] });
+    },
+  });
+}
+
+export function useVoidProjectExpense() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().post<ProjectExpenseDto>(`/projects/expenses/${id}/void`, {}),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['projects', 'finance'] });
+      await queryClient.invalidateQueries({ queryKey: ['projects'] });
+    },
+  });
+}
+
+export function useVoidProjectIncome() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().post<ProjectIncomeDto>(`/projects/incomes/${id}/void`, {}),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['projects', 'finance'] });
+    },
+  });
+}
+
+export function useWorkflowOverview(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['workflow', 'overview'],
+    queryFn: () =>
+      getApiClient().get<WorkflowOverviewDto>('/workflow/overview'),
+    enabled: canFetch,
+  });
+}
+
+export function useWorkflowTypes(includeInactive = false, enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['workflow', 'types', { includeInactive }],
+    queryFn: () =>
+      getApiClient().get<WorkflowTypeDto[]>(
+        `/workflow/types${includeInactive ? '?includeInactive=true' : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useWorkflowType(id: string | null, enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled && Boolean(id));
+  return useQuery({
+    queryKey: ['workflow', 'types', id],
+    queryFn: () => getApiClient().get<WorkflowTypeDto>(`/workflow/types/${id}`),
+    enabled: canFetch,
+  });
+}
+
+export function useCreateWorkflowType() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreateWorkflowTypeInput) =>
+      getApiClient().post<WorkflowTypeDto>('/workflow/types', input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['workflow'] });
+    },
+  });
+}
+
+export function useUpdateWorkflowType() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: UpdateWorkflowTypeInput;
+    }) => getApiClient().patch<WorkflowTypeDto>(`/workflow/types/${id}`, input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['workflow'] });
+    },
+  });
+}
+
+export function useWorkflowRequests(
+  params?: {
+    page?: number;
+    limit?: number;
+    status?: string;
+    workflowTypeId?: string;
+    mine?: boolean;
+    pendingApprovals?: boolean;
+    actionedByMe?: boolean;
+  },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.status) searchParams.set('status', params.status);
+  if (params?.workflowTypeId) {
+    searchParams.set('workflowTypeId', params.workflowTypeId);
+  }
+  if (params?.mine) searchParams.set('mine', 'true');
+  if (params?.pendingApprovals) searchParams.set('pendingApprovals', 'true');
+  if (params?.actionedByMe) searchParams.set('actionedByMe', 'true');
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['workflow', 'requests', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<WorkflowRequestSummaryDto>>(
+        `/workflow/requests${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useWorkflowPendingApprovals(
+  params?: { page?: number; limit?: number },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['workflow', 'pending-approvals', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<WorkflowRequestSummaryDto>>(
+        `/workflow/pending-approvals${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useWorkflowRequest(id: string | null, enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled && Boolean(id));
+  return useQuery({
+    queryKey: ['workflow', 'requests', id],
+    queryFn: () =>
+      getApiClient().get<WorkflowRequestDetailDto>(`/workflow/requests/${id}`),
+    enabled: canFetch,
+  });
+}
+
+export function useCreateWorkflowRequest() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreateWorkflowRequestInput) =>
+      getApiClient().post<WorkflowRequestDetailDto>('/workflow/requests', input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['workflow'] });
+    },
+  });
+}
+
+export function useUpdateWorkflowRequest() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: UpdateWorkflowRequestInput;
+    }) =>
+      getApiClient().patch<WorkflowRequestDetailDto>(
+        `/workflow/requests/${id}`,
+        input,
+      ),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: ['workflow'] });
+      queryClient.invalidateQueries({ queryKey: ['workflow', 'requests', id] });
+    },
+  });
+}
+
+export function useUploadWorkflowAttachments() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ requestId, files }: { requestId: string; files: File[] }) => {
+      const formData = new FormData();
+      for (const file of files) {
+        formData.append('files', file);
+      }
+      return getApiClient().postForm<WorkflowAttachmentDto[]>(
+        `/workflow/requests/${requestId}/attachments`,
+        formData,
+      );
+    },
+    onSuccess: (_, { requestId }) => {
+      queryClient.invalidateQueries({ queryKey: ['workflow'] });
+      queryClient.invalidateQueries({ queryKey: ['workflow', 'requests', requestId] });
+    },
+  });
+}
+
+export function useDeleteWorkflowAttachment() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      requestId,
+      attachmentId,
+    }: {
+      requestId: string;
+      attachmentId: string;
+    }) =>
+      getApiClient().delete<{ message: string }>(
+        `/workflow/requests/${requestId}/attachments/${attachmentId}`,
+      ),
+    onSuccess: (_, { requestId }) => {
+      queryClient.invalidateQueries({ queryKey: ['workflow'] });
+      queryClient.invalidateQueries({ queryKey: ['workflow', 'requests', requestId] });
+    },
+  });
+}
+
+export function useSubmitWorkflowRequest() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: SubmitWorkflowRequestInput;
+    }) =>
+      getApiClient().post<WorkflowRequestDetailDto>(
+        `/workflow/requests/${id}/submit`,
+        input,
+      ),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: ['workflow'] });
+      queryClient.invalidateQueries({ queryKey: ['workflow', 'requests', id] });
+    },
+  });
+}
+
+export function useCancelWorkflowRequest() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: CancelWorkflowRequestInput;
+    }) =>
+      getApiClient().post<WorkflowRequestDetailDto>(
+        `/workflow/requests/${id}/cancel`,
+        input,
+      ),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: ['workflow'] });
+      queryClient.invalidateQueries({ queryKey: ['workflow', 'requests', id] });
+    },
+  });
+}
+
+export function useApproveWorkflowRequest() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: ApproveWorkflowRequestInput;
+    }) =>
+      getApiClient().post<WorkflowRequestDetailDto>(
+        `/workflow/requests/${id}/approve`,
+        input,
+      ),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: ['workflow'] });
+      queryClient.invalidateQueries({ queryKey: ['workflow', 'requests', id] });
+    },
+  });
+}
+
+export function useFinalApproveWorkflowRequest() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: FinalApproveWorkflowRequestInput;
+    }) =>
+      getApiClient().post<WorkflowRequestDetailDto>(
+        `/workflow/requests/${id}/final-approve`,
+        input,
+      ),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: ['workflow'] });
+      queryClient.invalidateQueries({ queryKey: ['workflow', 'requests', id] });
+    },
+  });
+}
+
+export function useRejectWorkflowRequest() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: RejectWorkflowRequestInput;
+    }) =>
+      getApiClient().post<WorkflowRequestDetailDto>(
+        `/workflow/requests/${id}/reject`,
+        input,
+      ),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: ['workflow'] });
+      queryClient.invalidateQueries({ queryKey: ['workflow', 'requests', id] });
+    },
+  });
+}
+
+export function useReturnWorkflowRequest() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: ReturnWorkflowRequestInput;
+    }) =>
+      getApiClient().post<WorkflowRequestDetailDto>(
+        `/workflow/requests/${id}/return`,
+        input,
+      ),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: ['workflow'] });
+      queryClient.invalidateQueries({ queryKey: ['workflow', 'requests', id] });
+    },
+  });
+}
+
+export function useClarificationWorkflowRequest() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: ClarificationWorkflowRequestInput;
+    }) =>
+      getApiClient().post<WorkflowRequestDetailDto>(
+        `/workflow/requests/${id}/clarification`,
+        input,
+      ),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: ['workflow'] });
+      queryClient.invalidateQueries({ queryKey: ['workflow', 'requests', id] });
+    },
+  });
+}
+
+export function useDelegateWorkflowRequest() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: DelegateWorkflowRequestInput;
+    }) =>
+      getApiClient().post<WorkflowRequestDetailDto>(
+        `/workflow/requests/${id}/delegate`,
+        input,
+      ),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: ['workflow'] });
+      queryClient.invalidateQueries({ queryKey: ['workflow', 'requests', id] });
+    },
+  });
+}
+
+export function useReassignWorkflowRequest() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+    }: {
+      id: string;
+      input: ReassignWorkflowRequestInput;
+    }) =>
+      getApiClient().post<WorkflowRequestDetailDto>(
+        `/workflow/requests/${id}/reassign`,
+        input,
+      ),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: ['workflow'] });
+      queryClient.invalidateQueries({ queryKey: ['workflow', 'requests', id] });
+    },
+  });
+}
+
+export function useWorkflowEligibleApprovers(
+  params: {
+    workflowTypeId: string;
+    requestId?: string;
+    search?: string;
+    amount?: number;
+    currency?: string;
+    limit?: number;
+  } | null,
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled && Boolean(params?.workflowTypeId));
+  const searchParams = new URLSearchParams();
+  if (params?.workflowTypeId) {
+    searchParams.set('workflowTypeId', params.workflowTypeId);
+  }
+  if (params?.requestId) searchParams.set('requestId', params.requestId);
+  if (params?.search) searchParams.set('search', params.search);
+  if (params?.amount != null) searchParams.set('amount', String(params.amount));
+  if (params?.currency) searchParams.set('currency', params.currency);
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['workflow', 'eligible-approvers', params],
+    queryFn: () =>
+      getApiClient().get<WorkflowEligibleApproverDto[]>(
+        `/workflow/eligible-approvers?${query}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useWorkflowRequestChain(id: string | null, enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled && Boolean(id));
+  return useQuery({
+    queryKey: ['workflow', 'requests', id, 'chain'],
+    queryFn: () =>
+      getApiClient().get<WorkflowStepDto[]>(`/workflow/requests/${id}/chain`),
+    enabled: canFetch,
+  });
+}
+
+export function useWorkflowRequestAudit(id: string | null, enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled && Boolean(id));
+  return useQuery({
+    queryKey: ['workflow', 'requests', id, 'audit'],
+    queryFn: () =>
+      getApiClient().get<WorkflowActionDto[]>(`/workflow/requests/${id}/audit`),
+    enabled: canFetch,
+  });
+}
+
+export function useAiBriefing(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['ai', 'briefing'],
+    queryFn: () => getApiClient().get<AiDailyBriefingDto>('/ai/briefing'),
+    enabled: canFetch,
+  });
+}
+
+export function useAiConversations(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['ai', 'conversations'],
+    queryFn: () =>
+      getApiClient().get<AiConversationSummaryDto[]>('/ai/conversations'),
+    enabled: canFetch,
+  });
+}
+
+export function useAiConversation(id: string | null, enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled && Boolean(id));
+  return useQuery({
+    queryKey: ['ai', 'conversations', id],
+    queryFn: () =>
+      getApiClient().get<AiConversationDetailDto>(`/ai/conversations/${id}`),
+    enabled: canFetch,
+  });
+}
+
+export function useAiUsage(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['ai', 'usage'],
+    queryFn: () => getApiClient().get<AiUsageSummaryDto>('/ai/usage'),
+    enabled: canFetch,
+  });
+}
+
+export function useAiSettings(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['ai', 'settings'],
+    queryFn: () => getApiClient().get<AiSettingsDto>('/ai/settings'),
+    enabled: canFetch,
+  });
+}
+
+export function useAiAuditLog(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['ai', 'audit'],
+    queryFn: () => getApiClient().get<AiAuditLogDto[]>('/ai/audit'),
+    enabled: canFetch,
+  });
+}
+
+export function useAiChat() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: AiChatInput) =>
+      getApiClient().post<AiChatResponseDto>('/ai/chat', input),
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['ai', 'conversations'] });
+      queryClient.invalidateQueries({ queryKey: ['ai', 'conversations', data.conversationId] });
+      queryClient.invalidateQueries({ queryKey: ['ai', 'usage'] });
+    },
+  });
+}
+
+export function useConfirmAiAction() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      confirmationId,
+      input,
+    }: {
+      confirmationId: string;
+      input: ConfirmAiActionInput;
+    }) =>
+      getApiClient().post<{ executed: boolean; output?: Record<string, unknown> }>(
+        `/ai/actions/${confirmationId}/confirm`,
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['ai'] });
+    },
+  });
+}
+
+export function useUpdateAiSettings() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: UpdateAiSettingsInput) =>
+      getApiClient().patch<AiSettingsDto>('/ai/settings', input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['ai', 'settings'] });
+    },
+  });
+}
+
+export function useDeleteAiConversation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().delete<{ success: boolean }>(`/ai/conversations/${id}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['ai', 'conversations'] });
+    },
+  });
+}
+
+export function useAiKnowledgeDocuments(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['ai', 'knowledge'],
+    queryFn: () =>
+      getApiClient().get<AiKnowledgeDocumentDto[]>('/ai/knowledge/documents'),
+    enabled: canFetch,
+  });
+}
+
+export function useUploadAiKnowledgeDocument() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { file: File; title?: string; category?: string }) => {
+      const form = new FormData();
+      form.append('file', input.file);
+      if (input.title) form.append('title', input.title);
+      if (input.category) form.append('category', input.category);
+      return getApiClient().postForm<AiKnowledgeDocumentDto>(
+        '/ai/knowledge/documents',
+        form,
+      );
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['ai', 'knowledge'] });
+    },
+  });
+}
+
+export function useDeleteAiKnowledgeDocument() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().delete<{ success: boolean }>(`/ai/knowledge/documents/${id}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['ai', 'knowledge'] });
     },
   });
 }

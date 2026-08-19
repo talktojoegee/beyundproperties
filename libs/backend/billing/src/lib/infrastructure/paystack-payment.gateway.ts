@@ -70,16 +70,20 @@ export class PaystackPaymentGateway implements IPaymentGateway {
         email: input.email,
         amount: amountInMinor,
         currency: input.currency.toUpperCase(),
-        callback_url: input.successUrl,
         metadata: {
           tenantId: input.tenantId,
           addonSlug: input.addonSlug,
-          cancel_action: input.cancelUrl,
+          termMonths: String(input.termMonths ?? 1),
           custom_fields: [
             {
               display_name: 'Addon',
               variable_name: 'addon_slug',
               value: input.addonSlug,
+            },
+            {
+              display_name: 'Billing period',
+              variable_name: 'term_months',
+              value: String(input.termMonths ?? 1),
             },
           ],
         },
@@ -91,6 +95,35 @@ export class PaystackPaymentGateway implements IPaymentGateway {
       sessionId: response.reference,
       url: response.authorization_url,
       reference: response.reference,
+      accessCode: response.access_code,
+    };
+  }
+
+  async verifyTransaction(reference: string): Promise<ParsedWebhookEvent | null> {
+    const response = await this.request<{
+      status: string;
+      reference: string;
+      metadata?: Record<string, string>;
+      customer?: { customer_code?: string };
+      paid_at?: string;
+    }>(`/transaction/verify/${encodeURIComponent(reference)}`, {
+      method: 'GET',
+    });
+
+    if (response.status !== 'success') {
+      return null;
+    }
+
+    const metadata = response.metadata ?? {};
+    return {
+      provider: BillingProvider.Paystack,
+      type: 'charge.success',
+      tenantId: metadata['tenantId'],
+      addonSlug: metadata['addonSlug'],
+      reference: response.reference,
+      customerId: response.customer?.customer_code,
+      status: SubscriptionStatus.Active,
+      termMonths: Number(metadata['termMonths']),
     };
   }
 
@@ -181,6 +214,7 @@ export class PaystackPaymentGateway implements IPaymentGateway {
           subscriptionId: event.data.subscription_code,
           customerId: event.data.customer?.customer_code,
           status: SubscriptionStatus.Active,
+          termMonths: Number(metadata['termMonths']),
         };
       case 'subscription.create':
         return {

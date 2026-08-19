@@ -8,6 +8,8 @@ export const SYSTEM_ROLES = {
   ACCOUNTANT: 'accountant',
   PROPERTY_MANAGER: 'property-manager',
   EMPLOYEE: 'employee',
+  PLATFORM_ADMIN: 'platform-admin',
+  PLATFORM_OPERATOR: 'platform-operator',
 } as const;
 
 export type SystemRoleSlug = (typeof SYSTEM_ROLES)[keyof typeof SYSTEM_ROLES];
@@ -41,6 +43,20 @@ export const PERMISSIONS = {
   BILLING_READ: 'billing:read',
   BILLING_CHECKOUT: 'billing:checkout',
   BILLING_MANAGE: 'billing:manage',
+
+  PLATFORM_MODEL_SETTINGS_READ: 'platform:model-settings:read',
+  PLATFORM_MODEL_SETTINGS_WRITE: 'platform:model-settings:write',
+  PLATFORM_MODEL_REGISTRY_READ: 'platform:model-registry:read',
+  PLATFORM_MODEL_REGISTRY_WRITE: 'platform:model-registry:write',
+  PLATFORM_ADDON_CATALOG_READ: 'platform:addon-catalog:read',
+  PLATFORM_ADDON_CATALOG_WRITE: 'platform:addon-catalog:write',
+  PLATFORM_TENANTS_READ: 'platform:tenants:read',
+  PLATFORM_TENANTS_WRITE: 'platform:tenants:write',
+  PLATFORM_ADMINS_READ: 'platform:admins:read',
+  PLATFORM_ADMINS_WRITE: 'platform:admins:write',
+  PLATFORM_REPORTS_READ: 'platform:reports:read',
+  PLATFORM_EMAILS_READ: 'platform:emails:read',
+  PLATFORM_EMAILS_WRITE: 'platform:emails:write',
 } as const;
 
 export type PermissionSlug = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];

@@ -29,6 +29,6 @@ import { JwtAuthGuard } from './presentation/guards/jwt-auth.guard';
     authRepositoryProvider,
     tokenRepositoryProvider,
   ],
-  exports: [AuthService, JwtAuthGuard, TokenService, EmailService],
+  exports: [AuthService, JwtAuthGuard, TokenService, EmailService, PasswordService],
 })
 export class AuthModule {}

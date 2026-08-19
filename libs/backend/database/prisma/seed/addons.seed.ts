@@ -1,4 +1,8 @@
-import { ADDON_SLUGS, getAddonMarketing } from '@saas/constants';
+import {
+  ADDON_SLUGS,
+  ADDON_TRIAL_DAYS,
+  getAddonMarketing,
+} from '@saas/constants';
 import { Prisma } from '../../src/generated/prisma/client';
 
 export interface AddonCatalogSeed {
@@ -12,6 +16,14 @@ export interface AddonCatalogSeed {
 }
 
 export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
+  {
+    slug: ADDON_SLUGS.PROPERTIES,
+    name: 'Properties',
+    version: '1.0.0',
+    description:
+      'Portfolio management for buildings, units, owners, and property settings',
+    price: 39,
+  },
   {
     slug: ADDON_SLUGS.CRM,
     name: 'CRM',
@@ -37,6 +49,14 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     isCore: true,
   },
   {
+    slug: ADDON_SLUGS.WORKFLOW,
+    name: 'Workflow & Approvals',
+    version: '1.0.0',
+    description:
+      'Configurable multi-step approval workflows with audit trails and authorization limits',
+    price: 29,
+  },
+  {
     slug: ADDON_SLUGS.PAYROLL,
     name: 'Payroll',
     version: '1.0.0',
@@ -55,9 +75,8 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     slug: ADDON_SLUGS.MEDIA,
     name: 'Media',
     version: '1.0.0',
-    description: 'Employee documents, resumes, and profile media',
+    description: 'Central file storage, folders, uploads, and sharing',
     price: 15,
-    dependencies: [ADDON_SLUGS.HR],
   },
   {
     slug: ADDON_SLUGS.INSPECTION,
@@ -65,6 +84,7 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     version: '1.0.0',
     description: 'Property inspection workflows and reports',
     price: 25,
+    dependencies: [ADDON_SLUGS.PROPERTIES],
   },
   {
     slug: ADDON_SLUGS.AGENTS,
@@ -72,6 +92,7 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     version: '1.0.0',
     description: 'Field agent management and assignments',
     price: 35,
+    dependencies: [ADDON_SLUGS.PROPERTIES],
   },
   {
     slug: ADDON_SLUGS.RENT_COLLECTION,
@@ -110,6 +131,13 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     price: 15,
   },
   {
+    slug: ADDON_SLUGS.PROJECTS,
+    name: 'Projects',
+    version: '1.0.0',
+    description: 'Project planning, milestones, tasks, and team collaboration',
+    price: 29,
+  },
+  {
     slug: ADDON_SLUGS.CHAT,
     name: 'Chat',
     version: '1.0.0',
@@ -129,7 +157,6 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     version: '1.0.0',
     description: 'AI-powered insights and automation',
     price: 59,
-    dependencies: [ADDON_SLUGS.REPORTS],
   },
 ];
 
@@ -140,6 +167,14 @@ export async function seedAddonCatalog(
 
   for (const seed of ADDON_CATALOG_SEEDS) {
     const marketing = getAddonMarketing(seed.slug);
+    const existing = await tx.addon.findUnique({ where: { slug: seed.slug } });
+    const existingMetadata =
+      existing?.metadata &&
+      typeof existing.metadata === 'object' &&
+      !Array.isArray(existing.metadata)
+        ? (existing.metadata as Record<string, unknown>)
+        : {};
+
     const addon = await tx.addon.upsert({
       where: { slug: seed.slug },
       create: {
@@ -152,6 +187,12 @@ export async function seedAddonCatalog(
         metadata: {
           longDescription: marketing.longDescription,
           businessBenefits: marketing.businessBenefits,
+          billing: {
+            interval: 'month',
+            trialDays: seed.isCore ? 0 : ADDON_TRIAL_DAYS,
+            annualDiscountType: 'rate',
+            annualDiscount: 0,
+          },
         },
       },
       update: {
@@ -161,8 +202,15 @@ export async function seedAddonCatalog(
         price: seed.price,
         isCore: seed.isCore ?? false,
         metadata: {
+          ...existingMetadata,
           longDescription: marketing.longDescription,
           businessBenefits: marketing.businessBenefits,
+          billing: existingMetadata['billing'] ?? {
+            interval: 'month',
+            trialDays: seed.isCore ? 0 : ADDON_TRIAL_DAYS,
+            annualDiscountType: 'rate',
+            annualDiscount: 0,
+          },
         },
       },
     });

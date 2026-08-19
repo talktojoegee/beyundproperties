@@ -3,6 +3,8 @@ import { Pool } from 'pg';
 import { PrismaClient } from '../../src/generated/prisma/client';
 import { seedPermissionsAndRoles } from './rbac.seed';
 import { seedAddonCatalog } from './addons.seed';
+import { seedPlatformAdminUser } from './platform-admin.seed';
+import { seedEmailTemplates } from './email-templates.seed';
 
 async function main() {
   const connectionString = process.env['DATABASE_URL'];
@@ -16,9 +18,13 @@ async function main() {
   await prisma.$transaction(async (tx) => {
     await seedPermissionsAndRoles(tx);
     await seedAddonCatalog(tx);
+    await seedPlatformAdminUser(tx);
+    await seedEmailTemplates(tx);
   });
 
-  console.log('Seeded permissions, system roles, and addon catalog.');
+  console.log(
+    'Seeded permissions, system roles, addon catalog, platform admin, and email templates.',
+  );
   await prisma.$disconnect();
   await pool.end();
 }

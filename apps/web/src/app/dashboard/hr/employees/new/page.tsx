@@ -46,7 +46,12 @@ export default function NewHrEmployeePage() {
     formState: { errors, isSubmitting },
   } = useForm<CreateHrEmployeeInput>({
     resolver: zodResolver(createHrEmployeeSchema),
-    defaultValues: { status: 'active', salaryCurrency: 'NGN' },
+    defaultValues: {
+      status: 'active',
+      salaryCurrency: 'NGN',
+      nhfEnabled: true,
+      nhisEnabled: false,
+    },
   });
 
   async function onSubmit(values: CreateHrEmployeeInput) {

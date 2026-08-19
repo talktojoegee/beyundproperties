@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System Health — SaaS Properties Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script src="assets/admin-theme.js"></script>
+    <link rel="stylesheet" href="assets/admin.css" />
+  </head>
+  <body data-page="system-health">
+    <div class="layout">
+      <aside class="sidebar" id="admin-sidebar"></aside>
+      <main class="main" id="page-root"></main>
+    </div>
+    <script src="assets/admin.js"></script>
+    <script>
+      Admin.mountPage(
+        Admin.topbar('System Health', 'Service uptime, dependency checks, and SLA tracking.', Admin.defaultActions()) +
+        `<div class="grid grid-kpi mb-3">
+          <div class="card kpi green"><div class="kpi-label">Platform uptime (30d)</div><div class="kpi-value">99.98%</div><div class="kpi-trend up">SLA 99.9%</div></div>
+          <div class="card kpi blue"><div class="kpi-label">Healthy services</div><div class="kpi-value">6 / 7</div><div class="kpi-trend neutral">Stripe not configured</div></div>
+          <div class="card kpi cyan"><div class="kpi-label">Mean response time</div><div class="kpi-value">62ms</div><div class="kpi-trend up">Improved 8%</div></div>
+          <div class="card kpi violet"><div class="kpi-label">Open incidents</div><div class="kpi-value">1</div><div class="kpi-trend down"><a href="incidents.html" style="color:inherit">Media latency</a></div></div>
+        </div>
+        <div class="grid grid-2">
+          <div class="card"><div class="card-header"><h3>Service status</h3><span class="status healthy"><span class="dot"></span> 6 operational</span></div><div class="card-body"><div class="service-list" id="service-list"></div></div></div>
+          <div class="card"><div class="card-header"><h3>Dependency map</h3><span class="meta">Critical path</span></div><div class="card-body split-list">
+            <div class="split-item"><div><h4>Web → API</h4><p>Next.js to NestJS REST</p></div><span class="status healthy"><span class="dot"></span> OK</span></div>
+            <div class="split-item"><div><h4>API → PostgreSQL</h4><p>Prisma + connection pool</p></div><span class="status healthy"><span class="dot"></span> OK</span></div>
+            <div class="split-item"><div><h4>API → Redis</h4><p>Sessions &amp; cache</p></div><span class="status healthy"><span class="dot"></span> OK</span></div>
+            <div class="split-item"><div><h4>Billing → Paystack</h4><p>Webhooks &amp; checkout</p></div><span class="status healthy"><span class="dot"></span> OK</span></div>
+            <div class="split-item"><div><h4>Billing → Stripe</h4><p>Alternate provider</p></div><span class="status degraded"><span class="dot"></span> Config</span></div>
+          </div></div>
+        </div>
+        <div class="section-title">Uptime history</div>
+        <div class="card"><div class="card-body"><div class="chart-wrap" id="uptime-chart"></div></div></div>`);
+      Admin.renderServices('service-list');
+      Admin.renderChart('uptime-chart', [100, 100, 99.9, 100, 100, 99.8, 100], ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']);
+    </script>
+  </body>
+</html>

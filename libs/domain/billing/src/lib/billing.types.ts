@@ -31,6 +31,7 @@ export interface CheckoutSessionInput {
   cancelUrl: string;
   stripePriceId?: string;
   paystackPlanCode?: string;
+  termMonths?: number;
 }
 
 export interface CheckoutSessionResult {
@@ -38,6 +39,13 @@ export interface CheckoutSessionResult {
   sessionId: string;
   url: string;
   reference?: string;
+  /** Paystack inline popup — from /transaction/initialize */
+  accessCode?: string;
+  /** Paystack public key for inline popup */
+  publicKey?: string;
+  email?: string;
+  amount?: number;
+  currency?: string;
 }
 
 export interface CreateSubscriptionInput {
@@ -67,6 +75,7 @@ export interface ParsedWebhookEvent {
   reference?: string;
   status?: SubscriptionStatus;
   currentPeriodEnd?: Date;
+  termMonths?: number;
 }
 
 export interface AddonSubscriptionSummary {

@@ -7,6 +7,7 @@ import { API_PREFIX } from '@saas/constants';
 import { PrismaService } from '@saas/database';
 import { listHrEmployeeMediaSchema } from '@saas/validation';
 import { z } from 'zod';
+import { buildPayslipPdf } from './hr-payslip-pdf.builder';
 
 @Injectable()
 export class HrEmployeeProfileDataService {
@@ -256,6 +257,14 @@ export class HrEmployeeProfileDataService {
         payDate: row.payDate.toISOString().slice(0, 10),
         grossAmount: Number(row.grossAmount),
         netAmount: Number(row.netAmount),
+        payeAmount: Number(row.payeAmount ?? 0),
+        pensionEmployee: Number(row.pensionEmployee ?? 0),
+        pensionEmployer: Number(row.pensionEmployer ?? 0),
+        nhfAmount: Number(row.nhfAmount ?? 0),
+        nhisAmount: Number(row.nhisAmount ?? 0),
+        rentRelief: Number(row.rentRelief ?? 0),
+        taxableIncome: Number(row.taxableIncome ?? 0),
+        breakdown: row.breakdown,
         currency: row.currency,
         status: row.status,
         reference: row.reference,
@@ -267,6 +276,89 @@ export class HrEmployeeProfileDataService {
         total,
         totalPages: Math.ceil(total / query.limit) || 1,
       },
+    };
+  }
+
+  async getPayslipPdf(
+    tenantId: string,
+    employeeId: string,
+    payslipId: string,
+    viewerUserId: string,
+    canManageHr: boolean,
+  ) {
+    await this.assertEmployeeAccess(
+      tenantId,
+      employeeId,
+      viewerUserId,
+      canManageHr,
+    );
+
+    const [payslip, tenant] = await Promise.all([
+      this.prisma.hrPayslip.findFirst({
+        where: { id: payslipId, tenantId, employeeId },
+        include: {
+          employee: {
+            select: {
+              firstName: true,
+              lastName: true,
+              employeeNumber: true,
+              jobTitle: true,
+              bankName: true,
+              accountName: true,
+              accountNumber: true,
+              department: { select: { name: true } },
+            },
+          },
+        },
+      }),
+      this.prisma.tenant.findFirst({
+        where: { id: tenantId, deletedAt: null },
+        select: { name: true },
+      }),
+    ]);
+
+    if (!payslip) {
+      throw new NotFoundException('Payslip not found');
+    }
+
+    const employeeName =
+      `${payslip.employee.firstName} ${payslip.employee.lastName}`.trim();
+    const payDateLabel = payslip.payDate.toISOString().slice(0, 10);
+    const buffer = await buildPayslipPdf({
+      tenantName: tenant?.name ?? 'Payslip',
+      employeeName,
+      employeeNumber: payslip.employee.employeeNumber,
+      departmentName: payslip.employee.department?.name ?? null,
+      jobTitle: payslip.employee.jobTitle,
+      periodStart: payslip.periodStart,
+      periodEnd: payslip.periodEnd,
+      payDate: payslip.payDate,
+      status: payslip.status,
+      reference: payslip.reference,
+      currency: payslip.currency,
+      grossAmount: Number(payslip.grossAmount),
+      netAmount: Number(payslip.netAmount),
+      taxableIncome: Number(payslip.taxableIncome ?? 0),
+      payeAmount: Number(payslip.payeAmount ?? 0),
+      pensionEmployee: Number(payslip.pensionEmployee ?? 0),
+      pensionEmployer: Number(payslip.pensionEmployer ?? 0),
+      nhfAmount: Number(payslip.nhfAmount ?? 0),
+      nhisAmount: Number(payslip.nhisAmount ?? 0),
+      rentRelief: Number(payslip.rentRelief ?? 0),
+      bankName: payslip.employee.bankName,
+      accountName: payslip.employee.accountName,
+      accountNumber: payslip.employee.accountNumber,
+    });
+
+    const slug = employeeName
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+
+    return {
+      pdf: buffer.toString('base64'),
+      filename: `payslip-${slug || 'employee'}-${payDateLabel}.pdf`,
+      contentType: 'application/pdf',
     };
   }
 

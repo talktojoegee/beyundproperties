@@ -94,38 +94,48 @@ export class CrmLeadService {
     };
   }
 
-  async listByStage(tenantId: string) {
+  async listByStage(tenantId: string, query?: { limit?: number }) {
     await this.pipelineStages.ensureDefaults(tenantId);
+    const columnLimit = query?.limit ?? 20;
 
     const stages = await this.prisma.crmPipelineStage.findMany({
       where: { tenantId },
       orderBy: [{ sortOrder: 'asc' }],
     });
 
-    const leads = await this.prisma.crmLead.findMany({
-      where: { tenantId, deletedAt: null },
-      orderBy: [{ updatedAt: 'desc' }],
-      include: {
-        contact: true,
-        pipelineStage: true,
-        property: true,
-      },
-    });
+    return Promise.all(
+      stages.map(async (stage) => {
+        const where = { tenantId, deletedAt: null, pipelineStageId: stage.id };
+        const [total, leads] = await Promise.all([
+          this.prisma.crmLead.count({ where }),
+          this.prisma.crmLead.findMany({
+            where,
+            orderBy: [{ updatedAt: 'desc' }],
+            take: columnLimit,
+            include: {
+              contact: true,
+              pipelineStage: true,
+              property: true,
+            },
+          }),
+        ]);
 
-    return stages.map((stage) => ({
-      stage: {
-        id: stage.id,
-        slug: stage.slug,
-        label: stage.label,
-        color: stage.color,
-        sortOrder: stage.sortOrder,
-        isWon: stage.isWon,
-        isLost: stage.isLost,
-      },
-      leads: leads
-        .filter((lead) => lead.pipelineStageId === stage.id)
-        .map((lead) => this.toDto(lead)),
-    }));
+        return {
+          stage: {
+            id: stage.id,
+            slug: stage.slug,
+            label: stage.label,
+            color: stage.color,
+            sortOrder: stage.sortOrder,
+            isWon: stage.isWon,
+            isLost: stage.isLost,
+          },
+          leads: leads.map((lead) => this.toDto(lead)),
+          total,
+          hasMore: total > leads.length,
+        };
+      }),
+    );
   }
 
   async getById(tenantId: string, id: string) {

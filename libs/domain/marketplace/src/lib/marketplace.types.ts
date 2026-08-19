@@ -13,6 +13,10 @@ export interface AddonCatalogItem {
   isCore: boolean;
   dependencies: string[];
   relatedAddons: string[];
+  billingInterval: 'month' | 'year';
+  trialDays: number;
+  annualDiscountType: 'rate' | 'fixed';
+  annualDiscount: number;
 }
 
 export interface TenantAddonSummary {
@@ -23,6 +27,7 @@ export interface TenantAddonSummary {
   config: Record<string, unknown>;
   trialEndsAt: string | null;
   graceEndsAt: string | null;
+  currentPeriodEnd?: string | null;
   installedAt: string;
   activatedAt: string | null;
 }

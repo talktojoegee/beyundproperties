@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma, PrismaService } from '@saas/database';
 import {
   BuildingSummary,
@@ -10,12 +10,15 @@ import {
   UnitSummary,
 } from '@saas/domain-property';
 import {
+  BulkImportPropertyRowInput,
   CreateBuildingInput,
   CreateOwnerInput,
   CreatePropertyInput,
   CreateUnitInput,
   LinkPropertyOwnerInput,
   UpdatePropertyInput,
+  UpdateOwnerInput,
+  bulkImportPropertyRowSchema,
 } from '@saas/validation';
 import {
   PropertyImageService,
@@ -39,7 +42,10 @@ export class PropertyService {
       search?: string;
       status?: string;
       type?: string;
+      kind?: string;
+      category?: string;
       city?: string;
+      estateId?: string;
     },
   ): Promise<PaginatedResult<PropertySummary>> {
     const where: Prisma.PropertyWhereInput = {
@@ -47,6 +53,9 @@ export class PropertyService {
       deletedAt: null,
       ...(query.status ? { status: query.status as never } : {}),
       ...(query.type ? { type: query.type as never } : {}),
+      ...(query.kind ? { kind: query.kind } : {}),
+      ...(query.category ? { category: query.category } : {}),
+      ...(query.estateId ? { estateId: query.estateId } : {}),
       ...(query.city
         ? { city: { equals: query.city, mode: 'insensitive' } }
         : {}),
@@ -72,6 +81,7 @@ export class PropertyService {
         take: query.limit,
         orderBy: { createdAt: 'desc' },
         include: {
+          estate: { select: { name: true } },
           _count: { select: { buildings: true } },
           buildings: {
             where: { deletedAt: null },
@@ -92,6 +102,36 @@ export class PropertyService {
     };
   }
 
+  async getStatusStats(tenantId: string) {
+    await this.statusOptions.ensureDefaults(tenantId);
+
+    const [total, counts, statuses] = await Promise.all([
+      this.prisma.property.count({
+        where: { tenantId, deletedAt: null },
+      }),
+      this.prisma.property.groupBy({
+        by: ['status'],
+        where: { tenantId, deletedAt: null },
+        _count: { status: true },
+      }),
+      this.statusOptions.listAll(tenantId),
+    ]);
+
+    const countMap = new Map(
+      counts.map((row) => [row.status, row._count.status]),
+    );
+
+    return {
+      total,
+      byStatus: statuses.map((status) => ({
+        slug: status.slug,
+        label: status.label,
+        color: status.color,
+        count: countMap.get(status.slug) ?? 0,
+      })),
+    };
+  }
+
   async getNextPropertyCode(
     tenantId: string,
   ): Promise<{ propertyCode: string }> {
@@ -103,13 +143,14 @@ export class PropertyService {
     const property = await this.prisma.property.findFirst({
       where: { id, tenantId, deletedAt: null },
       include: {
+        estate: { select: { name: true } },
         buildings: {
           where: { deletedAt: null },
           include: { _count: { select: { units: true } } },
           orderBy: { name: 'asc' },
         },
         owners: {
-          include: { owner: true },
+          include: { owner: { include: { contact: true } } },
         },
         images: {
           orderBy: [{ isPrimary: 'desc' }, { sortOrder: 'asc' }],
@@ -133,9 +174,16 @@ export class PropertyService {
     );
     const slug = await this.generateUniqueSlug(tenantId, input.name);
 
+    if (input.estateId) {
+      await this.requireEstate(tenantId, input.estateId);
+    }
+
     const property = await this.prisma.property.create({
       data: {
         tenantId,
+        estateId: input.estateId ?? null,
+        kind: input.kind ?? null,
+        category: input.category ?? null,
         propertyCode,
         slug,
         name: input.name,
@@ -164,8 +212,42 @@ export class PropertyService {
     return this.getById(tenantId, property.id);
   }
 
+  async bulkImport(tenantId: string, rows: BulkImportPropertyRowInput[]) {
+    const failed: Array<{ index: number; errors: string[] }> = [];
+    let created = 0;
+
+    for (let index = 0; index < rows.length; index += 1) {
+      const parsed = bulkImportPropertyRowSchema.safeParse(rows[index]);
+      if (!parsed.success) {
+        failed.push({
+          index,
+          errors: parsed.error.issues.map((issue) => issue.message),
+        });
+        continue;
+      }
+
+      try {
+        await this.create(tenantId, parsed.data);
+        created += 1;
+      } catch (error) {
+        failed.push({
+          index,
+          errors: [
+            error instanceof Error ? error.message : 'Failed to create property',
+          ],
+        });
+      }
+    }
+
+    return { created, failed };
+  }
+
   async update(tenantId: string, id: string, input: UpdatePropertyInput) {
     const existing = await this.requireProperty(tenantId, id);
+
+    if (input.estateId) {
+      await this.requireEstate(tenantId, input.estateId);
+    }
 
     const status =
       input.status !== undefined
@@ -207,6 +289,11 @@ export class PropertyService {
         amenities: input.amenities as Prisma.InputJsonValue | undefined,
         status,
         metadata: input.metadata as Prisma.InputJsonValue | undefined,
+        estateId:
+          input.estateId === undefined ? undefined : (input.estateId ?? null),
+        kind: input.kind === undefined ? undefined : (input.kind ?? null),
+        category:
+          input.category === undefined ? undefined : (input.category ?? null),
       },
     });
 
@@ -363,17 +450,30 @@ export class PropertyService {
 
   async listOwners(
     tenantId: string,
-    query: { page: number; limit: number; search?: string },
+    query: {
+      page: number;
+      limit: number;
+      search?: string;
+      withPropertiesOnly?: boolean;
+    },
   ): Promise<PaginatedResult<OwnerSummary>> {
+    const withPropertiesOnly = query.withPropertiesOnly !== false;
+
     const where: Prisma.OwnerWhereInput = {
       tenantId,
       deletedAt: null,
+      ...(withPropertiesOnly ? { properties: { some: {} } } : {}),
       ...(query.search
         ? {
             OR: [
               { firstName: { contains: query.search, mode: 'insensitive' } },
               { lastName: { contains: query.search, mode: 'insensitive' } },
               { email: { contains: query.search, mode: 'insensitive' } },
+              {
+                contact: {
+                  company: { contains: query.search, mode: 'insensitive' },
+                },
+              },
             ],
           }
         : {}),
@@ -386,17 +486,15 @@ export class PropertyService {
         skip: (query.page - 1) * query.limit,
         take: query.limit,
         orderBy: { lastName: 'asc' },
+        include: {
+          contact: true,
+          _count: { select: { properties: true } },
+        },
       }),
     ]);
 
     return {
-      data: rows.map((owner) => ({
-        id: owner.id,
-        firstName: owner.firstName,
-        lastName: owner.lastName,
-        email: owner.email,
-        phone: owner.phone,
-      })),
+      data: rows.map((owner) => this.toOwnerSummary(owner)),
       meta: {
         page: query.page,
         limit: query.limit,
@@ -407,24 +505,155 @@ export class PropertyService {
   }
 
   async createOwner(tenantId: string, input: CreateOwnerInput) {
-    const owner = await this.prisma.owner.create({
+    const contact = await this.prisma.crmContact.create({
       data: {
         tenantId,
-        firstName: input.firstName,
-        lastName: input.lastName,
-        email: input.email,
-        phone: input.phone,
-        address: input.address as Prisma.InputJsonValue | undefined,
+        firstName: input.firstName.trim(),
+        lastName: input.lastName.trim(),
+        email: input.email?.trim() || null,
+        phone: input.phone?.trim() || null,
+        company: input.company?.trim() || null,
+        type: input.type ?? 'client',
+        notes: input.notes?.trim() || null,
       },
     });
 
+    const owner = await this.prisma.owner.create({
+      data: {
+        tenantId,
+        contactId: contact.id,
+        firstName: contact.firstName,
+        lastName: contact.lastName,
+        email: contact.email,
+        phone: contact.phone,
+        address: input.address as Prisma.InputJsonValue | undefined,
+      },
+      include: {
+        contact: true,
+        _count: { select: { properties: true } },
+      },
+    });
+
+    return this.toOwnerSummary(owner);
+  }
+
+  async getOwner(tenantId: string, id: string) {
+    const owner = await this.prisma.owner.findFirst({
+      where: { id, tenantId, deletedAt: null },
+      include: {
+        contact: true,
+        properties: {
+          include: {
+            property: {
+              select: {
+                id: true,
+                name: true,
+                propertyCode: true,
+              },
+            },
+          },
+        },
+        _count: { select: { properties: true } },
+      },
+    });
+
+    if (!owner) {
+      throw new NotFoundException('Owner not found');
+    }
+
     return {
-      id: owner.id,
-      firstName: owner.firstName,
-      lastName: owner.lastName,
-      email: owner.email,
-      phone: owner.phone,
+      ...this.toOwnerSummary(owner),
+      address: owner.address as Record<string, unknown> | null,
+      properties: owner.properties.map((row) => ({
+        propertyId: row.property.id,
+        propertyName: row.property.name,
+        propertyCode: row.property.propertyCode,
+        ownershipPct: row.ownershipPct.toString(),
+        allocatedAt: row.allocatedAt.toISOString(),
+      })),
+      createdAt: owner.createdAt.toISOString(),
+      updatedAt: owner.updatedAt.toISOString(),
     };
+  }
+
+  async updateOwner(tenantId: string, id: string, input: UpdateOwnerInput) {
+    const existing = await this.requireOwner(tenantId, id);
+
+    const firstName =
+      input.firstName !== undefined ? input.firstName.trim() : undefined;
+    const lastName =
+      input.lastName !== undefined ? input.lastName.trim() : undefined;
+    const email =
+      input.email === undefined ? undefined : input.email?.trim() || null;
+    const phone =
+      input.phone === undefined ? undefined : input.phone?.trim() || null;
+
+    if (existing.contactId) {
+      await this.prisma.crmContact.update({
+        where: { id: existing.contactId },
+        data: {
+          firstName,
+          lastName,
+          email,
+          phone,
+          company:
+            input.company === undefined
+              ? undefined
+              : input.company?.trim() || null,
+          type: input.type,
+          notes:
+            input.notes === undefined ? undefined : input.notes?.trim() || null,
+        },
+      });
+    }
+
+    const owner = await this.prisma.owner.update({
+      where: { id },
+      data: {
+        firstName,
+        lastName,
+        email,
+        phone,
+        address: input.address as Prisma.InputJsonValue | undefined,
+      },
+      include: {
+        contact: true,
+        _count: { select: { properties: true } },
+      },
+    });
+
+    return this.toOwnerSummary(owner);
+  }
+
+  async deleteOwner(tenantId: string, id: string) {
+    await this.requireOwner(tenantId, id);
+
+    const linkedCount = await this.prisma.propertyOwner.count({
+      where: { ownerId: id },
+    });
+
+    if (linkedCount > 0) {
+      throw new BadRequestException(
+        'Cannot delete an owner linked to properties. Remove allocations first.',
+      );
+    }
+
+    await this.prisma.owner.update({
+      where: { id },
+      data: { deletedAt: new Date() },
+    });
+
+    return { message: 'Owner deleted' };
+  }
+
+  private async requireOwner(tenantId: string, id: string) {
+    const owner = await this.prisma.owner.findFirst({
+      where: { id, tenantId, deletedAt: null },
+    });
+    if (!owner) {
+      throw new NotFoundException('Owner not found');
+    }
+    return owner;
   }
 
   async linkOwner(
@@ -436,6 +665,7 @@ export class PropertyService {
 
     const owner = await this.prisma.owner.findFirst({
       where: { id: input.ownerId, tenantId, deletedAt: null },
+      include: { contact: true },
     });
 
     if (!owner) {
@@ -458,11 +688,7 @@ export class PropertyService {
     });
 
     return {
-      id: owner.id,
-      firstName: owner.firstName,
-      lastName: owner.lastName,
-      email: owner.email,
-      phone: owner.phone,
+      ...this.toOwnerSummary(owner),
       ownershipPct: input.ownershipPct.toString(),
     };
   }
@@ -519,6 +745,34 @@ export class PropertyService {
     return `${prefix}${String(count + 1).padStart(4, '0')}`;
   }
 
+  private toOwnerSummary(owner: {
+    id: string;
+    contactId: string | null;
+    firstName: string;
+    lastName: string;
+    email: string | null;
+    phone: string | null;
+    contact?: {
+      company: string | null;
+      type: string;
+      notes: string | null;
+    } | null;
+    _count?: { properties: number };
+  }): OwnerSummary {
+    return {
+      id: owner.id,
+      contactId: owner.contactId,
+      firstName: owner.firstName,
+      lastName: owner.lastName,
+      email: owner.email,
+      phone: owner.phone,
+      company: owner.contact?.company ?? null,
+      type: owner.contact?.type ?? null,
+      notes: owner.contact?.notes ?? null,
+      propertyCount: owner._count?.properties ?? 0,
+    };
+  }
+
   private toPropertySummary(row: {
     id: string;
     propertyCode: string | null;
@@ -526,6 +780,8 @@ export class PropertyService {
     name: string;
     description: string | null;
     type: string | null;
+    kind: string | null;
+    category: string | null;
     city: string | null;
     state: string | null;
     country: string;
@@ -534,6 +790,8 @@ export class PropertyService {
     bedrooms: number | null;
     bathrooms: Prisma.Decimal | null;
     status: string;
+    estateId?: string | null;
+    estate?: { name: string } | null;
     createdAt: Date;
     updatedAt: Date;
     _count: { buildings: number };
@@ -546,6 +804,8 @@ export class PropertyService {
       name: row.name,
       description: row.description,
       type: row.type as PropertySummary['type'],
+      kind: row.kind ?? null,
+      category: row.category ?? null,
       city: row.city,
       state: row.state,
       country: row.country,
@@ -554,6 +814,8 @@ export class PropertyService {
       bedrooms: row.bedrooms,
       bathrooms: row.bathrooms?.toString() ?? null,
       status: row.status,
+      estateId: row.estateId ?? null,
+      estateName: row.estate?.name ?? null,
       buildingCount: row._count.buildings,
       unitCount: row.buildings.reduce(
         (sum, building) => sum + building._count.units,
@@ -571,6 +833,8 @@ export class PropertyService {
     name: string;
     description: string | null;
     type: string | null;
+    kind: string | null;
+    category: string | null;
     city: string | null;
     state: string | null;
     country: string;
@@ -579,6 +843,8 @@ export class PropertyService {
     bedrooms: number | null;
     bathrooms: Prisma.Decimal | null;
     status: string;
+    estateId?: string | null;
+    estate?: { name: string } | null;
     addressLine1: string | null;
     addressLine2: string | null;
     postalCode: string | null;
@@ -600,10 +866,16 @@ export class PropertyService {
     owners: Array<{
       owner: {
         id: string;
+        contactId: string | null;
         firstName: string;
         lastName: string;
         email: string | null;
         phone: string | null;
+        contact?: {
+          company: string | null;
+          type: string;
+          notes: string | null;
+        } | null;
       };
       ownershipPct: Prisma.Decimal;
     }>;
@@ -622,6 +894,8 @@ export class PropertyService {
       name: property.name,
       description: property.description,
       type: property.type as PropertyDetail['type'],
+      kind: property.kind ?? null,
+      category: property.category ?? null,
       city: property.city,
       state: property.state,
       country: property.country,
@@ -630,6 +904,8 @@ export class PropertyService {
       bedrooms: property.bedrooms,
       bathrooms: property.bathrooms?.toString() ?? null,
       status: property.status,
+      estateId: property.estateId ?? null,
+      estateName: property.estate?.name ?? null,
       addressLine1: property.addressLine1,
       addressLine2: property.addressLine2,
       postalCode: property.postalCode,
@@ -652,11 +928,7 @@ export class PropertyService {
         unitCount: building._count.units,
       })),
       owners: property.owners.map((link) => ({
-        id: link.owner.id,
-        firstName: link.owner.firstName,
-        lastName: link.owner.lastName,
-        email: link.owner.email,
-        phone: link.owner.phone,
+        ...this.toOwnerSummary(link.owner),
         ownershipPct: link.ownershipPct.toString(),
       })),
     };
@@ -670,6 +942,16 @@ export class PropertyService {
       throw new NotFoundException('Property not found');
     }
     return property;
+  }
+
+  private async requireEstate(tenantId: string, id: string) {
+    const estate = await this.prisma.propertyEstate.findFirst({
+      where: { id, tenantId, deletedAt: null },
+    });
+    if (!estate) {
+      throw new NotFoundException('Estate not found');
+    }
+    return estate;
   }
 
   private async requireBuilding(tenantId: string, buildingId: string) {

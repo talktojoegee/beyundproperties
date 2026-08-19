@@ -13,18 +13,21 @@ import {
 } from '@nestjs/common';
 import { FilesInterceptor } from '@nestjs/platform-express';
 import { ZodBody } from '@saas/backend-core';
-import { MAX_PROPERTY_IMAGES, PERMISSIONS } from '@saas/constants';
+import { ADDON_SLUGS, MAX_PROPERTY_IMAGES, PERMISSIONS, PROPERTY_IMPORT_COLUMNS, PROPERTY_IMPORT_EXAMPLE } from '@saas/constants';
+import { RequireAddon } from '@saas/marketplace';
 import { RequirePermissions } from '@saas/permissions';
 import { CurrentTenant, RequireTenant } from '@saas/tenancy';
 import { TenantContextData } from '@saas/utils';
 import {
+  bulkImportPropertiesSchema,
   createBuildingSchema,
   createOwnerSchema,
   createPropertySchema,
   createUnitSchema,
   linkPropertyOwnerSchema,
   listPropertiesSchema,
-  paginationSchema,
+  listOwnersSchema,
+  updateOwnerSchema,
   updatePropertySchema,
   updateUnitSchema,
 } from '@saas/validation';
@@ -33,6 +36,7 @@ import { UploadedImageFile } from '../application/property-image.service';
 
 @Controller('properties')
 @RequireTenant()
+@RequireAddon(ADDON_SLUGS.PROPERTIES)
 export class PropertiesController {
   constructor(private readonly properties: PropertyService) {}
 
@@ -46,10 +50,36 @@ export class PropertiesController {
     return this.properties.list(tenant.tenantId!, parsed);
   }
 
+  @Get('stats')
+  @RequirePermissions(PERMISSIONS.PROPERTY_READ)
+  stats(@CurrentTenant() tenant: TenantContextData) {
+    return this.properties.getStatusStats(tenant.tenantId!);
+  }
+
   @Get('next-code')
   @RequirePermissions(PERMISSIONS.PROPERTY_READ)
   getNextCode(@CurrentTenant() tenant: TenantContextData) {
     return this.properties.getNextPropertyCode(tenant.tenantId!);
+  }
+
+  @Get('import/template')
+  @RequirePermissions(PERMISSIONS.PROPERTY_READ)
+  importTemplate() {
+    return {
+      columns: PROPERTY_IMPORT_COLUMNS,
+      example: PROPERTY_IMPORT_EXAMPLE,
+      csv: [PROPERTY_IMPORT_COLUMNS.join(','), PROPERTY_IMPORT_EXAMPLE.join(',')].join('\n'),
+    };
+  }
+
+  @Post('import')
+  @RequirePermissions(PERMISSIONS.PROPERTY_CREATE)
+  bulkImport(
+    @CurrentTenant() tenant: TenantContextData,
+    @Body(ZodBody(bulkImportPropertiesSchema))
+    body: ReturnType<typeof bulkImportPropertiesSchema.parse>,
+  ) {
+    return this.properties.bulkImport(tenant.tenantId!, body.rows);
   }
 
   @Post()
@@ -140,6 +170,7 @@ export class PropertiesController {
 
 @Controller('buildings')
 @RequireTenant()
+@RequireAddon(ADDON_SLUGS.PROPERTIES)
 export class BuildingsController {
   constructor(private readonly properties: PropertyService) {}
 
@@ -166,6 +197,7 @@ export class BuildingsController {
 
 @Controller('units')
 @RequireTenant()
+@RequireAddon(ADDON_SLUGS.PROPERTIES)
 export class UnitsController {
   constructor(private readonly properties: PropertyService) {}
 
@@ -192,6 +224,7 @@ export class UnitsController {
 
 @Controller('owners')
 @RequireTenant()
+@RequireAddon(ADDON_SLUGS.PROPERTIES)
 export class OwnersController {
   constructor(private readonly properties: PropertyService) {}
 
@@ -201,7 +234,7 @@ export class OwnersController {
     @CurrentTenant() tenant: TenantContextData,
     @Query() query: Record<string, string>,
   ) {
-    const parsed = paginationSchema.parse(query);
+    const parsed = listOwnersSchema.parse(query);
     return this.properties.listOwners(tenant.tenantId!, parsed);
   }
 
@@ -213,5 +246,34 @@ export class OwnersController {
     body: ReturnType<typeof createOwnerSchema.parse>,
   ) {
     return this.properties.createOwner(tenant.tenantId!, body);
+  }
+
+  @Get(':id')
+  @RequirePermissions(PERMISSIONS.PROPERTY_READ)
+  getById(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.properties.getOwner(tenant.tenantId!, id);
+  }
+
+  @Patch(':id')
+  @RequirePermissions(PERMISSIONS.PROPERTY_UPDATE)
+  update(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body(ZodBody(updateOwnerSchema))
+    body: ReturnType<typeof updateOwnerSchema.parse>,
+  ) {
+    return this.properties.updateOwner(tenant.tenantId!, id, body);
+  }
+
+  @Delete(':id')
+  @RequirePermissions(PERMISSIONS.PROPERTY_DELETE)
+  remove(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.properties.deleteOwner(tenant.tenantId!, id);
   }
 }

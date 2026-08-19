@@ -1,7 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronDown, LogOut, Menu } from 'lucide-react';
+import { CalendarPlus2, ChevronDown, FileText, LogOut, Menu, User } from 'lucide-react';
+import Link from 'next/link';
+import {
+  useHasHrAddon,
+  useHasLeaveAddon,
+  useHasMediaAddon,
+  useMyHrEmployeeProfile,
+} from '@saas/hooks';
 import { useAuth } from '@saas/web-auth';
 import { cn, ThemeToggle } from '@saas/ui';
 import { UserAvatar } from './user-avatar';
@@ -17,10 +24,21 @@ export function AppTopbar({
 }) {
   const { user, tenant } = useAuth();
   const [open, setOpen] = useState(false);
+  const { hasHr } = useHasHrAddon(true);
+  const { hasLeave } = useHasLeaveAddon(true);
+  const { hasMedia } = useHasMediaAddon(true);
+  const { data: myProfile } = useMyHrEmployeeProfile(hasHr);
 
   const close = () => setOpen(false);
   const firstName = user?.firstName ?? '';
   const lastName = user?.lastName ?? '';
+  const profileHref = myProfile ? `/dashboard/hr/employees/${myProfile.id}` : null;
+  const documentsHref = myProfile
+    ? `/dashboard/hr/employees/${myProfile.id}?tab=documents`
+    : null;
+  const canShowProfileActions = Boolean(myProfile && hasHr);
+  const canShowDocumentsAction = Boolean(myProfile && hasHr && hasMedia);
+  const canShowLeaveAction = Boolean(myProfile && hasLeave);
 
   return (
     <header className="liquid-surface z-10 flex h-16 items-center justify-between border-b border-white/40 px-4 sm:px-6 dark:border-white/5">
@@ -105,6 +123,48 @@ export function AppTopbar({
                     Restart tour
                   </button>
                 )}
+
+                {canShowProfileActions || canShowDocumentsAction || canShowLeaveAction ? (
+                  <>
+                    <div className="my-1 border-t border-slate-100 dark:border-slate-700" />
+
+                    {canShowProfileActions && profileHref ? (
+                      <Link
+                        href={profileHref}
+                        role="menuitem"
+                        onClick={close}
+                        className="flex w-full items-center gap-2.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-700/60"
+                      >
+                        <User size={16} />
+                        Profile
+                      </Link>
+                    ) : null}
+
+                    {canShowDocumentsAction && documentsHref ? (
+                      <Link
+                        href={documentsHref}
+                        role="menuitem"
+                        onClick={close}
+                        className="flex w-full items-center gap-2.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-700/60"
+                      >
+                        <FileText size={16} />
+                        Documents
+                      </Link>
+                    ) : null}
+
+                    {canShowLeaveAction ? (
+                      <Link
+                        href="/dashboard/leave/my-requests"
+                        role="menuitem"
+                        onClick={close}
+                        className="flex w-full items-center gap-2.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-700/60"
+                      >
+                        <CalendarPlus2 size={16} />
+                        Leave application
+                      </Link>
+                    ) : null}
+                  </>
+                ) : null}
 
                 <div className="my-1 border-t border-slate-100 dark:border-slate-700" />
 

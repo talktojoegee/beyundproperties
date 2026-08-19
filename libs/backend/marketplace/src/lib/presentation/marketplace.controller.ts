@@ -43,9 +43,8 @@ export class MarketplaceController {
     await this.lifecycle.ensureCoreAddonsForTenant(tenant.tenantId!);
     await this.lifecycle.syncActiveAddonPermissions(tenant.tenantId!);
 
-    const activeSlugs = new Set(
-      await this.catalog.getActiveAddonSlugs(tenant.tenantId!),
-    );
+    const installed = await this.catalog.listTenantAddons(tenant.tenantId!);
+    const activeSlugs = new Set(installed.map((item) => item.addonSlug));
     const catalogBySlug = new Map(
       (await this.catalog.listCatalog()).map((addon) => [addon.slug, addon]),
     );
@@ -57,7 +56,7 @@ export class MarketplaceController {
   }
 
   @Post('addons/:slug/install')
-  @RequirePermissions(PERMISSIONS.ADDON_INSTALL)
+  @RequirePermissions(PERMISSIONS.TENANT_READ)
   install(
     @CurrentTenant() tenant: TenantContextData,
     @Param('slug') slug: string,
@@ -68,7 +67,7 @@ export class MarketplaceController {
   }
 
   @Post('addons/:slug/trial')
-  @RequirePermissions(PERMISSIONS.ADDON_INSTALL)
+  @RequirePermissions(PERMISSIONS.TENANT_READ)
   startTrial(
     @CurrentTenant() tenant: TenantContextData,
     @Param('slug') slug: string,
@@ -77,7 +76,6 @@ export class MarketplaceController {
   }
 
   @Post('addons/:slug/activate')
-  @RequirePermissions(PERMISSIONS.ADDON_MANAGE)
   activate(
     @CurrentTenant() tenant: TenantContextData,
     @Param('slug') slug: string,

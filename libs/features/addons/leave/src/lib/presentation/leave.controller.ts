@@ -25,6 +25,7 @@ import {
   createLeaveTypeSchema,
   listLeaveApplicationsSchema,
   listLeaveCalendarSchema,
+  listLeavePublicHolidaysSchema,
   updateLeaveApplicationStatusSchema,
   updateLeaveTypeSchema,
 } from '@saas/validation';
@@ -160,5 +161,15 @@ export class LeaveController {
   ) {
     const parsed = listLeaveCalendarSchema.parse(query);
     return this.leave.listCalendar(tenant.tenantId!, parsed);
+  }
+
+  @Get('public-holidays')
+  @RequirePermissions(LEAVE_PERMISSIONS.READ)
+  publicHolidays(
+    @CurrentTenant() tenant: TenantContextData,
+    @Query() query: Record<string, string>,
+  ) {
+    const parsed = listLeavePublicHolidaysSchema.parse(query);
+    return this.leave.listPublicHolidays(tenant.tenantId!, parsed);
   }
 }

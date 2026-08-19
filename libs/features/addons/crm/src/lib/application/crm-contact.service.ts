@@ -1,7 +1,13 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '@saas/database';
+import { API_PREFIX } from '@saas/constants';
 import { PaginatedResult } from '@saas/domain-property';
-import { CreateCrmContactInput, UpdateCrmContactInput } from '@saas/validation';
+import {
+  BulkImportCrmContactRowInput,
+  CreateCrmContactInput,
+  UpdateCrmContactInput,
+  bulkImportCrmContactRowSchema,
+} from '@saas/validation';
 
 @Injectable()
 export class CrmContactService {
@@ -68,6 +74,48 @@ export class CrmContactService {
     };
   }
 
+  async getStats(tenantId: string) {
+    const [totalContacts, byType, withLeads, withCompany] = await Promise.all([
+      this.prisma.crmContact.count({
+        where: { tenantId, deletedAt: null },
+      }),
+      this.prisma.crmContact.groupBy({
+        by: ['type'],
+        where: { tenantId, deletedAt: null },
+        _count: { _all: true },
+      }),
+      this.prisma.crmContact.count({
+        where: {
+          tenantId,
+          deletedAt: null,
+          leads: { some: { deletedAt: null } },
+        },
+      }),
+      this.prisma.crmContact.count({
+        where: {
+          tenantId,
+          deletedAt: null,
+          company: { not: null },
+          NOT: { company: '' },
+        },
+      }),
+    ]);
+
+    const typeCounts = Object.fromEntries(
+      byType.map((group) => [group.type, group._count._all]),
+    ) as Record<string, number>;
+
+    return {
+      totalContacts,
+      clientCount: typeCounts.client ?? 0,
+      leadCount: typeCounts.lead ?? 0,
+      vendorCount: typeCounts.vendor ?? 0,
+      otherCount: typeCounts.other ?? 0,
+      withLeads,
+      withCompany,
+    };
+  }
+
   async getById(tenantId: string, id: string) {
     const contact = await this.requireContact(tenantId, id);
     const leadCount = await this.prisma.crmLead.count({
@@ -87,10 +135,42 @@ export class CrmContactService {
         company: input.company?.trim() || null,
         type: input.type ?? 'lead',
         notes: input.notes?.trim() || null,
+        meansOfIdentification: input.meansOfIdentification ?? null,
+        idNumber: input.idNumber?.trim() || null,
       },
     });
 
     return this.toDto(created, 0);
+  }
+
+  async bulkImport(tenantId: string, rows: BulkImportCrmContactRowInput[]) {
+    const failed: Array<{ index: number; errors: string[] }> = [];
+    let created = 0;
+
+    for (let index = 0; index < rows.length; index += 1) {
+      const parsed = bulkImportCrmContactRowSchema.safeParse(rows[index]);
+      if (!parsed.success) {
+        failed.push({
+          index,
+          errors: parsed.error.issues.map((issue) => issue.message),
+        });
+        continue;
+      }
+
+      try {
+        await this.create(tenantId, parsed.data);
+        created += 1;
+      } catch (error) {
+        failed.push({
+          index,
+          errors: [
+            error instanceof Error ? error.message : 'Failed to create contact',
+          ],
+        });
+      }
+    }
+
+    return { created, failed };
   }
 
   async update(tenantId: string, id: string, input: UpdateCrmContactInput) {
@@ -112,6 +192,9 @@ export class CrmContactService {
         type: input.type,
         notes:
           input.notes === undefined ? undefined : input.notes?.trim() || null,
+        meansOfIdentification: input.meansOfIdentification,
+        idNumber:
+          input.idNumber === undefined ? undefined : input.idNumber?.trim() || null,
       },
     });
 
@@ -122,13 +205,13 @@ export class CrmContactService {
     return this.toDto(updated, leadCount);
   }
 
-  async remove(tenantId: string, id: string) {
+  async archive(tenantId: string, id: string) {
     await this.requireContact(tenantId, id);
     await this.prisma.crmContact.update({
       where: { id },
       data: { deletedAt: new Date() },
     });
-    return { message: 'Contact deleted' };
+    return { message: 'Contact archived' };
   }
 
   private async requireContact(tenantId: string, id: string) {
@@ -153,6 +236,9 @@ export class CrmContactService {
       company: string | null;
       type: string;
       notes: string | null;
+      meansOfIdentification: string | null;
+      idNumber: string | null;
+      profilePicturePath: string | null;
       createdAt: Date;
       updatedAt: Date;
     },
@@ -167,6 +253,11 @@ export class CrmContactService {
       company: row.company,
       type: row.type,
       notes: row.notes,
+      meansOfIdentification: row.meansOfIdentification,
+      idNumber: row.idNumber,
+      profilePictureUrl: row.profilePicturePath
+        ? `/${API_PREFIX}/uploads/crm-contacts/${row.profilePicturePath.replace(/\\/g, '/')}`
+        : null,
       leadCount,
       createdAt: row.createdAt.toISOString(),
       updatedAt: row.updatedAt.toISOString(),

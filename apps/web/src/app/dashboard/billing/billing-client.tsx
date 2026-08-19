@@ -3,7 +3,6 @@
 import {
   useActivateAddon,
   useBillingProviders,
-  useCancelSubscription,
   useCheckout,
   useInstallAddon,
   useInstalledAddons,
@@ -23,23 +22,31 @@ import {
   Checkbox,
   CurrencyDisplay,
   SearchableSelect,
+  cn,
 } from '@saas/ui';
 import { getApiClient } from '@saas/web-auth';
 import { ShoppingCart, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { getAddonDashboardHref } from '../../../lib/addon-dashboard-routes';
+import { AddonBillingTermMonths } from '@saas/constants';
 import { useEffect, useMemo, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { SelectionToolbar } from '../../../components/marketplace/selection-toolbar';
+import { AddonBillingTermDialog } from '../../../components/billing/addon-billing-term-dialog';
 import {
+  formatAddonDate,
   getAddonActiveLabel,
+  getAddonBillingPeriod,
+  getAddonCheckoutAction,
+  getAddonCheckoutActionLabel,
   isAddonActiveForTenant,
 } from '../../../lib/marketplace-utils';
 import {
   getCheckoutQueue,
   startCheckoutQueue,
 } from '../../../lib/checkout-queue';
+import { completeBillingCheckout } from '../../../lib/billing-checkout';
 
 type ManagedAddon = {
   addonSlug: string;
@@ -47,19 +54,12 @@ type ManagedAddon = {
   tenantAddon: TenantAddonDto;
   subscription?: AddonSubscriptionDto;
   catalogPrice: number;
+  billingInterval: 'month' | 'year';
+  trialDays?: number;
+  annualDiscountType?: 'rate' | 'fixed';
+  annualDiscount?: number;
   isFree: boolean;
 };
-
-function formatDate(value: string | null | undefined): string | null {
-  if (!value) {
-    return null;
-  }
-  return new Date(value).toLocaleDateString(undefined, {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  });
-}
 
 export function BillingClient() {
   const queryClient = useQueryClient();
@@ -75,7 +75,6 @@ export function BillingClient() {
   const installAddon = useInstallAddon();
   const activateAddon = useActivateAddon();
   const checkout = useCheckout();
-  const cancelSubscription = useCancelSubscription();
 
   const cartItems = useCartStore((state) => state.items);
   const removeFromCart = useCartStore((state) => state.removeItem);
@@ -87,6 +86,10 @@ export function BillingClient() {
   const [error, setError] = useState<string | null>(null);
   const [checkoutSlug, setCheckoutSlug] = useState<string | null>(null);
   const [queuedCount, setQueuedCount] = useState(0);
+  const [termRequest, setTermRequest] = useState<{
+    slug: string;
+    queueRemaining: string[];
+  } | null>(null);
 
   const enabledProviders = useMemo(
     () => (providers ?? []).filter((p) => p.enabled),
@@ -125,6 +128,10 @@ export function BillingClient() {
           tenantAddon,
           subscription: subscriptionBySlug.get(tenantAddon.addonSlug),
           catalogPrice,
+          billingInterval: catalogItem?.billingInterval ?? 'month',
+          trialDays: catalogItem?.trialDays,
+          annualDiscountType: catalogItem?.annualDiscountType,
+          annualDiscount: catalogItem?.annualDiscount,
           isFree: catalogPrice <= 0,
         };
       })
@@ -140,6 +147,16 @@ export function BillingClient() {
   useEffect(() => {
     setQueuedCount(getCheckoutQueue().length);
   }, [checkoutStatus, banner, cartItems.length]);
+
+  useEffect(() => {
+    const preventContextMenu = (event: MouseEvent) => {
+      event.preventDefault();
+    };
+
+    document.addEventListener('contextmenu', preventContextMenu);
+    return () =>
+      document.removeEventListener('contextmenu', preventContextMenu);
+  }, []);
 
   useEffect(() => {
     if (!selectedProvider && enabledProviders.length > 0) {
@@ -209,6 +226,28 @@ export function BillingClient() {
     }
   }, [checkoutStatus]);
 
+  useEffect(() => {
+    if (checkoutStatus || !checkoutAddon || managedAddons.length === 0) {
+      return;
+    }
+
+    const item = managedAddons.find(
+      (addon) => addon.addonSlug === checkoutAddon,
+    );
+    if (!item || isAddonActiveForTenant(item.tenantAddon, item.subscription)) {
+      return;
+    }
+
+    setBanner(
+      `Your ${item.addonName} subscription has expired. Renew it below to restore access.`,
+    );
+    window.requestAnimationFrame(() => {
+      document
+        .getElementById(`billing-addon-${checkoutAddon}`)
+        ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }, [checkoutStatus, checkoutAddon, managedAddons]);
+
   function toggleSlug(slug: string) {
     setSelectedSlugs((current) => {
       const next = new Set(current);
@@ -229,7 +268,11 @@ export function BillingClient() {
     setSelectedSlugs(new Set(cartItems.map((item) => item.slug)));
   }
 
-  async function handleCheckout(slug: string, queueRemaining: string[] = []) {
+  async function handleCheckout(
+    slug: string,
+    queueRemaining: string[] = [],
+    termMonths: AddonBillingTermMonths = 1,
+  ) {
     setError(null);
     setCheckoutSlug(slug);
     if (queueRemaining.length > 0) {
@@ -242,13 +285,38 @@ export function BillingClient() {
         await installAddon.mutateAsync(slug);
       }
 
-      await checkout.mutateAsync({
+      const session = await checkout.mutateAsync({
         addonSlug: slug,
+        termMonths,
         ...(selectedProvider
           ? { provider: selectedProvider as 'stripe' | 'paystack' }
           : {}),
         successUrl: `${window.location.origin}/dashboard/billing?checkout=success&addon=${slug}`,
         cancelUrl: `${window.location.origin}/dashboard/billing?checkout=cancelled&addon=${slug}`,
+      });
+
+      await completeBillingCheckout(session, {
+        addonSlug: slug,
+        onSuccess: async (addonSlug) => {
+          await queryClient.refetchQueries({ queryKey: ['marketplace'] });
+          await queryClient.refetchQueries({ queryKey: ['billing'] });
+
+          removeFromCart(addonSlug);
+          setSelectedSlugs((current) => {
+            const next = new Set(current);
+            next.delete(addonSlug);
+            return next;
+          });
+          const remaining = getCheckoutQueue().length;
+          setQueuedCount(remaining);
+          setBanner(
+            remaining > 0
+              ? `${addonSlug} is active. ${remaining} more in checkout queue.`
+              : `${addonSlug} is active.`,
+          );
+        },
+        onCancel: () => setBanner('Checkout was cancelled.'),
+        onError: (message) => setError(message),
       });
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Checkout failed.');
@@ -272,7 +340,7 @@ export function BillingClient() {
     }
 
     setQueuedCount(remaining.length);
-    await handleCheckout(current, remaining);
+    setTermRequest({ slug: current, queueRemaining: remaining });
   }
 
   async function handleCheckoutNextInQueue() {
@@ -288,21 +356,11 @@ export function BillingClient() {
     }
 
     setQueuedCount(remaining.length);
-    await handleCheckout(current, remaining);
-  }
-
-  async function handleCancel(slug: string) {
-    setError(null);
-    try {
-      await cancelSubscription.mutateAsync(slug);
-      setBanner(`Subscription cancelled for ${slug}.`);
-    } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Cancellation failed.');
-    }
+    setTermRequest({ slug: current, queueRemaining: remaining });
   }
 
   async function handleRenew(slug: string) {
-    await handleCheckout(slug);
+    setTermRequest({ slug, queueRemaining: [] });
   }
 
   async function handleActivate(slug: string, name: string) {
@@ -316,30 +374,40 @@ export function BillingClient() {
   }
 
   function renderAddonDates(item: ManagedAddon) {
-    const parts: string[] = [];
-    const installedAt = formatDate(item.tenantAddon.installedAt);
-    const trialEndsAt = formatDate(item.tenantAddon.trialEndsAt);
-    const graceEndsAt = formatDate(item.tenantAddon.graceEndsAt);
-    const renews = formatDate(item.subscription?.currentPeriodEnd);
-
-    if (installedAt) {
-      parts.push(`Installed ${installedAt}`);
-    }
-    if (trialEndsAt && item.tenantAddon.status === 'trial') {
-      parts.push(`Trial ends ${trialEndsAt}`);
-    }
-    if (graceEndsAt && item.tenantAddon.status === 'grace') {
-      parts.push(`Grace ends ${graceEndsAt}`);
-    }
-    if (renews && item.subscription) {
-      parts.push(
-        item.subscription.cancelAtPeriodEnd
-          ? `Ends ${renews}`
-          : `Renews ${renews}`,
-      );
+    const period = getAddonBillingPeriod(item.tenantAddon, item.subscription, {
+      isPaid: !item.isFree,
+    });
+    if (!period) {
+      return null;
     }
 
-    return parts.join(' · ');
+    const started = formatAddonDate(period.startedAt);
+    const ended = formatAddonDate(period.endsAt);
+
+    return (
+      <dl className="mt-2 grid gap-1 text-sm text-slate-600 dark:text-slate-300 sm:grid-cols-2 sm:gap-x-6">
+        {started ? (
+          <div>
+            <dt className="text-xs text-slate-500 dark:text-slate-400">
+              Started
+            </dt>
+            <dd className="font-medium text-slate-900 dark:text-slate-100">
+              {started}
+            </dd>
+          </div>
+        ) : null}
+        {ended && period.endedLabel ? (
+          <div>
+            <dt className="text-xs text-slate-500 dark:text-slate-400">
+              {period.endedLabel}
+            </dt>
+            <dd className="font-medium text-slate-900 dark:text-slate-100">
+              {ended}
+            </dd>
+          </div>
+        ) : null}
+      </dl>
+    );
   }
 
   function addonDashboardHref(slug: string) {
@@ -347,7 +415,7 @@ export function BillingClient() {
   }
 
   return (
-    <>
+    <div className="select-none">
       <PageHeader
         title="Billing"
         description="Manage addon subscriptions, renewals, and your checkout cart."
@@ -425,8 +493,10 @@ export function BillingClient() {
               />
 
               {cartItems.map((item) => {
-                const isCheckingOut =
-                  checkout.isPending && checkoutSlug === item.slug;
+                const isCheckingOut = checkoutSlug === item.slug;
+                const catalogItem = catalog?.find(
+                  (entry) => entry.slug === item.slug,
+                );
 
                 return (
                   <div
@@ -445,7 +515,10 @@ export function BillingClient() {
                           {item.name}
                         </p>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                          <CurrencyDisplay amount={item.price} suffix="/mo" />
+                          <CurrencyDisplay
+                            amount={Number(catalogItem?.price ?? item.price)}
+                            suffix="/mo"
+                          />
                         </p>
                       </div>
                     </label>
@@ -454,9 +527,14 @@ export function BillingClient() {
                         type="button"
                         size="sm"
                         disabled={isCheckingOut}
-                        onClick={() => void handleCheckout(item.slug)}
+                        onClick={() =>
+                          setTermRequest({
+                            slug: item.slug,
+                            queueRemaining: [],
+                          })
+                        }
                       >
-                        {isCheckingOut ? 'Redirecting...' : 'Checkout'}
+                        {isCheckingOut ? 'Opening payment…' : 'Checkout'}
                       </Button>
                       <Button
                         type="button"
@@ -518,28 +596,31 @@ export function BillingClient() {
           ) : (
             managedAddons.map((item) => {
               const sub = item.subscription;
-              const canCancel =
-                sub &&
-                ['active', 'trialing'].includes(sub.status) &&
-                !sub.cancelAtPeriodEnd;
-              const needsPaidPlan =
-                !item.isFree &&
-                (!sub ||
-                  sub.cancelAtPeriodEnd ||
-                  [
-                    'incomplete',
-                    'canceled',
-                    'cancelled',
-                    'past_due',
-                    'unpaid',
-                  ].includes(sub.status));
               const activeLabel = getAddonActiveLabel(item.tenantAddon, sub);
               const isActive = isAddonActiveForTenant(item.tenantAddon, sub);
+              const checkoutAction = getAddonCheckoutAction(
+                item.tenantAddon,
+                sub,
+              );
+              const needsPaidPlan = !item.isFree;
+              const isFocused =
+                !checkoutStatus && checkoutAddon === item.addonSlug;
+              const planBadge = item.isFree
+                ? 'Free'
+                : !isActive
+                  ? 'Not subscribed'
+                  : null;
 
               return (
                 <div
+                  id={`billing-addon-${item.addonSlug}`}
                   key={item.tenantAddon.id}
-                  className="flex flex-col gap-3 rounded-xl border border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800"
+                  className={cn(
+                    'flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between',
+                    isFocused
+                      ? 'border-amber-400 ring-2 ring-amber-200 dark:border-amber-500 dark:ring-amber-900'
+                      : 'border-slate-200 dark:border-slate-800',
+                  )}
                 >
                   <div>
                     <div className="mb-1 flex flex-wrap items-center gap-2">
@@ -552,30 +633,22 @@ export function BillingClient() {
                       >
                         {activeLabel}
                       </Badge>
-                      {sub ? (
-                        <Badge className="capitalize">{sub.status}</Badge>
-                      ) : item.isFree ? (
-                        <Badge tone="brand">Free</Badge>
-                      ) : (
-                        <Badge tone="amber">Not subscribed</Badge>
-                      )}
+                      {planBadge ? (
+                        <Badge tone={item.isFree ? 'brand' : 'amber'}>
+                          {planBadge}
+                        </Badge>
+                      ) : null}
                     </div>
-                    {sub ? (
-                      <p className="text-sm capitalize text-slate-500 dark:text-slate-400">
-                        {sub.provider}
-                      </p>
-                    ) : item.isFree ? (
+                    {item.isFree ? (
                       <p className="text-sm text-slate-500 dark:text-slate-400">
                         Included at no cost
                       </p>
-                    ) : (
+                    ) : needsPaidPlan ? (
                       <p className="text-sm text-slate-500 dark:text-slate-400">
                         Subscription required for paid billing
                       </p>
-                    )}
-                    <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                      {renderAddonDates(item)}
-                    </p>
+                    ) : null}
+                    {renderAddonDates(item)}
                     {!item.isFree && (
                       <p className="mt-1 text-sm font-medium text-slate-900 dark:text-slate-100">
                         <CurrencyDisplay
@@ -610,24 +683,12 @@ export function BillingClient() {
                       <Button
                         type="button"
                         size="sm"
-                        disabled={
-                          checkout.isPending && checkoutSlug === item.addonSlug
-                        }
+                        disabled={checkoutSlug === item.addonSlug}
                         onClick={() => void handleRenew(item.addonSlug)}
                       >
-                        {sub ? 'Renew' : 'Subscribe'}
-                      </Button>
-                    )}
-                    {canCancel && (
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant="outline"
-                        disabled={cancelSubscription.isPending}
-                        onClick={() => void handleCancel(item.addonSlug)}
-                        className="text-rose-600 hover:text-rose-700"
-                      >
-                        Cancel
+                        {checkoutSlug === item.addonSlug
+                          ? 'Opening payment…'
+                          : getAddonCheckoutActionLabel(checkoutAction)}
                       </Button>
                     )}
                   </div>
@@ -637,6 +698,37 @@ export function BillingClient() {
           )}
         </CardBody>
       </Card>
-    </>
+      <AddonBillingTermDialog
+        open={Boolean(termRequest)}
+        addon={
+          termRequest
+            ? catalog?.find((item) => item.slug === termRequest.slug) ?? null
+            : null
+        }
+        action={getAddonCheckoutAction(
+          termRequest ? installedBySlug.get(termRequest.slug) : undefined,
+          termRequest ? subscriptionBySlug.get(termRequest.slug) : undefined,
+        )}
+        currentPeriodEnd={
+          termRequest
+            ? installedBySlug.get(termRequest.slug)?.currentPeriodEnd ??
+              subscriptionBySlug.get(termRequest.slug)?.currentPeriodEnd
+            : null
+        }
+        confirming={checkoutSlug === termRequest?.slug}
+        onClose={() => setTermRequest(null)}
+        onConfirm={(termMonths) => {
+          const request = termRequest;
+          setTermRequest(null);
+          if (request) {
+            void handleCheckout(
+              request.slug,
+              request.queueRemaining,
+              termMonths,
+            );
+          }
+        }}
+      />
+    </div>
   );
 }

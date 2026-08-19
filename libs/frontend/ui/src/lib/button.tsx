@@ -41,12 +41,14 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       loading,
       children,
       disabled,
+      type = 'button',
       ...props
     },
     ref,
   ) => (
     <button
       ref={ref}
+      type={type}
       disabled={disabled || loading}
       className={cn(
         'liquid-pill inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl font-medium focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none',

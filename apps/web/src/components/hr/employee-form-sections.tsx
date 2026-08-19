@@ -9,11 +9,16 @@ import {
 } from '@saas/constants';
 import {
   CurrencyInput,
+  Dialog,
   Input,
   Label,
   SearchableSelect,
   Textarea,
+  Button,
 } from '@saas/ui';
+import { useCreateHrDepartment } from '@saas/hooks';
+import { ApiError } from '@saas/api-client';
+import { useMemo, useState } from 'react';
 import type {
   CreateHrEmployeeInput,
   UpdateHrEmployeeInput,
@@ -73,6 +78,16 @@ export function EmployeeFormSections({
   mode?: 'create' | 'edit';
 }) {
   const isEdit = mode === 'edit';
+  const [departmentDialogOpen, setDepartmentDialogOpen] = useState(false);
+  const [departmentName, setDepartmentName] = useState('');
+  const [departmentError, setDepartmentError] = useState<string | null>(null);
+  const createDepartment = useCreateHrDepartment();
+
+  const createDepartmentDisabled = !departmentName.trim() || createDepartment.isPending;
+  const normalizedDepartmentName = useMemo(
+    () => departmentName.trim(),
+    [departmentName],
+  );
 
   return (
     <div className="space-y-6">
@@ -224,7 +239,20 @@ export function EmployeeFormSections({
           />
         </div>
         <div>
-          <Label>Department</Label>
+          <div className="flex items-center justify-between gap-2">
+            <Label>Department</Label>
+            <button
+              type="button"
+              onClick={() => {
+                setDepartmentError(null);
+                setDepartmentName('');
+                setDepartmentDialogOpen(true);
+              }}
+              className="text-xs font-medium text-brand-700 hover:underline dark:text-brand-300"
+            >
+              Add department
+            </button>
+          </div>
           <SearchableSelect
             value={watch('departmentId') ?? ''}
             onChange={(value) => setValue('departmentId', value || null)}
@@ -265,6 +293,26 @@ export function EmployeeFormSections({
         title="Salary information"
         description="Compensation details used for payroll and employee profiles."
       >
+        {!isEdit ? (
+          <div className="md:col-span-2">
+            <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-white/70 p-3 text-sm text-slate-700 shadow-sm transition hover:bg-white dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-200 dark:hover:bg-slate-900/70">
+              <input
+                type="checkbox"
+                className="mt-1 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500/20 dark:border-slate-700"
+                defaultChecked
+                {...register('sendInviteEmail')}
+              />
+              <span>
+                <span className="block font-medium text-slate-900 dark:text-slate-100">
+                  Send invite email
+                </span>
+                <span className="mt-0.5 block text-xs text-slate-500">
+                  Sends the employee their profile details and login credentials.
+                </span>
+              </span>
+            </label>
+          </div>
+        ) : null}
         <div>
           <Label htmlFor="baseSalary">Base salary</Label>
           <CurrencyInput
@@ -279,6 +327,38 @@ export function EmployeeFormSections({
             }
           />
           <FieldError message={errors.baseSalary?.message} />
+        </div>
+        <div>
+          <Label htmlFor="housingAllowance">Housing allowance</Label>
+          <CurrencyInput
+            id="housingAllowance"
+            placeholder="e.g. 50000"
+            currencySymbol="₦"
+            value={watch('housingAllowance') ?? undefined}
+            onValueChange={(value) =>
+              setValue(
+                'housingAllowance',
+                Number.isFinite(value) ? value : null,
+                { shouldValidate: true },
+              )
+            }
+          />
+        </div>
+        <div>
+          <Label htmlFor="transportAllowance">Transport allowance</Label>
+          <CurrencyInput
+            id="transportAllowance"
+            placeholder="e.g. 25000"
+            currencySymbol="₦"
+            value={watch('transportAllowance') ?? undefined}
+            onValueChange={(value) =>
+              setValue(
+                'transportAllowance',
+                Number.isFinite(value) ? value : null,
+                { shouldValidate: true },
+              )
+            }
+          />
         </div>
         <div>
           <Label>Pay frequency</Label>
@@ -309,6 +389,48 @@ export function EmployeeFormSections({
             placeholder="e.g. NGN"
             maxLength={3}
             {...register('salaryCurrency')}
+          />
+        </div>
+
+        <div className="md:col-span-2 mt-2">
+          <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+            Bank details
+          </p>
+          <p className="mt-1 text-sm text-slate-500">
+            Used for salary payments to this employee.
+          </p>
+        </div>
+
+        <div>
+          <Label htmlFor="accountName">Account name</Label>
+          <Input
+            id="accountName"
+            placeholder="e.g. Jane Doe"
+            {...register('accountName')}
+          />
+        </div>
+        <div>
+          <Label htmlFor="bankName">Bank</Label>
+          <Input
+            id="bankName"
+            placeholder="e.g. Access Bank"
+            {...register('bankName')}
+          />
+        </div>
+        <div>
+          <Label htmlFor="accountNumber">Account number</Label>
+          <Input
+            id="accountNumber"
+            placeholder="e.g. 0123456789"
+            {...register('accountNumber')}
+          />
+        </div>
+        <div>
+          <Label htmlFor="sortCode">Sort code (optional)</Label>
+          <Input
+            id="sortCode"
+            placeholder="e.g. 12-34-56"
+            {...register('sortCode')}
           />
         </div>
       </FormSection>
@@ -349,8 +471,37 @@ export function EmployeeFormSections({
 
       <FormSection
         title="Tax information"
-        description="Tax registration details for payroll and compliance."
+        description="Nigeria Tax Act 2025 (NTA 2026) — PAYE, rent relief, and statutory deductions."
       >
+        <div>
+          <Label htmlFor="annualRentPaid">Annual rent paid (NGN)</Label>
+          <CurrencyInput
+            id="annualRentPaid"
+            placeholder="e.g. 1200000"
+            currencySymbol="₦"
+            value={watch('annualRentPaid') ?? undefined}
+            onValueChange={(value) =>
+              setValue(
+                'annualRentPaid',
+                Number.isFinite(value) ? value : null,
+                { shouldValidate: true },
+              )
+            }
+          />
+          <p className="mt-1 text-xs text-slate-500">
+            Used for rent relief (20% capped at ₦500,000/year under NTA 2026).
+          </p>
+        </div>
+        <div className="flex flex-col gap-3 md:col-span-2">
+          <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
+            <input type="checkbox" {...register('nhfEnabled')} />
+            Deduct NHF (2.5% of gross)
+          </label>
+          <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
+            <input type="checkbox" {...register('nhisEnabled')} />
+            Deduct NHIS (5% of basic salary)
+          </label>
+        </div>
         <div>
           <Label htmlFor="taxNumber">Tax number</Label>
           <Input
@@ -390,6 +541,60 @@ export function EmployeeFormSections({
           />
         </div>
       </FormSection>
+
+      <Dialog
+        open={departmentDialogOpen}
+        onClose={() => setDepartmentDialogOpen(false)}
+        title="Add department"
+        description="Create a new department and select it for this employee."
+      >
+        <div className="space-y-4">
+          <div>
+            <Label htmlFor="departmentName">Department name</Label>
+            <Input
+              id="departmentName"
+              value={departmentName}
+              onChange={(event) => setDepartmentName(event.target.value)}
+              placeholder="e.g. Operations"
+            />
+          </div>
+          {departmentError ? (
+            <p className="text-sm text-red-600">{departmentError}</p>
+          ) : null}
+          <div className="flex justify-end gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setDepartmentDialogOpen(false)}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="button"
+              loading={createDepartment.isPending}
+              disabled={createDepartmentDisabled}
+              onClick={async () => {
+                setDepartmentError(null);
+                try {
+                  const created = await createDepartment.mutateAsync({
+                    name: normalizedDepartmentName,
+                  });
+                  setValue('departmentId', created.id, { shouldValidate: true });
+                  setDepartmentDialogOpen(false);
+                } catch (error) {
+                  setDepartmentError(
+                    error instanceof ApiError
+                      ? error.message
+                      : 'Failed to create department',
+                  );
+                }
+              }}
+            >
+              Create department
+            </Button>
+          </div>
+        </div>
+      </Dialog>
     </div>
   );
 }
@@ -407,6 +612,11 @@ export function normalizeEmployeeFormInput<T extends CreateHrEmployeeInput>(
     taxStatus: values.taxStatus || null,
     payFrequency: values.payFrequency || null,
     salaryCurrency: values.salaryCurrency?.trim() || 'NGN',
+    sendInviteEmail: values.sendInviteEmail !== false,
+    accountName: values.accountName?.trim() || undefined,
+    bankName: values.bankName?.trim() || undefined,
+    accountNumber: values.accountNumber?.trim() || undefined,
+    sortCode: values.sortCode?.trim() || undefined,
   };
 }
 
@@ -422,5 +632,9 @@ export function normalizeEmployeeUpdateInput<T extends UpdateHrEmployeeInput>(
     taxStatus: rest.taxStatus || null,
     payFrequency: rest.payFrequency || null,
     salaryCurrency: rest.salaryCurrency?.trim() || 'NGN',
+    accountName: rest.accountName?.trim() || undefined,
+    bankName: rest.bankName?.trim() || undefined,
+    accountNumber: rest.accountNumber?.trim() || undefined,
+    sortCode: rest.sortCode?.trim() || undefined,
   } as T;
 }

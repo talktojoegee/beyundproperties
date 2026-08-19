@@ -18,6 +18,7 @@ import { TenantContextData } from '@saas/utils';
 import {
   createCrmLeadSchema,
   listCrmLeadsSchema,
+  listCrmPipelineSchema,
   moveCrmLeadStageSchema,
   updateCrmLeadSchema,
 } from '@saas/validation';
@@ -42,8 +43,12 @@ export class CrmLeadsController {
 
   @Get('pipeline')
   @RequirePermissions(CRM_PERMISSIONS.READ)
-  listByStage(@CurrentTenant() tenant: TenantContextData) {
-    return this.leads.listByStage(tenant.tenantId!);
+  listByStage(
+    @CurrentTenant() tenant: TenantContextData,
+    @Query() query: Record<string, string>,
+  ) {
+    const parsed = listCrmPipelineSchema.parse(query);
+    return this.leads.listByStage(tenant.tenantId!, parsed);
   }
 
   @Get(':id')

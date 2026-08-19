@@ -1,7 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '@saas/database';
 
-export type JournalSourceType = 'crm_invoice' | 'crm_payment';
+export type JournalSourceType =
+  | 'crm_invoice'
+  | 'crm_payment'
+  | 'project_expense'
+  | 'project_income'
+  | 'payroll_run';
 
 export interface JournalPostedInfo {
   journalPosted: boolean;

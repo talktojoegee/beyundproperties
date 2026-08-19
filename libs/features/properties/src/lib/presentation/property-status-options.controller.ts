@@ -10,7 +10,8 @@ import {
   Query,
 } from '@nestjs/common';
 import { ZodBody } from '@saas/backend-core';
-import { PERMISSIONS } from '@saas/constants';
+import { ADDON_SLUGS, PERMISSIONS } from '@saas/constants';
+import { RequireAddon } from '@saas/marketplace';
 import { RequirePermissions } from '@saas/permissions';
 import { CurrentTenant, RequireTenant } from '@saas/tenancy';
 import { TenantContextData } from '@saas/utils';
@@ -23,6 +24,7 @@ import { PropertyStatusOptionService } from '../application/property-status-opti
 
 @Controller('property-status-options')
 @RequireTenant()
+@RequireAddon(ADDON_SLUGS.PROPERTIES)
 export class PropertyStatusOptionsController {
   constructor(private readonly statusOptions: PropertyStatusOptionService) {}
 

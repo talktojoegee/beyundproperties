@@ -287,14 +287,6 @@ export class TenantService {
     if (tenant.status === TenantStatus.Cancelled) {
       throw new ForbiddenException('This account has been cancelled');
     }
-
-    if (
-      tenant.status === TenantStatus.Trial &&
-      tenant.trialEndsAt &&
-      tenant.trialEndsAt < new Date()
-    ) {
-      throw new ForbiddenException('Trial period has expired');
-    }
   }
 
   private toResolvedTenant(tenant: {

@@ -14,7 +14,10 @@ export class PrismaAuthRepository implements IAuthRepository {
 
   async findUserByEmail(email: string): Promise<AuthUser | null> {
     const user = await this.prisma.user.findFirst({
-      where: { email: email.toLowerCase(), deletedAt: null },
+      where: {
+        email: { equals: email.trim().toLowerCase(), mode: 'insensitive' },
+        deletedAt: null,
+      },
     });
     return user ? this.toAuthUser(user) : null;
   }

@@ -1,5 +1,9 @@
 'use client';
 
+import {
+  usePropertyCategoryOptionsAll,
+  usePropertyKindOptionsAll,
+} from '@saas/hooks';
 import type { PropertyDetailDto, PropertyStatusOptionDto } from '@saas/types';
 import {
   Badge,
@@ -30,9 +34,13 @@ import {
 import Link from 'next/link';
 import { ReactNode } from 'react';
 import { PropertyImageCarousel } from './property-image-carousel';
+import { PropertyDetailListingsPanel } from './property-detail-listings-panel';
+import {
+  PropertyDetailOwnershipPanel,
+  PropertyDetailSaleAgentsPanel,
+} from './property-detail-sidebar-panels';
 import {
   PROPERTY_COUNTRY_OPTIONS,
-  PROPERTY_TYPE_OPTIONS,
 } from '../../lib/property-constants';
 import {
   getStatusBadgeTone,
@@ -79,13 +87,14 @@ function MetaChip({ children }: { children: ReactNode }) {
   );
 }
 
-function getTypeLabel(type: string | null): string {
-  if (!type) {
+function getLookupLabel(
+  slug: string | null,
+  options: Array<{ slug: string; label: string }> | undefined,
+): string {
+  if (!slug) {
     return '—';
   }
-  return (
-    PROPERTY_TYPE_OPTIONS.find((option) => option.value === type)?.label ?? type
-  );
+  return options?.find((option) => option.slug === slug)?.label ?? slug;
 }
 
 function getCountryLabel(country: string): string {
@@ -171,6 +180,8 @@ export function PropertyDetailView({
   statusUpdating?: boolean;
   onStatusChange: (slug: string) => void;
 }) {
+  const { data: kindOptions } = usePropertyKindOptionsAll();
+  const { data: categoryOptions } = usePropertyCategoryOptionsAll();
   const statusMeta = statuses?.find(
     (status) => status.slug === property.status,
   );
@@ -214,7 +225,7 @@ export function PropertyDetailView({
             className="flex flex-wrap items-center gap-1 text-sm text-slate-500"
           >
             <Link
-              href="/dashboard/properties"
+              href="/dashboard/properties/listing"
               className="cursor-pointer hover:text-brand-600"
             >
               Properties
@@ -237,7 +248,7 @@ export function PropertyDetailView({
               Edit
             </Button>
           </Link>
-          <Link href="/dashboard/properties">
+          <Link href="/dashboard/properties/listing">
             <Button variant="outline" size="sm" className="cursor-pointer">
               Back
             </Button>
@@ -256,11 +267,36 @@ export function PropertyDetailView({
                 {property.propertyCode && (
                   <MetaChip>{property.propertyCode}</MetaChip>
                 )}
-                <MetaChip>{getTypeLabel(property.type)}</MetaChip>
+                {property.kind ? (
+                  <MetaChip>
+                    {getLookupLabel(property.kind, kindOptions)}
+                  </MetaChip>
+                ) : null}
+                {property.category ? (
+                  <MetaChip>
+                    {getLookupLabel(property.category, categoryOptions)}
+                  </MetaChip>
+                ) : null}
                 <Badge tone={getStatusBadgeTone(statusMeta?.color)}>
                   {getStatusLabel(property.status, statuses)}
                 </Badge>
               </div>
+
+              <DetailField
+                label="Estate / Community"
+                value={
+                  property.estateId && property.estateName ? (
+                    <Link
+                      href={`/dashboard/properties/estates/${property.estateId}`}
+                      className="text-brand-600 hover:underline"
+                    >
+                      {property.estateName}
+                    </Link>
+                  ) : (
+                    '—'
+                  )
+                }
+              />
 
               <div className="rounded-xl border border-slate-200/70 bg-slate-50/80 px-3 py-2.5 dark:border-white/10 dark:bg-white/5">
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
@@ -456,30 +492,7 @@ export function PropertyDetailView({
             </CardBody>
           </Card>
 
-          <Card>
-            <CardHeader
-              title={<SectionTitle icon={Building2} title="Listings" />}
-            />
-            <CardBody className="p-0">
-              <Table>
-                <thead>
-                  <tr>
-                    <Th>Code</Th>
-                    <Th>Agent</Th>
-                    <Th>Type</Th>
-                    <Th>Price</Th>
-                    <Th>Status</Th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <EmptyRow
-                    colSpan={5}
-                    message="No listings for this property yet."
-                  />
-                </tbody>
-              </Table>
-            </CardBody>
-          </Card>
+          <PropertyDetailListingsPanel propertyId={property.id} />
 
           <Card>
             <CardHeader
@@ -513,19 +526,25 @@ export function PropertyDetailView({
           </Card>
         </div>
 
-        <Card className="h-fit xl:sticky xl:top-6">
-          <CardHeader
-            title={
-              <SectionTitle
-                icon={ImageIcon}
-                title={`Property Images${property.images.length > 0 ? ` (${property.images.length})` : ''}`}
-              />
-            }
-          />
-          <CardBody>
-            <PropertyImageCarousel images={property.images} />
-          </CardBody>
-        </Card>
+        <div className="space-y-5 xl:sticky xl:top-6">
+          <Card className="h-fit">
+            <CardHeader
+              title={
+                <SectionTitle
+                  icon={ImageIcon}
+                  title={`Property Images${property.images.length > 0 ? ` (${property.images.length})` : ''}`}
+                />
+              }
+            />
+            <CardBody>
+              <PropertyImageCarousel images={property.images} />
+            </CardBody>
+          </Card>
+
+          <PropertyDetailOwnershipPanel owners={property.owners} />
+
+          <PropertyDetailSaleAgentsPanel />
+        </div>
       </div>
     </div>
   );

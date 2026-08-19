@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '@saas/database';
 import { PaginatedResult } from '@saas/domain-property';
+import { parsePayrollGlAccountCode } from '@saas/constants';
 import {
   CreateAccountingJournalEntryInput,
   UpdateAccountingJournalEntryInput,
@@ -439,6 +440,320 @@ export class AccountingJournalService {
     return this.toEntryDto(entry.id);
   }
 
+  async postProjectExpense(tenantId: string, expenseId: string) {
+    const existing = await this.prisma.accountingJournalEntry.findFirst({
+      where: {
+        tenantId,
+        sourceType: 'project_expense',
+        sourceId: expenseId,
+        status: 'posted',
+      },
+    });
+
+    if (existing) {
+      return this.toEntryDto(existing.id);
+    }
+
+    const expense = await this.prisma.projectExpense.findFirst({
+      where: { id: expenseId, tenantId },
+      include: {
+        project: { select: { name: true } },
+        expenseAccount: true,
+      },
+    });
+
+    if (!expense) {
+      throw new NotFoundException('Project expense not found');
+    }
+
+    if (expense.status !== 'approved') {
+      throw new BadRequestException(
+        'Only approved project expenses can be posted to the ledger',
+      );
+    }
+
+    await this.defaults.ensureTenantDefaults(tenantId);
+
+    const accounts = await this.settings.resolvePostingAccounts(tenantId);
+    const amount = Number(expense.amount.toString());
+    const entryDate = expense.expenseDate;
+    const entryNumber = await this.nextEntryNumber(tenantId);
+    const projectLabel = expense.project.name;
+    const creditAccount =
+      expense.paymentMethod === 'cash' ? accounts.cash : accounts.ap;
+    const expenseAccount =
+      expense.expenseAccount && expense.expenseAccount.isActive
+        ? expense.expenseAccount
+        : accounts.expense;
+
+    const entry = await this.prisma.accountingJournalEntry.create({
+      data: {
+        tenantId,
+        entryNumber,
+        entryDate,
+        description: `Project expense ${expense.reference} — ${projectLabel}`,
+        sourceType: 'project_expense',
+        sourceId: expenseId,
+        status: 'posted',
+        postedAt: new Date(),
+        lines: {
+          create: [
+            {
+              tenantId,
+              accountId: expenseAccount.id,
+              description: expense.description,
+              debit: amount,
+              credit: 0,
+              sortOrder: 0,
+            },
+            {
+              tenantId,
+              accountId: creditAccount.id,
+              description:
+                expense.paymentMethod === 'cash'
+                  ? `Cash payment — ${expense.reference}`
+                  : `Accounts payable — ${expense.reference}`,
+              debit: 0,
+              credit: amount,
+              sortOrder: 1,
+            },
+          ],
+        },
+      },
+    });
+
+    return this.toEntryDto(entry.id);
+  }
+
+  async postProjectIncome(tenantId: string, incomeId: string) {
+    const existing = await this.prisma.accountingJournalEntry.findFirst({
+      where: {
+        tenantId,
+        sourceType: 'project_income',
+        sourceId: incomeId,
+        status: 'posted',
+      },
+    });
+
+    if (existing) {
+      return this.toEntryDto(existing.id);
+    }
+
+    const income = await this.prisma.projectIncome.findFirst({
+      where: { id: incomeId, tenantId },
+      include: {
+        project: { select: { name: true } },
+        revenueAccount: true,
+      },
+    });
+
+    if (!income) {
+      throw new NotFoundException('Project income not found');
+    }
+
+    if (income.status !== 'received') {
+      throw new BadRequestException(
+        'Only received project income can be posted to the ledger',
+      );
+    }
+
+    await this.defaults.ensureTenantDefaults(tenantId);
+
+    const accounts = await this.settings.resolvePostingAccounts(tenantId);
+    const amount = Number(income.amount.toString());
+    const entryDate = income.incomeDate;
+    const entryNumber = await this.nextEntryNumber(tenantId);
+    const projectLabel = income.project.name;
+    const revenueAccount =
+      income.revenueAccount && income.revenueAccount.isActive
+        ? income.revenueAccount
+        : accounts.revenue;
+
+    const entry = await this.prisma.accountingJournalEntry.create({
+      data: {
+        tenantId,
+        entryNumber,
+        entryDate,
+        description: `Project income ${income.reference} — ${projectLabel}`,
+        sourceType: 'project_income',
+        sourceId: incomeId,
+        status: 'posted',
+        postedAt: new Date(),
+        lines: {
+          create: [
+            {
+              tenantId,
+              accountId: accounts.cash.id,
+              description: `Receipt — ${income.reference}`,
+              debit: amount,
+              credit: 0,
+              sortOrder: 0,
+            },
+            {
+              tenantId,
+              accountId: revenueAccount.id,
+              description: income.description,
+              debit: 0,
+              credit: amount,
+              sortOrder: 1,
+            },
+          ],
+        },
+      },
+    });
+
+    return this.toEntryDto(entry.id);
+  }
+
+  async postPayrollRun(tenantId: string, runId: string) {
+    const existing = await this.prisma.accountingJournalEntry.findFirst({
+      where: {
+        tenantId,
+        sourceType: 'payroll_run',
+        sourceId: runId,
+        status: 'posted',
+      },
+    });
+
+    if (existing) {
+      await this.prisma.payrollRun.updateMany({
+        where: { id: runId, tenantId },
+        data: { postedToGl: true },
+      });
+      return this.toEntryDto(existing.id);
+    }
+
+    const run = await this.prisma.payrollRun.findFirst({
+      where: { id: runId, tenantId },
+    });
+
+    if (!run) {
+      throw new NotFoundException('Payroll run not found');
+    }
+
+    if (run.status !== 'paid') {
+      throw new BadRequestException(
+        'Only paid payroll runs can be posted to the ledger',
+      );
+    }
+
+    const payslipTotals = await this.prisma.hrPayslip.aggregate({
+      where: { tenantId, payrollRunId: runId },
+      _sum: {
+        pensionEmployee: true,
+        pensionEmployer: true,
+        nhfAmount: true,
+        nhisAmount: true,
+      },
+    });
+
+    await this.defaults.ensureTenantDefaults(tenantId);
+    const accounts = await this.resolvePayrollAccounts(tenantId);
+
+    const gross = Number(run.totalGross);
+    const net = Number(run.totalNet);
+    const paye = Number(run.totalPaye);
+    const pensionEmployee = Number(payslipTotals._sum.pensionEmployee ?? 0);
+    const pensionEmployer = Number(payslipTotals._sum.pensionEmployer ?? 0);
+    const nhf = Number(payslipTotals._sum.nhfAmount ?? 0);
+    const nhis = Number(payslipTotals._sum.nhisAmount ?? 0);
+    const pensionTotal = pensionEmployee + pensionEmployer;
+    const expenseDebit = gross + pensionEmployer;
+
+    const creditLines: Array<{
+      accountId: string;
+      description: string;
+      amount: number;
+      sortOrder: number;
+    }> = [];
+    let sortOrder = 1;
+
+    const pushCredit = (
+      accountId: string,
+      description: string,
+      amount: number,
+    ) => {
+      if (amount <= 0) return;
+      creditLines.push({
+        accountId,
+        description,
+        amount,
+        sortOrder: sortOrder++,
+      });
+    };
+
+    pushCredit(accounts.salaryPayable.id, 'Net salaries payable', net);
+    pushCredit(accounts.payePayable.id, 'PAYE withheld', paye);
+    pushCredit(
+      accounts.pensionPayable.id,
+      'Pension contributions payable',
+      pensionTotal,
+    );
+    pushCredit(accounts.nhfPayable.id, 'NHF deductions payable', nhf);
+    pushCredit(accounts.nhisPayable.id, 'NHIS deductions payable', nhis);
+
+    const totalCredits = creditLines.reduce(
+      (sum, line) => sum + line.amount,
+      0,
+    );
+
+    if (Math.abs(totalCredits - expenseDebit) > 0.02) {
+      throw new BadRequestException(
+        'Payroll journal does not balance. Reprocess the payroll run and try again.',
+      );
+    }
+
+    const entryDate = run.paidAt ?? run.payDate;
+    const entryNumber = await this.nextEntryNumber(tenantId);
+    const periodStart = run.periodStart.toISOString().slice(0, 10);
+    const periodEnd = run.periodEnd.toISOString().slice(0, 10);
+    const periodLabel = `${periodStart} – ${periodEnd}`;
+
+    const entryId = (await this.prisma.$transaction(async (tx) => {
+      const created = await tx.accountingJournalEntry.create({
+        data: {
+          tenantId,
+          entryNumber,
+          entryDate,
+          description: `Payroll run ${periodLabel}`,
+          sourceType: 'payroll_run',
+          sourceId: runId,
+          status: 'posted',
+          postedAt: new Date(),
+          lines: {
+            create: [
+              {
+                tenantId,
+                accountId: accounts.salaryExpense.id,
+                description: `Salary expense — ${periodLabel}`,
+                debit: expenseDebit,
+                credit: 0,
+                sortOrder: 0,
+              },
+              ...creditLines.map((line) => ({
+                tenantId,
+                accountId: line.accountId,
+                description: line.description,
+                debit: 0,
+                credit: line.amount,
+                sortOrder: line.sortOrder,
+              })),
+            ],
+          },
+        },
+      });
+
+      await tx.payrollRun.update({
+        where: { id: runId },
+        data: { postedToGl: true },
+      });
+
+      return created.id;
+    })) as string;
+
+    return this.toEntryDto(entryId);
+  }
+
   private buildEntryDateFilter(dateFrom?: string, dateTo?: string) {
     if (!dateFrom && !dateTo) {
       return undefined;
@@ -575,5 +890,59 @@ export class AccountingJournalService {
       );
     }
     return entry;
+  }
+
+  private async resolvePayrollAccounts(tenantId: string) {
+    const settings = await this.prisma.payrollSettings.findUnique({
+      where: { tenantId },
+    });
+
+    if (!settings) {
+      throw new BadRequestException(
+        'Configure payroll GL accounts before posting payroll to the ledger.',
+      );
+    }
+
+    const resolve = async (
+      label: string | null,
+      fieldLabel: string,
+    ) => {
+      const code = parsePayrollGlAccountCode(label);
+      if (!code) {
+        throw new BadRequestException(
+          `Payroll GL mapping for ${fieldLabel} is not configured.`,
+        );
+      }
+
+      const account = await this.prisma.accountingAccount.findFirst({
+        where: { tenantId, code, isActive: true },
+      });
+
+      if (!account) {
+        throw new BadRequestException(
+          `GL account ${code} (${fieldLabel}) was not found. Open payroll settings to seed payroll accounts.`,
+        );
+      }
+
+      return account;
+    };
+
+    return {
+      salaryExpense: await resolve(
+        settings.glSalaryExpense,
+        'salary expense',
+      ),
+      salaryPayable: await resolve(
+        settings.glSalaryPayable,
+        'salaries payable',
+      ),
+      payePayable: await resolve(settings.glPayePayable, 'PAYE payable'),
+      pensionPayable: await resolve(
+        settings.glPensionPayable,
+        'pension payable',
+      ),
+      nhfPayable: await resolve(settings.glNhfPayable, 'NHF payable'),
+      nhisPayable: await resolve(settings.glNhisPayable, 'NHIS payable'),
+    };
   }
 }

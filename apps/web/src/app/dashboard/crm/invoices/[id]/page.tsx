@@ -5,7 +5,7 @@ import {
   downloadCrmPaymentReceipt,
   useCrmInvoice,
   useCrmPayments,
-  useDeleteCrmInvoice,
+  useArchiveCrmInvoice,
   useSendCrmInvoiceEmail,
   useUpdateCrmInvoice,
 } from '@saas/hooks';
@@ -61,7 +61,7 @@ export default function CrmInvoiceDetailPage() {
     Boolean(params.id),
   );
   const updateInvoice = useUpdateCrmInvoice();
-  const deleteInvoice = useDeleteCrmInvoice();
+  const archiveInvoice = useArchiveCrmInvoice();
   const sendEmail = useSendCrmInvoiceEmail();
 
   const [sendOpen, setSendOpen] = useState(false);
@@ -87,9 +87,9 @@ export default function CrmInvoiceDetailPage() {
     });
   }
 
-  async function handleCancel() {
-    if (!invoice || !window.confirm('Cancel this draft invoice?')) return;
-    await deleteInvoice.mutateAsync(invoice.id);
+  async function handleArchive() {
+    if (!invoice || !window.confirm('Archive this invoice?')) return;
+    await archiveInvoice.mutateAsync(invoice.id);
     router.push('/dashboard/crm/invoices');
   }
 
@@ -140,6 +140,7 @@ export default function CrmInvoiceDetailPage() {
     invoice.status !== 'paid' &&
     invoice.status !== 'cancelled' &&
     invoice.status !== 'draft';
+  const canArchive = invoice.status !== 'paid';
   const payments = paymentsData?.data ?? [];
 
   return (
@@ -181,13 +182,13 @@ export default function CrmInvoiceDetailPage() {
                 Send by email
               </Button>
             ) : null}
-            {invoice.status === 'draft' ? (
+            {canArchive ? (
               <Button
                 variant="outline"
-                onClick={handleCancel}
-                disabled={deleteInvoice.isPending}
+                onClick={handleArchive}
+                disabled={archiveInvoice.isPending}
               >
-                Cancel invoice
+                Archive invoice
               </Button>
             ) : null}
           </div>

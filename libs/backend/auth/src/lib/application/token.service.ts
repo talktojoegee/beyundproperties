@@ -39,9 +39,22 @@ export class TokenService {
     });
   }
 
+  createRefreshToken(payload: AccessTokenPayload): string {
+    return this.jwtService.sign(payload, {
+      secret: this.configService.getOrThrow<string>('JWT_REFRESH_SECRET'),
+      expiresIn: this.getRefreshExpiresInSeconds(),
+    });
+  }
+
   verifyAccessToken(token: string): AccessTokenPayload {
     return this.jwtService.verify<AccessTokenPayload>(token, {
       secret: this.configService.getOrThrow<string>('JWT_ACCESS_SECRET'),
+    });
+  }
+
+  verifyRefreshToken(token: string): AccessTokenPayload {
+    return this.jwtService.verify<AccessTokenPayload>(token, {
+      secret: this.configService.getOrThrow<string>('JWT_REFRESH_SECRET'),
     });
   }
 
@@ -54,6 +67,10 @@ export class TokenService {
 
   getAccessExpiresInSeconds(): number {
     return Math.floor(parseDurationToMs(this.accessExpiresIn) / 1000);
+  }
+
+  getRefreshExpiresInSeconds(): number {
+    return Math.floor(parseDurationToMs(this.refreshExpiresIn) / 1000);
   }
 
   toAuthenticatedUser(payload: AccessTokenPayload): AuthenticatedUser {

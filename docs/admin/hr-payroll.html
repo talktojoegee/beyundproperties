@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HR & Payroll — SaaS Properties Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script src="assets/admin-theme.js"></script>
+    <link rel="stylesheet" href="assets/admin.css" />
+  </head>
+  <body data-page="hr-payroll">
+    <div class="layout">
+      <aside class="sidebar" id="admin-sidebar"></aside>
+      <main class="main" id="page-root"></main>
+    </div>
+    <script src="assets/admin.js"></script>
+    <script>
+      Admin.mountPage(
+        Admin.topbar('HR & Payroll', 'Employees, attendance, leave, payroll runs, and payslip generation across tenants.', Admin.defaultActions()) +
+        `<div class="grid grid-kpi mb-3">
+          <div class="card kpi blue"><div class="kpi-label">Employees (platform)</div><div class="kpi-value">8,420</div><div class="kpi-trend up">+124 this month</div></div>
+          <div class="card kpi green"><div class="kpi-label">Clocked in today</div><div class="kpi-value">2,184</div><div class="kpi-trend neutral">26% of workforce</div></div>
+          <div class="card kpi violet"><div class="kpi-label">Payroll runs (month)</div><div class="kpi-value">89</div><div class="kpi-trend neutral">2 processing</div></div>
+          <div class="card kpi cyan"><div class="kpi-label">Payslips generated</div><div class="kpi-value">6,102</div><div class="kpi-trend up">PDF export enabled</div></div>
+        </div>
+        <div class="grid grid-2">
+          <div class="card"><div class="card-header"><h3>Payroll runs by status</h3></div><div class="card-body">
+            <div class="stat-row"><span>Draft</span><span>12</span></div>
+            <div class="stat-row"><span>Processing</span><span>2</span></div>
+            <div class="stat-row"><span>Approved</span><span>71</span></div>
+            <div class="stat-row"><span>Posted to accounting</span><span>58</span></div>
+          </div></div>
+          <div class="card"><div class="card-header"><h3>Attendance today</h3></div><div class="card-body"><div class="chart-wrap" id="attendance-chart"></div></div></div>
+        </div>
+        <div class="section-title">Recent payroll activity</div>
+        <div class="card"><div class="card-body table-wrap"><table><thead><tr><th>Tenant</th><th>Run</th><th>Period</th><th>Employees</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Acme Estates</td><td class="mono">PR-2026-06</td><td>Jun 2026</td><td>24</td><td><span class="status healthy"><span class="dot"></span> approved</span></td></tr>
+          <tr><td>Greenfield PM</td><td class="mono">PR-2026-06</td><td>Jun 2026</td><td>31</td><td><span class="status degraded"><span class="dot"></span> processing</span></td></tr>
+          <tr><td>Urban Living Co</td><td class="mono">PR-2026-05</td><td>May 2026</td><td>18</td><td><span class="status healthy"><span class="dot"></span> posted</span></td></tr>
+        </tbody></table></div></div>`);
+      Admin.renderChart('attendance-chart', [420, 890, 1240, 1840, 2100, 2184], ['6am', '8am', '10am', '12pm', '2pm', '4pm']);
+    </script>
+  </body>
+</html>

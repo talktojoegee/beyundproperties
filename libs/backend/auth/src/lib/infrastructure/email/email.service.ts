@@ -5,6 +5,15 @@ import {
   buildInvoiceEmailHtml,
   buildInvoiceEmailText,
 } from './invoice-email.template';
+import {
+  buildCalendarReminderEmailHtml,
+  buildCalendarReminderEmailText,
+  type CalendarReminderEmailParams,
+} from './calendar-reminder-email.template';
+import {
+  buildPasswordResetEmailHtml,
+  buildPasswordResetEmailText,
+} from './password-reset-email.template';
 
 export interface EmailMessage {
   to: string;
@@ -19,6 +28,15 @@ export class EmailService {
 
   constructor(private readonly configService: ConfigService) {}
 
+  hasDeliveryConfigured(): boolean {
+    return Boolean(this.configService.get<string>('MAILTRAP_API_TOKEN'));
+  }
+
+  isSandboxMode(): boolean {
+    const inboxId = this.configService.get<string>('MAILTRAP_INBOX_ID');
+    return this.isMailtrapSandboxEnabled() || Boolean(inboxId);
+  }
+
   async send(message: EmailMessage): Promise<void> {
     const apiToken = this.configService.get<string>('MAILTRAP_API_TOKEN');
 
@@ -32,10 +50,13 @@ export class EmailService {
       'noreply@saas-properties.local',
     );
 
+    this.logger.warn(
+      `[DEV EMAIL — not sent] MAILTRAP_API_TOKEN is missing. Configure Mailtrap in .env or use the development reset link from the API response.`,
+    );
     this.logger.log(
       `[DEV EMAIL] from=${from} to=${message.to} subject="${message.subject}"`,
     );
-    this.logger.debug(message.text ?? message.html);
+    this.logger.log(message.text ?? message.html.replace(/<[^>]+>/g, ' '));
   }
 
   private async sendViaMailtrap(
@@ -252,7 +273,7 @@ export class EmailService {
   async sendVerificationEmail(email: string, token: string): Promise<void> {
     const appUrl = this.configService.get<string>(
       'APP_URL',
-      'http://localhost:4200',
+      'http://localhost:4300',
     );
     const link = `${appUrl}/verify-email?token=${token}`;
 
@@ -264,19 +285,36 @@ export class EmailService {
     });
   }
 
-  async sendPasswordResetEmail(email: string, token: string): Promise<void> {
+  async sendPasswordResetEmail(
+    email: string,
+    token: string,
+    tenantName: string,
+  ): Promise<boolean> {
+    if (!this.hasDeliveryConfigured()) {
+      this.logger.warn(
+        `[DEV EMAIL — not sent] MAILTRAP_API_TOKEN is missing for password reset to ${email}`,
+      );
+      return false;
+    }
+
     const appUrl = this.configService.get<string>(
       'APP_URL',
-      'http://localhost:4200',
+      'http://localhost:4300',
     );
-    const link = `${appUrl}/reset-password?token=${token}`;
+    const appName = this.configService.get<string>(
+      'MAILTRAP_FROM_NAME',
+      'SaaS Properties',
+    );
+    const link = `${appUrl}/reset-password?token=${encodeURIComponent(token)}`;
+    const params = { resetUrl: link, tenantName, appName };
 
     await this.send({
       to: email,
-      subject: 'Reset your password',
-      html: `<p>Click <a href="${link}">here</a> to reset your password.</p>`,
-      text: `Reset your password: ${link}`,
+      subject: `Reset your ${tenantName} password`,
+      html: buildPasswordResetEmailHtml(params),
+      text: buildPasswordResetEmailText(params),
     });
+    return true;
   }
 
   async sendInvoiceEmail(params: {
@@ -294,6 +332,18 @@ export class EmailService {
       subject: `Invoice ${params.invoiceNumber} from ${params.tenantName}`,
       html: buildInvoiceEmailHtml(params),
       text: buildInvoiceEmailText(params),
+    });
+  }
+
+  async sendCalendarReminderEmail(
+    to: string,
+    params: CalendarReminderEmailParams,
+  ): Promise<void> {
+    await this.send({
+      to,
+      subject: `Reminder: ${params.title}`,
+      html: buildCalendarReminderEmailHtml(params),
+      text: buildCalendarReminderEmailText(params),
     });
   }
 }

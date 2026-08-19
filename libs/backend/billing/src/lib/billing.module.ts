@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { NotificationsModule } from '@saas/notifications';
 import { BillingCustomerService } from './application/billing-customer.service';
 import { PaymentGatewayRegistry } from './application/payment-gateway.registry';
 import { SubscriptionService } from './application/subscription.service';
@@ -14,6 +15,7 @@ import { BillingController } from './presentation/billing.controller';
 import { WebhooksController } from './presentation/webhooks.controller';
 
 @Module({
+  imports: [NotificationsModule],
   controllers: [BillingController, WebhooksController],
   providers: [
     StripePaymentGateway,

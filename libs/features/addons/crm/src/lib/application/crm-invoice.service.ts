@@ -990,16 +990,22 @@ export class CrmInvoiceService {
     };
   }
 
-  async remove(tenantId: string, id: string) {
+  async archive(tenantId: string, id: string) {
     const invoice = await this.requireInvoice(tenantId, id);
-    if (invoice.status !== 'draft') {
-      throw new BadRequestException('Only draft invoices can be cancelled');
+    if (invoice.status === 'paid') {
+      throw new BadRequestException('Paid invoices cannot be archived');
+    }
+    if (invoice.deletedAt) {
+      throw new BadRequestException('Invoice is already archived');
     }
     await this.prisma.crmInvoice.update({
       where: { id },
-      data: { deletedAt: new Date(), status: 'cancelled' },
+      data: {
+        deletedAt: new Date(),
+        status: invoice.status === 'draft' ? 'cancelled' : invoice.status,
+      },
     });
-    return { message: 'Invoice cancelled' };
+    return { message: 'Invoice archived' };
   }
 
   private async validateRelations(

@@ -6,11 +6,12 @@ import {
   HttpException,
   HttpStatus,
 } from '@nestjs/common';
-import { ADDON_TRIAL_DAYS, CORE_ADDON_SLUGS } from '@saas/constants';
+import { CORE_ADDON_SLUGS, parseAddonBillingConfig } from '@saas/constants';
 import { Prisma, PrismaService } from '@saas/database';
 import { InstallAddonInput } from '@saas/validation';
 import { RoleService } from '@saas/permissions';
 import { AddonCatalogService } from './addon-catalog.service';
+import { AddonPeriodHistoryService } from './addon-period-history.service';
 import { AddonRegistryService } from './addon-registry.service';
 
 @Injectable()
@@ -20,6 +21,7 @@ export class AddonLifecycleService {
     private readonly catalog: AddonCatalogService,
     private readonly registry: AddonRegistryService,
     private readonly roleService: RoleService,
+    private readonly periods: AddonPeriodHistoryService,
   ) {}
 
   async install(tenantId: string, slug: string, input: InstallAddonInput = {}) {
@@ -52,7 +54,11 @@ export class AddonLifecycleService {
     const installed = await this.catalog.listTenantAddons(tenantId);
 
     for (const tenantAddon of installed) {
-      if (!this.catalog.isReadableStatus(tenantAddon.status)) {
+      if (!this.catalog.isReadableStatus(
+        tenantAddon.status,
+        tenantAddon.trialEndsAt,
+        tenantAddon.graceEndsAt,
+      )) {
         continue;
       }
 
@@ -69,7 +75,14 @@ export class AddonLifecycleService {
     for (const slug of CORE_ADDON_SLUGS) {
       const existing = await this.catalog.getTenantAddon(tenantId, slug);
 
-      if (existing && this.catalog.isReadableStatus(existing.status)) {
+      if (
+        existing &&
+        this.catalog.isReadableStatus(
+          existing.status,
+          existing.trialEndsAt,
+          existing.graceEndsAt,
+        )
+      ) {
         continue;
       }
 
@@ -89,7 +102,11 @@ export class AddonLifecycleService {
 
     for (const slug of CORE_ADDON_SLUGS) {
       const installed = await this.catalog.getTenantAddon(tenantId, slug);
-      if (!installed || !this.catalog.isReadableStatus(installed.status)) {
+      if (!installed || !this.catalog.isReadableStatus(
+        installed.status,
+        installed.trialEndsAt,
+        installed.graceEndsAt,
+      )) {
         continue;
       }
 
@@ -109,6 +126,7 @@ export class AddonLifecycleService {
       await this.requireSubscriptionIfPaid(tenantId, slug);
     }
     const tenantAddon = await this.requireTenantAddon(tenantId, slug);
+    const paidPeriodEnd = tenantAddon.subscription?.currentPeriodEnd ?? null;
 
     const updated = await this.prisma.tenantAddon.update({
       where: { id: tenantAddon.id },
@@ -116,10 +134,10 @@ export class AddonLifecycleService {
         status: 'active',
         activatedAt: new Date(),
         deactivatedAt: null,
-        trialEndsAt: null,
+        trialEndsAt: paidPeriodEnd ? null : tenantAddon.trialEndsAt,
         graceEndsAt: null,
       },
-      include: { addon: true },
+      include: { addon: true, subscription: true },
     });
 
     const addonModule = this.registry.getBySlug(slug);
@@ -212,8 +230,12 @@ export class AddonLifecycleService {
     addon: NonNullable<Awaited<ReturnType<AddonCatalogService['findBySlug']>>>,
     config: Record<string, unknown> = {},
   ) {
+    const billing = parseAddonBillingConfig(
+      (addon.metadata as Record<string, unknown>) ?? {},
+    );
+    const trialDays = addon.isCore ? 0 : billing.trialDays;
     const trialEndsAt = new Date();
-    trialEndsAt.setDate(trialEndsAt.getDate() + ADDON_TRIAL_DAYS);
+    trialEndsAt.setDate(trialEndsAt.getDate() + trialDays);
     const isFree = Number(addon.price) <= 0;
 
     const tenantAddon = await this.prisma.tenantAddon.create({
@@ -239,6 +261,15 @@ export class AddonLifecycleService {
       await addonModule.onActivate(tenantId);
     }
 
+    await this.periods.record({
+      tenantId,
+      tenantAddonId: tenantAddon.id,
+      source: isFree ? 'checkout' : 'trial',
+      startsAt: tenantAddon.activatedAt ?? tenantAddon.installedAt,
+      endsAt: tenantAddon.trialEndsAt,
+      note: isFree ? 'Core/free addon activated' : 'Trial started',
+    });
+
     return tenantAddon;
   }
 
@@ -250,7 +281,14 @@ export class AddonLifecycleService {
       const depSlug = dependency.dependsOn.slug;
       const existing = await this.catalog.getTenantAddon(tenantId, depSlug);
 
-      if (existing && this.catalog.isReadableStatus(existing.status)) {
+      if (
+        existing &&
+        this.catalog.isReadableStatus(
+          existing.status,
+          existing.trialEndsAt,
+          existing.graceEndsAt,
+        )
+      ) {
         continue;
       }
 
@@ -336,7 +374,14 @@ export class AddonLifecycleService {
         tenantId,
         dependent.addon.slug,
       );
-      if (installed && this.catalog.isReadableStatus(installed.status)) {
+      if (
+        installed &&
+        this.catalog.isReadableStatus(
+          installed.status,
+          installed.trialEndsAt,
+          installed.graceEndsAt,
+        )
+      ) {
         throw new BadRequestException(
           `Cannot uninstall: "${dependent.addon.slug}" depends on this addon`,
         );

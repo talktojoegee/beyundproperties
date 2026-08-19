@@ -4,11 +4,54 @@ import { NestExpressApplication } from '@nestjs/platform-express';
 import { HttpExceptionFilter, ResponseInterceptor } from '@saas/backend-core';
 import { API_PREFIX } from '@saas/constants';
 import cookieParser from 'cookie-parser';
-import { join } from 'path';
+import { config as loadEnv } from 'dotenv';
+import { existsSync } from 'fs';
+import { dirname, join, resolve } from 'path';
 import { AppModule } from './app/app.module';
 
+function findAndLoadEnv(): string | null {
+  const candidates: string[] = [];
+
+  if (require.main?.filename) {
+    candidates.push(resolve(dirname(require.main.filename), '../../../.env'));
+  }
+
+  candidates.push(resolve(process.cwd(), '.env'));
+
+  let searchDir = process.cwd();
+  for (let depth = 0; depth < 5; depth += 1) {
+    candidates.push(join(searchDir, '.env'));
+    const parent = dirname(searchDir);
+    if (parent === searchDir) {
+      break;
+    }
+    searchDir = parent;
+  }
+
+  const seen = new Set<string>();
+  for (const envPath of candidates) {
+    if (seen.has(envPath) || !existsSync(envPath)) {
+      continue;
+    }
+    seen.add(envPath);
+    loadEnv({ path: envPath, override: true });
+    return envPath;
+  }
+
+  return null;
+}
+
+const loadedEnvPath = findAndLoadEnv();
+if (process.env['NODE_ENV'] !== 'production') {
+  Logger.log(
+    `[env] ${loadedEnvPath ?? 'No .env file found'} (Mailtrap: ${
+      process.env['MAILTRAP_API_TOKEN'] ? 'configured' : 'missing'
+    }, OpenAI: ${process.env['OPENAI_API_KEY'] ? 'configured' : 'missing'})`,
+  );
+}
+
 function isAllowedCorsOrigin(origin: string): boolean {
-  const appUrl = process.env['APP_URL'] ?? 'http://localhost:4200';
+  const appUrl = process.env['APP_URL'] ?? 'http://localhost:4300';
   const rootDomain = process.env['ROOT_DOMAIN'] ?? 'localhost';
 
   if (origin === appUrl) {
@@ -22,7 +65,11 @@ function isAllowedCorsOrigin(origin: string): boolean {
     }
 
     if (rootDomain === 'localhost') {
-      return hostname === 'localhost' || hostname.endsWith('.localhost');
+      return (
+        hostname === 'localhost' ||
+        hostname === '127.0.0.1' ||
+        hostname.endsWith('.localhost')
+      );
     }
 
     return hostname === rootDomain || hostname.endsWith(`.${rootDomain}`);

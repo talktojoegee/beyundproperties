@@ -1,7 +1,6 @@
 import {
   Body,
   Controller,
-  Delete,
   Get,
   Param,
   ParseUUIDPipe,
@@ -121,12 +120,12 @@ export class CrmInvoicesController {
     return this.invoices.update(tenant.tenantId!, id, body);
   }
 
-  @Delete(':id')
+  @Post(':id/archive')
   @RequirePermissions(CRM_PERMISSIONS.DELETE)
-  remove(
+  archive(
     @CurrentTenant() tenant: TenantContextData,
     @Param('id', ParseUUIDPipe) id: string,
   ) {
-    return this.invoices.remove(tenant.tenantId!, id);
+    return this.invoices.archive(tenant.tenantId!, id);
   }
 }

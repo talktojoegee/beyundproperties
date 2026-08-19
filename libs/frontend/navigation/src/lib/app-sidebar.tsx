@@ -13,8 +13,28 @@ function isChildNavActive(child: AppNavChild, pathname: string): boolean {
     return child.children.some((nested) => isChildNavActive(nested, pathname));
   }
 
-  if (child.id === 'properties-list') {
-    return pathname === '/dashboard/properties';
+  if (child.id === 'properties-listing-create') {
+    return pathname === '/dashboard/properties/listings/new';
+  }
+
+  if (child.id === 'properties-listing-manage') {
+    return (
+      pathname === '/dashboard/properties' ||
+      pathname === '/dashboard/properties/listing' ||
+      (pathname.startsWith('/dashboard/properties/listings/') &&
+        pathname !== '/dashboard/properties/listings/new')
+    );
+  }
+
+  if (child.id === 'properties-listing') {
+    return (
+      pathname === '/dashboard/properties/listing' ||
+      pathname.startsWith('/dashboard/properties/listings/')
+    );
+  }
+
+  if (child.id === 'properties-manage') {
+    return pathname === '/dashboard/properties/manage';
   }
 
   if (child.id === 'properties-new') {
@@ -27,8 +47,70 @@ function isChildNavActive(child: AppNavChild, pathname: string): boolean {
   if (child.id === 'properties-settings') {
     return (
       pathname === '/dashboard/properties/settings' ||
-      pathname.startsWith('/dashboard/properties/settings/')
+      pathname.startsWith('/dashboard/properties/settings/') ||
+      pathname.startsWith('/dashboard/properties/types') ||
+      pathname.startsWith('/dashboard/properties/categories')
     );
+  }
+
+  if (child.id === 'properties-estates') {
+    return pathname.startsWith('/dashboard/properties/estates');
+  }
+
+  if (child.id === 'properties-ownership') {
+    return pathname.startsWith('/dashboard/properties/ownership');
+  }
+
+  if (child.id === 'properties-documents') {
+    return pathname.startsWith('/dashboard/properties/documents');
+  }
+
+  if (child.id === 'properties-tenancy') {
+    return pathname.startsWith('/dashboard/properties/tenancy');
+  }
+
+  if (child.id === 'properties-reports') {
+    return pathname.startsWith('/dashboard/properties/reports');
+  }
+
+  if (child.id === 'properties-agents') {
+    return pathname.startsWith('/dashboard/agents');
+  }
+
+  if (child.id === 'agents-overview') {
+    return pathname === '/dashboard/agents';
+  }
+
+  if (child.id === 'agents-field') {
+    return pathname.startsWith('/dashboard/agents/field');
+  }
+
+  if (child.id === 'agents-assignments') {
+    return pathname.startsWith('/dashboard/agents/assignments');
+  }
+
+  if (child.id === 'agents-commissions') {
+    return pathname.startsWith('/dashboard/agents/commissions');
+  }
+
+  if (child.id === 'agents-payouts') {
+    return pathname.startsWith('/dashboard/agents/payouts');
+  }
+
+  if (child.id === 'agents-visits') {
+    return pathname.startsWith('/dashboard/agents/visits');
+  }
+
+  if (child.id === 'agents-territories') {
+    return pathname.startsWith('/dashboard/agents/territories');
+  }
+
+  if (child.id === 'properties-inspections') {
+    return pathname.startsWith('/dashboard/inspection');
+  }
+
+  if (child.id === 'inspection-overview') {
+    return pathname === '/dashboard/inspection';
   }
 
   if (child.id === 'crm-overview') {
@@ -228,8 +310,127 @@ function isChildNavActive(child: AppNavChild, pathname: string): boolean {
     return pathname.startsWith('/dashboard/leave/calendar');
   }
 
-  if (child.id === 'hr-payroll') {
-    return pathname.startsWith('/dashboard/payroll');
+  if (child.id === 'payroll-overview' || child.id === 'payroll') {
+    return (
+      pathname === '/dashboard/payroll' ||
+      pathname === '/dashboard/payroll/'
+    );
+  }
+
+  if (child.id === 'payroll-runs') {
+    return pathname.startsWith('/dashboard/payroll/runs');
+  }
+
+  if (child.id === 'payroll-payslips') {
+    return pathname.startsWith('/dashboard/payroll/payslips');
+  }
+
+  if (child.id === 'payroll-settings') {
+    return pathname.startsWith('/dashboard/payroll/settings');
+  }
+
+  if (child.id === 'payroll-tax-bands') {
+    return pathname.startsWith('/dashboard/payroll/tax-bands');
+  }
+
+  if (child.id === 'payroll-tax-reliefs') {
+    return pathname.startsWith('/dashboard/payroll/tax-reliefs');
+  }
+
+  if (child.id === 'payroll-deductions') {
+    return pathname.startsWith('/dashboard/payroll/deductions');
+  }
+
+  if (child.id === 'payroll-salary-structures') {
+    return pathname.startsWith('/dashboard/payroll/salary-structures');
+  }
+
+  if (child.id === 'payroll') {
+    return pathname === '/dashboard/payroll' || pathname === '/dashboard/payroll/';
+  }
+
+  if (child.id === 'projects-overview' || child.id === 'projects') {
+    return (
+      pathname === '/dashboard/projects' ||
+      pathname === '/dashboard/projects/'
+    );
+  }
+
+  if (child.id === 'projects-list') {
+    return (
+      pathname.startsWith('/dashboard/projects/list') ||
+      pathname.startsWith('/dashboard/projects/new') ||
+      /^\/dashboard\/projects\/[^/]+$/.test(pathname)
+    );
+  }
+
+  if (child.id === 'projects-tasks') {
+    return pathname.startsWith('/dashboard/projects/tasks');
+  }
+
+  if (child.id === 'projects-board') {
+    return pathname.startsWith('/dashboard/projects/board');
+  }
+
+  if (child.id === 'projects-milestones') {
+    return pathname.startsWith('/dashboard/projects/milestones');
+  }
+
+  if (child.id === 'calendar-overview' || child.id === 'calendar') {
+    return (
+      pathname === '/dashboard/calendar' ||
+      pathname === '/dashboard/calendar/'
+    );
+  }
+
+  if (child.id === 'workflow-overview' || child.id === 'workflow') {
+    return pathname === '/dashboard/workflow';
+  }
+
+  if (child.id === 'workflow-my-requests') {
+    return pathname.startsWith('/dashboard/workflow/my-requests');
+  }
+
+  if (child.id === 'workflow-manage-requests') {
+    return pathname.startsWith('/dashboard/workflow/manage');
+  }
+
+  if (child.id === 'workflow-new-request') {
+    return pathname.startsWith('/dashboard/workflow/requests/new');
+  }
+
+  if (child.id === 'workflow-type-pr') {
+    return pathname.startsWith(
+      '/dashboard/workflow/types/purchase-requisition',
+    );
+  }
+
+  if (child.id === 'workflow-type-exp') {
+    return pathname.startsWith('/dashboard/workflow/types/expense-claim');
+  }
+
+  if (child.id === 'workflow-type-pay') {
+    return pathname.startsWith('/dashboard/workflow/types/payment-request');
+  }
+
+  if (child.id === 'workflow-type-gen') {
+    return pathname.startsWith('/dashboard/workflow/types/general-request');
+  }
+
+  if (child.id === 'workflow-request-types') {
+    return pathname.startsWith('/dashboard/workflow/types');
+  }
+
+  if (child.id === 'workflow-admin-types') {
+    return pathname.startsWith('/dashboard/workflow/admin/types');
+  }
+
+  if (child.id === 'workflow-administration') {
+    return pathname.startsWith('/dashboard/workflow/admin');
+  }
+
+  if (child.id === 'workflow') {
+    return pathname.startsWith('/dashboard/workflow');
   }
 
   if (child.id === 'hr') {
@@ -347,6 +548,15 @@ export function AppSidebar({
   const pathname = usePathname();
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
     properties: pathname.startsWith('/dashboard/properties'),
+    'properties-ownership': pathname.startsWith('/dashboard/properties/ownership'),
+    'properties-maintenance': pathname.startsWith(
+      '/dashboard/properties/maintenance',
+    ),
+    'properties-documents': pathname.startsWith('/dashboard/properties/documents'),
+    'properties-tenancy': pathname.startsWith('/dashboard/properties/tenancy'),
+    'properties-reports': pathname.startsWith('/dashboard/properties/reports'),
+    'properties-agents': pathname.startsWith('/dashboard/agents'),
+    'properties-inspections': pathname.startsWith('/dashboard/inspection'),
     crm: pathname.startsWith('/dashboard/crm'),
     accounting: pathname.startsWith('/dashboard/accounting'),
     hr: pathname.startsWith('/dashboard/hr'),

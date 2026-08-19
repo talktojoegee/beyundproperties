@@ -1,10 +1,11 @@
 'use client';
 
-import { useHasAccountingAddon } from '@saas/hooks';
+import { ADDON_SLUGS } from '@saas/constants';
+import { useAddonAccess } from '@saas/hooks';
 import { PageHeader } from '@saas/navigation';
-import { Card, CardBody } from '@saas/ui';
-import Link from 'next/link';
+import { Calculator } from 'lucide-react';
 import { ReactNode } from 'react';
+import { AddonSubscriptionPrompt } from '../marketplace/addon-subscription-prompt';
 
 export function AccountingAddonGate({
   title,
@@ -17,7 +18,9 @@ export function AccountingAddonGate({
   children: ReactNode;
   action?: ReactNode;
 }) {
-  const { hasAccounting, isLoading } = useHasAccountingAddon();
+  const { hasAccess: hasAccounting, needsRenewal, isLoading } = useAddonAccess(
+    ADDON_SLUGS.ACCOUNTING,
+  );
 
   if (isLoading) {
     return (
@@ -32,20 +35,13 @@ export function AccountingAddonGate({
     return (
       <>
         <PageHeader title={title} description={description} />
-        <Card>
-          <CardBody>
-            <p className="text-sm text-slate-600 dark:text-slate-400">
-              Install the{' '}
-              <Link
-                href="/dashboard/marketplace"
-                className="font-medium text-brand-600 hover:text-brand-700"
-              >
-                Accounting addon
-              </Link>{' '}
-              from the marketplace to use this feature.
-            </p>
-          </CardBody>
-        </Card>
+        <AddonSubscriptionPrompt
+          name="Accounting"
+          addonSlug={ADDON_SLUGS.ACCOUNTING}
+          needsRenewal={needsRenewal}
+          icon={<Calculator className="h-5 w-5" />}
+          description="Install the Accounting addon from the marketplace to use this feature."
+        />
       </>
     );
   }

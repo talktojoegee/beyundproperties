@@ -2,7 +2,28 @@ import { Injectable } from '@nestjs/common';
 import { PrismaService } from '@saas/database';
 import { PaginatedResult } from '@saas/domain-property';
 
-export type PendingPostingSourceType = 'crm_invoice' | 'crm_payment';
+export type PendingPostingSourceType =
+  | 'crm_invoice'
+  | 'crm_payment'
+  | 'project_expense'
+  | 'project_income'
+  | 'payroll_run';
+
+export interface PendingPostingItem {
+  id: string;
+  sourceType: PendingPostingSourceType;
+  reference: string;
+  description: string;
+  customerName: string | null;
+  amount: string;
+  transactionDate: Date;
+  status: string;
+  invoiceId: string | null;
+  invoiceNumber: string | null;
+  projectId: string | null;
+  projectName: string | null;
+  paymentMethod?: string | null;
+}
 
 @Injectable()
 export class AccountingPostingsService {
@@ -17,18 +38,9 @@ export class AccountingPostingsService {
       search?: string;
     },
   ): Promise<
-    PaginatedResult<{
-      id: string;
-      sourceType: PendingPostingSourceType;
-      reference: string;
-      description: string;
-      customerName: string | null;
-      amount: string;
-      transactionDate: string;
-      status: string;
-      invoiceId: string | null;
-      invoiceNumber: string | null;
-    }>
+    PaginatedResult<
+      Omit<PendingPostingItem, 'transactionDate'> & { transactionDate: string }
+    >
   > {
     const postedInvoiceIds = await this.getPostedSourceIds(
       tenantId,
@@ -38,22 +50,26 @@ export class AccountingPostingsService {
       tenantId,
       'crm_payment',
     );
+    const postedExpenseIds = await this.getPostedSourceIds(
+      tenantId,
+      'project_expense',
+    );
+    const postedIncomeIds = await this.getPostedSourceIds(
+      tenantId,
+      'project_income',
+    );
+    const postedPayrollRunIds = await this.getPostedSourceIds(
+      tenantId,
+      'payroll_run',
+    );
     const search = query.search?.trim().toLowerCase();
 
-    const items: Array<{
-      id: string;
-      sourceType: PendingPostingSourceType;
-      reference: string;
-      description: string;
-      customerName: string | null;
-      amount: string;
-      transactionDate: Date;
-      status: string;
-      invoiceId: string | null;
-      invoiceNumber: string | null;
-    }> = [];
+    const items: PendingPostingItem[] = [];
 
-    if (query.sourceType !== 'crm_payment') {
+    if (
+      !query.sourceType ||
+      query.sourceType === 'crm_invoice'
+    ) {
       const invoices = await this.prisma.crmInvoice.findMany({
         where: {
           tenantId,
@@ -102,11 +118,16 @@ export class AccountingPostingsService {
           status: invoice.status,
           invoiceId: invoice.id,
           invoiceNumber: invoice.invoiceNumber,
+          projectId: null,
+          projectName: null,
         });
       }
     }
 
-    if (query.sourceType !== 'crm_invoice') {
+    if (
+      !query.sourceType ||
+      query.sourceType === 'crm_payment'
+    ) {
       const payments = await this.prisma.crmPayment.findMany({
         where: {
           tenantId,
@@ -157,6 +178,186 @@ export class AccountingPostingsService {
           status: payment.status,
           invoiceId: payment.invoiceId,
           invoiceNumber: payment.invoice?.invoiceNumber ?? null,
+          projectId: null,
+          projectName: null,
+        });
+      }
+    }
+
+    if (
+      !query.sourceType ||
+      query.sourceType === 'project_expense'
+    ) {
+      const expenses = await this.prisma.projectExpense.findMany({
+        where: {
+          tenantId,
+          status: 'approved',
+          id: { notIn: postedExpenseIds },
+        },
+        include: { project: { select: { name: true } } },
+        orderBy: [{ expenseDate: 'desc' }, { createdAt: 'desc' }],
+      });
+
+      for (const expense of expenses) {
+        const reference = expense.reference;
+        const description = expense.description;
+        const customerName = expense.vendorName;
+        const projectName = expense.project.name;
+
+        if (
+          search &&
+          ![
+            reference,
+            description,
+            customerName ?? '',
+            projectName,
+            expense.paymentMethod,
+          ]
+            .join(' ')
+            .toLowerCase()
+            .includes(search)
+        ) {
+          continue;
+        }
+
+        items.push({
+          id: expense.id,
+          sourceType: 'project_expense',
+          reference,
+          description,
+          customerName,
+          amount: expense.amount.toString(),
+          transactionDate: expense.expenseDate,
+          status: expense.status,
+          invoiceId: null,
+          invoiceNumber: null,
+          projectId: expense.projectId,
+          projectName,
+          paymentMethod: expense.paymentMethod,
+        });
+      }
+    }
+
+    if (
+      !query.sourceType ||
+      query.sourceType === 'project_income'
+    ) {
+      const incomes = await this.prisma.projectIncome.findMany({
+        where: {
+          tenantId,
+          status: 'received',
+          id: { notIn: postedIncomeIds },
+        },
+        include: { project: { select: { name: true } } },
+        orderBy: [{ incomeDate: 'desc' }, { createdAt: 'desc' }],
+      });
+
+      for (const income of incomes) {
+        const reference = income.reference;
+        const description = income.description;
+        const customerName = income.payerName;
+        const projectName = income.project.name;
+
+        if (
+          search &&
+          ![
+            reference,
+            description,
+            customerName ?? '',
+            projectName,
+          ]
+            .join(' ')
+            .toLowerCase()
+            .includes(search)
+        ) {
+          continue;
+        }
+
+        items.push({
+          id: income.id,
+          sourceType: 'project_income',
+          reference,
+          description,
+          customerName,
+          amount: income.amount.toString(),
+          transactionDate: income.incomeDate,
+          status: income.status,
+          invoiceId: null,
+          invoiceNumber: null,
+          projectId: income.projectId,
+          projectName,
+        });
+      }
+    }
+
+    if (
+      !query.sourceType ||
+      query.sourceType === 'payroll_run'
+    ) {
+      const runs = await this.prisma.payrollRun.findMany({
+        where: {
+          tenantId,
+          status: 'paid',
+          id: { notIn: postedPayrollRunIds },
+        },
+        orderBy: [{ payDate: 'desc' }, { paidAt: 'desc' }],
+      });
+
+      const runIds = runs.map((run) => run.id);
+      const employerPensionByRun = new Map<string, number>();
+
+      if (runIds.length) {
+        const pensionTotals = await this.prisma.hrPayslip.groupBy({
+          by: ['payrollRunId'],
+          where: {
+            tenantId,
+            payrollRunId: { in: runIds },
+          },
+          _sum: { pensionEmployer: true },
+        });
+
+        for (const row of pensionTotals) {
+          if (!row.payrollRunId) continue;
+          employerPensionByRun.set(
+            row.payrollRunId,
+            Number(row._sum.pensionEmployer ?? 0),
+          );
+        }
+      }
+
+      for (const run of runs) {
+        const periodStart = run.periodStart.toISOString().slice(0, 10);
+        const periodEnd = run.periodEnd.toISOString().slice(0, 10);
+        const reference =
+          run.label?.trim() ||
+          `PR-${run.id.slice(0, 8).toUpperCase()}`;
+        const description = `Payroll ${periodStart} – ${periodEnd} (${run.employeeCount} employees)`;
+        const employerPension = employerPensionByRun.get(run.id) ?? 0;
+        const amount = (Number(run.totalGross) + employerPension).toFixed(2);
+
+        if (
+          search &&
+          ![reference, description, periodStart, periodEnd, run.status]
+            .join(' ')
+            .toLowerCase()
+            .includes(search)
+        ) {
+          continue;
+        }
+
+        items.push({
+          id: run.id,
+          sourceType: 'payroll_run',
+          reference,
+          description,
+          customerName: null,
+          amount,
+          transactionDate: run.paidAt ?? run.payDate,
+          status: run.status,
+          invoiceId: null,
+          invoiceNumber: null,
+          projectId: null,
+          projectName: null,
         });
       }
     }
@@ -185,15 +386,32 @@ export class AccountingPostingsService {
   }
 
   async getPendingSummary(tenantId: string) {
-    const [invoiceCount, paymentCount] = await Promise.all([
+    const [
+      invoiceCount,
+      paymentCount,
+      projectExpenseCount,
+      projectIncomeCount,
+      payrollRunCount,
+    ] = await Promise.all([
       this.countPendingInvoices(tenantId),
       this.countPendingPayments(tenantId),
+      this.countPendingProjectExpenses(tenantId),
+      this.countPendingProjectIncomes(tenantId),
+      this.countPendingPayrollRuns(tenantId),
     ]);
 
     return {
       invoiceCount,
       paymentCount,
-      totalCount: invoiceCount + paymentCount,
+      projectExpenseCount,
+      projectIncomeCount,
+      payrollRunCount,
+      totalCount:
+        invoiceCount +
+        paymentCount +
+        projectExpenseCount +
+        projectIncomeCount +
+        payrollRunCount,
     };
   }
 
@@ -215,6 +433,39 @@ export class AccountingPostingsService {
       where: {
         tenantId,
         status: 'completed',
+        id: { notIn: postedIds },
+      },
+    });
+  }
+
+  private async countPendingProjectExpenses(tenantId: string) {
+    const postedIds = await this.getPostedSourceIds(tenantId, 'project_expense');
+    return this.prisma.projectExpense.count({
+      where: {
+        tenantId,
+        status: 'approved',
+        id: { notIn: postedIds },
+      },
+    });
+  }
+
+  private async countPendingProjectIncomes(tenantId: string) {
+    const postedIds = await this.getPostedSourceIds(tenantId, 'project_income');
+    return this.prisma.projectIncome.count({
+      where: {
+        tenantId,
+        status: 'received',
+        id: { notIn: postedIds },
+      },
+    });
+  }
+
+  private async countPendingPayrollRuns(tenantId: string) {
+    const postedIds = await this.getPostedSourceIds(tenantId, 'payroll_run');
+    return this.prisma.payrollRun.count({
+      where: {
+        tenantId,
+        status: 'paid',
         id: { notIn: postedIds },
       },
     });

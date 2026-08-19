@@ -8,6 +8,11 @@ import {
   BILLING_CURRENCY,
   BILLING_GRACE_DAYS,
   BillingProvider,
+  addAddonBillingMonths,
+  getAddonCheckoutAmount,
+  getAddonPeriodStart,
+  parseAddonBillingConfig,
+  parseAddonBillingTermMonths,
 } from '@saas/constants';
 import { PrismaService } from '@saas/database';
 import {
@@ -16,11 +21,13 @@ import {
   ParsedWebhookEvent,
   SubscriptionStatus,
 } from '@saas/domain-billing';
-import { AddonLifecycleService } from '@saas/marketplace';
+import { AddonLifecycleService, AddonPeriodHistoryService } from '@saas/marketplace';
+import { TransactionalEmailService } from '@saas/notifications';
 import { CheckoutInput } from '@saas/validation';
 import { BillingCustomerService } from './billing-customer.service';
 import { PaymentGatewayRegistry } from './payment-gateway.registry';
 import { StripePaymentGateway } from '../infrastructure/stripe-payment.gateway';
+import { PaystackPaymentGateway } from '../infrastructure/paystack-payment.gateway';
 
 @Injectable()
 export class SubscriptionService {
@@ -30,6 +37,8 @@ export class SubscriptionService {
     private readonly gateways: PaymentGatewayRegistry,
     private readonly billingCustomers: BillingCustomerService,
     private readonly addonLifecycle: AddonLifecycleService,
+    private readonly periods: AddonPeriodHistoryService,
+    private readonly transactionalEmail: TransactionalEmailService,
   ) {}
 
   listProviders() {
@@ -63,6 +72,7 @@ export class SubscriptionService {
     tenantId: string,
     email: string,
     input: CheckoutInput,
+    actorUserId?: string,
   ): Promise<CheckoutSessionResult> {
     const addon = await this.prisma.addon.findUnique({
       where: { slug: input.addonSlug },
@@ -101,9 +111,14 @@ export class SubscriptionService {
     );
 
     const metadata = (addon.metadata as Record<string, string>) ?? {};
+    const billing = parseAddonBillingConfig(
+      addon.metadata as Record<string, unknown>,
+    );
+    const termMonths = parseAddonBillingTermMonths(input.termMonths);
+    const checkoutAmount = getAddonCheckoutAmount(price, billing, termMonths);
     const appUrl = this.configService.get<string>(
       'APP_URL',
-      'http://localhost:4200',
+      'http://localhost:4300',
     );
     const currency =
       provider === BillingProvider.Paystack
@@ -116,7 +131,7 @@ export class SubscriptionService {
       tenantId,
       addonSlug: addon.slug,
       addonName: addon.name,
-      amount: price,
+      amount: checkoutAmount,
       currency,
       successUrl:
         input.successUrl ??
@@ -126,6 +141,7 @@ export class SubscriptionService {
         `${appUrl}/marketplace?checkout=cancelled&addon=${addon.slug}`,
       stripePriceId: metadata['stripePriceId'],
       paystackPlanCode: metadata['paystackPlanCode'],
+      termMonths,
     });
 
     await this.prisma.addonSubscription.upsert({
@@ -137,13 +153,28 @@ export class SubscriptionService {
         provider,
         externalReference: session.reference ?? session.sessionId,
         status: 'incomplete',
+        pendingTermMonths: termMonths,
+        pendingActorUserId: actorUserId ?? null,
       },
       update: {
         provider,
         externalReference: session.reference ?? session.sessionId,
         status: 'incomplete',
+        pendingTermMonths: termMonths,
+        pendingActorUserId: actorUserId ?? null,
       },
     });
+
+    if (provider === BillingProvider.Paystack) {
+      const publicKey = this.configService.get<string>('PAYSTACK_PUBLIC_KEY');
+      return {
+        ...session,
+        publicKey,
+        email,
+        amount: checkoutAmount,
+        currency,
+      };
+    }
 
     return session;
   }
@@ -174,6 +205,27 @@ export class SubscriptionService {
         status: subscription.status,
         activated: true,
       };
+    }
+
+    if (
+      subscription.provider === BillingProvider.Paystack &&
+      subscription.externalReference
+    ) {
+      const gateway = this.gateways.get(BillingProvider.Paystack);
+      if ('verifyTransaction' in gateway) {
+        const event = await (
+          gateway as PaystackPaymentGateway
+        ).verifyTransaction(subscription.externalReference);
+
+        if (event) {
+          await this.handleWebhookEvent(event);
+          return {
+            addonSlug,
+            status: event.status ?? SubscriptionStatus.Active,
+            activated: true,
+          };
+        }
+      }
     }
 
     if (
@@ -235,6 +287,7 @@ export class SubscriptionService {
         tenantId: event.tenantId,
         addon: { slug: event.addonSlug },
       },
+      include: { addon: true },
     });
 
     if (!tenantAddon) {
@@ -243,9 +296,45 @@ export class SubscriptionService {
 
     const subscription = await this.prisma.addonSubscription.findUnique({
       where: { tenantAddonId: tenantAddon.id },
+      include: {
+        billingCustomer: { select: { email: true } },
+      },
     });
 
     if (subscription) {
+      const termMonths = parseAddonBillingTermMonths(
+        event.termMonths ?? subscription.pendingTermMonths,
+      );
+      const start = getAddonPeriodStart(subscription.currentPeriodEnd);
+      const isPaidEvent =
+        event.type === 'charge.success' ||
+        event.type === 'checkout.session.completed';
+      const nextPeriodEnd =
+        event.currentPeriodEnd ??
+        (isPaidEvent
+          ? addAddonBillingMonths(start, termMonths)
+          : subscription.currentPeriodEnd);
+      const hadActivePeriod = Boolean(
+        subscription.currentPeriodEnd &&
+          subscription.currentPeriodEnd.getTime() > Date.now(),
+      );
+      const checkoutTrigger = this.transactionalEmail.resolveAddonCheckoutTrigger(
+        {
+          tenantAddon: {
+            status: tenantAddon.status,
+            trialEndsAt: tenantAddon.trialEndsAt,
+            graceEndsAt: tenantAddon.graceEndsAt,
+            currentPeriodEnd: subscription.currentPeriodEnd,
+          },
+          subscriptionCurrentPeriodEnd: subscription.currentPeriodEnd,
+          hadActivePeriod,
+        },
+      );
+      const actor = await this.resolvePeriodActor(
+        subscription.pendingActorUserId,
+        subscription.billingCustomer.email,
+      );
+
       await this.prisma.addonSubscription.update({
         where: { id: subscription.id },
         data: {
@@ -253,10 +342,56 @@ export class SubscriptionService {
             event.subscriptionId ?? subscription.externalSubscriptionId,
           externalReference: event.reference ?? subscription.externalReference,
           status: event.status ?? subscription.status,
-          currentPeriodEnd:
-            event.currentPeriodEnd ?? subscription.currentPeriodEnd,
+          currentPeriodStart: isPaidEvent
+            ? start
+            : subscription.currentPeriodStart,
+          currentPeriodEnd: nextPeriodEnd,
+          pendingTermMonths: null,
+          pendingActorUserId: null,
         },
       });
+
+      if (isPaidEvent && nextPeriodEnd) {
+        await this.periods.record({
+          tenantId: event.tenantId,
+          tenantAddonId: tenantAddon.id,
+          addonSubscriptionId: subscription.id,
+          source: hadActivePeriod ? 'renew' : 'checkout',
+          startsAt: start,
+          endsAt: nextPeriodEnd,
+          actor,
+          note: hadActivePeriod ? 'Subscription renewed' : 'Subscription started',
+        });
+
+        await this.addonLifecycle.activate(event.tenantId, event.addonSlug, {
+          skipBillingCheck: true,
+        });
+
+        const amount = await this.transactionalEmail.resolveCheckoutAmount(
+          tenantAddon.addon.metadata,
+          Number(tenantAddon.addon.price),
+          termMonths,
+        );
+
+        void this.transactionalEmail
+          .sendAddonSubscriptionConfirmation({
+            tenantId: event.tenantId,
+            tenantAddonId: tenantAddon.id,
+            addonSubscriptionId: subscription.id,
+            addonSlug: tenantAddon.addon.slug,
+            addonName: tenantAddon.addon.name,
+            termMonths,
+            amount,
+            periodStart: start,
+            periodEnd: nextPeriodEnd,
+            recipientEmail: actor?.email ?? subscription.billingCustomer.email,
+            recipientName: actor?.name ?? null,
+            triggerKey: checkoutTrigger,
+          })
+          .catch(() => undefined);
+
+        return;
+      }
     }
 
     if (
@@ -310,5 +445,34 @@ export class SubscriptionService {
     }
 
     return subscription;
+  }
+
+  private async resolvePeriodActor(
+    userId: string | null,
+    fallbackEmail: string | null,
+  ) {
+    if (userId) {
+      const user = await this.prisma.user.findUnique({
+        where: { id: userId },
+        select: { id: true, email: true, firstName: true, lastName: true },
+      });
+      if (user) {
+        const name = [user.firstName, user.lastName]
+          .filter(Boolean)
+          .join(' ')
+          .trim();
+        return {
+          userId: user.id,
+          email: user.email,
+          name: name || user.email,
+        };
+      }
+    }
+
+    if (!fallbackEmail) {
+      return null;
+    }
+
+    return { email: fallbackEmail, name: fallbackEmail };
   }
 }

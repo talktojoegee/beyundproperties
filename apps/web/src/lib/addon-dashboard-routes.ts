@@ -1,6 +1,6 @@
 /** Addons with dedicated dashboard routes (not the generic placeholder). */
 const DEDICATED_ADDON_DASHBOARD_PATHS: Record<string, string> = {
-  properties: '/dashboard/properties',
+  properties: '/dashboard/properties/listing',
   marketplace: '/dashboard/marketplace',
   billing: '/dashboard/billing',
   settings: '/dashboard/settings',
@@ -10,6 +10,12 @@ const DEDICATED_ADDON_DASHBOARD_PATHS: Record<string, string> = {
   leave: '/dashboard/leave',
   media: '/dashboard/media',
   payroll: '/dashboard/payroll',
+  projects: '/dashboard/projects',
+  calendar: '/dashboard/calendar',
+  agents: '/dashboard/agents',
+  inspection: '/dashboard/inspection',
+  workflow: '/dashboard/workflow',
+  'ai-assistant': '/dashboard/ai-assistant',
 };
 
 export function getDedicatedAddonDashboardPath(slug: string): string | null {

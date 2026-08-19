@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creative Studio — SaaS Properties Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script src="assets/admin-theme.js"></script>
+    <link rel="stylesheet" href="assets/admin.css" />
+  </head>
+  <body data-page="creative-studio">
+    <div class="layout">
+      <aside class="sidebar" id="admin-sidebar"></aside>
+      <main class="main" id="page-root"></main>
+    </div>
+    <script src="assets/admin.js"></script>
+    <script>
+      Admin.mountPage(
+        Admin.topbar('Creative Studio', 'AI avatar, image, and video generation — provider routing, quotas, and render pipeline.', Admin.defaultActions()) +
+        `<div class="creative-banner mb-3">
+          <div>
+            <h3>Module status <span class="status planned"><span class="dot"></span> In design</span></h3>
+            <p>Creative Studio will be a marketplace addon for tenant-scoped AI media generation. This page previews the admin controls that will ship with the feature.</p>
+            <div class="creative-chips">
+              <span class="chip">Avatar generation</span>
+              <span class="chip">Image generation</span>
+              <span class="chip">Video generation</span>
+              <span class="chip">Prompt templates</span>
+              <span class="chip">Usage-based billing</span>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-kpi mb-3">
+          <div class="card kpi violet"><div class="kpi-label">Queue depth</div><div class="kpi-value">—</div><div class="kpi-trend neutral">Not live</div></div>
+          <div class="card kpi blue"><div class="kpi-label">Renders today</div><div class="kpi-value">—</div><div class="kpi-trend neutral">Not live</div></div>
+          <div class="card kpi cyan"><div class="kpi-label">GPU utilization</div><div class="kpi-value">—</div><div class="kpi-trend neutral">No workers</div></div>
+          <div class="card kpi green"><div class="kpi-label">Tenant quota used</div><div class="kpi-value">—</div><div class="kpi-trend neutral">Awaiting launch</div></div>
+        </div>
+        <div class="grid grid-2">
+          <div class="card"><div class="card-header"><h3>AI providers (planned)</h3><span class="status planned"><span class="dot"></span> Configure</span></div><div class="card-body split-list">
+            <div class="split-item"><div><h4>OpenAI</h4><p>Image / avatar models</p></div><span class="status planned"><span class="dot"></span> Not connected</span></div>
+            <div class="split-item"><div><h4>Replicate</h4><p>Video &amp; style transfer</p></div><span class="status planned"><span class="dot"></span> Not connected</span></div>
+            <div class="split-item"><div><h4>Stability AI</h4><p>Image generation fallback</p></div><span class="status planned"><span class="dot"></span> Not connected</span></div>
+            <div class="split-item"><div><h4>Custom GPU worker</h4><p>Self-hosted render queue</p></div><span class="status planned"><span class="dot"></span> Not deployed</span></div>
+          </div></div>
+          <div class="card"><div class="card-header"><h3>Planned admin controls</h3></div><div class="card-body form-grid">
+            <div class="form-field"><label>Default model (image)</label><input type="text" value="—" disabled /></div>
+            <div class="form-field"><label>Max renders / tenant / day</label><input type="text" value="100" disabled /></div>
+            <div class="form-field"><label>Video max duration (seconds)</label><input type="text" value="30" disabled /></div>
+            <div class="form-field"><label>Content moderation</label><select disabled><option>Enabled (strict)</option></select></div>
+            <button class="btn btn-ghost" type="button" disabled style="opacity:0.5">Save provider settings</button>
+          </div></div>
+        </div>
+        <div class="section-title">Render pipeline (mock)</div>
+        <div class="card"><div class="card-body table-wrap"><table><thead><tr><th>Job ID</th><th>Tenant</th><th>Type</th><th>Model</th><th>Status</th><th>Duration</th></tr></thead><tbody>
+          <tr><td colspan="6" class="empty-note">No render jobs — Creative Studio is not yet enabled on the platform.</td></tr>
+        </tbody></table></div></div>`);
+    </script>
+  </body>
+</html>

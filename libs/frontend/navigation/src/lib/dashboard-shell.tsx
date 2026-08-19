@@ -1,6 +1,6 @@
 'use client';
 
-import { useMarketplaceRegistry, usePermissions } from '@saas/hooks';
+import { useMarketplaceRegistry, useInstalledAddons, usePermissions } from '@saas/hooks';
 import { ensureSession, logout, useAuth } from '@saas/web-auth';
 import { useRouter } from 'next/navigation';
 import { ReactNode, useEffect, useMemo, useState } from 'react';
@@ -13,10 +13,15 @@ import {
   AppNavItem,
   buildNavSections,
   enrichAddonNavigation,
+  enrichInstalledDedicatedAddonNavigation,
   filterNavByPermissions,
   normalizeNavHref,
   resolveNavIcon,
 } from './nav-utils';
+import {
+  isExpiredAddonEntitlement,
+  isReadableAddonEntitlement,
+} from '@saas/constants';
 import { RegistryNavItemDto } from '@saas/types';
 
 function mapNavChildren(
@@ -41,6 +46,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   const { data: permissionsData, refetch: refetchPermissions } =
     usePermissions(canFetch);
   const { data: registry } = useMarketplaceRegistry(canFetch);
+  const { data: installedAddons } = useInstalledAddons(canFetch);
   const { startTour, restartTour } = useOnboardingTour();
 
   useEffect(() => {
@@ -104,9 +110,26 @@ export function DashboardShell({ children }: { children: ReactNode }) {
     [permissionsData?.permissions],
   );
 
+  const installedAddonSlugs = useMemo(
+    () =>
+      new Set(
+        (installedAddons ?? [])
+          .filter(
+            (addon) =>
+              isReadableAddonEntitlement(addon) ||
+              isExpiredAddonEntitlement(addon),
+          )
+          .map((addon) => addon.addonSlug),
+      ),
+    [installedAddons],
+  );
+
   const addonItems = useMemo<AppNavItem[]>(() => {
     const filtered = filterNavByPermissions(
-      enrichAddonNavigation(registry?.navigation ?? []),
+      enrichInstalledDedicatedAddonNavigation(
+        enrichAddonNavigation(registry?.navigation ?? []),
+        installedAddonSlugs,
+      ),
       permissionSet,
     );
 
@@ -117,7 +140,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
       icon: resolveNavIcon(item.icon),
       children: mapNavChildren(item.children),
     }));
-  }, [registry?.navigation, permissionSet]);
+  }, [registry?.navigation, permissionSet, installedAddonSlugs]);
 
   const navSections = useMemo(() => buildNavSections(addonItems), [addonItems]);
 

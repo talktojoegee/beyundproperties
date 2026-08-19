@@ -15,19 +15,16 @@ export class BillingController {
   constructor(private readonly subscriptions: SubscriptionService) {}
 
   @Get('providers')
-  @RequirePermissions(PERMISSIONS.BILLING_READ)
   listProviders() {
     return this.subscriptions.listProviders();
   }
 
   @Get('subscriptions')
-  @RequirePermissions(PERMISSIONS.BILLING_READ)
   listSubscriptions(@CurrentTenant() tenant: TenantContextData) {
     return this.subscriptions.listSubscriptions(tenant.tenantId!);
   }
 
   @Post('checkout')
-  @RequirePermissions(PERMISSIONS.BILLING_CHECKOUT)
   checkout(
     @CurrentTenant() tenant: TenantContextData,
     @CurrentUser() user: AuthenticatedUser,
@@ -38,6 +35,7 @@ export class BillingController {
       tenant.tenantId!,
       user.email,
       body,
+      user.userId,
     );
   }
 
@@ -51,7 +49,6 @@ export class BillingController {
   }
 
   @Post('subscriptions/:addonSlug/sync')
-  @RequirePermissions(PERMISSIONS.BILLING_CHECKOUT)
   syncCheckout(
     @CurrentTenant() tenant: TenantContextData,
     @Param('addonSlug') addonSlug: string,

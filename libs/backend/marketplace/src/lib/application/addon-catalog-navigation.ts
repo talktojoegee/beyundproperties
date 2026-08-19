@@ -5,6 +5,7 @@ export function catalogAddonReadPermission(slug: string): string {
 }
 
 const CATALOG_ADDON_NAV_ICONS: Record<string, string> = {
+  properties: 'building',
   crm: 'users',
   hr: 'hr',
   payroll: 'dashboard',

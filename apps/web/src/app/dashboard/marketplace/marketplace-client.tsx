@@ -13,22 +13,21 @@ import { PageHeader } from '@saas/navigation';
 import { useCartStore } from '@saas/stores';
 import { AddonCatalogItemDto } from '@saas/types';
 import {
-  Badge,
   Button,
   Card,
   CardBody,
-  Checkbox,
-  CurrencyDisplay,
+  Input,
   SearchableSelect,
-  cn,
 } from '@saas/ui';
 import { getApiClient } from '@saas/web-auth';
 import { useQueryClient } from '@tanstack/react-query';
-import { Eye, ShoppingCart, CircleCheck } from 'lucide-react';
+import { Search, ShoppingCart } from 'lucide-react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
+import { AddonCatalogCard } from '../../../components/marketplace/addon-catalog-card';
 import { AddonDetailModal } from '../../../components/marketplace/addon-detail-modal';
+import { AddonBillingTermDialog } from '../../../components/billing/addon-billing-term-dialog';
 import {
   isAddonCheckoutEligible,
   SelectionToolbar,
@@ -37,18 +36,25 @@ import {
   getCheckoutQueue,
   startCheckoutQueue,
 } from '../../../lib/checkout-queue';
+import { completeBillingCheckout } from '../../../lib/billing-checkout';
 import {
-  getAddonActiveLabel,
-  isAddonActiveForTenant,
+  getAddonCheckoutAction,
 } from '../../../lib/marketplace-utils';
+import {
+  filterMarketplaceCatalog,
+  partitionMarketplaceCatalog,
+} from '../../../lib/marketplace-catalog-utils';
+import { AddonBillingTermMonths } from '@saas/constants';
 
 export function MarketplaceClient() {
   const queryClient = useQueryClient();
   const searchParams = useSearchParams();
   const checkoutStatus = searchParams.get('checkout');
   const checkoutAddon = searchParams.get('addon');
+  const initialSearch = searchParams.get('q') ?? '';
 
-  const { data: catalog, isLoading: catalogLoading } = useMarketplaceCatalog();
+  const { data: catalog, isLoading: catalogLoading, error: catalogError } =
+    useMarketplaceCatalog();
   const { data: installed } = useInstalledAddons();
   const { data: subscriptions } = useSubscriptions();
   const { data: providers } = useBillingProviders();
@@ -57,6 +63,7 @@ export function MarketplaceClient() {
   const addItem = useCartStore((state) => state.addItem);
   const cartCount = useCartStore((state) => state.items.length);
 
+  const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [selectedAddonSlug, setSelectedAddonSlug] = useState<string | null>(
     null,
   );
@@ -66,6 +73,10 @@ export function MarketplaceClient() {
   const [error, setError] = useState<string | null>(null);
   const [checkoutSlug, setCheckoutSlug] = useState<string | null>(null);
   const [queuedCount, setQueuedCount] = useState(0);
+  const [termRequest, setTermRequest] = useState<{
+    slug: string;
+    queueRemaining: string[];
+  } | null>(null);
 
   const enabledProviders = useMemo(
     () => (providers ?? []).filter((p) => p.enabled),
@@ -90,24 +101,36 @@ export function MarketplaceClient() {
     [subscriptions],
   );
 
+  const filteredCatalog = useMemo(
+    () => filterMarketplaceCatalog(catalog ?? [], searchQuery),
+    [catalog, searchQuery],
+  );
+
+  const { portfolio: portfolioAddons, extensions: extensionAddons } = useMemo(
+    () => partitionMarketplaceCatalog(filteredCatalog),
+    [filteredCatalog],
+  );
+
   const selectedAddon =
     catalog?.find((item) => item.slug === selectedAddonSlug) ?? null;
 
   const eligibleAddons = useMemo(
     () =>
-      (catalog ?? []).filter((addon) => {
+      filteredCatalog.filter((addon) => {
         const subscription = subscriptionBySlug.get(addon.slug);
         const hasActiveSubscription = Boolean(
           subscription && ['active', 'trialing'].includes(subscription.status),
         );
         return isAddonCheckoutEligible(addon, hasActiveSubscription);
       }),
-    [catalog, subscriptionBySlug],
+    [filteredCatalog, subscriptionBySlug],
   );
 
   const allSelected =
     eligibleAddons.length > 0 &&
     eligibleAddons.every((addon) => selectedSlugs.has(addon.slug));
+
+  const isSearching = searchQuery.trim().length > 0;
 
   useEffect(() => {
     setQueuedCount(getCheckoutQueue().length);
@@ -202,7 +225,11 @@ export function MarketplaceClient() {
     setSelectedSlugs(new Set(eligibleAddons.map((addon) => addon.slug)));
   }
 
-  async function handleCheckout(slug: string, queueRemaining: string[] = []) {
+  async function handleCheckout(
+    slug: string,
+    queueRemaining: string[] = [],
+    termMonths: AddonBillingTermMonths = 1,
+  ) {
     if (enabledProviders.length === 0) {
       setError('No payment provider is configured.');
       return;
@@ -220,13 +247,32 @@ export function MarketplaceClient() {
         await installAddon.mutateAsync(slug);
       }
 
-      await checkout.mutateAsync({
+      const session = await checkout.mutateAsync({
         addonSlug: slug,
+        termMonths,
         ...(selectedProvider
           ? { provider: selectedProvider as 'stripe' | 'paystack' }
           : {}),
         successUrl: `${window.location.origin}/dashboard/marketplace?checkout=success&addon=${slug}`,
         cancelUrl: `${window.location.origin}/dashboard/marketplace?checkout=cancelled&addon=${slug}`,
+      });
+
+      await completeBillingCheckout(session, {
+        addonSlug: slug,
+        onSuccess: async (addonSlug) => {
+          await queryClient.refetchQueries({ queryKey: ['marketplace'] });
+          await queryClient.refetchQueries({ queryKey: ['billing'] });
+
+          const remaining = getCheckoutQueue().length;
+          setQueuedCount(remaining);
+          setBanner(
+            remaining > 0
+              ? `${addonSlug} is active. ${remaining} more in checkout queue.`
+              : `${addonSlug} is active.`,
+          );
+        },
+        onCancel: () => setBanner('Checkout was cancelled.'),
+        onError: (message) => setError(message),
       });
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Checkout failed.');
@@ -250,7 +296,7 @@ export function MarketplaceClient() {
     }
 
     setQueuedCount(remaining.length);
-    await handleCheckout(current, remaining);
+    setTermRequest({ slug: current, queueRemaining: remaining });
   }
 
   async function handleCheckoutNextInQueue() {
@@ -266,7 +312,7 @@ export function MarketplaceClient() {
     }
 
     setQueuedCount(remaining.length);
-    await handleCheckout(current, remaining);
+    setTermRequest({ slug: current, queueRemaining: remaining });
   }
 
   function handleAddToCart(addon: AddonCatalogItemDto) {
@@ -276,6 +322,30 @@ export function MarketplaceClient() {
       price: addon.price,
     });
     setBanner(`${addon.name} added to cart.`);
+  }
+
+  function renderAddonGrid(addons: AddonCatalogItemDto[]) {
+    return (
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {addons.map((addon) => (
+          <AddonCatalogCard
+            key={addon.id}
+            addon={addon}
+            tenantAddon={installedBySlug.get(addon.slug)}
+            subscription={subscriptionBySlug.get(addon.slug)}
+            isSelected={selectedSlugs.has(addon.slug)}
+            isCheckingOut={checkoutSlug === addon.slug}
+            enabledProvidersCount={enabledProviders.length}
+            onToggleSelect={() => toggleSlug(addon.slug)}
+            onViewDetails={() => setSelectedAddonSlug(addon.slug)}
+            onCheckout={() =>
+              setTermRequest({ slug: addon.slug, queueRemaining: [] })
+            }
+            onAddToCart={() => handleAddToCart(addon)}
+          />
+        ))}
+      </div>
+    );
   }
 
   return (
@@ -315,6 +385,35 @@ export function MarketplaceClient() {
         </div>
       )}
 
+      {catalogError && (
+        <div className="mb-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300">
+          {catalogError instanceof ApiError
+            ? catalogError.message
+            : 'Failed to load marketplace addons.'}
+        </div>
+      )}
+
+      <Card className="mb-6">
+        <CardBody>
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Input
+              type="search"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder="Search addons by name, slug, or description..."
+              className="pl-9"
+              aria-label="Search marketplace addons"
+            />
+          </div>
+          {catalog && catalog.length > 0 ? (
+            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+              Showing {filteredCatalog.length} of {catalog.length} addons
+            </p>
+          ) : null}
+        </CardBody>
+      </Card>
+
       {enabledProviders.length > 1 && (
         <Card className="mb-6">
           <CardBody>
@@ -344,141 +443,82 @@ export function MarketplaceClient() {
         </div>
       )}
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {catalog?.map((addon) => {
-          const tenantAddon = installedBySlug.get(addon.slug);
-          const subscription = subscriptionBySlug.get(addon.slug);
-          const isActiveForTenant = isAddonActiveForTenant(
-            tenantAddon,
-            subscription,
-          );
-          const activeLabel = getAddonActiveLabel(tenantAddon, subscription);
-          const price = Number(addon.price);
-          const isPaid = price > 0;
-          const hasActiveSubscription = Boolean(
-            subscription &&
-              ['active', 'trialing'].includes(subscription.status),
-          );
-          const canCheckout = isAddonCheckoutEligible(
-            addon,
-            hasActiveSubscription,
-          );
-          const isSelected = selectedSlugs.has(addon.slug);
-          const isCheckingOut =
-            checkout.isPending && checkoutSlug === addon.slug;
+      {!catalogLoading && filteredCatalog.length === 0 ? (
+        <Card>
+          <CardBody className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
+            No addons match &ldquo;{searchQuery.trim()}&rdquo;. Try another
+            search term.
+          </CardBody>
+        </Card>
+      ) : null}
 
-          return (
-            <div
-              key={addon.id}
-              className={cn(
-                'relative flex h-full flex-col rounded-2xl border bg-white p-5 shadow-sm dark:bg-slate-900',
-                isActiveForTenant
-                  ? 'border-emerald-300 dark:border-emerald-800'
-                  : 'border-slate-200 dark:border-slate-800',
-              )}
-            >
-              {isActiveForTenant ? (
-                <div
-                  className="absolute right-4 top-4 flex items-center gap-1.5"
-                  title={activeLabel}
-                >
-                  <CircleCheck
-                    className="h-6 w-6 fill-emerald-500 text-white"
-                    aria-hidden
-                  />
-                  <span className="sr-only">{activeLabel}</span>
-                </div>
-              ) : null}
+      {!catalogLoading && filteredCatalog.length > 0 && isSearching
+        ? renderAddonGrid(filteredCatalog)
+        : null}
 
-              <div className="mb-3 flex items-start gap-3">
-                {canCheckout ? (
-                  <Checkbox
-                    checked={isSelected}
-                    onChange={() => toggleSlug(addon.slug)}
-                    aria-label={`Select ${addon.name}`}
-                    className="mt-1"
-                  />
-                ) : (
-                  <span className="mt-1 h-4 w-4 shrink-0" />
-                )}
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-start justify-between gap-2 pr-8">
-                    <h3 className="font-semibold text-slate-900 dark:text-slate-100">
-                      {addon.name}
-                    </h3>
-                  </div>
-                  {isActiveForTenant ? (
-                    <Badge tone="green" className="mt-2 capitalize">
-                      {activeLabel}
-                    </Badge>
-                  ) : null}
-                  <p className="mt-2 line-clamp-2 text-sm text-slate-500 dark:text-slate-400">
-                    {addon.description}
-                  </p>
-                </div>
-              </div>
-
-              <p className="mb-3 font-semibold text-slate-900 dark:text-slate-100">
-                {isPaid ? (
-                  <CurrencyDisplay amount={addon.price} suffix="/mo" />
-                ) : (
-                  'Free'
-                )}
-              </p>
-
-              {isPaid &&
-                hasActiveSubscription &&
-                subscription?.currentPeriodEnd && (
-                  <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">
-                    Renews{' '}
-                    {new Date(
-                      subscription.currentPeriodEnd,
-                    ).toLocaleDateString()}
-                  </p>
-                )}
-
-              {(addon.dependencies ?? []).length > 0 && (
-                <p className="mb-4 text-xs text-slate-500 dark:text-slate-400">
-                  Requires: {(addon.dependencies ?? []).join(', ')}
+      {!catalogLoading && filteredCatalog.length > 0 && !isSearching ? (
+        <div className="space-y-8">
+          {portfolioAddons.length > 0 ? (
+            <section>
+              <div className="mb-4">
+                <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+                  Portfolio
+                </h2>
+                <p className="text-sm text-slate-500 dark:text-slate-400">
+                  Core property and asset management for your workspace.
                 </p>
-              )}
-
-              <div className="mt-auto flex flex-col gap-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  className="w-full"
-                  onClick={() => setSelectedAddonSlug(addon.slug)}
-                >
-                  <Eye className="mr-2 h-4 w-4" />
-                  View details
-                </Button>
-                {canCheckout && (
-                  <div className="grid grid-cols-2 gap-2">
-                    <Button
-                      type="button"
-                      size="sm"
-                      disabled={isCheckingOut || enabledProviders.length === 0}
-                      onClick={() => void handleCheckout(addon.slug)}
-                    >
-                      {isCheckingOut ? 'Redirecting...' : 'Checkout'}
-                    </Button>
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="secondary"
-                      onClick={() => handleAddToCart(addon)}
-                    >
-                      Add to cart
-                    </Button>
-                  </div>
-                )}
               </div>
-            </div>
-          );
-        })}
-      </div>
+              {renderAddonGrid(portfolioAddons)}
+            </section>
+          ) : null}
+
+          {extensionAddons.length > 0 ? (
+            <section>
+              <div className="mb-4">
+                <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+                  Extensions
+                </h2>
+                <p className="text-sm text-slate-500 dark:text-slate-400">
+                  Add-on modules to extend CRM, HR, finance, and operations.
+                </p>
+              </div>
+              {renderAddonGrid(extensionAddons)}
+            </section>
+          ) : null}
+        </div>
+      ) : null}
+
+      <AddonBillingTermDialog
+        open={Boolean(termRequest)}
+        addon={
+          termRequest
+            ? catalog?.find((item) => item.slug === termRequest.slug) ?? null
+            : null
+        }
+        action={getAddonCheckoutAction(
+          termRequest ? installedBySlug.get(termRequest.slug) : undefined,
+          termRequest ? subscriptionBySlug.get(termRequest.slug) : undefined,
+        )}
+        currentPeriodEnd={
+          termRequest
+            ? installedBySlug.get(termRequest.slug)?.currentPeriodEnd ??
+              subscriptionBySlug.get(termRequest.slug)?.currentPeriodEnd
+            : null
+        }
+        confirming={checkoutSlug === termRequest?.slug}
+        onClose={() => setTermRequest(null)}
+        onConfirm={(termMonths) => {
+          const request = termRequest;
+          setTermRequest(null);
+          if (request) {
+            void handleCheckout(
+              request.slug,
+              request.queueRemaining,
+              termMonths,
+            );
+          }
+        }}
+      />
 
       <AddonDetailModal
         addon={selectedAddon}

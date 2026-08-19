@@ -36,7 +36,8 @@ export function LahomesSidebar({ items }: { items: LahomesNavItem[] }) {
             const tourId =
               item.href === '/dashboard'
                 ? 'nav-dashboard'
-                : item.href === '/dashboard/properties'
+                : item.href === '/dashboard/properties' ||
+                    item.href === '/dashboard/properties/listing'
                   ? 'nav-properties'
                   : item.href === '/dashboard/marketplace'
                     ? 'nav-marketplace'

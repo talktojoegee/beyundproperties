@@ -3,6 +3,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { isProtectedPropertyStatus } from '@saas/constants';
 import { PrismaService } from '@saas/database';
 import { PaginatedResult } from '@saas/domain-property';
 import {
@@ -53,7 +54,7 @@ export const DEFAULT_PROPERTY_STATUSES = [
     color: 'blue',
     sortOrder: 3,
     isDefault: false,
-    isSystem: false,
+    isSystem: true,
   },
   {
     slug: 'rented',
@@ -61,7 +62,7 @@ export const DEFAULT_PROPERTY_STATUSES = [
     color: 'violet',
     sortOrder: 4,
     isDefault: false,
-    isSystem: false,
+    isSystem: true,
   },
   {
     slug: 'closed',
@@ -69,7 +70,7 @@ export const DEFAULT_PROPERTY_STATUSES = [
     color: 'gray',
     sortOrder: 5,
     isDefault: false,
-    isSystem: false,
+    isSystem: true,
   },
   {
     slug: 'archived',
@@ -85,26 +86,67 @@ export const DEFAULT_PROPERTY_STATUSES = [
 export class PropertyStatusOptionService {
   constructor(private readonly prisma: PrismaService) {}
 
+  private normalizeLabel(label: string): string {
+    return label.trim().replace(/\s+/g, ' ');
+  }
+
+  private async assertUniqueLabel(
+    tenantId: string,
+    label: string,
+    excludeId?: string,
+  ) {
+    const normalized = this.normalizeLabel(label);
+    const existing = await this.prisma.propertyStatusOption.findFirst({
+      where: {
+        tenantId,
+        label: { equals: normalized, mode: 'insensitive' },
+        ...(excludeId ? { NOT: { id: excludeId } } : {}),
+      },
+      select: { id: true },
+    });
+
+    if (existing) {
+      throw new BadRequestException(
+        'A property status with this label already exists',
+      );
+    }
+  }
+
   async ensureDefaults(tenantId: string) {
     const count = await this.prisma.propertyStatusOption.count({
       where: { tenantId },
     });
 
-    if (count > 0) {
-      return;
+    if (count === 0) {
+      await this.prisma.propertyStatusOption.createMany({
+        data: DEFAULT_PROPERTY_STATUSES.map((status) => ({
+          tenantId,
+          slug: status.slug,
+          label: status.label,
+          color: status.color,
+          sortOrder: status.sortOrder,
+          isDefault: status.isDefault,
+          isSystem: status.isSystem,
+        })),
+      });
     }
 
-    await this.prisma.propertyStatusOption.createMany({
-      data: DEFAULT_PROPERTY_STATUSES.map((status) => ({
+    await this.syncProtectedStatuses(tenantId);
+  }
+
+  private async syncProtectedStatuses(tenantId: string) {
+    await this.prisma.propertyStatusOption.updateMany({
+      where: {
         tenantId,
-        slug: status.slug,
-        label: status.label,
-        color: status.color,
-        sortOrder: status.sortOrder,
-        isDefault: status.isDefault,
-        isSystem: status.isSystem,
-      })),
+        slug: { in: ['active', 'sold', 'rented', 'closed', 'archived'] },
+        isSystem: false,
+      },
+      data: { isSystem: true },
     });
+  }
+
+  private isSystemStatus(slug: string, isSystem: boolean): boolean {
+    return isSystem || isProtectedPropertyStatus(slug);
   }
 
   async list(
@@ -156,7 +198,7 @@ export class PropertyStatusOptionService {
         color: row.color,
         sortOrder: row.sortOrder,
         isDefault: row.isDefault,
-        isSystem: row.isSystem,
+        isSystem: this.isSystemStatus(row.slug, row.isSystem),
         propertyCount: countMap.get(row.slug) ?? 0,
         createdAt: row.createdAt.toISOString(),
       })),
@@ -183,13 +225,14 @@ export class PropertyStatusOptionService {
       color: row.color,
       sortOrder: row.sortOrder,
       isDefault: row.isDefault,
-      isSystem: row.isSystem,
+      isSystem: this.isSystemStatus(row.slug, row.isSystem),
     }));
   }
 
   async create(tenantId: string, input: CreatePropertyStatusOptionInput) {
     await this.ensureDefaults(tenantId);
 
+    await this.assertUniqueLabel(tenantId, input.label);
     const slug = await this.generateUniqueSlug(tenantId, input.label);
 
     if (input.isDefault) {
@@ -203,7 +246,7 @@ export class PropertyStatusOptionService {
       data: {
         tenantId,
         slug,
-        label: input.label.trim(),
+        label: this.normalizeLabel(input.label),
         color: input.color ?? 'gray',
         sortOrder: input.sortOrder ?? 0,
         isDefault: input.isDefault ?? false,
@@ -220,6 +263,14 @@ export class PropertyStatusOptionService {
   ) {
     const status = await this.requireStatus(tenantId, id);
 
+    if (status.isSystem || isProtectedPropertyStatus(status.slug)) {
+      throw new BadRequestException('System statuses cannot be modified');
+    }
+
+    if (input.label) {
+      await this.assertUniqueLabel(tenantId, input.label, id);
+    }
+
     if (input.isDefault) {
       await this.prisma.propertyStatusOption.updateMany({
         where: { tenantId, isDefault: true, NOT: { id } },
@@ -230,7 +281,7 @@ export class PropertyStatusOptionService {
     const updated = await this.prisma.propertyStatusOption.update({
       where: { id },
       data: {
-        label: input.label?.trim(),
+        label: input.label ? this.normalizeLabel(input.label) : undefined,
         color: input.color,
         sortOrder: input.sortOrder,
         isDefault: input.isDefault,
@@ -247,7 +298,7 @@ export class PropertyStatusOptionService {
   async remove(tenantId: string, id: string) {
     const status = await this.requireStatus(tenantId, id);
 
-    if (status.isSystem) {
+    if (status.isSystem || isProtectedPropertyStatus(status.slug)) {
       throw new BadRequestException('System statuses cannot be deleted');
     }
 
@@ -341,7 +392,7 @@ export class PropertyStatusOptionService {
       color: row.color,
       sortOrder: row.sortOrder,
       isDefault: row.isDefault,
-      isSystem: row.isSystem,
+      isSystem: this.isSystemStatus(row.slug, row.isSystem),
       propertyCount,
       createdAt: row.createdAt.toISOString(),
     };

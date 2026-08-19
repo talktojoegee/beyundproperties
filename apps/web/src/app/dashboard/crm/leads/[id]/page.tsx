@@ -133,10 +133,15 @@ export default function CrmLeadDetailPage() {
         title={lead.title}
         description={lead.contactName ?? 'Lead details'}
         action={
-          <Button variant="outline" onClick={handleDelete}>
-            <Trash2 className="mr-2 h-4 w-4" />
-            Delete
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Link href={`/dashboard/crm/invoices/new?leadId=${lead.id}`}>
+              <Button>Create invoice</Button>
+            </Link>
+            <Button variant="outline" onClick={handleDelete}>
+              <Trash2 className="mr-2 h-4 w-4" />
+              Delete
+            </Button>
+          </div>
         }
       />
 

@@ -2,11 +2,24 @@ import { RegistryNavItemDto } from '@saas/types';
 import {
   ACCOUNTING_NAV_OPERATIONS,
   AccountingNavItem,
+  ADDON_SLUGS,
   CRM_NAV_OPERATIONS,
   CrmNavItem,
   HR_NAV_OPERATIONS,
   HR_NESTED_ADDON_SLUGS,
   HrNavItem,
+  PAYROLL_NAV_OPERATIONS,
+  PayrollNavItem,
+  PORTFOLIO_ADDON_SLUGS,
+  PROJECTS_NAV_OPERATIONS,
+  PROJECTS_NESTED_ADDON_SLUGS,
+  ProjectsNavItem,
+  PROPERTIES_NESTED_ADDON_SLUGS,
+  PROPERTIES_NAV_OPERATIONS,
+  PropertiesNavItem,
+  SUPPRESSED_ADDON_NAV_SLUGS,
+  WORKFLOW_NAV_OPERATIONS,
+  WorkflowNavItem,
 } from '@saas/constants';
 import {
   BarChart3,
@@ -15,7 +28,10 @@ import {
   Calculator,
   Calendar,
   ClipboardCheck,
+  ClipboardList,
+  GitBranch,
   CreditCard,
+  FolderKanban,
   LayoutDashboard,
   Mail,
   MessageSquare,
@@ -44,6 +60,7 @@ const iconMap: Record<string, LucideIcon> = {
   messaging: Mail,
   calendar: Calendar,
   tasks: ClipboardCheck,
+  projects: FolderKanban,
   chat: MessageSquare,
   reports: BarChart3,
   'ai-assistant': Bot,
@@ -52,6 +69,7 @@ const iconMap: Record<string, LucideIcon> = {
   media: Package,
   store: Store,
   calculator: Calculator,
+  workflow: GitBranch,
 };
 
 export function resolveNavIcon(name?: string): LucideIcon {
@@ -191,14 +209,204 @@ export function enrichHrNavigation(
   });
 }
 
+/** Ensures Payroll always exposes its full operations sub-menu from constants */
+export function enrichPayrollNavigation(
+  items: RegistryNavItemDto[],
+): RegistryNavItemDto[] {
+  const mapNav = (
+    nav: PayrollNavItem,
+    permission?: string,
+    addonSlug?: string,
+  ): RegistryNavItemDto => ({
+    id: nav.id,
+    label: nav.label,
+    href: nav.href,
+    permission,
+    addonSlug,
+  });
+
+  return items.map((item) => {
+    if (item.id !== ADDON_SLUGS.PAYROLL) {
+      return item;
+    }
+
+    return {
+      ...item,
+      children: PAYROLL_NAV_OPERATIONS.map((nav) =>
+        mapNav(nav, item.permission, item.addonSlug),
+      ),
+    };
+  });
+}
+
+/** Calendar is a single top-level nav item — no sub-menu. */
+export function enrichCalendarNavigation(
+  items: RegistryNavItemDto[],
+): RegistryNavItemDto[] {
+  return items.map((item) => {
+    if (item.id !== ADDON_SLUGS.CALENDAR) {
+      return item;
+    }
+
+    return {
+      ...item,
+      children: undefined,
+    };
+  });
+}
+
+/** Ensures Properties always exposes its full operations sub-menu from constants */
+export function enrichPropertiesNavigation(
+  items: RegistryNavItemDto[],
+): RegistryNavItemDto[] {
+  const mapNav = (
+    nav: PropertiesNavItem,
+    permission?: string,
+    addonSlug?: string,
+  ): RegistryNavItemDto => ({
+    id: nav.id,
+    label: nav.label,
+    href: nav.href,
+    permission,
+    addonSlug: nav.premiumAddonSlug ?? addonSlug,
+    children: nav.children?.map((child) =>
+      mapNav(child, permission, nav.premiumAddonSlug ?? addonSlug),
+    ),
+  });
+
+  return items.map((item) => {
+    if (item.id !== ADDON_SLUGS.PROPERTIES) {
+      return item;
+    }
+
+    return {
+      ...item,
+      children: PROPERTIES_NAV_OPERATIONS.map((nav) =>
+        mapNav(nav, item.permission, item.addonSlug),
+      ),
+    };
+  });
+}
+
+/** Ensures Projects always exposes its full operations sub-menu from constants */
+export function enrichProjectsNavigation(
+  items: RegistryNavItemDto[],
+): RegistryNavItemDto[] {
+  const mapNav = (
+    nav: ProjectsNavItem,
+    permission?: string,
+    addonSlug?: string,
+  ): RegistryNavItemDto => ({
+    id: nav.id,
+    label: nav.label,
+    href: nav.href,
+    permission,
+    addonSlug,
+  });
+
+  return items.map((item) => {
+    if (item.id !== ADDON_SLUGS.PROJECTS) {
+      return item;
+    }
+
+    return {
+      ...item,
+      children: PROJECTS_NAV_OPERATIONS.map((nav) =>
+        mapNav(nav, item.permission, item.addonSlug),
+      ),
+    };
+  });
+}
+
+/** Ensures Workflow always exposes its full operations sub-menu from constants */
+export function enrichWorkflowNavigation(
+  items: RegistryNavItemDto[],
+): RegistryNavItemDto[] {
+  const mapNav = (
+    nav: WorkflowNavItem,
+    permission?: string,
+    addonSlug?: string,
+  ): RegistryNavItemDto => ({
+    id: nav.id,
+    label: nav.label,
+    href: nav.href,
+    permission,
+    addonSlug,
+    children: nav.children?.map((child) =>
+      mapNav(child, permission, addonSlug),
+    ),
+  });
+
+  return items.map((item) => {
+    if (item.id !== ADDON_SLUGS.WORKFLOW) {
+      return item;
+    }
+
+    return {
+      ...item,
+      label: 'Workflow',
+      children: WORKFLOW_NAV_OPERATIONS.map((nav) =>
+        mapNav(nav, item.permission, item.addonSlug),
+      ),
+    };
+  });
+}
+
 export function enrichAddonNavigation(
   items: RegistryNavItemDto[],
 ): RegistryNavItemDto[] {
-  const enriched = enrichHrNavigation(
-    enrichAccountingNavigation(enrichCrmNavigation(items)),
+  const enriched = enrichWorkflowNavigation(
+    enrichProjectsNavigation(
+      enrichCalendarNavigation(
+        enrichPropertiesNavigation(
+          enrichPayrollNavigation(
+            enrichHrNavigation(enrichAccountingNavigation(enrichCrmNavigation(items))),
+          ),
+        ),
+      ),
+    ),
   );
-  const nestedOnly = new Set<string>(HR_NESTED_ADDON_SLUGS);
-  return enriched.filter((item) => !nestedOnly.has(item.id));
+  const nestedOnly = new Set<string>([
+    ...HR_NESTED_ADDON_SLUGS,
+    ...PROPERTIES_NESTED_ADDON_SLUGS,
+    ...PROJECTS_NESTED_ADDON_SLUGS,
+    ...SUPPRESSED_ADDON_NAV_SLUGS,
+  ]);
+  return enriched.filter(
+    (item) =>
+      !nestedOnly.has(item.id) &&
+      (!item.addonSlug || !nestedOnly.has(item.addonSlug)),
+  );
+}
+
+const DEDICATED_ADDON_NAV_OVERRIDES: Record<string, RegistryNavItemDto> = {
+  [ADDON_SLUGS.MEDIA]: {
+    id: ADDON_SLUGS.MEDIA,
+    label: 'Media',
+    href: '/media',
+    icon: 'media',
+    permission: 'media:read',
+    addonSlug: ADDON_SLUGS.MEDIA,
+  },
+};
+
+/** Ensures installed addons with dedicated dashboard routes still appear in the sidebar. */
+export function enrichInstalledDedicatedAddonNavigation(
+  items: RegistryNavItemDto[],
+  installedAddonSlugs: Set<string>,
+): RegistryNavItemDto[] {
+  const presentIds = new Set(items.map((item) => item.id));
+  const merged = [...items];
+
+  for (const [slug, navItem] of Object.entries(DEDICATED_ADDON_NAV_OVERRIDES)) {
+    if (!installedAddonSlugs.has(slug) || presentIds.has(navItem.id)) {
+      continue;
+    }
+    merged.push(navItem);
+  }
+
+  merged.sort((left, right) => left.label.localeCompare(right.label));
+  return merged;
 }
 
 export type AppNavChild = {
@@ -229,27 +437,10 @@ export const coreNavItems: AppNavItem[] = [
     icon: LayoutDashboard,
   },
   {
-    id: 'properties',
-    href: '/dashboard/properties',
-    label: 'Properties',
-    icon: Building2,
-    children: [
-      {
-        id: 'properties-list',
-        href: '/dashboard/properties',
-        label: 'All properties',
-      },
-      {
-        id: 'properties-new',
-        href: '/dashboard/properties/new',
-        label: 'Add Property',
-      },
-      {
-        id: 'properties-settings',
-        href: '/dashboard/properties/settings',
-        label: 'Settings',
-      },
-    ],
+    id: 'audit-trail',
+    href: '/dashboard/audit-trail',
+    label: 'Audit Trail',
+    icon: ClipboardList,
   },
   {
     id: 'marketplace',
@@ -272,21 +463,28 @@ export const coreNavItems: AppNavItem[] = [
 ];
 
 export function buildNavSections(addonItems: AppNavItem[]): AppNavSection[] {
+  const portfolioSlugs = new Set<string>(PORTFOLIO_ADDON_SLUGS);
+  const portfolioItems = addonItems.filter((item) => portfolioSlugs.has(item.id));
+  const extensionItems = addonItems.filter((item) => !portfolioSlugs.has(item.id));
+
   const sections: AppNavSection[] = [
     {
       title: 'Overview',
-      items: [coreNavItems[0]],
-    },
-    {
-      title: 'Portfolio',
-      items: [coreNavItems[1]],
+      items: [coreNavItems[0], coreNavItems[1]],
     },
   ];
 
-  if (addonItems.length > 0) {
+  if (portfolioItems.length > 0) {
+    sections.push({
+      title: 'Portfolio',
+      items: portfolioItems,
+    });
+  }
+
+  if (extensionItems.length > 0) {
     sections.push({
       title: 'Extensions',
-      items: addonItems,
+      items: extensionItems,
     });
   }
 

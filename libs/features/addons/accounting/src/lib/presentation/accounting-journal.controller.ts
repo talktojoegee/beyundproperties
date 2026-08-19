@@ -59,6 +59,33 @@ export class AccountingJournalController {
     return this.journal.postCrmPayment(tenant.tenantId!, id);
   }
 
+  @Post('projects/expenses/:id/post')
+  @RequirePermissions(ACCOUNTING_PERMISSIONS.POST)
+  postProjectExpense(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.journal.postProjectExpense(tenant.tenantId!, id);
+  }
+
+  @Post('projects/incomes/:id/post')
+  @RequirePermissions(ACCOUNTING_PERMISSIONS.POST)
+  postProjectIncome(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.journal.postProjectIncome(tenant.tenantId!, id);
+  }
+
+  @Post('payroll/runs/:id/post')
+  @RequirePermissions(ACCOUNTING_PERMISSIONS.POST)
+  postPayrollRun(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.journal.postPayrollRun(tenant.tenantId!, id);
+  }
+
   @Post()
   @RequirePermissions(ACCOUNTING_PERMISSIONS.CREATE)
   create(

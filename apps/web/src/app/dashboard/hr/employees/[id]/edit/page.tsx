@@ -83,10 +83,19 @@ export default function HrEmployeeEditPage() {
         taxStatus:
           (employee.taxStatus as UpdateHrEmployeeInput['taxStatus']) ?? null,
         baseSalary: employee.baseSalary ?? null,
+        housingAllowance: employee.housingAllowance ?? null,
+        transportAllowance: employee.transportAllowance ?? null,
+        annualRentPaid: employee.annualRentPaid ?? null,
+        nhfEnabled: employee.nhfEnabled ?? true,
+        nhisEnabled: employee.nhisEnabled ?? false,
         payFrequency:
           (employee.payFrequency as UpdateHrEmployeeInput['payFrequency']) ??
           null,
         salaryCurrency: employee.salaryCurrency ?? 'NGN',
+        accountName: employee.accountName ?? undefined,
+        bankName: employee.bankName ?? undefined,
+        accountNumber: employee.accountNumber ?? undefined,
+        sortCode: employee.sortCode ?? undefined,
       });
     }
   }, [employee, reset]);

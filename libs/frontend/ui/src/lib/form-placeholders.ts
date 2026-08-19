@@ -71,6 +71,7 @@ const FIELD_PLACEHOLDERS: Record<string, string> = {
   salaryCurrency: 'e.g. NGN',
   currentPassword: 'Enter your current password',
   newPassword: 'At least 8 characters with upper, lower, and number',
+  confirmPassword: 'Re-enter your new password',
   taxNumber: 'e.g. 84739234',
   taxOffice: 'e.g. State Internal Revenue Service',
 };

@@ -13,6 +13,8 @@ export const accountingJournalSourceTypeEnum = z.enum([
   'crm_invoice',
   'crm_payment',
   'manual',
+  'project_expense',
+  'project_income',
 ]);
 
 export const accountingJournalStatusEnum = z.enum([
@@ -103,7 +105,15 @@ export const listBankTransactionsSchema = paginationSchema.extend({
 });
 
 export const listAccountingPendingPostingsSchema = paginationSchema.extend({
-  sourceType: z.enum(['crm_invoice', 'crm_payment']).optional(),
+  sourceType: z
+    .enum([
+      'crm_invoice',
+      'crm_payment',
+      'project_expense',
+      'project_income',
+      'payroll_run',
+    ])
+    .optional(),
   search: z.string().optional(),
 });
 

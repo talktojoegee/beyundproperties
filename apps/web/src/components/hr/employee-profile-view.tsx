@@ -32,7 +32,8 @@ import {
   Wallet,
 } from 'lucide-react';
 import Link from 'next/link';
-import { useMemo, useState, type ReactNode } from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { resolveApiAssetUrl } from '../../lib/property-utils';
 import { EmployeeAuditTrailCard } from './employee-audit-trail';
 import { EmployeeProfileDocumentsTab } from './employee-profile-documents-tab';
@@ -55,6 +56,17 @@ const BASE_TAB_ITEMS: { id: ProfileTab; label: string }[] = [
   { id: 'documents', label: 'Documents' },
   { id: 'leave', label: 'Leaves' },
 ];
+
+function isProfileTab(value: string | null): value is ProfileTab {
+  return (
+    value === 'personal' ||
+    value === 'job' ||
+    value === 'payslips' ||
+    value === 'documents' ||
+    value === 'leave' ||
+    value === 'security'
+  );
+}
 
 function formatStatus(status: string) {
   return (
@@ -483,6 +495,19 @@ function JobTab({
           label="Currency"
           value={displayValue(profile.salaryCurrency ?? undefined)}
         />
+        <DetailRow
+          label="Account name"
+          value={displayValue(profile.accountName ?? undefined)}
+        />
+        <DetailRow label="Bank" value={displayValue(profile.bankName ?? undefined)} />
+        <DetailRow
+          label="Account number"
+          value={displayValue(profile.accountNumber ?? undefined)}
+        />
+        <DetailRow
+          label="Sort code"
+          value={displayValue(profile.sortCode ?? undefined)}
+        />
         {profile.entitlements.payroll && profile.payrollSummary?.lastPayDate ? (
           <DetailRow
             label="Last pay date"
@@ -500,6 +525,10 @@ export function EmployeeProfileView({
   profile: HrEmployeeProfileDto;
 }) {
   const editHref = `/dashboard/hr/employees/${profile.id}/edit`;
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const requestedTab = searchParams.get('tab');
   const [activeTab, setActiveTab] = useState<ProfileTab>('personal');
 
   const tabItems = useMemo(() => {
@@ -509,6 +538,32 @@ export function EmployeeProfileView({
     }
     return items;
   }, [profile.isSelfView]);
+
+  useEffect(() => {
+    if (!isProfileTab(requestedTab)) {
+      setActiveTab('personal');
+      return;
+    }
+
+    if (requestedTab === 'security' && !profile.isSelfView) {
+      setActiveTab('personal');
+      return;
+    }
+
+    setActiveTab(requestedTab);
+  }, [profile.isSelfView, requestedTab]);
+
+  function handleTabChange(tab: ProfileTab) {
+    setActiveTab(tab);
+    const params = new URLSearchParams(searchParams.toString());
+    if (tab === 'personal') {
+      params.delete('tab');
+    } else {
+      params.set('tab', tab);
+    }
+    const query = params.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+  }
 
   return (
     <div className="space-y-6">
@@ -536,7 +591,7 @@ export function EmployeeProfileView({
                   key={tab.id}
                   active={activeTab === tab.id}
                   label={tab.label}
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => handleTabChange(tab.id)}
                 />
               ))}
             </div>

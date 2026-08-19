@@ -8,6 +8,52 @@ import type {
   CrmLeadSourceStatDto,
   CrmPipelineStageStatDto,
 } from '@saas/types';
+import { resolveApiAssetUrl } from './property-utils';
+
+export function resolveContactImageUrl(url: string | null | undefined): string | null {
+  if (!url) {
+    return null;
+  }
+  return resolveApiAssetUrl(url);
+}
+
+export function getContactTypeAccent(type: string): {
+  frame: string;
+  glow: string;
+  avatar: string;
+  badge: 'gray' | 'green' | 'red' | 'amber' | 'blue' | 'brand' | 'violet';
+} {
+  switch (type) {
+    case 'client':
+      return {
+        frame: 'from-emerald-400 to-teal-600',
+        glow: 'bg-emerald-400',
+        avatar: 'bg-gradient-to-br from-emerald-500 to-teal-600',
+        badge: 'green',
+      };
+    case 'vendor':
+      return {
+        frame: 'from-amber-400 to-orange-500',
+        glow: 'bg-amber-400',
+        avatar: 'bg-gradient-to-br from-amber-500 to-orange-500',
+        badge: 'amber',
+      };
+    case 'lead':
+      return {
+        frame: 'from-brand-500 to-violet-600',
+        glow: 'bg-brand-500',
+        avatar: 'bg-gradient-to-br from-brand-500 to-violet-600',
+        badge: 'violet',
+      };
+    default:
+      return {
+        frame: 'from-sky-400 to-blue-600',
+        glow: 'bg-sky-400',
+        avatar: 'bg-gradient-to-br from-sky-500 to-blue-600',
+        badge: 'blue',
+      };
+  }
+}
 
 export function getLeadSourceLabel(source: string): string {
   return (
@@ -98,6 +144,45 @@ export function formatContactName(
   lastName?: string | null,
 ): string {
   return [firstName, lastName].filter(Boolean).join(' ') || '—';
+}
+
+export function getActivityTypeAccent(type: string): {
+  bg: string;
+  iconColor: string;
+  border: string;
+} {
+  switch (type) {
+    case 'call':
+      return {
+        bg: 'bg-sky-500/10',
+        iconColor: 'text-sky-600',
+        border: 'border-l-sky-500',
+      };
+    case 'email':
+      return {
+        bg: 'bg-violet-500/10',
+        iconColor: 'text-violet-600',
+        border: 'border-l-violet-500',
+      };
+    case 'meeting':
+      return {
+        bg: 'bg-amber-500/10',
+        iconColor: 'text-amber-600',
+        border: 'border-l-amber-500',
+      };
+    case 'task':
+      return {
+        bg: 'bg-emerald-500/10',
+        iconColor: 'text-emerald-600',
+        border: 'border-l-emerald-500',
+      };
+    default:
+      return {
+        bg: 'bg-slate-500/10',
+        iconColor: 'text-slate-600',
+        border: 'border-l-slate-400',
+      };
+  }
 }
 
 export function getPaymentMethodLabel(method: string): string {

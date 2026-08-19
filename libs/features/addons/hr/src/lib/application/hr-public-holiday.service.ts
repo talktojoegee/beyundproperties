@@ -161,8 +161,15 @@ export class HrPublicHolidayService {
     return {
       id: row.id,
       name: row.name,
-      startDate: row.startDate.toISOString().slice(0, 10),
-      endDate: row.endDate.toISOString().slice(0, 10),
+      startDate: this.formatDateOnly(row.startDate),
+      endDate: this.formatDateOnly(row.endDate),
     };
+  }
+
+  private formatDateOnly(date: Date) {
+    const year = date.getUTCFullYear();
+    const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+    const day = String(date.getUTCDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
   }
 }

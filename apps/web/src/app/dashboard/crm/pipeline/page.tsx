@@ -3,8 +3,8 @@
 import { useCrmPipelineBoard, useMoveCrmLeadStage } from '@saas/hooks';
 import { ApiError } from '@saas/api-client';
 import { PageHeader } from '@saas/navigation';
-import { CrmLeadDto } from '@saas/types';
-import { Badge, CurrencyDisplay, cn } from '@saas/ui';
+import type { CrmPipelineColumnDto } from '@saas/types';
+import { Badge, Button, CurrencyDisplay, cn } from '@saas/ui';
 import { useQueryClient } from '@tanstack/react-query';
 import { GripVertical, Inbox } from 'lucide-react';
 import Link from 'next/link';
@@ -14,18 +14,7 @@ import {
   getStageGlassAccent,
 } from '../../../../lib/crm-utils';
 
-type PipelineColumn = {
-  stage: {
-    id: string;
-    slug: string;
-    label: string;
-    color: string;
-    sortOrder: number;
-    isWon: boolean;
-    isLost: boolean;
-  };
-  leads: CrmLeadDto[];
-};
+type PipelineColumn = CrmPipelineColumnDto;
 
 const LEAD_DRAG_TYPE = 'application/crm-lead-id';
 
@@ -61,21 +50,34 @@ function optimisticallyMoveLead(
 
   return board.map((column) => {
     const leads = column.leads.filter((item) => item.id !== leadId);
+    const wasInColumn = leads.length !== column.leads.length;
     if (column.stage.id === stageId) {
-      return { ...column, leads: [...leads, updatedLead] };
+      return {
+        ...column,
+        leads: [...leads, updatedLead],
+        total: column.total + (wasInColumn ? 0 : 1),
+      };
     }
-    return { ...column, leads };
+    return {
+      ...column,
+      leads,
+      total: Math.max(0, column.total - (wasInColumn ? 1 : 0)),
+    };
   });
 }
 
 export default function CrmPipelinePage() {
   const queryClient = useQueryClient();
-  const { data: board, isLoading } = useCrmPipelineBoard();
+  const [columnLimit, setColumnLimit] = useState(20);
+  const boardParams = { limit: columnLimit };
+  const { data: board, isLoading } = useCrmPipelineBoard(boardParams);
   const moveStage = useMoveCrmLeadStage();
   const [error, setError] = useState<string | null>(null);
   const [draggedLeadId, setDraggedLeadId] = useState<string | null>(null);
   const [dragOverStageId, setDragOverStageId] = useState<string | null>(null);
   const isDraggingRef = useRef(false);
+  const boardQueryKey = ['crm', 'leads', 'pipeline', boardParams] as const;
+  const canLoadMore = board?.some((column) => column.hasMore) ?? false;
 
   async function handleMove(leadId: string, stageId: string) {
     if (!board) {
@@ -93,7 +95,7 @@ export default function CrmPipelinePage() {
 
     const previousBoard = board;
     queryClient.setQueryData<PipelineColumn[]>(
-      ['crm', 'leads', 'pipeline'],
+      boardQueryKey,
       optimisticallyMoveLead(board, leadId, stageId),
     );
 
@@ -103,7 +105,7 @@ export default function CrmPipelinePage() {
         input: { pipelineStageId: stageId },
       });
     } catch (moveError) {
-      queryClient.setQueryData(['crm', 'leads', 'pipeline'], previousBoard);
+      queryClient.setQueryData(boardQueryKey, previousBoard);
       setError(
         moveError instanceof ApiError
           ? moveError.message
@@ -148,6 +150,17 @@ export default function CrmPipelinePage() {
       <PageHeader
         title="Sales Pipeline"
         description="Drag leads between stages or use the stage selector"
+        action={
+          canLoadMore ? (
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setColumnLimit((current) => Math.min(100, current + 20))}
+            >
+              Load more
+            </Button>
+          ) : undefined
+        }
       />
 
       {error ? (
@@ -200,7 +213,7 @@ export default function CrmPipelinePage() {
                         </Badge>
                       </div>
                       <span className="flex h-7 min-w-7 items-center justify-center rounded-full border border-white/50 bg-white/50 px-2 text-xs font-semibold tabular-nums text-slate-600 backdrop-blur-sm dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
-                        {column.leads.length}
+                        {column.total ?? column.leads.length}
                       </span>
                     </div>
                   </div>

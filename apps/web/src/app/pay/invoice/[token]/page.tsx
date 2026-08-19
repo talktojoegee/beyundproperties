@@ -22,22 +22,10 @@ import {
 } from '@saas/types';
 import { useParams } from 'next/navigation';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-
-declare global {
-  interface Window {
-    PaystackPop?: {
-      setup: (options: {
-        key: string;
-        email: string;
-        amount: number;
-        ref: string;
-        currency?: string;
-        onClose?: () => void;
-        callback: (response: { reference: string }) => void;
-      }) => { openIframe: () => void };
-    };
-  }
-}
+import {
+  loadPaystackScript,
+  openPaystackPopup,
+} from '../../../../lib/paystack-inline';
 
 async function publicApiRequest<T>(
   path: string,
@@ -80,36 +68,6 @@ function withPaymentConfig(invoice: PublicCrmInvoiceDto): PublicCrmInvoiceDto {
     ...invoice,
     payment: invoice.payment ?? { ...EMPTY_PAYMENT_CONFIG },
   };
-}
-
-function loadPaystackScript() {
-  return new Promise<void>((resolve, reject) => {
-    if (window.PaystackPop) {
-      resolve();
-      return;
-    }
-
-    const existing = document.querySelector<HTMLScriptElement>(
-      'script[data-paystack-inline="true"]',
-    );
-    if (existing) {
-      existing.addEventListener('load', () => resolve(), { once: true });
-      existing.addEventListener(
-        'error',
-        () => reject(new Error('Failed to load Paystack')),
-        { once: true },
-      );
-      return;
-    }
-
-    const script = document.createElement('script');
-    script.src = 'https://js.paystack.co/v1/inline.js';
-    script.async = true;
-    script.dataset.paystackInline = 'true';
-    script.onload = () => resolve();
-    script.onerror = () => reject(new Error('Failed to load Paystack'));
-    document.body.appendChild(script);
-  });
 }
 
 export default function PublicInvoicePayPage() {
@@ -209,15 +167,12 @@ export default function PublicInvoicePayPage() {
         },
       );
 
-      if (!window.PaystackPop) {
-        throw new Error('Paystack could not be loaded');
-      }
-
-      const handler = window.PaystackPop.setup({
-        key: init.publicKey,
+      openPaystackPopup({
+        accessCode: init.accessCode,
+        publicKey: init.publicKey,
         email: init.email,
-        amount: Math.round(init.amount * 100),
-        ref: init.reference,
+        amount: init.amount,
+        reference: init.reference,
         currency: 'NGN',
         onClose: () => {
           setPaying(false);
@@ -226,39 +181,35 @@ export default function PublicInvoicePayPage() {
             'You closed the payment window.',
           );
         },
-        callback: (response) => {
-          void (async () => {
-            try {
-              const payment = await publicApiRequest<CrmPaymentDto>(
-                `/public/crm/invoices/${params.token}/pay/verify`,
-                {
-                  method: 'POST',
-                  body: JSON.stringify({ reference: response.reference }),
-                },
-              );
-              notifyPaymentTransaction({
-                status: payment.status,
-                amount: payment.amount,
-                reference: payment.reference,
-                action: 'online',
-              });
-              setPaid(true);
-              await loadInvoice();
-            } catch (err) {
-              const message =
-                err instanceof Error
-                  ? err.message
-                  : 'Payment verification failed';
-              setError(message);
-              notifyTransactionError('Payment verification failed', message);
-            } finally {
-              setPaying(false);
-            }
-          })();
+        onSuccess: async (reference) => {
+          try {
+            const payment = await publicApiRequest<CrmPaymentDto>(
+              `/public/crm/invoices/${params.token}/pay/verify`,
+              {
+                method: 'POST',
+                body: JSON.stringify({ reference }),
+              },
+            );
+            notifyPaymentTransaction({
+              status: payment.status,
+              amount: payment.amount,
+              reference: payment.reference,
+              action: 'online',
+            });
+            setPaid(true);
+            await loadInvoice();
+          } catch (err) {
+            const message =
+              err instanceof Error
+                ? err.message
+                : 'Payment verification failed';
+            setError(message);
+            notifyTransactionError('Payment verification failed', message);
+          } finally {
+            setPaying(false);
+          }
         },
       });
-
-      handler.openIframe();
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Payment failed';
       setError(message);

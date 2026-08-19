@@ -26,9 +26,30 @@ export const updateLeaveApplicationStatusSchema = z.object({
   status: z.enum(['approved', 'rejected', 'cancelled']),
 });
 
-export const listLeaveCalendarSchema = z.object({
-  month: z.coerce.number().int().min(1).max(12),
-  year: z.coerce.number().int().min(2000).max(2100),
+export const listLeaveCalendarSchema = z
+  .object({
+    month: z.coerce.number().int().min(1).max(12).optional(),
+    year: z.coerce.number().int().min(2000).max(2100).optional(),
+    dateFrom: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/)
+      .optional(),
+    dateTo: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/)
+      .optional(),
+  })
+  .refine(
+    (value) =>
+      (value.month !== undefined && value.year !== undefined) ||
+      (value.dateFrom !== undefined && value.dateTo !== undefined),
+    {
+      message: 'Provide month and year, or dateFrom and dateTo',
+    },
+  );
+
+export const listLeavePublicHolidaysSchema = z.object({
+  year: z.coerce.number().int().min(2000).max(2100).optional(),
 });
 
 export const createLeaveTypeSchema = z.object({
@@ -50,5 +71,8 @@ export type UpdateLeaveApplicationStatusInput = z.infer<
   typeof updateLeaveApplicationStatusSchema
 >;
 export type ListLeaveCalendarInput = z.infer<typeof listLeaveCalendarSchema>;
+export type ListLeavePublicHolidaysInput = z.infer<
+  typeof listLeavePublicHolidaysSchema
+>;
 export type CreateLeaveTypeInput = z.infer<typeof createLeaveTypeSchema>;
 export type UpdateLeaveTypeInput = z.infer<typeof updateLeaveTypeSchema>;

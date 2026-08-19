@@ -10,6 +10,7 @@ import {
   WidgetDefinition,
 } from '@saas/backend-core';
 import { ADDON_SLUGS, HR_NAV_OPERATIONS, HrNavItem } from '@saas/constants';
+import { HrAttendanceSettingsService } from './application/hr-attendance-settings.service';
 import { HrDefaultsService } from './application/hr-defaults.service';
 
 export const HR_PERMISSIONS = {
@@ -21,7 +22,10 @@ export const HR_PERMISSIONS = {
 
 @Injectable()
 export class HrAddon implements IAddonModule {
-  constructor(private readonly defaults: HrDefaultsService) {}
+  constructor(
+    private readonly defaults: HrDefaultsService,
+    private readonly attendanceSettings: HrAttendanceSettingsService,
+  ) {}
 
   readonly metadata = {
     id: ADDON_SLUGS.HR,
@@ -102,6 +106,7 @@ export class HrAddon implements IAddonModule {
   async onInstall(tenantId: string) {
     await this.defaults.deduplicateEmployees(tenantId);
     await this.defaults.ensureOwnerEmployee(tenantId);
+    await this.attendanceSettings.ensureSettings(tenantId);
   }
 }
 

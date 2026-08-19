@@ -1,9 +1,13 @@
 import {
+  BadRequestException,
   ConflictException,
   Inject,
   Injectable,
+  Logger,
   UnauthorizedException,
+  forwardRef,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { SESSION_TTL_MS, SYSTEM_ROLES } from '@saas/constants';
 import {
   AUTH_REPOSITORY,
@@ -39,8 +43,14 @@ export interface AuthResult {
   sessionId: string;
 }
 
+export interface ForgotPasswordResult {
+  message: string;
+}
+
 @Injectable()
 export class AuthService {
+  private readonly logger = new Logger(AuthService.name);
+
   constructor(
     @Inject(AUTH_REPOSITORY)
     private readonly authRepository: IAuthRepository,
@@ -49,8 +59,10 @@ export class AuthService {
     private readonly passwordService: PasswordService,
     private readonly tokenService: TokenService,
     private readonly emailService: EmailService,
+    private readonly configService: ConfigService,
     private readonly prisma: PrismaService,
     private readonly roleService: RoleService,
+    @Inject(forwardRef(() => AddonLifecycleService))
     private readonly addonLifecycle: AddonLifecycleService,
   ) {}
 
@@ -211,11 +223,18 @@ export class AuthService {
   }
 
   async login(input: LoginInput, context: AuthContext): Promise<AuthResult> {
+    const email = input.email.toLowerCase();
     const user = await this.prisma.user.findFirst({
-      where: { email: input.email.toLowerCase(), deletedAt: null },
+      where: { email, deletedAt: null },
     });
 
     if (!user?.passwordHash) {
+      this.recordAuthAttempt({
+        email,
+        success: false,
+        reason: 'unknown_user',
+        context,
+      });
       throw new UnauthorizedException('Invalid credentials');
     }
 
@@ -225,6 +244,13 @@ export class AuthService {
     );
 
     if (!valid) {
+      this.recordAuthAttempt({
+        email,
+        success: false,
+        reason: 'invalid_credentials',
+        userId: user.id,
+        context,
+      });
       throw new UnauthorizedException('Invalid credentials');
     }
 
@@ -234,10 +260,31 @@ export class AuthService {
     );
 
     if (!membership) {
+      this.recordAuthAttempt({
+        email,
+        success: false,
+        reason: 'no_membership',
+        userId: user.id,
+        context,
+      });
       throw new UnauthorizedException('No active tenant membership found');
     }
 
+    await this.roleService.syncMembershipAccess(
+      membership.membershipId,
+      membership.tenant.id,
+    );
+
     await this.authRepository.updateLastLogin(user.id);
+
+    this.recordAuthAttempt({
+      email,
+      success: true,
+      reason: 'login',
+      userId: user.id,
+      tenantId: membership.tenant.id,
+      context,
+    });
 
     return this.issueTokens(
       {
@@ -310,20 +357,146 @@ export class AuthService {
     await this.prisma.userSession.deleteMany({ where: { userId } });
   }
 
-  async forgotPassword(input: ForgotPasswordInput): Promise<void> {
-    const user = await this.authRepository.findUserByEmail(input.email);
+  async forgotPassword(
+    input: ForgotPasswordInput,
+  ): Promise<ForgotPasswordResult> {
+    const message =
+      'If an account exists for that email, a reset link has been sent.';
+    const user = await this.resolveLoginUserByEmail(input.email);
     if (!user) {
-      return;
+      return { message };
     }
 
+    const membership = await this.authRepository.resolveMembership(user.id);
+    const tenantName = membership?.tenant.name ?? 'Your workspace';
+    const appUrl = this.configService.get<string>(
+      'APP_URL',
+      'http://localhost:4300',
+    );
+
     const token = generateSecureToken();
+    const resetUrl = `${appUrl}/reset-password?token=${encodeURIComponent(token)}`;
+
     await this.tokenRepository.createPasswordResetToken({
       userId: user.id,
       tokenHash: hashToken(token),
       expiresAt: addDuration(new Date(), '1h'),
     });
 
-    await this.emailService.sendPasswordResetEmail(user.email, token);
+    await this.emailService.sendPasswordResetEmail(
+      user.email,
+      token,
+      tenantName,
+    );
+
+    if (this.configService.get<string>('NODE_ENV') === 'development') {
+      this.logger.log(
+        `[DEV] Password reset link for ${user.email}: ${resetUrl}`,
+      );
+    }
+
+    return { message };
+  }
+
+  private async resolveLoginUserByEmail(email: string) {
+    const normalized = email.trim().toLowerCase();
+    const existing = await this.authRepository.findUserByEmail(normalized);
+    if (existing) {
+      return existing;
+    }
+
+    const employee = await this.prisma.hrEmployee.findFirst({
+      where: {
+        email: { equals: normalized, mode: 'insensitive' },
+        deletedAt: null,
+        status: 'active',
+      },
+      orderBy: { createdAt: 'asc' },
+      select: {
+        id: true,
+        tenantId: true,
+        userId: true,
+        firstName: true,
+        lastName: true,
+        email: true,
+      },
+    });
+
+    if (!employee?.email) {
+      return null;
+    }
+
+    if (employee.userId) {
+      return this.authRepository.findUserById(employee.userId);
+    }
+
+    return this.provisionLoginForEmployee({
+      id: employee.id,
+      tenantId: employee.tenantId,
+      firstName: employee.firstName,
+      lastName: employee.lastName,
+      email: employee.email,
+    });
+  }
+
+  private async provisionLoginForEmployee(employee: {
+    id: string;
+    tenantId: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+  }) {
+    const email = employee.email.trim().toLowerCase();
+    const placeholderHash = await this.passwordService.hash(generateSecureToken());
+
+    type ProvisionedLogin = { userId: string; membershipId: string };
+
+    const provisioned = (await this.prisma.$transaction(async (tx) => {
+      const createdUser = await tx.user.create({
+        data: {
+          email,
+          passwordHash: placeholderHash,
+          firstName: employee.firstName,
+          lastName: employee.lastName,
+        },
+        select: { id: true },
+      });
+
+      const existingMembership = await tx.tenantMembership.findFirst({
+        where: {
+          tenantId: employee.tenantId,
+          userId: createdUser.id,
+          deletedAt: null,
+        },
+        select: { id: true },
+      });
+
+      const membership =
+        existingMembership ??
+        (await tx.tenantMembership.create({
+          data: {
+            tenantId: employee.tenantId,
+            userId: createdUser.id,
+            isOwner: false,
+            status: 'active',
+          },
+          select: { id: true },
+        }));
+
+      await tx.hrEmployee.update({
+        where: { id: employee.id },
+        data: { userId: createdUser.id },
+      });
+
+      return { userId: createdUser.id, membershipId: membership.id };
+    })) as ProvisionedLogin;
+
+    await this.roleService.syncMembershipAccess(
+      provisioned.membershipId,
+      employee.tenantId,
+    );
+
+    return this.authRepository.findUserById(provisioned.userId);
   }
 
   async resetPassword(input: ResetPasswordInput): Promise<void> {
@@ -332,12 +505,12 @@ export class AuthService {
     );
 
     if (!result) {
-      throw new UnauthorizedException('Invalid or expired reset token');
+      throw new BadRequestException('Invalid or expired reset token');
     }
 
     const passwordHash = await this.passwordService.hash(input.password);
     await this.authRepository.updatePassword(result.userId, passwordHash);
-    await this.tokenRepository.revokeAllUserTokens(result.userId);
+    await this.logoutAll(result.userId);
   }
 
   async changePassword(
@@ -416,6 +589,18 @@ export class AuthService {
   }
 
   async getMyPermissions(membershipId: string) {
+    const membership = await this.prisma.tenantMembership.findFirst({
+      where: { id: membershipId, deletedAt: null, status: 'active' },
+      select: { tenantId: true },
+    });
+
+    if (membership) {
+      await this.roleService.syncMembershipAccess(
+        membershipId,
+        membership.tenantId,
+      );
+    }
+
     return this.roleService.getMembershipAuthorization(membershipId);
   }
 
@@ -606,5 +791,28 @@ export class AuthService {
       expiresAt: addDuration(new Date(), '24h'),
     });
     await this.emailService.sendVerificationEmail(email, token);
+  }
+
+  private recordAuthAttempt(input: {
+    email: string;
+    success: boolean;
+    reason: string;
+    userId?: string;
+    tenantId?: string;
+    context?: AuthContext;
+  }): void {
+    void this.prisma.authAttempt
+      .create({
+        data: {
+          email: input.email,
+          success: input.success,
+          reason: input.reason,
+          userId: input.userId,
+          tenantId: input.tenantId,
+          ipAddress: input.context?.ipAddress ?? null,
+          userAgent: input.context?.userAgent ?? null,
+        },
+      })
+      .catch(() => undefined);
   }
 }

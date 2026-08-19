@@ -2,7 +2,6 @@
 
 import {
   PROPERTY_COUNTRY_OPTIONS,
-  PROPERTY_TYPE_OPTIONS,
 } from '../../../../../lib/property-constants';
 import {
   useNextPropertyCode,
@@ -33,6 +32,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { PropertyAmenitiesSection } from '../../../../../components/properties/property-amenities-section';
 import { PropertyImagesCard } from '../../../../../components/properties/property-image-gallery';
+import { PropertyKindCategoryFields } from '../../../../../components/properties/property-kind-category-fields';
+import { PropertyEstateField } from '../../../../../components/properties/property-estate-field';
 import { PropertySeoUrlPreview } from '../../../../../components/properties/property-seo-url-preview';
 import {
   formatPropertySlug,
@@ -78,6 +79,7 @@ export default function EditPropertyPage() {
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(createPropertySchema),
+    shouldUnregister: false,
   });
 
   useEffect(() => {
@@ -89,7 +91,9 @@ export default function EditPropertyPage() {
       propertyCode: property.propertyCode ?? '',
       name: property.name,
       description: property.description ?? '',
-      type: property.type ?? undefined,
+      kind: property.kind ?? undefined,
+      category: property.category ?? undefined,
+      estateId: property.estateId ?? undefined,
       addressLine1: property.addressLine1 ?? '',
       addressLine2: property.addressLine2 ?? '',
       city: property.city ?? '',
@@ -145,7 +149,9 @@ export default function EditPropertyPage() {
         input: {
           ...data,
           propertyCode: data.propertyCode || undefined,
-          type: data.type || undefined,
+          kind: data.kind || undefined,
+          category: data.category || undefined,
+          estateId: data.estateId || undefined,
           description: data.description || undefined,
           addressLine1: data.addressLine1 || undefined,
           addressLine2: data.addressLine2 || undefined,
@@ -214,23 +220,18 @@ export default function EditPropertyPage() {
                   disabled
                   {...register('propertyCode')}
                 />
-                <div className="space-y-1.5">
-                  <Label>Property Type *</Label>
-                  <Controller
-                    name="type"
-                    control={control}
-                    render={({ field }) => (
-                      <SearchableSelect
-                        options={[...PROPERTY_TYPE_OPTIONS]}
-                        value={field.value ?? ''}
-                        onChange={field.onChange}
-                        name="type"
-                        label="Property Type"
-                        disabled={busy}
-                      />
-                    )}
-                  />
-                </div>
+                <PropertyKindCategoryFields
+                  control={control}
+                  errors={errors}
+                  busy={busy}
+                  setValue={setValue}
+                />
+                <PropertyEstateField
+                  control={control}
+                  errors={errors}
+                  busy={busy}
+                  setValue={setValue}
+                />
                 <Input
                   label="Title *"
                   disabled={busy}

@@ -3,6 +3,7 @@ import {
   forgotPasswordSchema,
   loginSchema,
   registerSchema,
+  resetPasswordFormSchema,
   resolveTenantSlug,
 } from './auth.schemas';
 
@@ -72,6 +73,24 @@ describe('auth schemas', () => {
   it('validates forgot password input', () => {
     const result = forgotPasswordSchema.safeParse({
       email: 'owner@example.com',
+    });
+
+    expect(result.success).toBe(true);
+  });
+
+  it('requires matching passwords on the reset form', () => {
+    const result = resetPasswordFormSchema.safeParse({
+      password: 'Password1',
+      confirmPassword: 'Password2',
+    });
+
+    expect(result.success).toBe(false);
+  });
+
+  it('accepts a matching reset password form', () => {
+    const result = resetPasswordFormSchema.safeParse({
+      password: 'Password1',
+      confirmPassword: 'Password1',
     });
 
     expect(result.success).toBe(true);

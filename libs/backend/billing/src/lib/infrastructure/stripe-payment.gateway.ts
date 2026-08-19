@@ -69,11 +69,13 @@ export class StripePaymentGateway implements IPaymentGateway {
       metadata: {
         tenantId: input.tenantId,
         addonSlug: input.addonSlug,
+        termMonths: String(input.termMonths ?? 1),
       },
       subscription_data: {
         metadata: {
           tenantId: input.tenantId,
           addonSlug: input.addonSlug,
+          termMonths: String(input.termMonths ?? 1),
         },
       },
     });
@@ -109,6 +111,7 @@ export class StripePaymentGateway implements IPaymentGateway {
           ? session.customer
           : session.customer?.id,
       status: SubscriptionStatus.Active,
+      termMonths: Number(session.metadata?.['termMonths']),
     };
   }
 

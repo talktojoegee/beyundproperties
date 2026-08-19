@@ -4,6 +4,8 @@ import { CRM_PRODUCT_TYPES } from '@saas/constants';
 import { CrmProductForm } from '../../../../../components/crm/crm-product-form';
 import {
   useCreateCrmInvoice,
+  useCrmContacts,
+  useCrmLeads,
   useCrmLocations,
   useCrmProducts,
   useNextCrmInvoiceNumber,
@@ -28,8 +30,9 @@ import {
 } from '@saas/ui';
 import { CreateCrmInvoiceLineItemInput } from '@saas/validation';
 import { Check, Plus, Trash2 } from 'lucide-react';
-import { useRouter } from 'next/navigation';
-import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, useMemo, useState } from 'react';
 
 interface DraftLineItem extends CreateCrmInvoiceLineItemInput {
   key: string;
@@ -55,10 +58,15 @@ const TYPE_LABELS = Object.fromEntries(
 
 export default function NewCrmInvoicePage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const preselectedContactId = searchParams.get('contactId') ?? '';
+  const preselectedLeadId = searchParams.get('leadId') ?? '';
   const [error, setError] = useState<string | null>(null);
   const [invoiceDate, setInvoiceDate] = useState(todayIsoDate());
   const [dueDate, setDueDate] = useState('');
   const [locationId, setLocationId] = useState('');
+  const [contactId, setContactId] = useState(preselectedContactId);
+  const [leadId, setLeadId] = useState(preselectedLeadId);
   const [invoiceDiscount, setInvoiceDiscount] = useState(0);
   const [invoiceTax, setInvoiceTax] = useState(0);
   const [lineItems, setLineItems] = useState<DraftLineItem[]>([]);
@@ -68,10 +76,33 @@ export default function NewCrmInvoicePage() {
   const createInvoice = useCreateCrmInvoice();
   const { data: nextNumber } = useNextCrmInvoiceNumber();
   const { data: locations } = useCrmLocations({ page: 1, limit: 100 });
+  const { data: contacts, isLoading: contactsLoading, isError: contactsError } =
+    useCrmContacts({
+      page: 1,
+      limit: 100,
+    });
+  const { data: leads, isLoading: leadsLoading, isError: leadsError } =
+    useCrmLeads({
+      page: 1,
+      limit: 100,
+    });
   const { data: products, isLoading: productsLoading } = useCrmProducts({
     page: 1,
     limit: 100,
   });
+
+  useEffect(() => {
+    if (preselectedContactId) {
+      setContactId(preselectedContactId);
+      setLeadId('');
+      return;
+    }
+
+    if (preselectedLeadId) {
+      setLeadId(preselectedLeadId);
+      setContactId('');
+    }
+  }, [preselectedContactId, preselectedLeadId]);
 
   const locationOptions = useMemo(
     () => [
@@ -84,6 +115,39 @@ export default function NewCrmInvoicePage() {
       })),
     ],
     [locations?.data],
+  );
+
+  const contactOptions = useMemo(
+    () => [
+      { value: '', label: 'No contact linked' },
+      ...(contacts?.data ?? []).map((contact) => ({
+        value: contact.id,
+        label: `${contact.firstName} ${contact.lastName}`.trim(),
+        description: [contact.company, contact.email, contact.phone]
+          .filter(Boolean)
+          .join(' · '),
+      })),
+    ],
+    [contacts?.data],
+  );
+
+  const leadOptions = useMemo(
+    () => [
+      { value: '', label: 'No lead linked' },
+      ...(leads?.data ?? []).map((lead) => ({
+        value: lead.id,
+        label: lead.title,
+        description: [
+          lead.contactName,
+          lead.company,
+          lead.email,
+          lead.pipelineStageLabel,
+        ]
+          .filter(Boolean)
+          .join(' · '),
+      })),
+    ],
+    [leads?.data],
   );
 
   const productOptions = useMemo(
@@ -174,6 +238,11 @@ export default function NewCrmInvoicePage() {
       return;
     }
 
+    if (contactId && leadId) {
+      setError('Link either a contact or a lead, not both');
+      return;
+    }
+
     const title =
       lineItems.length === 1
         ? lineItems[0].description
@@ -188,6 +257,8 @@ export default function NewCrmInvoicePage() {
         invoiceDate,
         dueDate: dueDate || undefined,
         locationId: locationId || undefined,
+        contactId: contactId || undefined,
+        leadId: leadId || undefined,
         amount: subtotal,
         discountAmount: invoiceDiscount,
         taxAmount: invoiceTax,
@@ -254,6 +325,82 @@ export default function NewCrmInvoicePage() {
                 placeholder="Select a location"
                 disabled={busy}
               />
+            </div>
+            <div>
+              <Label>Contact</Label>
+              <SearchableSelect
+                value={contactId}
+                onChange={(value) => {
+                  setContactId(value);
+                  if (value) {
+                    setLeadId('');
+                  }
+                }}
+                options={contactOptions}
+                placeholder={
+                  contactsLoading ? 'Loading contacts…' : 'Search contacts…'
+                }
+                emptyMessage={
+                  contactsError
+                    ? 'Failed to load contacts'
+                    : contactsLoading
+                      ? 'Loading contacts…'
+                      : 'No contacts found'
+                }
+                disabled={busy || contactsLoading}
+              />
+              {!contactsLoading && !contactsError && contactOptions.length <= 1 ? (
+                <p className="mt-1 text-xs text-slate-500">
+                  No contacts yet.{' '}
+                  <Link
+                    href="/dashboard/crm/contacts/new"
+                    className="font-medium text-brand-600 hover:text-brand-700"
+                  >
+                    Add a contact
+                  </Link>
+                </p>
+              ) : null}
+            </div>
+            <div>
+              <Label>Lead</Label>
+              <SearchableSelect
+                value={leadId}
+                onChange={(value) => {
+                  setLeadId(value);
+                  if (value) {
+                    setContactId('');
+                  }
+                }}
+                options={leadOptions}
+                placeholder={
+                  leadsLoading ? 'Loading leads…' : 'Search leads…'
+                }
+                emptyMessage={
+                  leadsError
+                    ? 'Failed to load leads'
+                    : leadsLoading
+                      ? 'Loading leads…'
+                      : 'No leads found'
+                }
+                disabled={busy || leadsLoading}
+              />
+              {!leadsLoading && !leadsError && leadOptions.length <= 1 ? (
+                <p className="mt-1 text-xs text-slate-500">
+                  No leads yet.{' '}
+                  <Link
+                    href="/dashboard/crm/leads/new"
+                    className="font-medium text-brand-600 hover:text-brand-700"
+                  >
+                    Add a lead
+                  </Link>
+                </p>
+              ) : null}
+            </div>
+            <div className="md:col-span-2">
+              <p className="text-xs text-slate-500">
+                Link a contact or lead for billing, invoice emails, and payment
+                tracking. Selecting one clears the other.
+              </p>
             </div>
           </CardBody>
         </Card>

@@ -165,7 +165,7 @@ export function ColorStatCard({
       type={onClick ? 'button' : undefined}
       onClick={onClick}
       className={cn(
-        'relative overflow-hidden rounded-2xl bg-gradient-to-br text-left text-white shadow-xl transition-all duration-500 ease-out',
+        'relative h-full overflow-hidden rounded-2xl bg-gradient-to-br text-left text-white shadow-xl transition-all duration-500 ease-out',
         dense ? 'p-3' : 'p-4 sm:p-5',
         scheme.bg,
         onClick &&
@@ -173,11 +173,11 @@ export function ColorStatCard({
         active && `ring-4 ${scheme.ring}`,
       )}
     >
-      <div className="relative z-10 flex min-w-0 items-start justify-between gap-2">
-        <div className="min-w-0 flex-1">
+      <div className="relative z-10 flex h-full items-start justify-between gap-3">
+        <div className="flex min-w-0 flex-1 flex-col">
           <p
             className={cn(
-              'font-medium text-white/80',
+              'min-h-[2.5rem] line-clamp-2 font-medium text-white/80',
               dense ? 'text-xs' : 'text-sm',
             )}
           >
@@ -185,7 +185,7 @@ export function ColorStatCard({
           </p>
           <p
             className={cn(
-              'mt-1 font-bold tabular-nums leading-tight tracking-tight',
+              'flex min-h-[2.5rem] items-center font-bold tabular-nums leading-none tracking-tight',
               dense
                 ? responsiveFigureClass(value, 'donut')
                 : responsiveFigureClass(value, 'colorStat'),
@@ -193,15 +193,20 @@ export function ColorStatCard({
           >
             {value}
           </p>
-          {hint && (
-            <p className="mt-1 truncate text-xs text-white/70">{hint}</p>
-          )}
+          <p
+            className={cn(
+              'mt-1 min-h-[1rem] truncate text-xs text-white/70',
+              !hint && 'invisible',
+            )}
+          >
+            {hint || '\u00a0'}
+          </p>
         </div>
         {icon && (
           <div
             className={cn(
-              'shrink-0 rounded-xl backdrop-blur-sm',
-              dense ? 'p-2' : 'p-2.5',
+              'flex shrink-0 items-center justify-center rounded-xl backdrop-blur-sm',
+              dense ? 'h-9 w-9' : 'h-11 w-11',
               scheme.icon,
             )}
           >

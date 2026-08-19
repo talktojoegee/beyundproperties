@@ -4,8 +4,13 @@ import {
   useAccountingPendingPostings,
   useAccountingPendingPostingsSummary,
   useAccountingSettings,
+  useHasPayrollAddon,
+  usePayrollSettings,
   usePostCrmInvoiceToLedger,
   usePostCrmPaymentToLedger,
+  usePostPayrollRunToLedger,
+  usePostProjectExpenseToLedger,
+  usePostProjectIncomeToLedger,
 } from '@saas/hooks';
 import {
   Badge,
@@ -28,15 +33,19 @@ import {
   showAlert,
 } from '@saas/ui';
 import { AccountingPendingPostingDto } from '@saas/types';
-import { BookOpen, FileText, Search, Wallet } from 'lucide-react';
+import { BookOpen, Calculator, FileText, FolderKanban, Search, Wallet } from 'lucide-react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { AccountingAddonGate } from '../../../../components/accounting/accounting-addon-gate';
 
 const TYPE_OPTIONS = [
   { value: '', label: 'All transactions' },
-  { value: 'crm_invoice', label: 'Invoices' },
-  { value: 'crm_payment', label: 'Payments' },
+  { value: 'crm_invoice', label: 'CRM invoices' },
+  { value: 'crm_payment', label: 'CRM payments' },
+  { value: 'project_expense', label: 'Project expenses' },
+  { value: 'project_income', label: 'Project income' },
+  { value: 'payroll_run', label: 'Payroll runs' },
 ];
 
 const STATUS_TONES: Record<
@@ -53,10 +62,44 @@ const STATUS_TONES: Record<
   completed: 'green',
   failed: 'red',
   refunded: 'gray',
+  approved: 'blue',
+  received: 'green',
 };
 
 function sourceLabel(sourceType: AccountingPendingPostingDto['sourceType']) {
-  return sourceType === 'crm_invoice' ? 'Invoice' : 'Payment';
+  switch (sourceType) {
+    case 'crm_invoice':
+      return 'Invoice';
+    case 'crm_payment':
+      return 'Payment';
+    case 'project_expense':
+      return 'Project expense';
+    case 'project_income':
+      return 'Project income';
+    case 'payroll_run':
+      return 'Payroll run';
+    default:
+      return 'Transaction';
+  }
+}
+
+function sourceBadgeTone(
+  sourceType: AccountingPendingPostingDto['sourceType'],
+): 'gray' | 'blue' | 'green' | 'amber' | 'red' | 'brand' {
+  switch (sourceType) {
+    case 'crm_invoice':
+      return 'blue';
+    case 'crm_payment':
+      return 'green';
+    case 'project_expense':
+      return 'amber';
+    case 'project_income':
+      return 'brand';
+    case 'payroll_run':
+      return 'indigo';
+    default:
+      return 'gray';
+  }
 }
 
 function PendingPostingReviewModal({
@@ -64,6 +107,7 @@ function PendingPostingReviewModal({
   open,
   posting,
   settings,
+  payrollSettings,
   onClose,
   onConfirm,
 }: {
@@ -73,9 +117,19 @@ function PendingPostingReviewModal({
   settings?: {
     cashAccount?: { code: string; name: string } | null;
     accountsReceivableAccount?: { code: string; name: string } | null;
+    accountsPayableAccount?: { code: string; name: string } | null;
     revenueAccount?: { code: string; name: string } | null;
+    expenseAccount?: { code: string; name: string } | null;
     vatAccount?: { code: string; name: string } | null;
     discountAccount?: { code: string; name: string } | null;
+  };
+  payrollSettings?: {
+    glSalaryExpense: string | null;
+    glSalaryPayable: string | null;
+    glPayePayable: string | null;
+    glPensionPayable: string | null;
+    glNhfPayable: string | null;
+    glNhisPayable: string | null;
   };
   onClose: () => void;
   onConfirm: () => void;
@@ -84,8 +138,15 @@ function PendingPostingReviewModal({
 
   const cash = settings?.cashAccount;
   const ar = settings?.accountsReceivableAccount;
+  const ap = settings?.accountsPayableAccount;
   const revenue = settings?.revenueAccount;
+  const expense = settings?.expenseAccount;
   const vat = settings?.vatAccount;
+  const counterpartyLabel =
+    item.sourceType === 'project_expense' ||
+    item.sourceType === 'project_income'
+      ? 'Vendor / payer'
+      : 'Customer';
 
   return (
     <Dialog
@@ -107,9 +168,15 @@ function PendingPostingReviewModal({
               <dd className="mt-1">{sourceLabel(item.sourceType)}</dd>
             </div>
             <div>
-              <dt className="text-xs uppercase text-slate-500">Customer</dt>
+              <dt className="text-xs uppercase text-slate-500">{counterpartyLabel}</dt>
               <dd className="mt-1">{item.customerName ?? '—'}</dd>
             </div>
+            {item.projectName ? (
+              <div>
+                <dt className="text-xs uppercase text-slate-500">Project</dt>
+                <dd className="mt-1">{item.projectName}</dd>
+              </div>
+            ) : null}
             <div>
               <dt className="text-xs uppercase text-slate-500">Date</dt>
               <dd className="mt-1">
@@ -140,14 +207,29 @@ function PendingPostingReviewModal({
         <section>
           <h3 className="mb-2 text-sm font-semibold">Posting preview</h3>
           <p className="mb-3 text-sm text-slate-500">
-            Uses your configured default accounts from{' '}
-            <Link
-              href="/dashboard/accounting/settings"
-              className="font-medium text-brand-600 hover:text-brand-700"
-            >
-              accounting settings
-            </Link>
-            .
+            {item.sourceType === 'payroll_run' ? (
+              <>
+                Uses payroll GL mappings from{' '}
+                <Link
+                  href="/dashboard/payroll/settings"
+                  className="font-medium text-brand-600 hover:text-brand-700"
+                >
+                  payroll settings
+                </Link>
+                .
+              </>
+            ) : (
+              <>
+                Uses your configured default accounts from{' '}
+                <Link
+                  href="/dashboard/accounting/settings"
+                  className="font-medium text-brand-600 hover:text-brand-700"
+                >
+                  accounting settings
+                </Link>
+                .
+              </>
+            )}
           </p>
           <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
             <table className="w-full text-sm">
@@ -173,6 +255,97 @@ function PendingPostingReviewModal({
                     <tr>
                       <td className="px-4 py-3">
                         {ar ? `${ar.code} · ${ar.name}` : 'Accounts receivable'}
+                      </td>
+                      <td className="px-4 py-3 text-right text-slate-400">—</td>
+                      <td className="px-4 py-3 text-right">
+                        <CurrencyDisplay amount={item.amount} />
+                      </td>
+                    </tr>
+                  </>
+                ) : item.sourceType === 'project_expense' ? (
+                  <>
+                    <tr>
+                      <td className="px-4 py-3">
+                        {expense
+                          ? `${expense.code} · ${expense.name}`
+                          : 'Expense account'}
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        <CurrencyDisplay amount={item.amount} />
+                      </td>
+                      <td className="px-4 py-3 text-right text-slate-400">—</td>
+                    </tr>
+                    <tr>
+                      <td className="px-4 py-3">
+                        {item.paymentMethod === 'cash'
+                          ? cash
+                            ? `${cash.code} · ${cash.name}`
+                            : 'Cash account'
+                          : ap
+                            ? `${ap.code} · ${ap.name}`
+                            : 'Accounts payable'}
+                      </td>
+                      <td className="px-4 py-3 text-right text-slate-400">—</td>
+                      <td className="px-4 py-3 text-right">
+                        <CurrencyDisplay amount={item.amount} />
+                      </td>
+                    </tr>
+                  </>
+                ) : item.sourceType === 'payroll_run' ? (
+                  <>
+                    <tr>
+                      <td className="px-4 py-3">
+                        {payrollSettings?.glSalaryExpense ?? 'Salary expense'}
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        <CurrencyDisplay amount={item.amount} />
+                      </td>
+                      <td className="px-4 py-3 text-right text-slate-400">—</td>
+                    </tr>
+                    <tr>
+                      <td className="px-4 py-3">
+                        {payrollSettings?.glSalaryPayable ?? 'Salaries payable'}
+                      </td>
+                      <td className="px-4 py-3 text-right text-slate-400">—</td>
+                      <td className="px-4 py-3 text-right text-slate-400">
+                        Net pay
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="px-4 py-3">
+                        {payrollSettings?.glPayePayable ?? 'PAYE payable'}
+                      </td>
+                      <td className="px-4 py-3 text-right text-slate-400">—</td>
+                      <td className="px-4 py-3 text-right text-slate-400">
+                        PAYE
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="px-4 py-3">
+                        {payrollSettings?.glPensionPayable ?? 'Pension payable'}
+                      </td>
+                      <td className="px-4 py-3 text-right text-slate-400">—</td>
+                      <td className="px-4 py-3 text-right text-slate-400">
+                        Pension
+                      </td>
+                    </tr>
+                  </>
+                ) : item.sourceType === 'project_income' ? (
+                  <>
+                    <tr>
+                      <td className="px-4 py-3">
+                        {cash ? `${cash.code} · ${cash.name}` : 'Cash account'}
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        <CurrencyDisplay amount={item.amount} />
+                      </td>
+                      <td className="px-4 py-3 text-right text-slate-400">—</td>
+                    </tr>
+                    <tr>
+                      <td className="px-4 py-3">
+                        {revenue
+                          ? `${revenue.code} · ${revenue.name}`
+                          : 'Revenue'}
                       </td>
                       <td className="px-4 py-3 text-right text-slate-400">—</td>
                       <td className="px-4 py-3 text-right">
@@ -237,9 +410,11 @@ function PendingPostingReviewModal({
 }
 
 export default function AccountingPendingPostingsPage() {
+  const searchParams = useSearchParams();
+  const initialSourceType = searchParams.get('sourceType') ?? '';
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
-  const [sourceType, setSourceType] = useState('');
+  const [sourceType, setSourceType] = useState(initialSourceType);
   const [selected, setSelected] = useState<AccountingPendingPostingDto | null>(
     null,
   );
@@ -247,13 +422,19 @@ export default function AccountingPendingPostingsPage() {
 
   const { data: summary } = useAccountingPendingPostingsSummary(true);
   const { data: settings } = useAccountingSettings(true);
+  const { hasPayroll } = useHasPayrollAddon(true);
+  const { data: payrollSettings } = usePayrollSettings(hasPayroll);
   const { data, isLoading } = useAccountingPendingPostings(
     {
       page,
       limit,
       search: search.trim() || undefined,
       sourceType:
-        sourceType === 'crm_invoice' || sourceType === 'crm_payment'
+        sourceType === 'crm_invoice' ||
+        sourceType === 'crm_payment' ||
+        sourceType === 'project_expense' ||
+        sourceType === 'project_income' ||
+        sourceType === 'payroll_run'
           ? sourceType
           : undefined,
     },
@@ -262,13 +443,24 @@ export default function AccountingPendingPostingsPage() {
 
   const postInvoice = usePostCrmInvoiceToLedger();
   const postPayment = usePostCrmPaymentToLedger();
-  const posting = postInvoice.isPending || postPayment.isPending;
+  const postProjectExpense = usePostProjectExpenseToLedger();
+  const postProjectIncome = usePostProjectIncomeToLedger();
+  const postPayrollRun = usePostPayrollRunToLedger();
+  const posting =
+    postInvoice.isPending ||
+    postPayment.isPending ||
+    postProjectExpense.isPending ||
+    postProjectIncome.isPending ||
+    postPayrollRun.isPending;
 
   const stats = useMemo(
     () => ({
       total: summary?.totalCount ?? 0,
       invoices: summary?.invoiceCount ?? 0,
       payments: summary?.paymentCount ?? 0,
+      projectExpenses: summary?.projectExpenseCount ?? 0,
+      projectIncomes: summary?.projectIncomeCount ?? 0,
+      payrollRuns: summary?.payrollRunCount ?? 0,
     }),
     [summary],
   );
@@ -277,8 +469,14 @@ export default function AccountingPendingPostingsPage() {
     try {
       if (item.sourceType === 'crm_invoice') {
         await postInvoice.mutateAsync(item.id);
-      } else {
+      } else if (item.sourceType === 'crm_payment') {
         await postPayment.mutateAsync(item.id);
+      } else if (item.sourceType === 'project_expense') {
+        await postProjectExpense.mutateAsync(item.id);
+      } else if (item.sourceType === 'project_income') {
+        await postProjectIncome.mutateAsync(item.id);
+      } else {
+        await postPayrollRun.mutateAsync(item.id);
       }
       setSelected(null);
       showAlert({ type: 'success', message: 'Posted to the ledger.' });
@@ -294,9 +492,9 @@ export default function AccountingPendingPostingsPage() {
   return (
     <AccountingAddonGate
       title="Pending postings"
-      description="CRM invoices and payments that have not been recorded in the general ledger yet"
+      description="CRM, project, and payroll transactions ready to post to the general ledger"
     >
-      <div className="mb-6 grid gap-4 sm:grid-cols-3">
+      <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
         <ColorStatCard
           label="Total pending"
           value={stats.total}
@@ -307,16 +505,37 @@ export default function AccountingPendingPostingsPage() {
         <ColorStatCard
           label="Invoices"
           value={stats.invoices}
-          hint="Sent, paid, or overdue"
+          hint="CRM invoices"
           color="blue"
           icon={<FileText className="h-5 w-5" />}
         />
         <ColorStatCard
           label="Payments"
           value={stats.payments}
-          hint="Completed receipts"
+          hint="CRM receipts"
           color="emerald"
           icon={<Wallet className="h-5 w-5" />}
+        />
+        <ColorStatCard
+          label="Project expenses"
+          value={stats.projectExpenses}
+          hint="Approved costs"
+          color="rose"
+          icon={<FolderKanban className="h-5 w-5" />}
+        />
+        <ColorStatCard
+          label="Project income"
+          value={stats.projectIncomes}
+          hint="Received revenue"
+          color="violet"
+          icon={<FolderKanban className="h-5 w-5" />}
+        />
+        <ColorStatCard
+          label="Payroll runs"
+          value={stats.payrollRuns}
+          hint="Paid, not posted"
+          color="indigo"
+          icon={<Calculator className="h-5 w-5" />}
         />
       </div>
 
@@ -330,7 +549,7 @@ export default function AccountingPendingPostingsPage() {
                 setSearch(event.target.value);
                 setPage(1);
               }}
-              placeholder="Search reference, customer, or description…"
+              placeholder="Search reference, project, customer, or description…"
               className="pl-9"
             />
           </div>
@@ -354,7 +573,7 @@ export default function AccountingPendingPostingsPage() {
                 <SerialTh />
                 <Th>Type</Th>
                 <Th>Reference</Th>
-                <Th>Customer</Th>
+                <Th>Project / customer</Th>
                 <Th>Amount</Th>
                 <Th>Date</Th>
                 <Th>Status</Th>
@@ -374,11 +593,7 @@ export default function AccountingPendingPostingsPage() {
                   <tr key={`${item.sourceType}-${item.id}`}>
                     <SerialTd index={index} page={page} limit={limit} />
                     <Td>
-                      <Badge
-                        tone={
-                          item.sourceType === 'crm_invoice' ? 'blue' : 'green'
-                        }
-                      >
+                      <Badge tone={sourceBadgeTone(item.sourceType)}>
                         {sourceLabel(item.sourceType)}
                       </Badge>
                     </Td>
@@ -390,7 +605,20 @@ export default function AccountingPendingPostingsPage() {
                         </p>
                       </div>
                     </Td>
-                    <Td>{item.customerName ?? '—'}</Td>
+                    <Td>
+                      {item.projectName ? (
+                        <div>
+                          <p className="font-medium">{item.projectName}</p>
+                          {item.customerName ? (
+                            <p className="text-xs text-slate-500">
+                              {item.customerName}
+                            </p>
+                          ) : null}
+                        </div>
+                      ) : (
+                        item.customerName ?? '—'
+                      )}
+                    </Td>
                     <Td>
                       <CurrencyDisplay amount={item.amount} />
                     </Td>
@@ -414,6 +642,18 @@ export default function AccountingPendingPostingsPage() {
                           >
                             <Button variant="ghost" size="sm">
                               View
+                            </Button>
+                          </Link>
+                        ) : item.projectId ? (
+                          <Link href={`/dashboard/projects/${item.projectId}`}>
+                            <Button variant="ghost" size="sm">
+                              Project
+                            </Button>
+                          </Link>
+                        ) : item.sourceType === 'payroll_run' ? (
+                          <Link href={`/dashboard/payroll/runs/${item.id}`}>
+                            <Button variant="ghost" size="sm">
+                              Payroll
                             </Button>
                           </Link>
                         ) : null}
@@ -450,6 +690,7 @@ export default function AccountingPendingPostingsPage() {
         open={Boolean(selected)}
         posting={posting}
         settings={settings ?? undefined}
+        payrollSettings={payrollSettings ?? undefined}
         onClose={() => setSelected(null)}
         onConfirm={() => {
           if (selected) {

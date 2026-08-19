@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Property Core — SaaS Properties Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script src="assets/admin-theme.js"></script>
+    <link rel="stylesheet" href="assets/admin.css" />
+  </head>
+  <body data-page="property-core">
+    <div class="layout">
+      <aside class="sidebar" id="admin-sidebar"></aside>
+      <main class="main" id="page-root"></main>
+    </div>
+    <script src="assets/admin.js"></script>
+    <script>
+      Admin.mountPage(
+        Admin.topbar('Property Core', 'Platform-wide property portfolio metrics — buildings, units, leases, residents.', Admin.defaultActions()) +
+        `<div class="grid grid-kpi mb-3">
+          <div class="card kpi blue"><div class="kpi-label">Properties</div><div class="kpi-value">1,842</div><div class="kpi-trend up">+34 this month</div></div>
+          <div class="card kpi green"><div class="kpi-label">Units</div><div class="kpi-value">6,104</div><div class="kpi-trend neutral">78% occupied</div></div>
+          <div class="card kpi violet"><div class="kpi-label">Active leases</div><div class="kpi-value">4,521</div><div class="kpi-trend up">+2.1%</div></div>
+          <div class="card kpi cyan"><div class="kpi-label">Residents</div><div class="kpi-value">5,890</div><div class="kpi-trend neutral">Linked profiles</div></div>
+        </div>
+        <div class="grid grid-2">
+          <div class="card"><div class="card-header"><h3>Top tenants by portfolio size</h3></div><div class="card-body table-wrap"><table><thead><tr><th>Tenant</th><th>Properties</th><th>Units</th><th>Occupancy</th></tr></thead><tbody>
+            <tr><td>Greenfield PM</td><td>312</td><td>1,048</td><td class="mono">82%</td></tr>
+            <tr><td>Acme Estates</td><td>248</td><td>892</td><td class="mono">76%</td></tr>
+            <tr><td>Urban Living Co</td><td>189</td><td>614</td><td class="mono">71%</td></tr>
+            <tr><td>Harbor Properties</td><td>156</td><td>498</td><td class="mono">84%</td></tr>
+          </tbody></table></div></div>
+          <div class="card"><div class="card-header"><h3>Listings activity (7d)</h3></div><div class="card-body"><div class="chart-wrap" id="listings-chart"></div></div></div>
+        </div>
+        <div class="section-title">Module health</div>
+        <div class="card"><div class="card-body split-list">
+          <div class="split-item"><div><h4>Property API</h4><p>CRUD, search, status workflows</p></div><span class="status healthy"><span class="dot"></span> OK · 42ms p95</span></div>
+          <div class="split-item"><div><h4>Lease management</h4><p>Activate, terminate, renewals</p></div><span class="status healthy"><span class="dot"></span> OK</span></div>
+          <div class="split-item"><div><h4>Image uploads</h4><p>Property gallery via Media addon</p></div><span class="status degraded"><span class="dot"></span> Slow sync</span></div>
+        </div></div>`);
+      Admin.renderChart('listings-chart', [12, 18, 9, 22, 15, 28, 19], ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']);
+    </script>
+  </body>
+</html>

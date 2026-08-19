@@ -58,11 +58,23 @@ export class PermissionGuard implements CanActivate {
         context.getClass(),
       ]) ?? 'all';
 
-    const allowed = await this.roleService.hasPermissions(
+    let allowed = await this.roleService.hasPermissions(
       user.membershipId,
       required,
       mode,
     );
+
+    if (!allowed && user.tenantId) {
+      await this.roleService.syncMembershipAccess(
+        user.membershipId,
+        user.tenantId,
+      );
+      allowed = await this.roleService.hasPermissions(
+        user.membershipId,
+        required,
+        mode,
+      );
+    }
 
     if (!allowed) {
       throw new ForbiddenException('Insufficient permissions');

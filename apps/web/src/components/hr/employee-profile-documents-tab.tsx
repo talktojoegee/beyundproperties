@@ -1,8 +1,9 @@
 'use client';
 
-import { useHrEmployeeMedia } from '@saas/hooks';
+import { useHrEmployeeMedia, useSharedEmployeeLibraryItems } from '@saas/hooks';
 import type { HrEmployeeProfileDto } from '@saas/types';
 import {
+  Badge,
   Card,
   CardBody,
   formatDisplayDateTime,
@@ -56,6 +57,8 @@ export function EmployeeProfileDocumentsTab({
     { page, limit, folderId },
     profile.entitlements.media,
   );
+  const { data: sharedItems, isLoading: sharedLoading } =
+    useSharedEmployeeLibraryItems(profile.entitlements.media && profile.isSelfView);
 
   if (!profile.entitlements.media) {
     return (
@@ -170,15 +173,22 @@ export function EmployeeProfileDocumentsTab({
                   {files.map((file) => (
                     <tr key={file.id}>
                       <Td>
-                        <a
-                          href={file.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-2 text-brand-600 hover:text-brand-700"
-                        >
-                          <FileText className="h-4 w-4 shrink-0" />
-                          {file.fileName}
-                        </a>
+                        {file.url ? (
+                          <a
+                            href={file.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-2 text-brand-600 hover:text-brand-700"
+                          >
+                            <FileText className="h-4 w-4 shrink-0" />
+                            {file.fileName}
+                          </a>
+                        ) : (
+                          <span className="inline-flex items-center gap-2 text-slate-500">
+                            <FileText className="h-4 w-4 shrink-0" />
+                            {file.fileName}
+                          </span>
+                        )}
                       </Td>
                       <Td className="text-sm capitalize text-slate-500">
                         {file.documentType?.replace(/_/g, ' ') ?? 'File'}
@@ -200,6 +210,80 @@ export function EmployeeProfileDocumentsTab({
                 pageSize={meta.limit}
                 onPageChange={setPage}
               />
+            ) : null}
+
+            {profile.isSelfView ? (
+              <div className="border-t border-slate-100 dark:border-slate-800">
+                <div className="border-b border-slate-100 px-5 py-4 dark:border-slate-800">
+                  <h4 className="font-semibold text-slate-900 dark:text-slate-100">
+                    Shared with you
+                  </h4>
+                  <p className="text-sm text-slate-500">
+                    Files and folders other employees shared with your profile
+                  </p>
+                </div>
+
+                {sharedLoading ? (
+                  <p className="px-5 py-8 text-sm text-slate-500">
+                    Loading shared items…
+                  </p>
+                ) : !sharedItems?.length ? (
+                  <p className="px-5 py-8 text-sm text-slate-500">
+                    No shared files or folders yet.
+                  </p>
+                ) : (
+                  <Table>
+                    <thead>
+                      <tr>
+                        <Th>Name</Th>
+                        <Th>Shared by</Th>
+                        <Th>Type</Th>
+                        <Th>Date</Th>
+                        <Th />
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {sharedItems.map((item) => {
+                        const label = item.file?.fileName ?? item.folder?.name ?? 'Shared item';
+                        const itemType = item.file ? 'File' : 'Folder';
+                        const ownerHref = item.ownerEmployeeId
+                          ? `/dashboard/hr/employees/${item.ownerEmployeeId}?tab=documents`
+                          : null;
+
+                        return (
+                          <tr key={item.id}>
+                            <Td className="font-medium text-slate-900 dark:text-slate-100">
+                              {label}
+                            </Td>
+                            <Td>{item.ownerEmployeeName ?? 'Team member'}</Td>
+                            <Td>
+                              <div className="flex items-center gap-2">
+                                <span>{itemType}</span>
+                                {(item.file?.isLocked || item.folder?.isLocked) ? (
+                                  <Badge tone="amber">Locked</Badge>
+                                ) : null}
+                              </div>
+                            </Td>
+                            <Td className="whitespace-nowrap text-sm text-slate-500">
+                              {formatDisplayDateTime(item.createdAt)}
+                            </Td>
+                            <Td className="text-right">
+                              {ownerHref ? (
+                                <Link
+                                  href={ownerHref}
+                                  className="inline-flex rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-brand-200 hover:text-brand-700 dark:border-slate-700 dark:text-slate-200"
+                                >
+                                  Open
+                                </Link>
+                              ) : null}
+                            </Td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </Table>
+                )}
+              </div>
             ) : null}
           </>
         )}

@@ -7,7 +7,7 @@ import {
   WidgetDefinition,
 } from '@saas/backend-core';
 import { PrismaService, Prisma, seedAddonCatalog } from '@saas/database';
-import { HR_NESTED_ADDON_SLUGS } from '@saas/constants';
+import { HR_NESTED_ADDON_SLUGS, PROPERTIES_NESTED_ADDON_SLUGS, PROJECTS_NESTED_ADDON_SLUGS, SUPPRESSED_ADDON_NAV_SLUGS } from '@saas/constants';
 import {
   AddonCatalogItem,
   AddonRegistrySnapshot,
@@ -71,8 +71,12 @@ export class AddonRegistryService implements OnModuleInit {
         continue;
       }
 
-      coveredSlugs.add(addon.metadata.slug);
-      navigation.push(...addon.registerNavigation());
+      const navItems = addon.registerNavigation();
+      if (navItems.length > 0) {
+        coveredSlugs.add(addon.metadata.slug);
+        navigation.push(...navItems);
+      }
+
       widgets.push(...addon.registerWidgets());
     }
 
@@ -84,6 +88,15 @@ export class AddonRegistryService implements OnModuleInit {
       if (
         HR_NESTED_ADDON_SLUGS.includes(
           slug as (typeof HR_NESTED_ADDON_SLUGS)[number],
+        ) ||
+        PROPERTIES_NESTED_ADDON_SLUGS.includes(
+          slug as (typeof PROPERTIES_NESTED_ADDON_SLUGS)[number],
+        ) ||
+        PROJECTS_NESTED_ADDON_SLUGS.includes(
+          slug as (typeof PROJECTS_NESTED_ADDON_SLUGS)[number],
+        ) ||
+        SUPPRESSED_ADDON_NAV_SLUGS.includes(
+          slug as (typeof SUPPRESSED_ADDON_NAV_SLUGS)[number],
         )
       ) {
         continue;

@@ -1,10 +1,17 @@
 import { z } from 'zod';
 
 const optionalNonEmptyString = z.preprocess((val) => {
-  if (val === undefined || val === null || val === '') {
+  if (val === undefined || val === null) {
     return undefined;
   }
-  return val;
+  if (typeof val !== 'string') {
+    return val;
+  }
+  const trimmed = val.trim();
+  if (!trimmed || trimmed.startsWith('#')) {
+    return undefined;
+  }
+  return trimmed;
 }, z.string().optional());
 
 const optionalEmail = z.preprocess((val) => {
@@ -26,7 +33,7 @@ export const envSchema = z.object({
   JWT_ACCESS_EXPIRES_IN: z.string().default('15m'),
   JWT_REFRESH_EXPIRES_IN: z.string().default('14d'),
   JWT_REMEMBER_ME_EXPIRES_IN: z.string().default('14d'),
-  APP_URL: z.string().url().default('http://localhost:4200'),
+  APP_URL: z.string().url().default('http://localhost:4300'),
   API_URL: z.string().url().default('http://localhost:3000'),
   ROOT_DOMAIN: z.string().default('localhost'),
   SMTP_HOST: z.string().default('localhost'),
@@ -45,8 +52,19 @@ export const envSchema = z.object({
   STRIPE_SECRET_KEY: z.string().optional(),
   STRIPE_WEBHOOK_SECRET: z.string().optional(),
   PAYSTACK_SECRET_KEY: z.string().optional(),
+  PAYSTACK_PUBLIC_KEY: z.string().optional(),
   PAYSTACK_WEBHOOK_SECRET: z.string().optional(),
   BILLING_DEFAULT_PROVIDER: z.enum(['stripe', 'paystack']).default('stripe'),
+  AI_DEFAULT_PROVIDER: z.enum(['openai', 'anthropic', 'google']).default('openai'),
+  OPENAI_API_KEY: optionalNonEmptyString,
+  ANTHROPIC_API_KEY: optionalNonEmptyString,
+  GOOGLE_AI_API_KEY: optionalNonEmptyString,
+  AI_ENABLED: z.preprocess((val) => {
+    if (val === undefined || val === null || val === '') {
+      return true;
+    }
+    return val === true || val === 'true' || val === '1';
+  }, z.boolean().default(true)),
 });
 
 export type EnvConfig = z.infer<typeof envSchema>;

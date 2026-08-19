@@ -76,7 +76,11 @@ function AccountFormModal({
           description: description || undefined,
           isActive,
         });
-        showAlert({ type: 'success', message: 'Account updated.' });
+        showAlert({
+          type: 'success',
+          title: 'Account updated',
+          message: 'Your changes have been saved.',
+        });
       } else {
         await createAccount.mutateAsync({
           code,
@@ -84,12 +88,17 @@ function AccountFormModal({
           type,
           description: description || undefined,
         });
-        showAlert({ type: 'success', message: 'Account created.' });
+        showAlert({
+          type: 'success',
+          title: 'Account created',
+          message: 'The new account is ready to use.',
+        });
       }
       onClose();
     } catch (error) {
       showAlert({
         type: 'error',
+        title: 'Could not save account',
         message:
           error instanceof Error ? error.message : 'Unable to save account',
       });

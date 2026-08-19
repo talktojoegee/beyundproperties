@@ -1,9 +1,10 @@
 'use client';
 
+import { ADDON_SLUGS } from '@saas/constants';
 import {
   useAccountingJournalEntries,
   useAccountingJournalEntry,
-  useHasAccountingAddon,
+  useAddonAccess,
 } from '@saas/hooks';
 import { PageHeader } from '@saas/navigation';
 import {
@@ -25,9 +26,10 @@ import {
   formatDisplayDate,
 } from '@saas/ui';
 import { AccountingJournalEntrySummaryDto } from '@saas/types';
-import { Eye, Plus, Search } from 'lucide-react';
+import { Calculator, Eye, Plus, Search } from 'lucide-react';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
+import { AddonSubscriptionPrompt } from '../../../../components/marketplace/addon-subscription-prompt';
 import {
   DATE_PRESET_OPTIONS,
   DatePreset,
@@ -192,7 +194,11 @@ export default function AccountingJournalPage() {
     useState<AccountingJournalEntrySummaryDto | null>(null);
   const limit = 20;
 
-  const { hasAccounting, isLoading: addonLoading } = useHasAccountingAddon();
+  const {
+    hasAccess: hasAccounting,
+    needsRenewal,
+    isLoading: addonLoading,
+  } = useAddonAccess(ADDON_SLUGS.ACCOUNTING);
   const range = useMemo(() => getPresetRange(preset), [preset]);
   const { data, isLoading } = useAccountingJournalEntries(
     {
@@ -213,20 +219,13 @@ export default function AccountingJournalPage() {
           title="Journal"
           description="General ledger journal entries for your organization"
         />
-        <Card>
-          <CardBody>
-            <p className="text-sm text-slate-600 dark:text-slate-400">
-              Install the{' '}
-              <Link
-                href="/dashboard/marketplace"
-                className="font-medium text-brand-600 hover:text-brand-700"
-              >
-                Accounting addon
-              </Link>{' '}
-              from the marketplace to view journal entries.
-            </p>
-          </CardBody>
-        </Card>
+        <AddonSubscriptionPrompt
+          name="Accounting"
+          addonSlug={ADDON_SLUGS.ACCOUNTING}
+          needsRenewal={needsRenewal}
+          icon={<Calculator className="h-5 w-5" />}
+          description="Install the Accounting addon from the marketplace to view journal entries."
+        />
       </>
     );
   }

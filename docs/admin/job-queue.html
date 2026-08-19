@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Queue — SaaS Properties Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script src="assets/admin-theme.js"></script>
+    <link rel="stylesheet" href="assets/admin.css" />
+  </head>
+  <body data-page="job-queue">
+    <div class="layout">
+      <aside class="sidebar" id="admin-sidebar"></aside>
+      <main class="main" id="page-root"></main>
+    </div>
+    <script src="assets/admin.js"></script>
+    <script>
+      Admin.mountPage(
+        Admin.topbar('Job Queue', 'Background workers — email, payroll, media sync, webhooks, and future AI renders.', Admin.defaultActions()) +
+        `<div class="grid grid-kpi mb-3">
+          <div class="card kpi blue"><div class="kpi-label">Pending jobs</div><div class="kpi-value">47</div><div class="kpi-trend neutral">Normal load</div></div>
+          <div class="card kpi green"><div class="kpi-label">Processing</div><div class="kpi-value">8</div><div class="kpi-trend neutral">4 workers active</div></div>
+          <div class="card kpi violet"><div class="kpi-label">Completed (24h)</div><div class="kpi-value">12,408</div><div class="kpi-trend up">99.2% success</div></div>
+          <div class="card kpi cyan"><div class="kpi-label">Failed / retrying</div><div class="kpi-value">5</div><div class="kpi-trend down">2 max retries</div></div>
+        </div>
+        <div class="toolbar">
+          <select class="select-input"><option>All queues</option><option>email</option><option>payroll</option><option>media</option><option>webhooks</option><option>creative (future)</option></select>
+          <select class="select-input"><option>All statuses</option><option>pending</option><option>processing</option><option>failed</option></select>
+        </div>
+        <div class="card"><div class="card-header"><h3>Queue jobs</h3><span class="meta">Live worker feed</span></div><div class="card-body table-wrap"><table><thead><tr><th>Job ID</th><th>Queue</th><th>Payload</th><th>Tenant</th><th>Status</th><th>Attempts</th><th>Created</th></tr></thead><tbody>
+          <tr><td class="mono">job_8f2a…</td><td>email</td><td>employee_welcome</td><td class="mono">acme-estates</td><td><span class="status healthy"><span class="dot"></span> done</span></td><td>1</td><td class="mono">22:40:01</td></tr>
+          <tr><td class="mono">job_7c1b…</td><td>payroll</td><td>finalize_run PR-2026-06</td><td class="mono">greenfield-pm</td><td><span class="status degraded"><span class="dot"></span> processing</span></td><td>1</td><td class="mono">22:38:44</td></tr>
+          <tr><td class="mono">job_6a9d…</td><td>media</td><td>storage_sync batch</td><td class="mono">urban-living</td><td><span class="status degraded"><span class="dot"></span> retry</span></td><td>2</td><td class="mono">22:35:12</td></tr>
+          <tr><td class="mono">job_5e4c…</td><td>webhooks</td><td>paystack.invoice.paid</td><td class="mono">harbor-props</td><td><span class="status healthy"><span class="dot"></span> done</span></td><td>1</td><td class="mono">22:32:08</td></tr>
+          <tr><td class="mono">job_4d3f…</td><td>email</td><td>verification_reminder</td><td class="mono">skyline-rentals</td><td><span class="status healthy"><span class="dot"></span> pending</span></td><td>0</td><td class="mono">22:41:15</td></tr>
+        </tbody></table></div></div>
+        <div class="section-title">Queue throughput</div>
+        <div class="card"><div class="card-body"><div class="chart-wrap" id="queue-chart"></div></div></div>`);
+      Admin.renderChart('queue-chart', [840, 920, 1100, 980, 1240, 1180, 1040], ['00', '04', '08', '12', '16', '20', 'now']);
+    </script>
+  </body>
+</html>

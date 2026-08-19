@@ -2,7 +2,6 @@
 
 import {
   PROPERTY_COUNTRY_OPTIONS,
-  PROPERTY_TYPE_OPTIONS,
 } from '../../../../lib/property-constants';
 import {
   useNextPropertyCode,
@@ -11,7 +10,6 @@ import {
   useUploadPropertyImages,
 } from '@saas/hooks';
 import { ApiError } from '@saas/api-client';
-import { PageHeader } from '@saas/navigation';
 import { CreatePropertyInput, createPropertySchema } from '@saas/validation';
 import {
   Button,
@@ -31,8 +29,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { PropertyAmenitiesSection } from '../../../../components/properties/property-amenities-section';
 import { PropertyImagesCard } from '../../../../components/properties/property-image-gallery';
+import { PropertyKindCategoryFields } from '../../../../components/properties/property-kind-category-fields';
+import { PropertyEstateField } from '../../../../components/properties/property-estate-field';
 import { PropertySeoUrlPreview } from '../../../../components/properties/property-seo-url-preview';
 import { formatPropertySlug } from '../../../../lib/property-utils';
+import { PropertiesAddonGate } from '../../../../components/properties/properties-addon-gate';
 
 function emptyToUndefined(value: string) {
   return value.trim() === '' ? undefined : value;
@@ -72,13 +73,16 @@ export default function NewPropertyPage() {
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(createPropertySchema),
+    shouldUnregister: false,
     defaultValues: {
       country: 'NG',
       status: 'active',
       propertyCode: '',
       name: '',
       description: '',
-      type: undefined,
+      kind: undefined,
+      category: undefined,
+      estateId: undefined,
       addressLine1: '',
       addressLine2: '',
       city: '',
@@ -130,7 +134,9 @@ export default function NewPropertyPage() {
       const property = await createProperty.mutateAsync({
         ...data,
         propertyCode: data.propertyCode || undefined,
-        type: data.type || undefined,
+        kind: data.kind || undefined,
+        category: data.category || undefined,
+        estateId: data.estateId || undefined,
         description: data.description || undefined,
         addressLine1: data.addressLine1 || undefined,
         addressLine2: data.addressLine2 || undefined,
@@ -156,14 +162,12 @@ export default function NewPropertyPage() {
   }
 
   return (
-    <>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <PageHeader
-          title="Create Property"
-          description="Enter property details, amenities, and photos"
-        />
+    <PropertiesAddonGate
+      title="Create Property"
+      description="Enter property details, amenities, and photos"
+      action={
         <div className="flex items-center gap-2 text-sm text-slate-500">
-          <Link href="/dashboard/properties">
+          <Link href="/dashboard/properties/manage">
             <Button type="button" variant="outline" size="sm">
               <ArrowLeft className="h-4 w-4" />
               Back
@@ -171,8 +175,8 @@ export default function NewPropertyPage() {
           </Link>
           <span className="hidden sm:inline">Admin » Properties » Create</span>
         </div>
-      </div>
-
+      }
+    >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         <div className="grid gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
           <div className="space-y-6">
@@ -194,30 +198,19 @@ export default function NewPropertyPage() {
                   {...register('propertyCode')}
                 />
 
-                <div className="space-y-1.5">
-                  <Label>Property Type *</Label>
-                  <Controller
-                    name="type"
-                    control={control}
-                    rules={{ required: true }}
-                    render={({ field }) => (
-                      <SearchableSelect
-                        options={[...PROPERTY_TYPE_OPTIONS]}
-                        value={field.value ?? ''}
-                        onChange={field.onChange}
-                        name="type"
-                        label="Property Type"
-                        placeholder="-- Select Property Type --"
-                        disabled={busy}
-                      />
-                    )}
-                  />
-                  {errors.type && (
-                    <p className="text-sm text-rose-600">
-                      {errors.type.message}
-                    </p>
-                  )}
-                </div>
+                <PropertyKindCategoryFields
+                  control={control}
+                  errors={errors}
+                  busy={busy}
+                  setValue={setValue}
+                />
+
+                <PropertyEstateField
+                  control={control}
+                  errors={errors}
+                  busy={busy}
+                  setValue={setValue}
+                />
 
                 <Input
                   label="Title *"
@@ -423,7 +416,7 @@ export default function NewPropertyPage() {
         )}
 
         <div className="flex flex-wrap gap-2">
-          <Link href="/dashboard/properties">
+          <Link href="/dashboard/properties/manage">
             <Button type="button" variant="outline" disabled={busy}>
               Cancel
             </Button>
@@ -434,6 +427,6 @@ export default function NewPropertyPage() {
           </Button>
         </div>
       </form>
-    </>
+    </PropertiesAddonGate>
   );
 }

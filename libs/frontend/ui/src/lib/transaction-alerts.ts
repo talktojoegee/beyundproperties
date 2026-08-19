@@ -1,14 +1,11 @@
 import { showAlert } from './toast';
+import { formatCurrency } from './currency';
 
 function formatAmount(amount: string) {
-  const value = Number.parseFloat(amount);
-  if (!Number.isFinite(value)) {
-    return `₦${amount}`;
-  }
-  return `₦${value.toLocaleString('en-NG', {
+  return formatCurrency(amount, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
-  })}`;
+  });
 }
 
 export function notifyPaymentTransaction(params: {

@@ -33,6 +33,16 @@ export const crmActivityTypeEnum = z.enum([
   'task',
 ]);
 
+export const crmMeansOfIdentificationEnum = z.enum([
+  'national_id',
+  'drivers_license',
+  'international_passport',
+  'voters_card',
+  'nin_slip',
+  'cac_certificate',
+  'other',
+]);
+
 export const listCrmContactsSchema = paginationSchema.extend({
   type: crmContactTypeEnum.optional(),
 });
@@ -45,13 +55,33 @@ export const createCrmContactSchema = z.object({
   company: z.string().max(255).optional(),
   type: crmContactTypeEnum.optional(),
   notes: z.string().max(10000).optional(),
+  meansOfIdentification: crmMeansOfIdentificationEnum.optional(),
+  idNumber: z.string().max(100).optional(),
 });
 
 export const updateCrmContactSchema = createCrmContactSchema.partial();
 
+export const bulkImportCrmContactRowSchema = z.object({
+  firstName: z.string().min(1).max(100),
+  lastName: z.string().min(1).max(100),
+  email: z.string().email().max(255).optional().or(z.literal('')),
+  phone: z.string().max(50).optional(),
+  company: z.string().max(255).optional(),
+  type: crmContactTypeEnum.optional(),
+  notes: z.string().max(10000).optional(),
+});
+
+export const bulkImportCrmContactsSchema = z.object({
+  rows: z.array(bulkImportCrmContactRowSchema).min(1).max(500),
+});
+
 export const listCrmLeadsSchema = paginationSchema.extend({
   stageId: z.string().uuid().optional(),
   source: crmLeadSourceEnum.optional(),
+});
+
+export const listCrmPipelineSchema = z.object({
+  limit: z.coerce.number().int().min(1).max(100).default(20),
 });
 
 export const createCrmLeadSchema = z.object({
@@ -337,6 +367,12 @@ export const updateCrmLocationSchema = createCrmLocationSchema.partial();
 
 export type CreateCrmContactInput = z.infer<typeof createCrmContactSchema>;
 export type UpdateCrmContactInput = z.infer<typeof updateCrmContactSchema>;
+export type BulkImportCrmContactRowInput = z.infer<
+  typeof bulkImportCrmContactRowSchema
+>;
+export type BulkImportCrmContactsInput = z.infer<
+  typeof bulkImportCrmContactsSchema
+>;
 export type CreateCrmLeadInput = z.infer<typeof createCrmLeadSchema>;
 export type UpdateCrmLeadInput = z.infer<typeof updateCrmLeadSchema>;
 export type MoveCrmLeadStageInput = z.infer<typeof moveCrmLeadStageSchema>;

@@ -43,11 +43,15 @@ export class AddonEntitlementGuard implements CanActivate {
       throw new ForbiddenException('Tenant context required for addon access');
     }
 
-    const allowed = writeSlug
-      ? await this.entitlement.hasWritableAddon(tenantId, slug)
-      : await this.entitlement.hasReadableAddon(tenantId, slug);
+    const access = await this.entitlement.describeAddonAccess(tenantId, slug);
+    const allowed = writeSlug ? access.writable : access.readable;
 
     if (!allowed) {
+      if (access.expired) {
+        throw new ForbiddenException(
+          `Your ${access.name} subscription has expired. Renew it from Billing to continue.`,
+        );
+      }
       throw new ForbiddenException(`Addon "${slug}" is not available`);
     }
 

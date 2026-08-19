@@ -4,6 +4,15 @@ export interface AddonMarketingContent {
 }
 
 export const ADDON_MARKETING: Record<string, AddonMarketingContent> = {
+  properties: {
+    longDescription:
+      'Manage your full property portfolio — buildings, units, owners, amenities, and status workflows — from one workspace.',
+    businessBenefits: [
+      'Single source of truth for every asset in your portfolio',
+      'Track units, owners, and property details in structured records',
+      'Customize status labels to match your leasing workflow',
+    ],
+  },
   hr: {
     longDescription:
       'Maintain your employee directory and organizational structure with departments, roles, and contact details — included free for every workspace.',
@@ -112,6 +121,15 @@ export const ADDON_MARKETING: Record<string, AddonMarketingContent> = {
       'Measure team throughput over time',
     ],
   },
+  projects: {
+    longDescription:
+      'Plan and deliver property projects with milestones, task boards, team assignments, and progress tracking.',
+    businessBenefits: [
+      'Coordinate renovations, handovers, and maintenance at scale',
+      'Track milestones and deadlines across your portfolio',
+      'Assign work to teams with full visibility',
+    ],
+  },
   chat: {
     longDescription:
       'Real-time chat for your property team — discuss units, tenants, and deals without leaving the platform.',
@@ -139,9 +157,18 @@ export const ADDON_MARKETING: Record<string, AddonMarketingContent> = {
       'See which CRM transactions are already in the books',
     ],
   },
+  workflow: {
+    longDescription:
+      'Configurable approval workflows for purchase requisitions, expense claims, payment requests, and general requests with full audit trails.',
+    businessBenefits: [
+      'Route requests through multi-step approval chains',
+      'Enforce segregation of duties and authorization limits',
+      'Maintain immutable audit history for compliance',
+    ],
+  },
   'ai-assistant': {
     longDescription:
-      'AI-powered summaries, recommendations, and automation built on top of your reporting data.',
+      'Your insightful tool to a productive day. Ask questions, reopen past chats, and get workspace-aware answers without leaving your flow.',
     businessBenefits: [
       'Get instant answers from portfolio data',
       'Surface anomalies and opportunities early',

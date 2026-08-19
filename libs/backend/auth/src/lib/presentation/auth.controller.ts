@@ -111,16 +111,13 @@ export class AuthController {
   }
 
   @Public()
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
   @Post('forgot-password')
   async forgotPassword(
     @Body(ZodBody(forgotPasswordSchema))
     body: ReturnType<typeof forgotPasswordSchema.parse>,
   ) {
-    await this.authService.forgotPassword(body);
-    return {
-      message:
-        'If an account exists for that email, a reset link has been sent.',
-    };
+    return this.authService.forgotPassword(body);
   }
 
   @Public()

@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>DAI Studio — Platform Control Centre</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --p9:#1a0533;--p8:#2d0a57;--p7:#4a0e8f;--p6:#6b1fc7;--p5:#8b3cf7;--p4:#a855f7;--p3:#c084fc;--p1:#f3e8ff;--p0:#faf5ff;
+  --green:#10b981;--gbg:#d1fae5;--red:#ef4444;--rbg:#fee2e2;--amber:#f59e0b;--abg:#fef3c7;--blue:#3b82f6;--bbg:#dbeafe;
+  --g50:#f9fafb;--g100:#f3f4f6;--g200:#e5e7eb;--g300:#d1d5db;--g400:#9ca3af;--g500:#6b7280;--g600:#4b5563;--g700:#374151;--g800:#1f2937;--g900:#111827;
+  --sw:260px;--hh:64px;--r:10px;
+  --sh:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);
+  --shm:0 4px 6px -1px rgba(0,0,0,.08);
+  --shl:0 10px 15px -3px rgba(0,0,0,.08);
+}
+body{font-family:'Inter',sans-serif;background:var(--g50);color:var(--g800);display:flex;min-height:100vh;font-size:14px}
+
+/* SIDEBAR */
+.sb{width:var(--sw);min-width:var(--sw);background:linear-gradient(180deg,var(--p9) 0%,var(--p8) 60%,var(--p7) 100%);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;overflow-y:auto}
+.sb-brand{padding:18px 16px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand-row{display:flex;align-items:center;gap:10px}
+.brand-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--p4),var(--p6));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;font-weight:700;flex-shrink:0}
+.brand-txt .bn{font-size:15px;font-weight:700;color:#fff;letter-spacing:-.3px}
+.brand-txt .bs{font-size:10px;color:rgba(255,255,255,.45);margin-top:1px}
+.sb-sec{padding:14px 10px 2px}
+.sb-lbl{font-size:9px;font-weight:700;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.1em;padding:0 8px;margin-bottom:3px}
+.ni{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:7px;cursor:pointer;color:rgba(255,255,255,.6);font-size:12px;font-weight:500;transition:all .15s;position:relative;margin-bottom:1px}
+.ni:hover{background:rgba(255,255,255,.08);color:#fff}
+.ni.active{background:rgba(139,92,246,.35);color:#fff}
+.ni.active::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:18px;background:var(--p3);border-radius:0 3px 3px 0}
+.ni i{font-size:16px;width:18px;text-align:center;flex-shrink:0}
+.nb{margin-left:auto;background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:2px 5px;border-radius:8px;min-width:16px;text-align:center}
+.nb.w{background:var(--amber)}
+.sb-foot{margin-top:auto;padding:14px 10px;border-top:1px solid rgba(255,255,255,.08)}
+.adm-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;background:rgba(255,255,255,.06)}
+.adm-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--p4),var(--p6));display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;flex-shrink:0}
+.adm-txt .an{font-size:12px;font-weight:600;color:#fff}
+.adm-txt .ar{font-size:10px;color:rgba(255,255,255,.4)}
+
+/* MAIN */
+.main{margin-left:var(--sw);flex:1;display:flex;flex-direction:column;min-height:100vh}
+.hdr{height:var(--hh);background:#fff;border-bottom:1px solid var(--g200);display:flex;align-items:center;padding:0 24px;gap:12px;position:sticky;top:0;z-index:50}
+.hdr-search{flex:1;max-width:380px;position:relative}
+.hdr-search i{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--g400);font-size:15px}
+.hdr-search input{width:100%;padding:7px 10px 7px 32px;border:1.5px solid var(--g200);border-radius:7px;font-size:12px;background:var(--g50);color:var(--g700);outline:none;font-family:inherit;transition:border-color .15s}
+.hdr-search input:focus{border-color:var(--p4);background:#fff}
+.hdr-right{display:flex;align-items:center;gap:6px;margin-left:auto}
+.ib{width:34px;height:34px;border-radius:7px;border:1.5px solid var(--g200);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--g500);position:relative;transition:all .15s;font-size:15px}
+.ib:hover{border-color:var(--p4);color:var(--p6)}
+.ib .dot{position:absolute;top:6px;right:6px;width:6px;height:6px;background:var(--red);border-radius:50%;border:2px solid #fff}
+.hdr-user{display:flex;align-items:center;gap:7px;padding:5px 10px 5px 5px;border:1.5px solid var(--g200);border-radius:7px;cursor:pointer}
+.hdr-user:hover{border-color:var(--p4)}
+.huav{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--p4),var(--p6));display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:700}
+.hun{font-size:12px;font-weight:600;color:var(--g800)}
+.hur{font-size:10px;color:var(--g400)}
+
+/* CONTENT */
+.cnt{padding:24px;flex:1}
+.pg{display:none}.pg.active{display:block}
+.ph{margin-bottom:20px}
+.ph h1{font-size:20px;font-weight:700;color:var(--g900);letter-spacing:-.4px}
+.ph p{font-size:12px;color:var(--g500);margin-top:3px}
+.ph-acts{display:flex;gap:7px;margin-top:12px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:7px;font-size:12px;font-weight:500;cursor:pointer;border:none;font-family:inherit;transition:all .15s}
+.btn i{font-size:14px}
+.btn-p{background:linear-gradient(135deg,var(--p6),var(--p5));color:#fff;box-shadow:0 2px 8px rgba(107,31,199,.25)}
+.btn-p:hover{box-shadow:0 4px 12px rgba(107,31,199,.35);transform:translateY(-1px)}
+.btn-s{background:#fff;color:var(--g700);border:1.5px solid var(--g200)}
+.btn-s:hover{border-color:var(--p4);color:var(--p6)}
+.btn-d{background:var(--red);color:#fff}
+.btn-d:hover{background:#dc2626}
+.btn-ok{background:var(--green);color:#fff}
+.btn-sm{padding:5px 10px;font-size:11px}
+.btn-xs{padding:3px 7px;font-size:10px;border-radius:5px}
+
+/* STATS */
+.sg{display:grid;gap:14px;margin-bottom:20px}
+.sc{background:#fff;border-radius:var(--r);padding:18px;border:1px solid var(--g200);box-shadow:var(--sh)}
+.sc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.slbl{font-size:11px;font-weight:500;color:var(--g500)}
+.sico{width:34px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.sico.pu{background:var(--p1);color:var(--p6)}
+.sico.gr{background:var(--gbg);color:var(--green)}
+.sico.bl{background:var(--bbg);color:var(--blue)}
+.sico.am{background:var(--abg);color:var(--amber)}
+.sico.re{background:var(--rbg);color:var(--red)}
+.sv{font-size:24px;font-weight:700;color:var(--g900);letter-spacing:-.5px;line-height:1}
+.sch{font-size:11px;margin-top:5px;display:flex;align-items:center;gap:3px}
+.sch.up{color:var(--green)}.sch.dn{color:var(--red)}.sch.nt{color:var(--g400)}
+
+/* CARD */
+.card{background:#fff;border-radius:var(--r);border:1px solid var(--g200);box-shadow:var(--sh)}
+.ch{padding:14px 18px;border-bottom:1px solid var(--g100);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.ct{font-size:13px;font-weight:600;color:var(--g800)}
+.cs{font-size:11px;color:var(--g400);margin-top:2px}
+.cb{padding:18px}
+
+/* TABLE */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:10px;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.06em;padding:9px 14px;background:var(--g50);border-bottom:1px solid var(--g200);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--g100);font-size:12px;color:var(--g700);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--p0)}
+
+/* BADGE */
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:600}
+.badge::before{content:'';width:4px;height:4px;border-radius:50%;background:currentColor}
+.bg{background:var(--gbg);color:#059669}.br{background:var(--rbg);color:#dc2626}
+.ba{background:var(--abg);color:#d97706}.bb{background:var(--bbg);color:#2563eb}
+.bp{background:var(--p1);color:var(--p7)}.bgy{background:var(--g100);color:var(--g600)}
+
+/* TOGGLE */
+.tog{position:relative;width:34px;height:18px;cursor:pointer;display:block}
+.tog input{opacity:0;width:0;height:0;position:absolute}
+.tog-tr{position:absolute;inset:0;border-radius:9px;background:var(--g300);transition:.2s}
+.tog input:checked~.tog-tr{background:var(--p5)}
+.tog-th{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tog input:checked~.tog-tr~.tog-th{left:18px}
+
+/* PROGRESS */
+.prog{height:5px;background:var(--g200);border-radius:8px;overflow:hidden}
+.prog-b{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--p5),var(--p4))}
+.prog-b.gr{background:var(--green)}.prog-b.re{background:var(--red)}.prog-b.am{background:var(--amber)}.prog-b.bl{background:var(--blue)}
+
+/* TABS */
+.tabs{display:flex;gap:2px;background:var(--g100);padding:3px;border-radius:7px;margin-bottom:16px;flex-wrap:wrap}
+.tab{padding:6px 14px;border-radius:5px;font-size:11px;font-weight:500;color:var(--g500);cursor:pointer;transition:all .15s;white-space:nowrap}
+.tab.active{background:#fff;color:var(--p7);box-shadow:var(--sh)}
+
+/* INPUT */
+.ig{margin-bottom:14px}
+.il{font-size:11px;font-weight:500;color:var(--g600);margin-bottom:5px;display:block}
+.inp{width:100%;padding:8px 10px;border:1.5px solid var(--g200);border-radius:7px;font-size:12px;color:var(--g800);background:#fff;outline:none;font-family:inherit;transition:border-color .15s}
+.inp:focus{border-color:var(--p4)}
+select.inp{cursor:pointer}
+.ir{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ir3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+
+/* MODAL */
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:none;align-items:center;justify-content:center}
+.mo.open{display:flex}
+.mod{background:#fff;border-radius:12px;width:560px;max-width:92vw;max-height:88vh;overflow-y:auto;box-shadow:var(--shl)}
+.mod-h{padding:18px 22px;border-bottom:1px solid var(--g200);display:flex;align-items:center;justify-content:space-between}
+.mod-t{font-size:15px;font-weight:700;color:var(--g900)}
+.mod-x{width:26px;height:26px;border-radius:5px;border:none;background:var(--g100);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--g500);font-size:14px}
+.mod-x:hover{background:var(--g200)}
+.mod-b{padding:20px 22px}
+.mod-f{padding:14px 22px;border-top:1px solid var(--g200);display:flex;justify-content:flex-end;gap:7px}
+
+/* LAYOUT */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.sl{display:grid;grid-template-columns:1fr 340px;gap:14px}
+
+/* MISC */
+.cpill{display:inline-flex;align-items:center;gap:3px;background:var(--p1);color:var(--p7);padding:2px 7px;border-radius:5px;font-size:11px;font-weight:600;font-family:'JetBrains Mono',monospace}
+.cpill i{font-size:12px}
+.cpill.re{background:var(--rbg);color:var(--red)}
+.mono{font-family:'JetBrains Mono',monospace;font-size:11px}
+.ucel{display:flex;align-items:center;gap:8px}
+.uav{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--p4),var(--p6));display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;flex-shrink:0}
+.uav.sm{width:24px;height:24px;font-size:9px}
+.uav.gr{background:linear-gradient(135deg,#10b981,#059669)}
+.uav.am{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.uav.bl{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+.uav.re{background:linear-gradient(135deg,#ef4444,#dc2626)}
+.ucn{font-size:12px;font-weight:500;color:var(--g800)}
+.uce{font-size:10px;color:var(--g400)}
+.sdiv{display:flex;align-items:center;gap:10px;margin:20px 0 14px}
+.sdiv-l{font-size:10px;font-weight:700;color:var(--g400);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.sdiv-ln{flex:1;height:1px;background:var(--g200)}
+.cbw{margin-bottom:10px}
+.cbt{display:flex;justify-content:space-between;margin-bottom:3px;font-size:11px}
+.cbl{color:var(--g600);font-weight:500}.cbv{color:var(--g800);font-weight:600;font-family:'JetBrains Mono',monospace}
+.alert{padding:10px 14px;border-radius:7px;display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;font-size:12px}
+.alert i{font-size:15px;margin-top:1px;flex-shrink:0}
+.ae{background:var(--rbg);color:#991b1b;border:1px solid #fca5a5}
+.aw{background:var(--abg);color:#92400e;border:1px solid #fcd34d}
+.ai{background:var(--bbg);color:#1e40af;border:1px solid #93c5fd}
+.as{background:var(--gbg);color:#065f46;border:1px solid #6ee7b7}
+.act{font-weight:600;margin-bottom:1px}.acd{font-size:11px;opacity:.85}
+.am2{margin-left:auto;font-size:10px;opacity:.7;white-space:nowrap}
+.act-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--g100)}
+.act-item:last-child{border-bottom:none}
+.act-dot{width:7px;height:7px;border-radius:50%;background:var(--p4);margin-top:4px;flex-shrink:0}
+.act-dot.re{background:var(--red)}.act-dot.gr{background:var(--green)}.act-dot.am{background:var(--amber)}
+.act-txt{flex:1;font-size:12px;color:var(--g700);line-height:1.5}
+.act-time{font-size:10px;color:var(--g400);white-space:nowrap}
+.flag-card{padding:12px 14px;border:1px solid var(--g200);border-radius:7px;margin-bottom:7px;display:flex;align-items:flex-start;gap:10px;background:#fff}
+.flag-card.hi{border-left:3px solid var(--red)}.flag-card.md{border-left:3px solid var(--amber)}.flag-card.lo{border-left:3px solid var(--blue)}
+.fth{width:42px;height:42px;border-radius:5px;background:var(--g100);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px}
+.fmeta{flex:1}
+.ftit{font-size:12px;font-weight:600;color:var(--g800);margin-bottom:2px}
+.fdesc{font-size:11px;color:var(--g500);margin-bottom:5px}
+.facts{display:flex;gap:5px;flex-wrap:wrap}
+.chart{height:160px;background:linear-gradient(180deg,rgba(139,92,246,.08),rgba(139,92,246,.02));border-radius:7px;display:flex;align-items:flex-end;padding:10px;gap:3px}
+.cb2{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--p5),var(--p6));opacity:.82;cursor:pointer}
+.cb2:hover{opacity:1}
+.job-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--g100);font-size:11px}
+.job-row:last-child{border-bottom:none}
+.job-status{width:70px;flex-shrink:0}
+.status-dot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:4px}
+.sd-gr{background:var(--green)}.sd-am{background:var(--amber)}.sd-re{background:var(--red)}.sd-bl{background:var(--blue)}
+.model-tag{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:4px;font-size:9px;font-weight:700;background:var(--p1);color:var(--p7);text-transform:uppercase;letter-spacing:.04em}
+.model-tag.gr{background:var(--gbg);color:#059669}
+.model-tag.bl{background:var(--bbg);color:#1d4ed8}
+.model-tag.am{background:var(--abg);color:#d97706}
+.model-tag.re{background:var(--rbg);color:#dc2626}
+.star{color:var(--amber);font-size:11px}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--g900);color:#fff;padding:10px 16px;border-radius:7px;font-size:12px;z-index:999;box-shadow:var(--shl);display:none;align-items:center;gap:7px}
+.toast.show{display:flex}
+.toast.ok{background:#065f46;border:1px solid var(--green)}
+.toast.er{background:#991b1b;border:1px solid var(--red)}
+::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--g300);border-radius:8px}
+.sb::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15)}
+.section-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:5px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
+.provider-card{padding:12px 14px;border:1px solid var(--g200);border-radius:7px;background:#fff;display:flex;align-items:center;gap:12px}
+.pc-ico{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0}
+.pc-info{flex:1}
+.pc-name{font-size:12px;font-weight:700;color:var(--g800)}
+.pc-sub{font-size:10px;color:var(--g500);margin-top:1px}
+.pc-stats{display:flex;gap:12px;margin-top:6px;font-size:10px;color:var(--g600)}
+.pc-stats span{display:flex;align-items:center;gap:3px}
+.studio-header{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.studio-ico{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.studio-ttl{font-size:14px;font-weight:700;color:var(--g800)}
+.studio-sub{font-size:11px;color:var(--g500);margin-top:1px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.quick-card{padding:16px;border:1px solid var(--g200);border-radius:8px;background:#fff}.quick-icon{width:34px;height:34px;border-radius:7px;background:var(--p1);color:var(--p6);display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:10px}.kpi-note{font-size:10px;color:var(--g500);margin-top:5px}.switch-line{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--g100)}.switch-line:last-child{border-bottom:none}@media(max-width:1100px){.feature-grid,.three-col{grid-template-columns:1fr 1fr}.sl{grid-template-columns:1fr}}@media(max-width:760px){.feature-grid,.three-col,.two-col,.ir,.ir3{grid-template-columns:1fr}.sb{width:220px;min-width:220px}.main{margin-left:220px}.cnt{padding:14px}.sg{grid-template-columns:1fr 1fr!important}}
+.currency-switch{display:inline-flex;align-items:center;gap:3px;background:var(--g100);padding:3px;border-radius:7px}
+.currency-btn{border:0;background:transparent;border-radius:5px;padding:6px 10px;font-size:11px;font-weight:700;color:var(--g500);cursor:pointer}
+.currency-btn.active{background:#fff;color:var(--p7);box-shadow:var(--sh)}
+.kv-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--g100)}
+.kv-row:last-child{border-bottom:none}
+.kv-label{font-size:12px;font-weight:600;color:var(--g700)}
+.kv-help{font-size:10px;color:var(--g500);margin-top:2px}
+.rule-card{padding:14px;border:1px solid var(--g200);border-radius:8px;background:#fff}
+.rule-card .rule-title{font-size:12px;font-weight:700;color:var(--g800);margin-bottom:4px}
+.rule-card .rule-desc{font-size:10px;color:var(--g500);line-height:1.45;margin-bottom:10px}
+.pill-live{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:20px;font-size:10px;font-weight:700;background:var(--gbg);color:#059669}
+.pill-live::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
+
+
+/* Advanced controls: compact by default, expanded only when required */
+.advanced-control{margin:8px 4px 2px;border:1px solid rgba(255,255,255,.10);border-radius:9px;background:rgba(255,255,255,.045);overflow:hidden}
+.advanced-toggle{width:100%;border:0;background:transparent;color:rgba(255,255,255,.78);cursor:pointer;padding:9px 10px;display:flex;align-items:center;justify-content:space-between;font:inherit;font-size:11px;font-weight:700;transition:background .15s,color .15s}
+.advanced-toggle:hover{background:rgba(255,255,255,.08);color:#fff}
+.advanced-left,.advanced-right{display:flex;align-items:center;gap:8px}
+.advanced-left i{font-size:15px;width:18px;text-align:center}
+.advanced-count{font-size:9px;font-weight:800;line-height:1;background:rgba(192,132,252,.24);color:#e9d5ff;padding:3px 6px;border-radius:999px}
+.advanced-chevron{font-size:14px;transition:transform .2s}
+.advanced-control.open .advanced-chevron{transform:rotate(180deg)}
+.advanced-menu{display:none;padding:3px 6px 7px}
+.advanced-control.open .advanced-menu{display:block}
+.control-link{width:100%;border:0;background:transparent;color:rgba(255,255,255,.56);cursor:pointer;border-radius:6px;padding:7px 8px 7px 29px;display:flex;align-items:center;gap:8px;text-align:left;font:inherit;font-size:11px;font-weight:500;transition:all .15s;position:relative}
+.control-link::before{content:'';position:absolute;left:16px;top:0;bottom:0;width:1px;background:rgba(255,255,255,.13)}
+.control-link:hover{background:rgba(255,255,255,.08);color:#fff}
+.control-link.active{background:rgba(139,92,246,.30);color:#fff}
+.control-link.active::after{content:'';position:absolute;left:16px;top:50%;transform:translateY(-50%);width:5px;height:5px;border-radius:50%;background:#d8b4fe;box-shadow:0 0 0 3px rgba(216,180,254,.12)}
+.control-link i{font-size:14px;width:16px;text-align:center}
+
+
+/* V6 navigation refinement — adopts the compact, grouped v3 structure */
+:root{--sw:256px;--hh:62px}
+.sb-brand{padding:16px 14px 12px}
+.brand-icon{width:34px;height:34px;border-radius:7px;font-size:15px}
+.brand-txt .bn{font-size:14px}.brand-txt .bs{font-size:10px}
+.sb-sec{padding:12px 8px 2px}
+.ni{gap:8px;padding:7px 9px;border-radius:6px;font-size:11.5px}
+.ni i{font-size:15px;width:17px}
+.sb-lbl{font-size:9px;padding:0 8px}
+.nb{font-size:9px;padding:1px 5px;min-width:15px}
+.sb-foot{padding:12px 8px}
+.adm-row{padding:7px 9px;border-radius:6px}
+.adm-av{width:28px;height:28px;font-size:10px}
+.adm-txt .an{font-size:11px}.adm-txt .ar{font-size:9px}
+.advanced-control{margin:7px 3px 1px;border-radius:7px}
+.advanced-toggle{padding:7px 8px;font-size:10.5px}
+.advanced-left i{font-size:14px;width:16px}
+.advanced-menu{padding:2px 5px 6px}
+.control-link{padding:6px 7px 6px 27px;font-size:10.5px}
+.control-link::before{left:14px}.control-link.active::after{left:14px}
+
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sb">
+  <div class="sb-brand">
+    <div class="brand-row">
+      <div class="brand-icon">D</div>
+      <div class="brand-txt"><div class="bn">DAI Studio</div><div class="bs">Platform Control Centre</div></div>
+    </div>
+  </div>
+
+  <div class="sb-sec">
+    <div class="sb-lbl">Command</div>
+    <div class="ni active" onclick="go('dashboard',this)"><i class="ti ti-layout-dashboard"></i>Executive Dashboard</div>
+    <div class="ni" onclick="go('jobs',this)"><i class="ti ti-activity"></i>Generation Monitor<span class="nb w">14</span></div>
+    <div class="ni" onclick="go('providers',this)"><i class="ti ti-server"></i>Provider &amp; Cost Hub</div>
+    <div class="ni" onclick="go('orchestrator',this)"><i class="ti ti-route"></i>System Orchestrator</div>
+  </div>
+
+  <div class="sb-sec">
+    <div class="sb-lbl">Users &amp; Money</div>
+    <div class="ni" onclick="go('users',this)"><i class="ti ti-users"></i>User Management<span class="nb">12</span></div>
+    <div class="ni" onclick="go('credits',this)"><i class="ti ti-coins"></i>Plans &amp; Billing</div>
+    <div class="ni" onclick="go('grants',this)"><i class="ti ti-gift"></i>Credit Grants &amp; Refunds</div>
+    <div class="ni" onclick="go('finance',this)"><i class="ti ti-currency-pound"></i>Finance &amp; Currency</div>
+    <div class="ni" onclick="go('teams',this)"><i class="ti ti-users-group"></i>Teams<span class="nb w">Soon</span></div>
+  </div>
+
+  <div class="sb-sec">
+    <div class="sb-lbl">Studios &amp; Models</div>
+    <div class="ni" onclick="go('registry',this)"><i class="ti ti-cpu"></i>Model Registry</div>
+    <div class="ni" onclick="go('image',this)"><i class="ti ti-photo"></i>Image Studio</div>
+    <div class="ni" onclick="go('video',this)"><i class="ti ti-video"></i>Video Studio</div>
+    <div class="ni" onclick="go('sound',this)"><i class="ti ti-music"></i>Sound Studio</div>
+    <div class="ni" onclick="go('voice',this)"><i class="ti ti-microphone"></i>Authentic Voices</div>
+    <div class="ni" onclick="go('avatar',this)"><i class="ti ti-user-circle"></i>Avatar Studio</div>
+    <div class="ni" onclick="go('brand',this)"><i class="ti ti-brand-abstract"></i>Brand Studio</div>
+  </div>
+
+  <div class="sb-sec">
+    <div class="sb-lbl">Content &amp; Experience</div>
+    <div class="ni" onclick="go('brandvault',this)"><i class="ti ti-vault"></i>BrandVault Admin</div>
+    <div class="ni" onclick="go('website',this)"><i class="ti ti-world"></i>Website &amp; Public Pages</div>
+    <div class="ni" onclick="go('dashboardcontent',this)"><i class="ti ti-layout-grid"></i>Dashboard Content</div>
+    <div class="ni" onclick="go('campaigns',this)"><i class="ti ti-speakerphone"></i>Promotions &amp; Campaigns</div>
+    <div class="ni" onclick="go('helpcentre',this)"><i class="ti ti-lifebuoy"></i>Help Centre &amp; Learning</div>
+  </div>
+
+  <div class="sb-sec">
+    <div class="sb-lbl">Safety &amp; Platform</div>
+    <div class="ni" onclick="go('moderation',this)"><i class="ti ti-shield-check"></i>Moderation Desk<span class="nb">7</span></div>
+    <div class="ni" onclick="go('analytics',this)"><i class="ti ti-chart-bar"></i>Analytics &amp; Intelligence</div>
+    <div class="ni" onclick="go('roles',this)"><i class="ti ti-lock"></i>Roles &amp; Permissions</div>
+    <div class="ni" onclick="go('audit',this)"><i class="ti ti-list-check"></i>Audit Log</div>
+    <div class="ni" onclick="go('settings',this)"><i class="ti ti-settings"></i>Platform Settings</div>
+
+    <div class="advanced-control">
+      <button class="advanced-toggle" type="button" onclick="toggleAdvancedControls()">
+        <span class="advanced-left"><i class="ti ti-adjustments-horizontal"></i><span>Advanced Controls</span></span>
+        <span class="advanced-right"><span class="advanced-count">4</span><i class="ti ti-chevron-down advanced-chevron"></i></span>
+      </button>
+      <div class="advanced-menu" id="advanced-controls-menu">
+        <button class="control-link" type="button" onclick="go('flags',this)"><i class="ti ti-toggle-right"></i><span>Releases &amp; Rollouts</span></button>
+        <button class="control-link" type="button" onclick="go('communications',this)"><i class="ti ti-message-circle"></i><span>Communications</span></button>
+        <button class="control-link" type="button" onclick="go('consent',this)"><i class="ti ti-file-check"></i><span>Consent &amp; Data</span></button>
+        <button class="control-link" type="button" onclick="go('risk',this)"><i class="ti ti-shield-exclamation"></i><span>Protection Rules</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb-foot">
+    <div class="adm-row">
+      <div class="adm-av">DE</div>
+      <div class="adm-txt"><div class="an">Daniel Ezimadu</div><div class="ar">Super Admin</div></div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+<header class="hdr">
+  <div class="hdr-search"><i class="ti ti-search"></i><input type="text" placeholder="Search users, models, tickets, jobs..."/></div>
+  <div class="hdr-right">
+    <div class="ib" title="Alerts"><i class="ti ti-bell"></i><div class="dot"></div></div>
+    <div class="ib" title="System Status"><i class="ti ti-activity"></i></div><button class="btn btn-p btn-sm" onclick="openMod('mod-grant')"><i class="ti ti-gift"></i>Quick Credit Grant</button>
+    <div class="hdr-user"><div class="huav">DE</div><div><div class="hun">Daniel Ezimadu</div><div class="hur">Super Admin</div></div></div>
+  </div>
+</header>
+
+<div class="cnt">
+
+<!-- ═══════════════════ EXECUTIVE DASHBOARD ═══════════════════ -->
+<div class="pg active" id="pg-dashboard">
+  <div class="ph"><h1>Executive Dashboard</h1><p>Platform health, revenue, costs, and key performance indicators — live</p></div>
+
+  <div class="sg" style="grid-template-columns:repeat(6,1fr)">
+    <div class="sc"><div class="sc-top"><span class="slbl">Total Users</span><div class="sico pu"><i class="ti ti-users"></i></div></div><div class="sv">127,842</div><div class="sch up"><i class="ti ti-trending-up"></i>+12.5% mo</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">New Today</span><div class="sico gr"><i class="ti ti-user-plus"></i></div></div><div class="sv">342</div><div class="sch up"><i class="ti ti-trending-up"></i>+8.2% yday</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Paid Users</span><div class="sico bl"><i class="ti ti-star"></i></div></div><div class="sv">29,422</div><div class="sch up"><i class="ti ti-trending-up"></i>+4.8% mo</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">MRR</span><div class="sico gr"><i class="ti ti-currency-dollar"></i></div></div><div class="sv">$225K</div><div class="sch up"><i class="ti ti-trending-up"></i>+12.8% mo</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">AI Cost Today</span><div class="sico re"><i class="ti ti-receipt"></i></div></div><div class="sv">$1,840</div><div class="sch nt">68% margin</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Rev/Active User</span><div class="sico am"><i class="ti ti-chart-pie"></i></div></div><div class="sv">$4.97</div><div class="sch up"><i class="ti ti-trending-up"></i>vs $1.22 cost</div></div>
+  </div>
+
+  <div class="sg" style="grid-template-columns:repeat(6,1fr)">
+    <div class="sc"><div class="sc-top"><span class="slbl">Generations Today</span><div class="sico pu"><i class="ti ti-bolt"></i></div></div><div class="sv">55.8K</div><div class="sch up"><i class="ti ti-trending-up"></i>+18% yday</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Success Rate</span><div class="sico gr"><i class="ti ti-check"></i></div></div><div class="sv">97.8%</div><div class="sch up"><i class="ti ti-trending-up"></i>+0.3% wk</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Failure Rate</span><div class="sico re"><i class="ti ti-x"></i></div></div><div class="sv">2.1%</div><div class="sch nt">23 failed</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Avg Queue Time</span><div class="sico bl"><i class="ti ti-clock"></i></div></div><div class="sv">4.2s</div><div class="sch nt">Target &lt;5s</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Credits Sold</span><div class="sico am"><i class="ti ti-coins"></i></div></div><div class="sv">45.2M</div><div class="sch up"><i class="ti ti-trending-up"></i>+18.3% mo</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Free→Pro Conv.</span><div class="sico gr"><i class="ti ti-arrow-up-right"></i></div></div><div class="sv">4.8%</div><div class="sch up"><i class="ti ti-trending-up"></i>+0.6% mo</div></div>
+  </div>
+
+  <div class="sl">
+    <div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="ch"><div><div class="ct">Daily Generations by Studio</div><div class="cs">Last 7 days — all six studios</div></div><select class="inp" style="width:auto;padding:4px 8px;font-size:11px"><option>7 days</option><option>30 days</option></select></div>
+        <div class="cb">
+          <div class="chart">
+            <div class="cb2" style="height:52%"></div><div class="cb2" style="height:64%"></div><div class="cb2" style="height:58%"></div><div class="cb2" style="height:76%"></div><div class="cb2" style="height:82%"></div><div class="cb2" style="height:91%"></div><div class="cb2" style="height:100%"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--g400);margin-top:6px"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+            <span style="font-size:10px;display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:var(--p5);display:inline-block"></span>Video 38%</span>
+            <span style="font-size:10px;display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:var(--blue);display:inline-block"></span>Image 29%</span>
+            <span style="font-size:10px;display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:var(--green);display:inline-block"></span>Avatar 14%</span>
+            <span style="font-size:10px;display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:var(--amber);display:inline-block"></span>Brand 10%</span>
+            <span style="font-size:10px;display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:var(--red);display:inline-block"></span>Voice 5%</span>
+            <span style="font-size:10px;display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:var(--g400);display:inline-block"></span>Sound 4%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <div class="ch"><div class="ct">Provider Spending Today</div><span class="badge bb">$1,840 total</span></div>
+        <div class="cb" style="padding:12px 18px">
+          <div class="cbw"><div class="cbt"><span class="cbl">WaveSpeed</span><span class="cbv">$1,120 (61%)</span></div><div class="prog"><div class="prog-b" style="width:61%"></div></div></div>
+          <div class="cbw"><div class="cbt"><span class="cbl">fal.ai</span><span class="cbv">$420 (23%)</span></div><div class="prog"><div class="prog-b bl" style="width:23%"></div></div></div>
+          <div class="cbw"><div class="cbt"><span class="cbl">ElevenLabs</span><span class="cbv">$180 (10%)</span></div><div class="prog"><div class="prog-b gr" style="width:10%"></div></div></div>
+          <div class="cbw"><div class="cbt"><span class="cbl">Google (Veo)</span><span class="cbv">$120 (6%)</span></div><div class="prog"><div class="prog-b am" style="width:6%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><div class="ct">Top Models by Volume</div></div>
+        <div class="tw"><table>
+          <thead><tr><th>Model</th><th>Studio</th><th>Calls</th><th>Success</th><th>Cost</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Kling V3.0</strong></td><td><span class="model-tag">Video</span></td><td>12,840</td><td><span class="badge bg">98.1%</span></td><td class="mono">$0.028</td></tr>
+            <tr><td><strong>Flux 2 Max</strong></td><td><span class="model-tag bl">Image</span></td><td>9,420</td><td><span class="badge bg">99.2%</span></td><td class="mono">$0.0025</td></tr>
+            <tr><td><strong>Seedance 2.0</strong></td><td><span class="model-tag">Video</span></td><td>7,280</td><td><span class="badge bg">97.4%</span></td><td class="mono">$0.025</td></tr>
+            <tr><td><strong>HappyHorse 1.0</strong></td><td><span class="model-tag am">Avatar</span></td><td>4,120</td><td><span class="badge bg">96.4%</span></td><td class="mono">$0.032</td></tr>
+            <tr><td><strong>AfricanVoiz Pro</strong></td><td><span class="model-tag gr">Voice</span></td><td>3,840</td><td><span class="badge bg">99.1%</span></td><td class="mono">$0.005</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="ch"><div class="ct">System Alerts</div><span class="badge br">3 active</span></div>
+        <div class="cb" style="padding:10px">
+          <div class="alert aw"><i class="ti ti-alert-triangle"></i><div><div class="act">High Credit Usage</div><div class="acd">john.doe — 150K credits in 1hr</div></div><div class="am2">5m</div></div>
+          <div class="alert ae"><i class="ti ti-x-circle"></i><div><div class="act">Render Failures Spike</div><div class="acd">23 fails — Veo 3.1 latency issue</div></div><div class="am2">12m</div></div>
+          <div class="alert ai"><i class="ti ti-info-circle"></i><div><div class="act">Suspended Account Probing</div><div class="acd">IP 192.168.1.45 — API attempts</div></div><div class="am2">28m</div></div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="ch"><div class="ct">Launch KPIs</div><span class="badge ba">Pre-launch</span></div>
+        <div class="cb" style="padding:12px 18px">
+          <div class="cbw"><div class="cbt"><span class="cbl">Waitlist converted</span><span class="cbv">342 / 1,000</span></div><div class="prog"><div class="prog-b gr" style="width:34%"></div></div></div>
+          <div class="cbw"><div class="cbt"><span class="cbl">Free → Paid</span><span class="cbv">4.8%</span></div><div class="prog"><div class="prog-b" style="width:48%"></div></div></div>
+          <div class="cbw"><div class="cbt"><span class="cbl">Trial credit usage</span><span class="cbv">71%</span></div><div class="prog"><div class="prog-b am" style="width:71%"></div></div></div>
+          <div class="cbw"><div class="cbt"><span class="cbl">Avg generations/user</span><span class="cbv">8.4 sessions</span></div><div class="prog"><div class="prog-b bl" style="width:60%"></div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ct">Live Activity</div><span class="badge bg">Live</span></div>
+        <div class="cb" style="padding:10px 16px">
+          <div class="act-item"><div class="act-dot gr"></div><div class="act-txt"><strong>Amara D.</strong> — Kling V3.0 music video — 38s</div><div class="act-time">now</div></div>
+          <div class="act-item"><div class="act-dot"></div><div class="act-txt"><strong>Kofi A.</strong> — Brand Kit saved "AfroPulse"</div><div class="act-time">1m</div></div>
+          <div class="act-item"><div class="act-dot re"></div><div class="act-txt"><strong>Flag</strong> — Image Studio policy violation</div><div class="act-time">3m</div></div>
+          <div class="act-item"><div class="act-dot am"></div><div class="act-txt"><strong>Blessing N.</strong> joined from waitlist</div><div class="act-time">5m</div></div>
+          <div class="act-item"><div class="act-dot gr"></div><div class="act-txt"><strong>Tariq H.</strong> upgraded to Pro plan</div><div class="act-time">8m</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════ CREDIT GRANTS & REFUNDS ═══════════════════ -->
+<div class="pg" id="pg-grants">
+  <div class="ph"><h1>Credit Grants & Refunds</h1><p>Manually allocate, adjust, freeze, or refund credits for any legitimate reason — every action is permanently logged</p>
+    <div class="ph-acts"><button class="btn btn-p" onclick="openMod('mod-grant')"><i class="ti ti-gift"></i>New Credit Grant</button><button class="btn btn-s"><i class="ti ti-download"></i>Export Grant Log</button></div>
+  </div>
+  <div class="sg" style="grid-template-columns:repeat(4,1fr)">
+    <div class="sc"><div class="sc-top"><span class="slbl">Grants Today</span><div class="sico gr"><i class="ti ti-gift"></i></div></div><div class="sv">12,400</div><div class="sch nt">8 admin actions</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Failed Gen Refunds</span><div class="sico am"><i class="ti ti-refresh"></i></div></div><div class="sv">18</div><div class="sch nt">Auto: 15 / Manual: 3</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Test Credits Issued</span><div class="sico bl"><i class="ti ti-test-pipe"></i></div></div><div class="sv">28,000</div><div class="sch nt">12 testers this mo</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Partner Grants</span><div class="sico pu"><i class="ti ti-users"></i></div></div><div class="sv">150,000</div><div class="sch nt">Ambassadors + investors</div></div>
+  </div>
+  <div class="card" style="margin-bottom:13px">
+    <div class="ch"><div class="ct">Grant Types — One Click Actions</div></div>
+    <div class="cb">
+      <div class="three-col">
+        <div style="padding:12px;border:1px solid var(--gbg);border-radius:7px;background:rgba(16,185,129,.04)">
+          <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:4px"><i class="ti ti-refresh"></i> Failed Generation Refund</div>
+          <div style="font-size:11px;color:var(--g600)">Automatic or manual refund when a generation fails. Credits returned immediately. Logged with job ID.</div>
+          <button class="btn btn-ok btn-sm" style="margin-top:8px;width:100%" onclick="openMod('mod-grant')">Issue Refund</button>
+        </div>
+        <div style="padding:12px;border:1px solid var(--bbg);border-radius:7px;background:rgba(59,130,246,.04)">
+          <div style="font-size:12px;font-weight:700;color:var(--blue);margin-bottom:4px"><i class="ti ti-test-pipe"></i> Tester / Beta Credits</div>
+          <div style="font-size:11px;color:var(--g600)">Grant credits to internal testers, beta users, or QA staff. Can set expiry date.</div>
+          <button class="btn btn-s btn-sm" style="margin-top:8px;width:100%;color:var(--blue);border-color:var(--blue)" onclick="openMod('mod-grant')">Grant Test Credits</button>
+        </div>
+        <div style="padding:12px;border:1px solid var(--p1);border-radius:7px;background:rgba(139,92,246,.04)">
+          <div style="font-size:12px;font-weight:700;color:var(--p6);margin-bottom:4px"><i class="ti ti-gift"></i> Promotional / Partner Grant</div>
+          <div style="font-size:11px;color:var(--g600)">Grant to ambassadors, investors, content creators, launch partners, or campaigns.</div>
+          <button class="btn btn-p btn-sm" style="margin-top:8px;width:100%" onclick="openMod('mod-grant')">Grant Promo Credits</button>
+        </div>
+        <div style="padding:12px;border:1px solid var(--abg);border-radius:7px;background:rgba(245,158,11,.04)">
+          <div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:4px"><i class="ti ti-headset"></i> Customer Support Resolution</div>
+          <div style="font-size:11px;color:var(--g600)">Compensate a user for a bad experience or system issue. Requires ticket reference.</div>
+          <button class="btn btn-am btn-sm" style="margin-top:8px;width:100%" onclick="openMod('mod-grant')">CS Grant</button>
+        </div>
+        <div style="padding:12px;border:1px solid var(--rbg);border-radius:7px;background:rgba(239,68,68,.04)">
+          <div style="font-size:12px;font-weight:700;color:var(--red);margin-bottom:4px"><i class="ti ti-minus-circle"></i> Deduct / Freeze Credits</div>
+          <div style="font-size:11px;color:var(--g600)">Remove credits from an abusive account, freeze balance during investigation.</div>
+          <button class="btn btn-d btn-sm" style="margin-top:8px;width:100%" onclick="openMod('mod-grant')">Deduct Credits</button>
+        </div>
+        <div style="padding:12px;border:1px solid var(--g200);border-radius:7px;background:var(--g50)">
+          <div style="font-size:12px;font-weight:700;color:var(--g700);margin-bottom:4px"><i class="ti ti-calendar-off"></i> Set Credit Expiry</div>
+          <div style="font-size:11px;color:var(--g600)">Add expiry date to a user's promotional or granted credit balance.</div>
+          <button class="btn btn-s btn-sm" style="margin-top:8px;width:100%" onclick="openMod('mod-grant')">Set Expiry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct">Grant &amp; Refund Log</div><div style="display:flex;gap:7px"><select class="inp" style="width:150px"><option>All Types</option><option>Refund</option><option>Test Credits</option><option>Promotional</option><option>CS Resolution</option><option>Deduction</option></select><input type="date" class="inp" style="width:140px"/></div></div>
+    <div class="tw"><table><thead><tr><th>Date</th><th>User</th><th>Type</th><th>Credits</th><th>Reason</th><th>Ref / Note</th><th>Expiry</th><th>Admin</th><th>Status</th></tr></thead><tbody>
+      <tr><td class="mono" style="font-size:10px">Jun 22 14:32</td><td><div class="ucel"><div class="uav sm bl">ZM</div><span>Zara Mensah</span></div></td><td><span class="badge bg">Refund</span></td><td><span class="cpill gr"><i class="ti ti-coins"></i>+10,000</span></td><td><span class="credit-reason refund">Failed gen refund</span></td><td class="mono" style="font-size:10px">#JB-8812</td><td style="font-size:10.5px;color:var(--g500)">None</td><td style="font-size:10.5px">Daniel E.</td><td><span class="badge bg">Applied</span></td></tr>
+      <tr><td class="mono" style="font-size:10px">Jun 22 11:20</td><td><div class="ucel"><div class="uav sm am">BN</div><span>Blessing N.</span></div></td><td><span class="badge bb">Test Credits</span></td><td><span class="cpill gr"><i class="ti ti-coins"></i>+5,000</span></td><td><span class="credit-reason test">Beta tester — launch week</span></td><td class="mono" style="font-size:10px">BETA-2026</td><td style="font-size:10.5px;color:var(--amber)">Aug 31 2026</td><td style="font-size:10.5px">Daniel E.</td><td><span class="badge bg">Active</span></td></tr>
+      <tr><td class="mono" style="font-size:10px">Jun 21 09:44</td><td><div class="ucel"><div class="uav sm">TH</div><span>Tariq Hassan</span></div></td><td><span class="badge bp">Promotional</span></td><td><span class="cpill gr"><i class="ti ti-coins"></i>+5,000</span></td><td><span class="credit-reason grant">Launch ambassador — Nigeria</span></td><td class="mono" style="font-size:10px">AMB-NG-01</td><td style="font-size:10.5px;color:var(--amber)">Dec 31 2026</td><td style="font-size:10.5px">Daniel E.</td><td><span class="badge bg">Active</span></td></tr>
+      <tr><td class="mono" style="font-size:10px">Jun 20 16:12</td><td><div class="ucel"><div class="uav sm re">JD</div><span>john.doe</span></div></td><td><span class="badge br">Deduction</span></td><td><span class="cpill re"><i class="ti ti-coins"></i>-25,000</span></td><td><span class="credit-reason abuse">Credit abuse — API farming</span></td><td class="mono" style="font-size:10px">MOD-4821</td><td style="font-size:10.5px;color:var(--g500)">—</td><td style="font-size:10.5px">Daniel E.</td><td><span class="badge br">Applied</span></td></tr>
+      <tr><td class="mono" style="font-size:10px">Jun 19 10:00</td><td><div class="ucel"><div class="uav sm">IN</div><span>Investor — Private</span></div></td><td><span class="badge bp">Promotional</span></td><td><span class="cpill gr"><i class="ti ti-coins"></i>+100,000</span></td><td><span class="credit-reason grant">Investor access — Seed round</span></td><td class="mono" style="font-size:10px">INV-2026-01</td><td style="font-size:10.5px;color:var(--amber)">Jun 19 2027</td><td style="font-size:10.5px">Daniel E.</td><td><span class="badge bg">Active</span></td></tr>
+    </tbody></table></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MODEL REGISTRY ═══════════════════ -->
+<div class="pg" id="pg-registry">
+  <div class="ph">
+    <h1>Model Registry</h1>
+    <p>All AI models across every studio — enable, configure, price, and route without touching code</p>
+    <div class="ph-acts">
+      <button class="btn btn-p" onclick="openMod('mod-addmodel')"><i class="ti ti-plus"></i>Add Model</button>
+      <button class="btn btn-s"><i class="ti ti-refresh"></i>Sync WaveSpeed</button>
+      <button class="btn btn-s"><i class="ti ti-refresh"></i>Sync fal.ai</button>
+      <button class="btn btn-s"><i class="ti ti-download"></i>Export Registry</button>
+    </div>
+  </div>
+  <div class="sg" style="grid-template-columns:repeat(4,1fr)">
+    <div class="sc"><div class="sc-top"><span class="slbl">Total Models</span><div class="sico pu"><i class="ti ti-cpu"></i></div></div><div class="sv">48</div><div class="sch nt">Across 6 studios</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Active</span><div class="sico gr"><i class="ti ti-check"></i></div></div><div class="sv">41</div><div class="sch nt">7 paused/beta</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Avg Success Rate</span><div class="sico bl"><i class="ti ti-chart-line"></i></div></div><div class="sv">97.8%</div><div class="sch up"><i class="ti ti-trending-up"></i>+1.2% wk</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">API Calls (24hr)</span><div class="sico am"><i class="ti ti-api"></i></div></div><div class="sv">234K</div><div class="sch up"><i class="ti ti-trending-up"></i>+8%</div></div>
+  </div>
+  <div class="tabs">
+    <div class="tab active">All Models (48)</div>
+    <div class="tab">Video (18)</div>
+    <div class="tab">Image (10)</div>
+    <div class="tab">Avatar (6)</div>
+    <div class="tab">Voice (6)</div>
+    <div class="tab">Sound (5)</div>
+    <div class="tab">Brand (3)</div>
+  </div>
+  <div class="card">
+    <div class="ch">
+      <div class="ct">All Registered Models</div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        <input class="inp" style="width:180px" placeholder="Search models..."/>
+        <select class="inp" style="width:120px"><option>All Providers</option><option>WaveSpeed</option><option>fal.ai</option><option>ElevenLabs</option><option>Google</option></select>
+        <select class="inp" style="width:110px"><option>All Status</option><option>Active</option><option>Beta</option><option>Paused</option><option>Deprecated</option></select>
+      </div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>Model Name</th><th>Provider ID</th><th>Provider</th><th>Studio</th><th>Function</th><th>Credits</th><th>Cost</th><th>Avg Time</th><th>Success</th><th>Plans</th><th>Status</th><th>Rollout</th><th>Fallback</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Kling V3.0</strong></td>
+          <td class="mono">kwaivgi/kling-v3</td>
+          <td><span class="badge bp">WaveSpeed</span></td>
+          <td><span class="model-tag">Video</span></td>
+          <td style="font-size:10px">T2V · I2V · Motion</td>
+          <td><span class="cpill"><i class="ti ti-coins"></i>280</span></td>
+          <td class="mono">$0.028</td><td>38s</td>
+          <td><div style="display:flex;align-items:center;gap:5px"><div class="prog" style="width:50px"><div class="prog-b gr" style="width:98%"></div></div><span style="font-size:10px">98%</span></div></td>
+          <td><span class="badge bb">Pro Creator</span> <span class="badge ba">Ent</span></td>
+          <td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td>
+          <td><span class="badge bg">100%</span></td>
+          <td style="font-size:10px;color:var(--g500)">Wan 2.7</td>
+          <td><div style="display:flex;gap:3px"><button class="btn btn-s btn-xs" onclick="openMod('mod-addmodel')"><i class="ti ti-settings"></i></button><button class="btn btn-s btn-xs"><i class="ti ti-test-pipe"></i></button></div></td>
+        </tr>
+        <tr>
+          <td><strong>Seedance 2.0</strong></td>
+          <td class="mono">bytedance/seedance-2.0</td>
+          <td><span class="badge bp">WaveSpeed</span></td>
+          <td><span class="model-tag">Video</span></td>
+          <td style="font-size:10px">T2V · I2V · Extend · Music</td>
+          <td><span class="cpill"><i class="ti ti-coins"></i>250</span></td>
+          <td class="mono">$0.025</td><td>42s</td>
+          <td><div style="display:flex;align-items:center;gap:5px"><div class="prog" style="width:50px"><div class="prog-b gr" style="width:97%"></div></div><span style="font-size:10px">97%</span></div></td>
+          <td><span class="badge bb">Pro Creator</span> <span class="badge ba">Ent</span></td>
+          <td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td>
+          <td><span class="badge bg">100%</span></td>
+          <td style="font-size:10px;color:var(--g500)">Wan 2.7</td>
+          <td><div style="display:flex;gap:3px"><button class="btn btn-s btn-xs" onclick="openMod('mod-addmodel')"><i class="ti ti-settings"></i></button><button class="btn btn-s btn-xs"><i class="ti ti-test-pipe"></i></button></div></td>
+        </tr>
+        <tr>
+          <td><strong>Flux 2 Max</strong></td>
+          <td class="mono">black-forest/flux-2-max</td>
+          <td><span class="badge bb">fal.ai</span></td>
+          <td><span class="model-tag bl">Image</span></td>
+          <td style="font-size:10px">T2I · Edit · Variations</td>
+          <td><span class="cpill"><i class="ti ti-coins"></i>25</span></td>
+          <td class="mono">$0.0025</td><td>8s</td>
+          <td><div style="display:flex;align-items:center;gap:5px"><div class="prog" style="width:50px"><div class="prog-b gr" style="width:99%"></div></div><span style="font-size:10px">99%</span></div></td>
+          <td><span class="badge bgy">Free</span> <span class="badge bb">Pro Creator</span> <span class="badge ba">Ent</span></td>
+          <td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td>
+          <td><span class="badge bg">100%</span></td>
+          <td style="font-size:10px;color:var(--g500)">Flux Dev</td>
+          <td><div style="display:flex;gap:3px"><button class="btn btn-s btn-xs" onclick="openMod('mod-addmodel')"><i class="ti ti-settings"></i></button><button class="btn btn-s btn-xs"><i class="ti ti-test-pipe"></i></button></div></td>
+        </tr>
+        <tr>
+          <td><strong>HappyHorse 1.0</strong></td>
+          <td class="mono">alibaba/happyhorse-1.0</td>
+          <td><span class="badge bp">WaveSpeed</span></td>
+          <td><span class="model-tag am">Avatar</span></td>
+          <td style="font-size:10px">Motion · LipSync · Animate</td>
+          <td><span class="cpill"><i class="ti ti-coins"></i>320</span></td>
+          <td class="mono">$0.032</td><td>55s</td>
+          <td><div style="display:flex;align-items:center;gap:5px"><div class="prog" style="width:50px"><div class="prog-b gr" style="width:96%"></div></div><span style="font-size:10px">96%</span></div></td>
+          <td><span class="badge bb">Pro Creator</span> <span class="badge ba">Ent</span></td>
+          <td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td>
+          <td><span class="badge bg">100%</span></td>
+          <td style="font-size:10px;color:var(--g500)">Sync LipSync 3</td>
+          <td><div style="display:flex;gap:3px"><button class="btn btn-s btn-xs" onclick="openMod('mod-addmodel')"><i class="ti ti-settings"></i></button><button class="btn btn-s btn-xs"><i class="ti ti-test-pipe"></i></button></div></td>
+        </tr>
+        <tr>
+          <td><strong>AfricanVoiz Pro</strong></td>
+          <td class="mono">daisoft/africanvoiz-pro</td>
+          <td><span class="badge bg">ElevenLabs</span></td>
+          <td><span class="model-tag gr">Voice</span></td>
+          <td style="font-size:10px">TTS · Clone · Narration</td>
+          <td><span class="cpill"><i class="ti ti-coins"></i>50</span></td>
+          <td class="mono">$0.005</td><td>3s</td>
+          <td><div style="display:flex;align-items:center;gap:5px"><div class="prog" style="width:50px"><div class="prog-b gr" style="width:99%"></div></div><span style="font-size:10px">99%</span></div></td>
+          <td><span class="badge bgy">Free</span> <span class="badge bb">Pro Creator</span> <span class="badge ba">Ent</span></td>
+          <td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td>
+          <td><span class="badge bg">100%</span></td>
+          <td style="font-size:10px;color:var(--g500)">Dia TTS</td>
+          <td><div style="display:flex;gap:3px"><button class="btn btn-s btn-xs" onclick="openMod('mod-addmodel')"><i class="ti ti-settings"></i></button><button class="btn btn-s btn-xs"><i class="ti ti-test-pipe"></i></button></div></td>
+        </tr>
+        <tr>
+          <td><strong>Veo 3.1</strong></td>
+          <td class="mono">google/veo-3.1</td>
+          <td><span class="badge bg">Google</span></td>
+          <td><span class="model-tag">Video</span></td>
+          <td style="font-size:10px">T2V · Extend · Cinematic</td>
+          <td><span class="cpill"><i class="ti ti-coins"></i>450</span></td>
+          <td class="mono">$0.045</td><td>90s</td>
+          <td><div style="display:flex;align-items:center;gap:5px"><div class="prog" style="width:50px"><div class="prog-b am" style="width:92%"></div></div><span style="font-size:10px">92%</span></div></td>
+          <td><span class="badge ba">Ent</span></td>
+          <td><label class="tog"><input type="checkbox"/><div class="tog-tr"></div><div class="tog-th"></div></label></td>
+          <td><span class="badge ba">Beta 25%</span></td>
+          <td style="font-size:10px;color:var(--g500)">Kling V3.0</td>
+          <td><div style="display:flex;gap:3px"><button class="btn btn-s btn-xs" onclick="openMod('mod-addmodel')"><i class="ti ti-settings"></i></button><button class="btn btn-s btn-xs"><i class="ti ti-test-pipe"></i></button></div></td>
+        </tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ VIDEO STUDIO ═══════════════════ -->
+<div class="pg" id="pg-video">
+  <div class="ph">
+    <h1>Video Studio — Model Control</h1>
+    <p>All models, features, and routing for the Video Studio</p>
+    <div class="ph-acts"><button class="btn btn-p" onclick="openMod('mod-addmodel')"><i class="ti ti-plus"></i>Add Video Model</button><button class="btn btn-s"><i class="ti ti-refresh"></i>Sync Models</button></div>
+  </div>
+  <div class="sg" style="grid-template-columns:repeat(5,1fr)">
+    <div class="sc"><div class="sc-top"><span class="slbl">Active Models</span><div class="sico pu"><i class="ti ti-cpu"></i></div></div><div class="sv">18</div><div class="sch nt">4 paused</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Generations Today</span><div class="sico bl"><i class="ti ti-video"></i></div></div><div class="sv">21,240</div><div class="sch up"><i class="ti ti-trending-up"></i>+12%</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Success Rate</span><div class="sico gr"><i class="ti ti-check"></i></div></div><div class="sv">97.4%</div><div class="sch nt">Target 98%</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Avg Gen Time</span><div class="sico am"><i class="ti ti-clock"></i></div></div><div class="sv">44s</div><div class="sch nt">Across all models</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Cost Today</span><div class="sico re"><i class="ti ti-receipt"></i></div></div><div class="sv">$1,120</div><div class="sch nt">WaveSpeed primary</div></div>
+  </div>
+
+  <!-- TEXT TO VIDEO -->
+  <div class="sdiv"><div class="sdiv-ln"></div><div class="sdiv-l">🎬 Text to Video</div><div class="sdiv-ln"></div></div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="ch"><div class="ct">Text to Video Models</div><span class="badge bg">11 models</span></div>
+    <div class="tw"><table>
+      <thead><tr><th>Model</th><th>Provider</th><th>Variant</th><th>Credits</th><th>Cost</th><th>Max Duration</th><th>Max Res</th><th>Audio</th><th>Plans</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Kling V3.0</strong></td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge bgy">Standard</span></td><td><span class="cpill"><i class="ti ti-coins"></i>280</span></td><td class="mono">$0.028</td><td>15s</td><td>1080p</td><td><span class="badge bg">Yes</span></td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs" onclick="openMod('mod-addmodel')"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Kling V3.0 Omni</strong></td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge bb">Pro Creator</span></td><td><span class="cpill"><i class="ti ti-coins"></i>380</span></td><td class="mono">$0.038</td><td>15s</td><td>4K</td><td><span class="badge bg">Yes</span></td><td><span class="badge ba">Ent</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Seedance 2.0</strong></td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge bgy">Fast</span></td><td><span class="cpill"><i class="ti ti-coins"></i>180</span></td><td class="mono">$0.018</td><td>10s</td><td>720p</td><td><span class="badge bg">Yes</span></td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Seedance 2.0</strong></td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge bb">Pro Creator</span></td><td><span class="cpill"><i class="ti ti-coins"></i>250</span></td><td class="mono">$0.025</td><td>15s</td><td>1080p</td><td><span class="badge bg">Yes</span></td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>HappyHorse 1.0</strong></td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge bgy">Standard</span></td><td><span class="cpill"><i class="ti ti-coins"></i>320</span></td><td class="mono">$0.032</td><td>8s</td><td>1080p</td><td><span class="badge bg">Yes</span></td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Wan 2.7</strong></td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge bgy">Fast</span></td><td><span class="cpill"><i class="ti ti-coins"></i>150</span></td><td class="mono">$0.015</td><td>10s</td><td>720p</td><td><span class="badge br">No</span></td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Veo 3.1</strong></td><td><span class="badge bg">Google</span></td><td><span class="badge bb">Pro Creator</span></td><td><span class="cpill"><i class="ti ti-coins"></i>450</span></td><td class="mono">$0.045</td><td>60s</td><td>4K</td><td><span class="badge bg">Yes</span></td><td><span class="badge ba">Ent</span></td><td><label class="tog"><input type="checkbox"/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>LTX-2.3</strong></td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge bgy">Draft</span></td><td><span class="cpill"><i class="ti ti-coins"></i>80</span></td><td class="mono">$0.008</td><td>20s</td><td>4K</td><td><span class="badge bg">Yes</span></td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Luma Ray 3.2</strong></td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge bgy">Standard</span></td><td><span class="cpill"><i class="ti ti-coins"></i>200</span></td><td class="mono">$0.020</td><td>20s</td><td>HDR</td><td><span class="badge br">No</span></td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>PixVerse C1</strong></td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge bgy">Social</span></td><td><span class="cpill"><i class="ti ti-coins"></i>60</span></td><td class="mono">$0.006</td><td>8s</td><td>1080p</td><td><span class="badge br">No</span></td><td><span class="badge bgy">Free+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>UGC Video Gen</strong></td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge ba">Beta</span></td><td><span class="cpill"><i class="ti ti-coins"></i>200</span></td><td class="mono">$0.020</td><td>30s</td><td>1080p</td><td><span class="badge bg">Yes</span></td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox"/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- IMAGE TO VIDEO -->
+  <div class="sdiv"><div class="sdiv-ln"></div><div class="sdiv-l">🖼→🎬 Image to Video</div><div class="sdiv-ln"></div></div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="ch"><div class="ct">Image to Video Models</div><span class="badge bg">10 models</span></div>
+    <div class="tw"><table>
+      <thead><tr><th>Model</th><th>Provider</th><th>Variant</th><th>Credits</th><th>Cost</th><th>Motion Control</th><th>Ref Images</th><th>Plans</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Seedance 2.0</strong></td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge bb">Pro Creator</span></td><td><span class="cpill"><i class="ti ti-coins"></i>250</span></td><td class="mono">$0.025</td><td><span class="badge bg">Director Mode</span></td><td>Up to 9</td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Kling V3.0 4K</strong></td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge bb">4K</span></td><td><span class="cpill"><i class="ti ti-coins"></i>380</span></td><td class="mono">$0.038</td><td><span class="badge bg">Start/End Frame</span></td><td>1</td><td><span class="badge ba">Ent</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>HappyHorse 1.0</strong></td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge bgy">Standard</span></td><td><span class="cpill"><i class="ti ti-coins"></i>320</span></td><td class="mono">$0.032</td><td><span class="badge bg">LipSync 7-lang</span></td><td>1</td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Pika 2.5 Pikaframes</strong></td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge bgy">Frames</span></td><td><span class="cpill"><i class="ti ti-coins"></i>180</span></td><td class="mono">$0.018</td><td><span class="badge bg">Start+End</span></td><td>2</td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Grok I2V</strong></td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge ba">Beta</span></td><td><span class="cpill"><i class="ti ti-coins"></i>300</span></td><td class="mono">$0.030</td><td><span class="badge bgy">Basic</span></td><td>1</td><td><span class="badge ba">Ent</span></td><td><label class="tog"><input type="checkbox"/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>SkyReels V4</strong></td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge ba">Beta</span></td><td><span class="cpill"><i class="ti ti-coins"></i>220</span></td><td class="mono">$0.022</td><td><span class="badge bgy">Camera Sync</span></td><td>1</td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox"/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- ADVANCED FEATURES -->
+  <div class="sdiv"><div class="sdiv-ln"></div><div class="sdiv-l">⚙ Advanced Video Features</div><div class="sdiv-ln"></div></div>
+  <div class="three-col">
+    <div class="card">
+      <div class="ch"><div class="ct">Extend Video</div><span class="badge bg">6 models</span></div>
+      <div class="tw"><table>
+        <thead><tr><th>Model</th><th>Credits</th><th>Max Ext.</th><th>On</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Veo 3.1</strong></td><td><span class="cpill"><i class="ti ti-coins"></i>450</span></td><td>60s</td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td><strong>Seedance 2.0</strong></td><td><span class="cpill"><i class="ti ti-coins"></i>250</span></td><td>30s</td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td><strong>HappyHorse 1.0</strong></td><td><span class="cpill"><i class="ti ti-coins"></i>320</span></td><td>15s</td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td><strong>Wan 2.7</strong></td><td><span class="cpill"><i class="ti ti-coins"></i>150</span></td><td>20s</td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td><strong>LTX-2 Retake</strong></td><td><span class="cpill"><i class="ti ti-coins"></i>80</span></td><td>20s</td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ct">Motion Control</div><span class="badge bg">5 models</span></div>
+      <div class="tw"><table>
+        <thead><tr><th>Model</th><th>Credits</th><th>Facial ID</th><th>On</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Kling Motion</strong></td><td><span class="cpill"><i class="ti ti-coins"></i>350</span></td><td><span class="badge bg">99%</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td><strong>HappyHorse 1.0</strong></td><td><span class="cpill"><i class="ti ti-coins"></i>320</span></td><td><span class="badge bg">97%</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td><strong>Runway Act-Two</strong></td><td><span class="cpill"><i class="ti ti-coins"></i>280</span></td><td><span class="badge bg">95%</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td><strong>Wan 2.2 Animate</strong></td><td><span class="cpill"><i class="ti ti-coins"></i>150</span></td><td><span class="badge ba">88%</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td><strong>P-Video Animate</strong></td><td><span class="cpill"><i class="ti ti-coins"></i>200</span></td><td><span class="badge ba">90%</span></td><td><label class="tog"><input type="checkbox"/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ct">Video Edit / Enhance</div><span class="badge bg">8 models</span></div>
+      <div class="tw"><table>
+        <thead><tr><th>Model</th><th>Function</th><th>Credits</th><th>On</th></tr></thead>
+        <tbody>
+          <tr><td><strong>WS Background Rem.</strong></td><td style="font-size:10px">BG Remove</td><td><span class="cpill"><i class="ti ti-coins"></i>80</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td><strong>WS Video Eraser</strong></td><td style="font-size:10px">Object Remove</td><td><span class="cpill"><i class="ti ti-coins"></i>100</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td><strong>WS Face Swap</strong></td><td style="font-size:10px">Face Swap</td><td><span class="cpill"><i class="ti ti-coins"></i>120</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td><strong>WS Upscaler Pro</strong></td><td style="font-size:10px">4K Upscale</td><td><span class="cpill"><i class="ti ti-coins"></i>150</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td><strong>WS Outpainter</strong></td><td style="font-size:10px">Reframe</td><td><span class="cpill"><i class="ti ti-coins"></i>200</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td><strong>Luma Reframe</strong></td><td style="font-size:10px">Reframe</td><td><span class="cpill"><i class="ti ti-coins"></i>180</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- SONG TO MUSIC VIDEO -->
+  <div class="sdiv"><div class="sdiv-ln"></div><div class="sdiv-l">🎵 Song to Music Video (Coming Soon)</div><div class="sdiv-ln"></div></div>
+  <div class="card">
+    <div class="ch"><div class="ct">Music Video Models</div><span class="badge ba">Coming Q4 2026</span></div>
+    <div class="tw"><table>
+      <thead><tr><th>Model</th><th>Provider</th><th>Audio Input</th><th>Beat Sync</th><th>Credits</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Seedance 2.0</strong></td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge bg">Native</span></td><td><span class="badge bg">Yes</span></td><td><span class="cpill"><i class="ti ti-coins"></i>350</span></td><td><span class="badge ba">Prep</span></td></tr>
+        <tr><td><strong>HappyHorse 1.0</strong></td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge bg">Native</span></td><td><span class="badge bg">Yes</span></td><td><span class="cpill"><i class="ti ti-coins"></i>320</span></td><td><span class="badge ba">Prep</span></td></tr>
+        <tr><td><strong>InfiniteTalk</strong></td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge bg">Native</span></td><td><span class="badge bg">Yes</span></td><td><span class="cpill"><i class="ti ti-coins"></i>200</span></td><td><span class="badge ba">Prep</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ IMAGE STUDIO ═══════════════════ -->
+<div class="pg" id="pg-image">
+  <div class="ph"><h1>Image Studio — Model Control</h1><p>All models for image generation, editing, variations, and transformation</p>
+    <div class="ph-acts"><button class="btn btn-p" onclick="openMod('mod-addmodel')"><i class="ti ti-plus"></i>Add Image Model</button></div>
+  </div>
+  <div class="sg" style="grid-template-columns:repeat(4,1fr)">
+    <div class="sc"><div class="sc-top"><span class="slbl">Active Models</span><div class="sico pu"><i class="ti ti-cpu"></i></div></div><div class="sv">10</div><div class="sch nt">2 in beta</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Generations Today</span><div class="sico bl"><i class="ti ti-photo"></i></div></div><div class="sv">16,240</div><div class="sch up"><i class="ti ti-trending-up"></i>+22%</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Success Rate</span><div class="sico gr"><i class="ti ti-check"></i></div></div><div class="sv">99.1%</div><div class="sch up">Best studio</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Cost Today</span><div class="sico am"><i class="ti ti-receipt"></i></div></div><div class="sv">$420</div><div class="sch nt">fal.ai primary</div></div>
+  </div>
+
+  <!-- TEXT TO IMAGE -->
+  <div class="sdiv"><div class="sdiv-ln"></div><div class="sdiv-l">✍ Text to Image</div><div class="sdiv-ln"></div></div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="ch"><div class="ct">Text to Image Models</div><span class="badge bg">8 models</span></div>
+    <div class="tw"><table>
+      <thead><tr><th>Model</th><th>Provider ID</th><th>Provider</th><th>Style</th><th>Max Res</th><th>Batch</th><th>Credits</th><th>Cost</th><th>Plans</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Flux 2 Max</strong></td><td class="mono" style="font-size:9px">black-forest/flux-2-max</td><td><span class="badge bb">fal.ai</span></td><td>Photorealistic</td><td>4K</td><td>1–4</td><td><span class="cpill"><i class="ti ti-coins"></i>25</span></td><td class="mono">$0.0025</td><td><span class="badge bgy">Free+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs" onclick="openMod('mod-addmodel')"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Flux Kontext Pro</strong></td><td class="mono" style="font-size:9px">black-forest/flux-kontext</td><td><span class="badge bb">fal.ai</span></td><td>Contextual</td><td>4K</td><td>1–4</td><td><span class="cpill"><i class="ti ti-coins"></i>35</span></td><td class="mono">$0.0035</td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Nano Banana Pro</strong></td><td class="mono" style="font-size:9px">nano-banana/pro</td><td><span class="badge bp">WaveSpeed</span></td><td>Product/Creative</td><td>2K</td><td>1–4</td><td><span class="cpill"><i class="ti ti-coins"></i>20</span></td><td class="mono">$0.002</td><td><span class="badge bgy">Free+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Seedream V4.5</strong></td><td class="mono" style="font-size:9px">bytedance/seedream-v4.5</td><td><span class="badge bp">WaveSpeed</span></td><td>Stylised</td><td>2K</td><td>1–4</td><td><span class="cpill"><i class="ti ti-coins"></i>22</span></td><td class="mono">$0.0022</td><td><span class="badge bgy">Free+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Qwen Image 2.0 Pro</strong></td><td class="mono" style="font-size:9px">qwen/image-2.0-pro</td><td><span class="badge bp">WaveSpeed</span></td><td>Instruction-follow</td><td>2K</td><td>1–2</td><td><span class="cpill"><i class="ti ti-coins"></i>28</span></td><td class="mono">$0.0028</td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Grok Image</strong></td><td class="mono" style="font-size:9px">x-ai/grok-image</td><td><span class="badge bp">WaveSpeed</span></td><td>General</td><td>1K</td><td>1</td><td><span class="cpill"><i class="ti ti-coins"></i>30</span></td><td class="mono">$0.003</td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox"/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>GPT Image 2</strong></td><td class="mono" style="font-size:9px">openai/gpt-image-2</td><td><span class="badge bg">OpenAI</span></td><td>General</td><td>1K</td><td>1</td><td><span class="cpill"><i class="ti ti-coins"></i>40</span></td><td class="mono">$0.004</td><td><span class="badge ba">Ent</span></td><td><label class="tog"><input type="checkbox"/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Wan 2.7 Image</strong></td><td class="mono" style="font-size:9px">alibaba/wan-2.7-image</td><td><span class="badge bp">WaveSpeed</span></td><td>Open-weight</td><td>2K</td><td>1–4</td><td><span class="cpill"><i class="ti ti-coins"></i>15</span></td><td class="mono">$0.0015</td><td><span class="badge bgy">Free+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- IMAGE TO IMAGE -->
+  <div class="sdiv"><div class="sdiv-ln"></div><div class="sdiv-l">🖼→🖼 Image to Image</div><div class="sdiv-ln"></div></div>
+  <div class="card">
+    <div class="ch"><div class="ct">Image to Image — Edit, Repurpose, Variations</div><span class="badge bg">8 models</span></div>
+    <div class="tw"><table>
+      <thead><tr><th>Model</th><th>Function</th><th>Provider</th><th>Credits</th><th>Cost</th><th>Plans</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Flux Kontext Pro</strong></td><td style="font-size:10px">Edit + Instruction</td><td><span class="badge bb">fal.ai</span></td><td><span class="cpill"><i class="ti ti-coins"></i>35</span></td><td class="mono">$0.0035</td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Seedream V4.5 Edit</strong></td><td style="font-size:10px">Style Transfer</td><td><span class="badge bp">WaveSpeed</span></td><td><span class="cpill"><i class="ti ti-coins"></i>22</span></td><td class="mono">$0.0022</td><td><span class="badge bgy">Free+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>P-Video Replace</strong></td><td style="font-size:10px">Object Replace</td><td><span class="badge bp">WaveSpeed</span></td><td><span class="cpill"><i class="ti ti-coins"></i>40</span></td><td class="mono">$0.004</td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Krea V2 Turbo</strong></td><td style="font-size:10px">Variations</td><td><span class="badge bp">WaveSpeed</span></td><td><span class="cpill"><i class="ti ti-coins"></i>18</span></td><td class="mono">$0.0018</td><td><span class="badge bgy">Free+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>WS BG Remover</strong></td><td style="font-size:10px">Background Remove</td><td><span class="badge bp">WaveSpeed</span></td><td><span class="cpill"><i class="ti ti-coins"></i>10</span></td><td class="mono">$0.001</td><td><span class="badge bgy">Free+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Face Enhancer (GFPGAN)</strong></td><td style="font-size:10px">Face Restore/4K</td><td><span class="badge bp">WaveSpeed</span></td><td><span class="cpill"><i class="ti ti-coins"></i>15</span></td><td class="mono">$0.0015</td><td><span class="badge bgy">Free+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Nano Banana Repurpose</strong></td><td style="font-size:10px">Product Variation</td><td><span class="badge bp">WaveSpeed</span></td><td><span class="cpill"><i class="ti ti-coins"></i>20</span></td><td class="mono">$0.002</td><td><span class="badge bgy">Free+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Z Image Edit</strong></td><td style="font-size:10px">Multi-concept edit</td><td><span class="badge bp">WaveSpeed</span></td><td><span class="cpill"><i class="ti ti-coins"></i>25</span></td><td class="mono">$0.0025</td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox"/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ AVATAR / VOICE / SOUND / BRAND ═══════════════════ -->
+<div class="pg" id="pg-avatar">
+  <div class="ph"><h1>Avatar Studio — Model Control</h1><p>Avatar generation, persona loading, motion transfer, and animated export</p></div>
+  <div class="sg" style="grid-template-columns:repeat(4,1fr)">
+    <div class="sc"><div class="sc-top"><span class="slbl">Active Models</span><div class="sico pu"><i class="ti ti-cpu"></i></div></div><div class="sv">6</div><div class="sch nt">1 in beta</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Generations Today</span><div class="sico am"><i class="ti ti-user-circle"></i></div></div><div class="sv">7,820</div><div class="sch up"><i class="ti ti-trending-up"></i>+9.7%</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Lip Sync Jobs</span><div class="sico gr"><i class="ti ti-mouth"></i></div></div><div class="sv">2,140</div><div class="sch up">+14%</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Persona Loads</span><div class="sico bl"><i class="ti ti-user-star"></i></div></div><div class="sv">1,280</div><div class="sch nt">UGC top</div></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct">Avatar Models</div><button class="btn btn-p btn-sm" onclick="openMod('mod-addmodel')"><i class="ti ti-plus"></i>Add</button></div>
+    <div class="tw"><table>
+      <thead><tr><th>Model</th><th>Function</th><th>Provider</th><th>Facial ID</th><th>Lang Sync</th><th>Credits</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Kling V3.0 Motion Control</strong></td><td style="font-size:10px">Full-body motion transfer</td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge bg">99%</span></td><td>1</td><td><span class="cpill"><i class="ti ti-coins"></i>350</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>HappyHorse 1.0</strong></td><td style="font-size:10px">Motion + LipSync</td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge bg">97%</span></td><td>7 lang</td><td><span class="cpill"><i class="ti ti-coins"></i>320</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Sync LipSync 3</strong></td><td style="font-size:10px">Audio → Lip Sync</td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge bg">98%</span></td><td>12 lang</td><td><span class="cpill"><i class="ti ti-coins"></i>150</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>InfiniteTalk Fast</strong></td><td style="font-size:10px">Talking head fast</td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge ba">88%</span></td><td>7 lang</td><td><span class="cpill"><i class="ti ti-coins"></i>120</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Bytedance LipSync</strong></td><td style="font-size:10px">Multilingual audio→video</td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge ba">92%</span></td><td>10 lang</td><td><span class="cpill"><i class="ti ti-coins"></i>180</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+        <tr><td><strong>Wan 2.2 Animate</strong></td><td style="font-size:10px">Pose-guided motion</td><td><span class="badge bp">WaveSpeed</span></td><td><span class="badge ba">85%</span></td><td>1</td><td><span class="cpill"><i class="ti ti-coins"></i>100</span></td><td><label class="tog"><input type="checkbox"/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<div class="pg" id="pg-voice">
+  <div class="ph"><h1>Voice Studio — Model Control</h1><p>TTS, voice cloning, narration, translation voice, and voice changer</p></div>
+  <div class="card"><div class="ch"><div class="ct">Voice Models</div><button class="btn btn-p btn-sm" onclick="openMod('mod-addmodel')"><i class="ti ti-plus"></i>Add</button></div>
+  <div class="tw"><table>
+    <thead><tr><th>Model</th><th>Function</th><th>Provider</th><th>Languages</th><th>Consent</th><th>Credits/min</th><th>Plans</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr><td><strong>AfricanVoiz Pro</strong></td><td style="font-size:10px">TTS + Narration</td><td><span class="badge bg">ElevenLabs</span></td><td>12 African + EN</td><td>N/A</td><td><span class="cpill"><i class="ti ti-coins"></i>50</span></td><td><span class="badge bgy">Free+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+      <tr><td><strong>Voice Clone Pro</strong></td><td style="font-size:10px">Voice Cloning</td><td><span class="badge bg">ElevenLabs</span></td><td>EN + FR + PT</td><td><span class="badge br">Required</span></td><td><span class="cpill"><i class="ti ti-coins"></i>120</span></td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+      <tr><td><strong>Translation Voice</strong></td><td style="font-size:10px">Dub + Translate</td><td><span class="badge bg">ElevenLabs</span></td><td>40 languages</td><td>N/A</td><td><span class="cpill"><i class="ti ti-coins"></i>80</span></td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+      <tr><td><strong>Voice Changer</strong></td><td style="font-size:10px">Real-time transform</td><td><span class="badge bg">ElevenLabs</span></td><td>EN</td><td>N/A</td><td><span class="cpill"><i class="ti ti-coins"></i>60</span></td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+      <tr><td><strong>Dia TTS</strong></td><td style="font-size:10px">Dialogue TTS</td><td><span class="badge bb">fal.ai</span></td><td>EN</td><td>N/A</td><td><span class="cpill"><i class="ti ti-coins"></i>40</span></td><td><span class="badge bgy">Free+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+      <tr><td><strong>Kokoro TTS</strong></td><td style="font-size:10px">Open-source TTS</td><td><span class="badge bb">fal.ai</span></td><td>EN + JP + ZH</td><td>N/A</td><td><span class="cpill"><i class="ti ti-coins"></i>20</span></td><td><span class="badge bgy">Free+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td><td><button class="btn btn-s btn-xs"><i class="ti ti-settings"></i></button></td></tr>
+    </tbody>
+  </table></div>
+  </div>
+</div>
+
+<div class="pg" id="pg-sound">
+  <div class="ph"><h1>Sound Studio — Model Control</h1><p>AI music, sound effects, audio transformation, and sound for video</p></div>
+  <div class="card"><div class="ch"><div class="ct">Sound Models</div><button class="btn btn-p btn-sm"><i class="ti ti-plus"></i>Add</button></div>
+  <div class="tw"><table>
+    <thead><tr><th>Model</th><th>Function</th><th>Provider</th><th>Max Duration</th><th>Credits</th><th>Plans</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><strong>DaiMusic</strong></td><td style="font-size:10px">AI Music Generation</td><td><span class="badge bg">Suno/Internal</span></td><td>4 min</td><td><span class="cpill"><i class="ti ti-coins"></i>80</span></td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+      <tr><td><strong>MMAudio V2</strong></td><td style="font-size:10px">Sound for Video</td><td><span class="badge bb">fal.ai</span></td><td>Video len</td><td><span class="cpill"><i class="ti ti-coins"></i>60</span></td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+      <tr><td><strong>Stable Audio 2</strong></td><td style="font-size:10px">Music + SFX</td><td><span class="badge bb">fal.ai</span></td><td>3 min</td><td><span class="cpill"><i class="ti ti-coins"></i>70</span></td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+      <tr><td><strong>SFX Generator</strong></td><td style="font-size:10px">Sound Effects</td><td><span class="badge bb">fal.ai</span></td><td>30s</td><td><span class="cpill"><i class="ti ti-coins"></i>20</span></td><td><span class="badge bgy">Free+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+      <tr><td><strong>Audio Transformer</strong></td><td style="font-size:10px">Audio Transformation</td><td><span class="badge bb">fal.ai</span></td><td>5 min</td><td><span class="cpill"><i class="ti ti-coins"></i>50</span></td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+    </tbody>
+  </table></div></div>
+</div>
+
+<div class="pg" id="pg-brand">
+  <div class="ph"><h1>Brand Studio — Model Control</h1><p>Brand Kit composition, asset application, logo generation, and animated brand output</p></div>
+  <div class="card"><div class="ch"><div class="ct">Brand Studio Models + Features</div></div>
+  <div class="tw"><table>
+    <thead><tr><th>Feature</th><th>Models Used</th><th>Credits</th><th>Plans</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Logo Generation</strong></td><td style="font-size:10px">Flux 2 Max + Flux Kontext Pro</td><td><span class="cpill"><i class="ti ti-coins"></i>50</span></td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+      <tr><td><strong>Brand Asset Generation</strong></td><td style="font-size:10px">Nano Banana Pro + Flux 2 Max</td><td><span class="cpill"><i class="ti ti-coins"></i>40</span></td><td><span class="badge bgy">Free+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+      <tr><td><strong>Apply Logo to Assets</strong></td><td style="font-size:10px">Compositing engine</td><td><span class="cpill"><i class="ti ti-coins"></i>20</span></td><td><span class="badge bgy">Free+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+      <tr><td><strong>Avatar Wears Assets</strong></td><td style="font-size:10px">Kling Motion + HappyHorse</td><td><span class="cpill"><i class="ti ti-coins"></i>350</span></td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+      <tr><td><strong>Animated Brand Clip</strong></td><td style="font-size:10px">Seedance 2.0 + Kling V3.0</td><td><span class="cpill"><i class="ti ti-coins"></i>300</span></td><td><span class="badge bb">Pro+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+      <tr><td><strong>Brand Kit Save</strong></td><td style="font-size:10px">Internal — no model cost</td><td><span class="cpill"><i class="ti ti-coins"></i>0</span></td><td><span class="badge bgy">Free+</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+    </tbody>
+  </table></div>
+  </div>
+</div>
+
+<div class="pg" id="pg-courses"><div class="ph"><h1>Future Studios</h1><p>Coming soon — AI-powered course creation and SlideCraft</p></div><div class="card"><div class="cb" style="text-align:center;padding:60px;color:var(--g400)"><i class="ti ti-school" style="font-size:40px;display:block;margin-bottom:12px"></i>Future Studios — launching after primary studios. Features: AI lesson generator, SlideCraft, quiz builder, course packaging.</div></div></div>
+
+<!-- ═══════════════════ GENERATION MONITOR ═══════════════════ -->
+<div class="pg" id="pg-jobs">
+  <div class="ph"><h1>Generation Monitor</h1><p>Real-time job queue — every generation request across all studios</p></div>
+  <div class="sg" style="grid-template-columns:repeat(5,1fr)">
+    <div class="sc"><div class="sc-top"><span class="slbl">Queue Now</span><div class="sico am"><i class="ti ti-loader"></i></div></div><div class="sv">14</div><div class="sch nt">Processing</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Completed Today</span><div class="sico gr"><i class="ti ti-check"></i></div></div><div class="sv">54,820</div><div class="sch up"><i class="ti ti-trending-up"></i>+18%</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Failed Today</span><div class="sico re"><i class="ti ti-x"></i></div></div><div class="sv">23</div><div class="sch nt">Auto-refunded: 18</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Avg Queue Time</span><div class="sico bl"><i class="ti ti-clock"></i></div></div><div class="sv">4.2s</div><div class="sch nt">Target &lt;5s</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Refunds Issued</span><div class="sico re"><i class="ti ti-coins"></i></div></div><div class="sv">18</div><div class="sch nt">Auto: 15 / Manual: 3</div></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct">Live Job Queue</div><div style="display:flex;gap:7px"><select class="inp" style="width:120px"><option>All Studios</option><option>Video</option><option>Image</option><option>Avatar</option></select><select class="inp" style="width:110px"><option>All Status</option><option>Processing</option><option>Failed</option><option>Completed</option></select><button class="btn btn-s btn-sm"><i class="ti ti-refresh"></i>Refresh</button></div></div>
+    <div class="tw"><table>
+      <thead><tr><th>Job ID</th><th>User</th><th>Studio</th><th>Model</th><th>Status</th><th>Queue Time</th><th>Gen Time</th><th>Credits</th><th>Error</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr><td class="mono" style="color:var(--p6)">#JB-8821</td><td><div class="ucel"><div class="uav sm">AD</div><span>Amara D.</span></div></td><td><span class="model-tag">Video</span></td><td style="font-size:11px">Kling V3.0</td><td><div><span class="status-dot sd-am"></span><span style="font-size:11px">Processing</span></div></td><td>1.2s</td><td>22s / 38s</td><td><span class="cpill"><i class="ti ti-coins"></i>280</span></td><td>—</td><td><div style="display:flex;gap:3px"><button class="btn btn-d btn-xs">Cancel</button></div></td></tr>
+        <tr><td class="mono" style="color:var(--p6)">#JB-8820</td><td><div class="ucel"><div class="uav sm gr">KA</div><span>Kofi A.</span></div></td><td><span class="model-tag bl">Image</span></td><td style="font-size:11px">Flux 2 Max</td><td><div><span class="status-dot sd-gr"></span><span style="font-size:11px">Completed</span></div></td><td>0.8s</td><td>7s</td><td><span class="cpill"><i class="ti ti-coins"></i>25</span></td><td>—</td><td><div style="display:flex;gap:3px"><button class="btn btn-s btn-xs"><i class="ti ti-eye"></i></button></div></td></tr>
+        <tr><td class="mono" style="color:var(--red)">#JB-8818</td><td><div class="ucel"><div class="uav sm re">JD</div><span>john.doe</span></div></td><td><span class="model-tag">Video</span></td><td style="font-size:11px">Veo 3.1</td><td><div><span class="status-dot sd-re"></span><span style="font-size:11px;color:var(--red)">Failed</span></div></td><td>2.1s</td><td>—</td><td><span class="cpill re"><i class="ti ti-coins"></i>450</span></td><td style="font-size:10px;color:var(--red)">Provider timeout</td><td><div style="display:flex;gap:3px"><button class="btn btn-ok btn-xs"><i class="ti ti-refresh"></i>Retry</button><button class="btn btn-s btn-xs">Refund</button></div></td></tr>
+        <tr><td class="mono" style="color:var(--p6)">#JB-8815</td><td><div class="ucel"><div class="uav sm am">ZM</div><span>Zara M.</span></div></td><td><span class="model-tag am">Avatar</span></td><td style="font-size:11px">HappyHorse 1.0</td><td><div><span class="status-dot sd-am"></span><span style="font-size:11px">Processing</span></div></td><td>3.4s</td><td>28s / 55s</td><td><span class="cpill"><i class="ti ti-coins"></i>320</span></td><td>—</td><td><div style="display:flex;gap:3px"><button class="btn btn-d btn-xs">Cancel</button></div></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PROVIDERS ═══════════════════ -->
+<div class="pg" id="pg-providers">
+  <div class="ph"><h1>Provider & Cost Hub</h1><p>API health, spend tracking, failure rates, and routing rules for all AI providers</p></div>
+  <div class="three-col" style="margin-bottom:14px">
+    <div class="provider-card">
+      <div class="pc-ico" style="background:linear-gradient(135deg,#6b1fc7,#8b3cf7)">W</div>
+      <div class="pc-info">
+        <div class="pc-name">WaveSpeed</div><div class="pc-sub">Primary video + image + avatar provider</div>
+        <div class="pc-stats"><span><i class="ti ti-check" style="color:var(--green)"></i>99.2% uptime</span><span><i class="ti ti-receipt"></i>$1,120 today</span><span><i class="ti ti-clock"></i>Avg 1.2s queue</span></div>
+        <div style="margin-top:6px"><div class="prog"><div class="prog-b gr" style="width:99%"></div></div></div>
+      </div>
+      <span class="badge bg">Live</span>
+    </div>
+    <div class="provider-card">
+      <div class="pc-ico" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">F</div>
+      <div class="pc-info">
+        <div class="pc-name">fal.ai</div><div class="pc-sub">Image generation + open-source models</div>
+        <div class="pc-stats"><span><i class="ti ti-check" style="color:var(--green)"></i>98.8% uptime</span><span><i class="ti ti-receipt"></i>$420 today</span><span><i class="ti ti-clock"></i>Avg 0.8s queue</span></div>
+        <div style="margin-top:6px"><div class="prog"><div class="prog-b gr" style="width:98%"></div></div></div>
+      </div>
+      <span class="badge bg">Live</span>
+    </div>
+    <div class="provider-card">
+      <div class="pc-ico" style="background:linear-gradient(135deg,#10b981,#059669)">E</div>
+      <div class="pc-info">
+        <div class="pc-name">ElevenLabs</div><div class="pc-sub">Voice TTS, cloning, and translation</div>
+        <div class="pc-stats"><span><i class="ti ti-check" style="color:var(--green)"></i>99.8% uptime</span><span><i class="ti ti-receipt"></i>$180 today</span><span><i class="ti ti-clock"></i>Avg 0.3s queue</span></div>
+        <div style="margin-top:6px"><div class="prog"><div class="prog-b gr" style="width:99%"></div></div></div>
+      </div>
+      <span class="badge bg">Live</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct">Routing Rules</div><button class="btn btn-p btn-sm"><i class="ti ti-plus"></i>Add Rule</button></div>
+    <div class="tw"><table>
+      <thead><tr><th>Rule</th><th>Trigger</th><th>Action</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:600">High failure rate — auto-fallback</td><td style="font-size:11px">Provider failure &gt;8% in 15min</td><td style="font-size:11px"><span class="badge br">Pause model → activate fallback → notify admin</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+        <tr><td style="font-weight:600">Cost threshold — hide Ultra mode</td><td style="font-size:11px">Provider cost exceeds margin threshold</td><td style="font-size:11px"><span class="badge ba">Hide Ultra tier → reroute to approved model</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+        <tr><td style="font-weight:600">Queue spike — load balance</td><td style="font-size:11px">Queue &gt;500 jobs in 5min</td><td style="font-size:11px"><span class="badge bb">Split traffic 50/50 across fallback providers</span></td><td><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+        <tr><td style="font-weight:600">Budget cap — throttle generation</td><td style="font-size:11px">Daily provider spend &gt;$3,000</td><td style="font-size:11px"><span class="badge ba">Throttle generation + notify finance admin</span></td><td><label class="tog"><input type="checkbox"/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- MODERATION -->
+<div class="pg" id="pg-moderation">
+  <div class="ph"><h1>Moderation Desk</h1><p>Flagged content review, policy actions, auto-rules, and three-strike management</p></div>
+  <div class="sg" style="grid-template-columns:repeat(5,1fr)">
+    <div class="sc"><div class="sc-top"><span class="slbl">Pending Review</span><div class="sico re"><i class="ti ti-flag"></i></div></div><div class="sv">23</div><div class="sch nt">Needs action</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Auto-Blocked</span><div class="sico am"><i class="ti ti-shield-x"></i></div></div><div class="sv">187</div><div class="sch nt">Last 24hrs</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Strikes Issued</span><div class="sico re"><i class="ti ti-alert-triangle"></i></div></div><div class="sv">12</div><div class="sch nt">This week</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Accounts Banned</span><div class="sico re"><i class="ti ti-ban"></i></div></div><div class="sv">3</div><div class="sch nt">Permanent</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Appeals Pending</span><div class="sico bl"><i class="ti ti-mail"></i></div></div><div class="sv">2</div><div class="sch nt">Review needed</div></div>
+  </div>
+  <div class="tabs"><div class="tab active">Pending (23)</div><div class="tab">Auto-Blocked</div><div class="tab">Resolved</div><div class="tab">Appealed</div><div class="tab">Three-Strike Cases</div></div>
+  <div class="flag-card hi">
+    <div class="fth">🎬</div>
+    <div class="fmeta">
+      <div class="ftit">Video — Explicit content detected (AI confidence: 94%)</div>
+      <div class="fdesc">User: amara@gmail.com · Video Studio · Kling V3.0 · 5 min ago · Strike 1 of 3 · Prompt: "woman dancing..."</div>
+      <div class="facts">
+        <button class="btn btn-d btn-xs"><i class="ti ti-trash"></i>Remove</button>
+        <button class="btn btn-s btn-xs"><i class="ti ti-eye"></i>Review</button>
+        <button class="btn btn-ok btn-xs"><i class="ti ti-check"></i>Approve</button>
+        <button class="btn btn-s btn-xs"><i class="ti ti-alert-triangle"></i>Issue Strike</button>
+        <button class="btn btn-d btn-xs"><i class="ti ti-ban"></i>Suspend</button>
+        <button class="btn btn-s btn-xs"><i class="ti ti-arrow-up"></i>Escalate</button>
+      </div>
+    </div>
+    <span class="badge br" style="flex-shrink:0">High</span>
+  </div>
+  <div class="flag-card md">
+    <div class="fth">🎙️</div>
+    <div class="fmeta">
+      <div class="ftit">Voice — Possible public figure impersonation (AI confidence: 71%)</div>
+      <div class="fdesc">User: tariq@hassan.com · Voice Studio · AfricanVoiz Pro · 42 min ago · No previous strikes</div>
+      <div class="facts">
+        <button class="btn btn-d btn-xs"><i class="ti ti-trash"></i>Remove</button>
+        <button class="btn btn-s btn-xs"><i class="ti ti-eye"></i>Review</button>
+        <button class="btn btn-ok btn-xs"><i class="ti ti-check"></i>Approve</button>
+        <button class="btn btn-s btn-xs"><i class="ti ti-alert-triangle"></i>Issue Strike</button>
+      </div>
+    </div>
+    <span class="badge ba" style="flex-shrink:0">Medium</span>
+  </div>
+</div>
+
+<!-- AUDIT LOG -->
+<div class="pg" id="pg-audit">
+  <div class="ph"><h1>Audit Log</h1><p>Every sensitive admin action — who changed what, when, and why</p></div>
+  <div class="card">
+    <div class="ch"><div class="ct">Admin Action Log</div><div style="display:flex;gap:7px"><select class="inp" style="width:140px"><option>All Admins</option><option>Joseph O.</option></select><input type="date" class="inp" style="width:150px"/><button class="btn btn-s btn-sm"><i class="ti ti-download"></i>Export</button></div></div>
+    <div class="tw"><table>
+      <thead><tr><th>Timestamp</th><th>Admin</th><th>Action</th><th>Target</th><th>Previous</th><th>New Value</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td class="mono" style="font-size:10px">2026-06-22 14:32:11</td><td><div class="ucel"><div class="uav sm">JO</div>Joseph O.</div></td><td><span class="badge ba">Credits Added</span></td><td style="font-size:11px">Zara Mensah</td><td class="mono">22,800</td><td class="mono">32,800</td><td style="font-size:11px">Failed gen refund</td></tr>
+        <tr><td class="mono" style="font-size:10px">2026-06-22 13:48:02</td><td><div class="ucel"><div class="uav sm">JO</div>Joseph O.</div></td><td><span class="badge br">Model Disabled</span></td><td style="font-size:11px">Veo 3.1</td><td><span class="badge bg">Active</span></td><td><span class="badge br">Paused</span></td><td style="font-size:11px">High failure rate</td></tr>
+        <tr><td class="mono" style="font-size:10px">2026-06-22 11:20:55</td><td><div class="ucel"><div class="uav sm">JO</div>Joseph O.</div></td><td><span class="badge br">User Suspended</span></td><td style="font-size:11px">john.doe@company</td><td><span class="badge bg">Active</span></td><td><span class="badge br">Suspended</span></td><td style="font-size:11px">Credit abuse</td></tr>
+        <tr><td class="mono" style="font-size:10px">2026-06-22 09:14:30</td><td><div class="ucel"><div class="uav sm">JO</div>Joseph O.</div></td><td><span class="badge bb">Credits Changed</span></td><td style="font-size:11px">Kling V3.0</td><td class="mono">250 cr</td><td class="mono">280 cr</td><td style="font-size:11px">WaveSpeed cost increase</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div class="pg" id="pg-settings">
+  <div class="ph"><h1>Platform Settings</h1><p>Global controls, launch modes, studio availability, and policy configuration</p></div>
+  <div class="two-col">
+    <div class="card">
+      <div class="ch"><div class="ct">Platform Controls</div></div>
+      <div class="cb">
+        <table><tbody>
+          <tr><td style="font-weight:600">Maintenance Mode</td><td style="text-align:right"><label class="tog"><input type="checkbox"/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td style="font-weight:600">New User Registrations</td><td style="text-align:right"><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td style="font-weight:600">Waitlist-Only Mode</td><td style="text-align:right"><label class="tog"><input type="checkbox"/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td style="font-weight:600">Invite Code Required</td><td style="text-align:right"><label class="tog"><input type="checkbox"/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td style="font-weight:600">DaiMotion Africa Preset</td><td style="text-align:right"><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td style="font-weight:600">Auto-Moderation</td><td style="text-align:right"><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td style="font-weight:600">Credit Abuse Detection</td><td style="text-align:right"><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td style="font-weight:600">Watermark on Free Outputs</td><td style="text-align:right"><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td style="font-weight:600">Commercial Use — Pro Only</td><td style="text-align:right"><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ct">Studio Availability</div></div>
+      <div class="cb">
+        <table><tbody>
+          <tr><td style="font-weight:600"><i class="ti ti-video" style="color:var(--p5)"></i> Video Studio</td><td style="text-align:right"><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td style="font-weight:600"><i class="ti ti-photo" style="color:var(--blue)"></i> Image Studio</td><td style="text-align:right"><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td style="font-weight:600"><i class="ti ti-user-circle" style="color:var(--green)"></i> Avatar Studio</td><td style="text-align:right"><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td style="font-weight:600"><i class="ti ti-microphone" style="color:var(--amber)"></i> Voice Studio</td><td style="text-align:right"><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td style="font-weight:600"><i class="ti ti-music" style="color:var(--red)"></i> Sound Studio</td><td style="text-align:right"><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td style="font-weight:600"><i class="ti ti-brand-abstract" style="color:var(--p5)"></i> Brand Studio</td><td style="text-align:right"><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td style="font-weight:600"><i class="ti ti-school" style="color:var(--blue)"></i> Future Studios</td><td style="text-align:right"><label class="tog"><input type="checkbox"/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td style="font-weight:600"><i class="ti ti-template" style="color:var(--green)"></i> Quick Apps / Templates</td><td style="text-align:right"><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+          <tr><td style="font-weight:600"><i class="ti ti-user-star" style="color:var(--amber)"></i> Assistant Mode / Brains</td><td style="text-align:right"><label class="tog"><input type="checkbox" checked/><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ STUDIO CONTENT ═══════════════════ -->
+<div class="pg" id="pg-content">
+  <div class="ph"><h1>Studio Content</h1><p>Edit what customers see without developer support: tool names, short descriptions, visibility, notices, help copy, and beta labels.</p>
+    <div class="ph-acts"><button class="btn btn-p" onclick="showToast('Content changes saved','ok')"><i class="ti ti-device-floppy"></i>Save Changes</button><button class="btn btn-s"><i class="ti ti-eye"></i>Preview Customer View</button></div>
+  </div>
+  <div class="sg" style="grid-template-columns:repeat(4,1fr)">
+    <div class="sc"><div class="sc-top"><span class="slbl">Live Tool Cards</span><div class="sico pu"><i class="ti ti-layout-grid"></i></div></div><div class="sv">36</div><div class="sch nt">Across six studios</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">In Beta</span><div class="sico am"><i class="ti ti-flask"></i></div></div><div class="sv">5</div><div class="sch nt">Visible to selected plans</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Hidden</span><div class="sico re"><i class="ti ti-eye-off"></i></div></div><div class="sv">4</div><div class="sch nt">Not visible to customers</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Active Notices</span><div class="sico bl"><i class="ti ti-bell"></i></div></div><div class="sv">2</div><div class="sch nt">Studio banner messages</div></div>
+  </div>
+  <div class="tabs"><div class="tab active">Tool Cards</div><div class="tab">Studio Notices</div><div class="tab">Help & Empty States</div><div class="tab">Launch Access</div></div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="ch"><div><div class="ct">Customer-Facing Tool Cards</div><div class="cs">Control labels, descriptions, plan access, visibility, and beta status.</div></div><div style="display:flex;gap:7px"><select class="inp" style="width:135px"><option>All Studios</option><option>Image Studio</option><option>Video Studio</option><option>Sound Studio</option><option>Authentic Voices</option><option>Avatar Studio</option><option>Brand Studio</option></select><button class="btn btn-p btn-sm"><i class="ti ti-plus"></i>Add Tool Card</button></div></div>
+    <div class="tw"><table>
+      <thead><tr><th>Studio</th><th>Customer Tool Name</th><th>Short Description</th><th>Linked Function</th><th>Plan Access</th><th>Visibility</th><th>Badge</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr><td><span class="model-tag bl">Image</span></td><td><strong>Camera Angle Reshot</strong></td><td style="font-size:11px">Reframe your image from a fresh viewpoint.</td><td style="font-size:11px">camera-angle</td><td><span class="badge bb">Creator+</span></td><td><span class="badge bg">Live</span></td><td><span class="badge bp">Popular</span></td><td><button class="btn btn-s btn-xs" onclick="openMod('mod-content')"><i class="ti ti-pencil"></i>Edit</button></td></tr>
+        <tr><td><span class="model-tag">Video</span></td><td><strong>DaiMotion</strong></td><td style="font-size:11px">Cinematic video with African-aware creative direction.</td><td style="font-size:11px">seedance-daimotion</td><td><span class="badge bb">Creator+</span></td><td><span class="badge bg">Live</span></td><td><span class="badge bp">DAI</span></td><td><button class="btn btn-s btn-xs" onclick="openMod('mod-content')"><i class="ti ti-pencil"></i>Edit</button></td></tr>
+        <tr><td><span class="model-tag gr">Voice</span></td><td><strong>Voice Clone</strong></td><td style="font-size:11px">Create a secure voice profile with consent confirmation.</td><td style="font-size:11px">voice-clone</td><td><span class="badge ba">Studio+</span></td><td><span class="badge bg">Live</span></td><td><span class="badge br">Consent</span></td><td><button class="btn btn-s btn-xs" onclick="openMod('mod-content')"><i class="ti ti-pencil"></i>Edit</button></td></tr>
+        <tr><td><span class="model-tag am">Avatar</span></td><td><strong>Custom Avatar</strong></td><td style="font-size:11px">Create an avatar that presents your message naturally.</td><td style="font-size:11px">custom-avatar</td><td><span class="badge ba">Studio+</span></td><td><span class="badge ba">Beta</span></td><td><span class="badge ba">Beta</span></td><td><button class="btn btn-s btn-xs" onclick="openMod('mod-content')"><i class="ti ti-pencil"></i>Edit</button></td></tr>
+        <tr><td><span class="model-tag">Brand</span></td><td><strong>BrandVault</strong></td><td style="font-size:11px">Apply your brand colours, fonts, name, and style automatically.</td><td style="font-size:11px">brand-vault</td><td><span class="badge bgy">Free+</span></td><td><span class="badge bg">Live</span></td><td><span class="badge bp">Core</span></td><td><button class="btn btn-s btn-xs" onclick="openMod('mod-content')"><i class="ti ti-pencil"></i>Edit</button></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="two-col">
+    <div class="card"><div class="ch"><div class="ct">Studio Notices</div><button class="btn btn-p btn-sm"><i class="ti ti-plus"></i>Add Notice</button></div><div class="cb">
+      <div class="alert ai"><i class="ti ti-info-circle"></i><div><div class="act">Video Studio: New cinematic models available</div><div class="acd">Visible to Creator, Studio, and Team plans. Ends 30 Aug.</div></div><div class="am2">Live</div></div>
+      <div class="alert aw"><i class="ti ti-clock"></i><div><div class="act">Brand Studio is in early access</div><div class="acd">Some brand-kit tools may take longer while we improve results.</div></div><div class="am2">Live</div></div>
+    </div></div>
+    <div class="card"><div class="ch"><div class="ct">Quick Controls</div></div><div class="cb"><table><tbody>
+      <tr><td style="font-weight:600">Show beta labels to customers</td><td style="text-align:right"><label class="tog"><input type="checkbox" checked><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+      <tr><td style="font-weight:600">Allow studio maintenance notice</td><td style="text-align:right"><label class="tog"><input type="checkbox" checked><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+      <tr><td style="font-weight:600">Show “coming soon” studios in app</td><td style="text-align:right"><label class="tog"><input type="checkbox"><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+      <tr><td style="font-weight:600">Enable customer feedback on outputs</td><td style="text-align:right"><label class="tog"><input type="checkbox" checked><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+    </tbody></table></div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ USERS ═══════════════════ -->
+<div class="pg" id="pg-users">
+  <div class="ph"><h1>Users & Access</h1><p>Find a user, review their usage, country/region, plan status, credits, and account actions.</p><div class="ph-acts"><button class="btn btn-p"><i class="ti ti-user-plus"></i>Invite Beta User</button><button class="btn btn-s"><i class="ti ti-download"></i>Export Users</button></div></div>
+  <div class="sg" style="grid-template-columns:repeat(5,1fr)">
+    <div class="sc"><div class="sc-top"><span class="slbl">Total Users</span><div class="sico pu"><i class="ti ti-users"></i></div></div><div class="sv">1,284</div><div class="sch up"><i class="ti ti-trending-up"></i>+86 this week</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Active This Week</span><div class="sico gr"><i class="ti ti-user-check"></i></div></div><div class="sv">642</div><div class="sch nt">50% activation</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Paid Plans</span><div class="sico bl"><i class="ti ti-star"></i></div></div><div class="sv">176</div><div class="sch up"><i class="ti ti-trending-up"></i>+18 this week</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Waitlist</span><div class="sico am"><i class="ti ti-clock"></i></div></div><div class="sv">842</div><div class="sch nt">Invite when ready</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Flagged Accounts</span><div class="sico re"><i class="ti ti-shield-alert"></i></div></div><div class="sv">7</div><div class="sch nt">Needs review</div></div>
+  </div>
+  <div class="tabs"><div class="tab active">All Users</div><div class="tab">Free</div><div class="tab">Creator</div><div class="tab">Studio / Team</div><div class="tab">Waitlist</div><div class="tab">Flagged</div></div>
+  <div class="card"><div class="ch"><div><div class="ct">User Directory</div><div class="cs">Country of residence and billing country support market, billing, and product analysis.</div></div><div style="display:flex;gap:7px;flex-wrap:wrap"><input class="inp" style="width:185px" placeholder="Search name or email..."/><select class="inp" style="width:120px"><option>All plans</option><option>Free</option><option>Starter</option><option>Studio Plus</option><option>Pro Creator</option><option>Team</option></select><select class="inp" style="width:145px"><option>All countries</option><option>United Kingdom</option><option>Nigeria</option><option>Ghana</option><option>United States</option><option>Kenya</option><option>Other</option></select><select class="inp" style="width:140px"><option>All regions</option><option>United Kingdom</option><option>West Africa</option><option>East Africa</option><option>North America</option><option>Europe</option><option>Other</option></select></div></div>
+  <div class="tw"><table><thead><tr><th>User</th><th>Country / Region</th><th>Billing</th><th>Plan</th><th>Credits</th><th>Most Used Studio</th><th>Joined</th><th>Last Active</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+  <tr><td><div class="ucel"><div class="uav">AD</div><div><div class="ucn">Amara Diallo</div><div class="uce">amara@gmail.com</div></div></div></td><td><strong>United Kingdom</strong><div class="uce">Europe</div></td><td><span class="badge bg">GBP</span></td><td><span class="badge bb">Pro Creator</span></td><td><span class="cpill"><i class="ti ti-coins"></i>4,820</span></td><td>Video Studio</td><td>18 Jun 2026</td><td>2 min ago</td><td><span class="badge bg">Active</span></td><td><div style="display:flex;gap:3px"><button class="btn btn-s btn-xs" onclick="openMod('mod-user')">View</button><button class="btn btn-s btn-xs">Credits</button></div></td></tr>
+  <tr><td><div class="ucel"><div class="uav gr">KA</div><div><div class="ucn">Kofi Asante</div><div class="uce">kofi@afropulse.com</div></div></div></td><td><strong>Ghana</strong><div class="uce">West Africa</div></td><td><span class="badge bb">USD</span></td><td><span class="badge ba">Team</span></td><td><span class="cpill"><i class="ti ti-coins"></i>25,000</span></td><td>Brand Studio</td><td>11 Jun 2026</td><td>11 min ago</td><td><span class="badge bg">Active</span></td><td><div style="display:flex;gap:3px"><button class="btn btn-s btn-xs" onclick="openMod('mod-user')">View</button><button class="btn btn-s btn-xs">Credits</button></div></td></tr>
+  <tr><td><div class="ucel"><div class="uav am">BN</div><div><div class="ucn">Blessing Nwosu</div><div class="uce">blessing@outlook.com</div></div></div></td><td><strong>Nigeria</strong><div class="uce">West Africa</div></td><td><span class="badge bb">USD</span></td><td><span class="badge bgy">Free</span></td><td><span class="cpill"><i class="ti ti-coins"></i>220</span></td><td>Image Studio</td><td>20 Jun 2026</td><td>35 min ago</td><td><span class="badge bg">Active</span></td><td><div style="display:flex;gap:3px"><button class="btn btn-s btn-xs" onclick="openMod('mod-user')">View</button><button class="btn btn-s btn-xs">Credits</button></div></td></tr>
+  <tr><td><div class="ucel"><div class="uav re">JD</div><div><div class="ucn">john.doe</div><div class="uce">john.doe@company.com</div></div></div></td><td><strong>United States</strong><div class="uce">North America</div></td><td><span class="badge bb">USD</span></td><td><span class="badge bb">Pro Creator</span></td><td><span class="cpill re"><i class="ti ti-coins"></i>0</span></td><td>Video Studio</td><td>08 Jun 2026</td><td>1 hr ago</td><td><span class="badge ba">Flagged</span></td><td><div style="display:flex;gap:3px"><button class="btn btn-s btn-xs" onclick="openMod('mod-user')">Review</button><button class="btn btn-d btn-xs">Suspend</button></div></td></tr>
+  </tbody></table></div></div>
+</div>
+
+<!-- ═══════════════════ CREDITS & BILLING ═══════════════════ -->
+<div class="pg" id="pg-credits">
+  <div class="ph"><h1>Credits, Plans & Billing</h1><p>Manage customer plans, credit pricing, grants, refunds, and the complete credit ledger.</p><div class="ph-acts"><button class="btn btn-p" onclick="openMod('mod-credit')"><i class="ti ti-plus"></i>Credit Adjustment</button><button class="btn btn-s"><i class="ti ti-download"></i>Export Ledger</button></div></div>
+  <div class="sg" style="grid-template-columns:repeat(5,1fr)">
+    <div class="sc"><div class="sc-top"><span class="slbl">Revenue This Month</span><div class="sico gr"><i class="ti ti-currency-pound"></i></div></div><div class="sv">£3,840</div><div class="sch up"><i class="ti ti-trending-up"></i>Beta revenue</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Credits Issued</span><div class="sico pu"><i class="ti ti-coins"></i></div></div><div class="sv">1.62M</div><div class="sch nt">Paid + promotional</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Credits Used</span><div class="sico bl"><i class="ti ti-bolt"></i></div></div><div class="sv">1.08M</div><div class="sch nt">67% usage</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Refunds</span><div class="sico re"><i class="ti ti-arrow-back-up"></i></div></div><div class="sv">18</div><div class="sch nt">£42 value</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Provider Cost</span><div class="sico am"><i class="ti ti-receipt"></i></div></div><div class="sv">£1,220</div><div class="sch nt">This month</div></div>
+  </div>
+  <div class="two-col" style="margin-bottom:14px">
+    <div class="card"><div class="ch"><div class="ct">Plan Configuration</div><button class="btn btn-s btn-sm">Edit Plans</button></div><div class="tw"><table><thead><tr><th>Plan</th><th>Monthly Credits</th><th>Price</th><th>Studio Access</th><th>Status</th></tr></thead><tbody>
+      <tr><td><span class="badge bgy">Free</span></td><td>250</td><td>£0</td><td>Image + limited Voice</td><td><span class="badge bg">Active</span></td></tr>
+      <tr><td><span class="badge bb">Starter</span></td><td>5,000</td><td>£19/mo</td><td>Image, Video, Sound, Voice</td><td><span class="badge bg">Active</span></td></tr>
+      <tr><td><span class="badge bp">Studio Plus</span></td><td>15,000</td><td class="money" data-gbp="£39/mo" data-usd="$49/mo">£39/mo</td><td>All six studios</td><td><span class="badge bg">Active</span></td></tr>
+      <tr><td><span class="badge ba">Pro Creator</span></td><td>40,000</td><td class="money" data-gbp="£79/mo" data-usd="$99/mo">£79/mo</td><td>All studios + premium models</td><td><span class="badge bg">Active</span></td></tr>
+      <tr><td><span class="badge ba">Team</span></td><td>90,000</td><td class="money" data-gbp="£129/mo" data-usd="$159/mo">£129/mo</td><td>Shared workspace + priority queue</td><td><span class="badge bg">Active</span></td></tr>
+      <tr><td><span class="badge bgy">Enterprise</span></td><td>Custom</td><td>Coming soon</td><td>Custom controls, support & volume access</td><td><span class="badge ba">Coming soon</span></td></tr>
+    </tbody></table></div></div>
+    <div class="card"><div class="ch"><div class="ct">Admin Credit Rules</div></div><div class="cb"><table><tbody>
+      <tr><td style="font-weight:600">Auto-refund failed generations</td><td style="text-align:right"><label class="tog"><input type="checkbox" checked><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+      <tr><td style="font-weight:600">Require reason for manual adjustment</td><td style="text-align:right"><label class="tog"><input type="checkbox" checked><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+      <tr><td style="font-weight:600">Expiry on promotional credits</td><td style="text-align:right"><label class="tog"><input type="checkbox" checked><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+      <tr><td style="font-weight:600">Warn when balance drops below 10%</td><td style="text-align:right"><label class="tog"><input type="checkbox" checked><div class="tog-tr"></div><div class="tog-th"></div></label></td></tr>
+    </tbody></table></div></div>
+  </div>
+  <div class="card"><div class="ch"><div><div class="ct">Credit Ledger</div><div class="cs">Every purchase, spend, grant, refund, or deduction is recorded here.</div></div><select class="inp" style="width:150px"><option>All activity</option><option>Purchases</option><option>Admin grants</option><option>Refunds</option><option>Generation spend</option></select></div><div class="tw"><table><thead><tr><th>User</th><th>Type</th><th>Credits</th><th>Value</th><th>Studio / Reason</th><th>Date</th><th>Admin</th></tr></thead><tbody>
+    <tr><td>Amara Diallo</td><td><span class="badge bb">Purchase</span></td><td><span class="cpill"><i class="ti ti-coins"></i>15,000</span></td><td>£39.00</td><td>Creator plan renewal</td><td>Today, 10:42</td><td>—</td></tr>
+    <tr><td>Zara Mensah</td><td><span class="badge bp">Admin grant</span></td><td><span class="cpill"><i class="ti ti-coins"></i>2,000</span></td><td>£0.00</td><td>Beta tester appreciation</td><td>Today, 09:15</td><td>Daniel E.</td></tr>
+    <tr><td>john.doe</td><td><span class="badge br">Refund</span></td><td><span class="cpill re"><i class="ti ti-coins"></i>450</span></td><td>£1.80</td><td>Veo timeout</td><td>Yesterday, 17:20</td><td>System</td></tr>
+  </tbody></table></div></div>
+</div>
+
+<!-- ═══════════════════ ANALYTICS ═══════════════════ -->
+<div class="pg" id="pg-analytics">
+  <div class="ph"><h1>Analytics & Intelligence</h1><p>Track studios, plans, conversion, and geographic market signals without using nationality as a required profile field.</p><div class="ph-acts"><button class="btn btn-s"><i class="ti ti-download"></i>Export Market Report</button><select class="inp" style="width:145px"><option>Last 30 days</option><option>Last 7 days</option><option>This quarter</option></select></div></div>
+
+  <div class="sg" style="grid-template-columns:repeat(5,1fr)">
+    <div class="sc"><div class="sc-top"><span class="slbl">Top Studio</span><div class="sico pu"><i class="ti ti-video"></i></div></div><div class="sv">Video</div><div class="sch nt">38% of generations</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Top Tool</span><div class="sico bl"><i class="ti ti-sparkles"></i></div></div><div class="sv">Dai Motion</div><div class="sch nt">1,240 uses this week</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Best Conversion</span><div class="sico gr"><i class="ti ti-arrow-up-right"></i></div></div><div class="sv">BrandVault</div><div class="sch nt">18% trial to paid</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Top Market</span><div class="sico am"><i class="ti ti-world"></i></div></div><div class="sv">United Kingdom</div><div class="sch nt">32% of active users</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Highest Refund Risk</span><div class="sico re"><i class="ti ti-alert-triangle"></i></div></div><div class="sv">Veo 3.1</div><div class="sch nt">Review provider routing</div></div>
+  </div>
+
+  <div class="two-col" style="margin-bottom:13px">
+    <div class="card"><div class="ch"><div><div class="ct">Studio Adoption</div><div class="cs">Usage across all active customers.</div></div></div><div class="cb">
+      <div class="cbw"><div class="cbt"><span class="cbl">Video Studio</span><span class="cbv">38%</span></div><div class="prog"><div class="prog-b" style="width:38%"></div></div></div>
+      <div class="cbw"><div class="cbt"><span class="cbl">Image Studio</span><span class="cbv">29%</span></div><div class="prog"><div class="prog-b bl" style="width:29%"></div></div></div>
+      <div class="cbw"><div class="cbt"><span class="cbl">Avatar Studio</span><span class="cbv">14%</span></div><div class="prog"><div class="prog-b am" style="width:14%"></div></div></div>
+      <div class="cbw"><div class="cbt"><span class="cbl">Brand Studio</span><span class="cbv">10%</span></div><div class="prog"><div class="prog-b gr" style="width:10%"></div></div></div>
+    </div></div>
+    <div class="card"><div class="ch"><div><div class="ct">What to Watch</div><div class="cs">Product decisions based on actual usage.</div></div></div><div class="cb">
+      <div class="alert ai"><i class="ti ti-bulb"></i><div><div class="act">Image-to-Video has the highest repeat use.</div><div class="acd">Consider featuring it more prominently in Video Studio.</div></div></div>
+      <div class="alert aw"><i class="ti ti-alert-triangle"></i><div><div class="act">Sound Studio discovery is low.</div><div class="acd">Only 4% of total use; improve its entry cards and examples.</div></div></div>
+      <div class="alert as"><i class="ti ti-check"></i><div><div class="act">BrandVault improves retention.</div><div class="acd">Users who create a brand profile return more often.</div></div></div>
+    </div></div>
+  </div>
+
+  <div class="two-col">
+    <div class="card"><div class="ch"><div><div class="ct">Market Geography</div><div class="cs">Based on country of residence, billing country, and region.</div></div><select class="inp" style="width:145px"><option>Active users</option><option>Revenue</option><option>Generations</option></select></div><div class="tw"><table><thead><tr><th>Country</th><th>Region</th><th>Active Users</th><th>Paid Conversion</th><th>Top Studio</th></tr></thead><tbody>
+      <tr><td><strong>United Kingdom</strong></td><td>Europe</td><td>206</td><td><span class="badge bg">16.5%</span></td><td>Video Studio</td></tr>
+      <tr><td><strong>Nigeria</strong></td><td>West Africa</td><td>184</td><td><span class="badge bb">11.8%</span></td><td>Image Studio</td></tr>
+      <tr><td><strong>Ghana</strong></td><td>West Africa</td><td>91</td><td><span class="badge bb">12.6%</span></td><td>Brand Studio</td></tr>
+      <tr><td><strong>United States</strong></td><td>North America</td><td>73</td><td><span class="badge bg">18.1%</span></td><td>Video Studio</td></tr>
+      <tr><td><strong>Kenya</strong></td><td>East Africa</td><td>42</td><td><span class="badge ba">8.9%</span></td><td>Avatar Studio</td></tr>
+    </tbody></table></div></div>
+    <div class="card"><div class="ch"><div><div class="ct">Regional Performance</div><div class="cs">Commercial and product signals by broad region.</div></div></div><div class="cb">
+      <div class="cbw"><div class="cbt"><span class="cbl">United Kingdom</span><span class="cbv">£5,900 · 32%</span></div><div class="prog"><div class="prog-b gr" style="width:32%"></div></div></div>
+      <div class="cbw"><div class="cbt"><span class="cbl">West Africa</span><span class="cbv">$5,460 · 27%</span></div><div class="prog"><div class="prog-b" style="width:27%"></div></div></div>
+      <div class="cbw"><div class="cbt"><span class="cbl">North America</span><span class="cbv">$3,840 · 18%</span></div><div class="prog"><div class="prog-b bl" style="width:18%"></div></div></div>
+      <div class="cbw"><div class="cbt"><span class="cbl">Europe (ex-UK)</span><span class="cbv">$2,200 · 12%</span></div><div class="prog"><div class="prog-b am" style="width:12%"></div></div></div>
+      <div class="cbw"><div class="cbt"><span class="cbl">Other regions</span><span class="cbv">$1,250 · 11%</span></div><div class="prog"><div class="prog-b" style="width:11%"></div></div></div>
+      <div class="alert ai" style="margin-top:13px"><i class="ti ti-info-circle"></i><div><div class="act">Use country data for market insight, billing, time zones, and campaign relevance.</div><div class="acd">Do not require nationality or create country-specific admin roles at launch.</div></div></div>
+    </div></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════ SYSTEM ORCHESTRATOR ═══════════════════ -->
+<div class="pg" id="pg-orchestrator">
+  <div class="ph"><h1>System Orchestrator</h1><p>Define how DAI Studio selects models, quality tiers, prompts, fallbacks, brand context, and safety rules.</p><div class="ph-acts"><button class="btn btn-p" onclick="showToast('Orchestrator rules saved as v2.4','ok')"><i class="ti ti-device-floppy"></i>Save New Version</button><button class="btn btn-s" onclick="showToast('Test route started','')"><i class="ti ti-test-pipe"></i>Run Test Route</button><button class="btn btn-s" onclick="showToast('Rollback ready: v2.3','')"><i class="ti ti-history"></i>Rollback</button></div></div>
+  <div class="card" style="margin-bottom:14px"><div class="ch"><div><div class="ct">Rule Versioning</div><div class="cs">Every routing change is traceable and reversible.</div></div><span class="badge bg">Current: v2.4</span></div><div class="cb"><div class="three-col"><div class="rule-card"><div class="rule-title">v2.4 — Current</div><div class="rule-desc">Updated quality tiers, cost limits, and Dai Motion fallback route.</div><span class="badge bg">Live</span></div><div class="rule-card"><div class="rule-title">v2.3 — Previous</div><div class="rule-desc">Original public beta routing rules and prompt enrichment sequence.</div><button class="btn btn-s btn-xs">Compare</button></div><div class="rule-card"><div class="rule-title">Change protection</div><div class="rule-desc">Require reason, editor identity, approval note, and rollback path.</div><span class="pill-live">Enabled</span></div></div></div></div>
+  <div class="sg" style="grid-template-columns:repeat(4,1fr)"><div class="sc"><div class="sc-top"><span class="slbl">Active Routes</span><div class="sico pu"><i class="ti ti-route"></i></div></div><div class="sv">34</div><div class="sch nt">Across six studios</div></div><div class="sc"><div class="sc-top"><span class="slbl">Fallback Success</span><div class="sico gr"><i class="ti ti-refresh"></i></div></div><div class="sv">98.7%</div><div class="sch up">+0.4% this week</div></div><div class="sc"><div class="sc-top"><span class="slbl">Cost Guardrails</span><div class="sico am"><i class="ti ti-shield-dollar"></i></div></div><div class="sv">12</div><div class="sch nt">Rules enabled</div></div><div class="sc"><div class="sc-top"><span class="slbl">BrandVault Injection</span><div class="sico bl"><i class="ti ti-sparkles"></i></div></div><div class="sv">Active</div><div class="sch nt">For opted-in brands</div></div></div>
+  <div class="two-col"><div class="card"><div class="ch"><div><div class="ct">Video Routing</div><div class="cs">Dai Motion 1.0 and Dai Cinematic 1.0</div></div><span class="badge bg">Live</span></div><div class="cb"><div class="switch-line"><div><strong>Dai Motion 1.0</strong><div class="kpi-note">Text-to-video · African Preset locked on</div></div><span class="badge bp">WaveSpeed primary</span></div><div class="switch-line"><div><strong>Dai Cinematic 1.0</strong><div class="kpi-note">Image-to-video · African Preset locked on</div></div><span class="badge bp">WaveSpeed primary</span></div><div class="switch-line"><div><strong>Fallback route</strong><div class="kpi-note">Auto retry when provider failure exceeds threshold</div></div><span class="badge bb">Kie.ai → fal.ai</span></div><div class="switch-line"><div><strong>Quality tiers</strong><div class="kpi-note">Customer-facing naming stays simple</div></div><span class="badge ba">Lite / Fast / Pro HD</span></div></div></div>
+  <div class="card"><div class="ch"><div><div class="ct">Image Routing</div><div class="cs">Dai Pro 1.0 and Dai Ultra 1.0</div></div><span class="badge bg">Live</span></div><div class="cb"><div class="switch-line"><div><strong>Dai Pro 1.0</strong><div class="kpi-note">Text-to-image · optional African Visual Intelligence</div></div><span class="badge bb">fal.ai primary</span></div><div class="switch-line"><div><strong>Dai Ultra 1.0</strong><div class="kpi-note">Image-to-image · optional African Visual Intelligence</div></div><span class="badge bb">fal.ai primary</span></div><div class="switch-line"><div><strong>BrandVault injection</strong><div class="kpi-note">Use saved brand colours, fonts, tone, and style</div></div><span class="badge bg">On</span></div><div class="switch-line"><div><strong>Maximum cost rule</strong><div class="kpi-note">Route down or block if margin protection fails</div></div><span class="badge br">£0.XX / output</span></div></div></div></div>
+  <div class="card" style="margin-top:14px"><div class="ch"><div class="ct">Quality Tier Rules</div><span class="badge bp">Editable</span></div><div class="tw"><table><thead><tr><th>Tier</th><th>Output</th><th>Typical Resolution</th><th>Route Priority</th><th>Eligible Plans</th><th>Watermark</th><th>Action</th></tr></thead><tbody><tr><td><strong>Lite</strong></td><td>Quick drafts</td><td>480p / 540p</td><td>Low cost / fast route</td><td>Free, Starter</td><td>Yes on Free</td><td><button class="btn btn-s btn-xs">Edit</button></td></tr><tr><td><strong>Fast</strong></td><td>Everyday creation</td><td>720p</td><td>Balanced speed</td><td>Starter, Studio Plus</td><td>Optional</td><td><button class="btn btn-s btn-xs">Edit</button></td></tr><tr><td><strong>Pro HD</strong></td><td>Premium delivery</td><td>1080p</td><td>Highest quality route</td><td>Pro Creator, Team</td><td>No</td><td><button class="btn btn-s btn-xs">Edit</button></td></tr></tbody></table></div></div>
+</div>
+
+<!-- ═══════════════════ BRANDVAULT ═══════════════════ -->
+<div class="pg" id="pg-brandvault"><div class="ph"><h1>BrandVault Administration</h1><p>Manage the brand memory system that applies approved identity settings across user generations.</p><div class="ph-acts"><button class="btn btn-p"><i class="ti ti-plus"></i>Create Brand Template</button><button class="btn btn-s"><i class="ti ti-download"></i>Export Brand Data</button></div></div><div class="sg" style="grid-template-columns:repeat(4,1fr)"><div class="sc"><div class="sc-top"><span class="slbl">Active BrandVaults</span><div class="sico pu"><i class="ti ti-vault"></i></div></div><div class="sv">4,842</div><div class="sch up">+14% this month</div></div><div class="sc"><div class="sc-top"><span class="slbl">Brand-Linked Outputs</span><div class="sico bl"><i class="ti ti-brush"></i></div></div><div class="sv">18,490</div><div class="sch nt">This month</div></div><div class="sc"><div class="sc-top"><span class="slbl">Shared Workspaces</span><div class="sico gr"><i class="ti ti-users-group"></i></div></div><div class="sv">128</div><div class="sch nt">Team feature</div></div><div class="sc"><div class="sc-top"><span class="slbl">Reports Pending</span><div class="sico re"><i class="ti ti-flag"></i></div></div><div class="sv">3</div><div class="sch nt">Trademark / impersonation</div></div></div><div class="two-col"><div class="card"><div class="ch"><div class="ct">BrandVault Controls</div></div><div class="cb"><div class="switch-line"><span>Enable brand colours and font memory</span><label class="tog"><input type="checkbox" checked><div class="tog-tr"></div><div class="tog-th"></div></label></div><div class="switch-line"><span>Allow shared brand workspaces</span><label class="tog"><input type="checkbox" checked><div class="tog-tr"></div><div class="tog-th"></div></label></div><div class="switch-line"><span>Require consent for team asset sharing</span><label class="tog"><input type="checkbox" checked><div class="tog-tr"></div><div class="tog-th"></div></label></div><div class="switch-line"><span>Allow commercial use label on eligible plans</span><label class="tog"><input type="checkbox" checked><div class="tog-tr"></div><div class="tog-th"></div></label></div></div></div><div class="card"><div class="ch"><div class="ct">BrandVault Recovery Queue</div><span class="badge ba">5 requests</span></div><div class="cb"><div class="act-item"><div class="act-dot am"></div><div class="act-txt"><strong>AfroPulse Media</strong> — restore deleted logo pack</div><div class="act-time">8m</div></div><div class="act-item"><div class="act-dot re"></div><div class="act-txt"><strong>NovaCraft</strong> — brand impersonation report</div><div class="act-time">21m</div></div><div class="act-item"><div class="act-dot"></div><div class="act-txt"><strong>LeadShift</strong> — request additional team member</div><div class="act-time">1h</div></div></div></div></div></div>
+
+<!-- ═══════════════════ WEBSITE CONTENT ═══════════════════ -->
+<div class="pg" id="pg-website"><div class="ph"><h1>Website & Public Pages</h1><p>Control the public DAI Studio website, page copy, SEO, launch banners, and visible studio content.</p><div class="ph-acts"><button class="btn btn-p"><i class="ti ti-plus"></i>New Page Block</button><button class="btn btn-s"><i class="ti ti-eye"></i>Preview Website</button></div></div><div class="tabs"><div class="tab active">Pages</div><div class="tab">Hero & Top Bar</div><div class="tab">SEO & Social</div><div class="tab">Legal</div></div><div class="card"><div class="ch"><div class="ct">Public Page Content</div><button class="btn btn-s btn-sm">Schedule Changes</button></div><div class="tw"><table><thead><tr><th>Page</th><th>Primary Content</th><th>Status</th><th>Last Edited</th><th>Owner</th><th>Actions</th></tr></thead><tbody><tr><td><strong>Home</strong></td><td>Hero, studio showcase, creator story, waitlist CTA</td><td><span class="badge bg">Published</span></td><td>Today, 10:42</td><td>Content Admin</td><td><button class="btn btn-s btn-xs" onclick="openMod('mod-content')">Edit</button></td></tr><tr><td><strong>Pricing</strong></td><td>Free, Starter, Studio Plus, Pro Creator, Team</td><td><span class="badge bg">Published</span></td><td>Yesterday</td><td>Content Admin</td><td><button class="btn btn-s btn-xs">Edit</button></td></tr><tr><td><strong>Studios</strong></td><td>Image, Video, Sound, Voice, Avatar, Brand</td><td><span class="badge bg">Published</span></td><td>2 days ago</td><td>Studio Ops</td><td><button class="btn btn-s btn-xs">Edit</button></td></tr><tr><td><strong>Enterprise</strong></td><td>Coming soon landing page and interest form</td><td><span class="badge ba">Scheduled</span></td><td>Draft</td><td>Content Admin</td><td><button class="btn btn-s btn-xs">Edit</button></td></tr><tr><td><strong>Help Centre</strong></td><td>Guides, model help, policies, release notes</td><td><span class="badge bg">Published</span></td><td>3 days ago</td><td>Help Admin</td><td><button class="btn btn-s btn-xs">Edit</button></td></tr></tbody></table></div></div></div>
+
+<!-- ═══════════════════ DASHBOARD CONTENT ═══════════════════ -->
+<div class="pg" id="pg-dashboardcontent"><div class="ph"><h1>User Dashboard Content</h1><p>Manage the top promo bar, home dashboard cards, prompts, banners, onboarding, and upgrade messages.</p><div class="ph-acts"><button class="btn btn-p"><i class="ti ti-plus"></i>Create Dashboard Block</button><button class="btn btn-s"><i class="ti ti-eye"></i>Preview as User</button></div></div><div class="sg" style="grid-template-columns:repeat(4,1fr)"><div class="sc"><div class="sc-top"><span class="slbl">Active Blocks</span><div class="sico pu"><i class="ti ti-layout-grid"></i></div></div><div class="sv">16</div><div class="sch nt">Live today</div></div><div class="sc"><div class="sc-top"><span class="slbl">Scheduled</span><div class="sico bl"><i class="ti ti-calendar-event"></i></div></div><div class="sv">5</div><div class="sch nt">Next 30 days</div></div><div class="sc"><div class="sc-top"><span class="slbl">Top Promo CTR</span><div class="sico gr"><i class="ti ti-click"></i></div></div><div class="sv">8.6%</div><div class="sch up">Dai Motion promo</div></div><div class="sc"><div class="sc-top"><span class="slbl">Onboarding Completion</span><div class="sico am"><i class="ti ti-rocket"></i></div></div><div class="sv">64%</div><div class="sch nt">First-session flow</div></div></div><div class="card"><div class="ch"><div class="ct">Live Dashboard Content</div><span class="badge bg">Publish controls</span></div><div class="tw"><table><thead><tr><th>Placement</th><th>Content</th><th>Audience</th><th>Schedule</th><th>Status</th><th>Action</th></tr></thead><tbody><tr><td>Top promo bar</td><td><strong>“Create more with Dai Motion 1.0 — now in Pro HD.”</strong></td><td>Starter+</td><td>1–15 Aug</td><td><span class="badge bg">Live</span></td><td><button class="btn btn-s btn-xs">Edit</button></td></tr><tr><td>Hero dashboard banner</td><td><strong>“Your ideas deserve to be seen.”</strong></td><td>All users</td><td>Always on</td><td><span class="badge bg">Live</span></td><td><button class="btn btn-s btn-xs">Edit</button></td></tr><tr><td>Suggested prompt card</td><td>“Create a cinematic Lagos story in golden-hour light.”</td><td>Video users</td><td>Rotating</td><td><span class="badge bp">Active</span></td><td><button class="btn btn-s btn-xs">Edit</button></td></tr><tr><td>Upgrade card</td><td>“Unlock Pro HD and faster generation.”</td><td>Free + Starter</td><td>Always on</td><td><span class="badge bg">Live</span></td><td><button class="btn btn-s btn-xs">Edit</button></td></tr><tr><td>Maintenance notice</td><td>“Voice Studio maintenance: 02:00–03:00 UTC.”</td><td>Affected users</td><td>Draft</td><td><span class="badge bgy">Hidden</span></td><td><button class="btn btn-s btn-xs">Edit</button></td></tr></tbody></table></div></div></div>
+
+<!-- ═══════════════════ CAMPAIGNS ═══════════════════ -->
+<div class="pg" id="pg-campaigns"><div class="ph"><h1>Promotions & Campaigns</h1><p>Build, target, schedule, and measure platform-wide messages without changing code.</p><div class="ph-acts"><button class="btn btn-p"><i class="ti ti-plus"></i>New Campaign</button></div></div><div class="feature-grid"><div class="quick-card"><div class="quick-icon"><i class="ti ti-speakerphone"></i></div><strong>Launch Campaign</strong><div class="kpi-note">Third-week August launch sequence, waitlist conversion, studio education.</div><div style="margin-top:10px"><span class="badge bg">Active</span></div></div><div class="quick-card"><div class="quick-icon"><i class="ti ti-sparkles"></i></div><strong>Featured Model</strong><div class="kpi-note">Promote Dai Motion, Dai Cinematic, Dai Pro, or Dai Ultra by plan and audience.</div><div style="margin-top:10px"><span class="badge ba">Scheduled</span></div></div><div class="quick-card"><div class="quick-icon"><i class="ti ti-gift"></i></div><strong>Credit Offer</strong><div class="kpi-note">Bonus credits, beta access, referral rewards, and expiry controls.</div><div style="margin-top:10px"><span class="badge bp">Draft</span></div></div></div></div>
+
+<!-- ═══════════════════ HELP CENTRE ═══════════════════ -->
+<div class="pg" id="pg-helpcentre"><div class="ph"><h1>Help Centre & Learning</h1><p>Manage in-product education, troubleshooting, release notes, prompts, and model guidance.</p><div class="ph-acts"><button class="btn btn-p"><i class="ti ti-plus"></i>New Help Article</button><button class="btn btn-s"><i class="ti ti-book"></i>Manage Categories</button></div></div><div class="two-col"><div class="card"><div class="ch"><div class="ct">Help Centre Categories</div></div><div class="cb"><div class="switch-line"><div><strong>Getting Started</strong><div class="kpi-note">Account setup, credits, projects, first generation</div></div><span class="badge bg">12 articles</span></div><div class="switch-line"><div><strong>Image & Video Guides</strong><div class="kpi-note">Dai Pro, Dai Ultra, Dai Motion, Dai Cinematic</div></div><span class="badge bg">18 articles</span></div><div class="switch-line"><div><strong>BrandVault & Brand Studio</strong><div class="kpi-note">Brand profiles, identity consistency, shared workspaces</div></div><span class="badge bg">9 articles</span></div><div class="switch-line"><div><strong>Authentic Voices & Avatar</strong><div class="kpi-note">Consent, voice cloning, scripts, avatar creation</div></div><span class="badge bg">14 articles</span></div></div></div><div class="card"><div class="ch"><div class="ct">Articles Needing Review</div><span class="badge ba">4</span></div><div class="cb"><div class="act-item"><div class="act-dot am"></div><div class="act-txt"><strong>Dai Motion: Lite vs Fast vs Pro HD</strong><br><span class="kpi-note">Update for final launch pricing.</span></div></div><div class="act-item"><div class="act-dot am"></div><div class="act-txt"><strong>How African Preset works</strong><br><span class="kpi-note">Clarify that it is tied to Dai Motion and Dai Cinematic.</span></div></div><div class="act-item"><div class="act-dot"></div><div class="act-txt"><strong>BrandVault guide</strong><br><span class="kpi-note">Add new shared-workspace screenshots.</span></div></div></div></div></div></div>
+
+<!-- ═══════════════════ TEAMS ═══════════════════ -->
+<div class="pg" id="pg-teams"><div class="ph"><h1>Teams</h1><p>Team workspaces and enterprise capabilities are being prepared for phased release.</p></div><div class="card"><div class="cb" style="text-align:center;padding:70px 20px"><i class="ti ti-users-group" style="font-size:42px;color:var(--p5);display:block;margin-bottom:12px"></i><h2 style="font-size:18px;margin-bottom:8px">Team Workspaces — Coming Soon</h2><p style="color:var(--g500);max-width:520px;margin:0 auto 16px">Team will support shared projects, shared BrandVault, central billing, member roles, and organisation-level credits. Enterprise will follow with custom commercial terms and higher-volume controls.</p><span class="badge ba">Invite-only beta planned</span></div></div></div>
+
+<!-- ═══════════════════ TEAM ACCESS ═══════════════════ -->
+<div class="pg" id="pg-roles"><div class="ph"><h1>Team Access</h1><p>Give every staff member only the access they need to do their work.</p><div class="ph-acts"><button class="btn btn-p"><i class="ti ti-user-plus"></i>Add Team Member</button></div></div><div class="card"><div class="ch"><div class="ct">Admin Roles & Permissions</div></div><div class="tw"><table><thead><tr><th>Team Member</th><th>Role</th><th>Can Access</th><th>Last Active</th><th>Status</th><th>Actions</th></tr></thead><tbody><tr><td><div class="ucel"><div class="uav">DE</div><div><div class="ucn">Daniel Ezimadu</div><div class="uce">Super admin</div></div></div></td><td><span class="badge bp">Super Admin</span></td><td>All settings, billing, models, users, moderation</td><td>Now</td><td><span class="badge bg">Active</span></td><td><button class="btn btn-s btn-xs">Edit</button></td></tr><tr><td><div class="ucel"><div class="uav gr">OP</div><div><div class="ucn">Operations Lead</div><div class="uce">Platform operations</div></div></div></td><td><span class="badge bb">Operations</span></td><td>Studios, models, queues, provider health</td><td>28 min ago</td><td><span class="badge bg">Active</span></td><td><button class="btn btn-s btn-xs">Edit</button></td></tr><tr><td><div class="ucel"><div class="uav am">CS</div><div><div class="ucn">Customer Support</div><div class="uce">User support</div></div></div></td><td><span class="badge ba">Support</span></td><td>Users, refunds, tickets, limited account actions</td><td>2 hrs ago</td><td><span class="badge bg">Active</span></td><td><button class="btn btn-s btn-xs">Edit</button></td></tr></tbody></table></div></div></div>
+
+</div><!-- /cnt -->
+</div><!-- /main -->
+
+<!-- ADD MODEL MODAL -->
+<div class="mo" id="mod-addmodel">
+  <div class="mod" style="width:620px">
+    <div class="mod-h"><div class="mod-t">Add / Configure Model</div><button class="mod-x" onclick="closeMod('mod-addmodel')"><i class="ti ti-x"></i></button></div>
+    <div class="mod-b">
+      <div class="ir"><div class="ig"><label class="il">Display Name</label><input class="inp" placeholder="e.g. Kling V3.0"/></div><div class="ig"><label class="il">Provider Model ID</label><input class="inp" placeholder="e.g. kwaivgi/kling-v3"/></div></div>
+      <div class="ir3"><div class="ig"><label class="il">Provider</label><select class="inp"><option>WaveSpeed</option><option>fal.ai</option><option>Kie.ai</option><option>Additional / Backup Provider</option></select></div><div class="ig"><label class="il">Studio</label><select class="inp"><option>Video</option><option>Image</option><option>Avatar</option><option>Voice</option><option>Sound</option><option>Brand</option></select></div><div class="ig"><label class="il">Function</label><select class="inp"><option>Text to Video</option><option>Image to Video</option><option>Text to Image</option><option>Image to Image</option><option>Motion Control</option><option>Extend Video</option><option>LipSync</option><option>TTS</option><option>Music Gen</option></select></div></div>
+      <div class="ir3"><div class="ig"><label class="il">Credits/Generation</label><input class="inp" type="number" placeholder="280"/></div><div class="ig"><label class="il">Provider Cost ($)</label><input class="inp" type="number" placeholder="0.028" step="0.001"/></div><div class="ig"><label class="il">Avg Gen Time</label><input class="inp" placeholder="38s"/></div></div>
+      <div class="ir"><div class="ig"><label class="il">Max Resolution</label><select class="inp"><option>720p</option><option>1080p</option><option>2K</option><option>4K</option></select></div><div class="ig"><label class="il">Max Duration</label><input class="inp" placeholder="15s / 4 min / etc"/></div></div>
+      <div class="ig"><label class="il">Available to Plans</label><div style="display:flex;gap:12px;margin-top:4px"><label style="display:flex;align-items:center;gap:5px;font-size:12px"><input type="checkbox"/> Free</label><label style="display:flex;align-items:center;gap:5px;font-size:12px"><input type="checkbox" checked/> Starter</label><label style="display:flex;align-items:center;gap:5px;font-size:12px"><input type="checkbox" checked/> Studio Plus</label><label style="display:flex;align-items:center;gap:5px;font-size:12px"><input type="checkbox" checked/> Pro Creator</label><label style="display:flex;align-items:center;gap:5px;font-size:12px"><input type="checkbox"/> Team</label></div></div>
+      <div class="ir"><div class="ig"><label class="il">Status</label><select class="inp"><option>Active</option><option>Beta</option><option>Hidden</option><option>Paused</option><option>Deprecated</option></select></div><div class="ig"><label class="il">Rollout %</label><select class="inp"><option>5%</option><option>25%</option><option>50%</option><option>100%</option></select></div></div>
+      <div class="ig"><label class="il">Quality Variants</label><div class="ir3"><input class="inp" value="Lite — 480p / 540p"/><input class="inp" value="Fast — 720p"/><input class="inp" value="Pro HD — 1080p"/></div></div><div class="ig"><label class="il">DAI Intelligence</label><select class="inp"><option>Standard model route</option><option>African Preset — locked on (Dai Motion / Dai Cinematic)</option><option>African Visual Intelligence — optional (Dai Pro / Dai Ultra)</option></select></div><div class="ig"><label class="il">Fallback Model</label><input class="inp" placeholder="e.g. Wan 2.7 or Kling V3.0"/></div>
+      <div class="ig"><label class="il">Internal Notes</label><textarea class="inp" rows="2" placeholder="Notes for the team..."></textarea></div>
+    </div>
+    <div class="mod-f"><button class="btn btn-s" onclick="closeMod('mod-addmodel')">Cancel</button><button class="btn btn-s" onclick="showToast('Model saved to registry','')"><i class="ti ti-test-pipe"></i>Test First</button><button class="btn btn-p" onclick="showToast('Model added successfully','ok');closeMod('mod-addmodel')"><i class="ti ti-check"></i>Save to Registry</button></div>
+  </div>
+</div>
+
+
+
+<!-- ═══════════════════ FINANCE & CURRENCY ═══════════════════ -->
+<div class="pg" id="pg-finance">
+  <div class="ph">
+    <h1>Finance & Currency</h1>
+    <p>Control admin reporting currency, customer pricing, tax settings, and how DAI Studio tracks costs and margins.</p>
+    <div class="ph-acts">
+      <button class="btn btn-p" onclick="showToast('Finance settings saved','ok')"><i class="ti ti-device-floppy"></i>Save Finance Settings</button>
+    </div>
+  </div>
+
+  <div class="sg" style="grid-template-columns:repeat(4,1fr)">
+    <div class="sc"><div class="sc-top"><span class="slbl">Reporting Currency</span><div class="sico pu"><i class="ti ti-currency-pound"></i></div></div><div class="sv" id="reporting-currency">GBP</div><div class="sch nt">Admin view only</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Revenue This Month</span><div class="sico gr"><i class="ti ti-cash"></i></div></div><div class="sv money" data-gbp="£18,450" data-usd="$23,100">£18,450</div><div class="sch up"><i class="ti ti-trending-up"></i>+12.8% month</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">AI Provider Cost</span><div class="sico re"><i class="ti ti-receipt"></i></div></div><div class="sv money" data-gbp="£5,210" data-usd="$6,520">£5,210</div><div class="sch nt">All providers combined</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Estimated Gross Margin</span><div class="sico am"><i class="ti ti-chart-donut"></i></div></div><div class="sv money" data-gbp="£13,240" data-usd="$16,580">£13,240</div><div class="sch up">71.8% margin</div></div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="ch"><div><div class="ct">Currency Control</div><div class="cs">Switch the admin dashboard between pounds and US dollars.</div></div>
+        <div class="currency-switch"><button class="currency-btn active" data-currency="GBP" onclick="setCurrency('GBP')">£ GBP</button><button class="currency-btn" data-currency="USD" onclick="setCurrency('USD')">$ USD</button></div>
+      </div>
+      <div class="cb">
+        <div class="kv-row"><div><div class="kv-label">Default admin reporting currency</div><div class="kv-help">Changes dashboard figures and internal finance reports only.</div></div><select class="inp" style="width:150px"><option>GBP (£)</option><option>USD ($)</option></select></div>
+        <div class="kv-row"><div><div class="kv-label">United Kingdom customer billing</div><div class="kv-help">Show GBP pricing and apply VAT rules where required.</div></div><span class="badge bg">GBP</span></div>
+        <div class="kv-row"><div><div class="kv-label">International customer billing</div><div class="kv-help">Default USD pricing for global customers outside UK billing rules.</div></div><span class="badge bb">USD</span></div>
+        <div class="kv-row"><div><div class="kv-label">Billing country mapping</div><div class="kv-help">Use billing country and preferred currency for invoices, tax logic, and finance reports.</div></div><span class="badge bp">Backend required</span></div>
+        <div class="kv-row"><div><div class="kv-label">Historical transaction integrity</div><div class="kv-help">Keep original charged currency, exchange-rate snapshot, and provider-cost currency.</div></div><span class="pill-live">Protected</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><div><div class="ct">Tax & Invoice Settings</div><div class="cs">Basic launch controls; detailed tax automation can expand later.</div></div></div>
+      <div class="cb">
+        <div class="kv-row"><div><div class="kv-label">UK VAT collection</div><div class="kv-help">Enable only when your tax position requires it.</div></div><label class="tog"><input type="checkbox"><div class="tog-tr"></div><div class="tog-th"></div></label></div>
+        <div class="kv-row"><div><div class="kv-label">VAT rate</div><div class="kv-help">Default rate applied to eligible UK invoices.</div></div><input class="inp" value="20%" style="width:90px"></div>
+        <div class="kv-row"><div><div class="kv-label">Invoice prefix</div><div class="kv-help">Shown on payment and credit-purchase invoices.</div></div><input class="inp" value="DAI-INV-" style="width:120px"></div>
+        <div class="kv-row"><div><div class="kv-label">Margin protection alert</div><div class="kv-help">Alert Super Admin when a model or plan falls below the margin threshold.</div></div><label class="tog"><input type="checkbox" checked><div class="tog-tr"></div><div class="tog-th"></div></label></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ FEATURE FLAGS ═══════════════════ -->
+<div class="pg" id="pg-flags">
+  <div class="ph"><h1>Releases & Rollouts</h1><p>Control safe releases for staff, selected testers, specific plans, or a percentage of users.</p><div class="ph-acts"><button class="btn btn-p" onclick="showToast('New feature flag created','ok')"><i class="ti ti-plus"></i>Create Feature Flag</button></div></div>
+  <div class="sg" style="grid-template-columns:repeat(4,1fr)">
+    <div class="sc"><div class="sc-top"><span class="slbl">Active Flags</span><div class="sico pu"><i class="ti ti-toggle-right"></i></div></div><div class="sv">18</div><div class="sch nt">Across platform</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Internal Tests</span><div class="sico bl"><i class="ti ti-flask"></i></div></div><div class="sv">6</div><div class="sch nt">Staff only</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Beta Rollouts</span><div class="sico am"><i class="ti ti-rocket"></i></div></div><div class="sv">4</div><div class="sch nt">Controlled exposure</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Paused Features</span><div class="sico re"><i class="ti ti-player-pause"></i></div></div><div class="sv">3</div><div class="sch nt">Not visible to users</div></div>
+  </div>
+  <div class="card"><div class="ch"><div class="ct">Controlled Releases</div><button class="btn btn-s btn-sm">Export</button></div><div class="tw"><table>
+    <thead><tr><th>Feature</th><th>Area</th><th>Audience</th><th>Rollout</th><th>Owner</th><th>Status</th><th>Last Updated</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr><td><strong>BrandVault v1</strong></td><td>Brand Studio</td><td>Studio Plus + Pro Creator</td><td><span class="badge bb">50%</span></td><td>Product Admin</td><td><span class="badge bg">Live</span></td><td>Today, 09:30</td><td><button class="btn btn-s btn-xs">Configure</button></td></tr>
+      <tr><td><strong>Dai Motion 1.0 Pro HD</strong></td><td>Video Studio</td><td>Pro Creator + Team</td><td><span class="badge ba">25%</span></td><td>Studio Ops</td><td><span class="badge ba">Beta</span></td><td>Yesterday</td><td><button class="btn btn-s btn-xs">Configure</button></td></tr>
+      <tr><td><strong>Voice Clone Consent Flow</strong></td><td>Authentic Voices</td><td>All users</td><td><span class="badge bg">100%</span></td><td>Trust Admin</td><td><span class="badge bg">Live</span></td><td>18 Jun</td><td><button class="btn btn-s btn-xs">Configure</button></td></tr>
+      <tr><td><strong>Teams Workspace</strong></td><td>Teams</td><td>Internal testers</td><td><span class="badge bp">Staff</span></td><td>Product Admin</td><td><span class="badge ba">Testing</span></td><td>17 Jun</td><td><button class="btn btn-s btn-xs">Configure</button></td></tr>
+    </tbody>
+  </table></div></div>
+</div>
+
+<!-- ═══════════════════ NOTIFICATIONS CENTRE ═══════════════════ -->
+<div class="pg" id="pg-communications">
+  <div class="ph"><h1>Communications Centre</h1><p>Create in-app notices, dashboard alerts, and targeted communication without touching code.</p><div class="ph-acts"><button class="btn btn-p" onclick="showToast('Notification draft created','ok')"><i class="ti ti-plus"></i>Create Notification</button></div></div>
+  <div class="two-col">
+    <div class="card"><div class="ch"><div class="ct">Create a Notification</div></div><div class="cb">
+      <div class="ig"><label class="il">Title</label><input class="inp" value="Dai Motion Pro HD is now in Beta"/></div>
+      <div class="ig"><label class="il">Message</label><textarea class="inp" rows="4">Experience cleaner 1080p video output with enhanced cinematic direction.</textarea></div>
+      <div class="ir"><div class="ig"><label class="il">Audience</label><select class="inp"><option>Pro Creator + Team</option><option>All users</option><option>Free only</option><option>Starter only</option><option>Selected users</option></select></div><div class="ig"><label class="il">Channel</label><select class="inp"><option>In-app notification</option><option>Dashboard banner</option><option>Top promo bar</option><option>Email campaign</option></select></div></div>
+      <div class="ir"><div class="ig"><label class="il">Schedule</label><input class="inp" value="Publish now"/></div><div class="ig"><label class="il">CTA</label><input class="inp" value="Try Dai Motion"/></div></div>
+      <button class="btn btn-p" onclick="showToast('Notification scheduled','ok')"><i class="ti ti-send"></i>Publish / Schedule</button>
+    </div></div>
+    <div class="card"><div class="ch"><div class="ct">Live & Scheduled Communications</div><span class="badge bg">8 active</span></div><div class="cb">
+      <div class="rule-card" style="margin-bottom:10px"><div class="rule-title">Welcome to DAI Studio Beta</div><div class="rule-desc">Dashboard banner · All users · Live until 30 July.</div><span class="badge bg">Live</span></div>
+      <div class="rule-card" style="margin-bottom:10px"><div class="rule-title">Pro HD Video Beta</div><div class="rule-desc">Top promo bar · Pro Creator + Team · Scheduled for 1 August.</div><span class="badge ba">Scheduled</span></div>
+      <div class="rule-card"><div class="rule-title">Planned maintenance: Voice Studio</div><div class="rule-desc">In-app alert · All users · Draft only.</div><span class="badge bgy">Draft</span></div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ CONSENT & DATA CONTROLS ═══════════════════ -->
+<div class="pg" id="pg-consent">
+  <div class="ph"><h1>Consent & Data</h1><p>Manage consent, retention, deletion, and export controls for voice, avatar, BrandVault, and user account data.</p></div>
+  <div class="sg" style="grid-template-columns:repeat(4,1fr)">
+    <div class="sc"><div class="sc-top"><span class="slbl">Voice Clone Consents</span><div class="sico pu"><i class="ti ti-microphone"></i></div></div><div class="sv">1,284</div><div class="sch nt">Verified records</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Avatar / Likeness Consents</span><div class="sico bl"><i class="ti ti-user-check"></i></div></div><div class="sv">812</div><div class="sch nt">Verified records</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Data Export Requests</span><div class="sico am"><i class="ti ti-file-export"></i></div></div><div class="sv">3</div><div class="sch nt">Awaiting completion</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Deletion Requests</span><div class="sico re"><i class="ti ti-trash"></i></div></div><div class="sv">2</div><div class="sch nt">Awaiting review</div></div>
+  </div>
+  <div class="two-col">
+    <div class="card"><div class="ch"><div class="ct">Consent Requirements</div></div><div class="cb">
+      <div class="kv-row"><div><div class="kv-label">Voice clone consent</div><div class="kv-help">Require explicit confirmation and recorded consent before clone generation.</div></div><label class="tog"><input type="checkbox" checked><div class="tog-tr"></div><div class="tog-th"></div></label></div>
+      <div class="kv-row"><div><div class="kv-label">Avatar likeness consent</div><div class="kv-help">Require proof that the user has rights to use a face or likeness.</div></div><label class="tog"><input type="checkbox" checked><div class="tog-tr"></div><div class="tog-th"></div></label></div>
+      <div class="kv-row"><div><div class="kv-label">Minor protection layer</div><div class="kv-help">Escalate user uploads involving minors for strict safety checks.</div></div><label class="tog"><input type="checkbox" checked><div class="tog-tr"></div><div class="tog-th"></div></label></div>
+      <div class="kv-row"><div><div class="kv-label">Consent withdrawal</div><div class="kv-help">Allow approved withdrawal requests to stop future reuse.</div></div><label class="tog"><input type="checkbox" checked><div class="tog-tr"></div><div class="tog-th"></div></label></div>
+    </div></div>
+    <div class="card"><div class="ch"><div class="ct">Retention & Privacy</div></div><div class="cb">
+      <div class="kv-row"><div><div class="kv-label">User project retention</div><div class="kv-help">Default retention for generated files and project assets.</div></div><select class="inp" style="width:120px"><option>365 days</option><option>180 days</option><option>90 days</option></select></div>
+      <div class="kv-row"><div><div class="kv-label">Failed upload retention</div><div class="kv-help">Automatically purge unused or failed source files.</div></div><select class="inp" style="width:120px"><option>30 days</option><option>14 days</option><option>7 days</option></select></div>
+      <div class="kv-row"><div><div class="kv-label">Data export SLA</div><div class="kv-help">Internal service target for completed account data exports.</div></div><select class="inp" style="width:120px"><option>14 days</option><option>30 days</option></select></div>
+      <div class="kv-row"><div><div class="kv-label">Account deletion review</div><div class="kv-help">Require staff approval before irreversible deletion.</div></div><label class="tog"><input type="checkbox" checked><div class="tog-tr"></div><div class="tog-th"></div></label></div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ RISK & ABUSE RULES ═══════════════════ -->
+<div class="pg" id="pg-risk">
+  <div class="ph"><h1>Protection Rules</h1><p>Monitor unusual activity, protect free credits, reduce fraud, and route high-risk accounts for review.</p><div class="ph-acts"><button class="btn btn-p" onclick="showToast('Risk rule added','ok')"><i class="ti ti-plus"></i>Add Risk Rule</button></div></div>
+  <div class="sg" style="grid-template-columns:repeat(4,1fr)">
+    <div class="sc"><div class="sc-top"><span class="slbl">High-Risk Accounts</span><div class="sico re"><i class="ti ti-alert-triangle"></i></div></div><div class="sv">12</div><div class="sch nt">Need review</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Blocked Attempts</span><div class="sico am"><i class="ti ti-shield-x"></i></div></div><div class="sv">187</div><div class="sch nt">Last 24 hours</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Refund Anomalies</span><div class="sico bl"><i class="ti ti-refresh-alert"></i></div></div><div class="sv">4</div><div class="sch nt">This week</div></div>
+    <div class="sc"><div class="sc-top"><span class="slbl">Rules Active</span><div class="sico pu"><i class="ti ti-shield-check"></i></div></div><div class="sv">16</div><div class="sch nt">Automated checks</div></div>
+  </div>
+  <div class="card"><div class="ch"><div class="ct">Active Protection Rules</div></div><div class="tw"><table>
+    <thead><tr><th>Rule</th><th>Trigger</th><th>Action</th><th>Scope</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Credit spike detection</strong></td><td>Over 10,000 credits in 15 minutes</td><td>Pause generation + flag account</td><td>All plans</td><td><span class="badge bg">Active</span></td><td><button class="btn btn-s btn-xs">Edit</button></td></tr>
+      <tr><td><strong>Repeated refund requests</strong></td><td>3 or more claims in 7 days</td><td>Manual review</td><td>All plans</td><td><span class="badge bg">Active</span></td><td><button class="btn btn-s btn-xs">Edit</button></td></tr>
+      <tr><td><strong>Free-credit abuse</strong></td><td>Multiple accounts from same device / pattern</td><td>Block promotional grants</td><td>Free plan</td><td><span class="badge bg">Active</span></td><td><button class="btn btn-s btn-xs">Edit</button></td></tr>
+      <tr><td><strong>Banned prompt repetition</strong></td><td>Repeated blocked prompt attempts</td><td>Warn then suspend</td><td>All plans</td><td><span class="badge bg">Active</span></td><td><button class="btn btn-s btn-xs">Edit</button></td></tr>
+    </tbody>
+  </table></div></div>
+</div>
+
+
+<!-- CREDIT GRANT MODAL -->
+<div class="mo" id="mod-grant">
+  <div class="mod">
+    <div class="mod-h"><div class="mod-t">Credit Grant / Refund / Adjustment</div><button class="mod-x" onclick="closeMod('mod-grant')"><i class="ti ti-x"></i></button></div>
+    <div class="mod-b">
+      <div class="alert ai"><i class="ti ti-info-circle"></i><div><div class="act-c">Every action is permanently audit logged</div><div class="acd">Admin name, timestamp, before/after values, and reason are all recorded automatically.</div></div></div>
+      <div class="ig"><label class="il">User</label><input class="inp" placeholder="Search user name or email..."/></div>
+      <div class="ir">
+        <div class="ig"><label class="il">Action Type</label><select class="inp">
+          <option>Failed Generation Refund</option>
+          <option>Beta / Tester Credits</option>
+          <option>Pro Creatormotional Grant</option>
+          <option>CS Resolution Grant</option>
+          <option>Investor / Partner Grant</option>
+          <option>Ambassador Grant</option>
+          <option>Deduct Credits</option>
+          <option>Freeze Credits</option>
+          <option>Set Credit Expiry</option>
+        </select></div>
+        <div class="ig"><label class="il">Credit Amount</label><input class="inp" type="number" placeholder="e.g. 5000"/></div>
+      </div>
+      <div class="ir">
+        <div class="ig"><label class="il">Reference / Ticket #</label><input class="inp" placeholder="e.g. #JB-8812 or #TICKET-4820"/></div>
+        <div class="ig"><label class="il">Credit Expiry (optional)</label><input class="inp" type="date"/></div>
+      </div>
+      <div class="ig"><label class="il">Reason (required for audit trail)</label><textarea class="inp" rows="2" placeholder="Describe why this credit action is being taken. This is permanently logged."></textarea></div>
+      <div class="ig"><label class="il">Notify User?</label><div style="display:flex;gap:12px;margin-top:4px"><label style="display:flex;align-items:center;gap:5px;font-size:11.5px"><input type="radio" name="notify" checked/> Yes — send email notification</label><label style="display:flex;align-items:center;gap:5px;font-size:11.5px"><input type="radio" name="notify"/> No — silent adjustment</label></div></div>
+    </div>
+    <div class="mod-f"><button class="btn btn-s" onclick="closeMod('mod-grant')">Cancel</button><button class="btn btn-p" onclick="showToast('Credit adjustment applied and logged','ok');closeMod('mod-grant')"><i class="ti ti-check"></i>Apply &amp; Log</button></div>
+  </div>
+</div>
+
+<!-- CONTENT EDITOR MODAL -->
+<div class="mo" id="mod-content"><div class="mod"><div class="mod-h"><div class="mod-t">Edit Tool Card</div><button class="mod-x" onclick="closeMod('mod-content')"><i class="ti ti-x"></i></button></div><div class="mod-b"><div class="ig"><label class="il">Customer Tool Name</label><input class="inp" value="DaiMotion"/></div><div class="ig"><label class="il">Short Description</label><textarea class="inp" rows="3">Cinematic video with African-aware creative direction.</textarea></div><div class="ir"><div class="ig"><label class="il">Studio</label><select class="inp"><option>Video Studio</option><option>Image Studio</option><option>Sound Studio</option><option>Authentic Voices</option><option>Avatar Studio</option><option>Brand Studio</option></select></div><div class="ig"><label class="il">Plan Access</label><select class="inp"><option>Studio Plus and above</option><option>Free and above</option><option>Pro Creator and above</option><option>Team only</option></select></div></div><div class="ir"><div class="ig"><label class="il">Visibility</label><select class="inp"><option>Live</option><option>Beta</option><option>Hidden</option><option>Maintenance</option></select></div><div class="ig"><label class="il">Card Badge</label><select class="inp"><option>DAI</option><option>Popular</option><option>New</option><option>Beta</option><option>None</option></select></div></div><div class="ig"><label class="il">Help Text / Guidance</label><textarea class="inp" rows="3" placeholder="Add helpful guidance shown to users..."></textarea></div></div><div class="mod-f"><button class="btn btn-s" onclick="closeMod('mod-content')">Cancel</button><button class="btn btn-p" onclick="showToast('Tool card updated','ok');closeMod('mod-content')">Save Tool Card</button></div></div></div>
+
+<!-- USER REVIEW MODAL -->
+<div class="mo" id="mod-user"><div class="mod"><div class="mod-h"><div class="mod-t">User Profile — Amara Diallo</div><button class="mod-x" onclick="closeMod('mod-user')"><i class="ti ti-x"></i></button></div><div class="mod-b"><div class="two-col"><div><div class="ig"><label class="il">Plan</label><select class="inp"><option>Pro Creator</option><option>Free</option><option>Starter</option><option>Studio Plus</option><option>Team</option></select></div><div class="ig"><label class="il">Account Status</label><select class="inp"><option>Active</option><option>Flagged</option><option>Suspended</option></select></div></div><div><div class="ig"><label class="il">Credit Balance</label><input class="inp" value="4,820"/></div><div class="ig"><label class="il">Usage This Month</label><input class="inp" value="Video: 42 · Image: 18 · Brand: 6"/></div></div></div><div class="two-col"><div><div class="ig"><label class="il">Country of Residence</label><select class="inp"><option>United Kingdom</option><option>Nigeria</option><option>Ghana</option><option>United States</option><option>Kenya</option><option>Other</option></select></div><div class="ig"><label class="il">Region</label><select class="inp"><option>Europe</option><option>West Africa</option><option>East Africa</option><option>North America</option><option>Other</option></select></div></div><div><div class="ig"><label class="il">Billing Country</label><select class="inp"><option>United Kingdom</option><option>Nigeria</option><option>Ghana</option><option>United States</option><option>Kenya</option><option>Other</option></select></div><div class="ig"><label class="il">Preferred Currency</label><select class="inp"><option>GBP (£)</option><option>USD ($)</option></select></div></div></div><div class="alert ai"><i class="ti ti-info-circle"></i><div><div class="act">Account summary</div><div class="acd">No policy strikes. Last generation 2 minutes ago. Joined through waitlist.</div></div></div><div class="ig"><label class="il">Internal Notes</label><textarea class="inp" rows="3" placeholder="Visible only to DAI Studio staff..."></textarea></div></div><div class="mod-f"><button class="btn btn-d" onclick="showToast('User suspended','er');closeMod('mod-user')">Suspend Account</button><button class="btn btn-s" onclick="closeMod('mod-user')">Close</button><button class="btn btn-p" onclick="showToast('User changes saved','ok');closeMod('mod-user')">Save Changes</button></div></div></div>
+
+<!-- CREDIT ADJUSTMENT MODAL -->
+<div class="mo" id="mod-credit"><div class="mod"><div class="mod-h"><div class="mod-t">Manual Credit Adjustment</div><button class="mod-x" onclick="closeMod('mod-credit')"><i class="ti ti-x"></i></button></div><div class="mod-b"><div class="ig"><label class="il">Find User</label><input class="inp" placeholder="Search name or email"/></div><div class="ir"><div class="ig"><label class="il">Action</label><select class="inp"><option>Add credits</option><option>Deduct credits</option><option>Refund credits</option><option>Set balance</option></select></div><div class="ig"><label class="il">Credit Amount</label><input class="inp" placeholder="e.g. 2000"/></div></div><div class="ig"><label class="il">Reason (required)</label><select class="inp"><option>Beta tester grant</option><option>Failed generation refund</option><option>Goodwill credit</option><option>Manual correction</option><option>Policy / fraud adjustment</option></select></div><div class="ig"><label class="il">Internal Note</label><textarea class="inp" rows="2" placeholder="Add a note for audit history..."></textarea></div></div><div class="mod-f"><button class="btn btn-s" onclick="closeMod('mod-credit')">Cancel</button><button class="btn btn-p" onclick="showToast('Credit adjustment recorded','ok');closeMod('mod-credit')">Confirm Adjustment</button></div></div></div>
+
+<div class="toast" id="toast"><i class="ti ti-check-circle"></i><span id="toast-msg"></span></div>
+
+<script>
+
+function setCurrency(currency){
+  document.querySelectorAll('.currency-btn').forEach(btn=>btn.classList.toggle('active',btn.dataset.currency===currency));
+  document.querySelectorAll('.money').forEach(el=>{
+    const value = currency==='GBP' ? el.dataset.gbp : el.dataset.usd;
+    if(value) el.textContent=value;
+  });
+  const reporting=document.getElementById('reporting-currency');
+  if(reporting) reporting.textContent=currency;
+  showToast('Admin reporting currency switched to '+currency,'ok');
+}
+const advancedControlPages=['flags','communications','consent','risk'];
+
+function toggleAdvancedControls(forceOpen){
+  const control=document.querySelector('.advanced-control');
+  if(!control) return;
+  if(typeof forceOpen==='boolean') control.classList.toggle('open',forceOpen);
+  else control.classList.toggle('open');
+}
+
+function go(id,el){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ni,.control-link').forEach(n=>n.classList.remove('active'));
+  const pg=document.getElementById('pg-'+id);
+  if(pg)pg.classList.add('active');
+  if(el)el.classList.add('active');
+
+  if(advancedControlPages.includes(id)) toggleAdvancedControls(true);
+}
+function openMod(id){document.getElementById(id).classList.add('open')}
+function closeMod(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.mo').forEach(o=>o.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')}));
+function showToast(msg,type){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.className='toast show '+(type||'');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+document.querySelectorAll('.tog input').forEach(inp=>{
+  const update=()=>{const th=inp.parentElement.querySelector('.tog-th');if(th)th.style.left=inp.checked?'18px':'2px'};
+  update();inp.addEventListener('change',update);
+});
+document.querySelectorAll('.tabs').forEach(tabGroup=>{
+  tabGroup.querySelectorAll('.tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{tabGroup.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active')});
+  });
+});
+</script>
+</body>
+</html>

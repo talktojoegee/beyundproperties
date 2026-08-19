@@ -1,9 +1,7 @@
 'use client';
 
-import { CRM_NAV_OPERATIONS, flattenCrmNav } from '@saas/constants';
 import {
   useCrmActivities,
-  useCrmPipelineBoard,
   useCrmStats,
 } from '@saas/hooks';
 import { PageHeader } from '@saas/navigation';
@@ -20,6 +18,8 @@ import {
 import {
   Activity,
   ArrowRight,
+  CreditCard,
+  FileText,
   Kanban,
   Plus,
   Target,
@@ -30,10 +30,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import Link from 'next/link';
-import { useMemo } from 'react';
 import {
-  buildLeadsBySourceFromBoard,
-  buildPipelineByStageFromBoard,
   getActivityTypeLabel,
   getCrmAvgDealValue,
   getLeadSourceLabel,
@@ -113,6 +110,39 @@ function formatActivityType(type: string): string {
   return getActivityTypeLabel(type);
 }
 
+const CRM_QUICK_ACTIONS = [
+  {
+    href: '/dashboard/crm/leads/new',
+    label: 'Add lead',
+    icon: Plus,
+  },
+  {
+    href: '/dashboard/crm/contacts/new',
+    label: 'Add contact',
+    icon: UserPlus,
+  },
+  {
+    href: '/dashboard/crm/invoices/new',
+    label: 'New invoice',
+    icon: FileText,
+  },
+  {
+    href: '/dashboard/crm/payments/new',
+    label: 'Record payment',
+    icon: CreditCard,
+  },
+  {
+    href: '/dashboard/crm/pipeline',
+    label: 'Pipeline',
+    icon: Kanban,
+  },
+  {
+    href: '/dashboard/crm/activities',
+    label: 'Log activity',
+    icon: Activity,
+  },
+] as const;
+
 export default function CrmOverviewPage() {
   const { data: stats, isLoading } = useCrmStats();
   const { data: activities, isLoading: activitiesLoading } = useCrmActivities({
@@ -120,46 +150,14 @@ export default function CrmOverviewPage() {
     limit: 6,
   });
 
-  const hasDealData =
-    (stats?.totalLeads ?? 0) > 0 ||
-    (stats?.openLeads ?? 0) + (stats?.wonLeads ?? 0) + (stats?.lostLeads ?? 0) >
-      0;
-
-  const { data: pipelineBoard, isLoading: boardLoading } = useCrmPipelineBoard(
-    !isLoading && hasDealData,
-  );
-
   const pipelineByStage = stats?.pipelineByStage ?? [];
   const leadsBySource = stats?.leadsBySource ?? [];
   const recentLeads = stats?.recentLeads ?? [];
   const avgDealValue = getCrmAvgDealValue(stats);
 
-  const chartPipelineByStage = useMemo(() => {
-    if (pipelineBoard?.length) {
-      return buildPipelineByStageFromBoard(pipelineBoard);
-    }
-    return pipelineByStage;
-  }, [pipelineBoard, pipelineByStage]);
-
-  const chartLeadsBySource = useMemo(() => {
-    if (pipelineBoard?.length) {
-      const fromBoard = buildLeadsBySourceFromBoard(pipelineBoard);
-      if (fromBoard.length > 0) {
-        return fromBoard;
-      }
-    }
-    return leadsBySource;
-  }, [pipelineBoard, leadsBySource]);
-
-  const chartsLoading =
-    isLoading ||
-    (hasDealData &&
-      boardLoading &&
-      !pipelineStatsHaveCounts(chartPipelineByStage));
-
-  const quickLinks = flattenCrmNav(CRM_NAV_OPERATIONS).filter(
-    (item) => item.id !== 'crm-overview',
-  );
+  const chartPipelineByStage = pipelineByStage;
+  const chartLeadsBySource = leadsBySource;
+  const chartsLoading = isLoading && !pipelineStatsHaveCounts(chartPipelineByStage);
 
   return (
     <>
@@ -347,7 +345,7 @@ export default function CrmOverviewPage() {
         </GlassCard>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
+      <div className="grid items-start gap-4 xl:grid-cols-3">
         <GlassCard className="overflow-hidden xl:col-span-2">
           <div className="flex items-center justify-between border-b border-white/40 px-5 py-4 dark:border-white/5">
             <div>
@@ -421,17 +419,20 @@ export default function CrmOverviewPage() {
                 Quick actions
               </h2>
             </div>
-            <div className="grid gap-2">
-              {quickLinks.map((item) => (
-                <Link
-                  key={item.id}
-                  href={`/dashboard${item.href}`}
-                  className="flex items-center justify-between rounded-2xl border border-white/50 bg-white/40 px-4 py-3 text-sm font-medium text-slate-700 transition hover:-translate-y-0.5 hover:bg-white/70 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10"
-                >
-                  {item.label}
-                  <ArrowRight className="h-4 w-4 text-slate-400" />
-                </Link>
-              ))}
+            <div className="grid grid-cols-2 gap-2">
+              {CRM_QUICK_ACTIONS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="flex items-center gap-2 rounded-xl border border-white/50 bg-white/40 px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-white/70 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10"
+                  >
+                    <Icon className="h-4 w-4 shrink-0 text-brand-600" />
+                    <span className="truncate">{item.label}</span>
+                  </Link>
+                );
+              })}
             </div>
           </GlassCard>
 

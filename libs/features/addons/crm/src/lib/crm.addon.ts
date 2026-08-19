@@ -59,8 +59,8 @@ export class CrmAddon implements IAddonModule {
       },
       {
         slug: CRM_PERMISSIONS.DELETE,
-        name: 'Delete CRM Records',
-        description: 'Delete contacts and leads',
+        name: 'Archive CRM Records',
+        description: 'Archive contacts and leads',
         module: ADDON_SLUGS.CRM,
       },
     ];

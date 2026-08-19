@@ -6,7 +6,7 @@ test.describe('Properties', () => {
     await registerUser(page);
 
     await page.getByRole('link', { name: 'Properties' }).click();
-    await page.waitForURL('**/dashboard/properties');
+    await page.waitForURL('**/dashboard/properties/listing');
     await page.getByRole('link', { name: 'Add property' }).click();
     await page.waitForURL('**/dashboard/properties/new');
 

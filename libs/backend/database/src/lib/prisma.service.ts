@@ -40,6 +40,28 @@ export class PrismaService implements OnModuleInit, OnModuleDestroy {
     return this.db.userSession;
   }
 
+  get authAttempt() {
+    return this.db.authAttempt;
+  }
+
+  get apiRequestLog() {
+    return this.db.apiRequestLog;
+  }
+
+  poolStats() {
+    return {
+      total: this.pool.totalCount,
+      idle: this.pool.idleCount,
+      waiting: this.pool.waitingCount,
+    };
+  }
+
+  async pingDatabase(): Promise<number> {
+    const started = Date.now();
+    await this.db.$queryRaw`SELECT 1`;
+    return Date.now() - started;
+  }
+
   get passwordResetToken() {
     return this.db.passwordResetToken;
   }
@@ -84,16 +106,36 @@ export class PrismaService implements OnModuleInit, OnModuleDestroy {
     return this.db.addonSubscription;
   }
 
+  get addonSubscriptionPeriod() {
+    return this.db.addonSubscriptionPeriod;
+  }
+
   get property() {
     return this.db.property;
+  }
+
+  get propertyEstate() {
+    return this.db.propertyEstate;
   }
 
   get propertyStatusOption() {
     return this.db.propertyStatusOption;
   }
 
+  get propertyKindOption() {
+    return this.db.propertyKindOption;
+  }
+
+  get propertyCategoryOption() {
+    return this.db.propertyCategoryOption;
+  }
+
   get propertyImage() {
     return this.db.propertyImage;
+  }
+
+  get propertyListing() {
+    return this.db.propertyListing;
   }
 
   get building() {
@@ -112,6 +154,22 @@ export class PrismaService implements OnModuleInit, OnModuleDestroy {
     return this.db.propertyOwner;
   }
 
+  get propertyOwnershipEvent() {
+    return this.db.propertyOwnershipEvent;
+  }
+
+  get propertyOwnershipDocument() {
+    return this.db.propertyOwnershipDocument;
+  }
+
+  get propertyOwnershipRequest() {
+    return this.db.propertyOwnershipRequest;
+  }
+
+  get propertyOwnershipAuditLog() {
+    return this.db.propertyOwnershipAuditLog;
+  }
+
   get resident() {
     return this.db.resident;
   }
@@ -126,6 +184,10 @@ export class PrismaService implements OnModuleInit, OnModuleDestroy {
 
   get crmContact() {
     return this.db.crmContact;
+  }
+
+  get crmContactDocument() {
+    return this.db.crmContactDocument;
   }
 
   get crmLead() {
@@ -224,6 +286,22 @@ export class PrismaService implements OnModuleInit, OnModuleDestroy {
     return this.db.hrEmployeeMediaFile;
   }
 
+  get hrEmployeeMediaShare() {
+    return this.db.hrEmployeeMediaShare;
+  }
+
+  get tenantMediaFolder() {
+    return this.db.tenantMediaFolder;
+  }
+
+  get tenantMediaFile() {
+    return this.db.tenantMediaFile;
+  }
+
+  get tenantMediaShare() {
+    return this.db.tenantMediaShare;
+  }
+
   get hrLeaveApplication() {
     return this.db.hrLeaveApplication;
   }
@@ -236,8 +314,232 @@ export class PrismaService implements OnModuleInit, OnModuleDestroy {
     return this.db.hrPublicHoliday;
   }
 
+  get hrAttendanceEntry() {
+    return this.db.hrAttendanceEntry;
+  }
+
+  get hrAttendanceSettings() {
+    return this.db.hrAttendanceSettings;
+  }
+
   get hrPayslip() {
     return this.db.hrPayslip;
+  }
+
+  get payrollSettings() {
+    return this.db.payrollSettings;
+  }
+
+  get payrollRun() {
+    return this.db.payrollRun;
+  }
+
+  get payrollTaxBand() {
+    return this.db.payrollTaxBand;
+  }
+
+  get payrollTaxRelief() {
+    return this.db.payrollTaxRelief;
+  }
+
+  get payrollStatutoryDeduction() {
+    return this.db.payrollStatutoryDeduction;
+  }
+
+  get payrollSalaryStructure() {
+    return this.db.payrollSalaryStructure;
+  }
+
+  get payrollSalaryStructureComponent() {
+    return this.db.payrollSalaryStructureComponent;
+  }
+
+  get project() {
+    return this.db.project;
+  }
+
+  get projectMember() {
+    return this.db.projectMember;
+  }
+
+  get projectMilestone() {
+    return this.db.projectMilestone;
+  }
+
+  get projectTask() {
+    return this.db.projectTask;
+  }
+
+  get projectTaskComment() {
+    return this.db.projectTaskComment;
+  }
+
+  get projectExpense() {
+    return this.db.projectExpense;
+  }
+
+  get projectIncome() {
+    return this.db.projectIncome;
+  }
+
+  get calendarEntry() {
+    return this.db.calendarEntry;
+  }
+
+  get workflowType() {
+    return this.db.workflowType;
+  }
+
+  get workflowRequest() {
+    return this.db.workflowRequest;
+  }
+
+  get workflowStep() {
+    return this.db.workflowStep;
+  }
+
+  get workflowAction() {
+    return this.db.workflowAction;
+  }
+
+  get workflowAttachment() {
+    return this.db.workflowAttachment;
+  }
+
+  get workflowDelegation() {
+    return this.db.workflowDelegation;
+  }
+
+  get workflowAuthorizationLimit() {
+    return this.db.workflowAuthorizationLimit;
+  }
+
+  get workflowFinancialLink() {
+    return this.db.workflowFinancialLink;
+  }
+
+  get workflowSequence() {
+    return this.db.workflowSequence;
+  }
+
+  get aiTenantSettings() {
+    return this.db.aiTenantSettings;
+  }
+
+  get aiConversation() {
+    return this.db.aiConversation;
+  }
+
+  get aiMessage() {
+    return this.db.aiMessage;
+  }
+
+  get aiToolCall() {
+    return this.db.aiToolCall;
+  }
+
+  get aiActionConfirmation() {
+    return this.db.aiActionConfirmation;
+  }
+
+  get aiUsageRecord() {
+    return this.db.aiUsageRecord;
+  }
+
+  get aiAuditLog() {
+    return this.db.aiAuditLog;
+  }
+
+  get aiKnowledgeDocument() {
+    return this.db.aiKnowledgeDocument;
+  }
+
+  get aiKnowledgeChunk() {
+    return this.db.aiKnowledgeChunk;
+  }
+
+  get propertyAgent() {
+    return this.db.propertyAgent;
+  }
+
+  get propertyAgentTerritory() {
+    return this.db.propertyAgentTerritory;
+  }
+
+  get propertyAgentAssignment() {
+    return this.db.propertyAgentAssignment;
+  }
+
+  get propertyAgentCommission() {
+    return this.db.propertyAgentCommission;
+  }
+
+  get propertyAgentPayout() {
+    return this.db.propertyAgentPayout;
+  }
+
+  get propertyAgentVisit() {
+    return this.db.propertyAgentVisit;
+  }
+
+  get modelProvider() {
+    return this.db.modelProvider;
+  }
+
+  get modelResolution() {
+    return this.db.modelResolution;
+  }
+
+  get modelAspectRatio() {
+    return this.db.modelAspectRatio;
+  }
+
+  get modelFeature() {
+    return this.db.modelFeature;
+  }
+
+  get modelFamily() {
+    return this.db.modelFamily;
+  }
+
+  get modelRegistryEntry() {
+    return this.db.modelRegistryEntry;
+  }
+
+  get adminAuditTrailLog() {
+    return this.db.adminAuditTrailLog;
+  }
+
+  get adminUser() {
+    return this.db.adminUser;
+  }
+
+  get adminUserRole() {
+    return this.db.adminUserRole;
+  }
+
+  get adminSession() {
+    return this.db.adminSession;
+  }
+
+  get platformAdminActivityLog() {
+    return this.db.platformAdminActivityLog;
+  }
+
+  get platformConfig() {
+    return this.db.platformConfig;
+  }
+
+  get emailTemplate() {
+    return this.db.emailTemplate;
+  }
+
+  get emailAutomation() {
+    return this.db.emailAutomation;
+  }
+
+  get emailDeliveryLog() {
+    return this.db.emailDeliveryLog;
   }
 
   $transaction(

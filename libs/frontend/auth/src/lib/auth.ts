@@ -1,6 +1,6 @@
 'use client';
 
-import { ApiClient, getApiBaseUrl } from '@saas/api-client';
+import { ApiClient, ApiError, getApiBaseUrl } from '@saas/api-client';
 import {
   getAccessToken,
   getRefreshToken,
@@ -11,8 +11,8 @@ import {
   useAuthStore,
   waitForAuthHydration,
 } from '@saas/stores';
-import { ApiSuccessResponse, AuthSession } from '@saas/types';
-import { LoginInput, RegisterInput } from '@saas/validation';
+import { ApiErrorResponse, ApiSuccessResponse, AuthSession } from '@saas/types';
+import { ForgotPasswordInput, LoginInput, RegisterInput, ResetPasswordInput } from '@saas/validation';
 import {
   clearSessionTimers,
   scheduleAccessRefresh,
@@ -23,6 +23,14 @@ let client: ApiClient | null = null;
 let refreshPromise: Promise<AuthSession | null> | null = null;
 let lifecycleInitialized = false;
 
+const PUBLIC_AUTH_PATHS = [
+  '/login',
+  '/register',
+  '/forgot-password',
+  '/reset-password',
+  '/verify-email',
+];
+
 export function handleSessionExpired(): void {
   if (typeof window === 'undefined') {
     return;
@@ -32,7 +40,7 @@ export function handleSessionExpired(): void {
   useAuthStore.getState().clearSession();
 
   const path = window.location.pathname;
-  if (!path.startsWith('/login') && !path.startsWith('/register')) {
+  if (!PUBLIC_AUTH_PATHS.some((prefix) => path.startsWith(prefix))) {
     window.location.href = '/login';
   }
 }
@@ -163,6 +171,43 @@ export async function register(input: RegisterInput): Promise<AuthSession> {
     sessionStorage.setItem('saas-skip-tour-once', '1');
   }
   return applied;
+}
+
+async function postPublicAuth<T>(path: string, body: unknown): Promise<T> {
+  const response = await fetch(`${getApiBaseUrl()}${path}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify(body),
+  });
+
+  const payload = (await response.json()) as
+    | ApiSuccessResponse<T>
+    | ApiErrorResponse;
+
+  if (!response.ok || !payload.success) {
+    const errorBody = payload as ApiErrorResponse;
+    throw new ApiError(
+      errorBody.error?.code ?? 'REQUEST_FAILED',
+      errorBody.error?.message ?? 'Request failed',
+      response.status,
+      errorBody.error?.details,
+    );
+  }
+
+  return payload.data;
+}
+
+export async function requestPasswordReset(
+  input: ForgotPasswordInput,
+): Promise<{ message: string }> {
+  return postPublicAuth<{ message: string }>('/auth/forgot-password', input);
+}
+
+export async function resetPassword(
+  input: ResetPasswordInput,
+): Promise<{ message: string }> {
+  return postPublicAuth<{ message: string }>('/auth/reset-password', input);
 }
 
 export async function refreshSession(): Promise<AuthSession | null> {

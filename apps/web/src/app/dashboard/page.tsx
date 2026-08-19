@@ -1,6 +1,7 @@
 'use client';
 
 import { useAuth } from '@saas/web-auth';
+import { useHasHrAddon, useHasPropertiesAddon } from '@saas/hooks';
 import { PageHeader } from '@saas/navigation';
 import {
   Badge,
@@ -12,9 +13,12 @@ import {
 } from '@saas/ui';
 import { Building2, Plus, Store, Users } from 'lucide-react';
 import Link from 'next/link';
+import { HrClockInCard } from '../../components/hr/hr-clock-in-card';
 
 export default function DashboardPage() {
   const { user, tenant } = useAuth();
+  const { hasHr, isLoading: hrLoading } = useHasHrAddon();
+  const { hasProperties } = useHasPropertiesAddon();
   const displayName = user?.firstName
     ? `${user.firstName} ${user.lastName ?? ''}`.trim()
     : 'there';
@@ -26,12 +30,14 @@ export default function DashboardPage() {
         description={`${tenant?.name ?? 'Your workspace'} — portfolio overview`}
         action={
           <div className="flex flex-wrap gap-2">
-            <Link href="/dashboard/properties/new">
-              <Button size="sm">
-                <Plus className="h-4 w-4" />
-                Add property
-              </Button>
-            </Link>
+            {hasProperties ? (
+              <Link href="/dashboard/properties/new">
+                <Button size="sm">
+                  <Plus className="h-4 w-4" />
+                  Add property
+                </Button>
+              </Link>
+            ) : null}
             <Link href="/dashboard/marketplace">
               <Button variant="outline" size="sm">
                 <Store className="h-4 w-4" />
@@ -52,6 +58,12 @@ export default function DashboardPage() {
           Manage properties, addons, and your team from one place.
         </p>
       </div>
+
+      {hasHr && !hrLoading ? (
+        <div className="mb-6">
+          <HrClockInCard />
+        </div>
+      ) : null}
 
       <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <ColorStatCard
@@ -91,12 +103,14 @@ export default function DashboardPage() {
             description="Common tasks to get started"
           />
           <CardBody className="flex flex-wrap gap-2">
-            <Link href="/dashboard/properties/new">
-              <Button>
-                <Plus className="h-4 w-4" />
-                Add property
-              </Button>
-            </Link>
+            {hasProperties ? (
+              <Link href="/dashboard/properties/new">
+                <Button>
+                  <Plus className="h-4 w-4" />
+                  Add property
+                </Button>
+              </Link>
+            ) : null}
             <Link href="/dashboard/marketplace">
               <Button variant="outline">
                 <Store className="h-4 w-4" />

@@ -1,7 +1,8 @@
 'use client';
 
-import { InputHTMLAttributes, forwardRef, useState } from 'react';
-import { formatCurrencyInputValue, parseCurrencyInput } from './currency';
+import { InputHTMLAttributes, forwardRef, useEffect, useState } from 'react';
+import { formatCurrencyInputValue, getCurrencySymbol, parseCurrencyInput } from './currency';
+import { usePlatformCurrency } from './currency-context';
 import { cn } from './utils';
 
 export interface CurrencyInputProps
@@ -11,29 +12,38 @@ export interface CurrencyInputProps
   currencySymbol?: string;
 }
 
+function toDisplayValue(value: number | string | undefined): string {
+  if (value === undefined || value === '') {
+    return '';
+  }
+  return formatCurrencyInputValue(String(value));
+}
+
 export const CurrencyInput = forwardRef<HTMLInputElement, CurrencyInputProps>(
-  (
+  function CurrencyInput(
     {
       className,
       value,
       onValueChange,
       onBlur,
-      currencySymbol = '$',
+      currencySymbol,
       placeholder = '0',
       ...props
     },
     ref,
-  ) => {
-    const [displayValue, setDisplayValue] = useState(() =>
-      value === undefined || value === ''
-        ? ''
-        : formatCurrencyInputValue(String(value)),
-    );
+  ) {
+    const platformCurrency = usePlatformCurrency();
+    const symbol = currencySymbol ?? getCurrencySymbol(platformCurrency);
+    const [displayValue, setDisplayValue] = useState(() => toDisplayValue(value));
+
+    useEffect(() => {
+      setDisplayValue(toDisplayValue(value));
+    }, [value]);
 
     return (
       <div className="relative">
         <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
-          {currencySymbol}
+          {symbol}
         </span>
         <input
           ref={ref}

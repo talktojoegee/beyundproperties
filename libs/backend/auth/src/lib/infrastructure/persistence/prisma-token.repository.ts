@@ -140,8 +140,14 @@ export class PrismaTokenRepository implements ITokenRepository {
     tokenHash: string;
     expiresAt: Date;
   }): Promise<void> {
-    await this.prisma.passwordResetToken.create({
-      data: input,
+    await this.prisma.$transaction(async (tx) => {
+      await tx.passwordResetToken.updateMany({
+        where: { userId: input.userId, usedAt: null },
+        data: { usedAt: new Date() },
+      });
+      await tx.passwordResetToken.create({
+        data: input,
+      });
     });
   }
 
@@ -160,8 +166,8 @@ export class PrismaTokenRepository implements ITokenRepository {
       return null;
     }
 
-    await this.prisma.passwordResetToken.update({
-      where: { id: token.id },
+    await this.prisma.passwordResetToken.updateMany({
+      where: { userId: token.userId, usedAt: null },
       data: { usedAt: new Date() },
     });
 

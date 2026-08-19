@@ -1,9 +1,9 @@
-import { DashboardShell } from '@saas/navigation';
+import { DashboardLayoutClient } from './dashboard-layout-client';
 
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return <DashboardShell>{children}</DashboardShell>;
+  return <DashboardLayoutClient>{children}</DashboardLayoutClient>;
 }

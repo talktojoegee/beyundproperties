@@ -64,6 +64,18 @@ export interface PropertyStatusOptionDto {
   createdAt?: string;
 }
 
+export interface PropertyLookupOptionDto {
+  id: string;
+  slug: string;
+  label: string;
+  description: string | null;
+  sortOrder: number;
+  isSystem: boolean;
+  isActive: boolean;
+  propertyCount?: number;
+  createdAt?: string;
+}
+
 export interface PropertyImageDto {
   id: string;
   url: string;
@@ -79,6 +91,8 @@ export interface PropertySummaryDto {
   name: string;
   description: string | null;
   type: string | null;
+  kind: string | null;
+  category: string | null;
   city: string | null;
   state: string | null;
   country: string;
@@ -87,6 +101,8 @@ export interface PropertySummaryDto {
   bedrooms: number | null;
   bathrooms: string | null;
   status: string;
+  estateId: string | null;
+  estateName: string | null;
   buildingCount: number;
   unitCount: number;
   createdAt: string;
@@ -114,12 +130,387 @@ export interface PropertyDetailDto
   }>;
   owners: Array<{
     id: string;
+    contactId: string | null;
     firstName: string;
     lastName: string;
     email: string | null;
     phone: string | null;
+    company: string | null;
     ownershipPct: string;
   }>;
+}
+
+export type PropertyListingStatus =
+  | 'draft'
+  | 'published'
+  | 'unpublished'
+  | 'expired'
+  | 'archived'
+  | 'sold'
+  | 'rented';
+
+export type PropertyListingType = 'sale' | 'rent' | 'lease';
+
+export interface PropertyListingSummaryDto {
+  id: string;
+  listingCode: string | null;
+  slug: string;
+  title: string;
+  headline: string | null;
+  listingType: PropertyListingType;
+  status: PropertyListingStatus;
+  price: string | null;
+  rentalPrice: string | null;
+  currency: string;
+  isFeatured: boolean;
+  featuredUntil: string | null;
+  publishedAt: string | null;
+  expiresAt: string | null;
+  viewCount: number;
+  inquiryCount: number;
+  propertyId: string;
+  propertyName: string;
+  propertyCode: string | null;
+  estateName: string | null;
+  city: string | null;
+  state: string | null;
+  kind: string | null;
+  category: string | null;
+  bedrooms: number | null;
+  primaryImageUrl: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PropertyListingDetailDto extends PropertyListingSummaryDto {
+  description: string | null;
+  metadata: Record<string, unknown>;
+  property: {
+    id: string;
+    name: string;
+    propertyCode: string | null;
+    slug: string;
+    estateName: string | null;
+    city: string | null;
+    state: string | null;
+    kind: string | null;
+    category: string | null;
+    bedrooms: number | null;
+    bathrooms: string | null;
+    areaSqft: string | null;
+    images: PropertyImageDto[];
+  };
+}
+
+export interface PublicPropertyListingDto extends PropertyListingDetailDto {
+  tenantName: string | null;
+}
+
+export interface PropertyListingStatsDto {
+  total: number;
+  published: number;
+  draft: number;
+  featured: number;
+  expiringSoon: number;
+  totalViews: number;
+  totalInquiries: number;
+}
+
+export interface PropertyStatusStatDto {
+  slug: string;
+  label: string;
+  color: string;
+  count: number;
+}
+
+export interface PropertyStatusStatsDto {
+  total: number;
+  byStatus: PropertyStatusStatDto[];
+}
+
+export interface PropertyOwnerDto {
+  id: string;
+  contactId: string | null;
+  firstName: string;
+  lastName: string;
+  email: string | null;
+  phone: string | null;
+  company: string | null;
+  type: string | null;
+  notes: string | null;
+  propertyCount?: number;
+}
+
+export interface PropertyOwnerDetailDto extends PropertyOwnerDto {
+  address: Record<string, unknown> | null;
+  properties: Array<{
+    propertyId: string;
+    propertyName: string;
+    propertyCode: string | null;
+    ownershipPct: string;
+    allocatedAt: string;
+  }>;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PropertyOwnershipRecordDto {
+  propertyId: string;
+  propertyName: string;
+  propertyCode: string | null;
+  ownerId: string;
+  ownerName: string;
+  ownerEmail: string | null;
+  ownershipPct: string;
+  allocatedAt: string;
+  updatedAt: string;
+}
+
+export interface PropertyOwnershipEventDto {
+  id: string;
+  propertyId: string;
+  propertyName: string;
+  ownerId: string;
+  ownerName: string;
+  fromOwnerId: string | null;
+  fromOwnerName: string | null;
+  eventType: 'allocated' | 'updated' | 'transferred' | 'removed';
+  ownershipPct: string;
+  previousPct: string | null;
+  notes: string | null;
+  createdAt: string;
+}
+
+export interface PropertyCoOwnershipDto {
+  propertyId: string;
+  propertyName: string;
+  propertyCode: string | null;
+  ownerCount: number;
+  totalOwnershipPct: string;
+  owners: Array<{
+    ownerId: string;
+    ownerName: string;
+    ownershipPct: string;
+  }>;
+}
+
+export interface PropertyOwnershipGroupedDto {
+  propertyId: string;
+  propertyName: string;
+  propertyCode: string | null;
+  ownerCount: number;
+  totalOwnershipPct: string;
+  owners: Array<{
+    ownerId: string;
+    ownerName: string;
+    ownerEmail: string | null;
+    ownershipPct: string;
+    allocatedAt: string;
+  }>;
+}
+
+export interface PropertyOwnershipOverviewDto {
+  ownerCount: number;
+  activeRecords: number;
+  coOwnedProperties: number;
+  recentTransfers: number;
+  pendingRequests: number;
+  requestsByStatus: Array<{ status: string; count: number }>;
+  requestsByType: Array<{ type: string; count: number }>;
+  auditActivityTrend: Array<{ date: string; label: string; count: number }>;
+}
+
+export interface PropertyOwnershipDocumentDto {
+  id: string;
+  documentType: string;
+  documentLabel: string;
+  fileName: string;
+  url: string;
+  downloadUrl: string;
+  mimeType: string | null;
+  fileSize: number | null;
+  propertyId?: string;
+  ownerId?: string | null;
+  requestId?: string | null;
+  eventId?: string | null;
+  createdAt: string;
+}
+
+export interface PropertyOwnershipRequestSummaryDto {
+  id: string;
+  propertyId: string;
+  propertyName: string;
+  propertyCode: string | null;
+  requestType: 'allocation' | 'deallocation' | 'update' | 'transfer';
+  status: 'pending' | 'approved' | 'rejected' | 'cancelled';
+  notes: string | null;
+  rejectionReason: string | null;
+  documentCount: number;
+  requestedBy: string;
+  reviewedBy: string | null;
+  reviewedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PropertyOwnershipRequestDetailDto
+  extends PropertyOwnershipRequestSummaryDto {
+  payload: Record<string, unknown>;
+  requestedByUserId: string;
+  reviewedByUserId: string | null;
+  documents: PropertyOwnershipDocumentDto[];
+  allocationContacts?: Array<{
+    contactId: string;
+    contactName: string;
+    email: string | null;
+    ownershipPct: number;
+  }>;
+  transferDetails?: {
+    fromOwnerId: string;
+    fromOwnerName: string;
+    toOwnerId: string;
+    toOwnerName: string;
+    ownershipPct: number;
+  };
+}
+
+export interface PropertyOwnershipAuditLogDto {
+  id: string;
+  propertyId: string | null;
+  propertyName: string | null;
+  propertyCode: string | null;
+  ownerId: string | null;
+  ownerName: string | null;
+  requestId: string | null;
+  eventId: string | null;
+  action: string;
+  summary: string;
+  metadata: Record<string, unknown>;
+  actor: { id: string; name: string; email: string } | null;
+  createdAt: string;
+}
+
+export interface ContactOwnedPropertyDto {
+  propertyId: string;
+  propertyName: string;
+  propertyCode: string | null;
+  city: string | null;
+  state: string | null;
+  status: string;
+  ownershipPct: string;
+  allocatedAt: string;
+  ownerId: string;
+}
+
+export interface ContactOwnershipDocumentsDto {
+  contactId: string;
+  documents: PropertyOwnershipDocumentDto[];
+}
+
+export interface PropertyOwnershipDocumentsListDto {
+  documents: PropertyOwnershipDocumentDto[];
+}
+
+export interface PropertyAllocationResultDto {
+  propertyId: string;
+  records: PropertyOwnershipRecordDto[];
+  documents: PropertyOwnershipDocumentDto[];
+}
+
+export interface PropertyEstateSummaryDto {
+  id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  city: string | null;
+  state: string | null;
+  country: string;
+  isActive: boolean;
+  propertyCount: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PropertyEstateDetailDto extends PropertyEstateSummaryDto {
+  properties: Array<{
+    id: string;
+    propertyCode: string | null;
+    name: string;
+    city: string | null;
+    state: string | null;
+    status: string;
+  }>;
+}
+
+export interface PropertyEstateCountStatDto {
+  key: string;
+  label: string;
+  count: number;
+}
+
+export interface PropertyEstateMonthlyTrendDto {
+  month: string;
+  label: string;
+  invoiced: string;
+  paid: string;
+  revenue: string;
+}
+
+export interface PropertyEstateRecentPaymentDto {
+  id: string;
+  amount: string;
+  paidAt: string | null;
+  invoiceNumber: string | null;
+  propertyName: string | null;
+  method: string;
+}
+
+export interface PropertyEstatePortfolioOverviewDto {
+  propertyCount: number;
+  activePropertyCount: number;
+  buildingCount: number;
+  unitCount: number;
+  occupiedUnits: number;
+  vacantUnits: number;
+  maintenanceUnits: number;
+  activeLeases: number;
+  occupancyRate: number;
+  monthlyLeaseRevenue: string;
+  totalListingValue: string;
+  totalRentalValue: string;
+  propertyStatusBreakdown: PropertyEstateCountStatDto[];
+  unitStatusBreakdown: PropertyEstateCountStatDto[];
+}
+
+export interface PropertyEstateCrmOverviewDto {
+  leadCount: number;
+  invoiceCount: number;
+  paymentCount: number;
+  totalInvoiced: string;
+  totalPaid: string;
+  totalOutstanding: string;
+  invoiceStatusBreakdown: PropertyEstateCountStatDto[];
+  monthlyTrend: PropertyEstateMonthlyTrendDto[];
+  recentPayments: PropertyEstateRecentPaymentDto[];
+}
+
+export interface PropertyEstateAccountingOverviewDto {
+  postedRevenue: string;
+  pendingRevenue: string;
+  journalEntryCount: number;
+  monthlyRevenueTrend: Array<{
+    month: string;
+    label: string;
+    revenue: string;
+  }>;
+}
+
+export interface PropertyEstateOverviewDto {
+  estateId: string;
+  estateName: string;
+  portfolio: PropertyEstatePortfolioOverviewDto;
+  crm: PropertyEstateCrmOverviewDto | null;
+  accounting: PropertyEstateAccountingOverviewDto | null;
 }
 
 export interface PaginatedDto<T> {
@@ -145,6 +536,10 @@ export interface AddonCatalogItemDto {
   isCore: boolean;
   dependencies: string[];
   relatedAddons: string[];
+  billingInterval?: 'month' | 'year';
+  trialDays?: number;
+  annualDiscountType?: 'rate' | 'fixed';
+  annualDiscount?: number;
 }
 
 export interface TenantAddonDto {
@@ -155,6 +550,7 @@ export interface TenantAddonDto {
   config: Record<string, unknown>;
   trialEndsAt: string | null;
   graceEndsAt: string | null;
+  currentPeriodEnd?: string | null;
   installedAt: string;
   activatedAt: string | null;
 }
@@ -200,6 +596,11 @@ export interface CheckoutSessionDto {
   sessionId: string;
   url: string;
   reference?: string;
+  accessCode?: string;
+  publicKey?: string;
+  email?: string;
+  amount?: number;
+  currency?: string;
 }
 
 export interface CrmPipelineStageDto {
@@ -216,6 +617,16 @@ export interface CrmPipelineStageDto {
   createdAt?: string;
 }
 
+export interface CrmContactStatsDto {
+  totalContacts: number;
+  clientCount: number;
+  leadCount: number;
+  vendorCount: number;
+  otherCount: number;
+  withLeads: number;
+  withCompany: number;
+}
+
 export interface CrmContactDto {
   id: string;
   firstName: string;
@@ -225,9 +636,30 @@ export interface CrmContactDto {
   company: string | null;
   type: string;
   notes: string | null;
+  meansOfIdentification: string | null;
+  idNumber: string | null;
+  profilePictureUrl: string | null;
   leadCount: number;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface CrmContactDocumentDto {
+  id: string;
+  contactId: string;
+  documentType: string;
+  documentLabel: string;
+  fileName: string;
+  url: string;
+  downloadUrl: string;
+  mimeType: string | null;
+  fileSize: number | null;
+  createdAt: string;
+}
+
+export interface BulkImportResultDto {
+  created: number;
+  failed: Array<{ index: number; errors: string[] }>;
 }
 
 export interface CrmLeadDto {
@@ -625,7 +1057,12 @@ export interface AccountingSettingsDto {
 
 export interface AccountingPendingPostingDto {
   id: string;
-  sourceType: 'crm_invoice' | 'crm_payment';
+  sourceType:
+    | 'crm_invoice'
+    | 'crm_payment'
+    | 'project_expense'
+    | 'project_income'
+    | 'payroll_run';
   reference: string;
   description: string;
   customerName: string | null;
@@ -634,11 +1071,17 @@ export interface AccountingPendingPostingDto {
   status: string;
   invoiceId: string | null;
   invoiceNumber: string | null;
+  projectId: string | null;
+  projectName: string | null;
+  paymentMethod?: string | null;
 }
 
 export interface AccountingPendingPostingsSummaryDto {
   invoiceCount: number;
   paymentCount: number;
+  projectExpenseCount: number;
+  projectIncomeCount: number;
+  payrollRunCount: number;
   totalCount: number;
 }
 
@@ -875,8 +1318,17 @@ export interface HrEmployeeDto {
   taxOffice: string | null;
   taxStatus: string | null;
   baseSalary: number | null;
+  housingAllowance: number | null;
+  transportAllowance: number | null;
+  annualRentPaid: number | null;
+  nhfEnabled: boolean;
+  nhisEnabled: boolean;
   payFrequency: string | null;
   salaryCurrency: string | null;
+  accountName: string | null;
+  bankName: string | null;
+  accountNumber: string | null;
+  sortCode: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -944,6 +1396,8 @@ export interface HrEmployeeMediaFolderDto {
   parentId: string | null;
   fileCount: number;
   subfolderCount: number;
+  isLocked: boolean;
+  isUnlocked: boolean;
 }
 
 export interface HrEmployeeMediaBreadcrumbDto {
@@ -951,15 +1405,26 @@ export interface HrEmployeeMediaBreadcrumbDto {
   name: string;
 }
 
+export type MediaFileCategory =
+  | 'image'
+  | 'pdf'
+  | 'document'
+  | 'spreadsheet'
+  | 'presentation'
+  | 'other';
+
 export interface HrEmployeeMediaFileDto {
   id: string;
   fileName: string;
-  url: string;
+  url: string | null;
   mimeType: string | null;
   fileSize: number | null;
   folderId: string | null;
   source: 'media' | 'hr_document';
   documentType: string | null;
+  fileCategory: MediaFileCategory;
+  isLocked: boolean;
+  isUnlocked: boolean;
   createdAt: string;
 }
 
@@ -967,6 +1432,55 @@ export interface HrEmployeeMediaListingDto {
   breadcrumbs: HrEmployeeMediaBreadcrumbDto[];
   folders: HrEmployeeMediaFolderDto[];
   files: PaginatedDto<HrEmployeeMediaFileDto>;
+  lockedFolderId?: string | null;
+}
+
+export interface HrEmployeeMediaShareDto {
+  id: string;
+  permission: string;
+  ownerEmployeeId?: string;
+  ownerEmployeeName?: string;
+  ownerEmployeeNumber?: string | null;
+  sharedWithEmployeeId?: string;
+  sharedWithEmployeeName?: string;
+  sharedWithEmployeeNumber?: string | null;
+  folder: { id: string; name: string; isLocked?: boolean } | null;
+  file: { id: string; fileName: string; isLocked?: boolean } | null;
+  createdAt: string;
+}
+
+export interface MediaLibraryEmployeeDto {
+  id: string;
+  firstName: string;
+  lastName: string;
+  employeeNumber: string | null;
+  isSelf: boolean;
+}
+
+export interface TenantMediaShareDto {
+  id: string;
+  permission: string;
+  sharedByName?: string;
+  sharedWithMembershipId?: string;
+  sharedWithEmployeeId?: string;
+  sharedWithName?: string;
+  folder: { id: string; name: string; isLocked?: boolean } | null;
+  file: { id: string; fileName: string; isLocked?: boolean } | null;
+  createdAt: string;
+}
+
+export interface MediaShareTargetDto {
+  employeeId: string;
+  membershipId?: string | null;
+  label: string;
+  email: string;
+  description?: string;
+  hasPlatformAccess?: boolean;
+}
+
+export interface MediaUnlockResponseDto {
+  unlockToken: string;
+  expiresInSeconds: number;
 }
 
 export interface HrLeaveApplicationDto {
@@ -1026,11 +1540,13 @@ export interface LeaveCalendarItemDto {
   id: string;
   employeeId: string;
   employeeName: string;
+  departmentName: string | null;
   leaveType: string;
   startDate: string;
   endDate: string;
   days: number;
   status: string;
+  reason: string | null;
 }
 
 export interface HrPayslipDto {
@@ -1040,10 +1556,184 @@ export interface HrPayslipDto {
   payDate: string;
   grossAmount: number;
   netAmount: number;
+  payeAmount?: number;
+  pensionEmployee?: number;
+  pensionEmployer?: number;
+  nhfAmount?: number;
+  nhisAmount?: number;
+  rentRelief?: number;
+  taxableIncome?: number;
+  breakdown?: unknown;
   currency: string;
   status: string;
   reference: string | null;
+  employeeId?: string;
+  employeeName?: string | null;
+  employeeNumber?: string | null;
+  departmentName?: string | null;
+  payrollRunId?: string | null;
   createdAt: string;
+}
+
+export interface PayrollGlAccountDto {
+  id: string;
+  code: string;
+  name: string;
+  type: string;
+  label: string;
+}
+
+export interface PayrollSettingsDto {
+  taxRegime: string;
+  taxMethod: string;
+  payFrequency: string;
+  pensionCalcBase: string;
+  enablePension: boolean;
+  enableNhf: boolean;
+  enableNhis: boolean;
+  minimumWageMonthly: number;
+  pensionEmployeeRate: number;
+  pensionEmployerRate: number;
+  nhfRate: number;
+  nhisEmployeeRate: number;
+  glSalaryExpense: string | null;
+  glSalaryPayable: string | null;
+  glPayePayable: string | null;
+  glPensionPayable: string | null;
+  glNhfPayable: string | null;
+  glNhisPayable: string | null;
+}
+
+export interface PayrollTaxBandDto {
+  id: string;
+  minAnnual: number;
+  maxAnnual: number | null;
+  rate: number;
+  sortOrder: number;
+  description: string | null;
+  isActive: boolean;
+}
+
+export interface PayrollTaxReliefDto {
+  id: string;
+  name: string;
+  code: string;
+  reliefType: string;
+  value: number;
+  annualCap: number | null;
+  description: string | null;
+  sortOrder: number;
+  isActive: boolean;
+}
+
+export interface PayrollStatutoryDeductionDto {
+  id: string;
+  name: string;
+  code: string;
+  employeeRate: number;
+  employerRate: number;
+  calcBase: string;
+  monthlyCap: number | null;
+  description: string | null;
+  isActive: boolean;
+}
+
+export interface SalaryStructureComponentDto {
+  id: string;
+  name: string;
+  componentType: string;
+  calcMethod: string;
+  value: number;
+  taxable: boolean;
+  sortOrder: number;
+  amount: number;
+}
+
+export interface SalaryStructureDto {
+  id: string;
+  employeeId: string;
+  employeeName: string;
+  employeeNumber: string | null;
+  departmentName: string | null;
+  effectiveDate: string;
+  basicSalary: number;
+  grossSalary: number;
+  notes: string | null;
+  status: string;
+  allowanceCount: number;
+  deductionCount: number;
+  components: SalaryStructureComponentDto[];
+  createdAt: string;
+}
+
+export interface PayrollEmployeeOptionDto {
+  id: string;
+  firstName: string;
+  lastName: string;
+  employeeNumber: string | null;
+  departmentName: string | null;
+  jobTitle: string | null;
+}
+
+export interface NigeriaPayeBreakdownDto {
+  basicSalary: number;
+  housingAllowance: number;
+  transportAllowance: number;
+  otherAllowances: number;
+  monthlyGross: number;
+  pensionableEmoluments: number;
+  pensionEmployee: number;
+  pensionEmployer: number;
+  nhf: number;
+  nhis: number;
+  annualGross: number;
+  annualRentRelief: number;
+  annualStatutoryDeductions: number;
+  annualTaxableIncome: number;
+  annualPaye: number;
+  monthlyPaye: number;
+  monthlyNetPay: number;
+  taxExemptReason: string | null;
+  taxRegime: string;
+}
+
+export interface PayrollRunDto {
+  id: string;
+  periodStart: string;
+  periodEnd: string;
+  payDate: string;
+  status: string;
+  label: string | null;
+  description: string | null;
+  notes: string | null;
+  postedToGl: boolean;
+  employeeCount: number;
+  totalGross: number;
+  totalNet: number;
+  totalPaye: number;
+  approvedAt: string | null;
+  paidAt: string | null;
+  createdAt: string;
+  journalPosted?: boolean;
+  journalEntryId?: string | null;
+  journalEntryNumber?: string | null;
+}
+
+export interface PayrollRunDetailDto extends PayrollRunDto {
+  payslips: HrPayslipDto[];
+}
+
+export interface PayrollOverviewDto {
+  taxRegime: string;
+  activeEmployees: number;
+  pendingRuns: number;
+  latestRun: PayrollRunDto | null;
+  paidThisMonth: {
+    count: number;
+    gross: number;
+    net: number;
+    paye: number;
+  };
 }
 
 export interface HrEmployeeAuditChangeDto {
@@ -1061,6 +1751,77 @@ export interface HrEmployeeAuditLogDto {
   actorUserId: string | null;
   actorName: string;
   createdAt: string;
+}
+
+export interface HrAttendanceSettingsDto {
+  workDayStart: string;
+  workDayEnd: string;
+  timezone: string;
+  allowRemoteAttendance: boolean;
+  allowedIpAddresses: string[];
+  enforceWorkHours: boolean;
+  standardWorkMinutes: number;
+  workDayLabel: string;
+}
+
+export interface HrAttendanceSessionDto {
+  id: string;
+  clockInAt: string;
+  clockOutAt: string | null;
+  elapsedSeconds: number;
+}
+
+export interface HrAttendanceTodayDto {
+  linked: boolean;
+  employeeId?: string;
+  employeeName?: string;
+  isClockedIn?: boolean;
+  settings?: HrAttendanceSettingsDto;
+  todayWorkDate?: string;
+  currentSession?: HrAttendanceSessionDto | null;
+  lastClockOutAt?: string | null;
+  todayWorkedSeconds?: number;
+  progressPercent?: number;
+  canClockIn?: boolean;
+  canClockOut?: boolean;
+  message?: string;
+}
+
+export interface HrAttendanceEntryDto {
+  id: string;
+  employeeId: string;
+  employeeName: string;
+  departmentName: string | null;
+  workDate: string;
+  clockInAt: string;
+  clockOutAt: string | null;
+  clockInIp: string | null;
+  clockOutIp: string | null;
+  status: 'open' | 'closed';
+  workedSeconds: number;
+}
+
+export interface HrAttendanceDailyTrendDto {
+  date: string;
+  sessions: number;
+  totalWorkedMinutes: number;
+}
+
+export interface HrAttendanceOverviewDto {
+  clockedInNow: number;
+  sessionsToday: number;
+  closedSessionsToday: number;
+  averageWorkedMinutesToday: number;
+  standardWorkMinutes: number;
+  dailyTrend: HrAttendanceDailyTrendDto[];
+}
+
+export interface HrClockActionDto {
+  id: string;
+  clockInAt: string;
+  clockOutAt?: string;
+  workedSeconds?: number;
+  message: string;
 }
 
 export interface HrOverviewDto {
@@ -1082,4 +1843,704 @@ export interface AddonSubscriptionDto {
   externalSubscriptionId: string | null;
   currentPeriodEnd: string | null;
   cancelAtPeriodEnd: boolean;
+}
+
+export interface ProjectsOverviewDto {
+  totalProjects: number;
+  activeProjects: number;
+  completedProjects: number;
+  overdueProjects: number;
+  totalTasks: number;
+  openTasks: number;
+  overdueTasks: number;
+  myOpenTasks: number;
+  pendingMilestones: number;
+  upcomingMilestones: number;
+  projectsByStatus: ProjectCountStatDto[];
+  tasksByStatus: ProjectCountStatDto[];
+  projectsByPriority: ProjectCountStatDto[];
+  taskCompletionTrend: ProjectMonthlyTrendDto[];
+}
+
+export interface ProjectCountStatDto {
+  key: string;
+  label: string;
+  count: number;
+}
+
+export interface ProjectMonthlyTrendDto {
+  month: string;
+  label: string;
+  completed: number;
+  created: number;
+}
+
+export interface ProjectMilestonesOverviewDto {
+  total: number;
+  pending: number;
+  completed: number;
+  overdue: number;
+}
+
+export interface ProjectSummaryDto {
+  id: string;
+  code: string | null;
+  name: string;
+  status: string;
+  priority: string;
+  propertyId: string | null;
+  propertyName: string | null;
+  startDate: string | null;
+  dueDate: string | null;
+  progressPercent: number;
+  color: string | null;
+  managerEmployeeId: string | null;
+  managerName: string | null;
+  estimatedCost: number | null;
+  actualCost: number | null;
+  currency: string;
+  taskCount: number;
+  completedTaskCount: number;
+  memberCount: number;
+  createdAt: string;
+}
+
+export interface ProjectDetailDto extends ProjectSummaryDto {
+  description: string | null;
+  budget: number | null;
+  completedAt: string | null;
+  completedByName: string | null;
+  milestones: ProjectMilestoneDto[];
+  members: ProjectMemberDto[];
+  recentTasks: ProjectTaskDto[];
+}
+
+export interface ProjectMilestoneDto {
+  id: string;
+  projectId: string;
+  projectName?: string;
+  name: string;
+  description: string | null;
+  dueDate: string | null;
+  status: string;
+  sortOrder: number;
+  completedAt: string | null;
+  progressPercent: number;
+  taskCount?: number;
+  completedTaskCount?: number;
+}
+
+export interface ProjectMilestoneDetailDto extends ProjectMilestoneDto {
+  tasks: ProjectTaskDto[];
+}
+
+export interface ProjectMemberDto {
+  id: string;
+  projectId: string;
+  employeeId: string | null;
+  membershipId: string | null;
+  role: string;
+  status: 'active' | 'disengaged';
+  disengagedAt: string | null;
+  employeeName: string | null;
+  employeeNumber: string | null;
+  jobTitle: string | null;
+  employeePhotoUrl: string | null;
+}
+
+export interface ProjectScheduleMilestoneDto {
+  id: string;
+  name: string;
+  dueDate: string | null;
+  status: string;
+  progressPercent: number;
+}
+
+export interface ProjectScheduleTaskDto {
+  id: string;
+  title: string;
+  startDate: string | null;
+  dueDate: string | null;
+  status: string;
+  milestoneId: string | null;
+  milestoneName: string | null;
+}
+
+export interface ProjectScheduleDto {
+  projectId: string;
+  name: string;
+  startDate: string | null;
+  dueDate: string | null;
+  milestones: ProjectScheduleMilestoneDto[];
+  tasks: ProjectScheduleTaskDto[];
+}
+
+export interface ProjectTaskDto {
+  id: string;
+  projectId: string;
+  projectName?: string;
+  milestoneId: string | null;
+  milestoneName?: string | null;
+  title: string;
+  description: string | null;
+  status: string;
+  priority: string;
+  assigneeEmployeeIds: string[];
+  assigneeNames: string[];
+  assignedByName: string | null;
+  startDate: string | null;
+  dueDate: string | null;
+  sortOrder: number;
+  estimatedHours: number | null;
+  completedAt: string | null;
+  completedByName: string | null;
+  commentCount?: number;
+  canUpdateStatus?: boolean;
+  createdAt: string;
+}
+
+export interface ProjectTaskDetailDto extends ProjectTaskDto {
+  comments: ProjectTaskCommentDto[];
+}
+
+export interface ProjectTaskCommentDto {
+  id: string;
+  taskId: string;
+  body: string;
+  authorName: string | null;
+  createdAt: string;
+}
+
+export interface ProjectBoardColumnDto {
+  status: string;
+  label: string;
+  tasks: ProjectTaskDto[];
+  total: number;
+  hasMore: boolean;
+}
+
+export interface CrmPipelineColumnDto {
+  stage: {
+    id: string;
+    slug: string;
+    label: string;
+    color: string;
+    sortOrder: number;
+    isWon: boolean;
+    isLost: boolean;
+  };
+  leads: CrmLeadDto[];
+  total: number;
+  hasMore: boolean;
+}
+
+export interface ProjectExpenseDto {
+  id: string;
+  projectId: string;
+  projectName?: string;
+  reference: string;
+  description: string;
+  vendorName: string | null;
+  amount: string;
+  expenseDate: string;
+  paymentMethod: string;
+  status: string;
+  expenseAccountId: string | null;
+  notes: string | null;
+  journalPosted: boolean;
+  journalEntryId: string | null;
+  journalEntryNumber: string | null;
+  createdAt: string;
+}
+
+export interface ProjectIncomeDto {
+  id: string;
+  projectId: string;
+  projectName?: string;
+  reference: string;
+  description: string;
+  payerName: string | null;
+  amount: string;
+  incomeDate: string;
+  status: string;
+  revenueAccountId: string | null;
+  notes: string | null;
+  journalPosted: boolean;
+  journalEntryId: string | null;
+  journalEntryNumber: string | null;
+  createdAt: string;
+}
+
+export interface ProjectFinanceSummaryDto {
+  projectId: string;
+  currency: string;
+  budget: number | null;
+  estimatedCost: number | null;
+  actualCost: number | null;
+  totalExpenses: string;
+  totalIncome: string;
+  netPosition: string;
+  approvedExpenseCount: number;
+  receivedIncomeCount: number;
+  pendingLedgerCount: number;
+}
+
+export interface CalendarEntryDto {
+  id: string;
+  title: string;
+  description: string | null;
+  type: 'event' | 'reminder';
+  category:
+    | 'work'
+    | 'personal'
+    | 'schedule'
+    | 'property'
+    | 'maintenance'
+    | 'meeting'
+    | 'finance'
+    | 'compliance'
+    | 'travel';
+  startAt: string;
+  endAt: string;
+  allDay: boolean;
+  location: string | null;
+  reminderMinutesBefore: number | null;
+  color: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PropertyAgentDto {
+  id: string;
+  agentCode: string | null;
+  firstName: string;
+  lastName: string;
+  fullName: string;
+  email: string | null;
+  phone: string | null;
+  jobTitle: string | null;
+  status: string;
+  employeeId: string | null;
+  contactId: string | null;
+  commissionCalcMethod: 'flat' | 'rate';
+  commissionValue: string;
+  commissionTrigger: 'payment_received' | 'sale_closed';
+  bankName: string | null;
+  bankAccountName: string | null;
+  bankAccountNumber: string | null;
+  notes: string | null;
+  activeAssignments?: number;
+  accruedCommissionTotal?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PropertyAgentCommissionPropertySummaryDto {
+  propertyId: string | null;
+  propertyName: string | null;
+  propertyCode: string | null;
+  city: string | null;
+  listingId: string | null;
+  listingTitle: string | null;
+  transactionCount: number;
+  totalBaseAmount: string;
+  totalCommission: string;
+  pendingCommission: string;
+  paidCommission: string;
+  lastAccruedAt: string | null;
+}
+
+export interface PropertyAgentProfileDto {
+  agent: PropertyAgentDto & {
+    specialization: string | null;
+    licenseNumber: string | null;
+  };
+  stats: {
+    totalCommissionEarned: string;
+    pendingCommission: string;
+    paidCommission: string;
+    totalTransactions: number;
+    completedTransactions: number;
+    propertiesWithCommission: number;
+    totalValueCompleted: string;
+    estimatedCommission: string;
+    commissionRate: number | null;
+  };
+  properties: PropertyAgentCommissionPropertySummaryDto[];
+  employee: {
+    id: string;
+    fullName: string;
+    email: string | null;
+    jobTitle: string | null;
+    roles: string[];
+  } | null;
+}
+
+export interface PropertyAgentOverviewDto {
+  activeAgents: number;
+  activeAssignments: number;
+  accruedCommissions: { count: number; total: string };
+  approvedCommissions: { count: number; total: string };
+  paidThisMonth: { count: number; total: string };
+  recentCommissions: PropertyAgentCommissionDto[];
+}
+
+export interface PropertyAgentAssignmentDto {
+  id: string;
+  agentId: string;
+  agentName: string;
+  propertyId: string | null;
+  propertyName: string | null;
+  listingId: string | null;
+  listingTitle: string | null;
+  leadId: string | null;
+  role: string;
+  status: string;
+  commissionCalcMethod: 'flat' | 'rate' | null;
+  commissionValue: string | null;
+  commissionTrigger: 'payment_received' | 'sale_closed' | null;
+  assignedAt: string;
+  completedAt: string | null;
+  notes: string | null;
+  createdAt: string;
+}
+
+export interface PropertyAgentCommissionDto {
+  id: string;
+  agentId: string;
+  agentName: string;
+  assignmentId: string | null;
+  propertyId: string | null;
+  propertyName: string | null;
+  listingId: string | null;
+  listingTitle: string | null;
+  sourceType: string;
+  sourceId: string | null;
+  reference: string;
+  description: string | null;
+  baseAmount: string;
+  calcMethod: 'flat' | 'rate';
+  calcValue: string;
+  commissionAmount: string;
+  currency: string;
+  status: string;
+  payoutId: string | null;
+  accruedAt: string;
+  approvedAt: string | null;
+  paidAt: string | null;
+  notes: string | null;
+  createdAt: string;
+}
+
+export interface PropertyAgentPayoutDto {
+  id: string;
+  agentId: string;
+  agentName: string;
+  reference: string;
+  totalAmount: string;
+  currency: string;
+  status: string;
+  paidAt: string | null;
+  notes: string | null;
+  commissionCount?: number;
+  createdAt: string;
+}
+
+export interface PropertyAgentVisitDto {
+  id: string;
+  agentId: string;
+  agentName: string;
+  assignmentId: string | null;
+  propertyId: string | null;
+  propertyName: string | null;
+  listingId: string | null;
+  listingTitle: string | null;
+  outcome: string;
+  visitedAt: string;
+  notes: string | null;
+  createdAt: string;
+}
+
+export interface PropertyAgentTerritoryDto {
+  id: string;
+  agentId: string;
+  agentName: string;
+  name: string;
+  description: string | null;
+  estateId: string | null;
+  estateName: string | null;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface WorkflowTypeDto {
+  id: string;
+  code: string;
+  name: string;
+  description: string | null;
+  category: string | null;
+  isActive: boolean;
+  routingMode: string;
+  referencePrefix: string;
+  requiresFinancialProcessing: boolean;
+  requiresAccountingAddon: boolean;
+  rules: Record<string, unknown>;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface WorkflowStepDto {
+  id: string;
+  stepOrder: number;
+  status: string;
+  assigneeEmployeeId: string;
+  assigneeName: string | null;
+  dueAt: string | null;
+  completedAt: string | null;
+  createdAt: string;
+}
+
+export interface WorkflowActionDto {
+  id: string;
+  actionType: string;
+  actorMembershipId: string;
+  actorEmployeeId: string | null;
+  actorName: string | null;
+  previousStatus: string;
+  newStatus: string;
+  comment: string | null;
+  reason: string | null;
+  nextAssigneeEmployeeId: string | null;
+  createdAt: string;
+}
+
+export interface WorkflowAttachmentDto {
+  id: string;
+  fileName: string;
+  filePath: string;
+  mimeType: string | null;
+  fileSize: number | null;
+  mediaFileId: string | null;
+  createdAt: string;
+}
+
+export interface WorkflowRequestSummaryDto {
+  id: string;
+  referenceNumber: string;
+  workflowTypeId: string;
+  workflowTypeCode: string;
+  workflowTypeName: string;
+  status: string;
+  title: string;
+  amount: string | null;
+  currency: string;
+  requesterEmployeeId: string | null;
+  requesterName: string | null;
+  currentAssigneeEmployeeId: string | null;
+  currentAssigneeName: string | null;
+  submittedAt: string | null;
+  finallyApprovedAt: string | null;
+  lockVersion: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface WorkflowRequestDetailDto extends WorkflowRequestSummaryDto {
+  description: string | null;
+  payload: Record<string, unknown>;
+  departmentId: string | null;
+  requesterMembershipId: string;
+  version: number;
+  requiresFinancialProcessing: boolean;
+  financialStatus: string;
+  completedAt: string | null;
+  steps: WorkflowStepDto[];
+  actions: WorkflowActionDto[];
+  attachments: WorkflowAttachmentDto[];
+}
+
+export interface WorkflowAuthorizationLimitDto {
+  id: string;
+  workflowTypeId: string | null;
+  employeeId: string | null;
+  roleSlug: string | null;
+  designation: string | null;
+  departmentId: string | null;
+  currency: string;
+  minAmount: string | null;
+  maxAmount: string | null;
+  isUnlimited: boolean;
+  effectiveFrom: string | null;
+  effectiveTo: string | null;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface WorkflowDelegationDto {
+  id: string;
+  delegatorEmployeeId: string;
+  delegatorName: string | null;
+  delegateEmployeeId: string;
+  delegateName: string | null;
+  workflowTypeId: string | null;
+  departmentId: string | null;
+  reason: string | null;
+  startsAt: string;
+  endsAt: string;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface WorkflowEligibleApproverDto {
+  id: string;
+  firstName: string;
+  lastName: string;
+  fullName: string;
+  jobTitle: string | null;
+  departmentName: string | null;
+}
+
+export interface WorkflowOverviewDto {
+  pendingApprovalsCount: number;
+  myRequestsCount: number;
+  draftCount: number;
+  finallyApprovedCount: number;
+  rejectedCount: number;
+}
+
+export interface AiConversationSummaryDto {
+  id: string;
+  title: string;
+  model: string | null;
+  provider: string | null;
+  contextModule: string | null;
+  contextRecordType: string | null;
+  contextRecordId: string | null;
+  messageCount: number;
+  lastMessagePreview: string | null;
+  lastMessageRole: string | null;
+  lastMessageAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AiMessageDto {
+  id: string;
+  role: string;
+  content: string;
+  model: string | null;
+  provider: string | null;
+  promptTokens: number | null;
+  completionTokens: number | null;
+  totalTokens: number | null;
+  createdAt: string;
+}
+
+export interface AiToolCallDto {
+  id: string;
+  toolName: string;
+  classification: string;
+  input: Record<string, unknown>;
+  output: Record<string, unknown> | null;
+  authorized: boolean;
+  executed: boolean;
+  errorMessage: string | null;
+  createdAt: string;
+}
+
+export interface AiPendingConfirmationDto {
+  id: string;
+  toolCallId: string;
+  status: string;
+  summary: string;
+  toolName: string;
+  expiresAt: string;
+  createdAt: string;
+}
+
+export interface AiConversationDetailDto extends AiConversationSummaryDto {
+  messages: AiMessageDto[];
+  pendingConfirmations: AiPendingConfirmationDto[];
+}
+
+export interface AiChatResponseDto {
+  conversationId: string;
+  message: AiMessageDto;
+  toolCalls: AiToolCallDto[];
+  pendingConfirmations: AiPendingConfirmationDto[];
+  usage: {
+    promptTokens: number;
+    completionTokens: number;
+    totalTokens: number;
+  };
+}
+
+export interface AiDailyBriefingDto {
+  greeting: string;
+  summary: string[];
+  insights: Array<{
+    title: string;
+    description: string;
+    severity: 'info' | 'warning' | 'critical';
+    source: string;
+  }>;
+  suggestedPrompts: string[];
+}
+
+export interface AiUsageSummaryDto {
+  periodStart: string;
+  periodEnd: string;
+  requestCount: number;
+  totalTokens: number;
+  toolExecutions: number;
+  estimatedCostUsd: string;
+  monthlyRequestLimit: number;
+  monthlyTokenLimit: number;
+  requestsRemaining: number;
+  tokensRemaining: number;
+}
+
+export interface AiSettingsDto {
+  enabled: boolean;
+  provider: string;
+  model: string;
+  monthlyRequestLimit: number;
+  monthlyTokenLimit: number;
+  requireConfirmationForWrite: boolean;
+  requireConfirmationForSensitive: boolean;
+  allowDestructiveActions: boolean;
+  allowedTools: string[];
+  retentionDays: number;
+}
+
+export interface AiAuditLogDto {
+  id: string;
+  eventType: string;
+  toolName: string | null;
+  action: string | null;
+  targetRecordType: string | null;
+  targetRecordId: string | null;
+  authorized: boolean | null;
+  confirmationStatus: string | null;
+  provider: string | null;
+  model: string | null;
+  success: boolean;
+  errorMessage: string | null;
+  createdAt: string;
+  actorName: string | null;
+}
+
+export interface AiKnowledgeDocumentDto {
+  id: string;
+  title: string;
+  category: string | null;
+  fileName: string;
+  mimeType: string | null;
+  fileSize: number | null;
+  status: string;
+  chunkCount: number;
+  createdAt: string;
 }

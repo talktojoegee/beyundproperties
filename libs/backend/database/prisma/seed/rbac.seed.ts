@@ -135,6 +135,86 @@ export const PERMISSION_SEEDS: PermissionSeed[] = [
     description: 'Cancel subscriptions and manage billing',
     module: 'billing',
   },
+  {
+    slug: PERMISSIONS.PLATFORM_MODEL_SETTINGS_READ,
+    name: 'Read Model Settings',
+    description:
+      'View global model settings (features, families, resolutions, aspect ratios, providers)',
+    module: 'platform',
+  },
+  {
+    slug: PERMISSIONS.PLATFORM_MODEL_SETTINGS_WRITE,
+    name: 'Manage Model Settings',
+    description:
+      'Create, edit, and delete global model settings (features, families, resolutions, aspect ratios, providers)',
+    module: 'platform',
+  },
+  {
+    slug: PERMISSIONS.PLATFORM_MODEL_REGISTRY_READ,
+    name: 'Read Model Registry',
+    description: 'View global model registry entries',
+    module: 'platform',
+  },
+  {
+    slug: PERMISSIONS.PLATFORM_MODEL_REGISTRY_WRITE,
+    name: 'Manage Model Registry',
+    description: 'Create, edit, and delete global model registry entries',
+    module: 'platform',
+  },
+  {
+    slug: PERMISSIONS.PLATFORM_ADDON_CATALOG_READ,
+    name: 'Read Addon Catalog',
+    description: 'View marketplace addon prices, intervals, and trial settings',
+    module: 'platform',
+  },
+  {
+    slug: PERMISSIONS.PLATFORM_ADDON_CATALOG_WRITE,
+    name: 'Manage Addon Catalog',
+    description: 'Update marketplace addon prices, billing interval, and trial length',
+    module: 'platform',
+  },
+  {
+    slug: PERMISSIONS.PLATFORM_TENANTS_READ,
+    name: 'Read Platform Tenants',
+    description: 'View all workspaces, members, addon adoption, and tenant counters',
+    module: 'platform',
+  },
+  {
+    slug: PERMISSIONS.PLATFORM_TENANTS_WRITE,
+    name: 'Manage Platform Tenants',
+    description: 'Provision and update workspaces from the platform control centre',
+    module: 'platform',
+  },
+  {
+    slug: PERMISSIONS.PLATFORM_ADMINS_READ,
+    name: 'Read Platform Admins',
+    description: 'View Control Centre operators and their assigned roles',
+    module: 'platform',
+  },
+  {
+    slug: PERMISSIONS.PLATFORM_ADMINS_WRITE,
+    name: 'Manage Platform Admins',
+    description: 'Create, update, and suspend Control Centre operators',
+    module: 'platform',
+  },
+  {
+    slug: PERMISSIONS.PLATFORM_REPORTS_READ,
+    name: 'Generate Platform Reports',
+    description: 'Generate and export Control Centre reports as PDF or Excel',
+    module: 'platform',
+  },
+  {
+    slug: PERMISSIONS.PLATFORM_EMAILS_READ,
+    name: 'Read Email Templates',
+    description: 'View transactional email templates, automations, and delivery logs',
+    module: 'platform',
+  },
+  {
+    slug: PERMISSIONS.PLATFORM_EMAILS_WRITE,
+    name: 'Manage Email Templates',
+    description: 'Edit email templates, automations, and send test messages',
+    module: 'platform',
+  },
 ];
 
 export interface SystemRoleSeed {
@@ -225,7 +305,45 @@ export const SYSTEM_ROLE_SEEDS: SystemRoleSeed[] = [
     slug: SYSTEM_ROLES.EMPLOYEE,
     name: 'Employee',
     description: 'Basic employee access',
-    permissionSlugs: [PERMISSIONS.TENANT_READ],
+    permissionSlugs: [
+      PERMISSIONS.TENANT_READ,
+      PERMISSIONS.MARKETPLACE_READ,
+      PERMISSIONS.ADDON_INSTALL,
+    ],
+  },
+  {
+    slug: SYSTEM_ROLES.PLATFORM_ADMIN,
+    name: 'Platform Admin',
+    description: 'Full Control Centre access — tenants, billing, operators, and reports',
+    permissionSlugs: [
+      PERMISSIONS.PLATFORM_MODEL_SETTINGS_READ,
+      PERMISSIONS.PLATFORM_MODEL_SETTINGS_WRITE,
+      PERMISSIONS.PLATFORM_MODEL_REGISTRY_READ,
+      PERMISSIONS.PLATFORM_MODEL_REGISTRY_WRITE,
+      PERMISSIONS.PLATFORM_ADDON_CATALOG_READ,
+      PERMISSIONS.PLATFORM_ADDON_CATALOG_WRITE,
+      PERMISSIONS.PLATFORM_TENANTS_READ,
+      PERMISSIONS.PLATFORM_TENANTS_WRITE,
+      PERMISSIONS.PLATFORM_ADMINS_READ,
+      PERMISSIONS.PLATFORM_ADMINS_WRITE,
+      PERMISSIONS.PLATFORM_REPORTS_READ,
+      PERMISSIONS.PLATFORM_EMAILS_READ,
+      PERMISSIONS.PLATFORM_EMAILS_WRITE,
+    ],
+  },
+  {
+    slug: SYSTEM_ROLES.PLATFORM_OPERATOR,
+    name: 'Platform Operator',
+    description: 'Read-only Control Centre access — cannot manage other operators',
+    permissionSlugs: [
+      PERMISSIONS.PLATFORM_MODEL_SETTINGS_READ,
+      PERMISSIONS.PLATFORM_MODEL_REGISTRY_READ,
+      PERMISSIONS.PLATFORM_ADDON_CATALOG_READ,
+      PERMISSIONS.PLATFORM_TENANTS_READ,
+      PERMISSIONS.PLATFORM_ADMINS_READ,
+      PERMISSIONS.PLATFORM_REPORTS_READ,
+      PERMISSIONS.PLATFORM_EMAILS_READ,
+    ],
   },
 ];
 

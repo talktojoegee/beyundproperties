@@ -55,8 +55,17 @@ export const hrEmployeePayFrequencyEnum = z.enum([
 
 const hrEmployeeSalaryFieldsSchema = {
   baseSalary: z.coerce.number().min(0).optional().nullable(),
+  housingAllowance: z.coerce.number().min(0).optional().nullable(),
+  transportAllowance: z.coerce.number().min(0).optional().nullable(),
+  annualRentPaid: z.coerce.number().min(0).optional().nullable(),
+  nhfEnabled: z.boolean().optional(),
+  nhisEnabled: z.boolean().optional(),
   payFrequency: hrEmployeePayFrequencyEnum.optional().nullable(),
   salaryCurrency: z.string().length(3).optional().nullable(),
+  accountName: z.string().max(255).optional(),
+  bankName: z.string().max(255).optional(),
+  accountNumber: z.string().max(50).optional(),
+  sortCode: z.string().max(50).optional(),
 };
 
 const hrEmployeeProfileFieldsSchema = {
@@ -80,6 +89,7 @@ export const createHrEmployeeSchema = z.object({
   firstName: z.string().min(1).max(100),
   lastName: z.string().min(1).max(100),
   email: z.string().email().max(255).optional().or(z.literal('')),
+  sendInviteEmail: z.boolean().optional().default(true),
   phone: z.string().max(50).optional(),
   jobTitle: z.string().max(255).optional(),
   status: hrEmployeeStatusEnum.optional(),
@@ -156,4 +166,67 @@ export type UpdateHrPublicHolidayInput = z.infer<
 >;
 export type ListHrPublicHolidaysInput = z.infer<
   typeof listHrPublicHolidaysSchema
+>;
+
+const workTimeSchema = z
+  .string()
+  .regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Use HH:mm format (e.g. 09:00)');
+
+const ipOrCidrSchema = z
+  .string()
+  .trim()
+  .min(7)
+  .max(45)
+  .refine(
+    (value) =>
+      /^(\d{1,3}\.){3}\d{1,3}(\/\d{1,2})?$/.test(value) ||
+      value === '::1' ||
+      value === '127.0.0.1',
+    'Enter a valid IPv4 address or CIDR (e.g. 192.168.1.0/24)',
+  );
+
+export const updateHrAttendanceSettingsSchema = z
+  .object({
+    workDayStart: workTimeSchema.optional(),
+    workDayEnd: workTimeSchema.optional(),
+    timezone: z.string().min(1).max(64).optional(),
+    allowRemoteAttendance: z.boolean().optional(),
+    allowedIpAddresses: z.array(ipOrCidrSchema).optional(),
+    enforceWorkHours: z.boolean().optional(),
+  })
+  .refine(
+    (value) => {
+      if (!value.workDayStart || !value.workDayEnd) return true;
+      const [sh, sm] = value.workDayStart.split(':').map(Number);
+      const [eh, em] = value.workDayEnd.split(':').map(Number);
+      return eh * 60 + em > sh * 60 + sm;
+    },
+    {
+      message: 'Work day end must be after work day start',
+      path: ['workDayEnd'],
+    },
+  );
+
+export type UpdateHrAttendanceSettingsInput = z.infer<
+  typeof updateHrAttendanceSettingsSchema
+>;
+
+export const hrAttendanceEntryStatusEnum = z.enum(['open', 'closed']);
+
+export const listHrAttendanceEntriesSchema = paginationSchema.extend({
+  status: hrAttendanceEntryStatusEnum.optional(),
+  employeeId: z.string().uuid().optional(),
+  departmentId: z.string().uuid().optional(),
+  dateFrom: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional(),
+  dateTo: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional(),
+});
+
+export type ListHrAttendanceEntriesInput = z.infer<
+  typeof listHrAttendanceEntriesSchema
 >;

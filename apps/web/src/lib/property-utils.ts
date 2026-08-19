@@ -1,4 +1,7 @@
 import type { PropertyStatusOptionDto } from '@saas/types';
+import { isProtectedPropertyStatus } from '@saas/constants';
+
+export { isProtectedPropertyStatus };
 
 type BadgeTone =
   | 'gray'
@@ -91,8 +94,21 @@ export function resolveApiAssetUrl(path: string): string {
   if (path.startsWith('http')) {
     return path;
   }
+
   const apiBase =
-    process.env['NEXT_PUBLIC_API_URL'] ?? 'http://localhost:3000/api/v1';
+    process.env['NEXT_PUBLIC_API_URL'] ?? 'http://localhost:3002/api/v1';
   const origin = apiBase.replace(/\/api\/v1\/?$/, '');
-  return `${origin}${path.startsWith('/') ? path : `/${path}`}`;
+  const apiPrefix = '/api/v1';
+
+  let normalized = path.startsWith('/') ? path : `/${path}`;
+
+  // Property images may be returned as tenantId/propertyId/fileName
+  if (
+    !normalized.startsWith(apiPrefix) &&
+    !normalized.includes('/uploads/')
+  ) {
+    normalized = `${apiPrefix}/uploads/properties${normalized}`;
+  }
+
+  return `${origin}${normalized}`;
 }

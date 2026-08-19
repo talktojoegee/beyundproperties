@@ -68,6 +68,14 @@ export class HrEmployeesController {
     return this.stats.getStatusCounts(tenant.tenantId!);
   }
 
+  @Get('me/profile')
+  myProfile(
+    @CurrentTenant() tenant: TenantContextData,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.employees.getMyProfile(tenant.tenantId!, user.userId);
+  }
+
   @Get(':id/media')
   @RequireAddon(ADDON_SLUGS.MEDIA)
   @RequirePermissions(HR_PERMISSIONS.READ)
@@ -137,6 +145,24 @@ export class HrEmployeesController {
       id,
       user.userId,
       parsed,
+      true,
+    );
+  }
+
+  @Get(':id/payslips/:payslipId/pdf')
+  @RequireAddon(ADDON_SLUGS.PAYROLL)
+  @RequirePermissions(HR_PERMISSIONS.READ)
+  payslipPdf(
+    @CurrentTenant() tenant: TenantContextData,
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Param('payslipId', ParseUUIDPipe) payslipId: string,
+  ) {
+    return this.profileData.getPayslipPdf(
+      tenant.tenantId!,
+      id,
+      payslipId,
+      user.userId,
       true,
     );
   }

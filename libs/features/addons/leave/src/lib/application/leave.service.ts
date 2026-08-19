@@ -11,6 +11,7 @@ import {
   CreateLeaveTypeInput,
   ListLeaveApplicationsInput,
   ListLeaveCalendarInput,
+  ListLeavePublicHolidaysInput,
   UpdateLeaveApplicationStatusInput,
   UpdateLeaveTypeInput,
 } from '@saas/validation';
@@ -258,8 +259,14 @@ export class LeaveService {
   }
 
   async listCalendar(tenantId: string, query: ListLeaveCalendarInput) {
-    const start = new Date(Date.UTC(query.year, query.month - 1, 1));
-    const end = new Date(Date.UTC(query.year, query.month, 0));
+    const start =
+      query.dateFrom && query.dateTo
+        ? this.parseDate(query.dateFrom)
+        : new Date(Date.UTC(query.year!, query.month! - 1, 1));
+    const end =
+      query.dateFrom && query.dateTo
+        ? this.parseDate(query.dateTo)
+        : new Date(Date.UTC(query.year!, query.month!, 0));
 
     const rows = await this.prisma.hrLeaveApplication.findMany({
       where: {
@@ -271,7 +278,11 @@ export class LeaveService {
       orderBy: [{ startDate: 'asc' }, { createdAt: 'asc' }],
       include: {
         employee: {
-          select: { firstName: true, lastName: true },
+          select: {
+            firstName: true,
+            lastName: true,
+            department: { select: { name: true } },
+          },
         },
       },
     });
@@ -280,11 +291,38 @@ export class LeaveService {
       id: row.id,
       employeeId: row.employeeId,
       employeeName: `${row.employee.firstName} ${row.employee.lastName}`.trim(),
+      departmentName: row.employee.department?.name ?? null,
       leaveType: row.leaveType,
-      startDate: row.startDate.toISOString().slice(0, 10),
-      endDate: row.endDate.toISOString().slice(0, 10),
+      startDate: this.formatDateOnly(row.startDate),
+      endDate: this.formatDateOnly(row.endDate),
       days: Number(row.days),
       status: row.status,
+      reason: row.reason,
+    }));
+  }
+
+  async listPublicHolidays(
+    tenantId: string,
+    query: ListLeavePublicHolidaysInput,
+  ) {
+    const rows = await this.prisma.hrPublicHoliday.findMany({
+      where: {
+        tenantId,
+        ...(query.year
+          ? {
+              startDate: { lte: new Date(Date.UTC(query.year, 11, 31)) },
+              endDate: { gte: new Date(Date.UTC(query.year, 0, 1)) },
+            }
+          : {}),
+      },
+      orderBy: [{ startDate: 'asc' }, { name: 'asc' }],
+    });
+
+    return rows.map((row) => ({
+      id: row.id,
+      name: row.name,
+      startDate: this.formatDateOnly(row.startDate),
+      endDate: this.formatDateOnly(row.endDate),
     }));
   }
 
@@ -521,8 +559,8 @@ export class LeaveService {
       employeeId: row.employeeId,
       employeeName: `${row.employee.firstName} ${row.employee.lastName}`.trim(),
       leaveType: row.leaveType,
-      startDate: row.startDate.toISOString().slice(0, 10),
-      endDate: row.endDate.toISOString().slice(0, 10),
+      startDate: this.formatDateOnly(row.startDate),
+      endDate: this.formatDateOnly(row.endDate),
       days: Number(row.days),
       status: row.status,
       reason: row.reason,
@@ -539,6 +577,13 @@ export class LeaveService {
       data: [],
       meta: { page, limit, total: 0, totalPages: 1 },
     };
+  }
+
+  private formatDateOnly(date: Date) {
+    const year = date.getUTCFullYear();
+    const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+    const day = String(date.getUTCDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
   }
 
   private parseDate(value: string) {

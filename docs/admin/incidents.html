@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Incidents — SaaS Properties Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script src="assets/admin-theme.js"></script>
+    <link rel="stylesheet" href="assets/admin.css" />
+  </head>
+  <body data-page="incidents">
+    <div class="layout">
+      <aside class="sidebar" id="admin-sidebar"></aside>
+      <main class="main" id="page-root"></main>
+    </div>
+    <script src="assets/admin.js"></script>
+    <script>
+      Admin.mountPage(
+        Admin.topbar('Incidents', 'Platform incidents, degraded services, and resolution timeline.', Admin.defaultActions() + '<button class="btn btn-primary" type="button">Declare incident</button>') +
+        `<div class="grid grid-kpi mb-3">
+          <div class="card kpi violet"><div class="kpi-label">Open incidents</div><div class="kpi-value">1</div><div class="kpi-trend down">Media latency</div></div>
+          <div class="card kpi green"><div class="kpi-label">Resolved (30d)</div><div class="kpi-value">4</div><div class="kpi-trend neutral">Avg 2.1h MTTR</div></div>
+          <div class="card kpi blue"><div class="kpi-label">Degraded services</div><div class="kpi-value">2</div><div class="kpi-trend neutral">Media, Stripe</div></div>
+          <div class="card kpi cyan"><div class="kpi-label">Affected tenants</div><div class="kpi-value">12</div><div class="kpi-trend neutral">Media uploads</div></div>
+        </div>
+        <div class="section-title">Active incidents</div>
+        <div class="incident-card sev-high">
+          <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:0.5rem">
+            <strong>INC-2026-014 — Media upload latency elevated</strong>
+            <span class="status degraded"><span class="dot"></span> investigating</span>
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.65rem">p95 upload times exceeded 2s threshold. Storage sync queue backing up. Started 22:33 WAT.</p>
+          <div class="progress-track"><div class="progress-fill" style="width:35%"></div></div>
+          <p style="font-size:0.72rem;color:var(--text-dim);margin-top:0.45rem">Impact: 12 tenants · Severity: Medium · Owner: Platform Ops</p>
+        </div>
+        <div class="section-title">Resolved</div>
+        <div class="incident-card sev-low">
+          <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:0.35rem">
+            <strong>INC-2026-011 — Postgres connection pool saturation</strong>
+            <span class="status healthy"><span class="dot"></span> resolved</span>
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-muted)">Resolved by increasing pool size and restarting API workers. Duration: 47 minutes.</p>
+        </div>
+        <div class="section-title">Incident timeline</div>
+        <div class="card"><div class="card-body"><div class="feed" id="incident-feed"></div></div></div>`);
+      Admin.renderFeed('incident-feed', [
+        { time: '22:40:00', msg: '<strong>INC-014</strong> Engineering investigating media worker backlog', tag: 'warn' },
+        { time: '22:33:41', msg: '<strong>INC-014</strong> Alert triggered — media p95 &gt; 2s', tag: 'warn' },
+        { time: '21:15:00', msg: '<strong>INC-011</strong> Marked resolved — pool config updated', tag: 'info' },
+        { time: '20:28:00', msg: '<strong>INC-011</strong> Postgres pool at 18/20 connections', tag: 'warn' },
+      ]);
+    </script>
+  </body>
+</html>

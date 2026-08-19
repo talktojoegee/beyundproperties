@@ -7,60 +7,46 @@ import {
   AddonSubscriptionDto,
   TenantAddonDto,
 } from '@saas/types';
+import { AddonBillingTermMonths } from '@saas/constants';
 import { useCartStore } from '@saas/stores';
 import { Badge, Button, CurrencyDisplay, Dialog } from '@saas/ui';
 import { Check, CircleCheck, ShoppingCart, Sparkles } from 'lucide-react';
+import { useState } from 'react';
+import { AddonBillingTermDialog } from '../billing/addon-billing-term-dialog';
 import { normalizeAddonCatalogItem } from '../../lib/addon-catalog-utils';
 import {
+  formatAddonDate,
   getAddonActiveLabel,
+  getAddonBillingPeriod,
+  getAddonCheckoutAction,
+  getAddonCheckoutActionLabel,
   isAddonActiveForTenant,
 } from '../../lib/marketplace-utils';
-
-function formatDate(value: string | null | undefined): string | null {
-  if (!value) {
-    return null;
-  }
-  return new Date(value).toLocaleDateString(undefined, {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  });
-}
+import { completeBillingCheckout } from '../../lib/billing-checkout';
 
 function SubscriptionDates({
   tenantAddon,
   subscription,
+  isPaid,
 }: {
   tenantAddon?: TenantAddonDto;
   subscription?: AddonSubscriptionDto;
+  isPaid?: boolean;
 }) {
-  if (!tenantAddon && !subscription) {
+  const period = getAddonBillingPeriod(tenantAddon, subscription, { isPaid });
+  if (!period) {
     return null;
   }
 
+  const started = formatAddonDate(period.startedAt);
+  const ended = formatAddonDate(period.endsAt);
   const rows: Array<{ label: string; value: string }> = [];
 
-  const installedAt = formatDate(tenantAddon?.installedAt);
-  if (installedAt) {
-    rows.push({ label: 'Installed', value: installedAt });
+  if (started) {
+    rows.push({ label: 'Started', value: started });
   }
-
-  const trialEndsAt = formatDate(tenantAddon?.trialEndsAt);
-  if (trialEndsAt && tenantAddon?.status === 'trial') {
-    rows.push({ label: 'Trial ends', value: trialEndsAt });
-  }
-
-  const activatedAt = formatDate(tenantAddon?.activatedAt);
-  if (activatedAt) {
-    rows.push({ label: 'Activated', value: activatedAt });
-  }
-
-  const periodEnd = formatDate(subscription?.currentPeriodEnd);
-  if (periodEnd && subscription) {
-    rows.push({
-      label: subscription.cancelAtPeriodEnd ? 'Ends on' : 'Renews on',
-      value: periodEnd,
-    });
+  if (ended && period.endedLabel) {
+    rows.push({ label: period.endedLabel, value: ended });
   }
 
   if (rows.length === 0) {
@@ -121,6 +107,8 @@ export function AddonDetailModal({
   const inCart = useCartStore((state) =>
     addon ? state.items.some((item) => item.slug === addon.slug) : false,
   );
+  const [subscribing, setSubscribing] = useState(false);
+  const [termOpen, setTermOpen] = useState(false);
 
   if (!addon) {
     return null;
@@ -129,11 +117,10 @@ export function AddonDetailModal({
   const normalizedAddon = normalizeAddonCatalogItem(addon, catalog);
   const price = Number(normalizedAddon.price);
   const isPaid = price > 0;
+  const checkoutAction = getAddonCheckoutAction(tenantAddon, subscription);
   const isInstalled = Boolean(tenantAddon);
   const isActiveForTenant = isAddonActiveForTenant(tenantAddon, subscription);
   const activeLabel = getAddonActiveLabel(tenantAddon, subscription);
-  const hasActiveSubscription =
-    subscription && ['active', 'trialing'].includes(subscription.status);
   const relatedAddons = catalog.filter((item) =>
     (normalizedAddon.relatedAddons ?? []).includes(item.slug),
   );
@@ -156,19 +143,31 @@ export function AddonDetailModal({
     }
   }
 
-  async function handleSubscribeNow() {
+  async function handleSubscribeNow(termMonths: AddonBillingTermMonths) {
+    setSubscribing(true);
+    setTermOpen(false);
     try {
       if (!isInstalled) {
         await installAddon.mutateAsync(addon.slug);
       }
-      await checkout.mutateAsync({
+      const session = await checkout.mutateAsync({
         addonSlug: addon.slug,
+        termMonths,
         ...(selectedProvider
           ? { provider: selectedProvider as 'stripe' | 'paystack' }
           : {}),
       });
+
+      await completeBillingCheckout(session, {
+        addonSlug: addon.slug,
+        onSuccess: () => onBanner(`${addon.name} subscription is active.`),
+        onCancel: () => onBanner('Checkout was cancelled.'),
+        onError: onError,
+      });
     } catch (err) {
       onError(err instanceof ApiError ? err.message : 'Checkout failed.');
+    } finally {
+      setSubscribing(false);
     }
   }
 
@@ -182,9 +181,13 @@ export function AddonDetailModal({
   }
 
   const busy =
-    installAddon.isPending || activateAddon.isPending || checkout.isPending;
+    installAddon.isPending ||
+    activateAddon.isPending ||
+    checkout.isPending ||
+    subscribing;
 
   return (
+    <>
     <Dialog
       open={open}
       onClose={onClose}
@@ -210,14 +213,12 @@ export function AddonDetailModal({
               {activeLabel}
             </Badge>
           )}
-          {subscription?.cancelAtPeriodEnd && (
-            <Badge tone="amber">Cancels at period end</Badge>
-          )}
         </div>
 
         <SubscriptionDates
           tenantAddon={tenantAddon}
           subscription={subscription}
+          isPaid={isPaid}
         />
 
         <section>
@@ -304,20 +305,24 @@ export function AddonDetailModal({
                   variant="outline"
                   className="sm:flex-1"
                   disabled={busy || enabledProvidersCount === 0}
-                  onClick={() => void handleSubscribeNow()}
+                  onClick={() => setTermOpen(true)}
                 >
-                  {checkout.isPending ? 'Redirecting...' : 'Subscribe now'}
+                  {subscribing
+                    ? 'Opening payment…'
+                    : getAddonCheckoutActionLabel(checkoutAction)}
                 </Button>
               )}
             </>
-          ) : isPaid && !hasActiveSubscription ? (
+          ) : isPaid ? (
             <Button
               type="button"
               className="sm:flex-1"
               disabled={busy || enabledProvidersCount === 0}
-              onClick={() => void handleSubscribeNow()}
+              onClick={() => setTermOpen(true)}
             >
-              {checkout.isPending ? 'Redirecting...' : 'Subscribe now'}
+              {subscribing
+                ? 'Opening payment…'
+                : getAddonCheckoutActionLabel(checkoutAction)}
             </Button>
           ) : tenantAddon?.status === 'trial' ? (
             <Button
@@ -331,7 +336,7 @@ export function AddonDetailModal({
             </Button>
           ) : null}
 
-          {isPaid && !hasActiveSubscription && (
+          {isPaid && (
             <Button
               type="button"
               variant={inCart ? 'outline' : 'secondary'}
@@ -352,5 +357,17 @@ export function AddonDetailModal({
         </div>
       </div>
     </Dialog>
+    <AddonBillingTermDialog
+      open={termOpen}
+      addon={addon}
+      action={checkoutAction}
+      currentPeriodEnd={
+        tenantAddon?.currentPeriodEnd ?? subscription?.currentPeriodEnd
+      }
+      confirming={subscribing}
+      onClose={() => setTermOpen(false)}
+      onConfirm={(termMonths) => void handleSubscribeNow(termMonths)}
+    />
+    </>
   );
 }

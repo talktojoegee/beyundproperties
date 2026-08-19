@@ -121,15 +121,23 @@ export default function LoginPage() {
             {...register('password')}
           />
 
-          <div className="flex items-center gap-2">
-            <Checkbox
-              id="rememberMe"
-              disabled={busy}
-              {...register('rememberMe')}
-            />
-            <label htmlFor="rememberMe" className="text-sm text-slate-600">
-              Remember me
-            </label>
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <Checkbox
+                id="rememberMe"
+                disabled={busy}
+                {...register('rememberMe')}
+              />
+              <label htmlFor="rememberMe" className="text-sm text-slate-600">
+                Remember me
+              </label>
+            </div>
+            <Link
+              href="/forgot-password"
+              className="text-sm font-medium text-brand-600 hover:text-brand-700"
+            >
+              Forgot password?
+            </Link>
           </div>
 
           <Button type="submit" className="auth-submit w-full" loading={busy}>

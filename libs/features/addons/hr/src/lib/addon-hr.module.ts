@@ -1,6 +1,9 @@
 import { Module } from '@nestjs/common';
 import { AuthModule } from '@saas/auth';
+import { PermissionsModule } from '@saas/permissions';
 import { TenancyModule } from '@saas/tenancy';
+import { HrAttendanceSettingsService } from './application/hr-attendance-settings.service';
+import { HrAttendanceService } from './application/hr-attendance.service';
 import { HrDefaultsService } from './application/hr-defaults.service';
 import { HrDepartmentService } from './application/hr-department.service';
 import { HrEmployeeAuditService } from './application/hr-employee-audit.service';
@@ -10,15 +13,17 @@ import { HrEmployeeService } from './application/hr-employee.service';
 import { HrPublicHolidayService } from './application/hr-public-holiday.service';
 import { HrStatsService } from './application/hr-stats.service';
 import { HrAddon, hrAddonProvider } from './hr.addon';
+import { HrAttendanceController } from './presentation/hr-attendance.controller';
 import { HrController } from './presentation/hr.controller';
 import { HrDepartmentsController } from './presentation/hr-departments.controller';
 import { HrEmployeesController } from './presentation/hr-employees.controller';
 import { HrPublicHolidaysController } from './presentation/hr-public-holidays.controller';
 
 @Module({
-  imports: [AuthModule, TenancyModule],
+  imports: [AuthModule, PermissionsModule, TenancyModule],
   controllers: [
     HrController,
+    HrAttendanceController,
     HrDepartmentsController,
     HrEmployeesController,
     HrPublicHolidaysController,
@@ -34,6 +39,8 @@ import { HrPublicHolidaysController } from './presentation/hr-public-holidays.co
     HrEmployeeDocumentService,
     HrPublicHolidayService,
     HrStatsService,
+    HrAttendanceService,
+    HrAttendanceSettingsService,
   ],
   exports: [hrAddonProvider],
 })

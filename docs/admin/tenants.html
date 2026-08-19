@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tenants — SaaS Properties Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script src="assets/admin-theme.js"></script>
+    <link rel="stylesheet" href="assets/admin.css" />
+  </head>
+  <body data-page="tenants">
+    <div class="layout">
+      <aside class="sidebar" id="admin-sidebar"></aside>
+      <main class="main" id="page-root"></main>
+    </div>
+    <script src="assets/admin.js"></script>
+    <script>
+      Admin.mountPage(
+        Admin.topbar('Tenants', 'All workspaces on the platform — status, plan, and addon adoption.', Admin.defaultActions('Admin.touchRefresh()') + '<button class="btn btn-primary" type="button">Provision tenant</button>') +
+        `<div class="grid grid-kpi mb-3">
+          <div class="card kpi blue"><div class="kpi-label">Total tenants</div><div class="kpi-value">128</div><div class="kpi-trend up">+6 this week</div></div>
+          <div class="card kpi green"><div class="kpi-label">Active</div><div class="kpi-value">119</div><div class="kpi-trend neutral">93%</div></div>
+          <div class="card kpi violet"><div class="kpi-label">On trial</div><div class="kpi-value">14</div><div class="kpi-trend neutral">Avg 9 days left</div></div>
+          <div class="card kpi cyan"><div class="kpi-label">Suspended</div><div class="kpi-value">2</div><div class="kpi-trend down">Billing overdue</div></div>
+        </div>
+        <div class="toolbar">
+          <input class="search-input" type="search" placeholder="Search by name or slug…" />
+          <select class="select-input"><option>All statuses</option><option>Active</option><option>Trial</option><option>Suspended</option></select>
+        </div>
+        <div class="card"><div class="card-body table-wrap"><table><thead><tr><th>Tenant</th><th>Slug</th><th>Status</th><th>Plan MRR</th><th>Addons</th><th>Users</th><th>Created</th></tr></thead><tbody>
+          <tr><td><strong>Acme Estates</strong></td><td class="mono">acme-estates</td><td><span class="status healthy"><span class="dot"></span> active</span></td><td class="mono">$248</td><td>8</td><td>24</td><td class="mono">2025-11-02</td></tr>
+          <tr><td><strong>Urban Living Co</strong></td><td class="mono">urban-living</td><td><span class="status healthy"><span class="dot"></span> active</span></td><td class="mono">$189</td><td>6</td><td>18</td><td class="mono">2026-01-14</td></tr>
+          <tr><td><strong>Greenfield PM</strong></td><td class="mono">greenfield-pm</td><td><span class="status healthy"><span class="dot"></span> active</span></td><td class="mono">$312</td><td>11</td><td>31</td><td class="mono">2025-08-22</td></tr>
+          <tr><td><strong>Skyline Rentals</strong></td><td class="mono">skyline-rentals</td><td><span class="status degraded"><span class="dot"></span> trial</span></td><td class="mono">$0</td><td>4</td><td>7</td><td class="mono">2026-06-18</td></tr>
+          <tr><td><strong>Harbor Properties</strong></td><td class="mono">harbor-props</td><td><span class="status healthy"><span class="dot"></span> active</span></td><td class="mono">$156</td><td>5</td><td>12</td><td class="mono">2026-03-09</td></tr>
+          <tr><td><strong>Northgate Homes</strong></td><td class="mono">northgate</td><td><span class="status down"><span class="dot"></span> suspended</span></td><td class="mono">$0</td><td>3</td><td>9</td><td class="mono">2025-12-01</td></tr>
+        </tbody></table></div></div>`);
+    </script>
+  </body>
+</html>

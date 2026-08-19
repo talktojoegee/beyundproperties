@@ -1,8 +1,22 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { getAddonMarketing } from '@saas/constants';
-import { AddonEntitlementStatus } from '@saas/constants';
-import { PrismaService } from '@saas/database';
+import {
+  AddonEntitlementStatus,
+  addAddonBillingMonths,
+  CORE_ADDON_SLUGS,
+  EXPIRED_ADDON_STATUSES,
+  getAddonMarketing,
+  isReadableAddonEntitlement,
+  isWritableAddonEntitlement,
+  parseAddonBillingConfig,
+  parseAddonBillingTermMonths,
+  resolveEffectiveAddonStatus,
+} from '@saas/constants';
+import { Prisma, PrismaService } from '@saas/database';
 import { AddonCatalogItem, TenantAddonSummary } from '@saas/domain-marketplace';
+import {
+  ListPlatformAddonCatalogQuery,
+  UpdateAddonPricingInput,
+} from '@saas/validation';
 
 type AddonWithRelations = {
   id: string;
@@ -58,52 +72,79 @@ export class AddonCatalogService {
   async listTenantAddons(tenantId: string): Promise<TenantAddonSummary[]> {
     const rows = await this.prisma.tenantAddon.findMany({
       where: { tenantId },
-      include: { addon: true },
+      include: { addon: true, subscription: true },
       orderBy: { installedAt: 'desc' },
     });
 
-    return rows.map((row) => this.toTenantAddonSummary(row));
+    await this.persistExpiredAddonStatuses(rows);
+    await this.persistMissingPaidPeriodEnds(rows);
+
+    return rows.map((row) =>
+      this.toTenantAddonSummary({
+        ...row,
+        status: resolveEffectiveAddonStatus(this.toEntitlementDates(row)),
+      }),
+    );
   }
 
   async getTenantAddon(tenantId: string, addonSlug: string) {
-    return this.prisma.tenantAddon.findFirst({
+    const row = await this.prisma.tenantAddon.findFirst({
       where: {
         tenantId,
         addon: { slug: addonSlug },
       },
-      include: { addon: true },
+      include: { addon: true, subscription: true },
     });
+
+    if (!row) {
+      return null;
+    }
+
+    await this.persistExpiredAddonStatuses([row]);
+    await this.persistMissingPaidPeriodEnds([row]);
+    const effectiveStatus = resolveEffectiveAddonStatus(
+      this.toEntitlementDates(row),
+    );
+
+    return {
+      ...row,
+      status: effectiveStatus as typeof row.status,
+    };
   }
 
   async getActiveAddonSlugs(tenantId: string): Promise<string[]> {
     const rows = await this.prisma.tenantAddon.findMany({
-      where: {
-        tenantId,
-        status: {
-          in: ['trial', 'active', 'grace', 'readonly'],
-        },
-      },
-      include: { addon: true },
+      where: { tenantId },
+      include: { addon: true, subscription: true },
     });
 
-    return rows.map((row) => row.addon.slug);
+    await this.persistExpiredAddonStatuses(rows);
+    await this.persistMissingPaidPeriodEnds(rows);
+
+    return rows
+      .filter((row) => {
+        if (CORE_ADDON_SLUGS.includes(row.addon.slug as (typeof CORE_ADDON_SLUGS)[number])) {
+          return !EXPIRED_ADDON_STATUSES.has(row.status);
+        }
+        return isReadableAddonEntitlement(this.toEntitlementDates(row));
+      })
+      .map((row) => row.addon.slug);
   }
 
-  isReadableStatus(status: string): boolean {
-    return (
-      status === AddonEntitlementStatus.Trial ||
-      status === AddonEntitlementStatus.Active ||
-      status === AddonEntitlementStatus.GracePeriod ||
-      status === AddonEntitlementStatus.ReadOnly
-    );
+  isReadableStatus(
+    status: string,
+    trialEndsAt?: Date | string | null,
+    graceEndsAt?: Date | string | null,
+  ): boolean {
+    return isReadableAddonEntitlement({ status, trialEndsAt, graceEndsAt });
   }
 
-  isWritableStatus(status: string): boolean {
-    return (
-      status === AddonEntitlementStatus.Trial ||
-      status === AddonEntitlementStatus.Active ||
-      status === AddonEntitlementStatus.GracePeriod
-    );
+  isWritableStatus(
+    status: string,
+    trialEndsAt?: Date | string | null,
+    graceEndsAt?: Date | string | null,
+  ): boolean {
+    return isWritableAddonEntitlement({ status, trialEndsAt, graceEndsAt });
   }
 
   toTenantAddonSummary(row: {
@@ -115,18 +156,128 @@ export class AddonCatalogService {
     installedAt: Date;
     activatedAt: Date | null;
     addon: { slug: string; name: string };
+    subscription?: {
+      id: string;
+      status: string;
+      currentPeriodEnd: Date | null;
+    } | null;
   }): TenantAddonSummary {
     return {
       id: row.id,
       addonSlug: row.addon.slug,
       addonName: row.addon.name,
-      status: row.status as AddonEntitlementStatus,
+      status: resolveEffectiveAddonStatus(
+        this.toEntitlementDates(row),
+      ) as AddonEntitlementStatus,
       config: (row.config as Record<string, unknown>) ?? {},
       trialEndsAt: row.trialEndsAt?.toISOString() ?? null,
       graceEndsAt: row.graceEndsAt?.toISOString() ?? null,
+      currentPeriodEnd: row.subscription?.currentPeriodEnd?.toISOString() ?? null,
       installedAt: row.installedAt.toISOString(),
       activatedAt: row.activatedAt?.toISOString() ?? null,
     };
+  }
+
+  private toEntitlementDates(row: {
+    status: string;
+    trialEndsAt: Date | null;
+    graceEndsAt: Date | null;
+    subscription?: { currentPeriodEnd: Date | null } | null;
+  }) {
+    return {
+      status: row.status,
+      trialEndsAt: row.trialEndsAt,
+      graceEndsAt: row.graceEndsAt,
+      currentPeriodEnd: row.subscription?.currentPeriodEnd ?? null,
+    };
+  }
+
+  private async persistExpiredAddonStatuses(
+    rows: Array<{
+      id: string;
+      status: string;
+      trialEndsAt: Date | null;
+      graceEndsAt: Date | null;
+      subscription?: { currentPeriodEnd: Date | null } | null;
+    }>,
+  ): Promise<void> {
+    const expiredIds = rows
+      .filter((row) => {
+        const slug =
+          'addon' in row && row.addon && typeof row.addon === 'object' && 'slug' in row.addon
+            ? String((row.addon as { slug?: string }).slug ?? '')
+            : '';
+        if (CORE_ADDON_SLUGS.includes(slug as (typeof CORE_ADDON_SLUGS)[number])) {
+          return false;
+        }
+        return (
+          resolveEffectiveAddonStatus(this.toEntitlementDates(row)) !== row.status
+        );
+      })
+      .map((row) => row.id);
+
+    if (expiredIds.length === 0) {
+      return;
+    }
+
+    await this.prisma.tenantAddon.updateMany({
+      where: { id: { in: expiredIds } },
+      data: {
+        status: 'cancelled',
+        deactivatedAt: new Date(),
+      },
+    });
+  }
+
+  private async persistMissingPaidPeriodEnds(
+    rows: Array<{
+      id: string;
+      status: string;
+      activatedAt: Date | null;
+      trialEndsAt: Date | null;
+      addon?: { metadata?: unknown } | null;
+      subscription?: {
+        id: string;
+        status: string;
+        currentPeriodEnd: Date | null;
+        pendingTermMonths?: number | null;
+      } | null;
+    }>,
+  ): Promise<void> {
+    const now = new Date();
+
+    for (const row of rows) {
+      const subscription = row.subscription;
+      if (
+        row.status !== 'active' ||
+        !subscription ||
+        !['active', 'trialing'].includes(subscription.status) ||
+        subscription.currentPeriodEnd
+      ) {
+        continue;
+      }
+
+      const start = row.activatedAt ?? now;
+      const months = parseAddonBillingTermMonths(
+        subscription.pendingTermMonths,
+        1,
+      );
+      const currentPeriodEnd = addAddonBillingMonths(start, months);
+
+      await this.prisma.addonSubscription.update({
+        where: { id: subscription.id },
+        data: { currentPeriodEnd },
+      });
+      subscription.currentPeriodEnd = currentPeriodEnd;
+
+      if (row.trialEndsAt) {
+        await this.prisma.tenantAddon.update({
+          where: { id: row.id },
+          data: { trialEndsAt: null },
+        });
+        row.trialEndsAt = null;
+      }
+    }
   }
 
   private catalogIncludes() {
@@ -158,6 +309,7 @@ export class AddonCatalogService {
     const relatedAddons = [
       ...new Set([...dependencySlugs, ...dependentSlugs]),
     ].filter((slug) => slug !== addon.slug);
+    const billing = parseAddonBillingConfig(metadata);
 
     return {
       id: addon.id,
@@ -172,6 +324,259 @@ export class AddonCatalogService {
       isCore: addon.isCore,
       dependencies: dependencySlugs,
       relatedAddons,
+      billingInterval: billing.interval,
+      trialDays: billing.trialDays,
+      annualDiscountType: billing.annualDiscountType,
+      annualDiscount: billing.annualDiscount,
     };
+  }
+
+  async listAdminCatalog() {
+    return this.loadAdminCatalogItems();
+  }
+
+  async adminCatalogOverview() {
+    const items = await this.loadAdminCatalogItems();
+    const skuCount = items.length;
+    const pricedCount = items.filter(
+      (item) => !item.isCore && Number(item.price) > 0,
+    ).length;
+    const liveCount = items.reduce((sum, item) => sum + item.liveCount, 0);
+    const installCount = items.reduce((sum, item) => sum + item.tenantCount, 0);
+    const catalogMrr = items.reduce((sum, item) => sum + item.estimatedMrr, 0);
+    const mix = items.reduce(
+      (acc, item) => {
+        acc.active += item.statusCounts.active;
+        acc.trial += item.statusCounts.trial;
+        acc.expired += item.statusCounts.expired;
+        acc.cancelled += item.statusCounts.cancelled;
+        return acc;
+      },
+      { active: 0, trial: 0, expired: 0, cancelled: 0 },
+    );
+
+    return {
+      kpis: {
+        skuCount,
+        pricedCount,
+        paidCoverage:
+          skuCount > 0 ? Math.round((pricedCount / skuCount) * 100) : 0,
+        catalogMrr: Math.round(catalogMrr * 100) / 100,
+        liveCount,
+        installCount,
+        conversionRate:
+          installCount > 0 ? Math.round((liveCount / installCount) * 100) : 0,
+        workspaceCount: items[0]?.workspaceCount ?? 0,
+      },
+      mix,
+      adoptionLeaders: [...items]
+        .sort(
+          (a, b) =>
+            b.liveCount - a.liveCount || b.tenantCount - a.tenantCount,
+        )
+        .slice(0, 8)
+        .map((item) => ({
+          name: item.name,
+          liveCount: item.liveCount,
+          attachRate: item.attachRate,
+          estimatedMrr: item.estimatedMrr,
+        })),
+    };
+  }
+
+  async listAdminCatalogPage(query: ListPlatformAddonCatalogQuery) {
+    const items = await this.loadAdminCatalogItems();
+    const filtered = this.sortAdminCatalog(
+      items.filter((item) => this.matchesAdminCatalogQuery(item, query)),
+      query.sort ?? 'adoption',
+    );
+    const total = filtered.length;
+    const limit = query.limit;
+    const totalPages = Math.max(1, Math.ceil(total / limit) || 1);
+    const page = Math.min(query.page, totalPages);
+    const start = (page - 1) * limit;
+
+    return {
+      data: filtered.slice(start, start + limit),
+      meta: { page, limit, total, totalPages },
+    };
+  }
+
+  private async loadAdminCatalogItems() {
+    const [addons, installs, workspaceCount] = await Promise.all([
+      this.prisma.addon.findMany({
+        include: this.catalogIncludes(),
+        orderBy: { name: 'asc' },
+      }),
+      this.prisma.tenantAddon.findMany({
+        select: {
+          addonId: true,
+          status: true,
+          trialEndsAt: true,
+          graceEndsAt: true,
+          subscription: { select: { currentPeriodEnd: true } },
+        },
+      }),
+      this.prisma.tenant.count({ where: { deletedAt: null } }),
+    ]);
+
+    const emptyMix = () => ({
+      active: 0,
+      trial: 0,
+      expired: 0,
+      cancelled: 0,
+    });
+    const mixByAddon = new Map<string, ReturnType<typeof emptyMix>>();
+
+    for (const install of installs) {
+      const mix = mixByAddon.get(install.addonId) ?? emptyMix();
+      mix[this.toCommercialAddonStatus(install)] += 1;
+      mixByAddon.set(install.addonId, mix);
+    }
+
+    return addons.map((addon) => {
+      const mix = mixByAddon.get(addon.id) ?? emptyMix();
+      const tenantCount = mix.active + mix.trial + mix.expired + mix.cancelled;
+      const liveCount = mix.active + mix.trial;
+      const price = Number(addon.price) || 0;
+      return {
+        ...this.toCatalogItem(addon),
+        tenantCount,
+        liveCount,
+        statusCounts: mix,
+        estimatedMrr: addon.isCore ? 0 : Math.round(price * mix.active * 100) / 100,
+        attachRate:
+          workspaceCount > 0
+            ? Math.round((liveCount / workspaceCount) * 100)
+            : 0,
+        workspaceCount,
+      };
+    });
+  }
+
+  private matchesAdminCatalogQuery(
+    item: Awaited<ReturnType<AddonCatalogService['loadAdminCatalogItems']>>[number],
+    query: ListPlatformAddonCatalogQuery,
+  ) {
+    const search = query.search?.trim().toLowerCase();
+    if (search) {
+      const haystack =
+        `${item.name} ${item.slug} ${item.description ?? ''}`.toLowerCase();
+      if (!haystack.includes(search)) {
+        return false;
+      }
+    }
+    if (query.visibility && item.visibility !== query.visibility) {
+      return false;
+    }
+    const price = Number(item.price) || 0;
+    if (query.offer === 'paid' && (item.isCore || price <= 0)) {
+      return false;
+    }
+    if (query.offer === 'core' && !item.isCore) {
+      return false;
+    }
+    if (query.offer === 'free' && (item.isCore || price > 0)) {
+      return false;
+    }
+    const live = item.liveCount;
+    const total = item.tenantCount;
+    const trials = item.statusCounts.trial;
+    if (query.adoption === 'live' && live === 0) {
+      return false;
+    }
+    if (query.adoption === 'trial' && trials === 0) {
+      return false;
+    }
+    if (query.adoption === 'dormant' && !(total > 0 && live === 0)) {
+      return false;
+    }
+    if (query.adoption === 'none' && total > 0) {
+      return false;
+    }
+    return true;
+  }
+
+  private sortAdminCatalog(
+    items: Awaited<ReturnType<AddonCatalogService['loadAdminCatalogItems']>>,
+    sort: ListPlatformAddonCatalogQuery['sort'],
+  ) {
+    const next = [...items];
+    next.sort((a, b) => {
+      if (sort === 'name') {
+        return a.name.localeCompare(b.name);
+      }
+      if (sort === 'price') {
+        return Number(b.price) - Number(a.price);
+      }
+      if (sort === 'mrr') {
+        return b.estimatedMrr - a.estimatedMrr;
+      }
+      if (sort === 'gap') {
+        return (
+          b.workspaceCount - b.liveCount - (a.workspaceCount - a.liveCount)
+        );
+      }
+      return b.liveCount - a.liveCount || b.tenantCount - a.tenantCount;
+    });
+    return next;
+  }
+
+  private toCommercialAddonStatus(row: {
+    status: string;
+    trialEndsAt: Date | null;
+    graceEndsAt: Date | null;
+    subscription?: { currentPeriodEnd: Date | null } | null;
+  }): 'active' | 'trial' | 'expired' | 'cancelled' {
+    if (row.status === 'cancelled') {
+      return 'cancelled';
+    }
+
+    const now = Date.now();
+    if (row.status === 'trial') {
+      if (row.trialEndsAt && row.trialEndsAt.getTime() < now) {
+        return 'expired';
+      }
+      return 'trial';
+    }
+
+    if (row.status === 'active') {
+      const periodEnd = row.subscription?.currentPeriodEnd ?? null;
+      if (periodEnd && periodEnd.getTime() < now) {
+        return 'expired';
+      }
+      return 'active';
+    }
+
+    return 'expired';
+  }
+
+  async updatePricing(slug: string, input: UpdateAddonPricingInput) {
+    const addon = await this.prisma.addon.findUnique({ where: { slug } });
+    if (!addon) {
+      throw new NotFoundException(`Addon "${slug}" not found`);
+    }
+
+    const metadata = (addon.metadata as Record<string, unknown>) ?? {};
+    const price = addon.isCore ? 0 : input.price;
+
+    const updated = await this.prisma.addon.update({
+      where: { slug },
+      data: {
+        price,
+        metadata: {
+          ...metadata,
+          billing: {
+            interval: addon.isCore ? 'month' : input.interval,
+            trialDays: addon.isCore ? 0 : input.trialDays,
+            annualDiscountType: input.annualDiscountType,
+            annualDiscount: addon.isCore ? 0 : input.annualDiscount,
+          },
+        } as Prisma.InputJsonValue,
+      },
+      include: this.catalogIncludes(),
+    });
+
+    return this.toCatalogItem(updated);
   }
 }

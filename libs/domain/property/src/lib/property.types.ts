@@ -26,6 +26,8 @@ export interface PropertySummary {
   name: string;
   description: string | null;
   type: PropertyType | null;
+  kind: string | null;
+  category: string | null;
   city: string | null;
   state: string | null;
   country: string;
@@ -34,6 +36,8 @@ export interface PropertySummary {
   bedrooms: number | null;
   bathrooms: string | null;
   status: PropertyStatus;
+  estateId: string | null;
+  estateName: string | null;
   buildingCount: number;
   unitCount: number;
   createdAt: string;
@@ -78,10 +82,15 @@ export interface UnitSummary {
 
 export interface OwnerSummary {
   id: string;
+  contactId: string | null;
   firstName: string;
   lastName: string;
   email: string | null;
   phone: string | null;
+  company: string | null;
+  type: string | null;
+  notes: string | null;
+  propertyCount?: number;
 }
 
 export interface PropertyOwnerSummary extends OwnerSummary {

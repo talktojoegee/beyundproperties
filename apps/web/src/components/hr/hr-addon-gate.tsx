@@ -1,10 +1,11 @@
 'use client';
 
-import { useHasHrAddon } from '@saas/hooks';
+import { ADDON_SLUGS } from '@saas/constants';
+import { useAddonAccess } from '@saas/hooks';
 import { PageHeader } from '@saas/navigation';
-import { Card, CardBody } from '@saas/ui';
-import Link from 'next/link';
+import { UsersRound } from 'lucide-react';
 import { ReactNode } from 'react';
+import { AddonSubscriptionPrompt } from '../marketplace/addon-subscription-prompt';
 
 export function HrAddonGate({
   title,
@@ -19,7 +20,9 @@ export function HrAddonGate({
   action?: ReactNode;
   hideHeader?: boolean;
 }) {
-  const { hasHr, isLoading } = useHasHrAddon();
+  const { hasAccess: hasHr, needsRenewal, isLoading } = useAddonAccess(
+    ADDON_SLUGS.HR,
+  );
 
   if (isLoading) {
     return (
@@ -34,20 +37,13 @@ export function HrAddonGate({
     return (
       <>
         <PageHeader title={title} description={description} />
-        <Card>
-          <CardBody>
-            <p className="text-sm text-slate-600 dark:text-slate-400">
-              Install the free{' '}
-              <Link
-                href="/dashboard/marketplace"
-                className="font-medium text-brand-600 hover:text-brand-700"
-              >
-                HR addon
-              </Link>{' '}
-              from the marketplace to manage employees and departments.
-            </p>
-          </CardBody>
-        </Card>
+        <AddonSubscriptionPrompt
+          name="HR"
+          addonSlug={ADDON_SLUGS.HR}
+          needsRenewal={needsRenewal}
+          icon={<UsersRound className="h-5 w-5" />}
+          description="Install the free HR addon from the marketplace to manage employees and departments."
+        />
       </>
     );
   }
