@@ -5,7 +5,8 @@ import { useAgentsOverview } from '@saas/hooks';
 import { Card, CardBody, ColorStatCard } from '@saas/ui';
 import { Banknote, ClipboardList, UserCheck, Wallet } from 'lucide-react';
 import Link from 'next/link';
-import { formatAgentMoney, AgentStatusBadge } from './agents-shared';
+import { formatAgentMoney } from './agents-shared';
+import { AgentCommissionCard } from './agent-commission-card';
 
 export function AgentsDashboardPanel() {
   const { data: overview, isLoading } = useAgentsOverview(true);
@@ -78,38 +79,10 @@ export function AgentsDashboardPanel() {
             Recent commissions
           </h3>
           {overview?.recentCommissions.length ? (
-            <div className="overflow-x-auto">
-              <table className="min-w-full text-sm">
-                <thead>
-                  <tr className="border-b border-slate-200 text-left text-slate-500 dark:border-slate-700">
-                    <th className="py-2 pr-4">Reference</th>
-                    <th className="py-2 pr-4">Agent</th>
-                    <th className="py-2 pr-4">Amount</th>
-                    <th className="py-2 pr-4">Status</th>
-                    <th className="py-2">Accrued</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {overview.recentCommissions.map((row) => (
-                    <tr
-                      key={row.id}
-                      className="border-b border-slate-100 dark:border-slate-800"
-                    >
-                      <td className="py-2 pr-4 font-medium">{row.reference}</td>
-                      <td className="py-2 pr-4">{row.agentName}</td>
-                      <td className="py-2 pr-4">
-                        {formatAgentMoney(row.commissionAmount)}
-                      </td>
-                      <td className="py-2 pr-4">
-                        <AgentStatusBadge status={row.status} />
-                      </td>
-                      <td className="py-2 text-slate-500">
-                        {new Date(row.accruedAt).toLocaleDateString()}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {overview.recentCommissions.map((row) => (
+                <AgentCommissionCard key={row.id} commission={row} />
+              ))}
             </div>
           ) : (
             <p className="text-sm text-slate-500">

@@ -88,7 +88,7 @@ export class TransactionalEmailService {
     context: AddonSubscriptionEmailContext,
   ): Promise<void> {
     const automation = await this.prisma.emailAutomation.findUnique({
-      where: { triggerKey: context.triggerKey },
+      where: { triggerKey: context.triggerKey as never },
       include: { template: true },
     });
 
@@ -141,7 +141,10 @@ export class TransactionalEmailService {
       select: { name: true, slug: true },
     });
 
-    const variables = this.buildAddonVariables(context, tenant?.name ?? 'Workspace');
+    const variables = this.buildAddonVariables(
+      context,
+      tenant?.name ?? 'Workspace',
+    );
     const rendered = renderEmailTemplate(
       template.subject,
       template.htmlBody,
@@ -225,8 +228,7 @@ export class TransactionalEmailService {
       addonName: context.addonName,
       addonSlug: context.addonSlug,
       termMonths: String(context.termMonths),
-      termLabel:
-        context.termLabel ?? termLabelFromMonths(context.termMonths),
+      termLabel: context.termLabel ?? termLabelFromMonths(context.termMonths),
       amountFormatted:
         context.amount <= 0 && context.triggerKey === 'addon_admin_extend'
           ? 'Complimentary extension'
@@ -271,7 +273,7 @@ export class TransactionalEmailService {
         where: { idempotencyKey: input.idempotencyKey },
         create: {
           templateId: input.templateId ?? null,
-          triggerKey: input.triggerKey ?? null,
+          triggerKey: (input.triggerKey ?? null) as never,
           tenantId: input.tenantId ?? null,
           recipientEmail: input.recipientEmail,
           recipientName: input.recipientName ?? null,
@@ -296,7 +298,7 @@ export class TransactionalEmailService {
     await this.prisma.emailDeliveryLog.create({
       data: {
         templateId: input.templateId ?? null,
-        triggerKey: input.triggerKey ?? null,
+        triggerKey: (input.triggerKey ?? null) as never,
         tenantId: input.tenantId ?? null,
         recipientEmail: input.recipientEmail,
         recipientName: input.recipientName ?? null,

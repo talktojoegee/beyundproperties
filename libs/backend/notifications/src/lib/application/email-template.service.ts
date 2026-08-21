@@ -34,7 +34,7 @@ export class EmailTemplateService {
     return this.prisma.emailTemplate.findMany({
       where: {
         category: query.category,
-        triggerKey: query.triggerKey,
+        triggerKey: query.triggerKey as never,
         OR: query.search
           ? [
               { name: { contains: query.search, mode: 'insensitive' } },
@@ -75,7 +75,11 @@ export class EmailTemplateService {
 
   async updateTemplate(id: string, input: UpdateEmailTemplateInput) {
     const existing = await this.getTemplate(id);
-    if (existing.isSystem && input.category && input.category !== existing.category) {
+    if (
+      existing.isSystem &&
+      input.category &&
+      input.category !== existing.category
+    ) {
       throw new BadRequestException('System templates cannot change category');
     }
 
@@ -113,7 +117,7 @@ export class EmailTemplateService {
       ? await this.getTemplate(input.templateId)
       : input.triggerKey
         ? await this.prisma.emailTemplate.findFirst({
-            where: { triggerKey: input.triggerKey },
+            where: { triggerKey: input.triggerKey as never },
           })
         : null;
 
@@ -158,12 +162,19 @@ export class EmailTemplateService {
 
   listDeliveryLogs(query: ListEmailDeliveryLogsQuery) {
     const where = {
-      triggerKey: query.triggerKey,
+      triggerKey: query.triggerKey as never,
       status: query.status,
       OR: query.search
         ? [
-            { recipientEmail: { contains: query.search, mode: 'insensitive' as const } },
-            { subject: { contains: query.search, mode: 'insensitive' as const } },
+            {
+              recipientEmail: {
+                contains: query.search,
+                mode: 'insensitive' as const,
+              },
+            },
+            {
+              subject: { contains: query.search, mode: 'insensitive' as const },
+            },
           ]
         : undefined,
     };
@@ -212,7 +223,12 @@ export class EmailTemplateService {
     return {
       customerName: 'Alex Johnson',
       customerEmail: 'alex@example.com',
+      firstName: 'Alex',
+      lastName: 'Johnson',
       tenantName: 'Acme Properties',
+      industryName: 'Real Estate & Property Management',
+      verifyUrl: `${appUrl}/verify-email?token=sample-preview-token`,
+      loginUrl: `${appUrl}/login`,
       addonName: 'CRM Suite',
       addonSlug: 'crm',
       termMonths: '3',
@@ -225,6 +241,7 @@ export class EmailTemplateService {
       actionLabel: 'Subscription confirmed',
       dashboardUrl: `${appUrl}/dashboard`,
       marketplaceUrl: `${appUrl}/dashboard/marketplace`,
+      trialDays: '14',
       appName,
       supportEmail,
     };
@@ -240,6 +257,10 @@ export class EmailTemplateService {
         return 'Extension confirmed';
       case 'addon_admin_extend':
         return 'Admin extension confirmed';
+      case 'auth_verify_email':
+        return 'Verify email';
+      case 'auth_welcome':
+        return 'Welcome';
     }
   }
 }

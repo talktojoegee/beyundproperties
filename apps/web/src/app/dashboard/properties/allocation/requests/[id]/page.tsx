@@ -1,7 +1,7 @@
 'use client';
 
 import { PropertyOwnershipRequestDetailPanel } from '../../../../../../components/properties/property-ownership-requests';
-import { PropertiesAllocationShell } from '../../../../../../components/properties/properties-allocation-shell';
+import { PropertiesOwnershipShell } from '../../../../../../components/properties/properties-ownership-shell';
 import { Button } from '@saas/ui';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
@@ -11,9 +11,10 @@ export default function PropertyAllocationRequestDetailPage() {
   const params = useParams<{ id: string }>();
 
   return (
-    <PropertiesAllocationShell
+    <PropertiesOwnershipShell
       title="Request details"
       description="Review allocation details, documents, and approve or decline."
+      subNav="allocation"
       action={
         <Link href="/dashboard/properties/allocation/pending">
           <Button variant="outline">
@@ -24,6 +25,6 @@ export default function PropertyAllocationRequestDetailPage() {
       }
     >
       <PropertyOwnershipRequestDetailPanel requestId={params.id} />
-    </PropertiesAllocationShell>
+    </PropertiesOwnershipShell>
   );
 }

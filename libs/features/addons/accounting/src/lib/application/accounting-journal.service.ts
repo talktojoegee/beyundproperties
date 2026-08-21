@@ -605,6 +605,97 @@ export class AccountingJournalService {
     return this.toEntryDto(entry.id);
   }
 
+  async postLeasePayment(tenantId: string, paymentId: string) {
+    const existing = await this.prisma.accountingJournalEntry.findFirst({
+      where: {
+        tenantId,
+        sourceType: 'lease_payment',
+        sourceId: paymentId,
+        status: 'posted',
+      },
+    });
+
+    if (existing) {
+      await this.prisma.leasePayment.updateMany({
+        where: { id: paymentId, tenantId },
+        data: { postedToGl: true },
+      });
+      return this.toEntryDto(existing.id);
+    }
+
+    const payment = await this.prisma.leasePayment.findFirst({
+      where: { id: paymentId, tenantId, deletedAt: null },
+      include: {
+        lease: {
+          include: {
+            unit: { select: { unitNumber: true } },
+            resident: { select: { firstName: true, lastName: true } },
+          },
+        },
+      },
+    });
+
+    if (!payment) {
+      throw new NotFoundException('Lease payment not found');
+    }
+
+    await this.defaults.ensureTenantDefaults(tenantId);
+
+    const accounts = await this.settings.resolvePostingAccounts(tenantId);
+    const amount = Number(payment.amount.toString());
+    const entryDate = payment.paidAt;
+    const entryNumber = await this.nextEntryNumber(tenantId);
+    const tenantName =
+      `${payment.lease.resident.firstName} ${payment.lease.resident.lastName}`.trim();
+    const unitLabel = payment.lease.unit.unitNumber;
+    const typeLabel =
+      payment.type === 'deposit'
+        ? 'Security deposit'
+        : payment.type === 'balance'
+          ? 'Rent balance'
+          : 'Annual rent';
+
+    const entry = await this.prisma.accountingJournalEntry.create({
+      data: {
+        tenantId,
+        entryNumber,
+        entryDate,
+        description: `${typeLabel} — ${unitLabel} (${tenantName})`,
+        sourceType: 'lease_payment',
+        sourceId: paymentId,
+        status: 'posted',
+        postedAt: new Date(),
+        lines: {
+          create: [
+            {
+              tenantId,
+              accountId: accounts.cash.id,
+              description: `Receipt — ${typeLabel} ${unitLabel}`,
+              debit: amount,
+              credit: 0,
+              sortOrder: 0,
+            },
+            {
+              tenantId,
+              accountId: accounts.revenue.id,
+              description: `Rental income — ${unitLabel}`,
+              debit: 0,
+              credit: amount,
+              sortOrder: 1,
+            },
+          ],
+        },
+      },
+    });
+
+    await this.prisma.leasePayment.update({
+      where: { id: paymentId },
+      data: { postedToGl: true },
+    });
+
+    return this.toEntryDto(entry.id);
+  }
+
   async postPayrollRun(tenantId: string, runId: string) {
     const existing = await this.prisma.accountingJournalEntry.findFirst({
       where: {
@@ -903,10 +994,7 @@ export class AccountingJournalService {
       );
     }
 
-    const resolve = async (
-      label: string | null,
-      fieldLabel: string,
-    ) => {
+    const resolve = async (label: string | null, fieldLabel: string) => {
       const code = parsePayrollGlAccountCode(label);
       if (!code) {
         throw new BadRequestException(
@@ -928,10 +1016,7 @@ export class AccountingJournalService {
     };
 
     return {
-      salaryExpense: await resolve(
-        settings.glSalaryExpense,
-        'salary expense',
-      ),
+      salaryExpense: await resolve(settings.glSalaryExpense, 'salary expense'),
       salaryPayable: await resolve(
         settings.glSalaryPayable,
         'salaries payable',

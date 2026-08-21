@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { NIGERIA_INDUSTRY_IDS } from '@saas/constants';
 import { formatTenantSlug, normalizeSlugInput } from './slug.utils';
 
 const passwordSchema = z
@@ -18,6 +19,8 @@ const tenantSlugSchema = z
     'Slug must be lowercase alphanumeric with hyphens',
   );
 
+const industryIdSchema = z.enum(NIGERIA_INDUSTRY_IDS);
+
 const registerBaseSchema = z.object({
   email: z.string().email().max(255),
   password: passwordSchema,
@@ -25,6 +28,7 @@ const registerBaseSchema = z.object({
   lastName: z.string().min(1).max(100),
   tenantName: z.string().min(2).max(255),
   tenantSlug: z.string().max(63).optional().or(z.literal('')),
+  industryId: industryIdSchema,
 });
 
 export const registerFormSchema = registerBaseSchema.superRefine(
@@ -90,7 +94,10 @@ export const refreshTokenSchema = z.object({
 });
 
 export const forgotPasswordSchema = z.object({
-  email: z.string().email().transform((value) => value.trim().toLowerCase()),
+  email: z
+    .string()
+    .email()
+    .transform((value) => value.trim().toLowerCase()),
 });
 
 export const resetPasswordSchema = z.object({

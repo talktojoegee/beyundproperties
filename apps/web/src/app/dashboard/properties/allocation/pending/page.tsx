@@ -1,15 +1,16 @@
 'use client';
 
 import { PropertyOwnershipRequestsPanel } from '../../../../../components/properties/property-ownership-requests';
-import { PropertiesAllocationShell } from '../../../../../components/properties/properties-allocation-shell';
+import { PropertiesOwnershipShell } from '../../../../../components/properties/properties-ownership-shell';
 
 export default function PropertyAllocationPendingPage() {
   return (
-    <PropertiesAllocationShell
+    <PropertiesOwnershipShell
       title="Property Allocation"
       description="Review pending allocation and deallocation requests."
+      subNav="allocation"
     >
       <PropertyOwnershipRequestsPanel pendingOnly />
-    </PropertiesAllocationShell>
+    </PropertiesOwnershipShell>
   );
 }

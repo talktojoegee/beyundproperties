@@ -28,13 +28,7 @@ import {
   Textarea,
   Th,
 } from '@saas/ui';
-import {
-  Check,
-  Download,
-  Eye,
-  FileText,
-  X,
-} from 'lucide-react';
+import { Check, Download, Eye, FileText, X } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 
@@ -109,13 +103,13 @@ export function PropertyOwnershipRequestsPanel({
               label="Approved"
               value={String(statusCounts.approved ?? 0)}
               hint="Completed changes"
-              color="green"
+              color="emerald"
             />
             <ColorStatCard
               label="Rejected"
               value={String(statusCounts.rejected ?? 0)}
               hint="Declined requests"
-              color="red"
+              color="rose"
             />
             <ColorStatCard
               label="Cancelled"
@@ -177,12 +171,12 @@ export function PropertyOwnershipRequestsPanel({
                   data.data.map((request, index) => (
                     <tr key={request.id}>
                       <SerialTd page={page} pageSize={limit} index={index} />
-                      <Td>
-                        {new Date(request.createdAt).toLocaleString()}
-                      </Td>
+                      <Td>{new Date(request.createdAt).toLocaleString()}</Td>
                       <Td>{formatRequestType(request.requestType)}</Td>
                       <Td>
-                        <div className="font-medium">{request.propertyName}</div>
+                        <div className="font-medium">
+                          {request.propertyName}
+                        </div>
                         {request.propertyCode ? (
                           <div className="text-xs text-slate-500">
                             {request.propertyCode}
@@ -190,7 +184,9 @@ export function PropertyOwnershipRequestsPanel({
                         ) : null}
                       </Td>
                       <Td>
-                        <Badge tone={REQUEST_STATUS_TONE[request.status] ?? 'gray'}>
+                        <Badge
+                          tone={REQUEST_STATUS_TONE[request.status] ?? 'gray'}
+                        >
                           {request.status}
                         </Badge>
                       </Td>
@@ -200,7 +196,12 @@ export function PropertyOwnershipRequestsPanel({
                         <Link
                           href={`/dashboard/properties/allocation/requests/${request.id}`}
                         >
-                          <Button type="button" variant="ghost" size="sm" className="px-2">
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            className="px-2"
+                          >
                             <Eye className="h-4 w-4" />
                           </Button>
                         </Link>
@@ -249,7 +250,9 @@ export function PropertyOwnershipRequestDetailPanel({
         input: {
           status,
           rejectionReason:
-            status === 'rejected' ? rejectionReason.trim() || undefined : undefined,
+            status === 'rejected'
+              ? rejectionReason.trim() || undefined
+              : undefined,
         },
       });
       setSuccess(
@@ -382,7 +385,8 @@ export function PropertyOwnershipRequestDetailPanel({
 
           {request.requestType === 'deallocation' ? (
             <div className="rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600 dark:bg-slate-900/40">
-              This request removes an existing ownership allocation after approval.
+              This request removes an existing ownership allocation after
+              approval.
             </div>
           ) : null}
 
@@ -392,16 +396,22 @@ export function PropertyOwnershipRequestDetailPanel({
               <dl className="mt-2 grid gap-3 rounded-xl border border-slate-200 p-4 text-sm dark:border-slate-700 sm:grid-cols-2">
                 <div>
                   <dt className="text-xs text-slate-500">From</dt>
-                  <dd className="font-medium">{request.transferDetails.fromOwnerName}</dd>
+                  <dd className="font-medium">
+                    {request.transferDetails.fromOwnerName}
+                  </dd>
                 </div>
                 <div>
                   <dt className="text-xs text-slate-500">To</dt>
-                  <dd className="font-medium">{request.transferDetails.toOwnerName}</dd>
+                  <dd className="font-medium">
+                    {request.transferDetails.toOwnerName}
+                  </dd>
                 </div>
                 <div>
                   <dt className="text-xs text-slate-500">Share to transfer</dt>
                   <dd>
-                    <Badge tone="brand">{request.transferDetails.ownershipPct}%</Badge>
+                    <Badge tone="brand">
+                      {request.transferDetails.ownershipPct}%
+                    </Badge>
                   </dd>
                 </div>
               </dl>
@@ -542,7 +552,9 @@ export function PropertyOwnershipAuditPanel() {
                       <SerialTd page={page} pageSize={limit} index={index} />
                       <Td>{new Date(entry.createdAt).toLocaleString()}</Td>
                       <Td>
-                        <Badge tone="gray">{formatActionLabel(entry.action)}</Badge>
+                        <Badge tone="gray">
+                          {formatActionLabel(entry.action)}
+                        </Badge>
                       </Td>
                       <Td className="max-w-sm">{entry.summary}</Td>
                       <Td>

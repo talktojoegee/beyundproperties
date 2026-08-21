@@ -12,13 +12,7 @@ import { ApiError } from '@saas/api-client';
 import { PageHeader } from '@saas/navigation';
 import { useCartStore } from '@saas/stores';
 import { AddonCatalogItemDto } from '@saas/types';
-import {
-  Button,
-  Card,
-  CardBody,
-  Input,
-  SearchableSelect,
-} from '@saas/ui';
+import { Button, Card, CardBody, Input, SearchableSelect } from '@saas/ui';
 import { getApiClient } from '@saas/web-auth';
 import { useQueryClient } from '@tanstack/react-query';
 import { Search, ShoppingCart } from 'lucide-react';
@@ -37,9 +31,7 @@ import {
   startCheckoutQueue,
 } from '../../../lib/checkout-queue';
 import { completeBillingCheckout } from '../../../lib/billing-checkout';
-import {
-  getAddonCheckoutAction,
-} from '../../../lib/marketplace-utils';
+import { getAddonCheckoutAction } from '../../../lib/marketplace-utils';
 import {
   filterMarketplaceCatalog,
   partitionMarketplaceCatalog,
@@ -53,8 +45,11 @@ export function MarketplaceClient() {
   const checkoutAddon = searchParams.get('addon');
   const initialSearch = searchParams.get('q') ?? '';
 
-  const { data: catalog, isLoading: catalogLoading, error: catalogError } =
-    useMarketplaceCatalog();
+  const {
+    data: catalog,
+    isLoading: catalogLoading,
+    error: catalogError,
+  } = useMarketplaceCatalog();
   const { data: installed } = useInstalledAddons();
   const { data: subscriptions } = useSubscriptions();
   const { data: providers } = useBillingProviders();
@@ -135,6 +130,13 @@ export function MarketplaceClient() {
   useEffect(() => {
     setQueuedCount(getCheckoutQueue().length);
   }, [checkoutStatus, banner]);
+
+  useEffect(() => {
+    if (checkoutStatus || !checkoutAddon) {
+      return;
+    }
+    setSelectedAddonSlug(checkoutAddon);
+  }, [checkoutStatus, checkoutAddon]);
 
   useEffect(() => {
     if (checkoutStatus !== 'success' || !checkoutAddon) {
@@ -492,7 +494,7 @@ export function MarketplaceClient() {
         open={Boolean(termRequest)}
         addon={
           termRequest
-            ? catalog?.find((item) => item.slug === termRequest.slug) ?? null
+            ? (catalog?.find((item) => item.slug === termRequest.slug) ?? null)
             : null
         }
         action={getAddonCheckoutAction(
@@ -501,8 +503,8 @@ export function MarketplaceClient() {
         )}
         currentPeriodEnd={
           termRequest
-            ? installedBySlug.get(termRequest.slug)?.currentPeriodEnd ??
-              subscriptionBySlug.get(termRequest.slug)?.currentPeriodEnd
+            ? (installedBySlug.get(termRequest.slug)?.currentPeriodEnd ??
+              subscriptionBySlug.get(termRequest.slug)?.currentPeriodEnd)
             : null
         }
         confirming={checkoutSlug === termRequest?.slug}

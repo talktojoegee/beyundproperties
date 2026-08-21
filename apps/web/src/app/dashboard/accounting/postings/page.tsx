@@ -8,6 +8,7 @@ import {
   usePayrollSettings,
   usePostCrmInvoiceToLedger,
   usePostCrmPaymentToLedger,
+  usePostLeasePaymentToLedger,
   usePostPayrollRunToLedger,
   usePostProjectExpenseToLedger,
   usePostProjectIncomeToLedger,
@@ -33,7 +34,14 @@ import {
   showAlert,
 } from '@saas/ui';
 import { AccountingPendingPostingDto } from '@saas/types';
-import { BookOpen, Calculator, FileText, FolderKanban, Search, Wallet } from 'lucide-react';
+import {
+  BookOpen,
+  Calculator,
+  FileText,
+  FolderKanban,
+  Search,
+  Wallet,
+} from 'lucide-react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
@@ -46,6 +54,7 @@ const TYPE_OPTIONS = [
   { value: 'project_expense', label: 'Project expenses' },
   { value: 'project_income', label: 'Project income' },
   { value: 'payroll_run', label: 'Payroll runs' },
+  { value: 'lease_payment', label: 'Lease rent payments' },
 ];
 
 const STATUS_TONES: Record<
@@ -78,6 +87,8 @@ function sourceLabel(sourceType: AccountingPendingPostingDto['sourceType']) {
       return 'Project income';
     case 'payroll_run':
       return 'Payroll run';
+    case 'lease_payment':
+      return 'Lease payment';
     default:
       return 'Transaction';
   }
@@ -97,6 +108,8 @@ function sourceBadgeTone(
       return 'brand';
     case 'payroll_run':
       return 'indigo';
+    case 'lease_payment':
+      return 'green';
     default:
       return 'gray';
   }
@@ -168,7 +181,9 @@ function PendingPostingReviewModal({
               <dd className="mt-1">{sourceLabel(item.sourceType)}</dd>
             </div>
             <div>
-              <dt className="text-xs uppercase text-slate-500">{counterpartyLabel}</dt>
+              <dt className="text-xs uppercase text-slate-500">
+                {counterpartyLabel}
+              </dt>
               <dd className="mt-1">{item.customerName ?? '—'}</dd>
             </div>
             {item.projectName ? (
@@ -434,7 +449,8 @@ export default function AccountingPendingPostingsPage() {
         sourceType === 'crm_payment' ||
         sourceType === 'project_expense' ||
         sourceType === 'project_income' ||
-        sourceType === 'payroll_run'
+        sourceType === 'payroll_run' ||
+        sourceType === 'lease_payment'
           ? sourceType
           : undefined,
     },
@@ -446,12 +462,14 @@ export default function AccountingPendingPostingsPage() {
   const postProjectExpense = usePostProjectExpenseToLedger();
   const postProjectIncome = usePostProjectIncomeToLedger();
   const postPayrollRun = usePostPayrollRunToLedger();
+  const postLeasePayment = usePostLeasePaymentToLedger();
   const posting =
     postInvoice.isPending ||
     postPayment.isPending ||
     postProjectExpense.isPending ||
     postProjectIncome.isPending ||
-    postPayrollRun.isPending;
+    postPayrollRun.isPending ||
+    postLeasePayment.isPending;
 
   const stats = useMemo(
     () => ({
@@ -461,6 +479,7 @@ export default function AccountingPendingPostingsPage() {
       projectExpenses: summary?.projectExpenseCount ?? 0,
       projectIncomes: summary?.projectIncomeCount ?? 0,
       payrollRuns: summary?.payrollRunCount ?? 0,
+      leasePayments: summary?.leasePaymentCount ?? 0,
     }),
     [summary],
   );
@@ -475,6 +494,8 @@ export default function AccountingPendingPostingsPage() {
         await postProjectExpense.mutateAsync(item.id);
       } else if (item.sourceType === 'project_income') {
         await postProjectIncome.mutateAsync(item.id);
+      } else if (item.sourceType === 'lease_payment') {
+        await postLeasePayment.mutateAsync(item.id);
       } else {
         await postPayrollRun.mutateAsync(item.id);
       }
@@ -536,6 +557,13 @@ export default function AccountingPendingPostingsPage() {
           hint="Paid, not posted"
           color="indigo"
           icon={<Calculator className="h-5 w-5" />}
+        />
+        <ColorStatCard
+          label="Lease payments"
+          value={stats.leasePayments}
+          hint="Rent & deposits"
+          color="emerald"
+          icon={<Wallet className="h-5 w-5" />}
         />
       </div>
 
@@ -616,7 +644,7 @@ export default function AccountingPendingPostingsPage() {
                           ) : null}
                         </div>
                       ) : (
-                        item.customerName ?? '—'
+                        (item.customerName ?? '—')
                       )}
                     </Td>
                     <Td>

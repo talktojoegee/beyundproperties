@@ -7,7 +7,7 @@ import {
   AddonSubscriptionDto,
   TenantAddonDto,
 } from '@saas/types';
-import { AddonBillingTermMonths } from '@saas/constants';
+import { AddonBillingTermMonths, addonOffersTrial } from '@saas/constants';
 import { useCartStore } from '@saas/stores';
 import { Badge, Button, CurrencyDisplay, Dialog } from '@saas/ui';
 import { Check, CircleCheck, ShoppingCart, Sparkles } from 'lucide-react';
@@ -117,6 +117,7 @@ export function AddonDetailModal({
   const normalizedAddon = normalizeAddonCatalogItem(addon, catalog);
   const price = Number(normalizedAddon.price);
   const isPaid = price > 0;
+  const offersTrial = addonOffersTrial(price, normalizedAddon.trialDays);
   const checkoutAction = getAddonCheckoutAction(tenantAddon, subscription);
   const isInstalled = Boolean(tenantAddon);
   const isActiveForTenant = isAddonActiveForTenant(tenantAddon, subscription);
@@ -128,7 +129,11 @@ export function AddonDetailModal({
   async function handleInstall() {
     try {
       await installAddon.mutateAsync(addon.slug);
-      onBanner(`${addon.name} trial started.`);
+      onBanner(
+        offersTrial
+          ? `${addon.name} trial started.`
+          : `${addon.name} installed. Complete payment to unlock access.`,
+      );
     } catch (err) {
       onError(err instanceof ApiError ? err.message : 'Install failed.');
     }
@@ -188,186 +193,202 @@ export function AddonDetailModal({
 
   return (
     <>
-    <Dialog
-      open={open}
-      onClose={onClose}
-      title={normalizedAddon.name}
-      description={normalizedAddon.description ?? undefined}
-      size="xl"
-    >
-      <div className="space-y-6">
-        <div className="flex flex-wrap items-center gap-3">
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100">
-            {isPaid ? (
-              <CurrencyDisplay amount={normalizedAddon.price} suffix="/mo" />
-            ) : (
-              'Free'
+      <Dialog
+        open={open}
+        onClose={onClose}
+        title={normalizedAddon.name}
+        description={normalizedAddon.description ?? undefined}
+        size="xl"
+      >
+        <div className="space-y-6">
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-2xl font-bold text-slate-900 dark:text-slate-100">
+              {isPaid ? (
+                <CurrencyDisplay amount={normalizedAddon.price} suffix="/mo" />
+              ) : (
+                'Free'
+              )}
+            </p>
+            {isActiveForTenant && (
+              <Badge
+                tone="green"
+                className="inline-flex items-center gap-1 capitalize"
+              >
+                <CircleCheck className="h-3.5 w-3.5 fill-emerald-500 text-white" />
+                {activeLabel}
+              </Badge>
             )}
-          </p>
-          {isActiveForTenant && (
-            <Badge
-              tone="green"
-              className="inline-flex items-center gap-1 capitalize"
-            >
-              <CircleCheck className="h-3.5 w-3.5 fill-emerald-500 text-white" />
-              {activeLabel}
-            </Badge>
-          )}
-        </div>
+          </div>
 
-        <SubscriptionDates
-          tenantAddon={tenantAddon}
-          subscription={subscription}
-          isPaid={isPaid}
-        />
+          <SubscriptionDates
+            tenantAddon={tenantAddon}
+            subscription={subscription}
+            isPaid={isPaid}
+          />
 
-        <section>
-          <h3 className="mb-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
-            What it does
-          </h3>
-          <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            {normalizedAddon.longDescription ?? normalizedAddon.description}
-          </p>
-        </section>
-
-        {normalizedAddon.businessBenefits.length > 0 && (
-          <section>
-            <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
-              <Sparkles className="h-4 w-4 text-brand-500" />
-              How it helps your business
-            </h3>
-            <ul className="space-y-2">
-              {normalizedAddon.businessBenefits.map((benefit) => (
-                <li
-                  key={benefit}
-                  className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300"
-                >
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                  <span>{benefit}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {normalizedAddon.dependencies.length > 0 && (
           <section>
             <h3 className="mb-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
-              Requires
+              What it does
             </h3>
-            <p className="text-sm text-slate-600 dark:text-slate-300">
-              {normalizedAddon.dependencies.join(', ')}
-              {!isInstalled &&
-                ' — installed automatically when you start a trial.'}
+            <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              {normalizedAddon.longDescription ?? normalizedAddon.description}
             </p>
           </section>
-        )}
 
-        {relatedAddons.length > 0 && (
-          <section>
-            <h3 className="mb-3 text-sm font-semibold text-slate-900 dark:text-slate-100">
-              Works well with
-            </h3>
-            <div className="grid gap-2 sm:grid-cols-2">
-              {relatedAddons.map((related) => (
-                <button
-                  key={related.slug}
-                  type="button"
-                  onClick={() => onSelectAddon(related.slug)}
-                  className="rounded-xl border border-slate-200 px-4 py-3 text-left transition hover:border-brand-300 hover:bg-brand-50/50 dark:border-slate-800 dark:hover:border-brand-700 dark:hover:bg-brand-950/20"
-                >
-                  <p className="font-medium text-slate-900 dark:text-slate-100">
-                    {related.name}
-                  </p>
-                  <p className="mt-1 line-clamp-2 text-xs text-slate-500 dark:text-slate-400">
-                    {related.description}
-                  </p>
-                </button>
-              ))}
-            </div>
-          </section>
-        )}
+          {normalizedAddon.businessBenefits.length > 0 && (
+            <section>
+              <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <Sparkles className="h-4 w-4 text-brand-500" />
+                How it helps your business
+              </h3>
+              <ul className="space-y-2">
+                {normalizedAddon.businessBenefits.map((benefit) => (
+                  <li
+                    key={benefit}
+                    className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300"
+                  >
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                    <span>{benefit}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
-        <div className="flex flex-col gap-2 border-t border-slate-200 pt-4 sm:flex-row sm:flex-wrap dark:border-slate-800">
-          {!isInstalled ? (
-            <>
+          {normalizedAddon.dependencies.length > 0 && (
+            <section>
+              <h3 className="mb-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
+                Requires
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300">
+                {normalizedAddon.dependencies.join(', ')}
+                {!isInstalled &&
+                  (offersTrial
+                    ? ' — installed automatically when you start a trial.'
+                    : ' — installed automatically when you subscribe.')}
+              </p>
+            </section>
+          )}
+
+          {relatedAddons.length > 0 && (
+            <section>
+              <h3 className="mb-3 text-sm font-semibold text-slate-900 dark:text-slate-100">
+                Works well with
+              </h3>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {relatedAddons.map((related) => (
+                  <button
+                    key={related.slug}
+                    type="button"
+                    onClick={() => onSelectAddon(related.slug)}
+                    className="rounded-xl border border-slate-200 px-4 py-3 text-left transition hover:border-brand-300 hover:bg-brand-50/50 dark:border-slate-800 dark:hover:border-brand-700 dark:hover:bg-brand-950/20"
+                  >
+                    <p className="font-medium text-slate-900 dark:text-slate-100">
+                      {related.name}
+                    </p>
+                    <p className="mt-1 line-clamp-2 text-xs text-slate-500 dark:text-slate-400">
+                      {related.description}
+                    </p>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <div className="flex flex-col gap-2 border-t border-slate-200 pt-4 sm:flex-row sm:flex-wrap dark:border-slate-800">
+            {!isInstalled ? (
+              <>
+                {offersTrial ? (
+                  <Button
+                    type="button"
+                    className="sm:flex-1"
+                    disabled={busy}
+                    onClick={() => void handleInstall()}
+                  >
+                    {installAddon.isPending
+                      ? 'Starting trial...'
+                      : 'Start trial'}
+                  </Button>
+                ) : null}
+                {isPaid && (
+                  <Button
+                    type="button"
+                    className="sm:flex-1"
+                    variant={offersTrial ? 'outline' : 'primary'}
+                    disabled={busy || enabledProvidersCount === 0}
+                    onClick={() => setTermOpen(true)}
+                  >
+                    {subscribing
+                      ? 'Opening payment…'
+                      : getAddonCheckoutActionLabel(checkoutAction)}
+                  </Button>
+                )}
+                {!isPaid && !offersTrial ? (
+                  <Button
+                    type="button"
+                    className="sm:flex-1"
+                    disabled={busy}
+                    onClick={() => void handleInstall()}
+                  >
+                    {installAddon.isPending ? 'Installing...' : 'Install'}
+                  </Button>
+                ) : null}
+              </>
+            ) : isPaid ? (
               <Button
                 type="button"
                 className="sm:flex-1"
-                disabled={busy}
-                onClick={() => void handleInstall()}
+                disabled={busy || enabledProvidersCount === 0}
+                onClick={() => setTermOpen(true)}
               >
-                {installAddon.isPending ? 'Starting trial...' : 'Start trial'}
+                {subscribing
+                  ? 'Opening payment…'
+                  : getAddonCheckoutActionLabel(checkoutAction)}
               </Button>
-              {isPaid && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="sm:flex-1"
-                  disabled={busy || enabledProvidersCount === 0}
-                  onClick={() => setTermOpen(true)}
-                >
-                  {subscribing
-                    ? 'Opening payment…'
-                    : getAddonCheckoutActionLabel(checkoutAction)}
-                </Button>
-              )}
-            </>
-          ) : isPaid ? (
-            <Button
-              type="button"
-              className="sm:flex-1"
-              disabled={busy || enabledProvidersCount === 0}
-              onClick={() => setTermOpen(true)}
-            >
-              {subscribing
-                ? 'Opening payment…'
-                : getAddonCheckoutActionLabel(checkoutAction)}
-            </Button>
-          ) : tenantAddon?.status === 'trial' ? (
-            <Button
-              type="button"
-              variant="outline"
-              className="sm:flex-1"
-              disabled={busy}
-              onClick={() => void handleActivate()}
-            >
-              {activateAddon.isPending ? 'Activating...' : 'Activate'}
-            </Button>
-          ) : null}
+            ) : tenantAddon?.status === 'trial' ? (
+              <Button
+                type="button"
+                variant="outline"
+                className="sm:flex-1"
+                disabled={busy}
+                onClick={() => void handleActivate()}
+              >
+                {activateAddon.isPending ? 'Activating...' : 'Activate'}
+              </Button>
+            ) : null}
 
-          {isPaid && (
-            <Button
-              type="button"
-              variant={inCart ? 'outline' : 'secondary'}
-              disabled={busy}
-              onClick={() => {
-                if (inCart) {
-                  removeItem(addon.slug);
-                  onBanner(`${addon.name} removed from cart.`);
-                  return;
-                }
-                handleAddToCart();
-              }}
-            >
-              <ShoppingCart className="mr-2 h-4 w-4" />
-              {inCart ? 'Remove from cart' : 'Add to cart'}
-            </Button>
-          )}
+            {isPaid && (
+              <Button
+                type="button"
+                variant={inCart ? 'outline' : 'secondary'}
+                disabled={busy}
+                onClick={() => {
+                  if (inCart) {
+                    removeItem(addon.slug);
+                    onBanner(`${addon.name} removed from cart.`);
+                    return;
+                  }
+                  handleAddToCart();
+                }}
+              >
+                <ShoppingCart className="mr-2 h-4 w-4" />
+                {inCart ? 'Remove from cart' : 'Add to cart'}
+              </Button>
+            )}
+          </div>
         </div>
-      </div>
-    </Dialog>
-    <AddonBillingTermDialog
-      open={termOpen}
-      addon={addon}
-      action={checkoutAction}
-      currentPeriodEnd={
-        tenantAddon?.currentPeriodEnd ?? subscription?.currentPeriodEnd
-      }
-      confirming={subscribing}
-      onClose={() => setTermOpen(false)}
-      onConfirm={(termMonths) => void handleSubscribeNow(termMonths)}
-    />
+      </Dialog>
+      <AddonBillingTermDialog
+        open={termOpen}
+        addon={addon}
+        action={checkoutAction}
+        currentPeriodEnd={
+          tenantAddon?.currentPeriodEnd ?? subscription?.currentPeriodEnd
+        }
+        confirming={subscribing}
+        onClose={() => setTermOpen(false)}
+        onConfirm={(termMonths) => void handleSubscribeNow(termMonths)}
+      />
     </>
   );
 }

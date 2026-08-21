@@ -2,7 +2,6 @@ import { ADDON_SLUGS } from './addon.constants';
 import { AGENTS_NAV_OPERATIONS } from './agents.constants';
 import { INSPECTION_NAV_OPERATIONS } from './inspection.constants';
 import {
-  DOCUMENTS_NAV_OPERATIONS,
   LISTING_NAV_OPERATIONS,
   OWNERSHIP_NAV_OPERATIONS,
   PropertySectionNavItem,
@@ -46,18 +45,14 @@ export const PROPERTIES_NAV_OPERATIONS: PropertiesNavItem[] = [
     id: 'properties-ownership',
     label: 'Ownership & Allocation',
     href: '/properties/ownership',
+    premiumAddonSlug: ADDON_SLUGS.OWNERSHIP,
     children: OWNERSHIP_NAV_OPERATIONS,
-  },
-  {
-    id: 'properties-documents',
-    label: 'Documents & Compliance',
-    href: '/properties/documents',
-    children: DOCUMENTS_NAV_OPERATIONS,
   },
   {
     id: 'properties-tenancy',
     label: 'Tenancy & Occupancy',
     href: '/properties/tenancy',
+    premiumAddonSlug: ADDON_SLUGS.TENANCY,
     children: TENANCY_NAV_OPERATIONS,
   },
   {

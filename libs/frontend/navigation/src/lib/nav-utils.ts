@@ -8,6 +8,8 @@ import {
   HR_NAV_OPERATIONS,
   HR_NESTED_ADDON_SLUGS,
   HrNavItem,
+  LOGISTICS_NAV_OPERATIONS,
+  LogisticsNavItem,
   PAYROLL_NAV_OPERATIONS,
   PayrollNavItem,
   PORTFOLIO_ADDON_SLUGS,
@@ -39,6 +41,7 @@ import {
   Search,
   Settings,
   Store,
+  Truck,
   UserCheck,
   Users,
   UsersRound,
@@ -55,9 +58,12 @@ const iconMap: Record<string, LucideIcon> = {
   leave: Calendar,
   inspection: Search,
   agents: UserCheck,
+  tenancy: Building2,
+  ownership: Users,
   'rent-collection': CreditCard,
   visitors: UserCheck,
   messaging: Mail,
+  'bulk-sms': MessageSquare,
   calendar: Calendar,
   tasks: ClipboardCheck,
   projects: FolderKanban,
@@ -70,6 +76,8 @@ const iconMap: Record<string, LucideIcon> = {
   store: Store,
   calculator: Calculator,
   workflow: GitBranch,
+  truck: Truck,
+  logistics: Truck,
 };
 
 export function resolveNavIcon(name?: string): LucideIcon {
@@ -352,15 +360,54 @@ export function enrichWorkflowNavigation(
   });
 }
 
+/** Ensures Logistics always exposes its full operations sub-menu from constants */
+export function enrichLogisticsNavigation(
+  items: RegistryNavItemDto[],
+): RegistryNavItemDto[] {
+  const mapNav = (
+    nav: LogisticsNavItem,
+    permission?: string,
+    addonSlug?: string,
+  ): RegistryNavItemDto => ({
+    id: nav.id,
+    label: nav.label,
+    href: nav.href,
+    permission,
+    addonSlug,
+    children: nav.children?.map((child) =>
+      mapNav(child, permission, addonSlug),
+    ),
+  });
+
+  return items.map((item) => {
+    if (item.id !== ADDON_SLUGS.LOGISTICS) {
+      return item;
+    }
+
+    return {
+      ...item,
+      label: 'Logistics',
+      icon: item.icon ?? 'truck',
+      children: LOGISTICS_NAV_OPERATIONS.map((nav) =>
+        mapNav(nav, item.permission, item.addonSlug),
+      ),
+    };
+  });
+}
+
 export function enrichAddonNavigation(
   items: RegistryNavItemDto[],
 ): RegistryNavItemDto[] {
-  const enriched = enrichWorkflowNavigation(
-    enrichProjectsNavigation(
-      enrichCalendarNavigation(
-        enrichPropertiesNavigation(
-          enrichPayrollNavigation(
-            enrichHrNavigation(enrichAccountingNavigation(enrichCrmNavigation(items))),
+  const enriched = enrichLogisticsNavigation(
+    enrichWorkflowNavigation(
+      enrichProjectsNavigation(
+        enrichCalendarNavigation(
+          enrichPropertiesNavigation(
+            enrichPayrollNavigation(
+              enrichHrNavigation(
+                enrichAccountingNavigation(enrichCrmNavigation(items)),
+              ),
+            ),
           ),
         ),
       ),
@@ -387,6 +434,14 @@ const DEDICATED_ADDON_NAV_OVERRIDES: Record<string, RegistryNavItemDto> = {
     icon: 'media',
     permission: 'media:read',
     addonSlug: ADDON_SLUGS.MEDIA,
+  },
+  [ADDON_SLUGS.BULK_SMS]: {
+    id: ADDON_SLUGS.BULK_SMS,
+    label: 'Bulk SMS',
+    href: '/bulk-sms',
+    icon: 'chat',
+    permission: 'bulk-sms:read',
+    addonSlug: ADDON_SLUGS.BULK_SMS,
   },
 };
 
@@ -464,8 +519,12 @@ export const coreNavItems: AppNavItem[] = [
 
 export function buildNavSections(addonItems: AppNavItem[]): AppNavSection[] {
   const portfolioSlugs = new Set<string>(PORTFOLIO_ADDON_SLUGS);
-  const portfolioItems = addonItems.filter((item) => portfolioSlugs.has(item.id));
-  const extensionItems = addonItems.filter((item) => !portfolioSlugs.has(item.id));
+  const portfolioItems = addonItems.filter((item) =>
+    portfolioSlugs.has(item.id),
+  );
+  const extensionItems = addonItems.filter(
+    (item) => !portfolioSlugs.has(item.id),
+  );
 
   const sections: AppNavSection[] = [
     {

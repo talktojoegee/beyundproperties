@@ -76,6 +76,24 @@ export const ADDON_MARKETING: Record<string, AddonMarketingContent> = {
       'Close more viewings with better follow-up',
     ],
   },
+  tenancy: {
+    longDescription:
+      'Run tenancy end to end — register tenants, create leases with fee line items, track occupancy and balances, and send branded rent reminders.',
+    businessBenefits: [
+      'Keep every lease, payment, and vacant unit in one place',
+      'Reduce arrears with templated email and SMS reminders',
+      'Give managers a clear view of renewals, move-ins, and evictions',
+    ],
+  },
+  ownership: {
+    longDescription:
+      'Manage property owners, co-ownership shares, allocation requests, and transfer history with a clear audit trail.',
+    businessBenefits: [
+      'Maintain a searchable owners directory linked to CRM',
+      'Track allocation and transfer workflows with approvals',
+      'Reduce disputes with ownership records and document history',
+    ],
+  },
   'rent-collection': {
     longDescription:
       'Invoice tenants, track payments, and follow up on arrears — integrated with your CRM contacts.',
@@ -103,6 +121,15 @@ export const ADDON_MARKETING: Record<string, AddonMarketingContent> = {
       'Reduce missed updates on policy or maintenance',
     ],
   },
+  'bulk-sms': {
+    longDescription:
+      'Send SMS rent reminders, renewal notices, and announcements to tenants. Free to install — fund an NGN wallet, manage phone groups and sender IDs, then compose, schedule, and track delivery.',
+    businessBenefits: [
+      'Top up your SMS wallet with Paystack and pay per message page',
+      'Reuse phone groups and approved sender IDs across campaigns',
+      'Schedule one-off or weekly sends with full history',
+    ],
+  },
   calendar: {
     longDescription:
       'Share calendars for viewings, maintenance windows, and team meetings across properties.',
@@ -110,6 +137,15 @@ export const ADDON_MARKETING: Record<string, AddonMarketingContent> = {
       'Avoid double-booked viewings',
       'Coordinate contractors and staff in real time',
       'Give everyone one source of truth for schedules',
+    ],
+  },
+  logistics: {
+    longDescription:
+      'Run a courier or parcel delivery business from your SaaS workspace — create shipments, assign riders, track parcels publicly, collect COD, and manage hubs and zones built for Nigerian logistics realities.',
+    businessBenefits: [
+      'End-to-end shipment lifecycle with immutable tracking history',
+      'Public parcel tracking for customers without exposing sensitive data',
+      'COD, dispatch, and rider-ready workflows designed for local operations',
     ],
   },
   tasks: {

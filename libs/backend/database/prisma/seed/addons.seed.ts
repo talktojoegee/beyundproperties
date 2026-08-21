@@ -12,6 +12,8 @@ export interface AddonCatalogSeed {
   description: string;
   price: number;
   isCore?: boolean;
+  /** Override default trial length. Use 0 for pay-first (no free trial). */
+  trialDays?: number;
   dependencies?: string[];
 }
 
@@ -95,6 +97,26 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     dependencies: [ADDON_SLUGS.PROPERTIES],
   },
   {
+    slug: ADDON_SLUGS.TENANCY,
+    name: 'Tenancy & Occupancy',
+    version: '1.0.0',
+    description:
+      'Tenant registration, leases, occupancy, renewals, and rent reminders',
+    price: 29,
+    trialDays: 0,
+    dependencies: [ADDON_SLUGS.PROPERTIES],
+  },
+  {
+    slug: ADDON_SLUGS.OWNERSHIP,
+    name: 'Ownership & Allocation',
+    version: '1.0.0',
+    description:
+      'Owners directory, ownership records, allocation requests, and transfers',
+    price: 29,
+    trialDays: 0,
+    dependencies: [ADDON_SLUGS.PROPERTIES],
+  },
+  {
     slug: ADDON_SLUGS.RENT_COLLECTION,
     name: 'Rent Collection',
     version: '1.0.0',
@@ -117,11 +139,27 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     price: 20,
   },
   {
+    slug: ADDON_SLUGS.BULK_SMS,
+    name: 'Bulk SMS',
+    version: '1.0.0',
+    description:
+      'Send SMS reminders and announcements — NGN wallet, phone groups, scheduling, and delivery history',
+    price: 0,
+  },
+  {
     slug: ADDON_SLUGS.CALENDAR,
     name: 'Calendar',
     version: '1.0.0',
     description: 'Shared calendars and scheduling',
     price: 15,
+  },
+  {
+    slug: ADDON_SLUGS.LOGISTICS,
+    name: 'Logistics & Parcel Management',
+    version: '1.0.0',
+    description:
+      'Courier operations — shipments, tracking, riders, hubs, COD, and dispatch',
+    price: 49,
   },
   {
     slug: ADDON_SLUGS.TASKS,
@@ -174,6 +212,13 @@ export async function seedAddonCatalog(
       !Array.isArray(existing.metadata)
         ? (existing.metadata as Record<string, unknown>)
         : {};
+    const trialDays = seed.isCore ? 0 : (seed.trialDays ?? ADDON_TRIAL_DAYS);
+    const billing = {
+      interval: 'month',
+      trialDays,
+      annualDiscountType: 'rate',
+      annualDiscount: 0,
+    };
 
     const addon = await tx.addon.upsert({
       where: { slug: seed.slug },
@@ -187,12 +232,7 @@ export async function seedAddonCatalog(
         metadata: {
           longDescription: marketing.longDescription,
           businessBenefits: marketing.businessBenefits,
-          billing: {
-            interval: 'month',
-            trialDays: seed.isCore ? 0 : ADDON_TRIAL_DAYS,
-            annualDiscountType: 'rate',
-            annualDiscount: 0,
-          },
+          billing,
         },
       },
       update: {
@@ -205,11 +245,13 @@ export async function seedAddonCatalog(
           ...existingMetadata,
           longDescription: marketing.longDescription,
           businessBenefits: marketing.businessBenefits,
-          billing: existingMetadata['billing'] ?? {
-            interval: 'month',
-            trialDays: seed.isCore ? 0 : ADDON_TRIAL_DAYS,
-            annualDiscountType: 'rate',
-            annualDiscount: 0,
+          billing: {
+            ...(typeof existingMetadata['billing'] === 'object' &&
+            existingMetadata['billing'] &&
+            !Array.isArray(existingMetadata['billing'])
+              ? (existingMetadata['billing'] as Record<string, unknown>)
+              : {}),
+            ...billing,
           },
         },
       },

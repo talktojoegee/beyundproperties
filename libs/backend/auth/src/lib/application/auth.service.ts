@@ -94,6 +94,7 @@ export class AuthService {
           data: {
             slug: tenantSlug,
             name: input.tenantName,
+            industryId: input.industryId,
             status: 'trial',
             trialEndsAt: new Date(Date.now() + 14 * 86_400_000),
           },
@@ -196,10 +197,26 @@ export class AuthService {
 
     await this.addonLifecycle.ensureCoreAddonsForTenant(account.tenant.id);
 
-    await this.emailService.sendVerificationEmail(
-      account.user.email,
-      verificationToken,
-    );
+    const industryName = await this.resolveIndustryName(account.tenant.id);
+
+    await this.emailService.sendVerificationEmail({
+      email: account.user.email,
+      token: verificationToken,
+      firstName: account.user.firstName,
+      lastName: account.user.lastName,
+      tenantName: account.tenant.name,
+      tenantId: account.tenant.id,
+      industryName,
+    });
+
+    await this.emailService.sendWelcomeEmail({
+      email: account.user.email,
+      firstName: account.user.firstName,
+      lastName: account.user.lastName,
+      tenantName: account.tenant.name,
+      tenantId: account.tenant.id,
+      industryName,
+    });
 
     const accessToken = this.tokenService.createAccessToken({
       sub: account.user.id,
@@ -447,7 +464,9 @@ export class AuthService {
     email: string;
   }) {
     const email = employee.email.trim().toLowerCase();
-    const placeholderHash = await this.passwordService.hash(generateSecureToken());
+    const placeholderHash = await this.passwordService.hash(
+      generateSecureToken(),
+    );
 
     type ProvisionedLogin = { userId: string; membershipId: string };
 
@@ -790,7 +809,41 @@ export class AuthService {
       tokenHash: hashToken(token),
       expiresAt: addDuration(new Date(), '24h'),
     });
-    await this.emailService.sendVerificationEmail(email, token);
+
+    const membership = await this.prisma.tenantMembership.findFirst({
+      where: { userId, deletedAt: null, status: 'active' },
+      include: {
+        tenant: {
+          select: {
+            id: true,
+            name: true,
+            industry: { select: { name: true } },
+          },
+        },
+        user: { select: { firstName: true, lastName: true } },
+      },
+      orderBy: { createdAt: 'asc' },
+    });
+
+    await this.emailService.sendVerificationEmail({
+      email,
+      token,
+      firstName: membership?.user.firstName,
+      lastName: membership?.user.lastName,
+      tenantName: membership?.tenant.name ?? 'your workspace',
+      tenantId: membership?.tenant.id,
+      industryName: membership?.tenant.industry?.name ?? null,
+    });
+  }
+
+  private async resolveIndustryName(tenantId: string): Promise<string | null> {
+    const tenant = await this.prisma.tenant.findUnique({
+      where: { id: tenantId },
+      select: {
+        industry: { select: { name: true } },
+      },
+    });
+    return tenant?.industry?.name ?? null;
   }
 
   private recordAuthAttempt(input: {

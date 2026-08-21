@@ -22,9 +22,13 @@ import { AiConversationService } from './ai-conversation.service';
 import { AiSettingsService } from './ai-settings.service';
 import { AiPermissionGuardService } from './ai-permission-guard.service';
 import { formatToolResultsForUser } from './ai-tool-result.formatter';
-import { isActivityFollowUp, resolveFollowUpToolCall } from './ai-follow-up.util';
+import {
+  isActivityFollowUp,
+  resolveFollowUpToolCall,
+} from './ai-follow-up.util';
 import { AiToolExecutorService } from './ai-tool-executor.service';
 import { AiToolRegistryService } from './ai-tool-registry.service';
+import { AiCreditService } from './ai-credit.service';
 import { AiUsageService } from './ai-usage.service';
 
 @Injectable()
@@ -43,6 +47,7 @@ export class AiOrchestratorService {
     private readonly providers: AiProviderRegistry,
     private readonly audit: AiAuditService,
     private readonly entitlements: AddonEntitlementService,
+    private readonly creditService: AiCreditService,
   ) {}
 
   async chat(
@@ -55,21 +60,32 @@ export class AiOrchestratorService {
     }
 
     await this.usage.assertWithinLimits(tenantId);
+    await this.creditService.assertSufficientCredits(user.membershipId!);
 
-    const requestContext = await this.context.buildContext(user, tenantId, input.context);
+    const requestContext = await this.context.buildContext(
+      user,
+      tenantId,
+      input.context,
+    );
     const tenantAddons = await this.entitlements.getActiveAddonSlugs(tenantId);
     const tenantSettings = await this.settings.getOrCreate(tenantId);
 
     if (!tenantSettings.enabled) {
-      throw new ServiceUnavailableException('AI assistant is disabled for this organization');
+      throw new ServiceUnavailableException(
+        'AI assistant is disabled for this organization',
+      );
     }
 
     let conversationId = input.conversationId;
     if (!conversationId) {
-      const created = await this.conversations.create(tenantId, user.membershipId!, {
-        title: input.message.slice(0, 80),
-        context: input.context,
-      });
+      const created = await this.conversations.create(
+        tenantId,
+        user.membershipId!,
+        {
+          title: input.message.slice(0, 80),
+          context: input.context,
+        },
+      );
       conversationId = created.id;
     }
 
@@ -80,12 +96,22 @@ export class AiOrchestratorService {
       content: input.message,
     });
 
-    let focus = await this.conversations.getRecordFocus(conversationId, tenantId);
-    const history = await this.conversations.getRecentMessages(conversationId, 20);
+    let focus = await this.conversations.getRecordFocus(
+      conversationId,
+      tenantId,
+    );
+    const history = await this.conversations.getRecentMessages(
+      conversationId,
+      20,
+    );
     const messages: AiChatMessage[] = [
       {
         role: 'system',
-        content: this.context.buildSystemPrompt(requestContext, tenantAddons, focus),
+        content: this.context.buildSystemPrompt(
+          requestContext,
+          tenantAddons,
+          focus,
+        ),
       },
       ...history
         .reverse()
@@ -102,7 +128,8 @@ export class AiOrchestratorService {
       allowedTools: tenantSettings.allowedTools,
     });
 
-    const { provider, model } = this.settings.resolveActiveProvider(tenantSettings);
+    const { provider, model } =
+      this.settings.resolveActiveProvider(tenantSettings);
 
     let completion: AiCompletionResult;
     try {
@@ -112,7 +139,10 @@ export class AiOrchestratorService {
         tools: this.registry.toProviderDefinitions(allowedTools),
       });
     } catch (error) {
-      if (error instanceof HttpException && !(error instanceof ServiceUnavailableException)) {
+      if (
+        error instanceof HttpException &&
+        !(error instanceof ServiceUnavailableException)
+      ) {
         throw error;
       }
 
@@ -199,7 +229,9 @@ export class AiOrchestratorService {
           }
 
           const message =
-            error instanceof Error ? error.message : 'This action is not available.';
+            error instanceof Error
+              ? error.message
+              : 'This action is not available.';
           toolResults.push({
             toolCallId: call.id,
             toolName: resolved.name,
@@ -215,11 +247,19 @@ export class AiOrchestratorService {
         }
       }
 
-      await this.conversations.rememberFromToolResults(conversationId, tenantId, toolResults);
+      await this.conversations.rememberFromToolResults(
+        conversationId,
+        tenantId,
+        toolResults,
+      );
       focus = await this.conversations.getRecordFocus(conversationId, tenantId);
       messages[0] = {
         role: 'system',
-        content: this.context.buildSystemPrompt(requestContext, tenantAddons, focus),
+        content: this.context.buildSystemPrompt(
+          requestContext,
+          tenantAddons,
+          focus,
+        ),
       };
 
       if (!toolResults.some((result) => !result.requiresConfirmation)) {
@@ -234,7 +274,9 @@ export class AiOrchestratorService {
         });
       } catch (error) {
         this.logger.error(
-          error instanceof Error ? error.message : 'Follow-up completion failed',
+          error instanceof Error
+            ? error.message
+            : 'Follow-up completion failed',
         );
         completion = {
           ...completion,
@@ -276,8 +318,17 @@ export class AiOrchestratorService {
       promptTokens: completion.usage.promptTokens,
       completionTokens: completion.usage.completionTokens,
       totalTokens: completion.usage.totalTokens,
-      toolExecutions: toolResults.filter((result) => !result.requiresConfirmation).length,
+      toolExecutions: toolResults.filter(
+        (result) => !result.requiresConfirmation,
+      ).length,
     });
+
+    const creditResult = await this.creditService.deductCredits(
+      tenantId,
+      user.membershipId!,
+      conversationId,
+      toolResults.filter((result) => !result.requiresConfirmation).length,
+    );
 
     await this.audit.log({
       tenantId,
@@ -313,6 +364,10 @@ export class AiOrchestratorService {
       })),
       pendingConfirmations: detail.pendingConfirmations,
       usage: completion.usage,
+      credits: {
+        used: creditResult.creditsUsed,
+        balance: creditResult.balanceAfter,
+      },
     };
   }
 
@@ -337,7 +392,11 @@ export class AiOrchestratorService {
 
     const hour = new Date().getHours();
     const greeting =
-      hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+      hour < 12
+        ? 'Good morning'
+        : hour < 17
+          ? 'Good afternoon'
+          : 'Good evening';
 
     return {
       greeting: `${greeting}, ${requestContext.userName.split(' ')[0] ?? 'there'}.`,

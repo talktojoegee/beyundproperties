@@ -1,17 +1,17 @@
+import * as bcrypt from 'bcrypt';
 import { SYSTEM_ROLES } from '@saas/constants';
 import { Prisma } from '../../src/generated/prisma/client';
-import { PasswordService } from '../../../auth/src/lib/application/password.service';
 
 export async function seedPlatformAdminUser(
   tx: Prisma.TransactionClient,
 ): Promise<void> {
-  const email = process.env['PLATFORM_ADMIN_EMAIL'] ?? 'admin@saasproperties.com';
+  const email =
+    process.env['PLATFORM_ADMIN_EMAIL'] ?? 'admin@saasproperties.com';
   const password = process.env['PLATFORM_ADMIN_PASSWORD'] ?? 'admin123';
 
   const existing = await tx.adminUser.findUnique({ where: { email } });
   if (!existing) {
-    const passwordService = new PasswordService();
-    const passwordHash = await passwordService.hash(password);
+    const passwordHash = await bcrypt.hash(password, 12);
     const admin = await tx.adminUser.create({
       data: {
         email,
@@ -23,7 +23,11 @@ export async function seedPlatformAdminUser(
     });
 
     const platformRole = await tx.role.findFirst({
-      where: { tenantId: null, isSystem: true, slug: SYSTEM_ROLES.PLATFORM_ADMIN },
+      where: {
+        tenantId: null,
+        isSystem: true,
+        slug: SYSTEM_ROLES.PLATFORM_ADMIN,
+      },
     });
 
     if (platformRole) {
@@ -33,4 +37,3 @@ export async function seedPlatformAdminUser(
     }
   }
 }
-

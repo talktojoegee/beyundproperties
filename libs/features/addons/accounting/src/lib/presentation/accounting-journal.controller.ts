@@ -77,6 +77,15 @@ export class AccountingJournalController {
     return this.journal.postProjectIncome(tenant.tenantId!, id);
   }
 
+  @Post('leases/payments/:id/post')
+  @RequirePermissions(ACCOUNTING_PERMISSIONS.POST)
+  postLeasePayment(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.journal.postLeasePayment(tenant.tenantId!, id);
+  }
+
   @Post('payroll/runs/:id/post')
   @RequirePermissions(ACCOUNTING_PERMISSIONS.POST)
   postPayrollRun(

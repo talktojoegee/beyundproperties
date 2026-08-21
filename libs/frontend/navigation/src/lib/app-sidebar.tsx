@@ -61,10 +61,6 @@ function isChildNavActive(child: AppNavChild, pathname: string): boolean {
     return pathname.startsWith('/dashboard/properties/ownership');
   }
 
-  if (child.id === 'properties-documents') {
-    return pathname.startsWith('/dashboard/properties/documents');
-  }
-
   if (child.id === 'properties-tenancy') {
     return pathname.startsWith('/dashboard/properties/tenancy');
   }
@@ -312,8 +308,7 @@ function isChildNavActive(child: AppNavChild, pathname: string): boolean {
 
   if (child.id === 'payroll-overview' || child.id === 'payroll') {
     return (
-      pathname === '/dashboard/payroll' ||
-      pathname === '/dashboard/payroll/'
+      pathname === '/dashboard/payroll' || pathname === '/dashboard/payroll/'
     );
   }
 
@@ -346,13 +341,14 @@ function isChildNavActive(child: AppNavChild, pathname: string): boolean {
   }
 
   if (child.id === 'payroll') {
-    return pathname === '/dashboard/payroll' || pathname === '/dashboard/payroll/';
+    return (
+      pathname === '/dashboard/payroll' || pathname === '/dashboard/payroll/'
+    );
   }
 
   if (child.id === 'projects-overview' || child.id === 'projects') {
     return (
-      pathname === '/dashboard/projects' ||
-      pathname === '/dashboard/projects/'
+      pathname === '/dashboard/projects' || pathname === '/dashboard/projects/'
     );
   }
 
@@ -378,13 +374,51 @@ function isChildNavActive(child: AppNavChild, pathname: string): boolean {
 
   if (child.id === 'calendar-overview' || child.id === 'calendar') {
     return (
-      pathname === '/dashboard/calendar' ||
-      pathname === '/dashboard/calendar/'
+      pathname === '/dashboard/calendar' || pathname === '/dashboard/calendar/'
     );
   }
 
   if (child.id === 'workflow-overview' || child.id === 'workflow') {
     return pathname === '/dashboard/workflow';
+  }
+
+  if (child.id === 'logistics-overview') {
+    return pathname === '/dashboard/logistics';
+  }
+
+  if (child.id === 'logistics-create') {
+    return pathname.startsWith('/dashboard/logistics/shipments/new');
+  }
+
+  if (
+    child.id === 'logistics-shipments' ||
+    child.id === 'logistics-shipments-manage'
+  ) {
+    return (
+      (pathname === '/dashboard/logistics/shipments' ||
+        pathname.startsWith('/dashboard/logistics/shipments/')) &&
+      !pathname.startsWith('/dashboard/logistics/shipments/new')
+    );
+  }
+
+  if (child.id === 'logistics-reports-overview') {
+    return pathname === '/dashboard/logistics/reports';
+  }
+
+  if (child.id === 'logistics-reports') {
+    return pathname.startsWith('/dashboard/logistics/reports');
+  }
+
+  if (child.id === 'logistics-settings-general') {
+    return pathname === '/dashboard/logistics/settings';
+  }
+
+  if (child.id === 'logistics-settings') {
+    return (
+      pathname === '/dashboard/logistics/settings' ||
+      pathname.startsWith('/dashboard/logistics/hubs') ||
+      pathname.startsWith('/dashboard/logistics/zones')
+    );
   }
 
   if (child.id === 'workflow-my-requests') {
@@ -548,11 +582,12 @@ export function AppSidebar({
   const pathname = usePathname();
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
     properties: pathname.startsWith('/dashboard/properties'),
-    'properties-ownership': pathname.startsWith('/dashboard/properties/ownership'),
+    'properties-ownership': pathname.startsWith(
+      '/dashboard/properties/ownership',
+    ),
     'properties-maintenance': pathname.startsWith(
       '/dashboard/properties/maintenance',
     ),
-    'properties-documents': pathname.startsWith('/dashboard/properties/documents'),
     'properties-tenancy': pathname.startsWith('/dashboard/properties/tenancy'),
     'properties-reports': pathname.startsWith('/dashboard/properties/reports'),
     'properties-agents': pathname.startsWith('/dashboard/agents'),

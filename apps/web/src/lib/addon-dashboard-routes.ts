@@ -14,8 +14,12 @@ const DEDICATED_ADDON_DASHBOARD_PATHS: Record<string, string> = {
   calendar: '/dashboard/calendar',
   agents: '/dashboard/agents',
   inspection: '/dashboard/inspection',
+  tenancy: '/dashboard/properties/tenancy',
+  ownership: '/dashboard/properties/ownership',
   workflow: '/dashboard/workflow',
   'ai-assistant': '/dashboard/ai-assistant',
+  'bulk-sms': '/dashboard/bulk-sms',
+  logistics: '/dashboard/logistics',
 };
 
 export function getDedicatedAddonDashboardPath(slug: string): string | null {

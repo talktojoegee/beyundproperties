@@ -6,13 +6,23 @@ import {
   HttpException,
   HttpStatus,
 } from '@nestjs/common';
-import { CORE_ADDON_SLUGS, parseAddonBillingConfig } from '@saas/constants';
+import {
+  CORE_ADDON_SLUGS,
+  ADDON_SLUGS,
+  parseAddonBillingConfig,
+} from '@saas/constants';
 import { Prisma, PrismaService } from '@saas/database';
 import { InstallAddonInput } from '@saas/validation';
 import { RoleService } from '@saas/permissions';
 import { AddonCatalogService } from './addon-catalog.service';
 import { AddonPeriodHistoryService } from './addon-period-history.service';
 import { AddonRegistryService } from './addon-registry.service';
+
+/** Paid Properties nest addons that require Paystack before access (no free trial). */
+const PAY_FIRST_ADDON_SLUGS = new Set<string>([
+  ADDON_SLUGS.TENANCY,
+  ADDON_SLUGS.OWNERSHIP,
+]);
 
 @Injectable()
 export class AddonLifecycleService {
@@ -47,6 +57,23 @@ export class AddonLifecycleService {
   }
 
   async startTrial(tenantId: string, slug: string) {
+    const addon = await this.catalog.findBySlug(slug);
+    if (!addon) {
+      throw new NotFoundException(`Addon "${slug}" not found in catalog`);
+    }
+
+    const billing = parseAddonBillingConfig(
+      (addon.metadata as Record<string, unknown>) ?? {},
+    );
+    if (
+      PAY_FIRST_ADDON_SLUGS.has(slug) ||
+      (Number(addon.price) > 0 && billing.trialDays <= 0)
+    ) {
+      throw new BadRequestException(
+        `Addon "${slug}" does not offer a free trial. Subscribe to continue.`,
+      );
+    }
+
     return this.install(tenantId, slug);
   }
 
@@ -54,11 +81,13 @@ export class AddonLifecycleService {
     const installed = await this.catalog.listTenantAddons(tenantId);
 
     for (const tenantAddon of installed) {
-      if (!this.catalog.isReadableStatus(
-        tenantAddon.status,
-        tenantAddon.trialEndsAt,
-        tenantAddon.graceEndsAt,
-      )) {
+      if (
+        !this.catalog.isReadableStatus(
+          tenantAddon.status,
+          tenantAddon.trialEndsAt,
+          tenantAddon.graceEndsAt,
+        )
+      ) {
         continue;
       }
 
@@ -102,11 +131,14 @@ export class AddonLifecycleService {
 
     for (const slug of CORE_ADDON_SLUGS) {
       const installed = await this.catalog.getTenantAddon(tenantId, slug);
-      if (!installed || !this.catalog.isReadableStatus(
-        installed.status,
-        installed.trialEndsAt,
-        installed.graceEndsAt,
-      )) {
+      if (
+        !installed ||
+        !this.catalog.isReadableStatus(
+          installed.status,
+          installed.trialEndsAt,
+          installed.graceEndsAt,
+        )
+      ) {
         continue;
       }
 
@@ -233,19 +265,27 @@ export class AddonLifecycleService {
     const billing = parseAddonBillingConfig(
       (addon.metadata as Record<string, unknown>) ?? {},
     );
-    const trialDays = addon.isCore ? 0 : billing.trialDays;
+    const isFree = Number(addon.price) <= 0;
+    const catalogTrialDays = addon.isCore || isFree ? 0 : billing.trialDays;
+    const trialDays = PAY_FIRST_ADDON_SLUGS.has(addon.slug)
+      ? 0
+      : catalogTrialDays;
+    const requiresPaymentBeforeAccess = !isFree && trialDays <= 0;
     const trialEndsAt = new Date();
     trialEndsAt.setDate(trialEndsAt.getDate() + trialDays);
-    const isFree = Number(addon.price) <= 0;
 
     const tenantAddon = await this.prisma.tenantAddon.create({
       data: {
         tenantId,
         addonId: addon.id,
-        status: isFree ? 'active' : 'trial',
+        status: isFree
+          ? 'active'
+          : requiresPaymentBeforeAccess
+            ? 'suspended'
+            : 'trial',
         config: config as Prisma.InputJsonValue,
-        trialEndsAt: isFree ? null : trialEndsAt,
-        activatedAt: new Date(),
+        trialEndsAt: isFree || requiresPaymentBeforeAccess ? null : trialEndsAt,
+        activatedAt: requiresPaymentBeforeAccess ? null : new Date(),
       },
       include: { addon: true },
     });
@@ -255,7 +295,9 @@ export class AddonLifecycleService {
       await addonModule.onInstall(tenantId);
     }
 
-    await this.grantEntitlementsForAddon(tenantId, addon.slug, addon.name);
+    if (!requiresPaymentBeforeAccess) {
+      await this.grantEntitlementsForAddon(tenantId, addon.slug, addon.name);
+    }
 
     if (isFree && addonModule?.onActivate) {
       await addonModule.onActivate(tenantId);
@@ -264,10 +306,18 @@ export class AddonLifecycleService {
     await this.periods.record({
       tenantId,
       tenantAddonId: tenantAddon.id,
-      source: isFree ? 'checkout' : 'trial',
+      source: isFree
+        ? 'checkout'
+        : requiresPaymentBeforeAccess
+          ? 'checkout'
+          : 'trial',
       startsAt: tenantAddon.activatedAt ?? tenantAddon.installedAt,
       endsAt: tenantAddon.trialEndsAt,
-      note: isFree ? 'Core/free addon activated' : 'Trial started',
+      note: isFree
+        ? 'Core/free addon activated'
+        : requiresPaymentBeforeAccess
+          ? 'Installed pending payment'
+          : 'Trial started',
     });
 
     return tenantAddon;

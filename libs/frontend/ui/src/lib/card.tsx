@@ -136,6 +136,11 @@ const COLOR_SCHEMES = {
     ring: 'ring-brand-200',
     icon: 'bg-white/20 text-white',
   },
+  gray: {
+    bg: 'from-slate-500 to-slate-600',
+    ring: 'ring-slate-200',
+    icon: 'bg-white/20 text-white',
+  },
 } as const;
 
 export function ColorStatCard({
@@ -157,7 +162,7 @@ export function ColorStatCard({
   onClick?: () => void;
   dense?: boolean;
 }) {
-  const scheme = COLOR_SCHEMES[color];
+  const scheme = COLOR_SCHEMES[color] ?? COLOR_SCHEMES.violet;
   const Tag = onClick ? 'button' : 'div';
 
   return (

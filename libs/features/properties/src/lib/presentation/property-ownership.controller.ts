@@ -48,7 +48,7 @@ import { PropertyOwnershipService } from '../application/property-ownership.serv
 
 @Controller('property-ownership')
 @RequireTenant()
-@RequireAddon(ADDON_SLUGS.PROPERTIES)
+@RequireAddon(ADDON_SLUGS.OWNERSHIP)
 export class PropertyOwnershipController {
   constructor(
     private readonly ownership: PropertyOwnershipService,
@@ -136,9 +136,9 @@ export class PropertyOwnershipController {
     @Query() query: Record<string, string>,
   ) {
     const filters = listPropertyOwnershipDocumentsSchema.parse(query);
-    return this.documents.listDocuments(tenant.tenantId!, filters).then(
-      (documents) => ({ documents }),
-    );
+    return this.documents
+      .listDocuments(tenant.tenantId!, filters)
+      .then((documents) => ({ documents }));
   }
 
   @Get('documents/:documentId/download')
@@ -222,7 +222,9 @@ export class PropertyOwnershipController {
     @CurrentTenant() tenant: TenantContextData,
     @CurrentUser() user: AuthenticatedUser,
     @Body(ZodBody(createPropertyOwnershipDeallocationRequestSchema))
-    body: ReturnType<typeof createPropertyOwnershipDeallocationRequestSchema.parse>,
+    body: ReturnType<
+      typeof createPropertyOwnershipDeallocationRequestSchema.parse
+    >,
   ) {
     return this.requests.submitDeallocationRequest(
       tenant.tenantId!,
@@ -255,12 +257,7 @@ export class PropertyOwnershipController {
     @Body(ZodBody(reviewPropertyOwnershipRequestSchema))
     body: ReturnType<typeof reviewPropertyOwnershipRequestSchema.parse>,
   ) {
-    return this.requests.review(
-      tenant.tenantId!,
-      requestId,
-      user.userId,
-      body,
-    );
+    return this.requests.review(tenant.tenantId!, requestId, user.userId, body);
   }
 
   @Patch('requests/:requestId/cancel')

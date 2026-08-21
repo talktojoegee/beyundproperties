@@ -34,6 +34,7 @@ import {
 import { AI_ASSISTANT_PERMISSIONS } from '../ai-assistant.addon';
 import { AiAuditService } from '../application/ai-audit.service';
 import { AiConversationService } from '../application/ai-conversation.service';
+import { AiCreditService } from '../application/ai-credit.service';
 import { AiKnowledgeService } from '../application/ai-knowledge.service';
 import { AiOrchestratorService } from '../application/ai-orchestrator.service';
 import { AiSettingsService } from '../application/ai-settings.service';
@@ -52,6 +53,7 @@ export class AiController {
     private readonly audit: AiAuditService,
     private readonly executor: AiToolExecutorService,
     private readonly knowledge: AiKnowledgeService,
+    private readonly credits: AiCreditService,
   ) {}
 
   @Post('chat')
@@ -89,7 +91,11 @@ export class AiController {
     @CurrentTenant() tenant: TenantContextData,
     @Body(ZodBody(createAiConversationSchema)) body: CreateAiConversationInput,
   ) {
-    return this.conversations.create(tenant.tenantId!, user.membershipId!, body);
+    return this.conversations.create(
+      tenant.tenantId!,
+      user.membershipId!,
+      body,
+    );
   }
 
   @Get('conversations/:id')
@@ -99,7 +105,11 @@ export class AiController {
     @CurrentTenant() tenant: TenantContextData,
     @Param('id', ParseUUIDPipe) id: string,
   ) {
-    return this.conversations.getDetail(tenant.tenantId!, user.membershipId!, id);
+    return this.conversations.getDetail(
+      tenant.tenantId!,
+      user.membershipId!,
+      id,
+    );
   }
 
   @Patch('conversations/:id')
@@ -110,7 +120,12 @@ export class AiController {
     @Param('id', ParseUUIDPipe) id: string,
     @Body(ZodBody(updateAiConversationSchema)) body: UpdateAiConversationInput,
   ) {
-    return this.conversations.update(tenant.tenantId!, user.membershipId!, id, body);
+    return this.conversations.update(
+      tenant.tenantId!,
+      user.membershipId!,
+      id,
+      body,
+    );
   }
 
   @Delete('conversations/:id')
@@ -184,7 +199,13 @@ export class AiController {
   uploadKnowledge(
     @CurrentUser() user: AuthenticatedUser,
     @CurrentTenant() tenant: TenantContextData,
-    @UploadedFile() file: { buffer: Buffer; mimetype: string; size: number; originalname: string },
+    @UploadedFile()
+    file: {
+      buffer: Buffer;
+      mimetype: string;
+      size: number;
+      originalname: string;
+    },
     @Body() body: { title?: string; category?: string },
   ) {
     return this.knowledge.upload(tenant.tenantId!, user.userId, file, {
@@ -201,5 +222,67 @@ export class AiController {
   ) {
     await this.knowledge.remove(tenant.tenantId!, id);
     return { success: true };
+  }
+
+  // ── Credit Endpoints ─────────────────────────────────────────────────
+
+  @Get('credits/balance')
+  @RequirePermissions(AI_ASSISTANT_PERMISSIONS.READ)
+  async getCreditBalance(
+    @CurrentUser() user: AuthenticatedUser,
+    @CurrentTenant() tenant: TenantContextData,
+  ) {
+    const [balance, settings] = await Promise.all([
+      this.credits.getBalance(tenant.tenantId!, user.membershipId!),
+      this.credits.getSettings(),
+    ]);
+    return { ...balance, ...settings };
+  }
+
+  @Get('credits/packs')
+  @RequirePermissions(AI_ASSISTANT_PERMISSIONS.READ)
+  getCreditPacks() {
+    return this.credits.listPacks();
+  }
+
+  @Post('credits/purchase/initiate')
+  @RequirePermissions(AI_ASSISTANT_PERMISSIONS.CHAT)
+  initiatePurchase(
+    @CurrentUser() user: AuthenticatedUser,
+    @CurrentTenant() tenant: TenantContextData,
+    @Body() body: { packId: string },
+  ) {
+    return this.credits.initiatePackPurchase(
+      tenant.tenantId!,
+      user.membershipId!,
+      user.email,
+      body.packId,
+    );
+  }
+
+  @Post('credits/purchase/verify')
+  @RequirePermissions(AI_ASSISTANT_PERMISSIONS.CHAT)
+  verifyPurchase(
+    @CurrentUser() user: AuthenticatedUser,
+    @CurrentTenant() tenant: TenantContextData,
+    @Body() body: { reference: string },
+  ) {
+    return this.credits.verifyAndCreditPurchase(
+      tenant.tenantId!,
+      user.membershipId!,
+      body.reference,
+    );
+  }
+
+  @Get('credits/transactions')
+  @RequirePermissions(AI_ASSISTANT_PERMISSIONS.READ)
+  getCreditTransactions(
+    @CurrentUser() user: AuthenticatedUser,
+    @CurrentTenant() tenant: TenantContextData,
+  ) {
+    return this.credits.getTransactions(tenant.tenantId!, user.membershipId!, {
+      page: 1,
+      limit: 50,
+    });
   }
 }

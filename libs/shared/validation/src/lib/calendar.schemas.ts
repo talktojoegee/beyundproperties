@@ -12,9 +12,9 @@ const calendarEntryCategoryValues = CALENDAR_ENTRY_CATEGORIES.map(
 
 const calendarEntryCategorySchema = z.enum(calendarEntryCategoryValues);
 
-function calendarEntryDateRangeRefine<T extends { startAt?: string; endAt?: string }>(
-  value: T,
-) {
+function calendarEntryDateRangeRefine<
+  T extends { startAt?: string; endAt?: string },
+>(value: T) {
   if (value.startAt === undefined || value.endAt === undefined) {
     return true;
   }
@@ -31,7 +31,13 @@ export const createCalendarEntrySchema = z
     endAt: z.string().datetime({ offset: true }),
     allDay: z.boolean().default(false),
     location: z.string().trim().max(255).optional(),
-    reminderMinutesBefore: z.number().int().min(0).max(10_080).nullable().optional(),
+    reminderMinutesBefore: z
+      .number()
+      .int()
+      .min(0)
+      .max(10_080)
+      .nullable()
+      .optional(),
     color: z.string().trim().max(32).optional(),
   })
   .refine(calendarEntryDateRangeRefine, {
@@ -49,7 +55,13 @@ export const updateCalendarEntrySchema = z
     endAt: z.string().datetime({ offset: true }).optional(),
     allDay: z.boolean().optional(),
     location: z.string().trim().max(255).optional(),
-    reminderMinutesBefore: z.number().int().min(0).max(10_080).nullable().optional(),
+    reminderMinutesBefore: z
+      .number()
+      .int()
+      .min(0)
+      .max(10_080)
+      .nullable()
+      .optional(),
     color: z.string().trim().max(32).optional(),
   })
   .refine(calendarEntryDateRangeRefine, {
@@ -68,7 +80,13 @@ export const calendarEntryFormSchema = z
     endAt: z.string().trim().min(1),
     allDay: z.boolean().default(false),
     location: z.string().trim().max(255).optional(),
-    reminderMinutesBefore: z.number().int().min(0).max(10_080).nullable().optional(),
+    reminderMinutesBefore: z
+      .number()
+      .int()
+      .min(0)
+      .max(10_080)
+      .nullable()
+      .optional(),
   })
   .refine((value) => new Date(value.endAt) >= new Date(value.startAt), {
     message: 'End time must be after start time',
@@ -80,6 +98,19 @@ export const listCalendarEntriesSchema = z.object({
   to: z.string().datetime({ offset: true }),
 });
 
-export type CreateCalendarEntryInput = z.infer<typeof createCalendarEntrySchema>;
-export type UpdateCalendarEntryInput = z.infer<typeof updateCalendarEntrySchema>;
-export type ListCalendarEntriesInput = z.infer<typeof listCalendarEntriesSchema>;
+export const listCalendarPublicHolidaysSchema = z.object({
+  year: z.coerce.number().int().min(2000).max(2100),
+});
+
+export type CreateCalendarEntryInput = z.infer<
+  typeof createCalendarEntrySchema
+>;
+export type UpdateCalendarEntryInput = z.infer<
+  typeof updateCalendarEntrySchema
+>;
+export type ListCalendarEntriesInput = z.infer<
+  typeof listCalendarEntriesSchema
+>;
+export type ListCalendarPublicHolidaysInput = z.infer<
+  typeof listCalendarPublicHolidaysSchema
+>;

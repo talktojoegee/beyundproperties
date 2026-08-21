@@ -20,6 +20,7 @@ import { TenantContextData } from '@saas/utils';
 import {
   createCalendarEntrySchema,
   listCalendarEntriesSchema,
+  listCalendarPublicHolidaysSchema,
   updateCalendarEntrySchema,
 } from '@saas/validation';
 import { CalendarService } from '../application/calendar.service';
@@ -31,6 +32,16 @@ import { CALENDAR_PERMISSIONS } from '../calendar.addon';
 export class CalendarController {
   constructor(private readonly calendar: CalendarService) {}
 
+  @Get('public-holidays')
+  @RequirePermissions(CALENDAR_PERMISSIONS.READ)
+  listPublicHolidays(
+    @CurrentTenant() tenant: TenantContextData,
+    @Query() query: Record<string, string>,
+  ) {
+    const parsed = listCalendarPublicHolidaysSchema.parse(query);
+    return this.calendar.listPublicHolidays(tenant.tenantId!, parsed);
+  }
+
   @Get('entries')
   @RequirePermissions(CALENDAR_PERMISSIONS.READ)
   listEntries(
@@ -38,11 +49,7 @@ export class CalendarController {
     @Query() query: Record<string, string>,
   ) {
     const parsed = listCalendarEntriesSchema.parse(query);
-    return this.calendar.listEntries(
-      tenant.tenantId!,
-      parsed.from,
-      parsed.to,
-    );
+    return this.calendar.listEntries(tenant.tenantId!, parsed.from, parsed.to);
   }
 
   @Get('entries/:id')
@@ -62,11 +69,7 @@ export class CalendarController {
     @Body(ZodBody(createCalendarEntrySchema))
     body: ReturnType<typeof createCalendarEntrySchema.parse>,
   ) {
-    return this.calendar.createEntry(
-      tenant.tenantId!,
-      user.membershipId,
-      body,
-    );
+    return this.calendar.createEntry(tenant.tenantId!, user.membershipId, body);
   }
 
   @Patch('entries/:id')

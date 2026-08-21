@@ -1,5 +1,10 @@
 import { EmailTriggerKey } from '@saas/constants';
 
+type AddonEmailTriggerKey = Extract<
+  EmailTriggerKey,
+  'addon_subscribe' | 'addon_renew' | 'addon_extend' | 'addon_admin_extend'
+>;
+
 export interface AddonEmailVisualTheme {
   accent: string;
   accentSoft: string;
@@ -7,33 +12,35 @@ export interface AddonEmailVisualTheme {
   badge: string;
 }
 
-export const ADDON_EMAIL_THEMES: Record<EmailTriggerKey, AddonEmailVisualTheme> =
-  {
-    addon_subscribe: {
-      accent: '#059669',
-      accentSoft: '#ecfdf5',
-      headline: 'Your addon is live',
-      badge: 'Subscription confirmed',
-    },
-    addon_renew: {
-      accent: '#2563eb',
-      accentSoft: '#eff6ff',
-      headline: 'Subscription renewed',
-      badge: 'Renewal confirmed',
-    },
-    addon_extend: {
-      accent: '#7c3aed',
-      accentSoft: '#f5f3ff',
-      headline: 'Subscription extended',
-      badge: 'Extension confirmed',
-    },
-    addon_admin_extend: {
-      accent: '#d97706',
-      accentSoft: '#fffbeb',
-      headline: 'Access extended',
-      badge: 'Admin extension',
-    },
-  };
+export const ADDON_EMAIL_THEMES: Record<
+  AddonEmailTriggerKey,
+  AddonEmailVisualTheme
+> = {
+  addon_subscribe: {
+    accent: '#059669',
+    accentSoft: '#ecfdf5',
+    headline: 'Your addon is live',
+    badge: 'Subscription confirmed',
+  },
+  addon_renew: {
+    accent: '#2563eb',
+    accentSoft: '#eff6ff',
+    headline: 'Subscription renewed',
+    badge: 'Renewal confirmed',
+  },
+  addon_extend: {
+    accent: '#7c3aed',
+    accentSoft: '#f5f3ff',
+    headline: 'Subscription extended',
+    badge: 'Extension confirmed',
+  },
+  addon_admin_extend: {
+    accent: '#d97706',
+    accentSoft: '#fffbeb',
+    headline: 'Access extended',
+    badge: 'Admin extension',
+  },
+};
 
 function escapeHtml(value: string) {
   return value
@@ -44,7 +51,7 @@ function escapeHtml(value: string) {
 }
 
 export function buildAddonSubscriptionEmailHtml(options: {
-  triggerKey: EmailTriggerKey;
+  triggerKey: AddonEmailTriggerKey;
   preheader?: string | null;
 }): string {
   const theme = ADDON_EMAIL_THEMES[options.triggerKey];
@@ -111,7 +118,7 @@ export function buildAddonSubscriptionEmailHtml(options: {
 }
 
 export function buildAddonSubscriptionEmailText(
-  triggerKey: EmailTriggerKey,
+  triggerKey: AddonEmailTriggerKey,
 ): string {
   const theme = ADDON_EMAIL_THEMES[triggerKey];
   return `${theme.headline}
@@ -134,7 +141,9 @@ Need help? Contact {{supportEmail}}.
 — {{appName}}`;
 }
 
-export function defaultAddonEmailSubject(triggerKey: EmailTriggerKey): string {
+export function defaultAddonEmailSubject(
+  triggerKey: AddonEmailTriggerKey,
+): string {
   switch (triggerKey) {
     case 'addon_subscribe':
       return '{{addonName}} is now active on {{tenantName}}';
@@ -148,7 +157,7 @@ export function defaultAddonEmailSubject(triggerKey: EmailTriggerKey): string {
 }
 
 export function defaultAddonEmailPreheader(
-  triggerKey: EmailTriggerKey,
+  triggerKey: AddonEmailTriggerKey,
 ): string {
   switch (triggerKey) {
     case 'addon_subscribe':

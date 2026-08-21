@@ -2,7 +2,7 @@ import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { Pool } from 'pg';
-import { PrismaClient } from '../generated/prisma/client';
+import { PrismaClient, Prisma } from '../generated/prisma/client';
 import { createTenantScopingExtension } from './extensions/tenant-scoping.extension';
 
 @Injectable()
@@ -170,12 +170,36 @@ export class PrismaService implements OnModuleInit, OnModuleDestroy {
     return this.db.propertyOwnershipAuditLog;
   }
 
+  get geoState() {
+    return this.db.geoState;
+  }
+
+  get geoLga() {
+    return this.db.geoLga;
+  }
+
   get resident() {
     return this.db.resident;
   }
 
   get lease() {
     return this.db.lease;
+  }
+
+  get leasePayment() {
+    return this.db.leasePayment;
+  }
+
+  get leaseFeeLineItem() {
+    return this.db.leaseFeeLineItem;
+  }
+
+  get tenancyFeeTypeOption() {
+    return this.db.tenancyFeeTypeOption;
+  }
+
+  get tenancySettings() {
+    return this.db.tenancySettings;
   }
 
   get crmPipelineStage() {
@@ -458,6 +482,22 @@ export class PrismaService implements OnModuleInit, OnModuleDestroy {
     return this.db.aiKnowledgeChunk;
   }
 
+  get aiCreditBalance() {
+    return this.db.aiCreditBalance;
+  }
+
+  get aiCreditTransaction() {
+    return this.db.aiCreditTransaction;
+  }
+
+  get aiCreditPack() {
+    return this.db.aiCreditPack;
+  }
+
+  get aiCreditSettings() {
+    return this.db.aiCreditSettings;
+  }
+
   get propertyAgent() {
     return this.db.propertyAgent;
   }
@@ -542,10 +582,106 @@ export class PrismaService implements OnModuleInit, OnModuleDestroy {
     return this.db.emailDeliveryLog;
   }
 
-  $transaction(
-    ...args: Parameters<PrismaClient['$transaction']>
-  ): ReturnType<PrismaClient['$transaction']> {
-    return this.db.$transaction(...args);
+  get industry() {
+    return this.db.industry;
+  }
+
+  get smsWallet() {
+    return this.db.smsWallet;
+  }
+
+  get smsWalletTransaction() {
+    return this.db.smsWalletTransaction;
+  }
+
+  get smsPhoneGroup() {
+    return this.db.smsPhoneGroup;
+  }
+
+  get smsSenderId() {
+    return this.db.smsSenderId;
+  }
+
+  get bulkSmsMessage() {
+    return this.db.bulkSmsMessage;
+  }
+
+  get bulkSmsSchedule() {
+    return this.db.bulkSmsSchedule;
+  }
+
+  get logisticsSettings() {
+    return this.db.logisticsSettings;
+  }
+
+  get logisticsShipment() {
+    return this.db.logisticsShipment;
+  }
+
+  get logisticsShipmentItem() {
+    return this.db.logisticsShipmentItem;
+  }
+
+  get logisticsTrackingEvent() {
+    return this.db.logisticsTrackingEvent;
+  }
+
+  get logisticsRider() {
+    return this.db.logisticsRider;
+  }
+
+  get logisticsDeliveryAttempt() {
+    return this.db.logisticsDeliveryAttempt;
+  }
+
+  get logisticsHub() {
+    return this.db.logisticsHub;
+  }
+
+  get logisticsZone() {
+    return this.db.logisticsZone;
+  }
+
+  get logisticsDeliveryRun() {
+    return this.db.logisticsDeliveryRun;
+  }
+
+  get logisticsDeliveryRunShipment() {
+    return this.db.logisticsDeliveryRunShipment;
+  }
+
+  get logisticsPricingRule() {
+    return this.db.logisticsPricingRule;
+  }
+
+  get logisticsCodTransaction() {
+    return this.db.logisticsCodTransaction;
+  }
+
+  get logisticsRiderCommission() {
+    return this.db.logisticsRiderCommission;
+  }
+
+  get logisticsContact() {
+    return this.db.logisticsContact;
+  }
+
+  $transaction<R>(
+    fn: (prisma: Prisma.TransactionClient) => Promise<R>,
+    options?: {
+      maxWait?: number;
+      timeout?: number;
+      isolationLevel?: Prisma.TransactionIsolationLevel;
+    },
+  ): Promise<R>;
+  $transaction<P extends Prisma.PrismaPromise<unknown>[]>(
+    arg: [...P],
+    options?: {
+      isolationLevel?: Prisma.TransactionIsolationLevel;
+    },
+  ): Promise<{ [K in keyof P]: Awaited<P[K]> }>;
+  $transaction(...args: unknown[]): unknown {
+    return (this.db.$transaction as (...a: unknown[]) => unknown)(...args);
   }
 
   async onModuleInit(): Promise<void> {

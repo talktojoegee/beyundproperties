@@ -1,6 +1,6 @@
 'use client';
 
-import type { CalendarEntryDto } from '@saas/types';
+import type { CalendarEntryDto, HrPublicHolidayDto } from '@saas/types';
 import {
   CALENDAR_ENTRY_CATEGORIES,
   CALENDAR_ENTRY_TYPES,
@@ -12,6 +12,7 @@ import {
   addMonths,
   formatMonthYear,
   getCategoryDotClass,
+  getHolidaysForDay,
   getMiniMonthDays,
   isSameDay,
   isSameMonth,
@@ -20,27 +21,32 @@ import {
 export type CalendarFilters = {
   types: Set<CalendarEntryDto['type']>;
   categories: Set<CalendarEntryDto['category']>;
+  showPublicHolidays: boolean;
 };
 
 export function CalendarSidebar({
   month,
   selectedDate,
   entries,
+  holidays = [],
   filters,
   onMonthChange,
   onSelectDate,
   onToggleType,
   onToggleCategory,
+  onTogglePublicHolidays,
   onCreateEntry,
 }: {
   month: Date;
   selectedDate: Date;
   entries: CalendarEntryDto[];
+  holidays?: HrPublicHolidayDto[];
   filters: CalendarFilters;
   onMonthChange: (month: Date) => void;
   onSelectDate: (date: Date) => void;
   onToggleType: (type: CalendarEntryDto['type']) => void;
   onToggleCategory: (category: CalendarEntryDto['category']) => void;
+  onTogglePublicHolidays: () => void;
   onCreateEntry: () => void;
 }) {
   const [typesOpen, setTypesOpen] = useState(true);
@@ -114,10 +120,18 @@ export function CalendarSidebar({
                 filters.types.has(entry.type) &&
                 filters.categories.has(entry.category) &&
                 new Date(entry.startAt) <=
-                  new Date(day.getFullYear(), day.getMonth(), day.getDate(), 23, 59, 59) &&
+                  new Date(
+                    day.getFullYear(),
+                    day.getMonth(),
+                    day.getDate(),
+                    23,
+                    59,
+                    59,
+                  ) &&
                 new Date(entry.endAt) >=
                   new Date(day.getFullYear(), day.getMonth(), day.getDate()),
             );
+            const hasHoliday = getHolidaysForDay(holidays, day).length > 0;
 
             return (
               <button
@@ -135,12 +149,22 @@ export function CalendarSidebar({
                     'font-semibold text-brand-600 ring-1 ring-brand-500/40',
                   !selected &&
                     !today &&
+                    hasHoliday &&
+                    'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200',
+                  !selected &&
+                    !today &&
+                    !hasHoliday &&
                     'hover:bg-slate-100 dark:hover:bg-slate-800',
                 )}
               >
                 {day.getDate()}
-                {hasEntries && !selected ? (
-                  <span className="absolute bottom-0.5 h-1 w-1 rounded-full bg-brand-500" />
+                {(hasEntries || hasHoliday) && !selected ? (
+                  <span
+                    className={cn(
+                      'absolute bottom-0.5 h-1 w-1 rounded-full',
+                      hasHoliday ? 'bg-amber-500' : 'bg-brand-500',
+                    )}
+                  />
                 ) : null}
               </button>
             );
@@ -175,6 +199,16 @@ export function CalendarSidebar({
                 </label>
               </li>
             ))}
+            <li>
+              <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+                <Checkbox
+                  checked={filters.showPublicHolidays}
+                  onChange={onTogglePublicHolidays}
+                />
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
+                Public holidays
+              </label>
+            </li>
           </ul>
         ) : null}
       </div>

@@ -6,18 +6,22 @@ import {
   useAuth,
 } from '@saas/web-auth';
 import { ApiError } from '@saas/api-client';
+import {
+  DEFAULT_TENANT_INDUSTRY_ID,
+  NIGERIA_INDUSTRIES,
+} from '@saas/constants';
 import { AppLogo } from '@saas/navigation';
 import {
   RegisterFormInput,
   buildRegisterInput,
   registerFormSchema,
 } from '@saas/validation';
-import { Button, Input } from '@saas/ui';
+import { Button, Input, SearchableSelect } from '@saas/ui';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useEffect, useMemo, useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
 import { WorkspaceUrlPreview } from '../../../components/auth/workspace-url-preview';
 
 export default function RegisterPage() {
@@ -26,8 +30,18 @@ export default function RegisterPage() {
   const [error, setError] = useState<string | null>(null);
   const [isRedirecting, setIsRedirecting] = useState(false);
 
+  const industryOptions = useMemo(
+    () =>
+      NIGERIA_INDUSTRIES.map((industry) => ({
+        value: industry.id,
+        label: industry.name,
+      })),
+    [],
+  );
+
   const {
     register,
+    control,
     handleSubmit,
     watch,
     formState: { errors, isSubmitting },
@@ -35,6 +49,7 @@ export default function RegisterPage() {
     resolver: zodResolver(registerFormSchema),
     defaultValues: {
       tenantSlug: '',
+      industryId: DEFAULT_TENANT_INDUSTRY_ID,
     },
   });
 
@@ -84,7 +99,8 @@ export default function RegisterPage() {
           </div>
           <h1 className="text-2xl font-bold text-slate-900">Create account</h1>
           <p className="mt-1 text-sm text-slate-500">
-            Start your organization with a 14-day trial
+            Build a workspace your way. Extend what fuels progress — stay
+            flexible as you grow.
           </p>
         </div>
 
@@ -139,6 +155,36 @@ export default function RegisterPage() {
             error={errors.tenantName?.message}
             {...register('tenantName')}
           />
+
+          <div className="space-y-1.5">
+            <Controller
+              name="industryId"
+              control={control}
+              render={({ field }) => (
+                <SearchableSelect
+                  id="industryId"
+                  name="industryId"
+                  label="Industry"
+                  value={field.value}
+                  onChange={field.onChange}
+                  options={industryOptions}
+                  placeholder="Select industry"
+                  searchPlaceholder="Search industries…"
+                  emptyMessage="No industries match your search"
+                  disabled={busy}
+                />
+              )}
+            />
+            {errors.industryId?.message ? (
+              <p className="text-xs text-rose-600">
+                {errors.industryId.message}
+              </p>
+            ) : (
+              <p className="text-xs text-slate-400">
+                Choose the sector that best describes your organization.
+              </p>
+            )}
+          </div>
 
           <div className="space-y-1.5">
             <Input

@@ -8,15 +8,7 @@ import {
 } from '@saas/hooks';
 import { ApiError } from '@saas/api-client';
 import { CreateOwnerInput, createOwnerSchema } from '@saas/validation';
-import {
-  Badge,
-  Button,
-  Card,
-  CardBody,
-  CardHeader,
-  Dialog,
-  cn,
-} from '@saas/ui';
+import { Badge, Button, Card, CardBody, CardHeader, Dialog } from '@saas/ui';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   ArrowLeft,
@@ -39,7 +31,9 @@ export function PropertyOwnerProfileView({ ownerId }: { ownerId: string }) {
   const [error, setError] = useState<string | null>(null);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
   const { data: owner, isLoading } = usePropertyOwner(ownerId);
-  const { data: documents } = useContactOwnershipDocuments(owner?.contactId ?? '');
+  const { data: documents } = useContactOwnershipDocuments(
+    owner?.contactId ?? '',
+  );
   const updateOwner = useUpdatePropertyOwner();
 
   const {
@@ -56,9 +50,7 @@ export function PropertyOwnerProfileView({ ownerId }: { ownerId: string }) {
 
   const busy = isSubmitting || updateOwner.isPending;
   const accent = getContactTypeAccent(owner?.type ?? 'client');
-  const name = owner
-    ? `${owner.firstName} ${owner.lastName}`.trim()
-    : '';
+  const name = owner ? `${owner.firstName} ${owner.lastName}`.trim() : '';
   const initials = name
     .split(' ')
     .filter(Boolean)
@@ -137,26 +129,10 @@ export function PropertyOwnerProfileView({ ownerId }: { ownerId: string }) {
         All owners
       </Link>
 
-      <section
-        className={cn(
-          'relative overflow-hidden rounded-3xl bg-gradient-to-br p-[1px] shadow-xl',
-          accent.frame,
-        )}
-      >
-        <div className="relative rounded-[23px] bg-white/95 p-6 dark:bg-slate-900/95 sm:p-8">
-          <div
-            className={cn(
-              'pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full opacity-30 blur-2xl',
-              accent.glow,
-            )}
-          />
-          <div className="relative flex flex-col gap-6 sm:flex-row sm:items-start">
-            <div
-              className={cn(
-                'flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl text-2xl font-bold text-white shadow-lg',
-                accent.avatar,
-              )}
-            >
+      <Card>
+        <CardBody className="p-6 sm:p-8">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-lg font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
               {initials || '?'}
             </div>
             <div className="min-w-0 flex-1">
@@ -222,14 +198,14 @@ export function PropertyOwnerProfileView({ ownerId }: { ownerId: string }) {
               </dl>
 
               {owner.notes ? (
-                <p className="mt-4 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600 dark:bg-slate-800/50 dark:text-slate-300">
+                <p className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300">
                   {owner.notes}
                 </p>
               ) : null}
             </div>
           </div>
-        </div>
-      </section>
+        </CardBody>
+      </Card>
 
       <Card>
         <CardHeader
@@ -238,24 +214,29 @@ export function PropertyOwnerProfileView({ ownerId }: { ownerId: string }) {
         />
         <CardBody>
           {!owner.properties.length ? (
-            <p className="text-sm text-slate-500">No property allocations yet.</p>
+            <p className="text-sm text-slate-500">
+              No property allocations yet.
+            </p>
           ) : (
             <div className="grid gap-3 sm:grid-cols-2">
               {owner.properties.map((property) => (
                 <Link
                   key={property.propertyId}
                   href={`/dashboard/properties/ownership-records/${property.propertyId}`}
-                  className="group flex items-center justify-between rounded-xl border border-slate-200 p-4 transition hover:border-brand-300 hover:bg-brand-50/30 dark:border-slate-700 dark:hover:border-brand-500/40"
+                  className="group flex items-center justify-between rounded-xl border border-slate-200 p-4 transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:hover:border-slate-600 dark:hover:bg-slate-800/40"
                 >
                   <div className="min-w-0">
                     <p className="truncate font-medium text-slate-900 group-hover:text-brand-600 dark:text-slate-100">
                       {property.propertyName}
                     </p>
                     {property.propertyCode ? (
-                      <p className="text-xs text-slate-500">{property.propertyCode}</p>
+                      <p className="text-xs text-slate-500">
+                        {property.propertyCode}
+                      </p>
                     ) : null}
                     <p className="mt-1 text-xs text-slate-400">
-                      Since {new Date(property.allocatedAt).toLocaleDateString()}
+                      Since{' '}
+                      {new Date(property.allocatedAt).toLocaleDateString()}
                     </p>
                   </div>
                   <Badge tone="brand">{property.ownershipPct}%</Badge>
@@ -278,7 +259,9 @@ export function PropertyOwnerProfileView({ ownerId }: { ownerId: string }) {
                 >
                   <div className="min-w-0">
                     <p className="truncate font-medium">{doc.fileName}</p>
-                    <p className="text-xs text-slate-500">{doc.documentLabel}</p>
+                    <p className="text-xs text-slate-500">
+                      {doc.documentLabel}
+                    </p>
                   </div>
                   <Button
                     type="button"
@@ -319,7 +302,11 @@ export function PropertyOwnerProfileView({ ownerId }: { ownerId: string }) {
             </div>
           ) : null}
           <div className="flex justify-end gap-2">
-            <Button type="button" variant="outline" onClick={() => setModalOpen(false)}>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setModalOpen(false)}
+            >
               Cancel
             </Button>
             <Button type="submit" loading={busy}>

@@ -25,9 +25,19 @@ export function AddonSubscriptionPrompt({
 }) {
   const { addon } = useAddonAccess(addonSlug ?? '', Boolean(addonSlug));
   const caption = scheduleCaption ?? getAddonScheduleCaption(addon);
+  const pendingPayment = addon?.status === 'suspended';
   const renewHref = addonSlug
     ? `/dashboard/billing?addon=${encodeURIComponent(addonSlug)}`
     : '/dashboard/billing';
+  const subscribeHref = addonSlug
+    ? `/dashboard/marketplace?addon=${encodeURIComponent(addonSlug)}`
+    : marketplaceHref;
+  const ctaHref = needsRenewal || pendingPayment ? renewHref : subscribeHref;
+  const ctaLabel = pendingPayment
+    ? `Pay for ${name}`
+    : needsRenewal
+      ? 'Renew subscription'
+      : `Subscribe to ${name}`;
 
   return (
     <Card>
@@ -43,12 +53,20 @@ export function AddonSubscriptionPrompt({
               <h3 className="font-semibold text-slate-900 dark:text-slate-100">
                 {name}
               </h3>
-              <Badge tone="amber">{needsRenewal ? 'Expired' : 'Premium'}</Badge>
+              <Badge tone="amber">
+                {pendingPayment
+                  ? 'Payment required'
+                  : needsRenewal
+                    ? 'Expired'
+                    : 'Premium'}
+              </Badge>
             </div>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-              {needsRenewal
-                ? `Your ${name} subscription has expired. Renew it to restore access to this feature.`
-                : description}
+              {pendingPayment
+                ? `${name} requires a paid subscription. Complete Paystack checkout to unlock access.`
+                : needsRenewal
+                  ? `Your ${name} subscription has expired. Renew it to restore access to this feature.`
+                  : description}
             </p>
             {caption ? (
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -57,10 +75,8 @@ export function AddonSubscriptionPrompt({
             ) : null}
           </div>
         </div>
-        <Link href={needsRenewal ? renewHref : marketplaceHref}>
-          <Button>
-            {needsRenewal ? 'Renew subscription' : `Get ${name} from marketplace`}
-          </Button>
+        <Link href={ctaHref}>
+          <Button>{ctaLabel}</Button>
         </Link>
       </CardBody>
     </Card>

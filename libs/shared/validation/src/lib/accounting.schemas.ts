@@ -15,6 +15,8 @@ export const accountingJournalSourceTypeEnum = z.enum([
   'manual',
   'project_expense',
   'project_income',
+  'payroll_run',
+  'lease_payment',
 ]);
 
 export const accountingJournalStatusEnum = z.enum([
@@ -112,6 +114,7 @@ export const listAccountingPendingPostingsSchema = paginationSchema.extend({
       'project_expense',
       'project_income',
       'payroll_run',
+      'lease_payment',
     ])
     .optional(),
   search: z.string().optional(),

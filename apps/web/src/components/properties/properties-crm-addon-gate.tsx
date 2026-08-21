@@ -6,7 +6,6 @@ import { Users } from 'lucide-react';
 import { ReactNode } from 'react';
 import { AddonSubscriptionPrompt } from '../marketplace/addon-subscription-prompt';
 import { getAddonScheduleCaption } from '../../lib/marketplace-utils';
-import { getAddonScheduleCaption } from '../../lib/marketplace-utils';
 
 export function PropertiesCrmAddonGate({
   children,
@@ -15,15 +14,20 @@ export function PropertiesCrmAddonGate({
   children: ReactNode;
   featureLabel?: string;
 }) {
-  const { hasAccess: hasCrm, needsRenewal, isLoading, addon } = useAddonAccess(
-    ADDON_SLUGS.CRM,
-  );
+  const {
+    hasAccess: hasCrm,
+    needsRenewal,
+    isLoading,
+    addon,
+  } = useAddonAccess(ADDON_SLUGS.CRM);
 
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center py-16">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
-        <p className="mt-3 text-sm text-slate-500">Checking CRM subscription…</p>
+        <p className="mt-3 text-sm text-slate-500">
+          Checking CRM subscription…
+        </p>
       </div>
     );
   }

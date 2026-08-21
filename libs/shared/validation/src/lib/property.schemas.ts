@@ -237,32 +237,84 @@ export const listPropertyOwnershipDocumentsSchema = z
     { message: 'At least one document filter is required' },
   );
 
-export const createResidentSchema = z.object({
-  firstName: z.string().min(1).max(100),
-  lastName: z.string().min(1).max(100),
-  email: z.string().email().optional(),
-  phone: z.string().max(50).optional(),
+export const createLeaseFeeLineItemSchema = z.object({
+  feeTypeOptionId: z.string().uuid().optional(),
+  feeTypeSlug: z.string().min(1).max(50).optional(),
+  label: z.string().min(1).max(100).optional(),
+  amount: z.coerce.number().positive('Fee amount must be greater than zero'),
 });
 
-export const updateResidentSchema = createResidentSchema.partial();
+export const createLeaseSchema = z
+  .object({
+    unitId: z.string().uuid(),
+    residentId: z.string().uuid(),
+    startDate: z.coerce.date(),
+    endDate: z.coerce.date().optional(),
+    rentAmount: z.coerce.number().min(0),
+    /** @deprecated Prefer amountPaidNow — kept for backward compatibility. */
+    depositAmount: z.coerce.number().min(0).optional(),
+    /** Cash collected from the tenant at signing / move-in. */
+    amountPaidNow: z.coerce.number().min(0).optional(),
+    feeLineItems: z.array(createLeaseFeeLineItemSchema).max(30).optional(),
+    terms: z.record(z.string(), z.unknown()).optional(),
+  })
+  .superRefine((data, ctx) => {
+    const amountPaidNow = data.amountPaidNow ?? data.depositAmount;
+    const feesTotal = (data.feeLineItems ?? []).reduce(
+      (sum, item) => sum + item.amount,
+      0,
+    );
+    const maxPayable = data.rentAmount + feesTotal;
 
-export const createLeaseSchema = z.object({
-  unitId: z.string().uuid(),
-  residentId: z.string().uuid(),
-  startDate: z.coerce.date(),
-  endDate: z.coerce.date().optional(),
-  rentAmount: z.coerce.number().min(0),
-  depositAmount: z.coerce.number().min(0).optional(),
-  terms: z.record(z.string(), z.unknown()).optional(),
-});
+    for (const [index, item] of (data.feeLineItems ?? []).entries()) {
+      if (!item.feeTypeOptionId && !item.feeTypeSlug && !item.label) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Select a fee type or provide a label',
+          path: ['feeLineItems', index, 'feeTypeOptionId'],
+        });
+      }
+    }
 
-export const updateLeaseSchema = z.object({
-  startDate: z.coerce.date().optional(),
-  endDate: z.coerce.date().nullable().optional(),
-  rentAmount: z.coerce.number().min(0).optional(),
-  depositAmount: z.coerce.number().min(0).nullable().optional(),
-  terms: z.record(z.string(), z.unknown()).optional(),
-});
+    if (amountPaidNow != null && amountPaidNow > maxPayable + 0.0001) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Amount paid now cannot exceed annual rent plus selected fees',
+        path: ['amountPaidNow'],
+      });
+    }
+  });
+
+export const updateLeaseSchema = z
+  .object({
+    startDate: z.coerce.date().optional(),
+    endDate: z.coerce.date().nullable().optional(),
+    rentAmount: z.coerce.number().min(0).optional(),
+    depositAmount: z.coerce.number().min(0).nullable().optional(),
+    amountPaidNow: z.coerce.number().min(0).nullable().optional(),
+    feeLineItems: z.array(createLeaseFeeLineItemSchema).max(30).optional(),
+    terms: z.record(z.string(), z.unknown()).optional(),
+  })
+  .superRefine((data, ctx) => {
+    const amountPaidNow = data.amountPaidNow ?? data.depositAmount;
+    if (
+      amountPaidNow != null &&
+      data.rentAmount != null &&
+      data.feeLineItems == null &&
+      amountPaidNow > data.rentAmount
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message:
+          'Amount paid now cannot exceed annual rent when no fee lines are provided',
+        path: ['amountPaidNow'],
+      });
+    }
+  });
+
+export type CreateLeaseFeeLineItemInput = z.infer<
+  typeof createLeaseFeeLineItemSchema
+>;
 
 export const listPropertiesSchema = paginationSchema.extend({
   status: z.string().max(50).optional(),
@@ -340,9 +392,13 @@ export const updatePropertyCategoryOptionSchema =
 export const listPropertyCategoryOptionsSchema = paginationSchema;
 
 export const listLeasesSchema = paginationSchema.extend({
-  status: z.enum(['draft', 'active', 'expired', 'terminated']).optional(),
+  status: z
+    .enum(['draft', 'active', 'expired', 'terminated', 'cancelled'])
+    .optional(),
+  statuses: z.string().max(120).optional(),
   unitId: z.string().uuid().optional(),
   residentId: z.string().uuid().optional(),
+  renewalWithinDays: z.coerce.number().int().min(1).max(365).optional(),
 });
 
 export type CreatePropertyInput = z.infer<typeof createPropertySchema>;
@@ -356,8 +412,6 @@ export type BulkImportPropertiesInput = z.infer<
 export type CreateBuildingInput = z.infer<typeof createBuildingSchema>;
 export type CreateUnitInput = z.infer<typeof createUnitSchema>;
 export type CreateOwnerInput = z.infer<typeof createOwnerSchema>;
-export type CreateResidentInput = z.infer<typeof createResidentSchema>;
-export type UpdateResidentInput = z.infer<typeof updateResidentSchema>;
 export type CreateLeaseInput = z.infer<typeof createLeaseSchema>;
 export type UpdateLeaseInput = z.infer<typeof updateLeaseSchema>;
 export type LinkPropertyOwnerInput = z.infer<typeof linkPropertyOwnerSchema>;

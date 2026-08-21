@@ -1,15 +1,16 @@
 'use client';
 
 import { PropertyAllocationPanel } from '../../../../components/properties/property-ownership-sections';
-import { PropertiesAllocationShell } from '../../../../components/properties/properties-allocation-shell';
+import { PropertiesOwnershipShell } from '../../../../components/properties/properties-ownership-shell';
 
 export default function PropertyAllocationPage() {
   return (
-    <PropertiesAllocationShell
+    <PropertiesOwnershipShell
       title="Property Allocation"
       description="Submit ownership allocations for approval and track request status."
+      subNav="allocation"
     >
       <PropertyAllocationPanel />
-    </PropertiesAllocationShell>
+    </PropertiesOwnershipShell>
   );
 }

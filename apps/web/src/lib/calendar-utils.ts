@@ -1,4 +1,4 @@
-import type { CalendarEntryDto } from '@saas/types';
+import type { CalendarEntryDto, HrPublicHolidayDto } from '@saas/types';
 import {
   CALENDAR_ENTRY_CATEGORIES,
   getCalendarCategoryLabel,
@@ -68,7 +68,11 @@ export function getMonthRangeIso(month: Date) {
   const start = startOfMonth(month);
   const end = endOfMonth(month);
   return {
-    from: new Date(start.getFullYear(), start.getMonth(), start.getDate()).toISOString(),
+    from: new Date(
+      start.getFullYear(),
+      start.getMonth(),
+      start.getDate(),
+    ).toISOString(),
     to: new Date(
       end.getFullYear(),
       end.getMonth(),
@@ -107,7 +111,9 @@ export function getEntriesForDay(entries: CalendarEntryDto[], day: Date) {
 }
 
 export function getCategoryStyle(category: CalendarEntryDto['category']) {
-  const meta = CALENDAR_ENTRY_CATEGORIES.find((item) => item.value === category);
+  const meta = CALENDAR_ENTRY_CATEGORIES.find(
+    (item) => item.value === category,
+  );
   switch (meta?.color) {
     case 'rose':
       return 'bg-rose-500 text-white shadow-rose-500/20 hover:bg-rose-600';
@@ -132,7 +138,9 @@ export function getCategoryStyle(category: CalendarEntryDto['category']) {
 }
 
 export function getCategoryDotClass(category: CalendarEntryDto['category']) {
-  const meta = CALENDAR_ENTRY_CATEGORIES.find((item) => item.value === category);
+  const meta = CALENDAR_ENTRY_CATEGORIES.find(
+    (item) => item.value === category,
+  );
   switch (meta?.color) {
     case 'rose':
       return 'bg-rose-500';
@@ -264,6 +272,26 @@ export function buildEntryTooltip(entry: CalendarEntryDto) {
   }
 
   return lines.join('\n');
+}
+
+export function holidayOverlapsDay(
+  holiday: Pick<HrPublicHolidayDto, 'startDate' | 'endDate'>,
+  day: Date,
+) {
+  const iso = toIsoDateLocal(day);
+  return iso >= holiday.startDate && iso <= holiday.endDate;
+}
+
+export function getHolidaysForDay(holidays: HrPublicHolidayDto[], day: Date) {
+  return holidays.filter((holiday) => holidayOverlapsDay(holiday, day));
+}
+
+export function getVisibleHolidayYears(month: Date) {
+  const years = new Set<number>();
+  for (const day of getMonthGridDays(month)) {
+    years.add(day.getFullYear());
+  }
+  return [...years].sort((a, b) => a - b);
 }
 
 export const CALENDAR_ENTRY_DRAG_TYPE = 'application/x-calendar-entry-id';

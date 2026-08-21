@@ -22,3 +22,7 @@ export * from './lib/inspection.constants';
 export * from './lib/workflow.constants';
 export * from './lib/ai-assistant.constants';
 export * from './lib/email.constants';
+export * from './lib/nigeria.constants';
+export * from './lib/industry.constants';
+export * from './lib/logistics.constants';
+export * from './lib/tenancy-reminder-email.template';

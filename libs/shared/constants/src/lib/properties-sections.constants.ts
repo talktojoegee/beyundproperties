@@ -89,56 +89,17 @@ export const ALLOCATION_NAV_TABS: PropertySectionNavItem[] = [
   },
 ];
 
-export const DOCUMENTS_NAV_OPERATIONS: PropertySectionNavItem[] = [
-  {
-    id: 'documents-overview',
-    label: 'Overview',
-    href: '/properties/documents',
-  },
-  {
-    id: 'documents-property',
-    label: 'Property Documents',
-    href: '/properties/documents/property',
-  },
-  {
-    id: 'documents-title-deeds',
-    label: 'Title Deeds',
-    href: '/properties/documents/title-deeds',
-  },
-  {
-    id: 'documents-survey-plans',
-    label: 'Survey Plans',
-    href: '/properties/documents/survey-plans',
-  },
-  {
-    id: 'documents-leases',
-    label: 'Lease Documents',
-    href: '/properties/documents/leases',
-  },
-  {
-    id: 'documents-insurance',
-    label: 'Insurance Records',
-    href: '/properties/documents/insurance',
-  },
-  {
-    id: 'documents-compliance',
-    label: 'Compliance Certificates',
-    href: '/properties/documents/compliance',
-  },
-  {
-    id: 'documents-expiry-alerts',
-    label: 'Document Expiry Alerts',
-    href: '/properties/documents/expiry-alerts',
-  },
-];
-
 export const TENANCY_NAV_OPERATIONS: PropertySectionNavItem[] = [
   {
     id: 'tenancy-overview',
     label: 'Overview',
     href: '/properties/tenancy',
   },
-  { id: 'tenancy-tenants', label: 'Tenants', href: '/properties/tenancy/tenants' },
+  {
+    id: 'tenancy-tenants',
+    label: 'Tenants',
+    href: '/properties/tenancy/tenants',
+  },
   {
     id: 'tenancy-occupancy',
     label: 'Occupancy Status',
@@ -168,6 +129,11 @@ export const TENANCY_NAV_OPERATIONS: PropertySectionNavItem[] = [
     id: 'tenancy-evictions',
     label: 'Evictions / Notices',
     href: '/properties/tenancy/evictions',
+  },
+  {
+    id: 'tenancy-settings',
+    label: 'Settings',
+    href: '/properties/tenancy/settings',
   },
 ];
 

@@ -1,15 +1,15 @@
 'use client';
 
 import { PropertyOwnersDirectory } from '../../../../components/properties/property-owners-directory';
-import { PropertiesOwnersShell } from '../../../../components/properties/properties-owners-shell';
+import { PropertiesOwnershipShell } from '../../../../components/properties/properties-ownership-shell';
 
 export default function PropertyOwnersPage() {
   return (
-    <PropertiesOwnersShell
+    <PropertiesOwnershipShell
       title="Property Owners"
       description="Browse property owners, open profiles, and review their portfolio allocations."
     >
       <PropertyOwnersDirectory />
-    </PropertiesOwnersShell>
+    </PropertiesOwnershipShell>
   );
 }
