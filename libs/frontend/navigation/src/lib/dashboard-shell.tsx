@@ -1,6 +1,10 @@
 'use client';
 
-import { useMarketplaceRegistry, useInstalledAddons, usePermissions } from '@saas/hooks';
+import {
+  useMarketplaceRegistry,
+  useInstalledAddons,
+  usePermissions,
+} from '@saas/hooks';
 import { ensureSession, logout, useAuth } from '@saas/web-auth';
 import { useRouter } from 'next/navigation';
 import { ReactNode, useEffect, useMemo, useState } from 'react';
@@ -23,6 +27,7 @@ import {
   isReadableAddonEntitlement,
 } from '@saas/constants';
 import { RegistryNavItemDto } from '@saas/types';
+import { cn } from '@saas/ui';
 
 function mapNavChildren(
   children?: RegistryNavItemDto[],
@@ -41,6 +46,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   const [authChecked, setAuthChecked] = useState(false);
   const [isAuthed, setIsAuthed] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mounted, setMounted] = useState(false);
   const canFetch = authChecked && isAuthed;
   const { data: permissionsData, refetch: refetchPermissions } =
@@ -51,7 +57,36 @@ export function DashboardShell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setMounted(true);
+    try {
+      setSidebarCollapsed(
+        window.localStorage.getItem('saas-sidebar-collapsed') === '1',
+      );
+    } catch {
+      // ignore storage access errors
+    }
   }, []);
+
+  function toggleSidebar() {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(min-width: 1024px)').matches
+    ) {
+      setSidebarCollapsed((current) => {
+        const next = !current;
+        try {
+          window.localStorage.setItem(
+            'saas-sidebar-collapsed',
+            next ? '1' : '0',
+          );
+        } catch {
+          // ignore storage access errors
+        }
+        return next;
+      });
+      return;
+    }
+    setDrawerOpen((open) => !open);
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -170,8 +205,17 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         <div className="absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-sky-400/10 blur-3xl" />
       </div>
 
-      <div className="relative hidden lg:block">
-        <AppSidebar sections={navSections} tenantName={tenant?.name} />
+      <div
+        className={cn(
+          'relative hidden shrink-0 transition-[width] duration-300 ease-out lg:block',
+          sidebarCollapsed ? 'w-[4.5rem] overflow-visible' : 'w-64',
+        )}
+      >
+        <AppSidebar
+          sections={navSections}
+          tenantName={tenant?.name}
+          collapsed={sidebarCollapsed}
+        />
       </div>
 
       {drawerOpen && (
@@ -192,7 +236,9 @@ export function DashboardShell({ children }: { children: ReactNode }) {
 
       <div className="relative flex flex-1 flex-col overflow-hidden">
         <AppTopbar
-          onMenu={() => setDrawerOpen(true)}
+          onMenu={toggleSidebar}
+          sidebarCollapsed={sidebarCollapsed}
+          menuOpen={drawerOpen}
           onLogout={handleLogout}
           onRestartTour={restartTour}
         />
