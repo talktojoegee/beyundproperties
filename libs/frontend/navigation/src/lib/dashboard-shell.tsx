@@ -18,14 +18,12 @@ import {
   buildNavSections,
   enrichAddonNavigation,
   enrichInstalledDedicatedAddonNavigation,
+  filterNavByAddonEntitlements,
   filterNavByPermissions,
   normalizeNavHref,
   resolveNavIcon,
 } from './nav-utils';
-import {
-  isExpiredAddonEntitlement,
-  isReadableAddonEntitlement,
-} from '@saas/constants';
+import { isReadableAddonEntitlement } from '@saas/constants';
 import { RegistryNavItemDto } from '@saas/types';
 import { cn } from '@saas/ui';
 
@@ -51,7 +49,8 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   const canFetch = authChecked && isAuthed;
   const { data: permissionsData, refetch: refetchPermissions } =
     usePermissions(canFetch);
-  const { data: registry } = useMarketplaceRegistry(canFetch);
+  const { data: registry, refetch: refetchRegistry } =
+    useMarketplaceRegistry(canFetch);
   const { data: installedAddons } = useInstalledAddons(canFetch);
   const { startTour, restartTour } = useOnboardingTour();
 
@@ -149,20 +148,37 @@ export function DashboardShell({ children }: { children: ReactNode }) {
     () =>
       new Set(
         (installedAddons ?? [])
-          .filter(
-            (addon) =>
-              isReadableAddonEntitlement(addon) ||
-              isExpiredAddonEntitlement(addon),
-          )
+          .filter((addon) => isReadableAddonEntitlement(addon))
           .map((addon) => addon.addonSlug),
       ),
     [installedAddons],
   );
 
+  const installedAddonSignature = useMemo(
+    () =>
+      (installedAddons ?? [])
+        .map((addon) => `${addon.addonSlug}:${addon.status}`)
+        .sort()
+        .join('|'),
+    [installedAddons],
+  );
+
+  useEffect(() => {
+    if (!installedAddonSignature) {
+      return;
+    }
+
+    void refetchRegistry();
+    void refetchPermissions();
+  }, [installedAddonSignature, refetchRegistry, refetchPermissions]);
+
   const addonItems = useMemo<AppNavItem[]>(() => {
     const filtered = filterNavByPermissions(
-      enrichInstalledDedicatedAddonNavigation(
-        enrichAddonNavigation(registry?.navigation ?? []),
+      filterNavByAddonEntitlements(
+        enrichInstalledDedicatedAddonNavigation(
+          enrichAddonNavigation(registry?.navigation ?? []),
+          installedAddonSlugs,
+        ),
         installedAddonSlugs,
       ),
       permissionSet,

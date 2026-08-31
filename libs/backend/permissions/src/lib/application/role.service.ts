@@ -311,23 +311,7 @@ export class RoleService implements OnModuleInit {
     }
 
     const permissions = await this.resolvePermissionsBySlugs(permissionSlugs);
-    const roleSlug = `addon-${addonSlug}`;
-
-    let role = await this.prisma.role.findFirst({
-      where: { tenantId, slug: roleSlug, deletedAt: null },
-    });
-
-    if (!role) {
-      role = await this.prisma.role.create({
-        data: {
-          tenantId,
-          slug: roleSlug,
-          name: `Addon: ${addonSlug}`,
-          description: `Auto-managed access for the ${addonSlug} addon`,
-          isSystem: true,
-        },
-      });
-    }
+    const role = await this.findOrCreateAddonRole(tenantId, addonSlug);
 
     await this.prisma.$transaction(async (tx: Prisma.TransactionClient) => {
       await tx.rolePermission.deleteMany({ where: { roleId: role.id } });
@@ -427,10 +411,38 @@ export class RoleService implements OnModuleInit {
     await this.prisma.$transaction(async (tx: Prisma.TransactionClient) => {
       await tx.userRole.deleteMany({ where: { roleId: role.id } });
       await tx.rolePermission.deleteMany({ where: { roleId: role.id } });
-      await tx.role.update({
-        where: { id: role.id },
-        data: { deletedAt: new Date() },
+    });
+  }
+
+  private async findOrCreateAddonRole(tenantId: string, addonSlug: string) {
+    const roleSlug = `addon-${addonSlug}`;
+
+    const activeRole = await this.prisma.role.findFirst({
+      where: { tenantId, slug: roleSlug, deletedAt: null },
+    });
+    if (activeRole) {
+      return activeRole;
+    }
+
+    const archivedRole = await this.prisma.role.findFirst({
+      where: { tenantId, slug: roleSlug, deletedAt: { not: null } },
+      orderBy: { updatedAt: 'desc' },
+    });
+    if (archivedRole) {
+      return this.prisma.role.update({
+        where: { id: archivedRole.id },
+        data: { deletedAt: null },
       });
+    }
+
+    return this.prisma.role.create({
+      data: {
+        tenantId,
+        slug: roleSlug,
+        name: `Addon: ${addonSlug}`,
+        description: `Auto-managed access for the ${addonSlug} addon`,
+        isSystem: true,
+      },
     });
   }
 

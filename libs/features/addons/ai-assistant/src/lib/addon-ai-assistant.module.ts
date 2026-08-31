@@ -53,6 +53,13 @@ import { PlatformAiCreditsController } from './presentation/platform-ai-credits.
     AiToolExecutorService,
     AiOrchestratorService,
   ],
-  exports: [aiAssistantAddonProvider],
+  exports: [
+    aiAssistantAddonProvider,
+    AiProviderRegistry,
+    AiCreditService,
+    AiSettingsService,
+    AiConversationService,
+    AiConfirmationService,
+  ],
 })
 export class AddonAiAssistantModule {}

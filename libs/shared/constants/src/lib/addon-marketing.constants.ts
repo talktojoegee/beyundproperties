@@ -211,6 +211,15 @@ export const ADDON_MARKETING: Record<string, AddonMarketingContent> = {
       'Automate repetitive analysis tasks',
     ],
   },
+  'content-creator': {
+    longDescription:
+      'Create once, adapt intelligently, and publish everywhere. AI-assisted content creation, multi-platform publishing, scheduling, engagement, and analytics in one workspace.',
+    businessBenefits: [
+      'Publish to all major social platforms from one composer',
+      'Repurpose long-form content into platform-native posts with AI',
+      'Schedule, engage, and analyze performance without switching tools',
+    ],
+  },
 };
 
 export function getAddonMarketing(slug: string): AddonMarketingContent {

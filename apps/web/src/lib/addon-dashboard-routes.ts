@@ -20,6 +20,7 @@ const DEDICATED_ADDON_DASHBOARD_PATHS: Record<string, string> = {
   'ai-assistant': '/dashboard/ai-assistant',
   'bulk-sms': '/dashboard/bulk-sms',
   logistics: '/dashboard/logistics',
+  'content-creator': '/dashboard/content-creator',
 };
 
 export function getDedicatedAddonDashboardPath(slug: string): string | null {

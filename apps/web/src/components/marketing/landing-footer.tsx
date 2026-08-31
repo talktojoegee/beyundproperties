@@ -31,7 +31,7 @@ const FOOTER_COLUMNS = [
 
 export function LandingFooter() {
   return (
-    <footer className="border-t border-slate-200/80 bg-white/60 py-12 dark:border-slate-800 dark:bg-slate-950/40">
+    <footer className="border-t border-slate-200 bg-white py-12 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>

@@ -1,7 +1,9 @@
 import {
   ADDON_TRIAL_DAYS,
+  CORE_ADDON_SLUGS,
   isExpiredAddonEntitlement,
   isReadableAddonEntitlement,
+  type AddonSlug,
 } from '@saas/constants';
 import { AddonSubscriptionDto, TenantAddonDto } from '@saas/types';
 
@@ -20,6 +22,43 @@ function entitlementOf(
   };
 }
 
+export function hasActiveAddonSubscription(
+  subscription?: AddonSubscriptionDto,
+): boolean {
+  return Boolean(
+    subscription && ['active', 'trialing'].includes(subscription.status),
+  );
+}
+
+/** User deactivated or free addon awaiting activation — not a billing lapse. */
+export function isAddonManuallyInactive(tenantAddon?: TenantAddonDto): boolean {
+  return tenantAddon?.status === 'suspended';
+}
+
+export function isAddonAccessLapsed(
+  tenantAddon?: TenantAddonDto,
+  subscription?: AddonSubscriptionDto,
+): boolean {
+  const entitlement = entitlementOf(tenantAddon, subscription);
+  if (!entitlement) {
+    return false;
+  }
+
+  if (isAddonManuallyInactive(tenantAddon)) {
+    return false;
+  }
+
+  if (hasActiveAddonSubscription(subscription)) {
+    return false;
+  }
+
+  return (
+    entitlement.status === 'cancelled' ||
+    (isExpiredAddonEntitlement(entitlement) &&
+      entitlement.status !== 'suspended')
+  );
+}
+
 export function isAddonActiveForTenant(
   tenantAddon?: TenantAddonDto,
   subscription?: AddonSubscriptionDto,
@@ -33,11 +72,11 @@ export function getAddonActiveLabel(
   subscription?: AddonSubscriptionDto,
 ): string {
   const entitlement = entitlementOf(tenantAddon, subscription);
-  if (entitlement && isExpiredAddonEntitlement(entitlement)) {
-    return 'Expired';
+  if (!entitlement) {
+    return 'Not installed';
   }
 
-  if (entitlement && isReadableAddonEntitlement(entitlement)) {
+  if (isReadableAddonEntitlement(entitlement)) {
     switch (entitlement.status) {
       case 'active':
         return 'Active';
@@ -52,10 +91,18 @@ export function getAddonActiveLabel(
     }
   }
 
-  if (subscription && ['active', 'trialing'].includes(subscription.status)) {
-    return subscription.status === 'trialing'
-      ? 'Subscribed · trial'
-      : 'Subscribed';
+  if (isAddonManuallyInactive(tenantAddon)) {
+    return hasActiveAddonSubscription(subscription)
+      ? 'Deactivated'
+      : 'Inactive';
+  }
+
+  if (isAddonAccessLapsed(tenantAddon, subscription)) {
+    return 'Expired';
+  }
+
+  if (hasActiveAddonSubscription(subscription)) {
+    return 'Subscribed';
   }
 
   return 'Installed';
@@ -140,16 +187,15 @@ export function getAddonBillingPeriod(
 ): AddonBillingPeriod | null {
   const entitlement = entitlementOf(tenantAddon, subscription);
   const isPaid = options?.isPaid ?? false;
-  const expired = entitlement
-    ? isExpiredAddonEntitlement(entitlement)
+  const lapsed = entitlement
+    ? isAddonAccessLapsed(tenantAddon, subscription)
     : false;
   const readable = entitlement
     ? isReadableAddonEntitlement(entitlement)
     : false;
   const status = entitlement?.status;
-  const paidSubscription = Boolean(
-    subscription && ['active', 'trialing'].includes(subscription.status),
-  );
+  const paidSubscription = hasActiveAddonSubscription(subscription);
+  const manuallyInactive = isAddonManuallyInactive(tenantAddon);
 
   const startedAt =
     toDate(tenantAddon?.activatedAt) ??
@@ -159,28 +205,39 @@ export function getAddonBillingPeriod(
   let endsAt: Date | null = null;
   let endKind: AddonPeriodEndKind | null = null;
 
-  if (expired) {
+  if (lapsed) {
     endsAt =
       toDate(entitlement?.currentPeriodEnd) ??
       toDate(entitlement?.graceEndsAt) ??
       toDate(entitlement?.trialEndsAt);
     endKind = endsAt ? 'expired' : null;
-  } else if (status === 'trial' || (readable && !paidSubscription && isPaid && status !== 'active')) {
+  } else if (
+    status === 'trial' ||
+    (readable && !paidSubscription && isPaid && status !== 'active')
+  ) {
     endsAt =
       toDate(entitlement?.trialEndsAt) ??
       fallbackTrialEndFromInstall(tenantAddon?.installedAt);
     endKind = endsAt ? 'trial' : null;
   } else if (status === 'grace' || status === 'readonly') {
     endsAt =
-      toDate(entitlement?.graceEndsAt) ??
-      toDate(entitlement?.currentPeriodEnd);
+      toDate(entitlement?.graceEndsAt) ?? toDate(entitlement?.currentPeriodEnd);
     endKind = endsAt ? 'due' : null;
-  } else if (readable && (paidSubscription || (isPaid && status === 'active'))) {
+  } else if (readable || manuallyInactive || paidSubscription) {
     endsAt = toDate(entitlement?.currentPeriodEnd);
     if (!endsAt && tenantAddon?.activatedAt) {
       endsAt = addCalendarMonths(new Date(tenantAddon.activatedAt), 1);
     }
-    endKind = endsAt ? 'expires' : null;
+    if (!endsAt) {
+      endsAt = toDate(subscription?.currentPeriodEnd);
+    }
+    endKind = endsAt
+      ? subscription?.cancelAtPeriodEnd
+        ? 'expires'
+        : paidSubscription
+          ? 'renews'
+          : 'expires'
+      : null;
   } else if (subscription?.currentPeriodEnd) {
     endsAt = toDate(subscription.currentPeriodEnd);
     endKind = subscription.cancelAtPeriodEnd ? 'expires' : 'renews';
@@ -233,19 +290,29 @@ export function getAddonCheckoutAction(
   if (!entitlement) {
     return 'subscribe';
   }
-  if (isExpiredAddonEntitlement(entitlement)) {
+
+  if (hasActiveAddonSubscription(subscription)) {
+    return 'extend';
+  }
+
+  if (isAddonAccessLapsed(tenantAddon, subscription)) {
     return 'renew';
   }
+
   if (entitlement.status === 'trial') {
     return 'subscribe';
   }
+
   if (isReadableAddonEntitlement(entitlement)) {
     return 'extend';
   }
+
   return 'subscribe';
 }
 
-export function getAddonCheckoutActionLabel(action: AddonCheckoutAction): string {
+export function getAddonCheckoutActionLabel(
+  action: AddonCheckoutAction,
+): string {
   switch (action) {
     case 'extend':
       return 'Extend';
@@ -254,4 +321,128 @@ export function getAddonCheckoutActionLabel(action: AddonCheckoutAction): string
     default:
       return 'Subscribe';
   }
+}
+
+export type AddonLifecycleState =
+  | 'not_installed'
+  | 'installed_inactive'
+  | 'active';
+
+export function getAddonLifecycleState(
+  tenantAddon?: TenantAddonDto,
+  subscription?: AddonSubscriptionDto,
+): AddonLifecycleState {
+  if (!tenantAddon) {
+    return 'not_installed';
+  }
+  if (isAddonActiveForTenant(tenantAddon, subscription)) {
+    return 'active';
+  }
+  return 'installed_inactive';
+}
+
+export function getAddonLifecycleLabel(state: AddonLifecycleState): string {
+  switch (state) {
+    case 'not_installed':
+      return 'Not installed';
+    case 'installed_inactive':
+      return 'Installed · inactive';
+    case 'active':
+      return 'Active';
+  }
+}
+
+export type AddonBillingBadgeTone =
+  | 'green'
+  | 'amber'
+  | 'slate'
+  | 'rose'
+  | 'brand';
+
+export interface AddonBillingPresentation {
+  lifecycle: AddonLifecycleState;
+  accessLabel: string;
+  accessTone: AddonBillingBadgeTone;
+  planBadge: { label: string; tone: AddonBillingBadgeTone } | null;
+  description: string;
+  checkoutAction: AddonCheckoutAction;
+  showActivate: boolean;
+  showOpen: boolean;
+  showDeactivate: boolean;
+  showCheckout: boolean;
+}
+
+export function getAddonBillingPresentation(
+  tenantAddon: TenantAddonDto,
+  subscription: AddonSubscriptionDto | undefined,
+  options: { isFree: boolean; addonSlug?: string },
+): AddonBillingPresentation {
+  const lifecycle = getAddonLifecycleState(tenantAddon, subscription);
+  const isCore = options.addonSlug
+    ? CORE_ADDON_SLUGS.includes(options.addonSlug as AddonSlug)
+    : false;
+  const accessLabel = getAddonActiveLabel(tenantAddon, subscription);
+  const subscribed = hasActiveAddonSubscription(subscription);
+  const lapsed = isAddonAccessLapsed(tenantAddon, subscription);
+  const manuallyInactive = isAddonManuallyInactive(tenantAddon);
+  const checkoutAction = getAddonCheckoutAction(tenantAddon, subscription);
+
+  let accessTone: AddonBillingBadgeTone = 'slate';
+  if (lifecycle === 'active') {
+    accessTone = 'green';
+  } else if (lapsed) {
+    accessTone = 'rose';
+  } else if (manuallyInactive && subscribed) {
+    accessTone = 'amber';
+  } else if (manuallyInactive) {
+    accessTone = 'slate';
+  }
+
+  let planBadge: AddonBillingPresentation['planBadge'] = null;
+  if (options.isFree) {
+    planBadge = { label: 'Free', tone: 'brand' };
+  } else if (subscribed) {
+    planBadge = {
+      label:
+        subscription?.status === 'trialing'
+          ? 'Subscribed · trial'
+          : 'Subscribed',
+      tone: 'green',
+    };
+  } else if (!subscribed && lifecycle !== 'active') {
+    planBadge = { label: 'Not subscribed', tone: 'amber' };
+  }
+
+  let description = '';
+  if (options.isFree) {
+    description =
+      lifecycle === 'active'
+        ? 'Included at no cost'
+        : 'Activate to show this addon in your sidebar';
+  } else if (lifecycle === 'active') {
+    description = subscribed
+      ? 'Paid subscription is active'
+      : 'Subscription required for paid billing';
+  } else if (manuallyInactive && subscribed) {
+    description = 'Subscription is active — activate to restore sidebar access';
+  } else if (lapsed) {
+    description = 'Renew to restore access';
+  } else if (manuallyInactive) {
+    description = 'Activate or subscribe to enable this addon';
+  } else {
+    description = 'Subscription required for paid billing';
+  }
+
+  return {
+    lifecycle,
+    accessLabel,
+    accessTone,
+    planBadge,
+    description,
+    checkoutAction,
+    showActivate: lifecycle === 'installed_inactive',
+    showOpen: lifecycle === 'active',
+    showDeactivate: lifecycle === 'active' && !isCore,
+    showCheckout: !options.isFree,
+  };
 }

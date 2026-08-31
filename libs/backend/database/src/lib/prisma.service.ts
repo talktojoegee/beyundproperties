@@ -24,6 +24,10 @@ export class PrismaService implements OnModuleInit, OnModuleDestroy {
     return this.db.user;
   }
 
+  get userOAuthAccount() {
+    return this.db.userOAuthAccount;
+  }
+
   get tenant() {
     return this.db.tenant;
   }
@@ -664,6 +668,70 @@ export class PrismaService implements OnModuleInit, OnModuleDestroy {
 
   get logisticsContact() {
     return this.db.logisticsContact;
+  }
+
+  get creatorSettings() {
+    return this.db.creatorSettings;
+  }
+
+  get creatorBrandKit() {
+    return this.db.creatorBrandKit;
+  }
+
+  get creatorSocialAccount() {
+    return this.db.creatorSocialAccount;
+  }
+
+  get creatorSocialAccountGroup() {
+    return this.db.creatorSocialAccountGroup;
+  }
+
+  get creatorSocialAccountGroupMember() {
+    return this.db.creatorSocialAccountGroupMember;
+  }
+
+  get creatorPost() {
+    return this.db.creatorPost;
+  }
+
+  get creatorPostVariant() {
+    return this.db.creatorPostVariant;
+  }
+
+  get creatorPostMedia() {
+    return this.db.creatorPostMedia;
+  }
+
+  get creatorPostTarget() {
+    return this.db.creatorPostTarget;
+  }
+
+  get creatorPublishJob() {
+    return this.db.creatorPublishJob;
+  }
+
+  get creatorOAuthState() {
+    return this.db.creatorOAuthState;
+  }
+
+  get creatorAuditLog() {
+    return this.db.creatorAuditLog;
+  }
+
+  get creatorScheduleSlot() {
+    return this.db.creatorScheduleSlot;
+  }
+
+  get creatorEngagementItem() {
+    return this.db.creatorEngagementItem;
+  }
+
+  get creatorCampaign() {
+    return this.db.creatorCampaign;
+  }
+
+  get creatorAutomation() {
+    return this.db.creatorAutomation;
   }
 
   $transaction<R>(

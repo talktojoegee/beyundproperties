@@ -23,6 +23,7 @@ import {
   isAddonActiveForTenant,
 } from '../../lib/marketplace-utils';
 import { completeBillingCheckout } from '../../lib/billing-checkout';
+import { AddonLifecycleActions } from './addon-lifecycle-actions';
 
 function SubscriptionDates({
   tenantAddon,
@@ -125,28 +126,6 @@ export function AddonDetailModal({
   const relatedAddons = catalog.filter((item) =>
     (normalizedAddon.relatedAddons ?? []).includes(item.slug),
   );
-
-  async function handleInstall() {
-    try {
-      await installAddon.mutateAsync(addon.slug);
-      onBanner(
-        offersTrial
-          ? `${addon.name} trial started.`
-          : `${addon.name} installed. Complete payment to unlock access.`,
-      );
-    } catch (err) {
-      onError(err instanceof ApiError ? err.message : 'Install failed.');
-    }
-  }
-
-  async function handleActivate() {
-    try {
-      await activateAddon.mutateAsync(addon.slug);
-      onBanner(`${addon.name} is active.`);
-    } catch (err) {
-      onError(err instanceof ApiError ? err.message : 'Activation failed.');
-    }
-  }
 
   async function handleSubscribeNow(termMonths: AddonBillingTermMonths) {
     setSubscribing(true);
@@ -295,68 +274,20 @@ export function AddonDetailModal({
             </section>
           )}
 
-          <div className="flex flex-col gap-2 border-t border-slate-200 pt-4 sm:flex-row sm:flex-wrap dark:border-slate-800">
-            {!isInstalled ? (
-              <>
-                {offersTrial ? (
-                  <Button
-                    type="button"
-                    className="sm:flex-1"
-                    disabled={busy}
-                    onClick={() => void handleInstall()}
-                  >
-                    {installAddon.isPending
-                      ? 'Starting trial...'
-                      : 'Start trial'}
-                  </Button>
-                ) : null}
-                {isPaid && (
-                  <Button
-                    type="button"
-                    className="sm:flex-1"
-                    variant={offersTrial ? 'outline' : 'primary'}
-                    disabled={busy || enabledProvidersCount === 0}
-                    onClick={() => setTermOpen(true)}
-                  >
-                    {subscribing
-                      ? 'Opening payment…'
-                      : getAddonCheckoutActionLabel(checkoutAction)}
-                  </Button>
-                )}
-                {!isPaid && !offersTrial ? (
-                  <Button
-                    type="button"
-                    className="sm:flex-1"
-                    disabled={busy}
-                    onClick={() => void handleInstall()}
-                  >
-                    {installAddon.isPending ? 'Installing...' : 'Install'}
-                  </Button>
-                ) : null}
-              </>
-            ) : isPaid ? (
-              <Button
-                type="button"
-                className="sm:flex-1"
-                disabled={busy || enabledProvidersCount === 0}
-                onClick={() => setTermOpen(true)}
-              >
-                {subscribing
-                  ? 'Opening payment…'
-                  : getAddonCheckoutActionLabel(checkoutAction)}
-              </Button>
-            ) : tenantAddon?.status === 'trial' ? (
-              <Button
-                type="button"
-                variant="outline"
-                className="sm:flex-1"
-                disabled={busy}
-                onClick={() => void handleActivate()}
-              >
-                {activateAddon.isPending ? 'Activating...' : 'Activate'}
-              </Button>
-            ) : null}
+          <AddonLifecycleActions
+            addon={addon}
+            tenantAddon={tenantAddon}
+            subscription={subscription}
+            isPaid={isPaid}
+            offersTrial={offersTrial}
+            enabledProvidersCount={enabledProvidersCount}
+            isCheckingOut={subscribing}
+            onCheckout={() => setTermOpen(true)}
+            onError={onError}
+            onBanner={onBanner}
+          />
 
+          <div className="flex flex-col gap-2 border-t border-slate-200 pt-4 sm:flex-row sm:flex-wrap dark:border-slate-800">
             {isPaid && (
               <Button
                 type="button"

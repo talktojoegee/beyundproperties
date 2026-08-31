@@ -42,7 +42,7 @@ export function ValueProposition() {
           {CARDS.map((card) => (
             <article
               key={card.title}
-              className="rounded-3xl border border-white/60 bg-white/70 p-6 shadow-sm backdrop-blur-xl transition hover:-translate-y-0.5 hover:shadow-lg dark:border-white/10 dark:bg-slate-900/50"
+              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
             >
               <div className="mb-4 inline-flex rounded-2xl bg-brand-50 p-3 text-brand-600 dark:bg-brand-950/40 dark:text-brand-300">
                 <card.icon className="h-5 w-5" />

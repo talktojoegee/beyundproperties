@@ -3,9 +3,19 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { HR_ATTENDANCE_ENTRY_STATUSES } from '@saas/constants';
 import { Prisma, PrismaService } from '@saas/database';
-import { ListHrAttendanceEntriesInput } from '@saas/validation';
+import {
+  ExportHrAttendanceInput,
+  HrAttendanceEntriesFilterInput,
+  ListHrAttendanceEntriesInput,
+} from '@saas/validation';
+import { buildHrAttendancePdf } from './hr-attendance-pdf.builder';
+import type { HrAttendanceExportRow } from './hr-attendance-export.types';
+import { buildHrAttendanceXlsx } from './hr-attendance-xlsx.builder';
 import { HrAttendanceSettingsService } from './hr-attendance-settings.service';
+
+const EXPORT_ROW_CAP = 10_000;
 
 function utcWorkDate(date: Date) {
   return new Date(
@@ -44,6 +54,47 @@ function entryWorkedSeconds(
   const end =
     entry.status === 'closed' && entry.clockOutAt ? entry.clockOutAt : now;
   return durationSeconds(entry.clockInAt, end);
+}
+
+function formatWorkedDuration(totalSeconds: number) {
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  if (hours > 0) return `${hours}h ${minutes}m`;
+  return `${minutes}m`;
+}
+
+function formatClockTime(iso: string | null) {
+  if (!iso) return '—';
+  return new Date(iso).toLocaleTimeString('en-GB', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  });
+}
+
+function formatDisplayWorkDate(value: string) {
+  const [year, month, day] = value.split('-').map(Number);
+  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  });
+}
+
+function attendanceStatusLabel(status: string) {
+  return (
+    HR_ATTENDANCE_ENTRY_STATUSES.find((item) => item.value === status)?.label ??
+    status
+  );
+}
+
+function slugifyFilename(value: string) {
+  return (
+    value
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'company'
+  );
 }
 
 @Injectable()
@@ -110,7 +161,10 @@ export class HrAttendanceService {
 
     for (const entry of todayEntries) {
       if (entry.status === 'closed' && entry.clockOutAt) {
-        todayWorkedSeconds += durationSeconds(entry.clockInAt, entry.clockOutAt);
+        todayWorkedSeconds += durationSeconds(
+          entry.clockInAt,
+          entry.clockOutAt,
+        );
         lastClockOutAt = toIso(entry.clockOutAt);
       }
     }
@@ -187,7 +241,9 @@ export class HrAttendanceService {
       }),
     ]);
 
-    const closedToday = todayEntries.filter((entry) => entry.status === 'closed');
+    const closedToday = todayEntries.filter(
+      (entry) => entry.status === 'closed',
+    );
     const workedSecondsToday = todayEntries.reduce(
       (total, entry) => total + entryWorkedSeconds(entry, now),
       0,
@@ -227,6 +283,108 @@ export class HrAttendanceService {
   }
 
   async listEntries(tenantId: string, query: ListHrAttendanceEntriesInput) {
+    const where = this.buildEntriesWhere(tenantId, query);
+
+    const [total, rows] = await Promise.all([
+      this.prisma.hrAttendanceEntry.count({ where }),
+      this.prisma.hrAttendanceEntry.findMany({
+        where,
+        skip: (query.page - 1) * query.limit,
+        take: query.limit,
+        orderBy: [{ workDate: 'desc' }, { clockInAt: 'desc' }],
+        include: {
+          employee: {
+            select: {
+              firstName: true,
+              lastName: true,
+              department: { select: { name: true } },
+            },
+          },
+        },
+      }),
+    ]);
+
+    const now = new Date();
+
+    return {
+      data: rows.map((row) => this.mapEntryRow(row, now)),
+      meta: {
+        page: query.page,
+        limit: query.limit,
+        total,
+        totalPages: Math.ceil(total / query.limit) || 1,
+      },
+    };
+  }
+
+  async exportEntries(tenantId: string, query: ExportHrAttendanceInput) {
+    const where = this.buildEntriesWhere(tenantId, query);
+    const total = await this.prisma.hrAttendanceEntry.count({ where });
+
+    if (total > EXPORT_ROW_CAP) {
+      throw new BadRequestException(
+        `Too many records (${total.toLocaleString()}). Narrow your filters to ${EXPORT_ROW_CAP.toLocaleString()} records or fewer.`,
+      );
+    }
+
+    const [tenant, rows] = await Promise.all([
+      this.prisma.tenant.findFirst({
+        where: { id: tenantId, deletedAt: null },
+        select: { name: true },
+      }),
+      this.prisma.hrAttendanceEntry.findMany({
+        where,
+        take: EXPORT_ROW_CAP,
+        orderBy: [{ workDate: 'desc' }, { clockInAt: 'desc' }],
+        include: {
+          employee: {
+            select: {
+              firstName: true,
+              lastName: true,
+              department: { select: { name: true } },
+            },
+          },
+        },
+      }),
+    ]);
+
+    const now = new Date();
+    const tenantName = tenant?.name ?? 'Company';
+    const generatedAt = new Date();
+    const exportRows = rows.map((row) => this.mapExportRow(row, now));
+    const filterLabel = this.describeExportFilters(query);
+    const document = {
+      tenantName,
+      generatedAt,
+      filterLabel,
+      rows: exportRows,
+    };
+
+    const dateLabel = generatedAt.toISOString().slice(0, 10);
+    const slug = slugifyFilename(tenantName);
+
+    if (query.format === 'pdf') {
+      const buffer = await buildHrAttendancePdf(document);
+      return {
+        file: buffer.toString('base64'),
+        filename: `attendance-${slug}-${dateLabel}.pdf`,
+        contentType: 'application/pdf',
+      };
+    }
+
+    const buffer = await buildHrAttendanceXlsx(document);
+    return {
+      file: buffer.toString('base64'),
+      filename: `attendance-${slug}-${dateLabel}.xlsx`,
+      contentType:
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    };
+  }
+
+  private buildEntriesWhere(
+    tenantId: string,
+    query: HrAttendanceEntriesFilterInput,
+  ): Prisma.HrAttendanceEntryWhereInput {
     const where: Prisma.HrAttendanceEntryWhereInput = { tenantId };
 
     if (query.status) {
@@ -259,48 +417,92 @@ export class HrAttendanceService {
       }
     }
 
-    const [total, rows] = await Promise.all([
-      this.prisma.hrAttendanceEntry.count({ where }),
-      this.prisma.hrAttendanceEntry.findMany({
-        where,
-        skip: (query.page - 1) * query.limit,
-        take: query.limit,
-        orderBy: [{ workDate: 'desc' }, { clockInAt: 'desc' }],
-        include: {
-          employee: {
-            select: {
-              firstName: true,
-              lastName: true,
-              department: { select: { name: true } },
-            },
-          },
-        },
-      }),
-    ]);
+    return where;
+  }
 
-    const now = new Date();
-
+  private mapEntryRow(
+    row: {
+      id: string;
+      employeeId: string;
+      workDate: Date;
+      clockInAt: Date;
+      clockOutAt: Date | null;
+      clockInIp: string | null;
+      clockOutIp: string | null;
+      status: string;
+      employee: {
+        firstName: string;
+        lastName: string;
+        department: { name: string } | null;
+      };
+    },
+    now: Date,
+  ) {
     return {
-      data: rows.map((row) => ({
-        id: row.id,
-        employeeId: row.employeeId,
-        employeeName: `${row.employee.firstName} ${row.employee.lastName}`.trim(),
-        departmentName: row.employee.department?.name ?? null,
-        workDate: formatWorkDate(row.workDate),
-        clockInAt: toIso(row.clockInAt),
-        clockOutAt: row.clockOutAt ? toIso(row.clockOutAt) : null,
-        clockInIp: row.clockInIp,
-        clockOutIp: row.clockOutIp,
-        status: row.status,
-        workedSeconds: entryWorkedSeconds(row, now),
-      })),
-      meta: {
-        page: query.page,
-        limit: query.limit,
-        total,
-        totalPages: Math.ceil(total / query.limit) || 1,
-      },
+      id: row.id,
+      employeeId: row.employeeId,
+      employeeName: `${row.employee.firstName} ${row.employee.lastName}`.trim(),
+      departmentName: row.employee.department?.name ?? null,
+      workDate: formatWorkDate(row.workDate),
+      clockInAt: toIso(row.clockInAt),
+      clockOutAt: row.clockOutAt ? toIso(row.clockOutAt) : null,
+      clockInIp: row.clockInIp,
+      clockOutIp: row.clockOutIp,
+      status: row.status,
+      workedSeconds: entryWorkedSeconds(row, now),
     };
+  }
+
+  private mapExportRow(
+    row: {
+      workDate: Date;
+      clockInAt: Date;
+      clockOutAt: Date | null;
+      clockInIp: string | null;
+      clockOutIp: string | null;
+      status: string;
+      employee: {
+        firstName: string;
+        lastName: string;
+        department: { name: string } | null;
+      };
+    },
+    now: Date,
+  ): HrAttendanceExportRow {
+    return {
+      employeeName: `${row.employee.firstName} ${row.employee.lastName}`.trim(),
+      departmentName: row.employee.department?.name ?? null,
+      workDate: formatDisplayWorkDate(formatWorkDate(row.workDate)),
+      clockIn: formatClockTime(toIso(row.clockInAt)),
+      clockOut: formatClockTime(row.clockOutAt ? toIso(row.clockOutAt) : null),
+      workedDuration: formatWorkedDuration(entryWorkedSeconds(row, now)),
+      status: attendanceStatusLabel(row.status),
+      clockInIp: row.clockInIp ?? '—',
+      clockOutIp: row.clockOutIp ?? '—',
+    };
+  }
+
+  private describeExportFilters(query: HrAttendanceEntriesFilterInput) {
+    const parts: string[] = [];
+
+    if (query.dateFrom && query.dateTo) {
+      parts.push(
+        `${formatDisplayWorkDate(query.dateFrom)} to ${formatDisplayWorkDate(query.dateTo)}`,
+      );
+    } else if (query.dateFrom) {
+      parts.push(`From ${formatDisplayWorkDate(query.dateFrom)}`);
+    } else if (query.dateTo) {
+      parts.push(`Until ${formatDisplayWorkDate(query.dateTo)}`);
+    }
+
+    if (query.status) {
+      parts.push(`Status: ${attendanceStatusLabel(query.status)}`);
+    }
+    if (query.search) {
+      parts.push(`Search: ${query.search}`);
+    }
+
+    return parts.length > 0 ? parts.join(' · ') : 'All records';
   }
 
   async clockIn(tenantId: string, userId: string, clientIp?: string | null) {
@@ -375,7 +577,10 @@ export class HrAttendanceService {
       },
     });
 
-    const workedSeconds = durationSeconds(updated.clockInAt, updated.clockOutAt!);
+    const workedSeconds = durationSeconds(
+      updated.clockInAt,
+      updated.clockOutAt!,
+    );
 
     return {
       id: updated.id,

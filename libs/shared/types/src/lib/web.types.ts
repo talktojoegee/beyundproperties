@@ -569,6 +569,19 @@ export interface PropertyOwnershipAuditLogDto {
   createdAt: string;
 }
 
+export interface TenantAuditTrailEntryDto {
+  id: string;
+  source: string;
+  addonSlug: string;
+  module: string;
+  action: string;
+  summary: string;
+  actorName: string | null;
+  actorEmail: string | null;
+  entityLabel: string | null;
+  createdAt: string;
+}
+
 export interface ContactOwnedPropertyDto {
   propertyId: string;
   propertyName: string;
@@ -1706,6 +1719,10 @@ export interface HrLeaveTypeDto {
   defaultDays: number;
   isPaid: boolean;
   isActive: boolean;
+  isAccruable: boolean;
+  genderApplicability: 'both' | 'male' | 'female';
+  accrualFrequency: 'weekly' | 'monthly' | 'annual' | null;
+  accrualDays: number | null;
 }
 
 export interface LeaveBalanceDto {
@@ -1714,7 +1731,10 @@ export interface LeaveBalanceDto {
   leaveType: string;
   allocatedDays: number;
   usedDays: number;
+  pendingDays: number;
   remainingDays: number;
+  isAccruable: boolean;
+  genderApplicability: 'both' | 'male' | 'female';
 }
 
 export interface LeaveCalendarItemDto {

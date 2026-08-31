@@ -10,11 +10,11 @@ import {
   Users,
 } from 'lucide-react';
 
-function MiniBar({ height, delay }: { height: string; delay: string }) {
+function MiniBar({ height }: { height: string }) {
   return (
     <div
-      className="w-full rounded-t bg-gradient-to-t from-brand-600 to-brand-400 motion-safe:animate-pulse dark:from-brand-500 dark:to-orange-400"
-      style={{ height, animationDelay: delay }}
+      className="w-full rounded-t bg-brand-600 dark:bg-brand-500"
+      style={{ height }}
     />
   );
 }
@@ -22,14 +22,10 @@ function MiniBar({ height, delay }: { height: string; delay: string }) {
 export function DashboardMockup({ className }: { className?: string }) {
   return (
     <div
-      className={cn(
-        'relative mx-auto w-full max-w-2xl motion-safe:animate-[float_6s_ease-in-out_infinite]',
-        className,
-      )}
+      className={cn('relative mx-auto w-full max-w-2xl', className)}
       aria-hidden
     >
-      <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-brand-500/20 via-indigo-500/10 to-sky-400/20 blur-2xl" />
-      <div className="relative overflow-hidden rounded-[1.75rem] border border-white/60 bg-white/80 shadow-2xl shadow-slate-900/10 backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/80">
+      <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900">
         <div className="flex items-center gap-2 border-b border-slate-200/80 px-4 py-3 dark:border-slate-700/80">
           <div className="flex gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
@@ -59,12 +55,12 @@ export function DashboardMockup({ className }: { className?: string }) {
                 </span>
               </div>
               <div className="flex h-24 items-end gap-2">
-                <MiniBar height="45%" delay="0ms" />
-                <MiniBar height="62%" delay="120ms" />
-                <MiniBar height="52%" delay="240ms" />
-                <MiniBar height="78%" delay="360ms" />
-                <MiniBar height="68%" delay="480ms" />
-                <MiniBar height="88%" delay="600ms" />
+                <MiniBar height="45%" />
+                <MiniBar height="62%" />
+                <MiniBar height="52%" />
+                <MiniBar height="78%" />
+                <MiniBar height="68%" />
+                <MiniBar height="88%" />
               </div>
             </div>
 
@@ -130,7 +126,7 @@ export function DashboardMockup({ className }: { className?: string }) {
         </div>
       </div>
 
-      <div className="absolute -left-6 top-16 hidden w-40 rounded-2xl border border-white/60 bg-white/90 p-3 shadow-xl motion-safe:animate-[float_7s_ease-in-out_infinite] dark:border-white/10 dark:bg-slate-900/90 lg:block">
+      <div className="absolute -left-6 top-16 hidden w-40 rounded-xl border border-slate-200 bg-white p-3 shadow-md dark:border-slate-700 dark:bg-slate-900 lg:block">
         <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
           Active addons
         </p>
@@ -141,7 +137,7 @@ export function DashboardMockup({ className }: { className?: string }) {
         </div>
       </div>
 
-      <div className="absolute -right-4 bottom-8 hidden w-44 rounded-2xl border border-white/60 bg-white/90 p-3 shadow-xl motion-safe:animate-[float_5.5s_ease-in-out_infinite] dark:border-white/10 dark:bg-slate-900/90 lg:block">
+      <div className="absolute -right-4 bottom-8 hidden w-44 rounded-xl border border-slate-200 bg-white p-3 shadow-md dark:border-slate-700 dark:bg-slate-900 lg:block">
         <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
           AI insight
         </p>

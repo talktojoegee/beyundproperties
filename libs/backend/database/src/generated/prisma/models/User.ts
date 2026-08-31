@@ -266,6 +266,7 @@ export type UserWhereInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventListRelationFilter;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogListRelationFilter;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodListRelationFilter;
+  oauthAccounts?: Prisma.UserOAuthAccountListRelationFilter;
 };
 
 export type UserOrderByWithRelationInput = {
@@ -301,6 +302,7 @@ export type UserOrderByWithRelationInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventOrderByRelationAggregateInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogOrderByRelationAggregateInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodOrderByRelationAggregateInput;
+  oauthAccounts?: Prisma.UserOAuthAccountOrderByRelationAggregateInput;
 };
 
 export type UserWhereUniqueInput = Prisma.AtLeast<
@@ -344,6 +346,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<
     propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventListRelationFilter;
     adminAuditTrailLogs?: Prisma.AdminAuditTrailLogListRelationFilter;
     addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodListRelationFilter;
+    oauthAccounts?: Prisma.UserOAuthAccountListRelationFilter;
   },
   'id' | 'email'
 >;
@@ -436,6 +439,7 @@ export type UserCreateInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateInput = {
@@ -471,6 +475,7 @@ export type UserUncheckedCreateInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserUpdateInput = {
@@ -521,6 +526,7 @@ export type UserUpdateInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateInput = {
@@ -571,6 +577,7 @@ export type UserUncheckedUpdateInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateManyInput = {
@@ -701,6 +708,32 @@ export type UserScalarRelationFilter = {
 export type UserNullableScalarRelationFilter = {
   is?: Prisma.UserWhereInput | null;
   isNot?: Prisma.UserWhereInput | null;
+};
+
+export type UserCreateNestedOneWithoutOauthAccountsInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutOauthAccountsInput,
+    Prisma.UserUncheckedCreateWithoutOauthAccountsInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOauthAccountsInput;
+  connect?: Prisma.UserWhereUniqueInput;
+};
+
+export type UserUpdateOneRequiredWithoutOauthAccountsNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.UserCreateWithoutOauthAccountsInput,
+    Prisma.UserUncheckedCreateWithoutOauthAccountsInput
+  >;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOauthAccountsInput;
+  upsert?: Prisma.UserUpsertWithoutOauthAccountsInput;
+  connect?: Prisma.UserWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.UserUpdateToOneWithWhereWithoutOauthAccountsInput,
+      Prisma.UserUpdateWithoutOauthAccountsInput
+    >,
+    Prisma.UserUncheckedUpdateWithoutOauthAccountsInput
+  >;
 };
 
 export type UserCreateNestedOneWithoutMembershipsInput = {
@@ -1253,6 +1286,204 @@ export type UserUpdateOneWithoutAdminAuditTrailLogsNestedInput = {
   >;
 };
 
+export type UserCreateWithoutOauthAccountsInput = {
+  id?: string;
+  email: string;
+  passwordHash?: string | null;
+  firstName?: string | null;
+  lastName?: string | null;
+  avatarUrl?: string | null;
+  emailVerified?: boolean;
+  emailVerifiedAt?: Date | string | null;
+  lastLoginAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  memberships?: Prisma.TenantMembershipCreateNestedManyWithoutUserInput;
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput;
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput;
+  emailVerificationTokens?: Prisma.EmailVerificationTokenCreateNestedManyWithoutUserInput;
+  hrEmployees?: Prisma.HrEmployeeCreateNestedManyWithoutUserInput;
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogCreateNestedManyWithoutActorInput;
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileCreateNestedManyWithoutUploaderInput;
+  hrLeaveApplicationsApproved?: Prisma.HrLeaveApplicationCreateNestedManyWithoutApproverInput;
+  hrEmployeeMediaSharesCreated?: Prisma.HrEmployeeMediaShareCreateNestedManyWithoutCreatorInput;
+  tenantMediaFiles?: Prisma.TenantMediaFileCreateNestedManyWithoutUploaderInput;
+  tenantMediaSharesCreated?: Prisma.TenantMediaShareCreateNestedManyWithoutCreatorInput;
+  payrollRunsCreated?: Prisma.PayrollRunCreateNestedManyWithoutCreatorInput;
+  payrollRunsApproved?: Prisma.PayrollRunCreateNestedManyWithoutApproverInput;
+  propertyOwnershipRequestsSubmitted?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutRequesterInput;
+  propertyOwnershipRequestsReviewed?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutReviewerInput;
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutActorInput;
+  propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutActorInput;
+  adminAuditTrailLogs?: Prisma.AdminAuditTrailLogCreateNestedManyWithoutActorInput;
+  addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutRenewedByUserInput;
+};
+
+export type UserUncheckedCreateWithoutOauthAccountsInput = {
+  id?: string;
+  email: string;
+  passwordHash?: string | null;
+  firstName?: string | null;
+  lastName?: string | null;
+  avatarUrl?: string | null;
+  emailVerified?: boolean;
+  emailVerifiedAt?: Date | string | null;
+  lastLoginAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  memberships?: Prisma.TenantMembershipUncheckedCreateNestedManyWithoutUserInput;
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput;
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput;
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedCreateNestedManyWithoutUserInput;
+  hrEmployees?: Prisma.HrEmployeeUncheckedCreateNestedManyWithoutUserInput;
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUncheckedCreateNestedManyWithoutActorInput;
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUncheckedCreateNestedManyWithoutUploaderInput;
+  hrLeaveApplicationsApproved?: Prisma.HrLeaveApplicationUncheckedCreateNestedManyWithoutApproverInput;
+  hrEmployeeMediaSharesCreated?: Prisma.HrEmployeeMediaShareUncheckedCreateNestedManyWithoutCreatorInput;
+  tenantMediaFiles?: Prisma.TenantMediaFileUncheckedCreateNestedManyWithoutUploaderInput;
+  tenantMediaSharesCreated?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutCreatorInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutCreatorInput;
+  payrollRunsApproved?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutApproverInput;
+  propertyOwnershipRequestsSubmitted?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutRequesterInput;
+  propertyOwnershipRequestsReviewed?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutReviewerInput;
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutActorInput;
+  propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutActorInput;
+  adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedCreateNestedManyWithoutActorInput;
+  addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutRenewedByUserInput;
+};
+
+export type UserCreateOrConnectWithoutOauthAccountsInput = {
+  where: Prisma.UserWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutOauthAccountsInput,
+    Prisma.UserUncheckedCreateWithoutOauthAccountsInput
+  >;
+};
+
+export type UserUpsertWithoutOauthAccountsInput = {
+  update: Prisma.XOR<
+    Prisma.UserUpdateWithoutOauthAccountsInput,
+    Prisma.UserUncheckedUpdateWithoutOauthAccountsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.UserCreateWithoutOauthAccountsInput,
+    Prisma.UserUncheckedCreateWithoutOauthAccountsInput
+  >;
+  where?: Prisma.UserWhereInput;
+};
+
+export type UserUpdateToOneWithWhereWithoutOauthAccountsInput = {
+  where?: Prisma.UserWhereInput;
+  data: Prisma.XOR<
+    Prisma.UserUpdateWithoutOauthAccountsInput,
+    Prisma.UserUncheckedUpdateWithoutOauthAccountsInput
+  >;
+};
+
+export type UserUpdateWithoutOauthAccountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  passwordHash?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  emailVerifiedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  lastLoginAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  memberships?: Prisma.TenantMembershipUpdateManyWithoutUserNestedInput;
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput;
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput;
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUpdateManyWithoutUserNestedInput;
+  hrEmployees?: Prisma.HrEmployeeUpdateManyWithoutUserNestedInput;
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUpdateManyWithoutActorNestedInput;
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUpdateManyWithoutUploaderNestedInput;
+  hrLeaveApplicationsApproved?: Prisma.HrLeaveApplicationUpdateManyWithoutApproverNestedInput;
+  hrEmployeeMediaSharesCreated?: Prisma.HrEmployeeMediaShareUpdateManyWithoutCreatorNestedInput;
+  tenantMediaFiles?: Prisma.TenantMediaFileUpdateManyWithoutUploaderNestedInput;
+  tenantMediaSharesCreated?: Prisma.TenantMediaShareUpdateManyWithoutCreatorNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUpdateManyWithoutCreatorNestedInput;
+  payrollRunsApproved?: Prisma.PayrollRunUpdateManyWithoutApproverNestedInput;
+  propertyOwnershipRequestsSubmitted?: Prisma.PropertyOwnershipRequestUpdateManyWithoutRequesterNestedInput;
+  propertyOwnershipRequestsReviewed?: Prisma.PropertyOwnershipRequestUpdateManyWithoutReviewerNestedInput;
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutActorNestedInput;
+  propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUpdateManyWithoutActorNestedInput;
+  adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUpdateManyWithoutActorNestedInput;
+  addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutRenewedByUserNestedInput;
+};
+
+export type UserUncheckedUpdateWithoutOauthAccountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  passwordHash?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  emailVerifiedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  lastLoginAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  memberships?: Prisma.TenantMembershipUncheckedUpdateManyWithoutUserNestedInput;
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput;
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput;
+  emailVerificationTokens?: Prisma.EmailVerificationTokenUncheckedUpdateManyWithoutUserNestedInput;
+  hrEmployees?: Prisma.HrEmployeeUncheckedUpdateManyWithoutUserNestedInput;
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUncheckedUpdateManyWithoutActorNestedInput;
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUncheckedUpdateManyWithoutUploaderNestedInput;
+  hrLeaveApplicationsApproved?: Prisma.HrLeaveApplicationUncheckedUpdateManyWithoutApproverNestedInput;
+  hrEmployeeMediaSharesCreated?: Prisma.HrEmployeeMediaShareUncheckedUpdateManyWithoutCreatorNestedInput;
+  tenantMediaFiles?: Prisma.TenantMediaFileUncheckedUpdateManyWithoutUploaderNestedInput;
+  tenantMediaSharesCreated?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutCreatorNestedInput;
+  payrollRunsCreated?: Prisma.PayrollRunUncheckedUpdateManyWithoutCreatorNestedInput;
+  payrollRunsApproved?: Prisma.PayrollRunUncheckedUpdateManyWithoutApproverNestedInput;
+  propertyOwnershipRequestsSubmitted?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutRequesterNestedInput;
+  propertyOwnershipRequestsReviewed?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutReviewerNestedInput;
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutActorNestedInput;
+  propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutActorNestedInput;
+  adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedUpdateManyWithoutActorNestedInput;
+  addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutRenewedByUserNestedInput;
+};
+
 export type UserCreateWithoutMembershipsInput = {
   id?: string;
   email: string;
@@ -1285,6 +1516,7 @@ export type UserCreateWithoutMembershipsInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutMembershipsInput = {
@@ -1319,6 +1551,7 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutMembershipsInput = {
@@ -1396,6 +1629,7 @@ export type UserUpdateWithoutMembershipsInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutMembershipsInput = {
@@ -1445,6 +1679,7 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutRefreshTokensInput = {
@@ -1479,6 +1714,7 @@ export type UserCreateWithoutRefreshTokensInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutRefreshTokensInput = {
@@ -1513,6 +1749,7 @@ export type UserUncheckedCreateWithoutRefreshTokensInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutRefreshTokensInput = {
@@ -1590,6 +1827,7 @@ export type UserUpdateWithoutRefreshTokensInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutRefreshTokensInput = {
@@ -1639,6 +1877,7 @@ export type UserUncheckedUpdateWithoutRefreshTokensInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutSessionsInput = {
@@ -1673,6 +1912,7 @@ export type UserCreateWithoutSessionsInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -1707,6 +1947,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -1784,6 +2025,7 @@ export type UserUpdateWithoutSessionsInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -1833,6 +2075,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -1867,6 +2110,7 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -1901,6 +2145,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -1978,6 +2223,7 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -2027,6 +2273,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutEmailVerificationTokensInput = {
@@ -2061,6 +2308,7 @@ export type UserCreateWithoutEmailVerificationTokensInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutEmailVerificationTokensInput = {
@@ -2095,6 +2343,7 @@ export type UserUncheckedCreateWithoutEmailVerificationTokensInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutEmailVerificationTokensInput = {
@@ -2172,6 +2421,7 @@ export type UserUpdateWithoutEmailVerificationTokensInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutEmailVerificationTokensInput = {
@@ -2221,6 +2471,7 @@ export type UserUncheckedUpdateWithoutEmailVerificationTokensInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutAddonSubscriptionPeriodsRenewedInput = {
@@ -2255,6 +2506,7 @@ export type UserCreateWithoutAddonSubscriptionPeriodsRenewedInput = {
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutActorInput;
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogCreateNestedManyWithoutActorInput;
+  oauthAccounts?: Prisma.UserOAuthAccountCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutAddonSubscriptionPeriodsRenewedInput = {
@@ -2289,6 +2541,7 @@ export type UserUncheckedCreateWithoutAddonSubscriptionPeriodsRenewedInput = {
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutActorInput;
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedCreateNestedManyWithoutActorInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutAddonSubscriptionPeriodsRenewedInput = {
@@ -2367,6 +2620,7 @@ export type UserUpdateWithoutAddonSubscriptionPeriodsRenewedInput = {
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutActorNestedInput;
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUpdateManyWithoutActorNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutAddonSubscriptionPeriodsRenewedInput = {
@@ -2416,6 +2670,7 @@ export type UserUncheckedUpdateWithoutAddonSubscriptionPeriodsRenewedInput = {
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutActorNestedInput;
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedUpdateManyWithoutActorNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutPropertyOwnershipEventsActedInput = {
@@ -2450,6 +2705,7 @@ export type UserCreateWithoutPropertyOwnershipEventsActedInput = {
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutPropertyOwnershipEventsActedInput = {
@@ -2484,6 +2740,7 @@ export type UserUncheckedCreateWithoutPropertyOwnershipEventsActedInput = {
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutPropertyOwnershipEventsActedInput = {
@@ -2561,6 +2818,7 @@ export type UserUpdateWithoutPropertyOwnershipEventsActedInput = {
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutPropertyOwnershipEventsActedInput = {
@@ -2610,6 +2868,7 @@ export type UserUncheckedUpdateWithoutPropertyOwnershipEventsActedInput = {
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutPropertyOwnershipRequestsSubmittedInput = {
@@ -2644,6 +2903,7 @@ export type UserCreateWithoutPropertyOwnershipRequestsSubmittedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutPropertyOwnershipRequestsSubmittedInput =
@@ -2679,6 +2939,7 @@ export type UserUncheckedCreateWithoutPropertyOwnershipRequestsSubmittedInput =
     propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutActorInput;
     adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedCreateNestedManyWithoutActorInput;
     addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutRenewedByUserInput;
+    oauthAccounts?: Prisma.UserOAuthAccountUncheckedCreateNestedManyWithoutUserInput;
   };
 
 export type UserCreateOrConnectWithoutPropertyOwnershipRequestsSubmittedInput =
@@ -2722,6 +2983,7 @@ export type UserCreateWithoutPropertyOwnershipRequestsReviewedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutPropertyOwnershipRequestsReviewedInput = {
@@ -2756,6 +3018,7 @@ export type UserUncheckedCreateWithoutPropertyOwnershipRequestsReviewedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutPropertyOwnershipRequestsReviewedInput = {
@@ -2834,6 +3097,7 @@ export type UserUpdateWithoutPropertyOwnershipRequestsSubmittedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutPropertyOwnershipRequestsSubmittedInput =
@@ -2884,6 +3148,7 @@ export type UserUncheckedUpdateWithoutPropertyOwnershipRequestsSubmittedInput =
     propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutActorNestedInput;
     adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedUpdateManyWithoutActorNestedInput;
     addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutRenewedByUserNestedInput;
+    oauthAccounts?: Prisma.UserOAuthAccountUncheckedUpdateManyWithoutUserNestedInput;
   };
 
 export type UserUpsertWithoutPropertyOwnershipRequestsReviewedInput = {
@@ -2954,6 +3219,7 @@ export type UserUpdateWithoutPropertyOwnershipRequestsReviewedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutPropertyOwnershipRequestsReviewedInput = {
@@ -3003,6 +3269,7 @@ export type UserUncheckedUpdateWithoutPropertyOwnershipRequestsReviewedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutPropertyOwnershipAuditLogsInput = {
@@ -3037,6 +3304,7 @@ export type UserCreateWithoutPropertyOwnershipAuditLogsInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutPropertyOwnershipAuditLogsInput = {
@@ -3071,6 +3339,7 @@ export type UserUncheckedCreateWithoutPropertyOwnershipAuditLogsInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutPropertyOwnershipAuditLogsInput = {
@@ -3148,6 +3417,7 @@ export type UserUpdateWithoutPropertyOwnershipAuditLogsInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutPropertyOwnershipAuditLogsInput = {
@@ -3197,6 +3467,7 @@ export type UserUncheckedUpdateWithoutPropertyOwnershipAuditLogsInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutHrEmployeesInput = {
@@ -3231,6 +3502,7 @@ export type UserCreateWithoutHrEmployeesInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutHrEmployeesInput = {
@@ -3265,6 +3537,7 @@ export type UserUncheckedCreateWithoutHrEmployeesInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutHrEmployeesInput = {
@@ -3342,6 +3615,7 @@ export type UserUpdateWithoutHrEmployeesInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutHrEmployeesInput = {
@@ -3391,6 +3665,7 @@ export type UserUncheckedUpdateWithoutHrEmployeesInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutHrEmployeeAuditLogsInput = {
@@ -3425,6 +3700,7 @@ export type UserCreateWithoutHrEmployeeAuditLogsInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutHrEmployeeAuditLogsInput = {
@@ -3459,6 +3735,7 @@ export type UserUncheckedCreateWithoutHrEmployeeAuditLogsInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutHrEmployeeAuditLogsInput = {
@@ -3536,6 +3813,7 @@ export type UserUpdateWithoutHrEmployeeAuditLogsInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutHrEmployeeAuditLogsInput = {
@@ -3585,6 +3863,7 @@ export type UserUncheckedUpdateWithoutHrEmployeeAuditLogsInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutHrEmployeeMediaFilesInput = {
@@ -3619,6 +3898,7 @@ export type UserCreateWithoutHrEmployeeMediaFilesInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutHrEmployeeMediaFilesInput = {
@@ -3653,6 +3933,7 @@ export type UserUncheckedCreateWithoutHrEmployeeMediaFilesInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutHrEmployeeMediaFilesInput = {
@@ -3730,6 +4011,7 @@ export type UserUpdateWithoutHrEmployeeMediaFilesInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutHrEmployeeMediaFilesInput = {
@@ -3779,6 +4061,7 @@ export type UserUncheckedUpdateWithoutHrEmployeeMediaFilesInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutHrEmployeeMediaSharesCreatedInput = {
@@ -3813,6 +4096,7 @@ export type UserCreateWithoutHrEmployeeMediaSharesCreatedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutHrEmployeeMediaSharesCreatedInput = {
@@ -3847,6 +4131,7 @@ export type UserUncheckedCreateWithoutHrEmployeeMediaSharesCreatedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutHrEmployeeMediaSharesCreatedInput = {
@@ -3924,6 +4209,7 @@ export type UserUpdateWithoutHrEmployeeMediaSharesCreatedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutHrEmployeeMediaSharesCreatedInput = {
@@ -3973,6 +4259,7 @@ export type UserUncheckedUpdateWithoutHrEmployeeMediaSharesCreatedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutTenantMediaFilesInput = {
@@ -4007,6 +4294,7 @@ export type UserCreateWithoutTenantMediaFilesInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutTenantMediaFilesInput = {
@@ -4041,6 +4329,7 @@ export type UserUncheckedCreateWithoutTenantMediaFilesInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutTenantMediaFilesInput = {
@@ -4118,6 +4407,7 @@ export type UserUpdateWithoutTenantMediaFilesInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutTenantMediaFilesInput = {
@@ -4167,6 +4457,7 @@ export type UserUncheckedUpdateWithoutTenantMediaFilesInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutTenantMediaSharesCreatedInput = {
@@ -4201,6 +4492,7 @@ export type UserCreateWithoutTenantMediaSharesCreatedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutTenantMediaSharesCreatedInput = {
@@ -4235,6 +4527,7 @@ export type UserUncheckedCreateWithoutTenantMediaSharesCreatedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutTenantMediaSharesCreatedInput = {
@@ -4312,6 +4605,7 @@ export type UserUpdateWithoutTenantMediaSharesCreatedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutTenantMediaSharesCreatedInput = {
@@ -4361,6 +4655,7 @@ export type UserUncheckedUpdateWithoutTenantMediaSharesCreatedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutHrLeaveApplicationsApprovedInput = {
@@ -4395,6 +4690,7 @@ export type UserCreateWithoutHrLeaveApplicationsApprovedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutHrLeaveApplicationsApprovedInput = {
@@ -4429,6 +4725,7 @@ export type UserUncheckedCreateWithoutHrLeaveApplicationsApprovedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutHrLeaveApplicationsApprovedInput = {
@@ -4506,6 +4803,7 @@ export type UserUpdateWithoutHrLeaveApplicationsApprovedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutHrLeaveApplicationsApprovedInput = {
@@ -4555,6 +4853,7 @@ export type UserUncheckedUpdateWithoutHrLeaveApplicationsApprovedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutPayrollRunsCreatedInput = {
@@ -4589,6 +4888,7 @@ export type UserCreateWithoutPayrollRunsCreatedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutPayrollRunsCreatedInput = {
@@ -4623,6 +4923,7 @@ export type UserUncheckedCreateWithoutPayrollRunsCreatedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutPayrollRunsCreatedInput = {
@@ -4665,6 +4966,7 @@ export type UserCreateWithoutPayrollRunsApprovedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutPayrollRunsApprovedInput = {
@@ -4699,6 +5001,7 @@ export type UserUncheckedCreateWithoutPayrollRunsApprovedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutActorInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutPayrollRunsApprovedInput = {
@@ -4776,6 +5079,7 @@ export type UserUpdateWithoutPayrollRunsCreatedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutPayrollRunsCreatedInput = {
@@ -4825,6 +5129,7 @@ export type UserUncheckedUpdateWithoutPayrollRunsCreatedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUpsertWithoutPayrollRunsApprovedInput = {
@@ -4894,6 +5199,7 @@ export type UserUpdateWithoutPayrollRunsApprovedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutPayrollRunsApprovedInput = {
@@ -4943,6 +5249,7 @@ export type UserUncheckedUpdateWithoutPayrollRunsApprovedInput = {
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutActorNestedInput;
   adminAuditTrailLogs?: Prisma.AdminAuditTrailLogUncheckedUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 export type UserCreateWithoutAdminAuditTrailLogsInput = {
@@ -4977,6 +5284,7 @@ export type UserCreateWithoutAdminAuditTrailLogsInput = {
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutActorInput;
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountCreateNestedManyWithoutUserInput;
 };
 
 export type UserUncheckedCreateWithoutAdminAuditTrailLogsInput = {
@@ -5011,6 +5319,7 @@ export type UserUncheckedCreateWithoutAdminAuditTrailLogsInput = {
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutActorInput;
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutActorInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutRenewedByUserInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedCreateNestedManyWithoutUserInput;
 };
 
 export type UserCreateOrConnectWithoutAdminAuditTrailLogsInput = {
@@ -5088,6 +5397,7 @@ export type UserUpdateWithoutAdminAuditTrailLogsInput = {
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutActorNestedInput;
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUpdateManyWithoutUserNestedInput;
 };
 
 export type UserUncheckedUpdateWithoutAdminAuditTrailLogsInput = {
@@ -5137,6 +5447,7 @@ export type UserUncheckedUpdateWithoutAdminAuditTrailLogsInput = {
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutActorNestedInput;
   propertyOwnershipEventsActed?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutActorNestedInput;
   addonSubscriptionPeriodsRenewed?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutRenewedByUserNestedInput;
+  oauthAccounts?: Prisma.UserOAuthAccountUncheckedUpdateManyWithoutUserNestedInput;
 };
 
 /**
@@ -5164,6 +5475,7 @@ export type UserCountOutputType = {
   propertyOwnershipEventsActed: number;
   adminAuditTrailLogs: number;
   addonSubscriptionPeriodsRenewed: number;
+  oauthAccounts: number;
 };
 
 export type UserCountOutputTypeSelect<
@@ -5218,6 +5530,7 @@ export type UserCountOutputTypeSelect<
   addonSubscriptionPeriodsRenewed?:
     | boolean
     | UserCountOutputTypeCountAddonSubscriptionPeriodsRenewedArgs;
+  oauthAccounts?: boolean | UserCountOutputTypeCountOauthAccountsArgs;
 };
 
 /**
@@ -5433,6 +5746,16 @@ export type UserCountOutputTypeCountAddonSubscriptionPeriodsRenewedArgs<
   where?: Prisma.AddonSubscriptionPeriodWhereInput;
 };
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOauthAccountsArgs<
+  ExtArgs extends
+    runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.UserOAuthAccountWhereInput;
+};
+
 export type UserSelect<
   ExtArgs extends
     runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
@@ -5498,6 +5821,7 @@ export type UserSelect<
     addonSubscriptionPeriodsRenewed?:
       | boolean
       | Prisma.User$addonSubscriptionPeriodsRenewedArgs<ExtArgs>;
+    oauthAccounts?: boolean | Prisma.User$oauthAccountsArgs<ExtArgs>;
     _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>;
   },
   ExtArgs['result']['user']
@@ -5622,6 +5946,7 @@ export type UserInclude<
   addonSubscriptionPeriodsRenewed?:
     | boolean
     | Prisma.User$addonSubscriptionPeriodsRenewedArgs<ExtArgs>;
+  oauthAccounts?: boolean | Prisma.User$oauthAccountsArgs<ExtArgs>;
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type UserIncludeCreateManyAndReturn<
@@ -5659,6 +5984,7 @@ export type $UserPayload<
     propertyOwnershipEventsActed: Prisma.$PropertyOwnershipEventPayload<ExtArgs>[];
     adminAuditTrailLogs: Prisma.$AdminAuditTrailLogPayload<ExtArgs>[];
     addonSubscriptionPeriodsRenewed: Prisma.$AddonSubscriptionPeriodPayload<ExtArgs>[];
+    oauthAccounts: Prisma.$UserOAuthAccountPayload<ExtArgs>[];
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
@@ -6489,6 +6815,17 @@ export interface Prisma__UserClient<
   ): Prisma.PrismaPromise<
     | runtime.Types.Result.GetResult<
         Prisma.$AddonSubscriptionPeriodPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  oauthAccounts<T extends Prisma.User$oauthAccountsArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.User$oauthAccountsArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$UserOAuthAccountPayload<ExtArgs>,
         T,
         'findMany',
         GlobalOmitOptions
@@ -7612,6 +7949,37 @@ export type User$addonSubscriptionPeriodsRenewedArgs<
   distinct?:
     | Prisma.AddonSubscriptionPeriodScalarFieldEnum
     | Prisma.AddonSubscriptionPeriodScalarFieldEnum[];
+};
+
+/**
+ * User.oauthAccounts
+ */
+export type User$oauthAccountsArgs<
+  ExtArgs extends
+    runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the UserOAuthAccount
+   */
+  select?: Prisma.UserOAuthAccountSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the UserOAuthAccount
+   */
+  omit?: Prisma.UserOAuthAccountOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserOAuthAccountInclude<ExtArgs> | null;
+  where?: Prisma.UserOAuthAccountWhereInput;
+  orderBy?:
+    | Prisma.UserOAuthAccountOrderByWithRelationInput
+    | Prisma.UserOAuthAccountOrderByWithRelationInput[];
+  cursor?: Prisma.UserOAuthAccountWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.UserOAuthAccountScalarFieldEnum
+    | Prisma.UserOAuthAccountScalarFieldEnum[];
 };
 
 /**

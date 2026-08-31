@@ -32,7 +32,7 @@ export function BusinessFitSection() {
           ].map((item) => (
             <div
               key={item}
-              className="rounded-2xl border border-slate-200/80 bg-white/70 px-4 py-3 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-200"
+              className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
             >
               {item}
             </div>
@@ -83,7 +83,7 @@ export function WorkflowShowcase() {
             </MarketingCtaLink>
           </div>
 
-          <div className="rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/60">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div className="flex flex-wrap items-center gap-2">
               {steps.map((step, index) => (
                 <div key={step} className="flex items-center gap-2">
@@ -112,36 +112,32 @@ export function AIShowcase() {
   return (
     <section className="py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-[2rem] border border-slate-200/80 bg-gradient-to-br from-slate-900 via-slate-900 to-brand-950 p-8 text-white shadow-2xl dark:border-slate-800 sm:p-10">
+        <div className="rounded-2xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-slate-900 sm:p-10">
           <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
             <div>
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-slate-200 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:border-slate-700 dark:text-slate-300">
                 <Bot className="h-3.5 w-3.5" />
                 AI Assistant
               </div>
-              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                Your Business, With an AI Assistant.
+              <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+                Your business, with an AI assistant.
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+              <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
                 Ask questions about your workspace, discover insights, get help
                 navigating modules, and surface trends without leaving your
                 flow. Sensitive actions respect your permissions and
                 confirmation settings.
               </p>
-              <MarketingCtaLink
-                href="/register"
-                variant="inverse"
-                className="mt-6"
-              >
+              <MarketingCtaLink href="/register" className="mt-6">
                 Explore AI capabilities
                 <ArrowRight className="h-4 w-4" />
               </MarketingCtaLink>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur">
-              <p className="text-xs uppercase tracking-wider text-slate-400">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800/50">
+              <p className="text-xs uppercase tracking-wider text-slate-500">
                 Example prompts
               </p>
-              <div className="mt-3 space-y-2 text-sm text-slate-200">
+              <div className="mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-200">
                 <p>&quot;Which leases are due for renewal this month?&quot;</p>
                 <p>
                   &quot;Summarize open workflow approvals for finance.&quot;
@@ -161,7 +157,7 @@ export function AnalyticsShowcase() {
     <section className="py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-2">
-          <div className="rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/60">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div className="mb-4 flex items-center justify-between">
               <p className="text-sm font-semibold text-slate-900 dark:text-white">
                 Operations dashboard
@@ -220,7 +216,7 @@ export function IntegrationsSection() {
           {items.map((item) => (
             <div
               key={item}
-              className="rounded-2xl border border-slate-200/80 bg-white/70 px-4 py-3 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-200"
+              className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
             >
               {item}
             </div>
@@ -236,7 +232,7 @@ export function SecuritySection() {
     <section className="py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-3">
-          <div className="rounded-3xl border border-slate-200/80 bg-white/80 p-6 dark:border-slate-800 dark:bg-slate-900/60 lg:col-span-1">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 lg:col-span-1">
             <ShieldCheck className="h-6 w-6 text-brand-600" />
             <h2 className="mt-4 text-2xl font-bold text-slate-900 dark:text-white">
               Your Business Data. Your Control.
@@ -271,7 +267,7 @@ export function SecuritySection() {
             ].map((item) => (
               <div
                 key={item.title}
-                className="rounded-2xl border border-slate-200/80 bg-white/70 p-5 dark:border-slate-800 dark:bg-slate-900/50"
+                className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
               >
                 <item.icon className="h-5 w-5 text-brand-600" />
                 <h3 className="mt-3 font-semibold text-slate-900 dark:text-white">

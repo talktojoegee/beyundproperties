@@ -12,7 +12,12 @@ import {
   waitForAuthHydration,
 } from '@saas/stores';
 import { ApiErrorResponse, ApiSuccessResponse, AuthSession } from '@saas/types';
-import { ForgotPasswordInput, LoginInput, RegisterInput, ResetPasswordInput } from '@saas/validation';
+import {
+  ForgotPasswordInput,
+  LoginInput,
+  RegisterInput,
+  ResetPasswordInput,
+} from '@saas/validation';
 import {
   clearSessionTimers,
   scheduleAccessRefresh,
@@ -29,6 +34,7 @@ const PUBLIC_AUTH_PATHS = [
   '/forgot-password',
   '/reset-password',
   '/verify-email',
+  '/oauth/callback',
 ];
 
 export function handleSessionExpired(): void {

@@ -151,6 +151,17 @@ model Tenant {
   smsSenderIds             SmsSenderId[]
   bulkSmsMessages          BulkSmsMessage[]
   bulkSmsSchedules         BulkSmsSchedule[]
+  creatorSettings          CreatorSettings?
+  creatorBrandKits         CreatorBrandKit[]
+  creatorSocialAccounts    CreatorSocialAccount[]
+  creatorSocialAccountGroups CreatorSocialAccountGroup[]
+  creatorPosts             CreatorPost[]
+  creatorPublishJobs       CreatorPublishJob[]
+  creatorAuditLogs         CreatorAuditLog[]
+  creatorScheduleSlots     CreatorScheduleSlot[]
+  creatorEngagementItems   CreatorEngagementItem[]
+  creatorCampaigns         CreatorCampaign[]
+  creatorAutomations       CreatorAutomation[]
 
   @@index([industryId], map: "idx_tenants_industry_id")
   @@map("tenants")
@@ -190,8 +201,31 @@ model User {
   propertyOwnershipEventsActed       PropertyOwnershipEvent[]    @relation("PropertyOwnershipEventActor")
   adminAuditTrailLogs                AdminAuditTrailLog[]        @relation("AdminAuditTrailActor")
   addonSubscriptionPeriodsRenewed    AddonSubscriptionPeriod[]   @relation("AddonPeriodRenewedByUser")
+  oauthAccounts                      UserOAuthAccount[]
 
   @@map("users")
+}
+
+enum OAuthProvider {
+  google
+  facebook
+}
+
+model UserOAuthAccount {
+  id             String        @id @default(uuid()) @db.Uuid
+  userId         String        @map("user_id") @db.Uuid
+  provider       OAuthProvider
+  providerUserId String        @map("provider_user_id") @db.VarChar(255)
+  email          String?       @db.VarChar(255)
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerUserId])
+  @@unique([userId, provider])
+  @@index([userId], map: "idx_user_oauth_accounts_user_id")
+  @@map("user_oauth_accounts")
 }
 
 enum AdminUserStatus {
@@ -2476,15 +2510,31 @@ model PayrollSalaryStructureComponent {
   @@map("payroll_salary_structure_components")
 }
 
+enum HrLeaveGenderApplicability {
+  both
+  male
+  female
+}
+
+enum HrLeaveAccrualFrequency {
+  weekly
+  monthly
+  annual
+}
+
 model HrLeaveType {
-  id          String   @id @default(uuid()) @db.Uuid
-  tenantId    String   @map("tenant_id") @db.Uuid
-  name        String   @db.VarChar(100)
-  defaultDays Decimal  @default(0) @map("default_days") @db.Decimal(5, 1)
-  isPaid      Boolean  @default(true) @map("is_paid")
-  isActive    Boolean  @default(true) @map("is_active")
-  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id                   String                   @id @default(uuid()) @db.Uuid
+  tenantId             String                   @map("tenant_id") @db.Uuid
+  name                 String                   @db.VarChar(100)
+  defaultDays          Decimal                  @default(0) @map("default_days") @db.Decimal(5, 1)
+  isPaid               Boolean                  @default(true) @map("is_paid")
+  isActive             Boolean                  @default(true) @map("is_active")
+  isAccruable          Boolean                  @default(false) @map("is_accruable")
+  genderApplicability  HrLeaveGenderApplicability @default(both) @map("gender_applicability")
+  accrualFrequency     HrLeaveAccrualFrequency? @map("accrual_frequency")
+  accrualDays          Decimal?                 @map("accrual_days") @db.Decimal(5, 2)
+  createdAt            DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime                 @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
@@ -4561,4 +4611,458 @@ model LogisticsContact {
   @@index([tenantId, phone], map: "idx_logistics_contacts_phone")
   @@index([tenantId, role], map: "idx_logistics_contacts_role")
   @@map("logistics_contacts")
+}
+
+enum CreatorSocialPlatform {
+  facebook
+  instagram
+  linkedin
+  x
+  tiktok
+  youtube
+  threads
+  pinterest
+  bluesky
+}
+
+enum CreatorSocialAccountStatus {
+  pending
+  connected
+  expired
+  disconnected
+  error
+}
+
+enum CreatorPostStatus {
+  draft
+  pending_review
+  approved
+  scheduled
+  publishing
+  published
+  failed
+  cancelled
+}
+
+enum CreatorPublishJobStatus {
+  pending
+  validating
+  queued
+  processing
+  completed
+  failed
+  retrying
+  dead_letter
+}
+
+enum CreatorAuditAction {
+  account_connected
+  account_disconnected
+  account_refreshed
+  post_created
+  post_updated
+  post_scheduled
+  post_published
+  post_failed
+  settings_updated
+  brand_kit_updated
+  oauth_started
+  oauth_completed
+  oauth_failed
+  agent_confirmation_required
+  agent_tool_executed
+  engagement_synced
+  engagement_replied
+  engagement_read
+  post_submitted_for_review
+  post_approved
+  post_rejected
+  campaign_created
+  campaign_updated
+  automation_created
+  automation_updated
+}
+
+model CreatorSettings {
+  id                    String    @id @default(uuid()) @db.Uuid
+  tenantId              String    @unique @map("tenant_id") @db.Uuid
+  timezone              String    @default("Africa/Lagos") @db.VarChar(64)
+  onboardingStep        Int       @default(0) @map("onboarding_step")
+  onboardingCompletedAt DateTime? @map("onboarding_completed_at") @db.Timestamptz(6)
+  featureFlags          Json      @default("{}") @map("feature_flags")
+  aiPermissionLevel     String    @default("draft") @map("ai_permission_level") @db.VarChar(32)
+  defaultBrandKitId     String?   @map("default_brand_kit_id") @db.Uuid
+  createdAt             DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@map("creator_settings")
+}
+
+model CreatorBrandKit {
+  id           String   @id @default(uuid()) @db.Uuid
+  tenantId     String   @map("tenant_id") @db.Uuid
+  name         String   @default("Default") @db.VarChar(120)
+  isDefault    Boolean  @default(false) @map("is_default")
+  voice        Json     @default("{}")
+  colors       Json     @default("[]")
+  fonts        Json     @default("{}")
+  logos        Json     @default("{}")
+  contentRules Json     @default("{}") @map("content_rules")
+  templates    Json     @default("[]")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant         Tenant                 @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  socialAccounts CreatorSocialAccount[]
+
+  @@index([tenantId, isDefault], map: "idx_creator_brand_kits_tenant_default")
+  @@map("creator_brand_kits")
+}
+
+model CreatorSocialAccount {
+  id                      String                     @id @default(uuid()) @db.Uuid
+  tenantId                String                     @map("tenant_id") @db.Uuid
+  platform                CreatorSocialPlatform
+  externalAccountId       String                     @map("external_account_id") @db.VarChar(255)
+  username                String?                    @db.VarChar(255)
+  displayName             String?                    @map("display_name") @db.VarChar(255)
+  profileImageUrl         String?                    @map("profile_image_url") @db.VarChar(500)
+  status                  CreatorSocialAccountStatus @default(pending)
+  healthScore             Int?                       @map("health_score")
+  healthMessage           String?                    @map("health_message") @db.VarChar(500)
+  accessTokenEnc          String?                    @map("access_token_enc") @db.Text
+  refreshTokenEnc         String?                    @map("refresh_token_enc") @db.Text
+  tokenExpiresAt          DateTime?                  @map("token_expires_at") @db.Timestamptz(6)
+  scopes                  Json                       @default("[]")
+  metadata                Json                       @default("{}")
+  brandKitId              String?                    @map("brand_kit_id") @db.Uuid
+  connectedByMembershipId String?                    @map("connected_by_membership_id") @db.Uuid
+  connectedAt             DateTime?                  @map("connected_at") @db.Timestamptz(6)
+  lastSyncedAt            DateTime?                  @map("last_synced_at") @db.Timestamptz(6)
+  disconnectedAt          DateTime?                  @map("disconnected_at") @db.Timestamptz(6)
+  createdAt               DateTime                   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime                   @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt               DateTime?                  @map("deleted_at") @db.Timestamptz(6)
+
+  tenant       Tenant                            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  brandKit     CreatorBrandKit?                  @relation(fields: [brandKitId], references: [id], onDelete: SetNull)
+  groupMembers CreatorSocialAccountGroupMember[]
+  postTargets  CreatorPostTarget[]
+  publishJobs  CreatorPublishJob[]
+  scheduleSlots CreatorScheduleSlot[]
+  engagementItems CreatorEngagementItem[]
+
+  @@unique([tenantId, platform, externalAccountId], map: "uq_creator_social_account")
+  @@index([tenantId, platform, status], map: "idx_creator_social_accounts_tenant_platform")
+  @@map("creator_social_accounts")
+}
+
+model CreatorSocialAccountGroup {
+  id          String   @id @default(uuid()) @db.Uuid
+  tenantId    String   @map("tenant_id") @db.Uuid
+  name        String   @db.VarChar(120)
+  description String?  @db.VarChar(500)
+  color       String?  @db.VarChar(32)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant  Tenant                            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  members CreatorSocialAccountGroupMember[]
+
+  @@unique([tenantId, name], map: "uq_creator_social_account_group_name")
+  @@map("creator_social_account_groups")
+}
+
+model CreatorSocialAccountGroupMember {
+  id        String   @id @default(uuid()) @db.Uuid
+  groupId   String   @map("group_id") @db.Uuid
+  accountId String   @map("account_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  group   CreatorSocialAccountGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  account CreatorSocialAccount      @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, accountId], map: "uq_creator_social_account_group_member")
+  @@map("creator_social_account_group_members")
+}
+
+model CreatorPost {
+  id                    String            @id @default(uuid()) @db.Uuid
+  tenantId              String            @map("tenant_id") @db.Uuid
+  campaignId            String?           @map("campaign_id") @db.Uuid
+  title                 String?           @db.VarChar(255)
+  status                CreatorPostStatus @default(draft)
+  contentType           String            @default("post") @map("content_type") @db.VarChar(32)
+  scheduledAt           DateTime?         @map("scheduled_at") @db.Timestamptz(6)
+  publishedAt           DateTime?         @map("published_at") @db.Timestamptz(6)
+  createdByMembershipId String?           @map("created_by_membership_id") @db.Uuid
+  idempotencyKey        String?           @map("idempotency_key") @db.VarChar(64)
+  metadata              Json              @default("{}")
+  createdAt             DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt             DateTime?         @map("deleted_at") @db.Timestamptz(6)
+
+  tenant      Tenant              @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  campaign    CreatorCampaign?    @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  variants    CreatorPostVariant[]
+  targets     CreatorPostTarget[]
+  publishJobs CreatorPublishJob[]
+  engagementItems CreatorEngagementItem[]
+
+  @@index([tenantId, status, scheduledAt], map: "idx_creator_posts_tenant_status_scheduled")
+  @@index([tenantId, campaignId], map: "idx_creator_posts_tenant_campaign")
+  @@map("creator_posts")
+}
+
+model CreatorPostVariant {
+  id               String                @id @default(uuid()) @db.Uuid
+  postId           String                @map("post_id") @db.Uuid
+  platform         CreatorSocialPlatform
+  caption          String?               @db.Text
+  hook             String?               @db.Text
+  hashtags         Json                  @default("[]")
+  platformSettings Json                  @default("{}") @map("platform_settings")
+  contentScore     Int?                  @map("content_score")
+  version          Int                   @default(1)
+  createdAt        DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  post  CreatorPost        @relation(fields: [postId], references: [id], onDelete: Cascade)
+  media CreatorPostMedia[]
+
+  @@unique([postId, platform, version], map: "uq_creator_post_variant")
+  @@map("creator_post_variants")
+}
+
+model CreatorPostMedia {
+  id           String   @id @default(uuid()) @db.Uuid
+  variantId    String   @map("variant_id") @db.Uuid
+  mediaAssetId String?  @map("media_asset_id") @db.Uuid
+  url          String?  @db.VarChar(500)
+  mimeType     String?  @map("mime_type") @db.VarChar(120)
+  sortOrder    Int      @default(0) @map("sort_order")
+  metadata     Json     @default("{}")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  variant CreatorPostVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+
+  @@index([variantId, sortOrder], map: "idx_creator_post_media_variant_sort")
+  @@map("creator_post_media")
+}
+
+model CreatorPostTarget {
+  id             String                @id @default(uuid()) @db.Uuid
+  postId         String                @map("post_id") @db.Uuid
+  accountId      String                @map("account_id") @db.Uuid
+  platform       CreatorSocialPlatform
+  status         CreatorPostStatus     @default(draft)
+  externalPostId String?               @map("external_post_id") @db.VarChar(255)
+  errorMessage   String?               @map("error_message") @db.Text
+  publishedAt    DateTime?             @map("published_at") @db.Timestamptz(6)
+  createdAt      DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  post        CreatorPost         @relation(fields: [postId], references: [id], onDelete: Cascade)
+  account     CreatorSocialAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  publishJobs CreatorPublishJob[]
+
+  @@unique([postId, accountId], map: "uq_creator_post_target")
+  @@index([accountId, status], map: "idx_creator_post_targets_account_status")
+  @@map("creator_post_targets")
+}
+
+model CreatorPublishJob {
+  id             String                  @id @default(uuid()) @db.Uuid
+  tenantId       String                  @map("tenant_id") @db.Uuid
+  postId         String                  @map("post_id") @db.Uuid
+  targetId       String?                 @map("target_id") @db.Uuid
+  accountId      String                  @map("account_id") @db.Uuid
+  status         CreatorPublishJobStatus @default(pending)
+  attemptCount   Int                     @default(0) @map("attempt_count")
+  maxAttempts    Int                     @default(5) @map("max_attempts")
+  idempotencyKey String                  @map("idempotency_key") @db.VarChar(64)
+  scheduledFor   DateTime?               @map("scheduled_for") @db.Timestamptz(6)
+  startedAt      DateTime?               @map("started_at") @db.Timestamptz(6)
+  completedAt    DateTime?               @map("completed_at") @db.Timestamptz(6)
+  lastError      String?                 @map("last_error") @db.Text
+  metadata       Json                    @default("{}")
+  createdAt      DateTime                @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime                @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant  Tenant               @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  post    CreatorPost          @relation(fields: [postId], references: [id], onDelete: Cascade)
+  target  CreatorPostTarget?   @relation(fields: [targetId], references: [id], onDelete: SetNull)
+  account CreatorSocialAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@unique([idempotencyKey], map: "uq_creator_publish_job_idempotency")
+  @@index([tenantId, status, scheduledFor], map: "idx_creator_publish_jobs_tenant_status")
+  @@map("creator_publish_jobs")
+}
+
+model CreatorOAuthState {
+  id           String                @id @default(uuid()) @db.Uuid
+  tenantId     String                @map("tenant_id") @db.Uuid
+  membershipId String                @map("membership_id") @db.Uuid
+  platform     CreatorSocialPlatform
+  stateNonce   String                @unique @map("state_nonce") @db.VarChar(64)
+  redirectUri  String?               @map("redirect_uri") @db.VarChar(500)
+  expiresAt    DateTime              @map("expires_at") @db.Timestamptz(6)
+  metadata     Json                  @default("{}")
+  createdAt    DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([expiresAt], map: "idx_creator_oauth_states_expires")
+  @@map("creator_oauth_states")
+}
+
+model CreatorAuditLog {
+  id           String             @id @default(uuid()) @db.Uuid
+  tenantId     String             @map("tenant_id") @db.Uuid
+  membershipId String?            @map("membership_id") @db.Uuid
+  action       CreatorAuditAction
+  resourceType String             @map("resource_type") @db.VarChar(64)
+  resourceId   String?            @map("resource_id") @db.VarChar(64)
+  details      Json               @default("{}")
+  ipAddress    String?            @map("ip_address") @db.VarChar(45)
+  userAgent    String?            @map("user_agent") @db.VarChar(500)
+  createdAt    DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, createdAt(sort: Desc)], map: "idx_creator_audit_logs_tenant_created")
+  @@map("creator_audit_logs")
+}
+
+model CreatorScheduleSlot {
+  id        String                 @id @default(uuid()) @db.Uuid
+  tenantId  String                 @map("tenant_id") @db.Uuid
+  platform  CreatorSocialPlatform?
+  accountId String?                @map("account_id") @db.Uuid
+  label     String?                @db.VarChar(120)
+  dayOfWeek Int                    @map("day_of_week")
+  timeLocal String                 @map("time_local") @db.VarChar(5)
+  timezone  String                 @default("Africa/Lagos") @db.VarChar(64)
+  isActive  Boolean                @default(true) @map("is_active")
+  sortOrder Int                    @default(100) @map("sort_order")
+  createdAt DateTime               @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime               @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant  Tenant                @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  account CreatorSocialAccount? @relation(fields: [accountId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, isActive, dayOfWeek], map: "idx_creator_schedule_slots_tenant_day")
+  @@map("creator_schedule_slots")
+}
+
+enum CreatorEngagementType {
+  comment
+  mention
+  dm
+  reply
+}
+
+enum CreatorEngagementStatus {
+  unread
+  read
+  replied
+  archived
+  hidden
+}
+
+model CreatorEngagementItem {
+  id                    String                  @id @default(uuid()) @db.Uuid
+  tenantId              String                  @map("tenant_id") @db.Uuid
+  accountId             String                  @map("account_id") @db.Uuid
+  platform              CreatorSocialPlatform
+  postId                String?                 @map("post_id") @db.Uuid
+  type                  CreatorEngagementType
+  status                CreatorEngagementStatus @default(unread)
+  externalId            String                  @map("external_id") @db.VarChar(255)
+  externalPostId        String?                 @map("external_post_id") @db.VarChar(255)
+  parentExternalId      String?                 @map("parent_external_id") @db.VarChar(255)
+  authorName            String?                 @map("author_name") @db.VarChar(255)
+  authorUsername        String?                 @map("author_username") @db.VarChar(255)
+  authorExternalId      String?                 @map("author_external_id") @db.VarChar(255)
+  authorAvatarUrl       String?                 @map("author_avatar_url") @db.VarChar(500)
+  message               String                  @db.Text
+  replyMessage          String?                 @map("reply_message") @db.Text
+  repliedAt             DateTime?               @map("replied_at") @db.Timestamptz(6)
+  repliedByMembershipId String?                 @map("replied_by_membership_id") @db.Uuid
+  readAt                DateTime?               @map("read_at") @db.Timestamptz(6)
+  externalCreatedAt     DateTime                @map("external_created_at") @db.Timestamptz(6)
+  syncedAt              DateTime                @default(now()) @map("synced_at") @db.Timestamptz(6)
+  metadata              Json                    @default("{}")
+  createdAt             DateTime                @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime                @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant  Tenant               @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  account CreatorSocialAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  post    CreatorPost?         @relation(fields: [postId], references: [id], onDelete: SetNull)
+
+  @@unique([tenantId, accountId, externalId], map: "uq_creator_engagement_external")
+  @@index([tenantId, status, externalCreatedAt(sort: Desc)], map: "idx_creator_engagement_tenant_status")
+  @@index([tenantId, platform, type], map: "idx_creator_engagement_tenant_platform")
+  @@map("creator_engagement_items")
+}
+
+enum CreatorCampaignStatus {
+  draft
+  active
+  paused
+  completed
+  archived
+}
+
+model CreatorCampaign {
+  id          String                @id @default(uuid()) @db.Uuid
+  tenantId    String                @map("tenant_id") @db.Uuid
+  name        String                @db.VarChar(120)
+  description String?               @db.VarChar(500)
+  objective   String?               @db.VarChar(120)
+  status      CreatorCampaignStatus @default(draft)
+  startsAt    DateTime?             @map("starts_at") @db.Timestamptz(6)
+  endsAt      DateTime?             @map("ends_at") @db.Timestamptz(6)
+  color       String?               @db.VarChar(32)
+  metadata    Json                  @default("{}")
+  createdAt   DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  posts  CreatorPost[]
+
+  @@unique([tenantId, name], map: "uq_creator_campaign_name")
+  @@index([tenantId, status], map: "idx_creator_campaigns_tenant_status")
+  @@map("creator_campaigns")
+}
+
+enum CreatorAutomationTrigger {
+  engagement_keyword
+  engagement_comment
+  post_published
+}
+
+enum CreatorAutomationAction {
+  send_dm
+  reply_comment
+  notify_team
+}
+
+model CreatorAutomation {
+  id           String                   @id @default(uuid()) @db.Uuid
+  tenantId     String                   @map("tenant_id") @db.Uuid
+  name         String                   @db.VarChar(120)
+  description  String?                  @db.VarChar(500)
+  triggerType  CreatorAutomationTrigger @map("trigger_type")
+  actionType   CreatorAutomationAction  @map("action_type")
+  conditions   Json                     @default("{}")
+  actionConfig Json                     @default("{}") @map("action_config")
+  isActive     Boolean                  @default(true) @map("is_active")
+  createdAt    DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime                 @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, isActive], map: "idx_creator_automations_tenant_active")
+  @@map("creator_automations")
 }

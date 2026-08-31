@@ -627,6 +627,45 @@ export class AuthService {
     return this.tokenRepository.listSessions(userId, currentSessionId);
   }
 
+  async issueOAuthSession(
+    userId: string,
+    context: AuthContext,
+  ): Promise<AuthResult> {
+    const user = await this.authRepository.findUserById(userId);
+    if (!user) {
+      throw new UnauthorizedException('Account is not available.');
+    }
+
+    const membership = await this.authRepository.resolveMembership(userId);
+    if (!membership) {
+      throw new UnauthorizedException('No active tenant membership found.');
+    }
+
+    await this.roleService.syncMembershipAccess(
+      membership.membershipId,
+      membership.tenant.id,
+    );
+
+    await this.authRepository.updateLastLogin(userId);
+
+    this.recordAuthAttempt({
+      email: user.email,
+      success: true,
+      reason: 'oauth_login',
+      userId: user.id,
+      tenantId: membership.tenant.id,
+      context,
+    });
+
+    return this.issueTokens(
+      user,
+      membership.tenant,
+      true,
+      context,
+      membership.membershipId,
+    );
+  }
+
   private async issueTokens(
     user: AuthUser,
     tenant: { id: string; slug: string; name: string } | undefined,

@@ -28,5 +28,7 @@ export * from './lib/platform-admins.schemas';
 export * from './lib/platform-reports.schemas';
 export * from './lib/email.schemas';
 export * from './lib/tenancy.schemas';
+export * from './lib/audit.schemas';
 export * from './lib/bulk-sms.schemas';
 export * from './lib/logistics.schemas';
+export * from './lib/content-creator.schemas';

@@ -153,6 +153,15 @@ export class LeaveController {
     return this.leave.listBalances(tenant.tenantId!);
   }
 
+  @Get('my-balances')
+  @RequirePermissions(LEAVE_PERMISSIONS.READ)
+  myBalances(
+    @CurrentTenant() tenant: TenantContextData,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.leave.listMyBalances(tenant.tenantId!, user.userId);
+  }
+
   @Get('calendar')
   @RequirePermissions(LEAVE_PERMISSIONS.READ)
   calendar(

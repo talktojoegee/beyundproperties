@@ -213,10 +213,11 @@ export type UpdateHrAttendanceSettingsInput = z.infer<
 
 export const hrAttendanceEntryStatusEnum = z.enum(['open', 'closed']);
 
-export const listHrAttendanceEntriesSchema = paginationSchema.extend({
+export const hrAttendanceEntriesFilterSchema = z.object({
   status: hrAttendanceEntryStatusEnum.optional(),
   employeeId: z.string().uuid().optional(),
   departmentId: z.string().uuid().optional(),
+  search: z.string().trim().max(100).optional(),
   dateFrom: z
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/)
@@ -227,6 +228,20 @@ export const listHrAttendanceEntriesSchema = paginationSchema.extend({
     .optional(),
 });
 
+export const listHrAttendanceEntriesSchema = paginationSchema.extend(
+  hrAttendanceEntriesFilterSchema.shape,
+);
+
+export const exportHrAttendanceSchema = hrAttendanceEntriesFilterSchema.extend({
+  format: z.enum(['pdf', 'xlsx']),
+});
+
+export type HrAttendanceEntriesFilterInput = z.infer<
+  typeof hrAttendanceEntriesFilterSchema
+>;
+
 export type ListHrAttendanceEntriesInput = z.infer<
   typeof listHrAttendanceEntriesSchema
 >;
+
+export type ExportHrAttendanceInput = z.infer<typeof exportHrAttendanceSchema>;

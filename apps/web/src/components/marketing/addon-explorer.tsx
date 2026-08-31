@@ -2,7 +2,7 @@
 
 import { Badge, cn } from '@saas/ui';
 import { getAddonMarketing } from '@saas/constants';
-import { ArrowRight, Search, Sparkles } from 'lucide-react';
+import { ArrowRight, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import {
   filterLandingAddons,
@@ -33,7 +33,7 @@ function AddonCard({
         'flex h-full w-full flex-col rounded-2xl border p-5 text-left transition',
         selected
           ? 'border-brand-400 bg-brand-50/70 shadow-md ring-1 ring-brand-300/50 dark:border-brand-700 dark:bg-brand-950/30 dark:ring-brand-800'
-          : 'border-slate-200/80 bg-white/80 hover:border-slate-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-slate-700',
+          : 'border-slate-200 bg-white hover:border-slate-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700',
       )}
     >
       <div className="mb-4 flex items-start justify-between gap-3">
@@ -90,7 +90,7 @@ export function AddonExplorer() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search addons..."
               aria-label="Search addons"
-              className="h-11 w-full rounded-xl border border-slate-200 bg-white/80 pr-3 pl-10 text-sm outline-none ring-brand-500/30 focus:ring-2 dark:border-slate-700 dark:bg-slate-900/70"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-white pr-3 pl-10 text-sm outline-none ring-brand-500/30 focus:ring-2 dark:border-slate-700 dark:bg-slate-900"
             />
           </div>
           <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -108,7 +108,7 @@ export function AddonExplorer() {
                 'shrink-0 rounded-full px-4 py-2 text-sm font-medium transition',
                 category === item.id
                   ? 'bg-brand-600 text-white shadow-sm'
-                  : 'bg-white/80 text-slate-600 hover:bg-white dark:bg-slate-900/70 dark:text-slate-300 dark:hover:bg-slate-800',
+                  : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800',
               )}
             >
               {item.label}
@@ -133,51 +133,48 @@ export function AddonExplorer() {
             ) : null}
           </div>
 
-          <aside className="rounded-3xl border border-slate-200/80 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 p-6 text-white shadow-xl dark:border-slate-800">
+          <aside className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             {selected ? (
               <>
-                <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-200">
-                  <Sparkles className="h-3.5 w-3.5" />
+                <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">
                   Feature spotlight
-                </div>
-                <h3 className="text-2xl font-bold">{selected.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                </p>
+                <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
+                  {selected.name}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {getAddonMarketing(selected.slug).longDescription}
                 </p>
                 <ul className="mt-5 space-y-2">
                   {selected.features.map((feature) => (
                     <li
                       key={feature}
-                      className="flex items-start gap-2 text-sm text-slate-200"
+                      className="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-200"
                     >
-                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400" />
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600 dark:bg-brand-400" />
                       <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
                 <div className="mt-6 flex flex-col gap-2 sm:flex-row">
-                  <MarketingCtaLink href="/register" variant="inverse">
+                  <MarketingCtaLink href="/register">
                     Get Started
                     <ArrowRight className="h-4 w-4" />
                   </MarketingCtaLink>
-                  <MarketingCtaLink
-                    href="/register"
-                    variant="outline"
-                    className="border-white/20 bg-transparent text-white hover:bg-white/10"
-                  >
+                  <MarketingCtaLink href="/register" variant="outline">
                     Explore addon
                   </MarketingCtaLink>
                 </div>
               </>
             ) : (
-              <p className="text-sm text-slate-300">
+              <p className="text-sm text-slate-600 dark:text-slate-300">
                 Select an addon to see what it can do for your business.
               </p>
             )}
           </aside>
         </div>
 
-        <div className="mt-10 rounded-3xl border border-dashed border-slate-300/80 bg-white/50 p-6 text-center dark:border-slate-700 dark:bg-slate-900/30">
+        <div className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center dark:border-slate-700 dark:bg-slate-900/50">
           <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
             Build Your Own Business Stack
           </p>

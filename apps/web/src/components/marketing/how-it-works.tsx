@@ -34,12 +34,12 @@ export function HowItWorks() {
         <div className="relative mt-12 grid gap-6 lg:grid-cols-3">
           <div
             aria-hidden
-            className="absolute top-10 right-[16%] left-[16%] hidden h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent lg:block dark:via-slate-700"
+            className="absolute top-10 right-[16%] left-[16%] hidden h-px bg-slate-200 lg:block dark:bg-slate-700"
           />
           {STEPS.map((item) => (
             <article
               key={item.step}
-              className="relative rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/60"
+              className="relative rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
             >
               <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">
                 {item.step}

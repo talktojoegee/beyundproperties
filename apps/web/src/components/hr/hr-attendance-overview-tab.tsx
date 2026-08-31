@@ -1,13 +1,27 @@
 'use client';
 
 import {
+  downloadHrAttendanceExport,
   useHrAttendanceEntries,
   useHrAttendanceOverview,
   useHrDepartmentsAll,
   useHrEmployees,
 } from '@saas/hooks';
-import { ColorStatCard, Input, Label, SearchableSelect } from '@saas/ui';
-import { Clock, Timer, UserCheck, Users } from 'lucide-react';
+import {
+  Button,
+  ColorStatCard,
+  Input,
+  Label,
+  SearchableSelect,
+} from '@saas/ui';
+import {
+  Clock,
+  FileSpreadsheet,
+  FileText,
+  Timer,
+  UserCheck,
+  Users,
+} from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { HrAttendanceChartsSection } from './hr-attendance-charts';
 import {
@@ -31,22 +45,45 @@ export function HrAttendanceOverviewTab() {
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
+  const [exporting, setExporting] = useState<'pdf' | 'xlsx' | null>(null);
 
-  const { data: overview, isLoading: overviewLoading } =
-    useHrAttendanceOverview(true);
-  const { data: entriesPage, isLoading: entriesLoading } = useHrAttendanceEntries(
-    {
-      page,
-      limit,
+  const exportFilters = useMemo(
+    () => ({
       status: status || undefined,
       employeeId: employeeId || undefined,
       departmentId: departmentId || undefined,
       dateFrom: dateFrom || undefined,
       dateTo: dateTo || undefined,
       search: search || undefined,
-    },
-    true,
+    }),
+    [status, employeeId, departmentId, dateFrom, dateTo, search],
   );
+
+  async function handleExport(format: 'pdf' | 'xlsx') {
+    setExporting(format);
+    try {
+      await downloadHrAttendanceExport({ format, ...exportFilters });
+    } finally {
+      setExporting(null);
+    }
+  }
+
+  const { data: overview, isLoading: overviewLoading } =
+    useHrAttendanceOverview(true);
+  const { data: entriesPage, isLoading: entriesLoading } =
+    useHrAttendanceEntries(
+      {
+        page,
+        limit,
+        status: status || undefined,
+        employeeId: employeeId || undefined,
+        departmentId: departmentId || undefined,
+        dateFrom: dateFrom || undefined,
+        dateTo: dateTo || undefined,
+        search: search || undefined,
+      },
+      true,
+    );
   const { data: employees } = useHrEmployees(
     { page: 1, limit: 100, status: 'active' },
     true,
@@ -206,6 +243,32 @@ export function HrAttendanceOverviewTab() {
           setPage(1);
         }}
         isLoading={entriesLoading}
+        headerAction={
+          <div className="flex flex-wrap gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              loading={exporting === 'xlsx'}
+              disabled={Boolean(exporting)}
+              onClick={() => void handleExport('xlsx')}
+            >
+              <FileSpreadsheet className="h-4 w-4" />
+              Export Excel
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              loading={exporting === 'pdf'}
+              disabled={Boolean(exporting)}
+              onClick={() => void handleExport('pdf')}
+            >
+              <FileText className="h-4 w-4" />
+              Export PDF
+            </Button>
+          </div>
+        }
       />
     </div>
   );

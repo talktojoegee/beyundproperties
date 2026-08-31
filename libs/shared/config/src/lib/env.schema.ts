@@ -55,10 +55,30 @@ export const envSchema = z.object({
   PAYSTACK_PUBLIC_KEY: z.string().optional(),
   PAYSTACK_WEBHOOK_SECRET: z.string().optional(),
   BILLING_DEFAULT_PROVIDER: z.enum(['stripe', 'paystack']).default('stripe'),
-  AI_DEFAULT_PROVIDER: z.enum(['openai', 'anthropic', 'google']).default('openai'),
+  AI_DEFAULT_PROVIDER: z
+    .enum(['openai', 'anthropic', 'google'])
+    .default('openai'),
   OPENAI_API_KEY: optionalNonEmptyString,
   ANTHROPIC_API_KEY: optionalNonEmptyString,
   GOOGLE_AI_API_KEY: optionalNonEmptyString,
+  CREATOR_TOKEN_ENCRYPTION_KEY: optionalNonEmptyString,
+  CREATOR_FACEBOOK_APP_ID: optionalNonEmptyString,
+  CREATOR_FACEBOOK_APP_SECRET: optionalNonEmptyString,
+  CREATOR_INSTAGRAM_APP_ID: optionalNonEmptyString,
+  CREATOR_INSTAGRAM_APP_SECRET: optionalNonEmptyString,
+  CREATOR_LINKEDIN_CLIENT_ID: optionalNonEmptyString,
+  CREATOR_LINKEDIN_CLIENT_SECRET: optionalNonEmptyString,
+  CREATOR_X_CLIENT_ID: optionalNonEmptyString,
+  CREATOR_X_CLIENT_SECRET: optionalNonEmptyString,
+  CREATOR_TIKTOK_CLIENT_KEY: optionalNonEmptyString,
+  CREATOR_TIKTOK_CLIENT_SECRET: optionalNonEmptyString,
+  CREATOR_YOUTUBE_CLIENT_ID: optionalNonEmptyString,
+  CREATOR_YOUTUBE_CLIENT_SECRET: optionalNonEmptyString,
+  CREATOR_THREADS_APP_ID: optionalNonEmptyString,
+  CREATOR_THREADS_APP_SECRET: optionalNonEmptyString,
+  CREATOR_PINTEREST_APP_ID: optionalNonEmptyString,
+  CREATOR_PINTEREST_APP_SECRET: optionalNonEmptyString,
+  CREATOR_BLUESKY_SERVICE_URL: optionalNonEmptyString,
   AI_ENABLED: z.preprocess((val) => {
     if (val === undefined || val === null || val === '') {
       return true;

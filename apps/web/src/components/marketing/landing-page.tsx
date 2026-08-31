@@ -49,7 +49,7 @@ export function LandingPage() {
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="landing-page min-h-screen">
       <LandingNavbar />
       <main>
         <HeroSection />

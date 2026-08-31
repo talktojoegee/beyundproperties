@@ -196,6 +196,15 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     description: 'AI-powered insights and automation',
     price: 59,
   },
+  {
+    slug: ADDON_SLUGS.CONTENT_CREATOR,
+    name: 'Content Creator Suite',
+    version: '1.0.0',
+    description:
+      'AI-assisted content creation, multi-platform publishing, scheduling, engagement, and analytics',
+    price: 49,
+    dependencies: [ADDON_SLUGS.MEDIA],
+  },
 ];
 
 export async function seedAddonCatalog(

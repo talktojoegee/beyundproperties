@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from '@saas/ui';
+import { cn, ThemeToggle } from '@saas/ui';
 import { Building2, Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -37,8 +37,8 @@ export function LandingNavbar() {
       className={cn(
         'sticky top-0 z-50 transition-all duration-300',
         scrolled
-          ? 'border-b border-white/40 bg-white/80 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/80'
-          : 'bg-transparent',
+          ? 'border-b border-slate-200 bg-white/95 shadow-sm dark:border-slate-800 dark:bg-slate-950/95'
+          : 'border-b border-transparent bg-transparent',
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -60,7 +60,7 @@ export function LandingNavbar() {
             <a
               key={link.href}
               href={link.href}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-white/60 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white"
+              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
             >
               {link.label}
             </a>
@@ -68,6 +68,7 @@ export function LandingNavbar() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
+          <ThemeToggle />
           <MarketingCtaLink href="/login" variant="ghost">
             Log in
           </MarketingCtaLink>
@@ -76,7 +77,7 @@ export function LandingNavbar() {
 
         <button
           type="button"
-          className="rounded-xl p-2 text-slate-600 hover:bg-white/60 lg:hidden dark:text-slate-300 dark:hover:bg-white/10"
+          className="rounded-xl p-2 text-slate-600 hover:bg-slate-100 lg:hidden dark:text-slate-300 dark:hover:bg-slate-800"
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -86,7 +87,7 @@ export function LandingNavbar() {
       </div>
 
       {open ? (
-        <div className="border-t border-slate-200/80 bg-white/95 px-4 py-4 backdrop-blur-xl lg:hidden dark:border-slate-800 dark:bg-slate-950/95">
+        <div className="border-t border-slate-200 bg-white px-4 py-4 lg:hidden dark:border-slate-800 dark:bg-slate-950">
           <nav className="flex flex-col gap-1" aria-label="Mobile">
             {NAV_LINKS.map((link) => (
               <a
@@ -98,7 +99,13 @@ export function LandingNavbar() {
                 {link.label}
               </a>
             ))}
-            <div className="mt-3 grid gap-2 border-t border-slate-200 pt-3 dark:border-slate-800">
+            <div className="mt-3 flex items-center justify-between border-t border-slate-200 pt-3 dark:border-slate-800">
+              <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                Theme
+              </span>
+              <ThemeToggle />
+            </div>
+            <div className="mt-3 grid gap-2">
               <MarketingCtaLink
                 href="/login"
                 variant="outline"

@@ -5,6 +5,7 @@ import {
   Get,
   Param,
   Post,
+  Query,
   Req,
   Res,
   UnauthorizedException,
@@ -24,6 +25,8 @@ import {
 } from '@saas/validation';
 import { Request, Response } from 'express';
 import { AuthService } from '../application/auth.service';
+import { OAuthService } from '../application/oauth.service';
+import { parseOAuthProvider } from '../application/oauth-state.util';
 import {
   CurrentUser,
   RequestContext,
@@ -38,7 +41,10 @@ import { AuthenticatedUser, AuthContext } from '@saas/domain-identity';
 @SkipTenant()
 @Throttle({ default: { limit: 20, ttl: 60_000 } })
 export class AuthController {
-  constructor(private readonly authService: AuthService) {}
+  constructor(
+    private readonly authService: AuthService,
+    private readonly oauthService: OAuthService,
+  ) {}
 
   @Public()
   @Post('register')
@@ -189,6 +195,96 @@ export class AuthController {
     return {
       message: revoked ? 'Session revoked' : 'Session not found',
     };
+  }
+
+  @Public()
+  @Get('oauth/:provider')
+  async oauthStart(
+    @Param('provider') providerParam: string,
+    @Query('intent') intentParam: string | undefined,
+    @Res() res: Response,
+  ) {
+    const provider = parseOAuthProvider(providerParam);
+    if (!provider) {
+      return this.redirectOAuthError(res, 'Unsupported sign-in provider.');
+    }
+
+    try {
+      const intent = intentParam === 'signup' ? 'signup' : 'signin';
+      const { url, stateCookie } = this.oauthService.startAuthorization(
+        provider,
+        intent,
+      );
+
+      res.cookie(stateCookie.name, stateCookie.value, {
+        httpOnly: true,
+        secure: process.env['NODE_ENV'] === 'production',
+        sameSite: 'lax',
+        path: '/',
+        maxAge: 10 * 60 * 1000,
+      });
+      return res.redirect(url);
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : 'OAuth sign-in failed.';
+      return this.redirectOAuthError(res, message);
+    }
+  }
+
+  @Public()
+  @Get('oauth/:provider/callback')
+  async oauthCallback(
+    @Param('provider') providerParam: string,
+    @Query('code') code: string | undefined,
+    @Query('state') state: string | undefined,
+    @Query('error') oauthError: string | undefined,
+    @Req() req: Request,
+    @RequestContext() context: AuthContext,
+    @Res() res: Response,
+  ) {
+    res.clearCookie(this.oauthService.getStateCookieName(), { path: '/' });
+
+    if (oauthError) {
+      return this.redirectOAuthError(
+        res,
+        'Sign-in was cancelled. Please try again.',
+      );
+    }
+
+    const provider = parseOAuthProvider(providerParam);
+    if (!provider) {
+      return this.redirectOAuthError(res, 'Unsupported sign-in provider.');
+    }
+
+    try {
+      const result = await this.oauthService.handleCallback(
+        provider,
+        code,
+        state,
+        req.cookies?.[this.oauthService.getStateCookieName()],
+        context,
+      );
+      this.setRefreshCookie(res, result.tokens.refreshToken, true);
+      return res.redirect(this.getOAuthSuccessUrl());
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : 'OAuth sign-in failed.';
+      return this.redirectOAuthError(res, message);
+    }
+  }
+
+  private getAppUrl(): string {
+    return process.env['APP_URL'] ?? 'http://localhost:4300';
+  }
+
+  private getOAuthSuccessUrl(): string {
+    return `${this.getAppUrl()}/oauth/callback`;
+  }
+
+  private redirectOAuthError(res: Response, message: string) {
+    const url = new URL(`${this.getAppUrl()}/oauth/callback`);
+    url.searchParams.set('error', message);
+    return res.redirect(url.toString());
   }
 
   private setRefreshCookie(

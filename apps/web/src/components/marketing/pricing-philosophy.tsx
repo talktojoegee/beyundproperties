@@ -14,7 +14,7 @@ export function PricingPhilosophy() {
         />
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          <article className="rounded-3xl border border-slate-200/80 bg-white/80 p-6 dark:border-slate-800 dark:bg-slate-900/60">
+          <article className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
             <p className="text-sm font-semibold uppercase tracking-wider text-slate-500">
               Traditional software
             </p>
@@ -39,7 +39,7 @@ export function PricingPhilosophy() {
             </p>
           </article>
 
-          <article className="rounded-3xl border border-brand-300/60 bg-gradient-to-br from-brand-50 to-white p-6 shadow-sm dark:border-brand-800 dark:from-brand-950/40 dark:to-slate-900/60">
+          <article className="rounded-2xl border border-brand-200 bg-brand-50 p-6 dark:border-brand-900 dark:bg-brand-950/30">
             <p className="text-sm font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-300">
               This platform
             </p>
@@ -61,7 +61,7 @@ export function PricingPhilosophy() {
           </article>
         </div>
 
-        <div className="mt-10 rounded-3xl border border-slate-200/80 bg-white/70 p-8 text-center dark:border-slate-800 dark:bg-slate-900/50">
+        <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-slate-900">
           <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
             Build the Platform Your Business Actually Needs.
           </h3>

@@ -57,6 +57,7 @@ export const ModelName = {
   Industry: 'Industry',
   Tenant: 'Tenant',
   User: 'User',
+  UserOAuthAccount: 'UserOAuthAccount',
   AdminUser: 'AdminUser',
   AdminUserRole: 'AdminUserRole',
   AdminSession: 'AdminSession',
@@ -213,6 +214,22 @@ export const ModelName = {
   LogisticsCodTransaction: 'LogisticsCodTransaction',
   LogisticsRiderCommission: 'LogisticsRiderCommission',
   LogisticsContact: 'LogisticsContact',
+  CreatorSettings: 'CreatorSettings',
+  CreatorBrandKit: 'CreatorBrandKit',
+  CreatorSocialAccount: 'CreatorSocialAccount',
+  CreatorSocialAccountGroup: 'CreatorSocialAccountGroup',
+  CreatorSocialAccountGroupMember: 'CreatorSocialAccountGroupMember',
+  CreatorPost: 'CreatorPost',
+  CreatorPostVariant: 'CreatorPostVariant',
+  CreatorPostMedia: 'CreatorPostMedia',
+  CreatorPostTarget: 'CreatorPostTarget',
+  CreatorPublishJob: 'CreatorPublishJob',
+  CreatorOAuthState: 'CreatorOAuthState',
+  CreatorAuditLog: 'CreatorAuditLog',
+  CreatorScheduleSlot: 'CreatorScheduleSlot',
+  CreatorEngagementItem: 'CreatorEngagementItem',
+  CreatorCampaign: 'CreatorCampaign',
+  CreatorAutomation: 'CreatorAutomation',
 } as const;
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
@@ -277,6 +294,19 @@ export const UserScalarFieldEnum = {
 
 export type UserScalarFieldEnum =
   (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum];
+
+export const UserOAuthAccountScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  provider: 'provider',
+  providerUserId: 'providerUserId',
+  email: 'email',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type UserOAuthAccountScalarFieldEnum =
+  (typeof UserOAuthAccountScalarFieldEnum)[keyof typeof UserOAuthAccountScalarFieldEnum];
 
 export const AdminUserScalarFieldEnum = {
   id: 'id',
@@ -1797,6 +1827,10 @@ export const HrLeaveTypeScalarFieldEnum = {
   defaultDays: 'defaultDays',
   isPaid: 'isPaid',
   isActive: 'isActive',
+  isAccruable: 'isAccruable',
+  genderApplicability: 'genderApplicability',
+  accrualFrequency: 'accrualFrequency',
+  accrualDays: 'accrualDays',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
 } as const;
@@ -3116,6 +3150,295 @@ export const LogisticsContactScalarFieldEnum = {
 
 export type LogisticsContactScalarFieldEnum =
   (typeof LogisticsContactScalarFieldEnum)[keyof typeof LogisticsContactScalarFieldEnum];
+
+export const CreatorSettingsScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  timezone: 'timezone',
+  onboardingStep: 'onboardingStep',
+  onboardingCompletedAt: 'onboardingCompletedAt',
+  featureFlags: 'featureFlags',
+  aiPermissionLevel: 'aiPermissionLevel',
+  defaultBrandKitId: 'defaultBrandKitId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type CreatorSettingsScalarFieldEnum =
+  (typeof CreatorSettingsScalarFieldEnum)[keyof typeof CreatorSettingsScalarFieldEnum];
+
+export const CreatorBrandKitScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  isDefault: 'isDefault',
+  voice: 'voice',
+  colors: 'colors',
+  fonts: 'fonts',
+  logos: 'logos',
+  contentRules: 'contentRules',
+  templates: 'templates',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type CreatorBrandKitScalarFieldEnum =
+  (typeof CreatorBrandKitScalarFieldEnum)[keyof typeof CreatorBrandKitScalarFieldEnum];
+
+export const CreatorSocialAccountScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  platform: 'platform',
+  externalAccountId: 'externalAccountId',
+  username: 'username',
+  displayName: 'displayName',
+  profileImageUrl: 'profileImageUrl',
+  status: 'status',
+  healthScore: 'healthScore',
+  healthMessage: 'healthMessage',
+  accessTokenEnc: 'accessTokenEnc',
+  refreshTokenEnc: 'refreshTokenEnc',
+  tokenExpiresAt: 'tokenExpiresAt',
+  scopes: 'scopes',
+  metadata: 'metadata',
+  brandKitId: 'brandKitId',
+  connectedByMembershipId: 'connectedByMembershipId',
+  connectedAt: 'connectedAt',
+  lastSyncedAt: 'lastSyncedAt',
+  disconnectedAt: 'disconnectedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt',
+} as const;
+
+export type CreatorSocialAccountScalarFieldEnum =
+  (typeof CreatorSocialAccountScalarFieldEnum)[keyof typeof CreatorSocialAccountScalarFieldEnum];
+
+export const CreatorSocialAccountGroupScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  description: 'description',
+  color: 'color',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type CreatorSocialAccountGroupScalarFieldEnum =
+  (typeof CreatorSocialAccountGroupScalarFieldEnum)[keyof typeof CreatorSocialAccountGroupScalarFieldEnum];
+
+export const CreatorSocialAccountGroupMemberScalarFieldEnum = {
+  id: 'id',
+  groupId: 'groupId',
+  accountId: 'accountId',
+  createdAt: 'createdAt',
+} as const;
+
+export type CreatorSocialAccountGroupMemberScalarFieldEnum =
+  (typeof CreatorSocialAccountGroupMemberScalarFieldEnum)[keyof typeof CreatorSocialAccountGroupMemberScalarFieldEnum];
+
+export const CreatorPostScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campaignId: 'campaignId',
+  title: 'title',
+  status: 'status',
+  contentType: 'contentType',
+  scheduledAt: 'scheduledAt',
+  publishedAt: 'publishedAt',
+  createdByMembershipId: 'createdByMembershipId',
+  idempotencyKey: 'idempotencyKey',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt',
+} as const;
+
+export type CreatorPostScalarFieldEnum =
+  (typeof CreatorPostScalarFieldEnum)[keyof typeof CreatorPostScalarFieldEnum];
+
+export const CreatorPostVariantScalarFieldEnum = {
+  id: 'id',
+  postId: 'postId',
+  platform: 'platform',
+  caption: 'caption',
+  hook: 'hook',
+  hashtags: 'hashtags',
+  platformSettings: 'platformSettings',
+  contentScore: 'contentScore',
+  version: 'version',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type CreatorPostVariantScalarFieldEnum =
+  (typeof CreatorPostVariantScalarFieldEnum)[keyof typeof CreatorPostVariantScalarFieldEnum];
+
+export const CreatorPostMediaScalarFieldEnum = {
+  id: 'id',
+  variantId: 'variantId',
+  mediaAssetId: 'mediaAssetId',
+  url: 'url',
+  mimeType: 'mimeType',
+  sortOrder: 'sortOrder',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+} as const;
+
+export type CreatorPostMediaScalarFieldEnum =
+  (typeof CreatorPostMediaScalarFieldEnum)[keyof typeof CreatorPostMediaScalarFieldEnum];
+
+export const CreatorPostTargetScalarFieldEnum = {
+  id: 'id',
+  postId: 'postId',
+  accountId: 'accountId',
+  platform: 'platform',
+  status: 'status',
+  externalPostId: 'externalPostId',
+  errorMessage: 'errorMessage',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type CreatorPostTargetScalarFieldEnum =
+  (typeof CreatorPostTargetScalarFieldEnum)[keyof typeof CreatorPostTargetScalarFieldEnum];
+
+export const CreatorPublishJobScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  postId: 'postId',
+  targetId: 'targetId',
+  accountId: 'accountId',
+  status: 'status',
+  attemptCount: 'attemptCount',
+  maxAttempts: 'maxAttempts',
+  idempotencyKey: 'idempotencyKey',
+  scheduledFor: 'scheduledFor',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  lastError: 'lastError',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type CreatorPublishJobScalarFieldEnum =
+  (typeof CreatorPublishJobScalarFieldEnum)[keyof typeof CreatorPublishJobScalarFieldEnum];
+
+export const CreatorOAuthStateScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  membershipId: 'membershipId',
+  platform: 'platform',
+  stateNonce: 'stateNonce',
+  redirectUri: 'redirectUri',
+  expiresAt: 'expiresAt',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+} as const;
+
+export type CreatorOAuthStateScalarFieldEnum =
+  (typeof CreatorOAuthStateScalarFieldEnum)[keyof typeof CreatorOAuthStateScalarFieldEnum];
+
+export const CreatorAuditLogScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  membershipId: 'membershipId',
+  action: 'action',
+  resourceType: 'resourceType',
+  resourceId: 'resourceId',
+  details: 'details',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt',
+} as const;
+
+export type CreatorAuditLogScalarFieldEnum =
+  (typeof CreatorAuditLogScalarFieldEnum)[keyof typeof CreatorAuditLogScalarFieldEnum];
+
+export const CreatorScheduleSlotScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  platform: 'platform',
+  accountId: 'accountId',
+  label: 'label',
+  dayOfWeek: 'dayOfWeek',
+  timeLocal: 'timeLocal',
+  timezone: 'timezone',
+  isActive: 'isActive',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type CreatorScheduleSlotScalarFieldEnum =
+  (typeof CreatorScheduleSlotScalarFieldEnum)[keyof typeof CreatorScheduleSlotScalarFieldEnum];
+
+export const CreatorEngagementItemScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  accountId: 'accountId',
+  platform: 'platform',
+  postId: 'postId',
+  type: 'type',
+  status: 'status',
+  externalId: 'externalId',
+  externalPostId: 'externalPostId',
+  parentExternalId: 'parentExternalId',
+  authorName: 'authorName',
+  authorUsername: 'authorUsername',
+  authorExternalId: 'authorExternalId',
+  authorAvatarUrl: 'authorAvatarUrl',
+  message: 'message',
+  replyMessage: 'replyMessage',
+  repliedAt: 'repliedAt',
+  repliedByMembershipId: 'repliedByMembershipId',
+  readAt: 'readAt',
+  externalCreatedAt: 'externalCreatedAt',
+  syncedAt: 'syncedAt',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type CreatorEngagementItemScalarFieldEnum =
+  (typeof CreatorEngagementItemScalarFieldEnum)[keyof typeof CreatorEngagementItemScalarFieldEnum];
+
+export const CreatorCampaignScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  description: 'description',
+  objective: 'objective',
+  status: 'status',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  color: 'color',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type CreatorCampaignScalarFieldEnum =
+  (typeof CreatorCampaignScalarFieldEnum)[keyof typeof CreatorCampaignScalarFieldEnum];
+
+export const CreatorAutomationScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  description: 'description',
+  triggerType: 'triggerType',
+  actionType: 'actionType',
+  conditions: 'conditions',
+  actionConfig: 'actionConfig',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type CreatorAutomationScalarFieldEnum =
+  (typeof CreatorAutomationScalarFieldEnum)[keyof typeof CreatorAutomationScalarFieldEnum];
 
 export const SortOrder = {
   asc: 'asc',

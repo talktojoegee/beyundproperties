@@ -165,6 +165,7 @@ import {
   TenancySettingsDto,
   UnitSummaryDto,
   TenantAddonDto,
+  TenantAuditTrailEntryDto,
   TenantSettingsDto,
   WorkflowActionDto,
   WorkflowAttachmentDto,
@@ -1728,6 +1729,91 @@ export function usePropertyOwnershipAuditLogs(params?: {
   });
 }
 
+export function useTenantAuditTrail(
+  params: {
+    page?: number;
+    limit?: number;
+    addonSlug?: string;
+    action?: string;
+    search?: string;
+    dateFrom?: string;
+    dateTo?: string;
+  },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params.page) searchParams.set('page', String(params.page));
+  if (params.limit) searchParams.set('limit', String(params.limit));
+  if (params.addonSlug) searchParams.set('addonSlug', params.addonSlug);
+  if (params.action) searchParams.set('action', params.action);
+  if (params.search) searchParams.set('search', params.search);
+  if (params.dateFrom) searchParams.set('dateFrom', params.dateFrom);
+  if (params.dateTo) searchParams.set('dateTo', params.dateTo);
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['audit-trail', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<TenantAuditTrailEntryDto>>(
+        `/audit-trail${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export async function downloadTenantAuditTrailExport(params: {
+  format: 'pdf' | 'xlsx';
+  addonSlug?: string;
+  action?: string;
+  search?: string;
+  dateFrom?: string;
+  dateTo?: string;
+}) {
+  const searchParams = new URLSearchParams({ format: params.format });
+  if (params.addonSlug) searchParams.set('addonSlug', params.addonSlug);
+  if (params.action) searchParams.set('action', params.action);
+  if (params.search) searchParams.set('search', params.search);
+  if (params.dateFrom) searchParams.set('dateFrom', params.dateFrom);
+  if (params.dateTo) searchParams.set('dateTo', params.dateTo);
+
+  try {
+    const data = await getApiClient().get<{
+      file: string;
+      filename: string;
+      contentType: string;
+    }>(`/audit-trail/export?${searchParams.toString()}`);
+
+    const binary = atob(data.file);
+    const bytes = new Uint8Array(binary.length);
+    for (let index = 0; index < binary.length; index += 1) {
+      bytes[index] = binary.charCodeAt(index);
+    }
+    const blob = new Blob([bytes], { type: data.contentType });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = data.filename;
+    anchor.click();
+    URL.revokeObjectURL(url);
+
+    notifyTransactionSuccess(
+      'Audit trail exported',
+      params.format === 'pdf'
+        ? 'Your audit trail PDF has been saved.'
+        : 'Your audit trail Excel file has been saved.',
+    );
+  } catch (error) {
+    notifyTransactionError(
+      'Export failed',
+      error instanceof ApiError
+        ? error.message
+        : 'Could not export audit trail records. Please try again.',
+    );
+    throw error;
+  }
+}
+
 export function useContactOwnedProperties(contactId: string, enabled = true) {
   const canFetch = useAuthQueryEnabled(Boolean(contactId) && enabled);
   return useQuery({
@@ -2263,6 +2349,15 @@ export function useLeaveBalances(enabled = true) {
   return useQuery({
     queryKey: ['leave', 'balances'],
     queryFn: () => getApiClient().get<LeaveBalanceDto[]>('/leave/balances'),
+    enabled: canFetch,
+  });
+}
+
+export function useLeaveMyBalances(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['leave', 'my-balances'],
+    queryFn: () => getApiClient().get<LeaveBalanceDto[]>('/leave/my-balances'),
     enabled: canFetch,
   });
 }
@@ -3483,8 +3578,10 @@ export function useInstallAddon() {
     mutationFn: (slug: string) =>
       getApiClient().post(`/marketplace/addons/${slug}/install`, {}),
     onSuccess: async () => {
-      await queryClient.refetchQueries({ queryKey: ['marketplace'] });
-      await queryClient.refetchQueries({ queryKey: ['auth', 'permissions'] });
+      await Promise.all([
+        queryClient.refetchQueries({ queryKey: ['marketplace'] }),
+        queryClient.refetchQueries({ queryKey: ['auth', 'permissions'] }),
+      ]);
     },
   });
 }
@@ -3495,8 +3592,38 @@ export function useActivateAddon() {
     mutationFn: (slug: string) =>
       getApiClient().post(`/marketplace/addons/${slug}/activate`),
     onSuccess: async () => {
-      await queryClient.refetchQueries({ queryKey: ['marketplace'] });
-      await queryClient.refetchQueries({ queryKey: ['auth', 'permissions'] });
+      await Promise.all([
+        queryClient.refetchQueries({ queryKey: ['marketplace'] }),
+        queryClient.refetchQueries({ queryKey: ['auth', 'permissions'] }),
+      ]);
+    },
+  });
+}
+
+export function useDeactivateAddon() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (slug: string) =>
+      getApiClient().post(`/marketplace/addons/${slug}/deactivate`),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.refetchQueries({ queryKey: ['marketplace'] }),
+        queryClient.refetchQueries({ queryKey: ['auth', 'permissions'] }),
+      ]);
+    },
+  });
+}
+
+export function useUninstallAddon() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (slug: string) =>
+      getApiClient().delete(`/marketplace/addons/${slug}`),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.refetchQueries({ queryKey: ['marketplace'] }),
+        queryClient.refetchQueries({ queryKey: ['auth', 'permissions'] }),
+      ]);
     },
   });
 }
@@ -5095,6 +5222,61 @@ export function useHrAttendanceEntries(
       ),
     enabled: canFetch,
   });
+}
+
+export async function downloadHrAttendanceExport(params: {
+  format: 'pdf' | 'xlsx';
+  status?: string;
+  employeeId?: string;
+  departmentId?: string;
+  dateFrom?: string;
+  dateTo?: string;
+  search?: string;
+}) {
+  const searchParams = new URLSearchParams({ format: params.format });
+  if (params.status) searchParams.set('status', params.status);
+  if (params.employeeId) searchParams.set('employeeId', params.employeeId);
+  if (params.departmentId)
+    searchParams.set('departmentId', params.departmentId);
+  if (params.dateFrom) searchParams.set('dateFrom', params.dateFrom);
+  if (params.dateTo) searchParams.set('dateTo', params.dateTo);
+  if (params.search) searchParams.set('search', params.search);
+
+  try {
+    const data = await getApiClient().get<{
+      file: string;
+      filename: string;
+      contentType: string;
+    }>(`/hr/attendance/export?${searchParams.toString()}`);
+
+    const binary = atob(data.file);
+    const bytes = new Uint8Array(binary.length);
+    for (let index = 0; index < binary.length; index += 1) {
+      bytes[index] = binary.charCodeAt(index);
+    }
+    const blob = new Blob([bytes], { type: data.contentType });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = data.filename;
+    anchor.click();
+    URL.revokeObjectURL(url);
+
+    notifyTransactionSuccess(
+      'Attendance exported',
+      params.format === 'pdf'
+        ? 'Your attendance PDF has been saved.'
+        : 'Your attendance Excel file has been saved.',
+    );
+  } catch (error) {
+    notifyTransactionError(
+      'Export failed',
+      error instanceof ApiError
+        ? error.message
+        : 'Could not export attendance records. Please try again.',
+    );
+    throw error;
+  }
 }
 
 export function useHrClockIn() {
@@ -9569,5 +9751,1408 @@ export function useRefreshBulkSmsSenderId() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['bulksms', 'sender-ids'] });
     },
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Content Creator Suite
+// ---------------------------------------------------------------------------
+
+export interface ContentCreatorOverviewDto {
+  range: string;
+  period: { from: string; to: string };
+  metrics: {
+    connectedAccounts: number;
+    postsPublished: number;
+    scheduledPosts: number;
+    drafts: number;
+    failedPosts: number;
+    pendingApprovals: number;
+    engagement: number;
+    reach: number;
+    impressions: number;
+    followers: number;
+    growth: number;
+  };
+  upcomingPosts: Array<{
+    id: string;
+    title: string | null;
+    scheduledAt: string | null;
+    status: string;
+  }>;
+  contentRecommendations: string[];
+  aiRecommendations: string[];
+  recentActivity: Array<{
+    id: string;
+    action: string;
+    resourceType: string;
+    resourceId: string | null;
+    createdAt: string;
+  }>;
+}
+
+export interface ContentCreatorSocialProviderDto {
+  platform: string;
+  label: string;
+  configured: boolean;
+  missingEnvVars: string[];
+  capabilities: Record<string, boolean>;
+}
+
+export interface ContentCreatorSocialAccountDto {
+  id: string;
+  platform: string;
+  username: string | null;
+  displayName: string | null;
+  profileImageUrl: string | null;
+  status: string;
+  healthScore: number | null;
+  healthMessage: string | null;
+  connectedAt: string | null;
+  lastSyncedAt: string | null;
+  scopes: unknown;
+}
+
+export function useContentCreatorOverview(range = '30d', enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['content-creator', 'overview', range],
+    queryFn: () =>
+      getApiClient().get<ContentCreatorOverviewDto>(
+        `/content-creator/overview?range=${encodeURIComponent(range)}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useContentCreatorSocialProviders(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['content-creator', 'social-providers'],
+    queryFn: () =>
+      getApiClient().get<ContentCreatorSocialProviderDto[]>(
+        '/content-creator/social-accounts/providers',
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useContentCreatorSocialAccounts(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['content-creator', 'social-accounts'],
+    queryFn: () =>
+      getApiClient().get<ContentCreatorSocialAccountDto[]>(
+        '/content-creator/social-accounts',
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useStartContentCreatorOAuth() {
+  return useMutation({
+    mutationFn: (platform: string) =>
+      getApiClient().post<{ authorizationUrl: string; platform: string }>(
+        `/content-creator/social-accounts/connect/${platform}`,
+        {},
+      ),
+  });
+}
+
+export function useCompleteContentCreatorOAuth() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { code: string; state: string }) =>
+      getApiClient().post<ContentCreatorSocialAccountDto>(
+        '/content-creator/social-accounts/oauth/callback',
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'social-accounts'],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'overview'],
+      });
+    },
+  });
+}
+
+export function useDisconnectContentCreatorAccount() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (accountId: string) =>
+      getApiClient().delete<{ success: boolean }>(
+        `/content-creator/social-accounts/${accountId}`,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'social-accounts'],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'overview'],
+      });
+    },
+  });
+}
+
+export interface CreatorPostVariantDto {
+  id: string;
+  platform: string;
+  platformLabel: string;
+  caption: string | null;
+  hook: string | null;
+  hashtags: unknown;
+  platformSettings: unknown;
+  contentScore: number | null;
+  version: number;
+  media: Array<{
+    id: string;
+    mediaAssetId: string | null;
+    url: string | null;
+    mimeType: string | null;
+    sortOrder: number;
+  }>;
+}
+
+export interface CreatorPostDto {
+  id: string;
+  title: string | null;
+  status: string;
+  contentType: string;
+  scheduledAt: string | null;
+  publishedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+  metadata: unknown;
+  variants: CreatorPostVariantDto[];
+  targets: Array<{
+    id: string;
+    accountId: string;
+    platform: string;
+    status: string;
+    errorMessage: string | null;
+    publishedAt: string | null;
+    account: {
+      id: string;
+      platform: string;
+      displayName: string | null;
+      username: string | null;
+      profileImageUrl: string | null;
+    };
+  }>;
+}
+
+export interface CreatorBrandKitDto {
+  id: string;
+  name: string;
+  isDefault: boolean;
+  voice: unknown;
+  colors: unknown;
+  fonts: unknown;
+  logos: unknown;
+  contentRules: unknown;
+  templates: unknown;
+}
+
+export function useCreatorPosts(
+  params?: {
+    page?: number;
+    limit?: number;
+    search?: string;
+    status?: string;
+    platform?: string;
+  },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.search) searchParams.set('search', params.search);
+  if (params?.status) searchParams.set('status', params.status);
+  if (params?.platform) searchParams.set('platform', params.platform);
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['content-creator', 'posts', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<CreatorPostDto>>(
+        `/content-creator/posts${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useCreatorPost(postId: string | undefined, enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled && Boolean(postId));
+  return useQuery({
+    queryKey: ['content-creator', 'posts', postId],
+    queryFn: () =>
+      getApiClient().get<CreatorPostDto>(`/content-creator/posts/${postId}`),
+    enabled: canFetch,
+  });
+}
+
+export function useCreateCreatorPost() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: Record<string, unknown>) =>
+      getApiClient().post<CreatorPostDto>('/content-creator/posts', input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['content-creator', 'posts'] });
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'overview'],
+      });
+    },
+  });
+}
+
+export function useUpdateCreatorPost() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, ...input }: { id: string } & Record<string, unknown>) =>
+      getApiClient().patch<CreatorPostDto>(
+        `/content-creator/posts/${id}`,
+        input,
+      ),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['content-creator', 'posts'] });
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'posts', variables.id],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'overview'],
+      });
+    },
+  });
+}
+
+export function useDuplicateCreatorPost() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().post<CreatorPostDto>(
+        `/content-creator/posts/${id}/duplicate`,
+        {},
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['content-creator', 'posts'] });
+    },
+  });
+}
+
+export function useDeleteCreatorPost() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().delete<{ success: boolean }>(
+        `/content-creator/posts/${id}`,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['content-creator', 'posts'] });
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'overview'],
+      });
+    },
+  });
+}
+
+export function useContentCreatorBrandKit(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['content-creator', 'brand-kit'],
+    queryFn: () =>
+      getApiClient().get<CreatorBrandKitDto>('/content-creator/brand-kit'),
+    enabled: canFetch,
+  });
+}
+
+export function useUpdateContentCreatorBrandKit() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: Record<string, unknown>) =>
+      getApiClient().patch<CreatorBrandKitDto>(
+        '/content-creator/brand-kit',
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'brand-kit'],
+      });
+    },
+  });
+}
+
+export function useGenerateCreatorContent() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: Record<string, unknown>) =>
+      getApiClient().post<{
+        platforms: Array<{
+          platform: string;
+          caption?: string;
+          hook?: string;
+          hashtags?: string[];
+        }>;
+        creditsUsed: string;
+        balanceAfter: string;
+        savedPost: CreatorPostDto | null;
+      }>('/content-creator/ai/generate', input),
+    onSuccess: (data) => {
+      if (data.savedPost) {
+        queryClient.invalidateQueries({
+          queryKey: ['content-creator', 'posts'],
+        });
+      }
+    },
+  });
+}
+
+export interface CreatorContentIdeaDto {
+  id: string;
+  title: string;
+  hook: string;
+  format: string;
+  platforms: string[];
+  angle: string;
+  rationale: string;
+  suggestedCta: string;
+  hashtags: string[];
+  priority: 'high' | 'medium' | 'low';
+  seriesName?: string;
+}
+
+export interface CreatorContentIdeaThemeDto {
+  name: string;
+  description: string;
+  ideaIds: string[];
+}
+
+export function useGenerateCreatorContentIdeas() {
+  return useMutation({
+    mutationFn: (input: Record<string, unknown>) =>
+      getApiClient().post<{
+        ideas: CreatorContentIdeaDto[];
+        themes: CreatorContentIdeaThemeDto[];
+        creditsUsed: string;
+        balanceAfter: string;
+      }>('/content-creator/ai/ideas', input),
+  });
+}
+
+export interface CreatorExtractedSourceDto {
+  url: string;
+  title: string;
+  excerpt: string;
+  text: string;
+  wordCount: number;
+  truncated: boolean;
+}
+
+export function useExtractCreatorSource() {
+  return useMutation({
+    mutationFn: (input: { url: string }) =>
+      getApiClient().post<CreatorExtractedSourceDto>(
+        '/content-creator/sources/extract',
+        input,
+      ),
+  });
+}
+
+export interface CreatorPublishStatusDto {
+  postId: string;
+  status: string;
+  scheduledAt: string | null;
+  publishedAt: string | null;
+  summary: {
+    total: number;
+    published: number;
+    failed: number;
+    pending: number;
+  };
+  targets: Array<{
+    id: string;
+    accountId: string;
+    platform: string;
+    status: string;
+    errorMessage: string | null;
+    externalPostId: string | null;
+    publishedAt: string | null;
+    account: {
+      id: string;
+      platform: string;
+      displayName: string | null;
+      username: string | null;
+      status: string;
+    };
+  }>;
+  jobs: Array<{
+    id: string;
+    status: string;
+    attemptCount: number;
+    scheduledFor: string | null;
+    lastError: string | null;
+    accountId: string;
+  }>;
+}
+
+export interface CreatorCalendarItemDto {
+  id: string;
+  title: string | null;
+  status: string;
+  contentType: string;
+  scheduledAt: string | null;
+  publishedAt: string | null;
+  updatedAt: string;
+  platforms: string[];
+  targets: Array<{
+    id: string;
+    accountId: string;
+    platform: string;
+    status: string;
+    errorMessage: string | null;
+    account: {
+      id: string;
+      platform: string;
+      displayName: string | null;
+      username: string | null;
+    };
+  }>;
+  pendingJobs: Array<{
+    id: string;
+    status: string;
+    scheduledFor: string | null;
+    lastError: string | null;
+    accountId: string;
+  }>;
+}
+
+export interface CreatorScheduleSlotDto {
+  id: string;
+  platform: string | null;
+  accountId: string | null;
+  label: string | null;
+  dayOfWeek: number;
+  timeLocal: string;
+  timezone: string;
+  isActive: boolean;
+  sortOrder: number;
+  account?: {
+    id: string;
+    platform: string;
+    displayName: string | null;
+    username: string | null;
+  } | null;
+}
+
+export function useCreatorPublishStatus(
+  postId: string | undefined,
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled && Boolean(postId));
+  return useQuery({
+    queryKey: ['content-creator', 'posts', postId, 'publish-status'],
+    queryFn: () =>
+      getApiClient().get<CreatorPublishStatusDto>(
+        `/content-creator/posts/${postId}/publish-status`,
+      ),
+    enabled: canFetch,
+    refetchInterval: (query) => {
+      const status = query.state.data?.status;
+      if (status === 'publishing' || status === 'scheduled') {
+        return 3000;
+      }
+      return false;
+    },
+  });
+}
+
+export function useScheduleCreatorPost() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      ...input
+    }: {
+      id: string;
+      scheduledAt?: string;
+      useNextSlot?: boolean;
+      platform?: string;
+      accountId?: string;
+      targetIds?: string[];
+    }) =>
+      getApiClient().post<CreatorPublishStatusDto>(
+        `/content-creator/posts/${id}/schedule`,
+        input,
+      ),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['content-creator', 'posts'] });
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'posts', variables.id],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'calendar'],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'overview'],
+      });
+    },
+  });
+}
+
+export function usePublishCreatorPost() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      ...input
+    }: {
+      id: string;
+      targetIds?: string[];
+      processImmediately?: boolean;
+    }) =>
+      getApiClient().post<CreatorPublishStatusDto>(
+        `/content-creator/posts/${id}/publish`,
+        input,
+      ),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['content-creator', 'posts'] });
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'posts', variables.id],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'posts', variables.id, 'publish-status'],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'calendar'],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'overview'],
+      });
+    },
+  });
+}
+
+export function useRetryCreatorPost() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().post<CreatorPublishStatusDto>(
+        `/content-creator/posts/${id}/retry-failed`,
+        {},
+      ),
+    onSuccess: (_, id) => {
+      queryClient.invalidateQueries({ queryKey: ['content-creator', 'posts'] });
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'posts', id],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'posts', id, 'publish-status'],
+      });
+    },
+  });
+}
+
+export function useCancelCreatorSchedule() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().post<{ success: boolean }>(
+        `/content-creator/posts/${id}/cancel-schedule`,
+        {},
+      ),
+    onSuccess: (_, id) => {
+      queryClient.invalidateQueries({ queryKey: ['content-creator', 'posts'] });
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'posts', id],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'calendar'],
+      });
+    },
+  });
+}
+
+export function useCreatorCalendar(
+  params: { from: string; to: string },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams({
+    from: params.from,
+    to: params.to,
+  });
+
+  return useQuery({
+    queryKey: ['content-creator', 'calendar', params],
+    queryFn: () =>
+      getApiClient().get<{
+        from: string;
+        to: string;
+        items: CreatorCalendarItemDto[];
+      }>(`/content-creator/calendar?${searchParams.toString()}`),
+    enabled: canFetch,
+  });
+}
+
+export function useCreatorScheduleSlots(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['content-creator', 'schedule-slots'],
+    queryFn: () =>
+      getApiClient().get<CreatorScheduleSlotDto[]>(
+        '/content-creator/schedule-slots',
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useNextCreatorScheduleSlot(
+  params?: { platform?: string; accountId?: string },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.platform) searchParams.set('platform', params.platform);
+  if (params?.accountId) searchParams.set('accountId', params.accountId);
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['content-creator', 'schedule-slots', 'next', params],
+    queryFn: () =>
+      getApiClient().get<{
+        scheduledAt: string;
+        slot: CreatorScheduleSlotDto | null;
+        timezone: string;
+        source: 'slot' | 'fallback';
+      }>(
+        `/content-creator/schedule-slots/next-available${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useCreatorAgentPrompts(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['content-creator', 'agent', 'prompts'],
+    queryFn: () =>
+      getApiClient().get<{ prompts: string[] }>(
+        '/content-creator/agent/prompts',
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useCreatorAgentConversations(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['content-creator', 'agent', 'conversations'],
+    queryFn: () =>
+      getApiClient().get<
+        Array<{
+          id: string;
+          title: string;
+          messageCount: number;
+          lastMessagePreview: string | null;
+          lastMessageAt: string;
+          updatedAt: string;
+          contextModule: string | null;
+        }>
+      >('/content-creator/agent/conversations'),
+    enabled: canFetch,
+  });
+}
+
+export function useCreatorAgentConversation(
+  conversationId: string | undefined,
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled && Boolean(conversationId));
+  return useQuery({
+    queryKey: ['content-creator', 'agent', 'conversations', conversationId],
+    queryFn: () =>
+      getApiClient().get<AiConversationDetailDto>(
+        `/content-creator/agent/conversations/${conversationId}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useCreatorAgentChat() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { conversationId?: string; message: string }) =>
+      getApiClient().post<AiChatResponseDto>(
+        '/content-creator/agent/chat',
+        input,
+      ),
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'agent', 'conversations'],
+      });
+      queryClient.invalidateQueries({
+        queryKey: [
+          'content-creator',
+          'agent',
+          'conversations',
+          data.conversationId,
+        ],
+      });
+      queryClient.invalidateQueries({ queryKey: ['content-creator', 'posts'] });
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'calendar'],
+      });
+    },
+  });
+}
+
+export function useConfirmCreatorAgentAction() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      confirmationId,
+      confirmed,
+    }: {
+      confirmationId: string;
+      confirmed: boolean;
+    }) =>
+      getApiClient().post<{
+        executed: boolean;
+        message?: string;
+        output?: unknown;
+      }>(`/content-creator/agent/actions/${confirmationId}/confirm`, {
+        confirmed,
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'agent', 'conversations'],
+      });
+      queryClient.invalidateQueries({ queryKey: ['content-creator', 'posts'] });
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'calendar'],
+      });
+    },
+  });
+}
+
+export interface CreatorEngagementItemDto {
+  id: string;
+  platform: string;
+  type: string;
+  status: string;
+  message: string;
+  replyMessage: string | null;
+  authorName: string | null;
+  authorUsername: string | null;
+  authorAvatarUrl: string | null;
+  externalPostId: string | null;
+  externalCreatedAt: string;
+  readAt: string | null;
+  repliedAt: string | null;
+  post: { id: string; title: string | null; status: string } | null;
+  account: {
+    id: string;
+    platform: string;
+    displayName: string | null;
+    username: string | null;
+    profileImageUrl: string | null;
+  };
+}
+
+export function useCreatorEngagementSummary(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['content-creator', 'engagement', 'summary'],
+    queryFn: () =>
+      getApiClient().get<{
+        unread: number;
+        byPlatform: Array<{ platform: string; label: string; count: number }>;
+        byType: Array<{ type: string; count: number }>;
+      }>('/content-creator/engagement/summary'),
+    enabled: canFetch,
+  });
+}
+
+export function useCreatorEngagement(
+  params?: {
+    page?: number;
+    limit?: number;
+    status?: string;
+    platform?: string;
+    type?: string;
+    accountId?: string;
+    search?: string;
+  },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.status) searchParams.set('status', params.status);
+  if (params?.platform) searchParams.set('platform', params.platform);
+  if (params?.type) searchParams.set('type', params.type);
+  if (params?.accountId) searchParams.set('accountId', params.accountId);
+  if (params?.search) searchParams.set('search', params.search);
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['content-creator', 'engagement', params],
+    queryFn: () =>
+      getApiClient().get<PaginatedDto<CreatorEngagementItemDto>>(
+        `/content-creator/engagement${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useSyncCreatorEngagement() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () =>
+      getApiClient().post<{ imported: number; accountCount: number }>(
+        '/content-creator/engagement/sync',
+        {},
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'engagement'],
+      });
+    },
+  });
+}
+
+export function useUpdateCreatorEngagement() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      status,
+    }: {
+      id: string;
+      status: 'read' | 'archived' | 'hidden';
+    }) =>
+      getApiClient().patch<CreatorEngagementItemDto>(
+        `/content-creator/engagement/${id}`,
+        { status },
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'engagement'],
+      });
+    },
+  });
+}
+
+export function useReplyCreatorEngagement() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, message }: { id: string; message: string }) =>
+      getApiClient().post<CreatorEngagementItemDto>(
+        `/content-creator/engagement/${id}/reply`,
+        { message },
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'engagement'],
+      });
+    },
+  });
+}
+
+export interface CreatorMediaAssetDto {
+  id: string;
+  fileName: string;
+  url: string;
+  mimeType: string | null;
+  fileSize: number | null;
+  createdAt: string;
+}
+
+export interface CreatorMediaTemplateDto {
+  id: string;
+  name: string;
+  type: 'quote_card' | 'carousel' | 'story' | 'post';
+  platform?: string;
+  config: Record<string, unknown>;
+  previewMediaAssetId?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export function useCreatorMediaAssets(
+  params?: {
+    page?: number;
+    limit?: number;
+    search?: string;
+    mimeCategory?: 'image' | 'video' | 'visual';
+  },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.search) searchParams.set('search', params.search);
+  if (params?.mimeCategory) {
+    searchParams.set('mimeCategory', params.mimeCategory);
+  }
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['content-creator', 'media', 'assets', params],
+    queryFn: () =>
+      getApiClient().get<{
+        data: CreatorMediaAssetDto[];
+        meta: {
+          page: number;
+          limit: number;
+          total: number;
+          totalPages: number;
+        };
+      }>(`/content-creator/media/assets${query ? `?${query}` : ''}`),
+    enabled: canFetch,
+  });
+}
+
+export function useCreatorMediaTemplates(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['content-creator', 'media', 'templates'],
+    queryFn: () =>
+      getApiClient().get<{ templates: CreatorMediaTemplateDto[] }>(
+        '/content-creator/media/templates',
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useCreateCreatorMediaTemplate() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: Record<string, unknown>) =>
+      getApiClient().post<CreatorMediaTemplateDto>(
+        '/content-creator/media/templates',
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'media', 'templates'],
+      });
+    },
+  });
+}
+
+export function useDeleteCreatorMediaTemplate() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().delete<{ success: boolean }>(
+        `/content-creator/media/templates/${id}`,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'media', 'templates'],
+      });
+    },
+  });
+}
+
+export interface CreatorAnalyticsOverviewDto {
+  range: string;
+  period: { from: string; to: string };
+  summary: {
+    postsPublished: number;
+    postsFailed: number;
+    publishSuccessRate: number | null;
+    totalEngagement: number;
+    engagementGrowth: number;
+    unreadEngagement: number;
+    repliedEngagement: number;
+    replyRate: number | null;
+    connectedAccounts: number;
+  };
+  providerMetrics: {
+    reach: number;
+    impressions: number;
+    followers: number;
+    growth: number;
+    synced: boolean;
+    enabled: boolean;
+  };
+  platforms: Array<{
+    platform: string;
+    label: string;
+    published: number;
+    failed: number;
+    engagement: number;
+    successRate: number | null;
+  }>;
+  engagementByType: Array<{ type: string; count: number }>;
+  dailyTrend: Array<{ date: string; count: number }>;
+  topPosts: Array<{
+    id: string;
+    title: string | null;
+    status: string;
+    publishedAt: string | null;
+    platforms: string[];
+    platformLabels: string[];
+    engagementCount: number;
+    targetsPublished: number;
+    targetsFailed: number;
+    engagementInPeriod?: number;
+  }>;
+  recentEngagement: Array<{
+    id: string;
+    type: string;
+    status: string;
+    message: string;
+    authorName: string | null;
+    authorUsername: string | null;
+    platform: string;
+    platformLabel: string;
+    externalCreatedAt: string;
+    post: { id: string; title: string | null } | null;
+    account: {
+      platform: string;
+      displayName: string | null;
+      username: string | null;
+    };
+  }>;
+  insights: string[];
+}
+
+export function useCreatorAnalyticsOverview(range = '30d', enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['content-creator', 'analytics', 'overview', range],
+    queryFn: () =>
+      getApiClient().get<CreatorAnalyticsOverviewDto>(
+        `/content-creator/analytics/overview?range=${range}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useCreatorAnalyticsPosts(
+  params?: {
+    range?: string;
+    limit?: number;
+    sort?: 'engagement' | 'published';
+  },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.range) searchParams.set('range', params.range);
+  if (params?.limit) searchParams.set('limit', String(params.limit));
+  if (params?.sort) searchParams.set('sort', params.sort);
+  const query = searchParams.toString();
+
+  return useQuery({
+    queryKey: ['content-creator', 'analytics', 'posts', params],
+    queryFn: () =>
+      getApiClient().get<{
+        items: CreatorAnalyticsOverviewDto['topPosts'];
+        range: string;
+        period: { from: string; to: string };
+      }>(`/content-creator/analytics/posts${query ? `?${query}` : ''}`),
+    enabled: canFetch,
+  });
+}
+
+export interface ContentCreatorSettingsDto {
+  timezone: string;
+  onboardingStep: number;
+  onboardingCompletedAt: string | null;
+  featureFlags: Record<string, boolean>;
+  aiPermissionLevel: string;
+  defaultBrandKitId: string | null;
+  requireApproval: boolean;
+}
+
+export function useContentCreatorSettings(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['content-creator', 'settings'],
+    queryFn: () =>
+      getApiClient().get<ContentCreatorSettingsDto>(
+        '/content-creator/settings',
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useUpdateContentCreatorSettings() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: Record<string, unknown>) =>
+      getApiClient().patch<ContentCreatorSettingsDto>(
+        '/content-creator/settings',
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'settings'],
+      });
+    },
+  });
+}
+
+export function useCreateCreatorScheduleSlot() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: Record<string, unknown>) =>
+      getApiClient().post<CreatorScheduleSlotDto>(
+        '/content-creator/schedule-slots',
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'schedule-slots'],
+      });
+    },
+  });
+}
+
+export function useDeleteCreatorScheduleSlot() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().delete<{ success: boolean }>(
+        `/content-creator/schedule-slots/${id}`,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'schedule-slots'],
+      });
+    },
+  });
+}
+
+export interface CreatorApprovalItemDto {
+  id: string;
+  title: string | null;
+  status: string;
+  updatedAt: string;
+  scheduledAt: string | null;
+  platforms: string[];
+  campaign: { id: string; name: string } | null;
+}
+
+export function useCreatorApprovals(status = 'pending_review', enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['content-creator', 'approvals', status],
+    queryFn: () =>
+      getApiClient().get<{ items: CreatorApprovalItemDto[]; total: number }>(
+        `/content-creator/approvals?status=${status}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useSubmitCreatorPostForReview() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().post<{ id: string; status: string }>(
+        `/content-creator/posts/${id}/submit-for-review`,
+        {},
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['content-creator'] });
+    },
+  });
+}
+
+export function useApproveCreatorPost() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, note }: { id: string; note?: string }) =>
+      getApiClient().post<{ id: string; status: string }>(
+        `/content-creator/posts/${id}/approve`,
+        { note },
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['content-creator'] });
+    },
+  });
+}
+
+export function useRejectCreatorPost() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, reason }: { id: string; reason?: string }) =>
+      getApiClient().post<{ id: string; status: string }>(
+        `/content-creator/posts/${id}/reject`,
+        { reason },
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['content-creator'] });
+    },
+  });
+}
+
+export interface CreatorCampaignDto {
+  id: string;
+  name: string;
+  description: string | null;
+  objective: string | null;
+  status: string;
+  startsAt: string | null;
+  endsAt: string | null;
+  color: string | null;
+  postCount: number;
+  postStats: Record<string, number>;
+}
+
+export function useCreatorCampaigns(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['content-creator', 'campaigns'],
+    queryFn: () =>
+      getApiClient().get<{ items: CreatorCampaignDto[] }>(
+        '/content-creator/campaigns',
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useCreateCreatorCampaign() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: Record<string, unknown>) =>
+      getApiClient().post<CreatorCampaignDto>(
+        '/content-creator/campaigns',
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'campaigns'],
+      });
+    },
+  });
+}
+
+export function useDeleteCreatorCampaign() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().delete<{ success: boolean }>(
+        `/content-creator/campaigns/${id}`,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'campaigns'],
+      });
+    },
+  });
+}
+
+export interface CreatorAutomationDto {
+  id: string;
+  name: string;
+  description: string | null;
+  triggerType: string;
+  actionType: string;
+  conditions: Record<string, unknown>;
+  actionConfig: Record<string, unknown>;
+  isActive: boolean;
+}
+
+export function useCreatorAutomations(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['content-creator', 'automations'],
+    queryFn: () =>
+      getApiClient().get<{ items: CreatorAutomationDto[] }>(
+        '/content-creator/automations',
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useCreateCreatorAutomation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: Record<string, unknown>) =>
+      getApiClient().post<CreatorAutomationDto>(
+        '/content-creator/automations',
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'automations'],
+      });
+    },
+  });
+}
+
+export function useDeleteCreatorAutomation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().delete<{ success: boolean }>(
+        `/content-creator/automations/${id}`,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'automations'],
+      });
+    },
+  });
+}
+
+export function useCreatorIntelligence(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['content-creator', 'intelligence'],
+    queryFn: () =>
+      getApiClient().get<{
+        recommendations: Array<{
+          type: string;
+          title: string;
+          description: string;
+          priority: string;
+        }>;
+        postingWindows: CreatorScheduleSlotDto[];
+        contentGaps: Array<{
+          platform: string;
+          label: string;
+          description: string;
+        }>;
+      }>('/content-creator/intelligence'),
+    enabled: canFetch,
+  });
+}
+
+export function useCreatorIntegrations(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['content-creator', 'integrations'],
+    queryFn: () =>
+      getApiClient().get<{
+        socialProviders: Array<{
+          platform: string;
+          label: string;
+          configured: boolean;
+          connectedCount: number;
+          missingEnvVars: string[];
+        }>;
+        summary: {
+          connectedAccounts: number;
+          configuredProviders: number;
+          totalProviders: number;
+        };
+        automations: {
+          activeCount: number;
+          enabled: boolean;
+          dmEnabled: boolean;
+        };
+      }>('/content-creator/integrations'),
+    enabled: canFetch,
   });
 }

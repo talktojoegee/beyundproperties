@@ -8,6 +8,7 @@ import {
   HR_NAV_OPERATIONS,
   HR_NESTED_ADDON_SLUGS,
   HrNavItem,
+  isNestedPremiumAddonSlug,
   LOGISTICS_NAV_OPERATIONS,
   LogisticsNavItem,
   PAYROLL_NAV_OPERATIONS,
@@ -116,6 +117,38 @@ export function filterNavByPermissions(
         ? filterNavByPermissions(item.children, permissions)
         : undefined,
     }));
+}
+
+/** Hide nav for installed-but-deactivated addons; gate nested premium children (e.g. Leave under HR). */
+export function filterNavByAddonEntitlements(
+  items: RegistryNavItemDto[],
+  activeAddonSlugs: Set<string>,
+): RegistryNavItemDto[] {
+  const result: RegistryNavItemDto[] = [];
+
+  for (const item of items) {
+    const children = item.children
+      ? filterNavByAddonEntitlements(item.children, activeAddonSlugs)
+      : undefined;
+
+    const slug = item.addonSlug;
+    if (slug) {
+      if (isNestedPremiumAddonSlug(slug) && !activeAddonSlugs.has(slug)) {
+        continue;
+      }
+      if (
+        !isNestedPremiumAddonSlug(slug) &&
+        item.id === slug &&
+        !activeAddonSlugs.has(slug)
+      ) {
+        continue;
+      }
+    }
+
+    result.push({ ...item, children });
+  }
+
+  return result;
 }
 
 /** Ensures CRM always exposes its full operations sub-menu from constants */
@@ -529,7 +562,7 @@ export function buildNavSections(addonItems: AppNavItem[]): AppNavSection[] {
   const sections: AppNavSection[] = [
     {
       title: 'Overview',
-      items: [coreNavItems[0], coreNavItems[1]],
+      items: [coreNavItems[0]],
     },
   ];
 
@@ -549,7 +582,7 @@ export function buildNavSections(addonItems: AppNavItem[]): AppNavSection[] {
 
   sections.push({
     title: 'Manage',
-    items: [coreNavItems[2], coreNavItems[3], coreNavItems[4]],
+    items: [coreNavItems[2], coreNavItems[3], coreNavItems[1], coreNavItems[4]],
   });
 
   return sections;

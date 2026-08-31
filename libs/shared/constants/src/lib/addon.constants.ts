@@ -204,6 +204,7 @@ export const ADDON_SLUGS = {
   MEDIA: 'media',
   WORKFLOW: 'workflow',
   LOGISTICS: 'logistics',
+  CONTENT_CREATOR: 'content-creator',
 } as const;
 
 export type AddonSlug = (typeof ADDON_SLUGS)[keyof typeof ADDON_SLUGS];
@@ -238,6 +239,28 @@ export const PROJECTS_NESTED_ADDON_SLUGS: AddonSlug[] = [ADDON_SLUGS.TASKS];
  * Installed add-ons that should not appear in the sidebar at all.
  */
 export const SUPPRESSED_ADDON_NAV_SLUGS: AddonSlug[] = [ADDON_SLUGS.VISITORS];
+
+/** Where nested premium addons appear in the sidebar (marketplace + docs). */
+export const ADDON_NAV_PARENT_LABELS: Partial<Record<AddonSlug, string>> = {
+  [ADDON_SLUGS.LEAVE]: 'HR → Leave management',
+  [ADDON_SLUGS.AGENTS]: 'Properties → Agents',
+  [ADDON_SLUGS.INSPECTION]: 'Properties → Inspections',
+  [ADDON_SLUGS.TENANCY]: 'Properties → Tenancy',
+  [ADDON_SLUGS.OWNERSHIP]: 'Properties → Ownership',
+  [ADDON_SLUGS.TASKS]: 'Projects → Tasks',
+};
+
+export function getAddonNavPlacementLabel(slug: string): string | null {
+  return ADDON_NAV_PARENT_LABELS[slug as AddonSlug] ?? null;
+}
+
+export function isNestedPremiumAddonSlug(slug: string): boolean {
+  return (
+    HR_NESTED_ADDON_SLUGS.includes(slug as AddonSlug) ||
+    PROPERTIES_NESTED_ADDON_SLUGS.includes(slug as AddonSlug) ||
+    PROJECTS_NESTED_ADDON_SLUGS.includes(slug as AddonSlug)
+  );
+}
 
 /**
  * Add-ons that appear under the Portfolio sidebar section (not Extensions).

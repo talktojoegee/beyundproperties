@@ -34,7 +34,8 @@ import { completeBillingCheckout } from '../../../lib/billing-checkout';
 import { getAddonCheckoutAction } from '../../../lib/marketplace-utils';
 import {
   filterMarketplaceCatalog,
-  partitionMarketplaceCatalog,
+  filterMarketplaceByPricingTab,
+  type MarketplacePricingTab,
 } from '../../../lib/marketplace-catalog-utils';
 import { AddonBillingTermMonths } from '@saas/constants';
 
@@ -59,6 +60,7 @@ export function MarketplaceClient() {
   const cartCount = useCartStore((state) => state.items.length);
 
   const [searchQuery, setSearchQuery] = useState(initialSearch);
+  const [pricingTab, setPricingTab] = useState<MarketplacePricingTab>('free');
   const [selectedAddonSlug, setSelectedAddonSlug] = useState<string | null>(
     null,
   );
@@ -101,8 +103,17 @@ export function MarketplaceClient() {
     [catalog, searchQuery],
   );
 
-  const { portfolio: portfolioAddons, extensions: extensionAddons } = useMemo(
-    () => partitionMarketplaceCatalog(filteredCatalog),
+  const tabCatalog = useMemo(
+    () => filterMarketplaceByPricingTab(filteredCatalog, pricingTab),
+    [filteredCatalog, pricingTab],
+  );
+
+  const freeCount = useMemo(
+    () => filterMarketplaceByPricingTab(filteredCatalog, 'free').length,
+    [filteredCatalog],
+  );
+  const premiumCount = useMemo(
+    () => filterMarketplaceByPricingTab(filteredCatalog, 'premium').length,
     [filteredCatalog],
   );
 
@@ -111,21 +122,19 @@ export function MarketplaceClient() {
 
   const eligibleAddons = useMemo(
     () =>
-      filteredCatalog.filter((addon) => {
+      tabCatalog.filter((addon) => {
         const subscription = subscriptionBySlug.get(addon.slug);
         const hasActiveSubscription = Boolean(
           subscription && ['active', 'trialing'].includes(subscription.status),
         );
         return isAddonCheckoutEligible(addon, hasActiveSubscription);
       }),
-    [filteredCatalog, subscriptionBySlug],
+    [tabCatalog, subscriptionBySlug],
   );
 
   const allSelected =
     eligibleAddons.length > 0 &&
     eligibleAddons.every((addon) => selectedSlugs.has(addon.slug));
-
-  const isSearching = searchQuery.trim().length > 0;
 
   useEffect(() => {
     setQueuedCount(getCheckoutQueue().length);
@@ -344,6 +353,8 @@ export function MarketplaceClient() {
               setTermRequest({ slug: addon.slug, queueRemaining: [] })
             }
             onAddToCart={() => handleAddToCart(addon)}
+            onError={setError}
+            onBanner={setBanner}
           />
         ))}
       </div>
@@ -355,7 +366,7 @@ export function MarketplaceClient() {
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <PageHeader
           title="Marketplace"
-          description="Browse addons, select multiple items, or open details to learn more."
+          description="Install addons like WordPress plugins — activate to show in the sidebar, deactivate to hide without uninstalling."
         />
         <Link href="/dashboard/billing">
           <Button type="button" variant="outline" size="sm">
@@ -439,6 +450,31 @@ export function MarketplaceClient() {
         checkoutPending={checkout.isPending}
       />
 
+      <div className="mb-6 flex flex-wrap gap-2">
+        {(
+          [
+            { id: 'free' as const, label: `Free addons (${freeCount})` },
+            {
+              id: 'premium' as const,
+              label: `Premium addons (${premiumCount})`,
+            },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setPricingTab(tab.id)}
+            className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+              pricingTab === tab.id
+                ? 'border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40'
+                : 'border-slate-200 text-slate-600 hover:border-slate-300 dark:border-slate-700'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
       {catalogLoading && (
         <div className="flex justify-center py-12">
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
@@ -454,41 +490,21 @@ export function MarketplaceClient() {
         </Card>
       ) : null}
 
-      {!catalogLoading && filteredCatalog.length > 0 && isSearching
-        ? renderAddonGrid(filteredCatalog)
-        : null}
-
-      {!catalogLoading && filteredCatalog.length > 0 && !isSearching ? (
-        <div className="space-y-8">
-          {portfolioAddons.length > 0 ? (
-            <section>
-              <div className="mb-4">
-                <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-                  Portfolio
-                </h2>
-                <p className="text-sm text-slate-500 dark:text-slate-400">
-                  Core property and asset management for your workspace.
-                </p>
-              </div>
-              {renderAddonGrid(portfolioAddons)}
-            </section>
-          ) : null}
-
-          {extensionAddons.length > 0 ? (
-            <section>
-              <div className="mb-4">
-                <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-                  Extensions
-                </h2>
-                <p className="text-sm text-slate-500 dark:text-slate-400">
-                  Add-on modules to extend CRM, HR, finance, and operations.
-                </p>
-              </div>
-              {renderAddonGrid(extensionAddons)}
-            </section>
-          ) : null}
-        </div>
+      {!catalogLoading &&
+      filteredCatalog.length > 0 &&
+      tabCatalog.length === 0 ? (
+        <Card>
+          <CardBody className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
+            No {pricingTab === 'free' ? 'free' : 'premium'} addons match
+            {searchQuery.trim() ? ` “${searchQuery.trim()}”` : ''}. Try the
+            other tab or adjust your search.
+          </CardBody>
+        </Card>
       ) : null}
+
+      {!catalogLoading && tabCatalog.length > 0
+        ? renderAddonGrid(tabCatalog)
+        : null}
 
       <AddonBillingTermDialog
         open={Boolean(termRequest)}

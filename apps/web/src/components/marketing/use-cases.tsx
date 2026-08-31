@@ -47,7 +47,7 @@ export function UseCasesSection() {
           {USE_CASES.map((item) => (
             <article
               key={item.title}
-              className="rounded-3xl border border-slate-200/80 bg-white/70 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/50"
+              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
             >
               <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
                 {item.title}

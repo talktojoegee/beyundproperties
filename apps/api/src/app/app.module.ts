@@ -17,8 +17,10 @@ import { AddonBulkSmsModule } from '@saas/addon-bulk-sms';
 import { AddonLogisticsModule } from '@saas/addon-logistics';
 import { AddonWorkflowModule } from '@saas/addon-workflow';
 import { AddonAiAssistantModule } from '@saas/addon-ai-assistant';
+import { AddonContentCreatorModule } from '@saas/addon-content-creator';
 import { AuthModule, JwtAuthGuard } from '@saas/auth';
 import { BillingModule } from '@saas/billing';
+import { AuditModule } from '@saas/audit';
 import { DatabaseModule } from '@saas/database';
 import { FeatureLeasesModule } from '@saas/feature-leases';
 import { AddonEntitlementGuard, MarketplaceModule } from '@saas/marketplace';
@@ -79,9 +81,11 @@ function resolveEnvPath(relativeFromApiDist: string): string {
         AddonLogisticsModule,
         AddonWorkflowModule,
         AddonAiAssistantModule,
+        AddonContentCreatorModule,
       ],
     }),
     BillingModule,
+    AuditModule,
     NotificationsModule,
     FeatureLeasesModule,
   ],

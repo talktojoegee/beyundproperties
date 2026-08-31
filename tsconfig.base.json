@@ -88,6 +88,9 @@
       "@saas/addon-ai-assistant": [
         "./libs/features/addons/ai-assistant/src/index.ts"
       ],
+      "@saas/addon-content-creator": [
+        "./libs/features/addons/content-creator/src/index.ts"
+      ],
       "@saas/ui": ["./libs/frontend/ui/src/index.ts"],
       "@saas/api-client": ["./libs/frontend/api-client/src/index.ts"],
       "@saas/web-auth": ["./libs/frontend/auth/src/index.ts"],

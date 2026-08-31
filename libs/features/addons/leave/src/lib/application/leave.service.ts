@@ -5,7 +5,16 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '@saas/database';
-import { countWorkingDays, expandHolidayRangesToIsoDates } from '@saas/utils';
+import {
+  calculateLeaveBalance,
+  countWorkingDays,
+  expandHolidayRangesToIsoDates,
+  isLeaveTypeApplicableToEmployee,
+  requiresLeaveBalanceCheck,
+  type EmployeeLeaveProfile,
+  type LeaveTypePolicy,
+  type LeaveUsageRecord,
+} from '@saas/utils';
 import {
   CreateLeaveApplicationInput,
   CreateLeaveTypeInput,
@@ -17,6 +26,26 @@ import {
 } from '@saas/validation';
 
 import { LeaveDefaultsService } from './leave-defaults.service';
+
+type LeaveTypeRow = {
+  id: string;
+  name: string;
+  defaultDays: { toNumber(): number } | number;
+  isPaid: boolean;
+  isActive: boolean;
+  isAccruable: boolean;
+  genderApplicability: 'both' | 'male' | 'female';
+  accrualFrequency: 'weekly' | 'monthly' | 'annual' | null;
+  accrualDays: { toNumber(): number } | number | null;
+};
+
+type EmployeeRow = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  gender: string | null;
+  hireDate: Date | null;
+};
 
 @Injectable()
 export class LeaveService {
@@ -149,13 +178,7 @@ export class LeaveService {
     await this.assertUniqueLeaveTypeName(tenantId, name);
 
     const created = await this.prisma.hrLeaveType.create({
-      data: {
-        tenantId,
-        name,
-        defaultDays: input.defaultDays,
-        isPaid: input.isPaid ?? true,
-        isActive: input.isActive ?? true,
-      },
+      data: this.buildLeaveTypeCreateData(tenantId, name, input),
     });
 
     return this.leaveTypeToDto(created);
@@ -178,6 +201,21 @@ export class LeaveService {
           : {}),
         ...(input.isPaid !== undefined ? { isPaid: input.isPaid } : {}),
         ...(input.isActive !== undefined ? { isActive: input.isActive } : {}),
+        ...(input.isAccruable !== undefined
+          ? { isAccruable: input.isAccruable }
+          : {}),
+        ...(input.genderApplicability !== undefined
+          ? { genderApplicability: input.genderApplicability }
+          : {}),
+        ...(input.accrualFrequency !== undefined
+          ? { accrualFrequency: input.accrualFrequency }
+          : {}),
+        ...(input.accrualDays !== undefined
+          ? { accrualDays: input.accrualDays }
+          : {}),
+        ...(input.isAccruable === false
+          ? { accrualFrequency: null, accrualDays: null }
+          : {}),
       },
     });
 
@@ -187,48 +225,33 @@ export class LeaveService {
   async listBalances(tenantId: string) {
     await this.defaults.ensureLeaveTypes(tenantId);
 
-    const [employees, leaveTypes, approvedApplications] = await Promise.all([
-      this.prisma.hrEmployee.findMany({
-        where: { tenantId, deletedAt: null, status: { not: 'terminated' } },
-        select: { id: true, firstName: true, lastName: true },
-        orderBy: [{ lastName: 'asc' }, { firstName: 'asc' }],
-      }),
-      this.prisma.hrLeaveType.findMany({
-        where: { tenantId, isActive: true },
-        orderBy: { name: 'asc' },
-      }),
-      this.prisma.hrLeaveApplication.findMany({
-        where: { tenantId, status: 'approved' },
-        select: {
-          employeeId: true,
-          leaveType: true,
-          days: true,
-        },
-      }),
+    const [employees, leaveTypes, applications] = await Promise.all([
+      this.loadActiveEmployees(tenantId),
+      this.loadActiveLeaveTypes(tenantId),
+      this.loadBalanceApplications(tenantId),
     ]);
 
-    const usedDays = new Map<string, number>();
-    for (const application of approvedApplications) {
-      const key = `${application.employeeId}:${application.leaveType}`;
-      usedDays.set(key, (usedDays.get(key) ?? 0) + Number(application.days));
+    return employees.flatMap((employee) =>
+      this.buildEmployeeBalances(employee, leaveTypes, applications),
+    );
+  }
+
+  async listMyBalances(tenantId: string, viewerUserId: string) {
+    await this.defaults.ensureLeaveTypes(tenantId);
+
+    const employee = await this.findEmployeeForUser(tenantId, viewerUserId);
+    if (!employee) {
+      throw new BadRequestException(
+        'No employee profile is linked to your account',
+      );
     }
 
-    const balances = employees.flatMap((employee) =>
-      leaveTypes.map((leaveType) => {
-        const allocatedDays = Number(leaveType.defaultDays);
-        const used = usedDays.get(`${employee.id}:${leaveType.name}`) ?? 0;
-        return {
-          employeeId: employee.id,
-          employeeName: `${employee.firstName} ${employee.lastName}`.trim(),
-          leaveType: leaveType.name,
-          allocatedDays,
-          usedDays: used,
-          remainingDays: Math.max(allocatedDays - used, 0),
-        };
-      }),
-    );
+    const [leaveTypes, applications] = await Promise.all([
+      this.loadActiveLeaveTypes(tenantId),
+      this.loadBalanceApplications(tenantId, employee.id),
+    ]);
 
-    return balances;
+    return this.buildEmployeeBalances(employee, leaveTypes, applications);
   }
 
   async getTypeSummaries(tenantId: string) {
@@ -338,6 +361,13 @@ export class LeaveService {
       );
     }
 
+    const leaveTypeName = input.leaveType.trim();
+    const leaveType = await this.requireActiveLeaveTypeByName(
+      tenantId,
+      leaveTypeName,
+    );
+    this.assertLeaveTypeEligibility(leaveType, employee);
+
     const startDate = this.parseDate(input.startDate);
     const endDate = this.parseDate(input.endDate);
     if (endDate < startDate) {
@@ -356,11 +386,18 @@ export class LeaveService {
       );
     }
 
+    await this.assertLeaveBalanceAvailable(
+      tenantId,
+      employee,
+      this.toLeaveTypePolicy(leaveType),
+      days,
+    );
+
     const created = await this.prisma.hrLeaveApplication.create({
       data: {
         tenantId,
         employeeId: employee.id,
-        leaveType: input.leaveType.trim(),
+        leaveType: leaveTypeName,
         startDate,
         endDate,
         days,
@@ -387,7 +424,13 @@ export class LeaveService {
       where: { id, tenantId },
       include: {
         employee: {
-          select: { firstName: true, lastName: true },
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            gender: true,
+            hireDate: true,
+          },
         },
         approver: {
           select: { firstName: true, lastName: true, email: true },
@@ -401,6 +444,21 @@ export class LeaveService {
 
     if (existing.status !== 'pending' && input.status !== 'cancelled') {
       throw new BadRequestException('Only pending applications can be updated');
+    }
+
+    if (input.status === 'approved') {
+      const leaveType = await this.requireActiveLeaveTypeByName(
+        tenantId,
+        existing.leaveType,
+      );
+      this.assertLeaveTypeEligibility(leaveType, existing.employee);
+      await this.assertLeaveBalanceAvailable(
+        tenantId,
+        existing.employee,
+        this.toLeaveTypePolicy(leaveType),
+        Number(existing.days),
+        id,
+      );
     }
 
     const updated = await this.prisma.hrLeaveApplication.update({
@@ -475,26 +533,216 @@ export class LeaveService {
     return this.applicationToDto(updated, employee?.id ?? null);
   }
 
-  private async findEmployeeForUser(tenantId: string, userId: string) {
-    return this.prisma.hrEmployee.findFirst({
-      where: { tenantId, userId, deletedAt: null },
-      select: { id: true },
+  private buildLeaveTypeCreateData(
+    tenantId: string,
+    name: string,
+    input: CreateLeaveTypeInput,
+  ) {
+    const isAccruable = input.isAccruable ?? false;
+    return {
+      tenantId,
+      name,
+      defaultDays: input.defaultDays,
+      isPaid: input.isPaid ?? true,
+      isActive: input.isActive ?? true,
+      isAccruable,
+      genderApplicability: input.genderApplicability ?? 'both',
+      accrualFrequency: isAccruable ? (input.accrualFrequency ?? null) : null,
+      accrualDays: isAccruable ? (input.accrualDays ?? null) : null,
+    };
+  }
+
+  private async loadActiveEmployees(tenantId: string): Promise<EmployeeRow[]> {
+    return this.prisma.hrEmployee.findMany({
+      where: { tenantId, deletedAt: null, status: { not: 'terminated' } },
+      select: {
+        id: true,
+        firstName: true,
+        lastName: true,
+        gender: true,
+        hireDate: true,
+      },
+      orderBy: [{ lastName: 'asc' }, { firstName: 'asc' }],
     });
   }
 
-  private leaveTypeToDto(row: {
-    id: string;
-    name: string;
-    defaultDays: { toNumber(): number } | number;
-    isPaid: boolean;
-    isActive: boolean;
-  }) {
+  private async loadActiveLeaveTypes(
+    tenantId: string,
+  ): Promise<LeaveTypeRow[]> {
+    return this.prisma.hrLeaveType.findMany({
+      where: { tenantId, isActive: true },
+      orderBy: { name: 'asc' },
+    });
+  }
+
+  private async loadBalanceApplications(
+    tenantId: string,
+    employeeId?: string,
+  ): Promise<Array<LeaveUsageRecord & { employeeId: string }>> {
+    const rows = await this.prisma.hrLeaveApplication.findMany({
+      where: {
+        tenantId,
+        ...(employeeId ? { employeeId } : {}),
+        status: { in: ['pending', 'approved'] },
+      },
+      select: {
+        employeeId: true,
+        leaveType: true,
+        days: true,
+        status: true,
+      },
+    });
+
+    return rows.map((row) => ({
+      employeeId: row.employeeId,
+      leaveType: row.leaveType,
+      days: Number(row.days),
+      status: row.status,
+    }));
+  }
+
+  private buildEmployeeBalances(
+    employee: EmployeeRow,
+    leaveTypes: LeaveTypeRow[],
+    applications: Array<LeaveUsageRecord & { employeeId: string }>,
+  ) {
+    const profile = this.toEmployeeProfile(employee);
+    const employeeApplications = applications.filter(
+      (application) => application.employeeId === employee.id,
+    );
+
+    return leaveTypes
+      .filter((leaveType) =>
+        isLeaveTypeApplicableToEmployee(
+          this.toLeaveTypePolicy(leaveType),
+          employee.gender,
+        ),
+      )
+      .map((leaveType) => {
+        const balance = calculateLeaveBalance(
+          this.toLeaveTypePolicy(leaveType),
+          profile,
+          employeeApplications,
+        );
+
+        return {
+          employeeId: employee.id,
+          employeeName: `${employee.firstName} ${employee.lastName}`.trim(),
+          leaveType: balance.leaveType,
+          allocatedDays: balance.allocatedDays,
+          usedDays: balance.usedDays,
+          pendingDays: balance.pendingDays,
+          remainingDays: balance.remainingDays,
+          isAccruable: balance.isAccruable,
+          genderApplicability: balance.genderApplicability,
+        };
+      });
+  }
+
+  private async assertLeaveBalanceAvailable(
+    tenantId: string,
+    employee: EmployeeRow,
+    policy: LeaveTypePolicy,
+    requestedDays: number,
+    excludeApplicationId?: string,
+  ) {
+    if (!requiresLeaveBalanceCheck(policy)) {
+      return;
+    }
+
+    const applications = await this.prisma.hrLeaveApplication.findMany({
+      where: {
+        tenantId,
+        employeeId: employee.id,
+        status: { in: ['pending', 'approved'] },
+        ...(excludeApplicationId ? { id: { not: excludeApplicationId } } : {}),
+      },
+      select: {
+        leaveType: true,
+        days: true,
+        status: true,
+      },
+    });
+
+    const usage = applications.map((row) => ({
+      leaveType: row.leaveType,
+      days: Number(row.days),
+      status: row.status as LeaveUsageRecord['status'],
+    }));
+
+    const balance = calculateLeaveBalance(
+      policy,
+      this.toEmployeeProfile(employee),
+      usage,
+    );
+    const available =
+      balance.allocatedDays - balance.usedDays - balance.pendingDays;
+
+    if (requestedDays > available) {
+      throw new BadRequestException(
+        `Insufficient ${policy.name} balance. Available: ${Math.max(available, 0)} day(s), requested: ${requestedDays} day(s).`,
+      );
+    }
+  }
+
+  private assertLeaveTypeEligibility(
+    leaveType: LeaveTypeRow,
+    employee: Pick<EmployeeRow, 'gender'>,
+  ) {
+    if (
+      !isLeaveTypeApplicableToEmployee(
+        this.toLeaveTypePolicy(leaveType),
+        employee.gender,
+      )
+    ) {
+      throw new BadRequestException(
+        `${leaveType.name} is not available for your employee profile.`,
+      );
+    }
+  }
+
+  private toLeaveTypePolicy(row: LeaveTypeRow): LeaveTypePolicy {
+    return {
+      name: row.name,
+      defaultDays: Number(row.defaultDays),
+      isAccruable: row.isAccruable,
+      genderApplicability: row.genderApplicability,
+      accrualFrequency: row.accrualFrequency,
+      accrualDays: row.accrualDays == null ? null : Number(row.accrualDays),
+    };
+  }
+
+  private toEmployeeProfile(employee: EmployeeRow): EmployeeLeaveProfile {
+    return {
+      gender: employee.gender,
+      hireDate: employee.hireDate,
+    };
+  }
+
+  private async findEmployeeForUser(tenantId: string, userId: string) {
+    return this.prisma.hrEmployee.findFirst({
+      where: { tenantId, userId, deletedAt: null },
+      select: {
+        id: true,
+        firstName: true,
+        lastName: true,
+        gender: true,
+        hireDate: true,
+      },
+    });
+  }
+
+  private leaveTypeToDto(row: LeaveTypeRow & { id: string }) {
     return {
       id: row.id,
       name: row.name,
       defaultDays: Number(row.defaultDays),
       isPaid: row.isPaid,
       isActive: row.isActive,
+      isAccruable: row.isAccruable,
+      genderApplicability: row.genderApplicability,
+      accrualFrequency: row.accrualFrequency,
+      accrualDays: row.accrualDays == null ? null : Number(row.accrualDays),
     };
   }
 
@@ -505,6 +753,27 @@ export class LeaveService {
 
     if (!row) {
       throw new NotFoundException('Leave type not found');
+    }
+
+    return row;
+  }
+
+  private async requireActiveLeaveTypeByName(
+    tenantId: string,
+    name: string,
+  ): Promise<LeaveTypeRow & { id: string }> {
+    await this.defaults.ensureLeaveTypes(tenantId);
+
+    const row = await this.prisma.hrLeaveType.findFirst({
+      where: {
+        tenantId,
+        name: { equals: name, mode: 'insensitive' },
+        isActive: true,
+      },
+    });
+
+    if (!row) {
+      throw new BadRequestException('Selected leave type is not available');
     }
 
     return row;

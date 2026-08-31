@@ -7,13 +7,13 @@ type Size = 'sm' | 'md' | 'lg';
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-600/25 hover:shadow-brand-600/40',
+    'bg-brand-600 text-white shadow-sm hover:bg-brand-700 dark:bg-brand-600 dark:hover:bg-brand-500',
   secondary:
-    'border border-white/50 bg-white/60 text-slate-900 shadow-sm backdrop-blur-sm hover:bg-white/80 dark:border-white/10 dark:bg-slate-800/60 dark:text-slate-100',
+    'border border-slate-200 bg-white text-slate-900 shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800',
   outline:
-    'border border-slate-300/80 bg-white/50 text-slate-700 shadow-sm hover:bg-white/80 dark:border-white/10 dark:bg-slate-900/50 dark:text-slate-200',
+    'border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800',
   ghost:
-    'bg-transparent text-slate-700 hover:bg-white/50 dark:text-slate-200 dark:hover:bg-white/5',
+    'bg-transparent text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800',
   inverse: 'bg-white text-slate-900 hover:bg-slate-100',
 };
 

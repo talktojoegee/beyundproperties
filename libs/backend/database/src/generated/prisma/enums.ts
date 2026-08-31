@@ -26,6 +26,13 @@ export const MembershipStatus = {
 export type MembershipStatus =
   (typeof MembershipStatus)[keyof typeof MembershipStatus];
 
+export const OAuthProvider = {
+  google: 'google',
+  facebook: 'facebook',
+} as const;
+
+export type OAuthProvider = (typeof OAuthProvider)[keyof typeof OAuthProvider];
+
 export const AdminUserStatus = {
   active: 'active',
   suspended: 'suspended',
@@ -384,6 +391,24 @@ export const PayrollRunStatus = {
 
 export type PayrollRunStatus =
   (typeof PayrollRunStatus)[keyof typeof PayrollRunStatus];
+
+export const HrLeaveGenderApplicability = {
+  both: 'both',
+  male: 'male',
+  female: 'female',
+} as const;
+
+export type HrLeaveGenderApplicability =
+  (typeof HrLeaveGenderApplicability)[keyof typeof HrLeaveGenderApplicability];
+
+export const HrLeaveAccrualFrequency = {
+  weekly: 'weekly',
+  monthly: 'monthly',
+  annual: 'annual',
+} as const;
+
+export type HrLeaveAccrualFrequency =
+  (typeof HrLeaveAccrualFrequency)[keyof typeof HrLeaveAccrualFrequency];
 
 export const ProjectStatus = {
   planning: 'planning',
@@ -967,3 +992,138 @@ export const LogisticsContactRole = {
 
 export type LogisticsContactRole =
   (typeof LogisticsContactRole)[keyof typeof LogisticsContactRole];
+
+export const CreatorSocialPlatform = {
+  facebook: 'facebook',
+  instagram: 'instagram',
+  linkedin: 'linkedin',
+  x: 'x',
+  tiktok: 'tiktok',
+  youtube: 'youtube',
+  threads: 'threads',
+  pinterest: 'pinterest',
+  bluesky: 'bluesky',
+} as const;
+
+export type CreatorSocialPlatform =
+  (typeof CreatorSocialPlatform)[keyof typeof CreatorSocialPlatform];
+
+export const CreatorSocialAccountStatus = {
+  pending: 'pending',
+  connected: 'connected',
+  expired: 'expired',
+  disconnected: 'disconnected',
+  error: 'error',
+} as const;
+
+export type CreatorSocialAccountStatus =
+  (typeof CreatorSocialAccountStatus)[keyof typeof CreatorSocialAccountStatus];
+
+export const CreatorPostStatus = {
+  draft: 'draft',
+  pending_review: 'pending_review',
+  approved: 'approved',
+  scheduled: 'scheduled',
+  publishing: 'publishing',
+  published: 'published',
+  failed: 'failed',
+  cancelled: 'cancelled',
+} as const;
+
+export type CreatorPostStatus =
+  (typeof CreatorPostStatus)[keyof typeof CreatorPostStatus];
+
+export const CreatorPublishJobStatus = {
+  pending: 'pending',
+  validating: 'validating',
+  queued: 'queued',
+  processing: 'processing',
+  completed: 'completed',
+  failed: 'failed',
+  retrying: 'retrying',
+  dead_letter: 'dead_letter',
+} as const;
+
+export type CreatorPublishJobStatus =
+  (typeof CreatorPublishJobStatus)[keyof typeof CreatorPublishJobStatus];
+
+export const CreatorAuditAction = {
+  account_connected: 'account_connected',
+  account_disconnected: 'account_disconnected',
+  account_refreshed: 'account_refreshed',
+  post_created: 'post_created',
+  post_updated: 'post_updated',
+  post_scheduled: 'post_scheduled',
+  post_published: 'post_published',
+  post_failed: 'post_failed',
+  settings_updated: 'settings_updated',
+  brand_kit_updated: 'brand_kit_updated',
+  oauth_started: 'oauth_started',
+  oauth_completed: 'oauth_completed',
+  oauth_failed: 'oauth_failed',
+  agent_confirmation_required: 'agent_confirmation_required',
+  agent_tool_executed: 'agent_tool_executed',
+  engagement_synced: 'engagement_synced',
+  engagement_replied: 'engagement_replied',
+  engagement_read: 'engagement_read',
+  post_submitted_for_review: 'post_submitted_for_review',
+  post_approved: 'post_approved',
+  post_rejected: 'post_rejected',
+  campaign_created: 'campaign_created',
+  campaign_updated: 'campaign_updated',
+  automation_created: 'automation_created',
+  automation_updated: 'automation_updated',
+} as const;
+
+export type CreatorAuditAction =
+  (typeof CreatorAuditAction)[keyof typeof CreatorAuditAction];
+
+export const CreatorEngagementType = {
+  comment: 'comment',
+  mention: 'mention',
+  dm: 'dm',
+  reply: 'reply',
+} as const;
+
+export type CreatorEngagementType =
+  (typeof CreatorEngagementType)[keyof typeof CreatorEngagementType];
+
+export const CreatorEngagementStatus = {
+  unread: 'unread',
+  read: 'read',
+  replied: 'replied',
+  archived: 'archived',
+  hidden: 'hidden',
+} as const;
+
+export type CreatorEngagementStatus =
+  (typeof CreatorEngagementStatus)[keyof typeof CreatorEngagementStatus];
+
+export const CreatorCampaignStatus = {
+  draft: 'draft',
+  active: 'active',
+  paused: 'paused',
+  completed: 'completed',
+  archived: 'archived',
+} as const;
+
+export type CreatorCampaignStatus =
+  (typeof CreatorCampaignStatus)[keyof typeof CreatorCampaignStatus];
+
+export const CreatorAutomationTrigger = {
+  engagement_keyword: 'engagement_keyword',
+  engagement_comment: 'engagement_comment',
+  post_published: 'post_published',
+} as const;
+
+export type CreatorAutomationTrigger =
+  (typeof CreatorAutomationTrigger)[keyof typeof CreatorAutomationTrigger];
+
+export const CreatorAutomationAction = {
+  send_dm: 'send_dm',
+  reply_comment: 'reply_comment',
+  notify_team: 'notify_team',
+} as const;
+
+export type CreatorAutomationAction =
+  (typeof CreatorAutomationAction)[keyof typeof CreatorAutomationAction];

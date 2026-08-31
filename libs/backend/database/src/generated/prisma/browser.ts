@@ -32,6 +32,11 @@ export type Tenant = Prisma.TenantModel;
  */
 export type User = Prisma.UserModel;
 /**
+ * Model UserOAuthAccount
+ *
+ */
+export type UserOAuthAccount = Prisma.UserOAuthAccountModel;
+/**
  * Model AdminUser
  *
  */
@@ -813,3 +818,84 @@ export type LogisticsRiderCommission = Prisma.LogisticsRiderCommissionModel;
  *
  */
 export type LogisticsContact = Prisma.LogisticsContactModel;
+/**
+ * Model CreatorSettings
+ *
+ */
+export type CreatorSettings = Prisma.CreatorSettingsModel;
+/**
+ * Model CreatorBrandKit
+ *
+ */
+export type CreatorBrandKit = Prisma.CreatorBrandKitModel;
+/**
+ * Model CreatorSocialAccount
+ *
+ */
+export type CreatorSocialAccount = Prisma.CreatorSocialAccountModel;
+/**
+ * Model CreatorSocialAccountGroup
+ *
+ */
+export type CreatorSocialAccountGroup = Prisma.CreatorSocialAccountGroupModel;
+/**
+ * Model CreatorSocialAccountGroupMember
+ *
+ */
+export type CreatorSocialAccountGroupMember =
+  Prisma.CreatorSocialAccountGroupMemberModel;
+/**
+ * Model CreatorPost
+ *
+ */
+export type CreatorPost = Prisma.CreatorPostModel;
+/**
+ * Model CreatorPostVariant
+ *
+ */
+export type CreatorPostVariant = Prisma.CreatorPostVariantModel;
+/**
+ * Model CreatorPostMedia
+ *
+ */
+export type CreatorPostMedia = Prisma.CreatorPostMediaModel;
+/**
+ * Model CreatorPostTarget
+ *
+ */
+export type CreatorPostTarget = Prisma.CreatorPostTargetModel;
+/**
+ * Model CreatorPublishJob
+ *
+ */
+export type CreatorPublishJob = Prisma.CreatorPublishJobModel;
+/**
+ * Model CreatorOAuthState
+ *
+ */
+export type CreatorOAuthState = Prisma.CreatorOAuthStateModel;
+/**
+ * Model CreatorAuditLog
+ *
+ */
+export type CreatorAuditLog = Prisma.CreatorAuditLogModel;
+/**
+ * Model CreatorScheduleSlot
+ *
+ */
+export type CreatorScheduleSlot = Prisma.CreatorScheduleSlotModel;
+/**
+ * Model CreatorEngagementItem
+ *
+ */
+export type CreatorEngagementItem = Prisma.CreatorEngagementItemModel;
+/**
+ * Model CreatorCampaign
+ *
+ */
+export type CreatorCampaign = Prisma.CreatorCampaignModel;
+/**
+ * Model CreatorAutomation
+ *
+ */
+export type CreatorAutomation = Prisma.CreatorAutomationModel;

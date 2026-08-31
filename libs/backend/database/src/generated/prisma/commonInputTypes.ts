@@ -350,6 +350,39 @@ export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>;
 };
 
+export type EnumOAuthProviderFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.OAuthProvider
+    | Prisma.EnumOAuthProviderFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.OAuthProvider[]
+    | Prisma.ListEnumOAuthProviderFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.OAuthProvider[]
+    | Prisma.ListEnumOAuthProviderFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumOAuthProviderFilter<$PrismaModel>
+    | $Enums.OAuthProvider;
+};
+
+export type EnumOAuthProviderWithAggregatesFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.OAuthProvider
+    | Prisma.EnumOAuthProviderFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.OAuthProvider[]
+    | Prisma.ListEnumOAuthProviderFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.OAuthProvider[]
+    | Prisma.ListEnumOAuthProviderFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumOAuthProviderWithAggregatesFilter<$PrismaModel>
+    | $Enums.OAuthProvider;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumOAuthProviderFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumOAuthProviderFilter<$PrismaModel>;
+};
+
 export type EnumAdminUserStatusFilter<$PrismaModel = never> = {
   equals?:
     | $Enums.AdminUserStatus
@@ -1951,6 +1984,84 @@ export type EnumPayrollRunStatusWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>;
   _min?: Prisma.NestedEnumPayrollRunStatusFilter<$PrismaModel>;
   _max?: Prisma.NestedEnumPayrollRunStatusFilter<$PrismaModel>;
+};
+
+export type EnumHrLeaveGenderApplicabilityFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.HrLeaveGenderApplicability
+    | Prisma.EnumHrLeaveGenderApplicabilityFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.HrLeaveGenderApplicability[]
+    | Prisma.ListEnumHrLeaveGenderApplicabilityFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.HrLeaveGenderApplicability[]
+    | Prisma.ListEnumHrLeaveGenderApplicabilityFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumHrLeaveGenderApplicabilityFilter<$PrismaModel>
+    | $Enums.HrLeaveGenderApplicability;
+};
+
+export type EnumHrLeaveAccrualFrequencyNullableFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.HrLeaveAccrualFrequency
+    | Prisma.EnumHrLeaveAccrualFrequencyFieldRefInput<$PrismaModel>
+    | null;
+  in?:
+    | $Enums.HrLeaveAccrualFrequency[]
+    | Prisma.ListEnumHrLeaveAccrualFrequencyFieldRefInput<$PrismaModel>
+    | null;
+  notIn?:
+    | $Enums.HrLeaveAccrualFrequency[]
+    | Prisma.ListEnumHrLeaveAccrualFrequencyFieldRefInput<$PrismaModel>
+    | null;
+  not?:
+    | Prisma.NestedEnumHrLeaveAccrualFrequencyNullableFilter<$PrismaModel>
+    | $Enums.HrLeaveAccrualFrequency
+    | null;
+};
+
+export type EnumHrLeaveGenderApplicabilityWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.HrLeaveGenderApplicability
+    | Prisma.EnumHrLeaveGenderApplicabilityFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.HrLeaveGenderApplicability[]
+    | Prisma.ListEnumHrLeaveGenderApplicabilityFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.HrLeaveGenderApplicability[]
+    | Prisma.ListEnumHrLeaveGenderApplicabilityFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumHrLeaveGenderApplicabilityWithAggregatesFilter<$PrismaModel>
+    | $Enums.HrLeaveGenderApplicability;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumHrLeaveGenderApplicabilityFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumHrLeaveGenderApplicabilityFilter<$PrismaModel>;
+};
+
+export type EnumHrLeaveAccrualFrequencyNullableWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.HrLeaveAccrualFrequency
+    | Prisma.EnumHrLeaveAccrualFrequencyFieldRefInput<$PrismaModel>
+    | null;
+  in?:
+    | $Enums.HrLeaveAccrualFrequency[]
+    | Prisma.ListEnumHrLeaveAccrualFrequencyFieldRefInput<$PrismaModel>
+    | null;
+  notIn?:
+    | $Enums.HrLeaveAccrualFrequency[]
+    | Prisma.ListEnumHrLeaveAccrualFrequencyFieldRefInput<$PrismaModel>
+    | null;
+  not?:
+    | Prisma.NestedEnumHrLeaveAccrualFrequencyNullableWithAggregatesFilter<$PrismaModel>
+    | $Enums.HrLeaveAccrualFrequency
+    | null;
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumHrLeaveAccrualFrequencyNullableFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumHrLeaveAccrualFrequencyNullableFilter<$PrismaModel>;
 };
 
 export type EnumProjectStatusFilter<$PrismaModel = never> = {
@@ -4186,6 +4297,395 @@ export type EnumLogisticsContactRoleWithAggregatesFilter<$PrismaModel = never> =
     _max?: Prisma.NestedEnumLogisticsContactRoleFilter<$PrismaModel>;
   };
 
+export type EnumCreatorSocialPlatformFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorSocialPlatform
+    | Prisma.EnumCreatorSocialPlatformFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorSocialPlatform[]
+    | Prisma.ListEnumCreatorSocialPlatformFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorSocialPlatform[]
+    | Prisma.ListEnumCreatorSocialPlatformFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorSocialPlatformFilter<$PrismaModel>
+    | $Enums.CreatorSocialPlatform;
+};
+
+export type EnumCreatorSocialAccountStatusFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorSocialAccountStatus
+    | Prisma.EnumCreatorSocialAccountStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorSocialAccountStatus[]
+    | Prisma.ListEnumCreatorSocialAccountStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorSocialAccountStatus[]
+    | Prisma.ListEnumCreatorSocialAccountStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorSocialAccountStatusFilter<$PrismaModel>
+    | $Enums.CreatorSocialAccountStatus;
+};
+
+export type EnumCreatorSocialPlatformWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.CreatorSocialPlatform
+    | Prisma.EnumCreatorSocialPlatformFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorSocialPlatform[]
+    | Prisma.ListEnumCreatorSocialPlatformFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorSocialPlatform[]
+    | Prisma.ListEnumCreatorSocialPlatformFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorSocialPlatformWithAggregatesFilter<$PrismaModel>
+    | $Enums.CreatorSocialPlatform;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumCreatorSocialPlatformFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumCreatorSocialPlatformFilter<$PrismaModel>;
+};
+
+export type EnumCreatorSocialAccountStatusWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.CreatorSocialAccountStatus
+    | Prisma.EnumCreatorSocialAccountStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorSocialAccountStatus[]
+    | Prisma.ListEnumCreatorSocialAccountStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorSocialAccountStatus[]
+    | Prisma.ListEnumCreatorSocialAccountStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorSocialAccountStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.CreatorSocialAccountStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumCreatorSocialAccountStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumCreatorSocialAccountStatusFilter<$PrismaModel>;
+};
+
+export type EnumCreatorPostStatusFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorPostStatus
+    | Prisma.EnumCreatorPostStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorPostStatus[]
+    | Prisma.ListEnumCreatorPostStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorPostStatus[]
+    | Prisma.ListEnumCreatorPostStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorPostStatusFilter<$PrismaModel>
+    | $Enums.CreatorPostStatus;
+};
+
+export type EnumCreatorPostStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorPostStatus
+    | Prisma.EnumCreatorPostStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorPostStatus[]
+    | Prisma.ListEnumCreatorPostStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorPostStatus[]
+    | Prisma.ListEnumCreatorPostStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorPostStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.CreatorPostStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumCreatorPostStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumCreatorPostStatusFilter<$PrismaModel>;
+};
+
+export type EnumCreatorPublishJobStatusFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorPublishJobStatus
+    | Prisma.EnumCreatorPublishJobStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorPublishJobStatus[]
+    | Prisma.ListEnumCreatorPublishJobStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorPublishJobStatus[]
+    | Prisma.ListEnumCreatorPublishJobStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorPublishJobStatusFilter<$PrismaModel>
+    | $Enums.CreatorPublishJobStatus;
+};
+
+export type EnumCreatorPublishJobStatusWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.CreatorPublishJobStatus
+    | Prisma.EnumCreatorPublishJobStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorPublishJobStatus[]
+    | Prisma.ListEnumCreatorPublishJobStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorPublishJobStatus[]
+    | Prisma.ListEnumCreatorPublishJobStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorPublishJobStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.CreatorPublishJobStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumCreatorPublishJobStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumCreatorPublishJobStatusFilter<$PrismaModel>;
+};
+
+export type EnumCreatorAuditActionFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorAuditAction
+    | Prisma.EnumCreatorAuditActionFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorAuditAction[]
+    | Prisma.ListEnumCreatorAuditActionFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorAuditAction[]
+    | Prisma.ListEnumCreatorAuditActionFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorAuditActionFilter<$PrismaModel>
+    | $Enums.CreatorAuditAction;
+};
+
+export type EnumCreatorAuditActionWithAggregatesFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorAuditAction
+    | Prisma.EnumCreatorAuditActionFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorAuditAction[]
+    | Prisma.ListEnumCreatorAuditActionFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorAuditAction[]
+    | Prisma.ListEnumCreatorAuditActionFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorAuditActionWithAggregatesFilter<$PrismaModel>
+    | $Enums.CreatorAuditAction;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumCreatorAuditActionFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumCreatorAuditActionFilter<$PrismaModel>;
+};
+
+export type EnumCreatorSocialPlatformNullableFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorSocialPlatform
+    | Prisma.EnumCreatorSocialPlatformFieldRefInput<$PrismaModel>
+    | null;
+  in?:
+    | $Enums.CreatorSocialPlatform[]
+    | Prisma.ListEnumCreatorSocialPlatformFieldRefInput<$PrismaModel>
+    | null;
+  notIn?:
+    | $Enums.CreatorSocialPlatform[]
+    | Prisma.ListEnumCreatorSocialPlatformFieldRefInput<$PrismaModel>
+    | null;
+  not?:
+    | Prisma.NestedEnumCreatorSocialPlatformNullableFilter<$PrismaModel>
+    | $Enums.CreatorSocialPlatform
+    | null;
+};
+
+export type EnumCreatorSocialPlatformNullableWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.CreatorSocialPlatform
+    | Prisma.EnumCreatorSocialPlatformFieldRefInput<$PrismaModel>
+    | null;
+  in?:
+    | $Enums.CreatorSocialPlatform[]
+    | Prisma.ListEnumCreatorSocialPlatformFieldRefInput<$PrismaModel>
+    | null;
+  notIn?:
+    | $Enums.CreatorSocialPlatform[]
+    | Prisma.ListEnumCreatorSocialPlatformFieldRefInput<$PrismaModel>
+    | null;
+  not?:
+    | Prisma.NestedEnumCreatorSocialPlatformNullableWithAggregatesFilter<$PrismaModel>
+    | $Enums.CreatorSocialPlatform
+    | null;
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumCreatorSocialPlatformNullableFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumCreatorSocialPlatformNullableFilter<$PrismaModel>;
+};
+
+export type EnumCreatorEngagementTypeFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorEngagementType
+    | Prisma.EnumCreatorEngagementTypeFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorEngagementType[]
+    | Prisma.ListEnumCreatorEngagementTypeFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorEngagementType[]
+    | Prisma.ListEnumCreatorEngagementTypeFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorEngagementTypeFilter<$PrismaModel>
+    | $Enums.CreatorEngagementType;
+};
+
+export type EnumCreatorEngagementStatusFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorEngagementStatus
+    | Prisma.EnumCreatorEngagementStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorEngagementStatus[]
+    | Prisma.ListEnumCreatorEngagementStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorEngagementStatus[]
+    | Prisma.ListEnumCreatorEngagementStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorEngagementStatusFilter<$PrismaModel>
+    | $Enums.CreatorEngagementStatus;
+};
+
+export type EnumCreatorEngagementTypeWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.CreatorEngagementType
+    | Prisma.EnumCreatorEngagementTypeFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorEngagementType[]
+    | Prisma.ListEnumCreatorEngagementTypeFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorEngagementType[]
+    | Prisma.ListEnumCreatorEngagementTypeFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorEngagementTypeWithAggregatesFilter<$PrismaModel>
+    | $Enums.CreatorEngagementType;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumCreatorEngagementTypeFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumCreatorEngagementTypeFilter<$PrismaModel>;
+};
+
+export type EnumCreatorEngagementStatusWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.CreatorEngagementStatus
+    | Prisma.EnumCreatorEngagementStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorEngagementStatus[]
+    | Prisma.ListEnumCreatorEngagementStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorEngagementStatus[]
+    | Prisma.ListEnumCreatorEngagementStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorEngagementStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.CreatorEngagementStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumCreatorEngagementStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumCreatorEngagementStatusFilter<$PrismaModel>;
+};
+
+export type EnumCreatorCampaignStatusFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorCampaignStatus
+    | Prisma.EnumCreatorCampaignStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorCampaignStatus[]
+    | Prisma.ListEnumCreatorCampaignStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorCampaignStatus[]
+    | Prisma.ListEnumCreatorCampaignStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorCampaignStatusFilter<$PrismaModel>
+    | $Enums.CreatorCampaignStatus;
+};
+
+export type EnumCreatorCampaignStatusWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.CreatorCampaignStatus
+    | Prisma.EnumCreatorCampaignStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorCampaignStatus[]
+    | Prisma.ListEnumCreatorCampaignStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorCampaignStatus[]
+    | Prisma.ListEnumCreatorCampaignStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorCampaignStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.CreatorCampaignStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumCreatorCampaignStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumCreatorCampaignStatusFilter<$PrismaModel>;
+};
+
+export type EnumCreatorAutomationTriggerFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorAutomationTrigger
+    | Prisma.EnumCreatorAutomationTriggerFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorAutomationTrigger[]
+    | Prisma.ListEnumCreatorAutomationTriggerFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorAutomationTrigger[]
+    | Prisma.ListEnumCreatorAutomationTriggerFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorAutomationTriggerFilter<$PrismaModel>
+    | $Enums.CreatorAutomationTrigger;
+};
+
+export type EnumCreatorAutomationActionFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorAutomationAction
+    | Prisma.EnumCreatorAutomationActionFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorAutomationAction[]
+    | Prisma.ListEnumCreatorAutomationActionFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorAutomationAction[]
+    | Prisma.ListEnumCreatorAutomationActionFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorAutomationActionFilter<$PrismaModel>
+    | $Enums.CreatorAutomationAction;
+};
+
+export type EnumCreatorAutomationTriggerWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.CreatorAutomationTrigger
+    | Prisma.EnumCreatorAutomationTriggerFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorAutomationTrigger[]
+    | Prisma.ListEnumCreatorAutomationTriggerFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorAutomationTrigger[]
+    | Prisma.ListEnumCreatorAutomationTriggerFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorAutomationTriggerWithAggregatesFilter<$PrismaModel>
+    | $Enums.CreatorAutomationTrigger;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumCreatorAutomationTriggerFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumCreatorAutomationTriggerFilter<$PrismaModel>;
+};
+
+export type EnumCreatorAutomationActionWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.CreatorAutomationAction
+    | Prisma.EnumCreatorAutomationActionFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorAutomationAction[]
+    | Prisma.ListEnumCreatorAutomationActionFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorAutomationAction[]
+    | Prisma.ListEnumCreatorAutomationActionFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorAutomationActionWithAggregatesFilter<$PrismaModel>
+    | $Enums.CreatorAutomationAction;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumCreatorAutomationActionFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumCreatorAutomationActionFilter<$PrismaModel>;
+};
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>;
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>;
@@ -4486,6 +4986,40 @@ export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>;
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>;
 };
+
+export type NestedEnumOAuthProviderFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.OAuthProvider
+    | Prisma.EnumOAuthProviderFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.OAuthProvider[]
+    | Prisma.ListEnumOAuthProviderFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.OAuthProvider[]
+    | Prisma.ListEnumOAuthProviderFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumOAuthProviderFilter<$PrismaModel>
+    | $Enums.OAuthProvider;
+};
+
+export type NestedEnumOAuthProviderWithAggregatesFilter<$PrismaModel = never> =
+  {
+    equals?:
+      | $Enums.OAuthProvider
+      | Prisma.EnumOAuthProviderFieldRefInput<$PrismaModel>;
+    in?:
+      | $Enums.OAuthProvider[]
+      | Prisma.ListEnumOAuthProviderFieldRefInput<$PrismaModel>;
+    notIn?:
+      | $Enums.OAuthProvider[]
+      | Prisma.ListEnumOAuthProviderFieldRefInput<$PrismaModel>;
+    not?:
+      | Prisma.NestedEnumOAuthProviderWithAggregatesFilter<$PrismaModel>
+      | $Enums.OAuthProvider;
+    _count?: Prisma.NestedIntFilter<$PrismaModel>;
+    _min?: Prisma.NestedEnumOAuthProviderFilter<$PrismaModel>;
+    _max?: Prisma.NestedEnumOAuthProviderFilter<$PrismaModel>;
+  };
 
 export type NestedEnumAdminUserStatusFilter<$PrismaModel = never> = {
   equals?:
@@ -6083,6 +6617,86 @@ export type NestedEnumPayrollRunStatusWithAggregatesFilter<
   _count?: Prisma.NestedIntFilter<$PrismaModel>;
   _min?: Prisma.NestedEnumPayrollRunStatusFilter<$PrismaModel>;
   _max?: Prisma.NestedEnumPayrollRunStatusFilter<$PrismaModel>;
+};
+
+export type NestedEnumHrLeaveGenderApplicabilityFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.HrLeaveGenderApplicability
+    | Prisma.EnumHrLeaveGenderApplicabilityFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.HrLeaveGenderApplicability[]
+    | Prisma.ListEnumHrLeaveGenderApplicabilityFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.HrLeaveGenderApplicability[]
+    | Prisma.ListEnumHrLeaveGenderApplicabilityFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumHrLeaveGenderApplicabilityFilter<$PrismaModel>
+    | $Enums.HrLeaveGenderApplicability;
+};
+
+export type NestedEnumHrLeaveAccrualFrequencyNullableFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.HrLeaveAccrualFrequency
+    | Prisma.EnumHrLeaveAccrualFrequencyFieldRefInput<$PrismaModel>
+    | null;
+  in?:
+    | $Enums.HrLeaveAccrualFrequency[]
+    | Prisma.ListEnumHrLeaveAccrualFrequencyFieldRefInput<$PrismaModel>
+    | null;
+  notIn?:
+    | $Enums.HrLeaveAccrualFrequency[]
+    | Prisma.ListEnumHrLeaveAccrualFrequencyFieldRefInput<$PrismaModel>
+    | null;
+  not?:
+    | Prisma.NestedEnumHrLeaveAccrualFrequencyNullableFilter<$PrismaModel>
+    | $Enums.HrLeaveAccrualFrequency
+    | null;
+};
+
+export type NestedEnumHrLeaveGenderApplicabilityWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.HrLeaveGenderApplicability
+    | Prisma.EnumHrLeaveGenderApplicabilityFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.HrLeaveGenderApplicability[]
+    | Prisma.ListEnumHrLeaveGenderApplicabilityFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.HrLeaveGenderApplicability[]
+    | Prisma.ListEnumHrLeaveGenderApplicabilityFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumHrLeaveGenderApplicabilityWithAggregatesFilter<$PrismaModel>
+    | $Enums.HrLeaveGenderApplicability;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumHrLeaveGenderApplicabilityFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumHrLeaveGenderApplicabilityFilter<$PrismaModel>;
+};
+
+export type NestedEnumHrLeaveAccrualFrequencyNullableWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.HrLeaveAccrualFrequency
+    | Prisma.EnumHrLeaveAccrualFrequencyFieldRefInput<$PrismaModel>
+    | null;
+  in?:
+    | $Enums.HrLeaveAccrualFrequency[]
+    | Prisma.ListEnumHrLeaveAccrualFrequencyFieldRefInput<$PrismaModel>
+    | null;
+  notIn?:
+    | $Enums.HrLeaveAccrualFrequency[]
+    | Prisma.ListEnumHrLeaveAccrualFrequencyFieldRefInput<$PrismaModel>
+    | null;
+  not?:
+    | Prisma.NestedEnumHrLeaveAccrualFrequencyNullableWithAggregatesFilter<$PrismaModel>
+    | $Enums.HrLeaveAccrualFrequency
+    | null;
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumHrLeaveAccrualFrequencyNullableFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumHrLeaveAccrualFrequencyNullableFilter<$PrismaModel>;
 };
 
 export type NestedEnumProjectStatusFilter<$PrismaModel = never> = {
@@ -8379,4 +8993,399 @@ export type NestedEnumLogisticsContactRoleWithAggregatesFilter<
   _count?: Prisma.NestedIntFilter<$PrismaModel>;
   _min?: Prisma.NestedEnumLogisticsContactRoleFilter<$PrismaModel>;
   _max?: Prisma.NestedEnumLogisticsContactRoleFilter<$PrismaModel>;
+};
+
+export type NestedEnumCreatorSocialPlatformFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorSocialPlatform
+    | Prisma.EnumCreatorSocialPlatformFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorSocialPlatform[]
+    | Prisma.ListEnumCreatorSocialPlatformFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorSocialPlatform[]
+    | Prisma.ListEnumCreatorSocialPlatformFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorSocialPlatformFilter<$PrismaModel>
+    | $Enums.CreatorSocialPlatform;
+};
+
+export type NestedEnumCreatorSocialAccountStatusFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorSocialAccountStatus
+    | Prisma.EnumCreatorSocialAccountStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorSocialAccountStatus[]
+    | Prisma.ListEnumCreatorSocialAccountStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorSocialAccountStatus[]
+    | Prisma.ListEnumCreatorSocialAccountStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorSocialAccountStatusFilter<$PrismaModel>
+    | $Enums.CreatorSocialAccountStatus;
+};
+
+export type NestedEnumCreatorSocialPlatformWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.CreatorSocialPlatform
+    | Prisma.EnumCreatorSocialPlatformFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorSocialPlatform[]
+    | Prisma.ListEnumCreatorSocialPlatformFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorSocialPlatform[]
+    | Prisma.ListEnumCreatorSocialPlatformFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorSocialPlatformWithAggregatesFilter<$PrismaModel>
+    | $Enums.CreatorSocialPlatform;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumCreatorSocialPlatformFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumCreatorSocialPlatformFilter<$PrismaModel>;
+};
+
+export type NestedEnumCreatorSocialAccountStatusWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.CreatorSocialAccountStatus
+    | Prisma.EnumCreatorSocialAccountStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorSocialAccountStatus[]
+    | Prisma.ListEnumCreatorSocialAccountStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorSocialAccountStatus[]
+    | Prisma.ListEnumCreatorSocialAccountStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorSocialAccountStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.CreatorSocialAccountStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumCreatorSocialAccountStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumCreatorSocialAccountStatusFilter<$PrismaModel>;
+};
+
+export type NestedEnumCreatorPostStatusFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorPostStatus
+    | Prisma.EnumCreatorPostStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorPostStatus[]
+    | Prisma.ListEnumCreatorPostStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorPostStatus[]
+    | Prisma.ListEnumCreatorPostStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorPostStatusFilter<$PrismaModel>
+    | $Enums.CreatorPostStatus;
+};
+
+export type NestedEnumCreatorPostStatusWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.CreatorPostStatus
+    | Prisma.EnumCreatorPostStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorPostStatus[]
+    | Prisma.ListEnumCreatorPostStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorPostStatus[]
+    | Prisma.ListEnumCreatorPostStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorPostStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.CreatorPostStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumCreatorPostStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumCreatorPostStatusFilter<$PrismaModel>;
+};
+
+export type NestedEnumCreatorPublishJobStatusFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorPublishJobStatus
+    | Prisma.EnumCreatorPublishJobStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorPublishJobStatus[]
+    | Prisma.ListEnumCreatorPublishJobStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorPublishJobStatus[]
+    | Prisma.ListEnumCreatorPublishJobStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorPublishJobStatusFilter<$PrismaModel>
+    | $Enums.CreatorPublishJobStatus;
+};
+
+export type NestedEnumCreatorPublishJobStatusWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.CreatorPublishJobStatus
+    | Prisma.EnumCreatorPublishJobStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorPublishJobStatus[]
+    | Prisma.ListEnumCreatorPublishJobStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorPublishJobStatus[]
+    | Prisma.ListEnumCreatorPublishJobStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorPublishJobStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.CreatorPublishJobStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumCreatorPublishJobStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumCreatorPublishJobStatusFilter<$PrismaModel>;
+};
+
+export type NestedEnumCreatorAuditActionFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorAuditAction
+    | Prisma.EnumCreatorAuditActionFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorAuditAction[]
+    | Prisma.ListEnumCreatorAuditActionFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorAuditAction[]
+    | Prisma.ListEnumCreatorAuditActionFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorAuditActionFilter<$PrismaModel>
+    | $Enums.CreatorAuditAction;
+};
+
+export type NestedEnumCreatorAuditActionWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.CreatorAuditAction
+    | Prisma.EnumCreatorAuditActionFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorAuditAction[]
+    | Prisma.ListEnumCreatorAuditActionFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorAuditAction[]
+    | Prisma.ListEnumCreatorAuditActionFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorAuditActionWithAggregatesFilter<$PrismaModel>
+    | $Enums.CreatorAuditAction;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumCreatorAuditActionFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumCreatorAuditActionFilter<$PrismaModel>;
+};
+
+export type NestedEnumCreatorSocialPlatformNullableFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.CreatorSocialPlatform
+    | Prisma.EnumCreatorSocialPlatformFieldRefInput<$PrismaModel>
+    | null;
+  in?:
+    | $Enums.CreatorSocialPlatform[]
+    | Prisma.ListEnumCreatorSocialPlatformFieldRefInput<$PrismaModel>
+    | null;
+  notIn?:
+    | $Enums.CreatorSocialPlatform[]
+    | Prisma.ListEnumCreatorSocialPlatformFieldRefInput<$PrismaModel>
+    | null;
+  not?:
+    | Prisma.NestedEnumCreatorSocialPlatformNullableFilter<$PrismaModel>
+    | $Enums.CreatorSocialPlatform
+    | null;
+};
+
+export type NestedEnumCreatorSocialPlatformNullableWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.CreatorSocialPlatform
+    | Prisma.EnumCreatorSocialPlatformFieldRefInput<$PrismaModel>
+    | null;
+  in?:
+    | $Enums.CreatorSocialPlatform[]
+    | Prisma.ListEnumCreatorSocialPlatformFieldRefInput<$PrismaModel>
+    | null;
+  notIn?:
+    | $Enums.CreatorSocialPlatform[]
+    | Prisma.ListEnumCreatorSocialPlatformFieldRefInput<$PrismaModel>
+    | null;
+  not?:
+    | Prisma.NestedEnumCreatorSocialPlatformNullableWithAggregatesFilter<$PrismaModel>
+    | $Enums.CreatorSocialPlatform
+    | null;
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumCreatorSocialPlatformNullableFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumCreatorSocialPlatformNullableFilter<$PrismaModel>;
+};
+
+export type NestedEnumCreatorEngagementTypeFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorEngagementType
+    | Prisma.EnumCreatorEngagementTypeFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorEngagementType[]
+    | Prisma.ListEnumCreatorEngagementTypeFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorEngagementType[]
+    | Prisma.ListEnumCreatorEngagementTypeFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorEngagementTypeFilter<$PrismaModel>
+    | $Enums.CreatorEngagementType;
+};
+
+export type NestedEnumCreatorEngagementStatusFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorEngagementStatus
+    | Prisma.EnumCreatorEngagementStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorEngagementStatus[]
+    | Prisma.ListEnumCreatorEngagementStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorEngagementStatus[]
+    | Prisma.ListEnumCreatorEngagementStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorEngagementStatusFilter<$PrismaModel>
+    | $Enums.CreatorEngagementStatus;
+};
+
+export type NestedEnumCreatorEngagementTypeWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.CreatorEngagementType
+    | Prisma.EnumCreatorEngagementTypeFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorEngagementType[]
+    | Prisma.ListEnumCreatorEngagementTypeFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorEngagementType[]
+    | Prisma.ListEnumCreatorEngagementTypeFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorEngagementTypeWithAggregatesFilter<$PrismaModel>
+    | $Enums.CreatorEngagementType;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumCreatorEngagementTypeFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumCreatorEngagementTypeFilter<$PrismaModel>;
+};
+
+export type NestedEnumCreatorEngagementStatusWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.CreatorEngagementStatus
+    | Prisma.EnumCreatorEngagementStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorEngagementStatus[]
+    | Prisma.ListEnumCreatorEngagementStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorEngagementStatus[]
+    | Prisma.ListEnumCreatorEngagementStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorEngagementStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.CreatorEngagementStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumCreatorEngagementStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumCreatorEngagementStatusFilter<$PrismaModel>;
+};
+
+export type NestedEnumCreatorCampaignStatusFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorCampaignStatus
+    | Prisma.EnumCreatorCampaignStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorCampaignStatus[]
+    | Prisma.ListEnumCreatorCampaignStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorCampaignStatus[]
+    | Prisma.ListEnumCreatorCampaignStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorCampaignStatusFilter<$PrismaModel>
+    | $Enums.CreatorCampaignStatus;
+};
+
+export type NestedEnumCreatorCampaignStatusWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.CreatorCampaignStatus
+    | Prisma.EnumCreatorCampaignStatusFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorCampaignStatus[]
+    | Prisma.ListEnumCreatorCampaignStatusFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorCampaignStatus[]
+    | Prisma.ListEnumCreatorCampaignStatusFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorCampaignStatusWithAggregatesFilter<$PrismaModel>
+    | $Enums.CreatorCampaignStatus;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumCreatorCampaignStatusFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumCreatorCampaignStatusFilter<$PrismaModel>;
+};
+
+export type NestedEnumCreatorAutomationTriggerFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorAutomationTrigger
+    | Prisma.EnumCreatorAutomationTriggerFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorAutomationTrigger[]
+    | Prisma.ListEnumCreatorAutomationTriggerFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorAutomationTrigger[]
+    | Prisma.ListEnumCreatorAutomationTriggerFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorAutomationTriggerFilter<$PrismaModel>
+    | $Enums.CreatorAutomationTrigger;
+};
+
+export type NestedEnumCreatorAutomationActionFilter<$PrismaModel = never> = {
+  equals?:
+    | $Enums.CreatorAutomationAction
+    | Prisma.EnumCreatorAutomationActionFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorAutomationAction[]
+    | Prisma.ListEnumCreatorAutomationActionFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorAutomationAction[]
+    | Prisma.ListEnumCreatorAutomationActionFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorAutomationActionFilter<$PrismaModel>
+    | $Enums.CreatorAutomationAction;
+};
+
+export type NestedEnumCreatorAutomationTriggerWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.CreatorAutomationTrigger
+    | Prisma.EnumCreatorAutomationTriggerFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorAutomationTrigger[]
+    | Prisma.ListEnumCreatorAutomationTriggerFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorAutomationTrigger[]
+    | Prisma.ListEnumCreatorAutomationTriggerFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorAutomationTriggerWithAggregatesFilter<$PrismaModel>
+    | $Enums.CreatorAutomationTrigger;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumCreatorAutomationTriggerFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumCreatorAutomationTriggerFilter<$PrismaModel>;
+};
+
+export type NestedEnumCreatorAutomationActionWithAggregatesFilter<
+  $PrismaModel = never,
+> = {
+  equals?:
+    | $Enums.CreatorAutomationAction
+    | Prisma.EnumCreatorAutomationActionFieldRefInput<$PrismaModel>;
+  in?:
+    | $Enums.CreatorAutomationAction[]
+    | Prisma.ListEnumCreatorAutomationActionFieldRefInput<$PrismaModel>;
+  notIn?:
+    | $Enums.CreatorAutomationAction[]
+    | Prisma.ListEnumCreatorAutomationActionFieldRefInput<$PrismaModel>;
+  not?:
+    | Prisma.NestedEnumCreatorAutomationActionWithAggregatesFilter<$PrismaModel>
+    | $Enums.CreatorAutomationAction;
+  _count?: Prisma.NestedIntFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumCreatorAutomationActionFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumCreatorAutomationActionFilter<$PrismaModel>;
 };

@@ -2,6 +2,7 @@ import {
   BadRequestException,
   ConflictException,
   Injectable,
+  Logger,
   NotFoundException,
   HttpException,
   HttpStatus,
@@ -26,6 +27,8 @@ const PAY_FIRST_ADDON_SLUGS = new Set<string>([
 
 @Injectable()
 export class AddonLifecycleService {
+  private readonly logger = new Logger(AddonLifecycleService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly catalog: AddonCatalogService,
@@ -91,11 +94,18 @@ export class AddonLifecycleService {
         continue;
       }
 
-      await this.grantEntitlementsForAddon(
-        tenantId,
-        tenantAddon.addonSlug,
-        tenantAddon.addonName,
-      );
+      try {
+        await this.grantEntitlementsForAddon(
+          tenantId,
+          tenantAddon.addonSlug,
+          tenantAddon.addonName,
+        );
+      } catch (error) {
+        this.logger.warn(
+          `Failed to sync permissions for addon "${tenantAddon.addonSlug}" on tenant ${tenantId}`,
+          error instanceof Error ? error.stack : undefined,
+        );
+      }
     }
   }
 
@@ -178,6 +188,7 @@ export class AddonLifecycleService {
     }
 
     await this.grantEntitlementsForAddon(tenantId, slug, updated.addon.name);
+    await this.syncActiveAddonPermissions(tenantId);
 
     return this.catalog.toTenantAddonSummary(updated);
   }
@@ -220,6 +231,12 @@ export class AddonLifecycleService {
   }
 
   async deactivate(tenantId: string, slug: string) {
+    if (CORE_ADDON_SLUGS.includes(slug as (typeof CORE_ADDON_SLUGS)[number])) {
+      throw new BadRequestException(
+        `Core addon "${slug}" cannot be deactivated.`,
+      );
+    }
+
     const tenantAddon = await this.requireTenantAddon(tenantId, slug);
 
     const updated = await this.prisma.tenantAddon.update({
@@ -235,6 +252,8 @@ export class AddonLifecycleService {
     if (addonModule?.onDeactivate) {
       await addonModule.onDeactivate(tenantId);
     }
+
+    await this.roleService.revokeAddonAccessFromTenant(tenantId, slug);
 
     return this.catalog.toTenantAddonSummary(updated);
   }
@@ -266,6 +285,12 @@ export class AddonLifecycleService {
       (addon.metadata as Record<string, unknown>) ?? {},
     );
     const isFree = Number(addon.price) <= 0;
+    const isCoreFree =
+      isFree &&
+      (addon.isCore ||
+        CORE_ADDON_SLUGS.includes(
+          addon.slug as (typeof CORE_ADDON_SLUGS)[number],
+        ));
     const catalogTrialDays = addon.isCore || isFree ? 0 : billing.trialDays;
     const trialDays = PAY_FIRST_ADDON_SLUGS.has(addon.slug)
       ? 0
@@ -278,14 +303,22 @@ export class AddonLifecycleService {
       data: {
         tenantId,
         addonId: addon.id,
-        status: isFree
+        status: isCoreFree
           ? 'active'
-          : requiresPaymentBeforeAccess
+          : isFree
             ? 'suspended'
-            : 'trial',
+            : requiresPaymentBeforeAccess
+              ? 'suspended'
+              : 'trial',
         config: config as Prisma.InputJsonValue,
-        trialEndsAt: isFree || requiresPaymentBeforeAccess ? null : trialEndsAt,
-        activatedAt: requiresPaymentBeforeAccess ? null : new Date(),
+        trialEndsAt:
+          isCoreFree || isFree || requiresPaymentBeforeAccess
+            ? null
+            : trialEndsAt,
+        activatedAt:
+          isCoreFree || (!isFree && !requiresPaymentBeforeAccess)
+            ? new Date()
+            : null,
       },
       include: { addon: true },
     });
@@ -295,29 +328,35 @@ export class AddonLifecycleService {
       await addonModule.onInstall(tenantId);
     }
 
-    if (!requiresPaymentBeforeAccess) {
+    if (isCoreFree) {
+      await this.grantEntitlementsForAddon(tenantId, addon.slug, addon.name);
+    } else if (!requiresPaymentBeforeAccess && !isFree) {
       await this.grantEntitlementsForAddon(tenantId, addon.slug, addon.name);
     }
 
-    if (isFree && addonModule?.onActivate) {
+    if (isCoreFree && addonModule?.onActivate) {
       await addonModule.onActivate(tenantId);
     }
 
     await this.periods.record({
       tenantId,
       tenantAddonId: tenantAddon.id,
-      source: isFree
+      source: isCoreFree
         ? 'checkout'
-        : requiresPaymentBeforeAccess
+        : isFree
           ? 'checkout'
-          : 'trial',
+          : requiresPaymentBeforeAccess
+            ? 'checkout'
+            : 'trial',
       startsAt: tenantAddon.activatedAt ?? tenantAddon.installedAt,
       endsAt: tenantAddon.trialEndsAt,
-      note: isFree
+      note: isCoreFree
         ? 'Core/free addon activated'
-        : requiresPaymentBeforeAccess
-          ? 'Installed pending payment'
-          : 'Trial started',
+        : isFree
+          ? 'Installed — activate from marketplace'
+          : requiresPaymentBeforeAccess
+            ? 'Installed pending payment'
+            : 'Trial started',
     });
 
     return tenantAddon;

@@ -5,7 +5,7 @@ export function FinalCta() {
   return (
     <section className="py-16 sm:py-20">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-[2rem] border border-brand-300/40 bg-gradient-to-br from-brand-600 via-brand-600 to-brand-800 px-6 py-12 text-center text-white shadow-2xl sm:px-10">
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-brand-600 px-6 py-12 text-center text-white sm:px-10 dark:border-brand-800">
           <h2 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl">
             Your Business Has Its Own Way of Working.
           </h2>
@@ -22,7 +22,7 @@ export function FinalCta() {
               href="#addons"
               variant="outline"
               size="lg"
-              className="border-white/30 bg-transparent text-white hover:bg-white/10"
+              className="border-white/40 bg-transparent text-white hover:bg-white/10"
             >
               Explore Features
             </MarketingCtaLink>
