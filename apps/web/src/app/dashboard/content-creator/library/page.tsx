@@ -32,6 +32,14 @@ import {
 import Link from 'next/link';
 import { useState } from 'react';
 import { ContentCreatorAddonGate } from '../../../../components/content-creator/content-creator-addon-gate';
+import {
+  CreatorAssetThumbnail,
+  CreatorContentTypeBadge,
+} from '../../../../components/content-creator/creator-asset-viewer';
+import {
+  getPostPrimaryAsset,
+  getPostPromptExcerpt,
+} from '../../../../components/content-creator/creator-asset-utils';
 
 const statuses = [
   { value: '', label: 'All statuses' },
@@ -108,7 +116,9 @@ export default function ContentLibraryPage() {
           <Table>
             <thead>
               <tr>
-                <Th>Title</Th>
+                <Th className="w-14">S/N</Th>
+                <Th>Content</Th>
+                <Th>Type</Th>
                 <Th>Platforms</Th>
                 <Th>Status</Th>
                 <Th>Updated</Th>
@@ -117,87 +127,117 @@ export default function ContentLibraryPage() {
             </thead>
             <tbody>
               {isLoading ? (
-                <EmptyRow colSpan={5} message="Loading content…" />
+                <EmptyRow colSpan={7} message="Loading content…" />
               ) : (data?.items.length ?? 0) === 0 ? (
                 <EmptyRow
-                  colSpan={5}
+                  colSpan={7}
                   message="No content yet. Create your first post with AI or start from scratch."
                 />
               ) : (
-                data?.items.map((post) => (
-                  <tr key={post.id}>
-                    <Td>
-                      <div className="flex items-center gap-2">
-                        <FileText className="h-4 w-4 text-slate-400" />
-                        <span className="font-medium text-slate-900 dark:text-white">
-                          {post.title ?? 'Untitled'}
-                        </span>
-                      </div>
-                    </Td>
-                    <Td>
-                      <div className="flex flex-wrap gap-1">
-                        {post.variants.map((variant) => (
-                          <Badge key={variant.id} tone="brand">
-                            {
-                              CREATOR_PLATFORM_LABELS[
-                                variant.platform as CreatorSocialPlatform
-                              ]
-                            }
-                          </Badge>
-                        ))}
-                      </div>
-                    </Td>
-                    <Td>
-                      <Badge tone={statusTone(post.status)}>
-                        {post.status}
-                      </Badge>
-                    </Td>
-                    <Td className="text-sm text-slate-500">
-                      {new Date(post.updatedAt).toLocaleString()}
-                    </Td>
-                    <Td>
-                      <div className="flex justify-end gap-1">
+                data?.items.map((post, index) => {
+                  const asset = getPostPrimaryAsset(post);
+                  const excerpt = getPostPromptExcerpt(post);
+
+                  return (
+                    <tr key={post.id} className="group">
+                      <Td className="text-sm tabular-nums text-slate-500">
+                        {index + 1}
+                      </Td>
+                      <Td>
                         <Link
-                          href={`/dashboard/content-creator/create/from-source?postId=${post.id}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800"
-                          title="Generate from source"
+                          href={`/dashboard/content-creator/library/${post.id}`}
+                          className="flex min-w-0 items-center gap-3 rounded-lg transition hover:text-brand-600 dark:hover:text-brand-300"
                         >
-                          <Lightbulb className="h-4 w-4" />
+                          {asset ? (
+                            <CreatorAssetThumbnail
+                              asset={asset}
+                              alt={excerpt}
+                            />
+                          ) : (
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-400 dark:border-slate-800 dark:bg-slate-900">
+                              <FileText className="h-5 w-5" />
+                            </div>
+                          )}
+                          <div className="min-w-0">
+                            <p className="truncate font-medium text-slate-900 group-hover:text-brand-700 dark:text-white dark:group-hover:text-brand-300">
+                              {excerpt}
+                            </p>
+                            <p className="mt-0.5 text-xs text-slate-500 capitalize">
+                              {post.contentType}
+                            </p>
+                          </div>
                         </Link>
-                        <Link
-                          href={`/dashboard/content-creator/create/repurpose?postId=${post.id}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800"
-                          title="Repurpose"
-                        >
-                          <Recycle className="h-4 w-4" />
-                        </Link>
-                        <Button asChild size="sm" variant="ghost">
+                      </Td>
+                      <Td>
+                        <CreatorContentTypeBadge
+                          contentType={post.contentType}
+                        />
+                      </Td>
+                      <Td>
+                        <div className="flex flex-wrap gap-1">
+                          {post.variants.map((variant) => (
+                            <Badge key={variant.id} tone="brand">
+                              {
+                                CREATOR_PLATFORM_LABELS[
+                                  variant.platform as CreatorSocialPlatform
+                                ]
+                              }
+                            </Badge>
+                          ))}
+                        </div>
+                      </Td>
+                      <Td>
+                        <Badge tone={statusTone(post.status)}>
+                          {post.status}
+                        </Badge>
+                      </Td>
+                      <Td className="text-sm text-slate-500">
+                        {new Date(post.updatedAt).toLocaleString()}
+                      </Td>
+                      <Td>
+                        <div className="flex justify-end gap-1">
                           <Link
-                            href={`/dashboard/content-creator/create?id=${post.id}`}
+                            href={`/dashboard/content-creator/create/from-source?postId=${post.id}`}
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800"
+                            title="Generate from source"
                           >
-                            <Pencil className="h-4 w-4" />
+                            <Lightbulb className="h-4 w-4" />
                           </Link>
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          disabled={duplicate.isPending}
-                          onClick={() => duplicate.mutate(post.id)}
-                        >
-                          <Copy className="h-4 w-4" />
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          disabled={remove.isPending}
-                          onClick={() => remove.mutate(post.id)}
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    </Td>
-                  </tr>
-                ))
+                          <Link
+                            href={`/dashboard/content-creator/create/repurpose?postId=${post.id}`}
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800"
+                            title="Repurpose"
+                          >
+                            <Recycle className="h-4 w-4" />
+                          </Link>
+                          <Button asChild size="sm" variant="ghost">
+                            <Link
+                              href={`/dashboard/content-creator/create?id=${post.id}`}
+                            >
+                              <Pencil className="h-4 w-4" />
+                            </Link>
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            disabled={duplicate.isPending}
+                            onClick={() => duplicate.mutate(post.id)}
+                          >
+                            <Copy className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            disabled={remove.isPending}
+                            onClick={() => remove.mutate(post.id)}
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </Td>
+                    </tr>
+                  );
+                })
               )}
             </tbody>
           </Table>

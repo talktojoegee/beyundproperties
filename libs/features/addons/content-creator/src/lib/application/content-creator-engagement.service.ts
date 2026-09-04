@@ -18,6 +18,7 @@ import {
   SocialProviderRegistry,
 } from '../infrastructure/social-provider.registry';
 import { ContentCreatorAuditService } from './content-creator-audit.service';
+import { ContentCreatorAutomationRunnerService } from './content-creator-automation-runner.service';
 import { ContentCreatorDefaultsService } from './content-creator-defaults.service';
 import { ContentCreatorEngagementSyncService } from './content-creator-engagement-sync.service';
 
@@ -27,6 +28,7 @@ export class ContentCreatorEngagementService {
     private readonly prisma: PrismaService,
     private readonly defaults: ContentCreatorDefaultsService,
     private readonly sync: ContentCreatorEngagementSyncService,
+    private readonly automationRunner: ContentCreatorAutomationRunnerService,
     private readonly providers: SocialProviderRegistry,
     private readonly tokenCrypto: CreatorTokenCryptoService,
     private readonly audit: ContentCreatorAuditService,
@@ -260,8 +262,22 @@ export class ContentCreatorEngagementService {
     return this.mapItem(updated);
   }
 
-  syncTenant(tenantId: string, membershipId?: string) {
-    return this.sync.syncTenant(tenantId, membershipId);
+  async syncTenant(tenantId: string, membershipId?: string) {
+    const result = await this.sync.syncTenant(tenantId, membershipId);
+
+    if (result.newEngagementItemIds?.length) {
+      const runs = await this.automationRunner.processNewEngagementItems(
+        tenantId,
+        membershipId,
+        result.newEngagementItemIds,
+      );
+      return {
+        ...result,
+        automationRuns: runs.filter((run) => run.status === 'success').length,
+      };
+    }
+
+    return result;
   }
 
   private async findItemOrThrow(tenantId: string, itemId: string) {

@@ -44,6 +44,7 @@
       "@saas/billing": ["./libs/backend/billing/src/index.ts"],
       "@saas/marketplace": ["./libs/backend/marketplace/src/index.ts"],
       "@saas/audit": ["./libs/backend/audit/src/index.ts"],
+      "@saas/analytics": ["./libs/backend/analytics/src/index.ts"],
       "@saas/feature-users": ["./libs/features/users/src/index.ts"],
       "@saas/feature-teams": ["./libs/features/teams/src/index.ts"],
       "@saas/feature-organization": [

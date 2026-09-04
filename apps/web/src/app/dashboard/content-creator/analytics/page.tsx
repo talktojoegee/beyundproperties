@@ -1,6 +1,9 @@
 'use client';
 
-import { useCreatorAnalyticsOverview } from '@saas/hooks';
+import {
+  useCreatorAnalyticsOverview,
+  useSyncCreatorAnalytics,
+} from '@saas/hooks';
 import {
   Badge,
   Button,
@@ -16,6 +19,7 @@ import {
 } from '@saas/ui';
 import {
   BarChart3,
+  Eye,
   MessageCircle,
   RefreshCw,
   Send,
@@ -89,8 +93,10 @@ export default function AnalyticsPage() {
   const [range, setRange] = useState<(typeof ranges)[number]['value']>('30d');
   const { data, isLoading, refetch, isFetching } =
     useCreatorAnalyticsOverview(range);
+  const syncAnalytics = useSyncCreatorAnalytics();
 
   const summary = data?.summary;
+  const providerMetrics = data?.providerMetrics;
   const maxTypeCount = Math.max(
     1,
     ...(data?.engagementByType.map((item) => item.count) ?? [1]),
@@ -102,6 +108,19 @@ export default function AnalyticsPage() {
       description="Cross-platform performance from your published content and engagement inbox."
       action={
         <div className="flex gap-2">
+          <Button
+            variant="outline"
+            disabled={syncAnalytics.isPending || !providerMetrics?.enabled}
+            onClick={() => syncAnalytics.mutate()}
+          >
+            <RefreshCw
+              className={cn(
+                'mr-2 h-4 w-4',
+                syncAnalytics.isPending && 'animate-spin',
+              )}
+            />
+            Sync provider metrics
+          </Button>
           <Button
             variant="outline"
             disabled={isFetching}
@@ -184,14 +203,52 @@ export default function AnalyticsPage() {
       {!isLoading && data && (
         <div className="mb-6 flex flex-wrap items-center gap-2">
           <TrendBadge value={data.summary.engagementGrowth} />
-          {!data.providerMetrics.synced && (
+          {!providerMetrics?.enabled ? (
             <Badge tone="gray">
-              Provider reach/impressions sync available when SOCIAL_ANALYTICS is
-              enabled
+              Enable SOCIAL_ANALYTICS in Workspace settings to sync reach and
+              impressions
+            </Badge>
+          ) : !providerMetrics.synced ? (
+            <Badge tone="amber">
+              SOCIAL_ANALYTICS enabled — click &quot;Sync provider metrics&quot;
+              to pull reach/impressions from Facebook
+            </Badge>
+          ) : (
+            <Badge tone="green">
+              Provider metrics synced
+              {providerMetrics.lastSyncedAt
+                ? ` · ${new Date(providerMetrics.lastSyncedAt).toLocaleString()}`
+                : ''}
             </Badge>
           )}
         </div>
       )}
+
+      {providerMetrics?.enabled && providerMetrics.synced ? (
+        <div className="mb-6 grid gap-4 sm:grid-cols-3">
+          <ColorStatCard
+            label="Reach"
+            value={isLoading ? '—' : String(providerMetrics.reach)}
+            hint="Unique accounts reached"
+            color="brand"
+            icon={<Users className="h-5 w-5" />}
+          />
+          <ColorStatCard
+            label="Impressions"
+            value={isLoading ? '—' : String(providerMetrics.impressions)}
+            hint="Total post views"
+            color="violet"
+            icon={<Eye className="h-5 w-5" />}
+          />
+          <ColorStatCard
+            label="Followers"
+            value={isLoading ? '—' : String(providerMetrics.followers)}
+            hint="Across connected pages"
+            color="blue"
+            icon={<TrendingUp className="h-5 w-5" />}
+          />
+        </div>
+      ) : null}
 
       <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
         <Card>

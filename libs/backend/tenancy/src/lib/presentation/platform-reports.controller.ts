@@ -4,7 +4,10 @@ import { ZodBody } from '@saas/backend-core';
 import { PERMISSIONS } from '@saas/constants';
 import { AuthenticatedUser } from '@saas/domain-identity';
 import { RequireAdminPermissions } from '@saas/permissions';
-import { generatePlatformReportSchema } from '@saas/validation';
+import {
+  previewPlatformReportSchema,
+  generatePlatformReportSchema,
+} from '@saas/validation';
 import { SkipTenant } from '../decorators/tenant.decorators';
 import { PlatformReportsService } from '../services/platform-reports.service';
 
@@ -17,6 +20,16 @@ export class PlatformReportsController {
   @RequireAdminPermissions(PERMISSIONS.PLATFORM_REPORTS_READ)
   catalog() {
     return this.reports.catalog();
+  }
+
+  @Post('preview')
+  @RequireAdminPermissions(PERMISSIONS.PLATFORM_REPORTS_READ)
+  preview(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body(ZodBody(previewPlatformReportSchema))
+    body: ReturnType<typeof previewPlatformReportSchema.parse>,
+  ) {
+    return this.reports.preview(body, user.userId);
   }
 
   @Post('generate')

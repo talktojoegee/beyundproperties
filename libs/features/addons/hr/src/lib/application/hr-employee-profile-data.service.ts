@@ -3,8 +3,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { API_PREFIX } from '@saas/constants';
-import { PrismaService } from '@saas/database';
+import { ObjectStorageService, PrismaService } from '@saas/database';
 import {
   calculateLeaveBalance,
   isLeaveTypeApplicableToEmployee,
@@ -15,7 +14,10 @@ import { buildPayslipPdf } from './hr-payslip-pdf.builder';
 
 @Injectable()
 export class HrEmployeeProfileDataService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly objectStorage: ObjectStorageService,
+  ) {}
 
   async listMedia(
     tenantId: string,
@@ -463,7 +465,7 @@ export class HrEmployeeProfileDataService {
     return documents.map((document) => ({
       id: document.id,
       fileName: document.fileName,
-      url: `/${API_PREFIX}/uploads/hr-employees/${document.filePath.replace(/\\/g, '/')}`,
+      url: this.objectStorage.resolveFileUrl(document.filePath, 'hr-employees'),
       mimeType: document.mimeType,
       fileSize: document.fileSize,
       folderId: null,
@@ -485,7 +487,7 @@ export class HrEmployeeProfileDataService {
     return {
       id: file.id,
       fileName: file.fileName,
-      url: `/${API_PREFIX}/uploads/hr-employees/${file.filePath.replace(/\\/g, '/')}`,
+      url: this.objectStorage.resolveFileUrl(file.filePath, 'hr-employees'),
       mimeType: file.mimeType,
       fileSize: file.fileSize,
       folderId: file.folderId,

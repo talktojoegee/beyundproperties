@@ -27,10 +27,15 @@ import { GoogleAiProvider } from './infrastructure/providers/google.provider';
 import { OpenAiProvider } from './infrastructure/providers/openai.provider';
 import { AiController } from './presentation/ai.controller';
 import { PlatformAiCreditsController } from './presentation/platform-ai-credits.controller';
+import { WorkspaceAiCreditsController } from './presentation/workspace-ai-credits.controller';
 
 @Module({
   imports: [ConfigModule, AuthModule, TenancyModule, PermissionsModule],
-  controllers: [AiController, PlatformAiCreditsController],
+  controllers: [
+    AiController,
+    PlatformAiCreditsController,
+    WorkspaceAiCreditsController,
+  ],
   providers: [
     AiAssistantAddon,
     aiAssistantAddonProvider,

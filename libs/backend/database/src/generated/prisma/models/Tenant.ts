@@ -368,6 +368,8 @@ export type TenantWhereInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemListRelationFilter;
   creatorCampaigns?: Prisma.CreatorCampaignListRelationFilter;
   creatorAutomations?: Prisma.CreatorAutomationListRelationFilter;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobListRelationFilter;
+  supportTickets?: Prisma.SupportTicketListRelationFilter;
 };
 
 export type TenantOrderByWithRelationInput = {
@@ -497,6 +499,8 @@ export type TenantOrderByWithRelationInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemOrderByRelationAggregateInput;
   creatorCampaigns?: Prisma.CreatorCampaignOrderByRelationAggregateInput;
   creatorAutomations?: Prisma.CreatorAutomationOrderByRelationAggregateInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobOrderByRelationAggregateInput;
+  supportTickets?: Prisma.SupportTicketOrderByRelationAggregateInput;
 };
 
 export type TenantWhereUniqueInput = Prisma.AtLeast<
@@ -661,6 +665,8 @@ export type TenantWhereUniqueInput = Prisma.AtLeast<
     creatorEngagementItems?: Prisma.CreatorEngagementItemListRelationFilter;
     creatorCampaigns?: Prisma.CreatorCampaignListRelationFilter;
     creatorAutomations?: Prisma.CreatorAutomationListRelationFilter;
+    creatorGenerationJobs?: Prisma.CreatorGenerationJobListRelationFilter;
+    supportTickets?: Prisma.SupportTicketListRelationFilter;
   },
   'id' | 'slug'
 >;
@@ -842,6 +848,8 @@ export type TenantCreateInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateInput = {
@@ -970,6 +978,8 @@ export type TenantUncheckedCreateInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUpdateInput = {
@@ -1108,6 +1118,8 @@ export type TenantUpdateInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateInput = {
@@ -1246,6 +1258,8 @@ export type TenantUncheckedUpdateInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateManyInput = {
@@ -4449,6 +4463,58 @@ export type TenantUpdateOneRequiredWithoutCreatorAutomationsNestedInput = {
   >;
 };
 
+export type TenantCreateNestedOneWithoutCreatorGenerationJobsInput = {
+  create?: Prisma.XOR<
+    Prisma.TenantCreateWithoutCreatorGenerationJobsInput,
+    Prisma.TenantUncheckedCreateWithoutCreatorGenerationJobsInput
+  >;
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutCreatorGenerationJobsInput;
+  connect?: Prisma.TenantWhereUniqueInput;
+};
+
+export type TenantUpdateOneRequiredWithoutCreatorGenerationJobsNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.TenantCreateWithoutCreatorGenerationJobsInput,
+    Prisma.TenantUncheckedCreateWithoutCreatorGenerationJobsInput
+  >;
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutCreatorGenerationJobsInput;
+  upsert?: Prisma.TenantUpsertWithoutCreatorGenerationJobsInput;
+  connect?: Prisma.TenantWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.TenantUpdateToOneWithWhereWithoutCreatorGenerationJobsInput,
+      Prisma.TenantUpdateWithoutCreatorGenerationJobsInput
+    >,
+    Prisma.TenantUncheckedUpdateWithoutCreatorGenerationJobsInput
+  >;
+};
+
+export type TenantCreateNestedOneWithoutSupportTicketsInput = {
+  create?: Prisma.XOR<
+    Prisma.TenantCreateWithoutSupportTicketsInput,
+    Prisma.TenantUncheckedCreateWithoutSupportTicketsInput
+  >;
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutSupportTicketsInput;
+  connect?: Prisma.TenantWhereUniqueInput;
+};
+
+export type TenantUpdateOneRequiredWithoutSupportTicketsNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.TenantCreateWithoutSupportTicketsInput,
+    Prisma.TenantUncheckedCreateWithoutSupportTicketsInput
+  >;
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutSupportTicketsInput;
+  upsert?: Prisma.TenantUpsertWithoutSupportTicketsInput;
+  connect?: Prisma.TenantWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.TenantUpdateToOneWithWhereWithoutSupportTicketsInput,
+      Prisma.TenantUpdateWithoutSupportTicketsInput
+    >,
+    Prisma.TenantUncheckedUpdateWithoutSupportTicketsInput
+  >;
+};
+
 export type TenantCreateWithoutIndustryInput = {
   id?: string;
   slug: string;
@@ -4574,6 +4640,8 @@ export type TenantCreateWithoutIndustryInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutIndustryInput = {
@@ -4701,6 +4769,8 @@ export type TenantUncheckedCreateWithoutIndustryInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutIndustryInput = {
@@ -4888,6 +4958,8 @@ export type TenantCreateWithoutMembershipsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutMembershipsInput = {
@@ -5015,6 +5087,8 @@ export type TenantUncheckedCreateWithoutMembershipsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutMembershipsInput = {
@@ -5180,6 +5254,8 @@ export type TenantUpdateWithoutMembershipsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutMembershipsInput = {
@@ -5317,6 +5393,8 @@ export type TenantUncheckedUpdateWithoutMembershipsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutRolesInput = {
@@ -5444,6 +5522,8 @@ export type TenantCreateWithoutRolesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutRolesInput = {
@@ -5571,6 +5651,8 @@ export type TenantUncheckedCreateWithoutRolesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutRolesInput = {
@@ -5736,6 +5818,8 @@ export type TenantUpdateWithoutRolesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutRolesInput = {
@@ -5873,6 +5957,8 @@ export type TenantUncheckedUpdateWithoutRolesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutAddonsInput = {
@@ -6000,6 +6086,8 @@ export type TenantCreateWithoutAddonsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutAddonsInput = {
@@ -6127,6 +6215,8 @@ export type TenantUncheckedCreateWithoutAddonsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutAddonsInput = {
@@ -6292,6 +6382,8 @@ export type TenantUpdateWithoutAddonsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutAddonsInput = {
@@ -6429,6 +6521,8 @@ export type TenantUncheckedUpdateWithoutAddonsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutBillingCustomersInput = {
@@ -6556,6 +6650,8 @@ export type TenantCreateWithoutBillingCustomersInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutBillingCustomersInput = {
@@ -6683,6 +6779,8 @@ export type TenantUncheckedCreateWithoutBillingCustomersInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutBillingCustomersInput = {
@@ -6848,6 +6946,8 @@ export type TenantUpdateWithoutBillingCustomersInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutBillingCustomersInput = {
@@ -6985,6 +7085,8 @@ export type TenantUncheckedUpdateWithoutBillingCustomersInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutAddonSubscriptionsInput = {
@@ -7112,6 +7214,8 @@ export type TenantCreateWithoutAddonSubscriptionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutAddonSubscriptionsInput = {
@@ -7239,6 +7343,8 @@ export type TenantUncheckedCreateWithoutAddonSubscriptionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutAddonSubscriptionsInput = {
@@ -7404,6 +7510,8 @@ export type TenantUpdateWithoutAddonSubscriptionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutAddonSubscriptionsInput = {
@@ -7541,6 +7649,8 @@ export type TenantUncheckedUpdateWithoutAddonSubscriptionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutAddonSubscriptionPeriodsInput = {
@@ -7668,6 +7778,8 @@ export type TenantCreateWithoutAddonSubscriptionPeriodsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutAddonSubscriptionPeriodsInput = {
@@ -7795,6 +7907,8 @@ export type TenantUncheckedCreateWithoutAddonSubscriptionPeriodsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutAddonSubscriptionPeriodsInput = {
@@ -7960,6 +8074,8 @@ export type TenantUpdateWithoutAddonSubscriptionPeriodsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutAddonSubscriptionPeriodsInput = {
@@ -8097,6 +8213,8 @@ export type TenantUncheckedUpdateWithoutAddonSubscriptionPeriodsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutPropertyStatusOptionsInput = {
@@ -8224,6 +8342,8 @@ export type TenantCreateWithoutPropertyStatusOptionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutPropertyStatusOptionsInput = {
@@ -8351,6 +8471,8 @@ export type TenantUncheckedCreateWithoutPropertyStatusOptionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutPropertyStatusOptionsInput = {
@@ -8516,6 +8638,8 @@ export type TenantUpdateWithoutPropertyStatusOptionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutPropertyStatusOptionsInput = {
@@ -8653,6 +8777,8 @@ export type TenantUncheckedUpdateWithoutPropertyStatusOptionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutPropertyKindOptionsInput = {
@@ -8780,6 +8906,8 @@ export type TenantCreateWithoutPropertyKindOptionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutPropertyKindOptionsInput = {
@@ -8907,6 +9035,8 @@ export type TenantUncheckedCreateWithoutPropertyKindOptionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutPropertyKindOptionsInput = {
@@ -9072,6 +9202,8 @@ export type TenantUpdateWithoutPropertyKindOptionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutPropertyKindOptionsInput = {
@@ -9209,6 +9341,8 @@ export type TenantUncheckedUpdateWithoutPropertyKindOptionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutPropertyCategoryOptionsInput = {
@@ -9336,6 +9470,8 @@ export type TenantCreateWithoutPropertyCategoryOptionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutPropertyCategoryOptionsInput = {
@@ -9463,6 +9599,8 @@ export type TenantUncheckedCreateWithoutPropertyCategoryOptionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutPropertyCategoryOptionsInput = {
@@ -9628,6 +9766,8 @@ export type TenantUpdateWithoutPropertyCategoryOptionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutPropertyCategoryOptionsInput = {
@@ -9765,6 +9905,8 @@ export type TenantUncheckedUpdateWithoutPropertyCategoryOptionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutPropertyEstatesInput = {
@@ -9892,6 +10034,8 @@ export type TenantCreateWithoutPropertyEstatesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutPropertyEstatesInput = {
@@ -10019,6 +10163,8 @@ export type TenantUncheckedCreateWithoutPropertyEstatesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutPropertyEstatesInput = {
@@ -10184,6 +10330,8 @@ export type TenantUpdateWithoutPropertyEstatesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutPropertyEstatesInput = {
@@ -10321,6 +10469,8 @@ export type TenantUncheckedUpdateWithoutPropertyEstatesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutPropertiesInput = {
@@ -10448,6 +10598,8 @@ export type TenantCreateWithoutPropertiesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutPropertiesInput = {
@@ -10575,6 +10727,8 @@ export type TenantUncheckedCreateWithoutPropertiesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutPropertiesInput = {
@@ -10740,6 +10894,8 @@ export type TenantUpdateWithoutPropertiesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutPropertiesInput = {
@@ -10877,6 +11033,8 @@ export type TenantUncheckedUpdateWithoutPropertiesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutPropertyListingsInput = {
@@ -11004,6 +11162,8 @@ export type TenantCreateWithoutPropertyListingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutPropertyListingsInput = {
@@ -11131,6 +11291,8 @@ export type TenantUncheckedCreateWithoutPropertyListingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutPropertyListingsInput = {
@@ -11296,6 +11458,8 @@ export type TenantUpdateWithoutPropertyListingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutPropertyListingsInput = {
@@ -11433,6 +11597,8 @@ export type TenantUncheckedUpdateWithoutPropertyListingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutOwnersInput = {
@@ -11560,6 +11726,8 @@ export type TenantCreateWithoutOwnersInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutOwnersInput = {
@@ -11687,6 +11855,8 @@ export type TenantUncheckedCreateWithoutOwnersInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutOwnersInput = {
@@ -11852,6 +12022,8 @@ export type TenantUpdateWithoutOwnersInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutOwnersInput = {
@@ -11989,6 +12161,8 @@ export type TenantUncheckedUpdateWithoutOwnersInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutPropertyOwnershipEventsInput = {
@@ -12116,6 +12290,8 @@ export type TenantCreateWithoutPropertyOwnershipEventsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutPropertyOwnershipEventsInput = {
@@ -12243,6 +12419,8 @@ export type TenantUncheckedCreateWithoutPropertyOwnershipEventsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutPropertyOwnershipEventsInput = {
@@ -12408,6 +12586,8 @@ export type TenantUpdateWithoutPropertyOwnershipEventsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutPropertyOwnershipEventsInput = {
@@ -12545,6 +12725,8 @@ export type TenantUncheckedUpdateWithoutPropertyOwnershipEventsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutPropertyOwnershipDocumentsInput = {
@@ -12672,6 +12854,8 @@ export type TenantCreateWithoutPropertyOwnershipDocumentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutPropertyOwnershipDocumentsInput = {
@@ -12799,6 +12983,8 @@ export type TenantUncheckedCreateWithoutPropertyOwnershipDocumentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutPropertyOwnershipDocumentsInput = {
@@ -12964,6 +13150,8 @@ export type TenantUpdateWithoutPropertyOwnershipDocumentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutPropertyOwnershipDocumentsInput = {
@@ -13101,6 +13289,8 @@ export type TenantUncheckedUpdateWithoutPropertyOwnershipDocumentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutPropertyOwnershipRequestsInput = {
@@ -13228,6 +13418,8 @@ export type TenantCreateWithoutPropertyOwnershipRequestsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutPropertyOwnershipRequestsInput = {
@@ -13355,6 +13547,8 @@ export type TenantUncheckedCreateWithoutPropertyOwnershipRequestsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutPropertyOwnershipRequestsInput = {
@@ -13520,6 +13714,8 @@ export type TenantUpdateWithoutPropertyOwnershipRequestsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutPropertyOwnershipRequestsInput = {
@@ -13657,6 +13853,8 @@ export type TenantUncheckedUpdateWithoutPropertyOwnershipRequestsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutPropertyOwnershipAuditLogsInput = {
@@ -13784,6 +13982,8 @@ export type TenantCreateWithoutPropertyOwnershipAuditLogsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutPropertyOwnershipAuditLogsInput = {
@@ -13911,6 +14111,8 @@ export type TenantUncheckedCreateWithoutPropertyOwnershipAuditLogsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutPropertyOwnershipAuditLogsInput = {
@@ -14076,6 +14278,8 @@ export type TenantUpdateWithoutPropertyOwnershipAuditLogsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutPropertyOwnershipAuditLogsInput = {
@@ -14213,6 +14417,8 @@ export type TenantUncheckedUpdateWithoutPropertyOwnershipAuditLogsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutResidentsInput = {
@@ -14340,6 +14546,8 @@ export type TenantCreateWithoutResidentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutResidentsInput = {
@@ -14467,6 +14675,8 @@ export type TenantUncheckedCreateWithoutResidentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutResidentsInput = {
@@ -14632,6 +14842,8 @@ export type TenantUpdateWithoutResidentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutResidentsInput = {
@@ -14769,6 +14981,8 @@ export type TenantUncheckedUpdateWithoutResidentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutTenancyFeeTypeOptionsInput = {
@@ -14896,6 +15110,8 @@ export type TenantCreateWithoutTenancyFeeTypeOptionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutTenancyFeeTypeOptionsInput = {
@@ -15023,6 +15239,8 @@ export type TenantUncheckedCreateWithoutTenancyFeeTypeOptionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutTenancyFeeTypeOptionsInput = {
@@ -15188,6 +15406,8 @@ export type TenantUpdateWithoutTenancyFeeTypeOptionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutTenancyFeeTypeOptionsInput = {
@@ -15325,6 +15545,8 @@ export type TenantUncheckedUpdateWithoutTenancyFeeTypeOptionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutLeaseFeeLineItemsInput = {
@@ -15452,6 +15674,8 @@ export type TenantCreateWithoutLeaseFeeLineItemsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutLeaseFeeLineItemsInput = {
@@ -15579,6 +15803,8 @@ export type TenantUncheckedCreateWithoutLeaseFeeLineItemsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutLeaseFeeLineItemsInput = {
@@ -15744,6 +15970,8 @@ export type TenantUpdateWithoutLeaseFeeLineItemsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutLeaseFeeLineItemsInput = {
@@ -15881,6 +16109,8 @@ export type TenantUncheckedUpdateWithoutLeaseFeeLineItemsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutLeasePaymentsInput = {
@@ -16008,6 +16238,8 @@ export type TenantCreateWithoutLeasePaymentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutLeasePaymentsInput = {
@@ -16135,6 +16367,8 @@ export type TenantUncheckedCreateWithoutLeasePaymentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutLeasePaymentsInput = {
@@ -16300,6 +16534,8 @@ export type TenantUpdateWithoutLeasePaymentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutLeasePaymentsInput = {
@@ -16437,6 +16673,8 @@ export type TenantUncheckedUpdateWithoutLeasePaymentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutTenancySettingsInput = {
@@ -16564,6 +16802,8 @@ export type TenantCreateWithoutTenancySettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutTenancySettingsInput = {
@@ -16691,6 +16931,8 @@ export type TenantUncheckedCreateWithoutTenancySettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutTenancySettingsInput = {
@@ -16856,6 +17098,8 @@ export type TenantUpdateWithoutTenancySettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutTenancySettingsInput = {
@@ -16993,6 +17237,8 @@ export type TenantUncheckedUpdateWithoutTenancySettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCrmPipelineStagesInput = {
@@ -17120,6 +17366,8 @@ export type TenantCreateWithoutCrmPipelineStagesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCrmPipelineStagesInput = {
@@ -17247,6 +17495,8 @@ export type TenantUncheckedCreateWithoutCrmPipelineStagesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCrmPipelineStagesInput = {
@@ -17412,6 +17662,8 @@ export type TenantUpdateWithoutCrmPipelineStagesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCrmPipelineStagesInput = {
@@ -17549,6 +17801,8 @@ export type TenantUncheckedUpdateWithoutCrmPipelineStagesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCrmContactsInput = {
@@ -17676,6 +17930,8 @@ export type TenantCreateWithoutCrmContactsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCrmContactsInput = {
@@ -17803,6 +18059,8 @@ export type TenantUncheckedCreateWithoutCrmContactsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCrmContactsInput = {
@@ -17968,6 +18226,8 @@ export type TenantUpdateWithoutCrmContactsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCrmContactsInput = {
@@ -18105,6 +18365,8 @@ export type TenantUncheckedUpdateWithoutCrmContactsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCrmContactDocumentsInput = {
@@ -18232,6 +18494,8 @@ export type TenantCreateWithoutCrmContactDocumentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCrmContactDocumentsInput = {
@@ -18359,6 +18623,8 @@ export type TenantUncheckedCreateWithoutCrmContactDocumentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCrmContactDocumentsInput = {
@@ -18524,6 +18790,8 @@ export type TenantUpdateWithoutCrmContactDocumentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCrmContactDocumentsInput = {
@@ -18661,6 +18929,8 @@ export type TenantUncheckedUpdateWithoutCrmContactDocumentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCrmLeadsInput = {
@@ -18788,6 +19058,8 @@ export type TenantCreateWithoutCrmLeadsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCrmLeadsInput = {
@@ -18915,6 +19187,8 @@ export type TenantUncheckedCreateWithoutCrmLeadsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCrmLeadsInput = {
@@ -19080,6 +19354,8 @@ export type TenantUpdateWithoutCrmLeadsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCrmLeadsInput = {
@@ -19217,6 +19493,8 @@ export type TenantUncheckedUpdateWithoutCrmLeadsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCrmActivitiesInput = {
@@ -19344,6 +19622,8 @@ export type TenantCreateWithoutCrmActivitiesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCrmActivitiesInput = {
@@ -19471,6 +19751,8 @@ export type TenantUncheckedCreateWithoutCrmActivitiesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCrmActivitiesInput = {
@@ -19636,6 +19918,8 @@ export type TenantUpdateWithoutCrmActivitiesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCrmActivitiesInput = {
@@ -19773,6 +20057,8 @@ export type TenantUncheckedUpdateWithoutCrmActivitiesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCrmInvoicesInput = {
@@ -19900,6 +20186,8 @@ export type TenantCreateWithoutCrmInvoicesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCrmInvoicesInput = {
@@ -20027,6 +20315,8 @@ export type TenantUncheckedCreateWithoutCrmInvoicesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCrmInvoicesInput = {
@@ -20192,6 +20482,8 @@ export type TenantUpdateWithoutCrmInvoicesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCrmInvoicesInput = {
@@ -20329,6 +20621,8 @@ export type TenantUncheckedUpdateWithoutCrmInvoicesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCrmPaymentsInput = {
@@ -20456,6 +20750,8 @@ export type TenantCreateWithoutCrmPaymentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCrmPaymentsInput = {
@@ -20583,6 +20879,8 @@ export type TenantUncheckedCreateWithoutCrmPaymentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCrmPaymentsInput = {
@@ -20748,6 +21046,8 @@ export type TenantUpdateWithoutCrmPaymentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCrmPaymentsInput = {
@@ -20885,6 +21185,8 @@ export type TenantUncheckedUpdateWithoutCrmPaymentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCrmProductCategoriesInput = {
@@ -21012,6 +21314,8 @@ export type TenantCreateWithoutCrmProductCategoriesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCrmProductCategoriesInput = {
@@ -21139,6 +21443,8 @@ export type TenantUncheckedCreateWithoutCrmProductCategoriesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCrmProductCategoriesInput = {
@@ -21304,6 +21610,8 @@ export type TenantUpdateWithoutCrmProductCategoriesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCrmProductCategoriesInput = {
@@ -21441,6 +21749,8 @@ export type TenantUncheckedUpdateWithoutCrmProductCategoriesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCrmLocationsInput = {
@@ -21568,6 +21878,8 @@ export type TenantCreateWithoutCrmLocationsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCrmLocationsInput = {
@@ -21695,6 +22007,8 @@ export type TenantUncheckedCreateWithoutCrmLocationsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCrmLocationsInput = {
@@ -21860,6 +22174,8 @@ export type TenantUpdateWithoutCrmLocationsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCrmLocationsInput = {
@@ -21997,6 +22313,8 @@ export type TenantUncheckedUpdateWithoutCrmLocationsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCrmProductsInput = {
@@ -22124,6 +22442,8 @@ export type TenantCreateWithoutCrmProductsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCrmProductsInput = {
@@ -22251,6 +22571,8 @@ export type TenantUncheckedCreateWithoutCrmProductsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCrmProductsInput = {
@@ -22416,6 +22738,8 @@ export type TenantUpdateWithoutCrmProductsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCrmProductsInput = {
@@ -22553,6 +22877,8 @@ export type TenantUncheckedUpdateWithoutCrmProductsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCrmProductLocationStockInput = {
@@ -22680,6 +23006,8 @@ export type TenantCreateWithoutCrmProductLocationStockInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCrmProductLocationStockInput = {
@@ -22807,6 +23135,8 @@ export type TenantUncheckedCreateWithoutCrmProductLocationStockInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCrmProductLocationStockInput = {
@@ -22972,6 +23302,8 @@ export type TenantUpdateWithoutCrmProductLocationStockInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCrmProductLocationStockInput = {
@@ -23109,6 +23441,8 @@ export type TenantUncheckedUpdateWithoutCrmProductLocationStockInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCrmStockMovementsInput = {
@@ -23236,6 +23570,8 @@ export type TenantCreateWithoutCrmStockMovementsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCrmStockMovementsInput = {
@@ -23363,6 +23699,8 @@ export type TenantUncheckedCreateWithoutCrmStockMovementsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCrmStockMovementsInput = {
@@ -23528,6 +23866,8 @@ export type TenantUpdateWithoutCrmStockMovementsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCrmStockMovementsInput = {
@@ -23665,6 +24005,8 @@ export type TenantUncheckedUpdateWithoutCrmStockMovementsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCrmInventoryAlertsInput = {
@@ -23792,6 +24134,8 @@ export type TenantCreateWithoutCrmInventoryAlertsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCrmInventoryAlertsInput = {
@@ -23919,6 +24263,8 @@ export type TenantUncheckedCreateWithoutCrmInventoryAlertsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCrmInventoryAlertsInput = {
@@ -24084,6 +24430,8 @@ export type TenantUpdateWithoutCrmInventoryAlertsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCrmInventoryAlertsInput = {
@@ -24221,6 +24569,8 @@ export type TenantUncheckedUpdateWithoutCrmInventoryAlertsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutAccountingAccountsInput = {
@@ -24348,6 +24698,8 @@ export type TenantCreateWithoutAccountingAccountsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutAccountingAccountsInput = {
@@ -24475,6 +24827,8 @@ export type TenantUncheckedCreateWithoutAccountingAccountsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutAccountingAccountsInput = {
@@ -24640,6 +24994,8 @@ export type TenantUpdateWithoutAccountingAccountsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutAccountingAccountsInput = {
@@ -24777,6 +25133,8 @@ export type TenantUncheckedUpdateWithoutAccountingAccountsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutAccountingJournalEntriesInput = {
@@ -24904,6 +25262,8 @@ export type TenantCreateWithoutAccountingJournalEntriesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutAccountingJournalEntriesInput = {
@@ -25031,6 +25391,8 @@ export type TenantUncheckedCreateWithoutAccountingJournalEntriesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutAccountingJournalEntriesInput = {
@@ -25196,6 +25558,8 @@ export type TenantUpdateWithoutAccountingJournalEntriesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutAccountingJournalEntriesInput = {
@@ -25333,6 +25697,8 @@ export type TenantUncheckedUpdateWithoutAccountingJournalEntriesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutAccountingJournalEntryLinesInput = {
@@ -25460,6 +25826,8 @@ export type TenantCreateWithoutAccountingJournalEntryLinesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutAccountingJournalEntryLinesInput = {
@@ -25587,6 +25955,8 @@ export type TenantUncheckedCreateWithoutAccountingJournalEntryLinesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutAccountingJournalEntryLinesInput = {
@@ -25753,6 +26123,8 @@ export type TenantUpdateWithoutAccountingJournalEntryLinesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutAccountingJournalEntryLinesInput = {
@@ -25890,6 +26262,8 @@ export type TenantUncheckedUpdateWithoutAccountingJournalEntryLinesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutAccountingBankAccountsInput = {
@@ -26017,6 +26391,8 @@ export type TenantCreateWithoutAccountingBankAccountsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutAccountingBankAccountsInput = {
@@ -26144,6 +26520,8 @@ export type TenantUncheckedCreateWithoutAccountingBankAccountsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutAccountingBankAccountsInput = {
@@ -26309,6 +26687,8 @@ export type TenantUpdateWithoutAccountingBankAccountsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutAccountingBankAccountsInput = {
@@ -26446,6 +26826,8 @@ export type TenantUncheckedUpdateWithoutAccountingBankAccountsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutAccountingBankTransactionsInput = {
@@ -26573,6 +26955,8 @@ export type TenantCreateWithoutAccountingBankTransactionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutAccountingBankTransactionsInput = {
@@ -26700,6 +27084,8 @@ export type TenantUncheckedCreateWithoutAccountingBankTransactionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutAccountingBankTransactionsInput = {
@@ -26865,6 +27251,8 @@ export type TenantUpdateWithoutAccountingBankTransactionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutAccountingBankTransactionsInput = {
@@ -27002,6 +27390,8 @@ export type TenantUncheckedUpdateWithoutAccountingBankTransactionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutAccountingSettingsInput = {
@@ -27129,6 +27519,8 @@ export type TenantCreateWithoutAccountingSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutAccountingSettingsInput = {
@@ -27256,6 +27648,8 @@ export type TenantUncheckedCreateWithoutAccountingSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutAccountingSettingsInput = {
@@ -27421,6 +27815,8 @@ export type TenantUpdateWithoutAccountingSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutAccountingSettingsInput = {
@@ -27558,6 +27954,8 @@ export type TenantUncheckedUpdateWithoutAccountingSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutHrDepartmentsInput = {
@@ -27685,6 +28083,8 @@ export type TenantCreateWithoutHrDepartmentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutHrDepartmentsInput = {
@@ -27812,6 +28212,8 @@ export type TenantUncheckedCreateWithoutHrDepartmentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutHrDepartmentsInput = {
@@ -27977,6 +28379,8 @@ export type TenantUpdateWithoutHrDepartmentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutHrDepartmentsInput = {
@@ -28114,6 +28518,8 @@ export type TenantUncheckedUpdateWithoutHrDepartmentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutHrEmployeesInput = {
@@ -28241,6 +28647,8 @@ export type TenantCreateWithoutHrEmployeesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutHrEmployeesInput = {
@@ -28368,6 +28776,8 @@ export type TenantUncheckedCreateWithoutHrEmployeesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutHrEmployeesInput = {
@@ -28533,6 +28943,8 @@ export type TenantUpdateWithoutHrEmployeesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutHrEmployeesInput = {
@@ -28670,6 +29082,8 @@ export type TenantUncheckedUpdateWithoutHrEmployeesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutHrAttendanceEntriesInput = {
@@ -28797,6 +29211,8 @@ export type TenantCreateWithoutHrAttendanceEntriesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutHrAttendanceEntriesInput = {
@@ -28924,6 +29340,8 @@ export type TenantUncheckedCreateWithoutHrAttendanceEntriesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutHrAttendanceEntriesInput = {
@@ -29089,6 +29507,8 @@ export type TenantUpdateWithoutHrAttendanceEntriesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutHrAttendanceEntriesInput = {
@@ -29226,6 +29646,8 @@ export type TenantUncheckedUpdateWithoutHrAttendanceEntriesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutHrAttendanceSettingsInput = {
@@ -29353,6 +29775,8 @@ export type TenantCreateWithoutHrAttendanceSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutHrAttendanceSettingsInput = {
@@ -29480,6 +29904,8 @@ export type TenantUncheckedCreateWithoutHrAttendanceSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutHrAttendanceSettingsInput = {
@@ -29645,6 +30071,8 @@ export type TenantUpdateWithoutHrAttendanceSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutHrAttendanceSettingsInput = {
@@ -29782,6 +30210,8 @@ export type TenantUncheckedUpdateWithoutHrAttendanceSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutHrEmployeeDocumentsInput = {
@@ -29909,6 +30339,8 @@ export type TenantCreateWithoutHrEmployeeDocumentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutHrEmployeeDocumentsInput = {
@@ -30036,6 +30468,8 @@ export type TenantUncheckedCreateWithoutHrEmployeeDocumentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutHrEmployeeDocumentsInput = {
@@ -30201,6 +30635,8 @@ export type TenantUpdateWithoutHrEmployeeDocumentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutHrEmployeeDocumentsInput = {
@@ -30338,6 +30774,8 @@ export type TenantUncheckedUpdateWithoutHrEmployeeDocumentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutHrEmployeeAuditLogsInput = {
@@ -30465,6 +30903,8 @@ export type TenantCreateWithoutHrEmployeeAuditLogsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutHrEmployeeAuditLogsInput = {
@@ -30592,6 +31032,8 @@ export type TenantUncheckedCreateWithoutHrEmployeeAuditLogsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutHrEmployeeAuditLogsInput = {
@@ -30757,6 +31199,8 @@ export type TenantUpdateWithoutHrEmployeeAuditLogsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutHrEmployeeAuditLogsInput = {
@@ -30894,6 +31338,8 @@ export type TenantUncheckedUpdateWithoutHrEmployeeAuditLogsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutHrEmployeeMediaFoldersInput = {
@@ -31021,6 +31467,8 @@ export type TenantCreateWithoutHrEmployeeMediaFoldersInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutHrEmployeeMediaFoldersInput = {
@@ -31148,6 +31596,8 @@ export type TenantUncheckedCreateWithoutHrEmployeeMediaFoldersInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutHrEmployeeMediaFoldersInput = {
@@ -31313,6 +31763,8 @@ export type TenantUpdateWithoutHrEmployeeMediaFoldersInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutHrEmployeeMediaFoldersInput = {
@@ -31450,6 +31902,8 @@ export type TenantUncheckedUpdateWithoutHrEmployeeMediaFoldersInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutHrEmployeeMediaFilesInput = {
@@ -31577,6 +32031,8 @@ export type TenantCreateWithoutHrEmployeeMediaFilesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutHrEmployeeMediaFilesInput = {
@@ -31704,6 +32160,8 @@ export type TenantUncheckedCreateWithoutHrEmployeeMediaFilesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutHrEmployeeMediaFilesInput = {
@@ -31869,6 +32327,8 @@ export type TenantUpdateWithoutHrEmployeeMediaFilesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutHrEmployeeMediaFilesInput = {
@@ -32006,6 +32466,8 @@ export type TenantUncheckedUpdateWithoutHrEmployeeMediaFilesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutHrEmployeeMediaSharesInput = {
@@ -32133,6 +32595,8 @@ export type TenantCreateWithoutHrEmployeeMediaSharesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutHrEmployeeMediaSharesInput = {
@@ -32260,6 +32724,8 @@ export type TenantUncheckedCreateWithoutHrEmployeeMediaSharesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutHrEmployeeMediaSharesInput = {
@@ -32425,6 +32891,8 @@ export type TenantUpdateWithoutHrEmployeeMediaSharesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutHrEmployeeMediaSharesInput = {
@@ -32562,6 +33030,8 @@ export type TenantUncheckedUpdateWithoutHrEmployeeMediaSharesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutTenantMediaFoldersInput = {
@@ -32689,6 +33159,8 @@ export type TenantCreateWithoutTenantMediaFoldersInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutTenantMediaFoldersInput = {
@@ -32816,6 +33288,8 @@ export type TenantUncheckedCreateWithoutTenantMediaFoldersInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutTenantMediaFoldersInput = {
@@ -32981,6 +33455,8 @@ export type TenantUpdateWithoutTenantMediaFoldersInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutTenantMediaFoldersInput = {
@@ -33118,6 +33594,8 @@ export type TenantUncheckedUpdateWithoutTenantMediaFoldersInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutTenantMediaFilesInput = {
@@ -33245,6 +33723,8 @@ export type TenantCreateWithoutTenantMediaFilesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutTenantMediaFilesInput = {
@@ -33372,6 +33852,8 @@ export type TenantUncheckedCreateWithoutTenantMediaFilesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutTenantMediaFilesInput = {
@@ -33537,6 +34019,8 @@ export type TenantUpdateWithoutTenantMediaFilesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutTenantMediaFilesInput = {
@@ -33674,6 +34158,8 @@ export type TenantUncheckedUpdateWithoutTenantMediaFilesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutTenantMediaSharesInput = {
@@ -33801,6 +34287,8 @@ export type TenantCreateWithoutTenantMediaSharesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutTenantMediaSharesInput = {
@@ -33928,6 +34416,8 @@ export type TenantUncheckedCreateWithoutTenantMediaSharesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutTenantMediaSharesInput = {
@@ -34093,6 +34583,8 @@ export type TenantUpdateWithoutTenantMediaSharesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutTenantMediaSharesInput = {
@@ -34230,6 +34722,8 @@ export type TenantUncheckedUpdateWithoutTenantMediaSharesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutHrLeaveApplicationsInput = {
@@ -34357,6 +34851,8 @@ export type TenantCreateWithoutHrLeaveApplicationsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutHrLeaveApplicationsInput = {
@@ -34484,6 +34980,8 @@ export type TenantUncheckedCreateWithoutHrLeaveApplicationsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutHrLeaveApplicationsInput = {
@@ -34649,6 +35147,8 @@ export type TenantUpdateWithoutHrLeaveApplicationsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutHrLeaveApplicationsInput = {
@@ -34786,6 +35286,8 @@ export type TenantUncheckedUpdateWithoutHrLeaveApplicationsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutHrPayslipsInput = {
@@ -34913,6 +35415,8 @@ export type TenantCreateWithoutHrPayslipsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutHrPayslipsInput = {
@@ -35040,6 +35544,8 @@ export type TenantUncheckedCreateWithoutHrPayslipsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutHrPayslipsInput = {
@@ -35205,6 +35711,8 @@ export type TenantUpdateWithoutHrPayslipsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutHrPayslipsInput = {
@@ -35342,6 +35850,8 @@ export type TenantUncheckedUpdateWithoutHrPayslipsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutPayrollSettingsInput = {
@@ -35469,6 +35979,8 @@ export type TenantCreateWithoutPayrollSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutPayrollSettingsInput = {
@@ -35596,6 +36108,8 @@ export type TenantUncheckedCreateWithoutPayrollSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutPayrollSettingsInput = {
@@ -35761,6 +36275,8 @@ export type TenantUpdateWithoutPayrollSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutPayrollSettingsInput = {
@@ -35898,6 +36414,8 @@ export type TenantUncheckedUpdateWithoutPayrollSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutPayrollRunsInput = {
@@ -36025,6 +36543,8 @@ export type TenantCreateWithoutPayrollRunsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutPayrollRunsInput = {
@@ -36152,6 +36672,8 @@ export type TenantUncheckedCreateWithoutPayrollRunsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutPayrollRunsInput = {
@@ -36317,6 +36839,8 @@ export type TenantUpdateWithoutPayrollRunsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutPayrollRunsInput = {
@@ -36454,6 +36978,8 @@ export type TenantUncheckedUpdateWithoutPayrollRunsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutPayrollTaxBandsInput = {
@@ -36581,6 +37107,8 @@ export type TenantCreateWithoutPayrollTaxBandsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutPayrollTaxBandsInput = {
@@ -36708,6 +37236,8 @@ export type TenantUncheckedCreateWithoutPayrollTaxBandsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutPayrollTaxBandsInput = {
@@ -36873,6 +37403,8 @@ export type TenantUpdateWithoutPayrollTaxBandsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutPayrollTaxBandsInput = {
@@ -37010,6 +37542,8 @@ export type TenantUncheckedUpdateWithoutPayrollTaxBandsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutPayrollTaxReliefsInput = {
@@ -37137,6 +37671,8 @@ export type TenantCreateWithoutPayrollTaxReliefsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutPayrollTaxReliefsInput = {
@@ -37264,6 +37800,8 @@ export type TenantUncheckedCreateWithoutPayrollTaxReliefsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutPayrollTaxReliefsInput = {
@@ -37429,6 +37967,8 @@ export type TenantUpdateWithoutPayrollTaxReliefsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutPayrollTaxReliefsInput = {
@@ -37566,6 +38106,8 @@ export type TenantUncheckedUpdateWithoutPayrollTaxReliefsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutPayrollStatutoryDeductionsInput = {
@@ -37693,6 +38235,8 @@ export type TenantCreateWithoutPayrollStatutoryDeductionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutPayrollStatutoryDeductionsInput = {
@@ -37820,6 +38364,8 @@ export type TenantUncheckedCreateWithoutPayrollStatutoryDeductionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutPayrollStatutoryDeductionsInput = {
@@ -37985,6 +38531,8 @@ export type TenantUpdateWithoutPayrollStatutoryDeductionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutPayrollStatutoryDeductionsInput = {
@@ -38122,6 +38670,8 @@ export type TenantUncheckedUpdateWithoutPayrollStatutoryDeductionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutPayrollSalaryStructuresInput = {
@@ -38249,6 +38799,8 @@ export type TenantCreateWithoutPayrollSalaryStructuresInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutPayrollSalaryStructuresInput = {
@@ -38376,6 +38928,8 @@ export type TenantUncheckedCreateWithoutPayrollSalaryStructuresInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutPayrollSalaryStructuresInput = {
@@ -38541,6 +39095,8 @@ export type TenantUpdateWithoutPayrollSalaryStructuresInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutPayrollSalaryStructuresInput = {
@@ -38678,6 +39234,8 @@ export type TenantUncheckedUpdateWithoutPayrollSalaryStructuresInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutHrLeaveTypesInput = {
@@ -38805,6 +39363,8 @@ export type TenantCreateWithoutHrLeaveTypesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutHrLeaveTypesInput = {
@@ -38932,6 +39492,8 @@ export type TenantUncheckedCreateWithoutHrLeaveTypesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutHrLeaveTypesInput = {
@@ -39097,6 +39659,8 @@ export type TenantUpdateWithoutHrLeaveTypesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutHrLeaveTypesInput = {
@@ -39234,6 +39798,8 @@ export type TenantUncheckedUpdateWithoutHrLeaveTypesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutHrPublicHolidaysInput = {
@@ -39361,6 +39927,8 @@ export type TenantCreateWithoutHrPublicHolidaysInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutHrPublicHolidaysInput = {
@@ -39488,6 +40056,8 @@ export type TenantUncheckedCreateWithoutHrPublicHolidaysInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutHrPublicHolidaysInput = {
@@ -39653,6 +40223,8 @@ export type TenantUpdateWithoutHrPublicHolidaysInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutHrPublicHolidaysInput = {
@@ -39790,6 +40362,8 @@ export type TenantUncheckedUpdateWithoutHrPublicHolidaysInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutProjectsInput = {
@@ -39917,6 +40491,8 @@ export type TenantCreateWithoutProjectsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutProjectsInput = {
@@ -40044,6 +40620,8 @@ export type TenantUncheckedCreateWithoutProjectsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutProjectsInput = {
@@ -40209,6 +40787,8 @@ export type TenantUpdateWithoutProjectsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutProjectsInput = {
@@ -40346,6 +40926,8 @@ export type TenantUncheckedUpdateWithoutProjectsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutProjectTasksInput = {
@@ -40473,6 +41055,8 @@ export type TenantCreateWithoutProjectTasksInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutProjectTasksInput = {
@@ -40600,6 +41184,8 @@ export type TenantUncheckedCreateWithoutProjectTasksInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutProjectTasksInput = {
@@ -40765,6 +41351,8 @@ export type TenantUpdateWithoutProjectTasksInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutProjectTasksInput = {
@@ -40902,6 +41490,8 @@ export type TenantUncheckedUpdateWithoutProjectTasksInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutProjectExpensesInput = {
@@ -41029,6 +41619,8 @@ export type TenantCreateWithoutProjectExpensesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutProjectExpensesInput = {
@@ -41156,6 +41748,8 @@ export type TenantUncheckedCreateWithoutProjectExpensesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutProjectExpensesInput = {
@@ -41321,6 +41915,8 @@ export type TenantUpdateWithoutProjectExpensesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutProjectExpensesInput = {
@@ -41458,6 +42054,8 @@ export type TenantUncheckedUpdateWithoutProjectExpensesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutProjectIncomesInput = {
@@ -41585,6 +42183,8 @@ export type TenantCreateWithoutProjectIncomesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutProjectIncomesInput = {
@@ -41712,6 +42312,8 @@ export type TenantUncheckedCreateWithoutProjectIncomesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutProjectIncomesInput = {
@@ -41877,6 +42479,8 @@ export type TenantUpdateWithoutProjectIncomesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutProjectIncomesInput = {
@@ -42014,6 +42618,8 @@ export type TenantUncheckedUpdateWithoutProjectIncomesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutWorkflowTypesInput = {
@@ -42141,6 +42747,8 @@ export type TenantCreateWithoutWorkflowTypesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutWorkflowTypesInput = {
@@ -42268,6 +42876,8 @@ export type TenantUncheckedCreateWithoutWorkflowTypesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutWorkflowTypesInput = {
@@ -42433,6 +43043,8 @@ export type TenantUpdateWithoutWorkflowTypesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutWorkflowTypesInput = {
@@ -42570,6 +43182,8 @@ export type TenantUncheckedUpdateWithoutWorkflowTypesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutWorkflowRequestsInput = {
@@ -42697,6 +43311,8 @@ export type TenantCreateWithoutWorkflowRequestsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutWorkflowRequestsInput = {
@@ -42824,6 +43440,8 @@ export type TenantUncheckedCreateWithoutWorkflowRequestsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutWorkflowRequestsInput = {
@@ -42989,6 +43607,8 @@ export type TenantUpdateWithoutWorkflowRequestsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutWorkflowRequestsInput = {
@@ -43126,6 +43746,8 @@ export type TenantUncheckedUpdateWithoutWorkflowRequestsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutWorkflowDelegationsInput = {
@@ -43253,6 +43875,8 @@ export type TenantCreateWithoutWorkflowDelegationsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutWorkflowDelegationsInput = {
@@ -43380,6 +44004,8 @@ export type TenantUncheckedCreateWithoutWorkflowDelegationsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutWorkflowDelegationsInput = {
@@ -43545,6 +44171,8 @@ export type TenantUpdateWithoutWorkflowDelegationsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutWorkflowDelegationsInput = {
@@ -43682,6 +44310,8 @@ export type TenantUncheckedUpdateWithoutWorkflowDelegationsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutWorkflowAuthorizationLimitsInput = {
@@ -43809,6 +44439,8 @@ export type TenantCreateWithoutWorkflowAuthorizationLimitsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutWorkflowAuthorizationLimitsInput = {
@@ -43936,6 +44568,8 @@ export type TenantUncheckedCreateWithoutWorkflowAuthorizationLimitsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutWorkflowAuthorizationLimitsInput = {
@@ -44102,6 +44736,8 @@ export type TenantUpdateWithoutWorkflowAuthorizationLimitsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutWorkflowAuthorizationLimitsInput = {
@@ -44239,6 +44875,8 @@ export type TenantUncheckedUpdateWithoutWorkflowAuthorizationLimitsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCalendarEntriesInput = {
@@ -44366,6 +45004,8 @@ export type TenantCreateWithoutCalendarEntriesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCalendarEntriesInput = {
@@ -44493,6 +45133,8 @@ export type TenantUncheckedCreateWithoutCalendarEntriesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCalendarEntriesInput = {
@@ -44658,6 +45300,8 @@ export type TenantUpdateWithoutCalendarEntriesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCalendarEntriesInput = {
@@ -44795,6 +45439,8 @@ export type TenantUncheckedUpdateWithoutCalendarEntriesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutPropertyAgentsInput = {
@@ -44922,6 +45568,8 @@ export type TenantCreateWithoutPropertyAgentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutPropertyAgentsInput = {
@@ -45049,6 +45697,8 @@ export type TenantUncheckedCreateWithoutPropertyAgentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutPropertyAgentsInput = {
@@ -45214,6 +45864,8 @@ export type TenantUpdateWithoutPropertyAgentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutPropertyAgentsInput = {
@@ -45351,6 +46003,8 @@ export type TenantUncheckedUpdateWithoutPropertyAgentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutPropertyAgentTerritoriesInput = {
@@ -45478,6 +46132,8 @@ export type TenantCreateWithoutPropertyAgentTerritoriesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutPropertyAgentTerritoriesInput = {
@@ -45605,6 +46261,8 @@ export type TenantUncheckedCreateWithoutPropertyAgentTerritoriesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutPropertyAgentTerritoriesInput = {
@@ -45770,6 +46428,8 @@ export type TenantUpdateWithoutPropertyAgentTerritoriesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutPropertyAgentTerritoriesInput = {
@@ -45907,6 +46567,8 @@ export type TenantUncheckedUpdateWithoutPropertyAgentTerritoriesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutPropertyAgentAssignmentsInput = {
@@ -46034,6 +46696,8 @@ export type TenantCreateWithoutPropertyAgentAssignmentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutPropertyAgentAssignmentsInput = {
@@ -46161,6 +46825,8 @@ export type TenantUncheckedCreateWithoutPropertyAgentAssignmentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutPropertyAgentAssignmentsInput = {
@@ -46326,6 +46992,8 @@ export type TenantUpdateWithoutPropertyAgentAssignmentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutPropertyAgentAssignmentsInput = {
@@ -46463,6 +47131,8 @@ export type TenantUncheckedUpdateWithoutPropertyAgentAssignmentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutPropertyAgentCommissionsInput = {
@@ -46590,6 +47260,8 @@ export type TenantCreateWithoutPropertyAgentCommissionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutPropertyAgentCommissionsInput = {
@@ -46717,6 +47389,8 @@ export type TenantUncheckedCreateWithoutPropertyAgentCommissionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutPropertyAgentCommissionsInput = {
@@ -46882,6 +47556,8 @@ export type TenantUpdateWithoutPropertyAgentCommissionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutPropertyAgentCommissionsInput = {
@@ -47019,6 +47695,8 @@ export type TenantUncheckedUpdateWithoutPropertyAgentCommissionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutPropertyAgentPayoutsInput = {
@@ -47146,6 +47824,8 @@ export type TenantCreateWithoutPropertyAgentPayoutsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutPropertyAgentPayoutsInput = {
@@ -47273,6 +47953,8 @@ export type TenantUncheckedCreateWithoutPropertyAgentPayoutsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutPropertyAgentPayoutsInput = {
@@ -47438,6 +48120,8 @@ export type TenantUpdateWithoutPropertyAgentPayoutsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutPropertyAgentPayoutsInput = {
@@ -47575,6 +48259,8 @@ export type TenantUncheckedUpdateWithoutPropertyAgentPayoutsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutPropertyAgentVisitsInput = {
@@ -47702,6 +48388,8 @@ export type TenantCreateWithoutPropertyAgentVisitsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutPropertyAgentVisitsInput = {
@@ -47829,6 +48517,8 @@ export type TenantUncheckedCreateWithoutPropertyAgentVisitsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutPropertyAgentVisitsInput = {
@@ -47994,6 +48684,8 @@ export type TenantUpdateWithoutPropertyAgentVisitsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutPropertyAgentVisitsInput = {
@@ -48131,6 +48823,8 @@ export type TenantUncheckedUpdateWithoutPropertyAgentVisitsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutAiTenantSettingsInput = {
@@ -48258,6 +48952,8 @@ export type TenantCreateWithoutAiTenantSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutAiTenantSettingsInput = {
@@ -48385,6 +49081,8 @@ export type TenantUncheckedCreateWithoutAiTenantSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutAiTenantSettingsInput = {
@@ -48550,6 +49248,8 @@ export type TenantUpdateWithoutAiTenantSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutAiTenantSettingsInput = {
@@ -48687,6 +49387,8 @@ export type TenantUncheckedUpdateWithoutAiTenantSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutAiConversationsInput = {
@@ -48814,6 +49516,8 @@ export type TenantCreateWithoutAiConversationsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutAiConversationsInput = {
@@ -48941,6 +49645,8 @@ export type TenantUncheckedCreateWithoutAiConversationsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutAiConversationsInput = {
@@ -49106,6 +49812,8 @@ export type TenantUpdateWithoutAiConversationsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutAiConversationsInput = {
@@ -49243,6 +49951,8 @@ export type TenantUncheckedUpdateWithoutAiConversationsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutAiUsageRecordsInput = {
@@ -49370,6 +50080,8 @@ export type TenantCreateWithoutAiUsageRecordsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutAiUsageRecordsInput = {
@@ -49497,6 +50209,8 @@ export type TenantUncheckedCreateWithoutAiUsageRecordsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutAiUsageRecordsInput = {
@@ -49662,6 +50376,8 @@ export type TenantUpdateWithoutAiUsageRecordsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutAiUsageRecordsInput = {
@@ -49799,6 +50515,8 @@ export type TenantUncheckedUpdateWithoutAiUsageRecordsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutAiAuditLogsInput = {
@@ -49926,6 +50644,8 @@ export type TenantCreateWithoutAiAuditLogsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutAiAuditLogsInput = {
@@ -50053,6 +50773,8 @@ export type TenantUncheckedCreateWithoutAiAuditLogsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutAiAuditLogsInput = {
@@ -50218,6 +50940,8 @@ export type TenantUpdateWithoutAiAuditLogsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutAiAuditLogsInput = {
@@ -50355,6 +51079,8 @@ export type TenantUncheckedUpdateWithoutAiAuditLogsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutAiKnowledgeDocumentsInput = {
@@ -50482,6 +51208,8 @@ export type TenantCreateWithoutAiKnowledgeDocumentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutAiKnowledgeDocumentsInput = {
@@ -50609,6 +51337,8 @@ export type TenantUncheckedCreateWithoutAiKnowledgeDocumentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutAiKnowledgeDocumentsInput = {
@@ -50774,6 +51504,8 @@ export type TenantUpdateWithoutAiKnowledgeDocumentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutAiKnowledgeDocumentsInput = {
@@ -50911,6 +51643,8 @@ export type TenantUncheckedUpdateWithoutAiKnowledgeDocumentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutAiCreditBalancesInput = {
@@ -51038,6 +51772,8 @@ export type TenantCreateWithoutAiCreditBalancesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutAiCreditBalancesInput = {
@@ -51165,6 +51901,8 @@ export type TenantUncheckedCreateWithoutAiCreditBalancesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutAiCreditBalancesInput = {
@@ -51330,6 +52068,8 @@ export type TenantUpdateWithoutAiCreditBalancesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutAiCreditBalancesInput = {
@@ -51467,6 +52207,8 @@ export type TenantUncheckedUpdateWithoutAiCreditBalancesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutSmsWalletInput = {
@@ -51594,6 +52336,8 @@ export type TenantCreateWithoutSmsWalletInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutSmsWalletInput = {
@@ -51721,6 +52465,8 @@ export type TenantUncheckedCreateWithoutSmsWalletInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutSmsWalletInput = {
@@ -51886,6 +52632,8 @@ export type TenantUpdateWithoutSmsWalletInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutSmsWalletInput = {
@@ -52023,6 +52771,8 @@ export type TenantUncheckedUpdateWithoutSmsWalletInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutSmsPhoneGroupsInput = {
@@ -52150,6 +52900,8 @@ export type TenantCreateWithoutSmsPhoneGroupsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutSmsPhoneGroupsInput = {
@@ -52277,6 +53029,8 @@ export type TenantUncheckedCreateWithoutSmsPhoneGroupsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutSmsPhoneGroupsInput = {
@@ -52442,6 +53196,8 @@ export type TenantUpdateWithoutSmsPhoneGroupsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutSmsPhoneGroupsInput = {
@@ -52579,6 +53335,8 @@ export type TenantUncheckedUpdateWithoutSmsPhoneGroupsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutSmsSenderIdsInput = {
@@ -52706,6 +53464,8 @@ export type TenantCreateWithoutSmsSenderIdsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutSmsSenderIdsInput = {
@@ -52833,6 +53593,8 @@ export type TenantUncheckedCreateWithoutSmsSenderIdsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutSmsSenderIdsInput = {
@@ -52998,6 +53760,8 @@ export type TenantUpdateWithoutSmsSenderIdsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutSmsSenderIdsInput = {
@@ -53135,6 +53899,8 @@ export type TenantUncheckedUpdateWithoutSmsSenderIdsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutBulkSmsMessagesInput = {
@@ -53262,6 +54028,8 @@ export type TenantCreateWithoutBulkSmsMessagesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutBulkSmsMessagesInput = {
@@ -53389,6 +54157,8 @@ export type TenantUncheckedCreateWithoutBulkSmsMessagesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutBulkSmsMessagesInput = {
@@ -53554,6 +54324,8 @@ export type TenantUpdateWithoutBulkSmsMessagesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutBulkSmsMessagesInput = {
@@ -53691,6 +54463,8 @@ export type TenantUncheckedUpdateWithoutBulkSmsMessagesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutBulkSmsSchedulesInput = {
@@ -53818,6 +54592,8 @@ export type TenantCreateWithoutBulkSmsSchedulesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutBulkSmsSchedulesInput = {
@@ -53945,6 +54721,8 @@ export type TenantUncheckedCreateWithoutBulkSmsSchedulesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutBulkSmsSchedulesInput = {
@@ -54110,6 +54888,8 @@ export type TenantUpdateWithoutBulkSmsSchedulesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutBulkSmsSchedulesInput = {
@@ -54247,6 +55027,8 @@ export type TenantUncheckedUpdateWithoutBulkSmsSchedulesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutAiCreditTransactionsInput = {
@@ -54374,6 +55156,8 @@ export type TenantCreateWithoutAiCreditTransactionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutAiCreditTransactionsInput = {
@@ -54501,6 +55285,8 @@ export type TenantUncheckedCreateWithoutAiCreditTransactionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutAiCreditTransactionsInput = {
@@ -54666,6 +55452,8 @@ export type TenantUpdateWithoutAiCreditTransactionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutAiCreditTransactionsInput = {
@@ -54803,6 +55591,8 @@ export type TenantUncheckedUpdateWithoutAiCreditTransactionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutEmailDeliveryLogsInput = {
@@ -54930,6 +55720,8 @@ export type TenantCreateWithoutEmailDeliveryLogsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutEmailDeliveryLogsInput = {
@@ -55057,6 +55849,8 @@ export type TenantUncheckedCreateWithoutEmailDeliveryLogsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutEmailDeliveryLogsInput = {
@@ -55222,6 +56016,8 @@ export type TenantUpdateWithoutEmailDeliveryLogsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutEmailDeliveryLogsInput = {
@@ -55359,6 +56155,8 @@ export type TenantUncheckedUpdateWithoutEmailDeliveryLogsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutLogisticsSettingsInput = {
@@ -55486,6 +56284,8 @@ export type TenantCreateWithoutLogisticsSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutLogisticsSettingsInput = {
@@ -55613,6 +56413,8 @@ export type TenantUncheckedCreateWithoutLogisticsSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutLogisticsSettingsInput = {
@@ -55778,6 +56580,8 @@ export type TenantUpdateWithoutLogisticsSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutLogisticsSettingsInput = {
@@ -55915,6 +56719,8 @@ export type TenantUncheckedUpdateWithoutLogisticsSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutLogisticsShipmentsInput = {
@@ -56042,6 +56848,8 @@ export type TenantCreateWithoutLogisticsShipmentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutLogisticsShipmentsInput = {
@@ -56169,6 +56977,8 @@ export type TenantUncheckedCreateWithoutLogisticsShipmentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutLogisticsShipmentsInput = {
@@ -56334,6 +57144,8 @@ export type TenantUpdateWithoutLogisticsShipmentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutLogisticsShipmentsInput = {
@@ -56471,6 +57283,8 @@ export type TenantUncheckedUpdateWithoutLogisticsShipmentsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutLogisticsTrackingEventsInput = {
@@ -56598,6 +57412,8 @@ export type TenantCreateWithoutLogisticsTrackingEventsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutLogisticsTrackingEventsInput = {
@@ -56725,6 +57541,8 @@ export type TenantUncheckedCreateWithoutLogisticsTrackingEventsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutLogisticsTrackingEventsInput = {
@@ -56890,6 +57708,8 @@ export type TenantUpdateWithoutLogisticsTrackingEventsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutLogisticsTrackingEventsInput = {
@@ -57027,6 +57847,8 @@ export type TenantUncheckedUpdateWithoutLogisticsTrackingEventsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutLogisticsRidersInput = {
@@ -57154,6 +57976,8 @@ export type TenantCreateWithoutLogisticsRidersInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutLogisticsRidersInput = {
@@ -57281,6 +58105,8 @@ export type TenantUncheckedCreateWithoutLogisticsRidersInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutLogisticsRidersInput = {
@@ -57446,6 +58272,8 @@ export type TenantUpdateWithoutLogisticsRidersInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutLogisticsRidersInput = {
@@ -57583,6 +58411,8 @@ export type TenantUncheckedUpdateWithoutLogisticsRidersInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutLogisticsDeliveryAttemptsInput = {
@@ -57710,6 +58540,8 @@ export type TenantCreateWithoutLogisticsDeliveryAttemptsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutLogisticsDeliveryAttemptsInput = {
@@ -57837,6 +58669,8 @@ export type TenantUncheckedCreateWithoutLogisticsDeliveryAttemptsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutLogisticsDeliveryAttemptsInput = {
@@ -58002,6 +58836,8 @@ export type TenantUpdateWithoutLogisticsDeliveryAttemptsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutLogisticsDeliveryAttemptsInput = {
@@ -58139,6 +58975,8 @@ export type TenantUncheckedUpdateWithoutLogisticsDeliveryAttemptsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutLogisticsHubsInput = {
@@ -58266,6 +59104,8 @@ export type TenantCreateWithoutLogisticsHubsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutLogisticsHubsInput = {
@@ -58393,6 +59233,8 @@ export type TenantUncheckedCreateWithoutLogisticsHubsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutLogisticsHubsInput = {
@@ -58558,6 +59400,8 @@ export type TenantUpdateWithoutLogisticsHubsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutLogisticsHubsInput = {
@@ -58695,6 +59539,8 @@ export type TenantUncheckedUpdateWithoutLogisticsHubsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutLogisticsZonesInput = {
@@ -58822,6 +59668,8 @@ export type TenantCreateWithoutLogisticsZonesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutLogisticsZonesInput = {
@@ -58949,6 +59797,8 @@ export type TenantUncheckedCreateWithoutLogisticsZonesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutLogisticsZonesInput = {
@@ -59114,6 +59964,8 @@ export type TenantUpdateWithoutLogisticsZonesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutLogisticsZonesInput = {
@@ -59251,6 +60103,8 @@ export type TenantUncheckedUpdateWithoutLogisticsZonesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutLogisticsDeliveryRunsInput = {
@@ -59378,6 +60232,8 @@ export type TenantCreateWithoutLogisticsDeliveryRunsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutLogisticsDeliveryRunsInput = {
@@ -59505,6 +60361,8 @@ export type TenantUncheckedCreateWithoutLogisticsDeliveryRunsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutLogisticsDeliveryRunsInput = {
@@ -59670,6 +60528,8 @@ export type TenantUpdateWithoutLogisticsDeliveryRunsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutLogisticsDeliveryRunsInput = {
@@ -59807,6 +60667,8 @@ export type TenantUncheckedUpdateWithoutLogisticsDeliveryRunsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutLogisticsPricingRulesInput = {
@@ -59934,6 +60796,8 @@ export type TenantCreateWithoutLogisticsPricingRulesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutLogisticsPricingRulesInput = {
@@ -60061,6 +60925,8 @@ export type TenantUncheckedCreateWithoutLogisticsPricingRulesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutLogisticsPricingRulesInput = {
@@ -60226,6 +61092,8 @@ export type TenantUpdateWithoutLogisticsPricingRulesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutLogisticsPricingRulesInput = {
@@ -60363,6 +61231,8 @@ export type TenantUncheckedUpdateWithoutLogisticsPricingRulesInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutLogisticsCodTransactionsInput = {
@@ -60490,6 +61360,8 @@ export type TenantCreateWithoutLogisticsCodTransactionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutLogisticsCodTransactionsInput = {
@@ -60617,6 +61489,8 @@ export type TenantUncheckedCreateWithoutLogisticsCodTransactionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutLogisticsCodTransactionsInput = {
@@ -60782,6 +61656,8 @@ export type TenantUpdateWithoutLogisticsCodTransactionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutLogisticsCodTransactionsInput = {
@@ -60919,6 +61795,8 @@ export type TenantUncheckedUpdateWithoutLogisticsCodTransactionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutLogisticsRiderCommissionsInput = {
@@ -61046,6 +61924,8 @@ export type TenantCreateWithoutLogisticsRiderCommissionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutLogisticsRiderCommissionsInput = {
@@ -61173,6 +62053,8 @@ export type TenantUncheckedCreateWithoutLogisticsRiderCommissionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutLogisticsRiderCommissionsInput = {
@@ -61338,6 +62220,8 @@ export type TenantUpdateWithoutLogisticsRiderCommissionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutLogisticsRiderCommissionsInput = {
@@ -61475,6 +62359,8 @@ export type TenantUncheckedUpdateWithoutLogisticsRiderCommissionsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutLogisticsContactsInput = {
@@ -61602,6 +62488,8 @@ export type TenantCreateWithoutLogisticsContactsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutLogisticsContactsInput = {
@@ -61729,6 +62617,8 @@ export type TenantUncheckedCreateWithoutLogisticsContactsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutLogisticsContactsInput = {
@@ -61894,6 +62784,8 @@ export type TenantUpdateWithoutLogisticsContactsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutLogisticsContactsInput = {
@@ -62031,6 +62923,8 @@ export type TenantUncheckedUpdateWithoutLogisticsContactsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCreatorSettingsInput = {
@@ -62158,6 +63052,8 @@ export type TenantCreateWithoutCreatorSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCreatorSettingsInput = {
@@ -62285,6 +63181,8 @@ export type TenantUncheckedCreateWithoutCreatorSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCreatorSettingsInput = {
@@ -62450,6 +63348,8 @@ export type TenantUpdateWithoutCreatorSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCreatorSettingsInput = {
@@ -62587,6 +63487,8 @@ export type TenantUncheckedUpdateWithoutCreatorSettingsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCreatorBrandKitsInput = {
@@ -62714,6 +63616,8 @@ export type TenantCreateWithoutCreatorBrandKitsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCreatorBrandKitsInput = {
@@ -62841,6 +63745,8 @@ export type TenantUncheckedCreateWithoutCreatorBrandKitsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCreatorBrandKitsInput = {
@@ -63006,6 +63912,8 @@ export type TenantUpdateWithoutCreatorBrandKitsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCreatorBrandKitsInput = {
@@ -63143,6 +64051,8 @@ export type TenantUncheckedUpdateWithoutCreatorBrandKitsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCreatorSocialAccountsInput = {
@@ -63270,6 +64180,8 @@ export type TenantCreateWithoutCreatorSocialAccountsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCreatorSocialAccountsInput = {
@@ -63397,6 +64309,8 @@ export type TenantUncheckedCreateWithoutCreatorSocialAccountsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCreatorSocialAccountsInput = {
@@ -63562,6 +64476,8 @@ export type TenantUpdateWithoutCreatorSocialAccountsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCreatorSocialAccountsInput = {
@@ -63699,6 +64615,8 @@ export type TenantUncheckedUpdateWithoutCreatorSocialAccountsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCreatorSocialAccountGroupsInput = {
@@ -63826,6 +64744,8 @@ export type TenantCreateWithoutCreatorSocialAccountGroupsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCreatorSocialAccountGroupsInput = {
@@ -63953,6 +64873,8 @@ export type TenantUncheckedCreateWithoutCreatorSocialAccountGroupsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCreatorSocialAccountGroupsInput = {
@@ -64118,6 +65040,8 @@ export type TenantUpdateWithoutCreatorSocialAccountGroupsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCreatorSocialAccountGroupsInput = {
@@ -64255,6 +65179,8 @@ export type TenantUncheckedUpdateWithoutCreatorSocialAccountGroupsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCreatorPostsInput = {
@@ -64382,6 +65308,8 @@ export type TenantCreateWithoutCreatorPostsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCreatorPostsInput = {
@@ -64509,6 +65437,8 @@ export type TenantUncheckedCreateWithoutCreatorPostsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCreatorPostsInput = {
@@ -64674,6 +65604,8 @@ export type TenantUpdateWithoutCreatorPostsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCreatorPostsInput = {
@@ -64811,6 +65743,8 @@ export type TenantUncheckedUpdateWithoutCreatorPostsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCreatorPublishJobsInput = {
@@ -64938,6 +65872,8 @@ export type TenantCreateWithoutCreatorPublishJobsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCreatorPublishJobsInput = {
@@ -65065,6 +66001,8 @@ export type TenantUncheckedCreateWithoutCreatorPublishJobsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCreatorPublishJobsInput = {
@@ -65230,6 +66168,8 @@ export type TenantUpdateWithoutCreatorPublishJobsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCreatorPublishJobsInput = {
@@ -65367,6 +66307,8 @@ export type TenantUncheckedUpdateWithoutCreatorPublishJobsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCreatorAuditLogsInput = {
@@ -65494,6 +66436,8 @@ export type TenantCreateWithoutCreatorAuditLogsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCreatorAuditLogsInput = {
@@ -65621,6 +66565,8 @@ export type TenantUncheckedCreateWithoutCreatorAuditLogsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCreatorAuditLogsInput = {
@@ -65786,6 +66732,8 @@ export type TenantUpdateWithoutCreatorAuditLogsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCreatorAuditLogsInput = {
@@ -65923,6 +66871,8 @@ export type TenantUncheckedUpdateWithoutCreatorAuditLogsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCreatorScheduleSlotsInput = {
@@ -66050,6 +67000,8 @@ export type TenantCreateWithoutCreatorScheduleSlotsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCreatorScheduleSlotsInput = {
@@ -66177,6 +67129,8 @@ export type TenantUncheckedCreateWithoutCreatorScheduleSlotsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCreatorScheduleSlotsInput = {
@@ -66342,6 +67296,8 @@ export type TenantUpdateWithoutCreatorScheduleSlotsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCreatorScheduleSlotsInput = {
@@ -66479,6 +67435,8 @@ export type TenantUncheckedUpdateWithoutCreatorScheduleSlotsInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCreatorEngagementItemsInput = {
@@ -66606,6 +67564,8 @@ export type TenantCreateWithoutCreatorEngagementItemsInput = {
   creatorScheduleSlots?: Prisma.CreatorScheduleSlotCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCreatorEngagementItemsInput = {
@@ -66733,6 +67693,8 @@ export type TenantUncheckedCreateWithoutCreatorEngagementItemsInput = {
   creatorScheduleSlots?: Prisma.CreatorScheduleSlotUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCreatorEngagementItemsInput = {
@@ -66898,6 +67860,8 @@ export type TenantUpdateWithoutCreatorEngagementItemsInput = {
   creatorScheduleSlots?: Prisma.CreatorScheduleSlotUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCreatorEngagementItemsInput = {
@@ -67035,6 +67999,8 @@ export type TenantUncheckedUpdateWithoutCreatorEngagementItemsInput = {
   creatorScheduleSlots?: Prisma.CreatorScheduleSlotUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCreatorCampaignsInput = {
@@ -67162,6 +68128,8 @@ export type TenantCreateWithoutCreatorCampaignsInput = {
   creatorScheduleSlots?: Prisma.CreatorScheduleSlotCreateNestedManyWithoutTenantInput;
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCreatorCampaignsInput = {
@@ -67289,6 +68257,8 @@ export type TenantUncheckedCreateWithoutCreatorCampaignsInput = {
   creatorScheduleSlots?: Prisma.CreatorScheduleSlotUncheckedCreateNestedManyWithoutTenantInput;
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCreatorCampaignsInput = {
@@ -67454,6 +68424,8 @@ export type TenantUpdateWithoutCreatorCampaignsInput = {
   creatorScheduleSlots?: Prisma.CreatorScheduleSlotUpdateManyWithoutTenantNestedInput;
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCreatorCampaignsInput = {
@@ -67591,6 +68563,8 @@ export type TenantUncheckedUpdateWithoutCreatorCampaignsInput = {
   creatorScheduleSlots?: Prisma.CreatorScheduleSlotUncheckedUpdateManyWithoutTenantNestedInput;
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateWithoutCreatorAutomationsInput = {
@@ -67718,6 +68692,8 @@ export type TenantCreateWithoutCreatorAutomationsInput = {
   creatorScheduleSlots?: Prisma.CreatorScheduleSlotCreateNestedManyWithoutTenantInput;
   creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantUncheckedCreateWithoutCreatorAutomationsInput = {
@@ -67845,6 +68821,8 @@ export type TenantUncheckedCreateWithoutCreatorAutomationsInput = {
   creatorScheduleSlots?: Prisma.CreatorScheduleSlotUncheckedCreateNestedManyWithoutTenantInput;
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
 };
 
 export type TenantCreateOrConnectWithoutCreatorAutomationsInput = {
@@ -68010,6 +68988,8 @@ export type TenantUpdateWithoutCreatorAutomationsInput = {
   creatorScheduleSlots?: Prisma.CreatorScheduleSlotUpdateManyWithoutTenantNestedInput;
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutCreatorAutomationsInput = {
@@ -68147,6 +69127,1136 @@ export type TenantUncheckedUpdateWithoutCreatorAutomationsInput = {
   creatorScheduleSlots?: Prisma.CreatorScheduleSlotUncheckedUpdateManyWithoutTenantNestedInput;
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
+};
+
+export type TenantCreateWithoutCreatorGenerationJobsInput = {
+  id?: string;
+  slug: string;
+  name: string;
+  status?: $Enums.TenantStatus;
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  trialEndsAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  industry?: Prisma.IndustryCreateNestedOneWithoutTenantsInput;
+  memberships?: Prisma.TenantMembershipCreateNestedManyWithoutTenantInput;
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput;
+  addons?: Prisma.TenantAddonCreateNestedManyWithoutTenantInput;
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutTenantInput;
+  addonSubscriptions?: Prisma.AddonSubscriptionCreateNestedManyWithoutTenantInput;
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutTenantInput;
+  properties?: Prisma.PropertyCreateNestedManyWithoutTenantInput;
+  propertyEstates?: Prisma.PropertyEstateCreateNestedManyWithoutTenantInput;
+  propertyKindOptions?: Prisma.PropertyKindOptionCreateNestedManyWithoutTenantInput;
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionCreateNestedManyWithoutTenantInput;
+  propertyStatusOptions?: Prisma.PropertyStatusOptionCreateNestedManyWithoutTenantInput;
+  propertyListings?: Prisma.PropertyListingCreateNestedManyWithoutTenantInput;
+  owners?: Prisma.OwnerCreateNestedManyWithoutTenantInput;
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutTenantInput;
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentCreateNestedManyWithoutTenantInput;
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput;
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput;
+  residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput;
+  leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput;
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput;
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionCreateNestedManyWithoutTenantInput;
+  tenancySettings?: Prisma.TenancySettingsCreateNestedOneWithoutTenantInput;
+  crmPipelineStages?: Prisma.CrmPipelineStageCreateNestedManyWithoutTenantInput;
+  crmContacts?: Prisma.CrmContactCreateNestedManyWithoutTenantInput;
+  crmContactDocuments?: Prisma.CrmContactDocumentCreateNestedManyWithoutTenantInput;
+  crmLeads?: Prisma.CrmLeadCreateNestedManyWithoutTenantInput;
+  crmActivities?: Prisma.CrmActivityCreateNestedManyWithoutTenantInput;
+  crmInvoices?: Prisma.CrmInvoiceCreateNestedManyWithoutTenantInput;
+  crmPayments?: Prisma.CrmPaymentCreateNestedManyWithoutTenantInput;
+  crmProductCategories?: Prisma.CrmProductCategoryCreateNestedManyWithoutTenantInput;
+  crmProducts?: Prisma.CrmProductCreateNestedManyWithoutTenantInput;
+  crmStockMovements?: Prisma.CrmStockMovementCreateNestedManyWithoutTenantInput;
+  crmInventoryAlerts?: Prisma.CrmInventoryAlertCreateNestedManyWithoutTenantInput;
+  crmLocations?: Prisma.CrmLocationCreateNestedManyWithoutTenantInput;
+  crmProductLocationStock?: Prisma.CrmProductLocationStockCreateNestedManyWithoutTenantInput;
+  accountingAccounts?: Prisma.AccountingAccountCreateNestedManyWithoutTenantInput;
+  accountingJournalEntries?: Prisma.AccountingJournalEntryCreateNestedManyWithoutTenantInput;
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineCreateNestedManyWithoutTenantInput;
+  accountingBankAccounts?: Prisma.AccountingBankAccountCreateNestedManyWithoutTenantInput;
+  accountingBankTransactions?: Prisma.AccountingBankTransactionCreateNestedManyWithoutTenantInput;
+  accountingSettings?: Prisma.AccountingSettingsCreateNestedOneWithoutTenantInput;
+  hrDepartments?: Prisma.HrDepartmentCreateNestedManyWithoutTenantInput;
+  hrEmployees?: Prisma.HrEmployeeCreateNestedManyWithoutTenantInput;
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentCreateNestedManyWithoutTenantInput;
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogCreateNestedManyWithoutTenantInput;
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderCreateNestedManyWithoutTenantInput;
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileCreateNestedManyWithoutTenantInput;
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareCreateNestedManyWithoutTenantInput;
+  tenantMediaFolders?: Prisma.TenantMediaFolderCreateNestedManyWithoutTenantInput;
+  tenantMediaFiles?: Prisma.TenantMediaFileCreateNestedManyWithoutTenantInput;
+  tenantMediaShares?: Prisma.TenantMediaShareCreateNestedManyWithoutTenantInput;
+  hrLeaveApplications?: Prisma.HrLeaveApplicationCreateNestedManyWithoutTenantInput;
+  hrPayslips?: Prisma.HrPayslipCreateNestedManyWithoutTenantInput;
+  hrLeaveTypes?: Prisma.HrLeaveTypeCreateNestedManyWithoutTenantInput;
+  hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput;
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput;
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput;
+  payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput;
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput;
+  payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput;
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefCreateNestedManyWithoutTenantInput;
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionCreateNestedManyWithoutTenantInput;
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureCreateNestedManyWithoutTenantInput;
+  projects?: Prisma.ProjectCreateNestedManyWithoutTenantInput;
+  projectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutTenantInput;
+  projectExpenses?: Prisma.ProjectExpenseCreateNestedManyWithoutTenantInput;
+  projectIncomes?: Prisma.ProjectIncomeCreateNestedManyWithoutTenantInput;
+  workflowTypes?: Prisma.WorkflowTypeCreateNestedManyWithoutTenantInput;
+  workflowRequests?: Prisma.WorkflowRequestCreateNestedManyWithoutTenantInput;
+  workflowDelegations?: Prisma.WorkflowDelegationCreateNestedManyWithoutTenantInput;
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitCreateNestedManyWithoutTenantInput;
+  calendarEntries?: Prisma.CalendarEntryCreateNestedManyWithoutTenantInput;
+  logisticsSettings?: Prisma.LogisticsSettingsCreateNestedOneWithoutTenantInput;
+  logisticsShipments?: Prisma.LogisticsShipmentCreateNestedManyWithoutTenantInput;
+  logisticsTrackingEvents?: Prisma.LogisticsTrackingEventCreateNestedManyWithoutTenantInput;
+  logisticsRiders?: Prisma.LogisticsRiderCreateNestedManyWithoutTenantInput;
+  logisticsDeliveryAttempts?: Prisma.LogisticsDeliveryAttemptCreateNestedManyWithoutTenantInput;
+  logisticsHubs?: Prisma.LogisticsHubCreateNestedManyWithoutTenantInput;
+  logisticsZones?: Prisma.LogisticsZoneCreateNestedManyWithoutTenantInput;
+  logisticsDeliveryRuns?: Prisma.LogisticsDeliveryRunCreateNestedManyWithoutTenantInput;
+  logisticsPricingRules?: Prisma.LogisticsPricingRuleCreateNestedManyWithoutTenantInput;
+  logisticsCodTransactions?: Prisma.LogisticsCodTransactionCreateNestedManyWithoutTenantInput;
+  logisticsRiderCommissions?: Prisma.LogisticsRiderCommissionCreateNestedManyWithoutTenantInput;
+  logisticsContacts?: Prisma.LogisticsContactCreateNestedManyWithoutTenantInput;
+  propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutTenantInput;
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryCreateNestedManyWithoutTenantInput;
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentCreateNestedManyWithoutTenantInput;
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionCreateNestedManyWithoutTenantInput;
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutCreateNestedManyWithoutTenantInput;
+  propertyAgentVisits?: Prisma.PropertyAgentVisitCreateNestedManyWithoutTenantInput;
+  aiTenantSettings?: Prisma.AiTenantSettingsCreateNestedOneWithoutTenantInput;
+  aiConversations?: Prisma.AiConversationCreateNestedManyWithoutTenantInput;
+  aiUsageRecords?: Prisma.AiUsageRecordCreateNestedManyWithoutTenantInput;
+  aiAuditLogs?: Prisma.AiAuditLogCreateNestedManyWithoutTenantInput;
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentCreateNestedManyWithoutTenantInput;
+  aiCreditBalances?: Prisma.AiCreditBalanceCreateNestedManyWithoutTenantInput;
+  aiCreditTransactions?: Prisma.AiCreditTransactionCreateNestedManyWithoutTenantInput;
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogCreateNestedManyWithoutTenantInput;
+  smsWallet?: Prisma.SmsWalletCreateNestedOneWithoutTenantInput;
+  smsPhoneGroups?: Prisma.SmsPhoneGroupCreateNestedManyWithoutTenantInput;
+  smsSenderIds?: Prisma.SmsSenderIdCreateNestedManyWithoutTenantInput;
+  bulkSmsMessages?: Prisma.BulkSmsMessageCreateNestedManyWithoutTenantInput;
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleCreateNestedManyWithoutTenantInput;
+  creatorSettings?: Prisma.CreatorSettingsCreateNestedOneWithoutTenantInput;
+  creatorBrandKits?: Prisma.CreatorBrandKitCreateNestedManyWithoutTenantInput;
+  creatorSocialAccounts?: Prisma.CreatorSocialAccountCreateNestedManyWithoutTenantInput;
+  creatorSocialAccountGroups?: Prisma.CreatorSocialAccountGroupCreateNestedManyWithoutTenantInput;
+  creatorPosts?: Prisma.CreatorPostCreateNestedManyWithoutTenantInput;
+  creatorPublishJobs?: Prisma.CreatorPublishJobCreateNestedManyWithoutTenantInput;
+  creatorAuditLogs?: Prisma.CreatorAuditLogCreateNestedManyWithoutTenantInput;
+  creatorScheduleSlots?: Prisma.CreatorScheduleSlotCreateNestedManyWithoutTenantInput;
+  creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
+  creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
+  creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput;
+};
+
+export type TenantUncheckedCreateWithoutCreatorGenerationJobsInput = {
+  id?: string;
+  slug: string;
+  name: string;
+  status?: $Enums.TenantStatus;
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  industryId?: string | null;
+  trialEndsAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  memberships?: Prisma.TenantMembershipUncheckedCreateNestedManyWithoutTenantInput;
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput;
+  addons?: Prisma.TenantAddonUncheckedCreateNestedManyWithoutTenantInput;
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutTenantInput;
+  addonSubscriptions?: Prisma.AddonSubscriptionUncheckedCreateNestedManyWithoutTenantInput;
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutTenantInput;
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutTenantInput;
+  propertyEstates?: Prisma.PropertyEstateUncheckedCreateNestedManyWithoutTenantInput;
+  propertyKindOptions?: Prisma.PropertyKindOptionUncheckedCreateNestedManyWithoutTenantInput;
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUncheckedCreateNestedManyWithoutTenantInput;
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUncheckedCreateNestedManyWithoutTenantInput;
+  propertyListings?: Prisma.PropertyListingUncheckedCreateNestedManyWithoutTenantInput;
+  owners?: Prisma.OwnerUncheckedCreateNestedManyWithoutTenantInput;
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutTenantInput;
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedCreateNestedManyWithoutTenantInput;
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput;
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput;
+  residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput;
+  leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput;
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput;
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedCreateNestedManyWithoutTenantInput;
+  tenancySettings?: Prisma.TenancySettingsUncheckedCreateNestedOneWithoutTenantInput;
+  crmPipelineStages?: Prisma.CrmPipelineStageUncheckedCreateNestedManyWithoutTenantInput;
+  crmContacts?: Prisma.CrmContactUncheckedCreateNestedManyWithoutTenantInput;
+  crmContactDocuments?: Prisma.CrmContactDocumentUncheckedCreateNestedManyWithoutTenantInput;
+  crmLeads?: Prisma.CrmLeadUncheckedCreateNestedManyWithoutTenantInput;
+  crmActivities?: Prisma.CrmActivityUncheckedCreateNestedManyWithoutTenantInput;
+  crmInvoices?: Prisma.CrmInvoiceUncheckedCreateNestedManyWithoutTenantInput;
+  crmPayments?: Prisma.CrmPaymentUncheckedCreateNestedManyWithoutTenantInput;
+  crmProductCategories?: Prisma.CrmProductCategoryUncheckedCreateNestedManyWithoutTenantInput;
+  crmProducts?: Prisma.CrmProductUncheckedCreateNestedManyWithoutTenantInput;
+  crmStockMovements?: Prisma.CrmStockMovementUncheckedCreateNestedManyWithoutTenantInput;
+  crmInventoryAlerts?: Prisma.CrmInventoryAlertUncheckedCreateNestedManyWithoutTenantInput;
+  crmLocations?: Prisma.CrmLocationUncheckedCreateNestedManyWithoutTenantInput;
+  crmProductLocationStock?: Prisma.CrmProductLocationStockUncheckedCreateNestedManyWithoutTenantInput;
+  accountingAccounts?: Prisma.AccountingAccountUncheckedCreateNestedManyWithoutTenantInput;
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUncheckedCreateNestedManyWithoutTenantInput;
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUncheckedCreateNestedManyWithoutTenantInput;
+  accountingBankAccounts?: Prisma.AccountingBankAccountUncheckedCreateNestedManyWithoutTenantInput;
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUncheckedCreateNestedManyWithoutTenantInput;
+  accountingSettings?: Prisma.AccountingSettingsUncheckedCreateNestedOneWithoutTenantInput;
+  hrDepartments?: Prisma.HrDepartmentUncheckedCreateNestedManyWithoutTenantInput;
+  hrEmployees?: Prisma.HrEmployeeUncheckedCreateNestedManyWithoutTenantInput;
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUncheckedCreateNestedManyWithoutTenantInput;
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUncheckedCreateNestedManyWithoutTenantInput;
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedCreateNestedManyWithoutTenantInput;
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUncheckedCreateNestedManyWithoutTenantInput;
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUncheckedCreateNestedManyWithoutTenantInput;
+  tenantMediaFolders?: Prisma.TenantMediaFolderUncheckedCreateNestedManyWithoutTenantInput;
+  tenantMediaFiles?: Prisma.TenantMediaFileUncheckedCreateNestedManyWithoutTenantInput;
+  tenantMediaShares?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutTenantInput;
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUncheckedCreateNestedManyWithoutTenantInput;
+  hrPayslips?: Prisma.HrPayslipUncheckedCreateNestedManyWithoutTenantInput;
+  hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedCreateNestedManyWithoutTenantInput;
+  hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput;
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput;
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput;
+  payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput;
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput;
+  payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput;
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedCreateNestedManyWithoutTenantInput;
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUncheckedCreateNestedManyWithoutTenantInput;
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUncheckedCreateNestedManyWithoutTenantInput;
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutTenantInput;
+  projectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutTenantInput;
+  projectExpenses?: Prisma.ProjectExpenseUncheckedCreateNestedManyWithoutTenantInput;
+  projectIncomes?: Prisma.ProjectIncomeUncheckedCreateNestedManyWithoutTenantInput;
+  workflowTypes?: Prisma.WorkflowTypeUncheckedCreateNestedManyWithoutTenantInput;
+  workflowRequests?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutTenantInput;
+  workflowDelegations?: Prisma.WorkflowDelegationUncheckedCreateNestedManyWithoutTenantInput;
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitUncheckedCreateNestedManyWithoutTenantInput;
+  calendarEntries?: Prisma.CalendarEntryUncheckedCreateNestedManyWithoutTenantInput;
+  logisticsSettings?: Prisma.LogisticsSettingsUncheckedCreateNestedOneWithoutTenantInput;
+  logisticsShipments?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutTenantInput;
+  logisticsTrackingEvents?: Prisma.LogisticsTrackingEventUncheckedCreateNestedManyWithoutTenantInput;
+  logisticsRiders?: Prisma.LogisticsRiderUncheckedCreateNestedManyWithoutTenantInput;
+  logisticsDeliveryAttempts?: Prisma.LogisticsDeliveryAttemptUncheckedCreateNestedManyWithoutTenantInput;
+  logisticsHubs?: Prisma.LogisticsHubUncheckedCreateNestedManyWithoutTenantInput;
+  logisticsZones?: Prisma.LogisticsZoneUncheckedCreateNestedManyWithoutTenantInput;
+  logisticsDeliveryRuns?: Prisma.LogisticsDeliveryRunUncheckedCreateNestedManyWithoutTenantInput;
+  logisticsPricingRules?: Prisma.LogisticsPricingRuleUncheckedCreateNestedManyWithoutTenantInput;
+  logisticsCodTransactions?: Prisma.LogisticsCodTransactionUncheckedCreateNestedManyWithoutTenantInput;
+  logisticsRiderCommissions?: Prisma.LogisticsRiderCommissionUncheckedCreateNestedManyWithoutTenantInput;
+  logisticsContacts?: Prisma.LogisticsContactUncheckedCreateNestedManyWithoutTenantInput;
+  propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutTenantInput;
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUncheckedCreateNestedManyWithoutTenantInput;
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUncheckedCreateNestedManyWithoutTenantInput;
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUncheckedCreateNestedManyWithoutTenantInput;
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUncheckedCreateNestedManyWithoutTenantInput;
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUncheckedCreateNestedManyWithoutTenantInput;
+  aiTenantSettings?: Prisma.AiTenantSettingsUncheckedCreateNestedOneWithoutTenantInput;
+  aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutTenantInput;
+  aiUsageRecords?: Prisma.AiUsageRecordUncheckedCreateNestedManyWithoutTenantInput;
+  aiAuditLogs?: Prisma.AiAuditLogUncheckedCreateNestedManyWithoutTenantInput;
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUncheckedCreateNestedManyWithoutTenantInput;
+  aiCreditBalances?: Prisma.AiCreditBalanceUncheckedCreateNestedManyWithoutTenantInput;
+  aiCreditTransactions?: Prisma.AiCreditTransactionUncheckedCreateNestedManyWithoutTenantInput;
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUncheckedCreateNestedManyWithoutTenantInput;
+  smsWallet?: Prisma.SmsWalletUncheckedCreateNestedOneWithoutTenantInput;
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUncheckedCreateNestedManyWithoutTenantInput;
+  smsSenderIds?: Prisma.SmsSenderIdUncheckedCreateNestedManyWithoutTenantInput;
+  bulkSmsMessages?: Prisma.BulkSmsMessageUncheckedCreateNestedManyWithoutTenantInput;
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUncheckedCreateNestedManyWithoutTenantInput;
+  creatorSettings?: Prisma.CreatorSettingsUncheckedCreateNestedOneWithoutTenantInput;
+  creatorBrandKits?: Prisma.CreatorBrandKitUncheckedCreateNestedManyWithoutTenantInput;
+  creatorSocialAccounts?: Prisma.CreatorSocialAccountUncheckedCreateNestedManyWithoutTenantInput;
+  creatorSocialAccountGroups?: Prisma.CreatorSocialAccountGroupUncheckedCreateNestedManyWithoutTenantInput;
+  creatorPosts?: Prisma.CreatorPostUncheckedCreateNestedManyWithoutTenantInput;
+  creatorPublishJobs?: Prisma.CreatorPublishJobUncheckedCreateNestedManyWithoutTenantInput;
+  creatorAuditLogs?: Prisma.CreatorAuditLogUncheckedCreateNestedManyWithoutTenantInput;
+  creatorScheduleSlots?: Prisma.CreatorScheduleSlotUncheckedCreateNestedManyWithoutTenantInput;
+  creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
+  creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
+  creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput;
+};
+
+export type TenantCreateOrConnectWithoutCreatorGenerationJobsInput = {
+  where: Prisma.TenantWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.TenantCreateWithoutCreatorGenerationJobsInput,
+    Prisma.TenantUncheckedCreateWithoutCreatorGenerationJobsInput
+  >;
+};
+
+export type TenantUpsertWithoutCreatorGenerationJobsInput = {
+  update: Prisma.XOR<
+    Prisma.TenantUpdateWithoutCreatorGenerationJobsInput,
+    Prisma.TenantUncheckedUpdateWithoutCreatorGenerationJobsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.TenantCreateWithoutCreatorGenerationJobsInput,
+    Prisma.TenantUncheckedCreateWithoutCreatorGenerationJobsInput
+  >;
+  where?: Prisma.TenantWhereInput;
+};
+
+export type TenantUpdateToOneWithWhereWithoutCreatorGenerationJobsInput = {
+  where?: Prisma.TenantWhereInput;
+  data: Prisma.XOR<
+    Prisma.TenantUpdateWithoutCreatorGenerationJobsInput,
+    Prisma.TenantUncheckedUpdateWithoutCreatorGenerationJobsInput
+  >;
+};
+
+export type TenantUpdateWithoutCreatorGenerationJobsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  slug?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?:
+    | Prisma.EnumTenantStatusFieldUpdateOperationsInput
+    | $Enums.TenantStatus;
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  trialEndsAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  industry?: Prisma.IndustryUpdateOneWithoutTenantsNestedInput;
+  memberships?: Prisma.TenantMembershipUpdateManyWithoutTenantNestedInput;
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput;
+  addons?: Prisma.TenantAddonUpdateManyWithoutTenantNestedInput;
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutTenantNestedInput;
+  addonSubscriptions?: Prisma.AddonSubscriptionUpdateManyWithoutTenantNestedInput;
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutTenantNestedInput;
+  properties?: Prisma.PropertyUpdateManyWithoutTenantNestedInput;
+  propertyEstates?: Prisma.PropertyEstateUpdateManyWithoutTenantNestedInput;
+  propertyKindOptions?: Prisma.PropertyKindOptionUpdateManyWithoutTenantNestedInput;
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUpdateManyWithoutTenantNestedInput;
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUpdateManyWithoutTenantNestedInput;
+  propertyListings?: Prisma.PropertyListingUpdateManyWithoutTenantNestedInput;
+  owners?: Prisma.OwnerUpdateManyWithoutTenantNestedInput;
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUpdateManyWithoutTenantNestedInput;
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUpdateManyWithoutTenantNestedInput;
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput;
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput;
+  residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput;
+  leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput;
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput;
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUpdateManyWithoutTenantNestedInput;
+  tenancySettings?: Prisma.TenancySettingsUpdateOneWithoutTenantNestedInput;
+  crmPipelineStages?: Prisma.CrmPipelineStageUpdateManyWithoutTenantNestedInput;
+  crmContacts?: Prisma.CrmContactUpdateManyWithoutTenantNestedInput;
+  crmContactDocuments?: Prisma.CrmContactDocumentUpdateManyWithoutTenantNestedInput;
+  crmLeads?: Prisma.CrmLeadUpdateManyWithoutTenantNestedInput;
+  crmActivities?: Prisma.CrmActivityUpdateManyWithoutTenantNestedInput;
+  crmInvoices?: Prisma.CrmInvoiceUpdateManyWithoutTenantNestedInput;
+  crmPayments?: Prisma.CrmPaymentUpdateManyWithoutTenantNestedInput;
+  crmProductCategories?: Prisma.CrmProductCategoryUpdateManyWithoutTenantNestedInput;
+  crmProducts?: Prisma.CrmProductUpdateManyWithoutTenantNestedInput;
+  crmStockMovements?: Prisma.CrmStockMovementUpdateManyWithoutTenantNestedInput;
+  crmInventoryAlerts?: Prisma.CrmInventoryAlertUpdateManyWithoutTenantNestedInput;
+  crmLocations?: Prisma.CrmLocationUpdateManyWithoutTenantNestedInput;
+  crmProductLocationStock?: Prisma.CrmProductLocationStockUpdateManyWithoutTenantNestedInput;
+  accountingAccounts?: Prisma.AccountingAccountUpdateManyWithoutTenantNestedInput;
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUpdateManyWithoutTenantNestedInput;
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUpdateManyWithoutTenantNestedInput;
+  accountingBankAccounts?: Prisma.AccountingBankAccountUpdateManyWithoutTenantNestedInput;
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUpdateManyWithoutTenantNestedInput;
+  accountingSettings?: Prisma.AccountingSettingsUpdateOneWithoutTenantNestedInput;
+  hrDepartments?: Prisma.HrDepartmentUpdateManyWithoutTenantNestedInput;
+  hrEmployees?: Prisma.HrEmployeeUpdateManyWithoutTenantNestedInput;
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUpdateManyWithoutTenantNestedInput;
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUpdateManyWithoutTenantNestedInput;
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUpdateManyWithoutTenantNestedInput;
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUpdateManyWithoutTenantNestedInput;
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUpdateManyWithoutTenantNestedInput;
+  tenantMediaFolders?: Prisma.TenantMediaFolderUpdateManyWithoutTenantNestedInput;
+  tenantMediaFiles?: Prisma.TenantMediaFileUpdateManyWithoutTenantNestedInput;
+  tenantMediaShares?: Prisma.TenantMediaShareUpdateManyWithoutTenantNestedInput;
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUpdateManyWithoutTenantNestedInput;
+  hrPayslips?: Prisma.HrPayslipUpdateManyWithoutTenantNestedInput;
+  hrLeaveTypes?: Prisma.HrLeaveTypeUpdateManyWithoutTenantNestedInput;
+  hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput;
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput;
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput;
+  payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput;
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput;
+  payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput;
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUpdateManyWithoutTenantNestedInput;
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUpdateManyWithoutTenantNestedInput;
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUpdateManyWithoutTenantNestedInput;
+  projects?: Prisma.ProjectUpdateManyWithoutTenantNestedInput;
+  projectTasks?: Prisma.ProjectTaskUpdateManyWithoutTenantNestedInput;
+  projectExpenses?: Prisma.ProjectExpenseUpdateManyWithoutTenantNestedInput;
+  projectIncomes?: Prisma.ProjectIncomeUpdateManyWithoutTenantNestedInput;
+  workflowTypes?: Prisma.WorkflowTypeUpdateManyWithoutTenantNestedInput;
+  workflowRequests?: Prisma.WorkflowRequestUpdateManyWithoutTenantNestedInput;
+  workflowDelegations?: Prisma.WorkflowDelegationUpdateManyWithoutTenantNestedInput;
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitUpdateManyWithoutTenantNestedInput;
+  calendarEntries?: Prisma.CalendarEntryUpdateManyWithoutTenantNestedInput;
+  logisticsSettings?: Prisma.LogisticsSettingsUpdateOneWithoutTenantNestedInput;
+  logisticsShipments?: Prisma.LogisticsShipmentUpdateManyWithoutTenantNestedInput;
+  logisticsTrackingEvents?: Prisma.LogisticsTrackingEventUpdateManyWithoutTenantNestedInput;
+  logisticsRiders?: Prisma.LogisticsRiderUpdateManyWithoutTenantNestedInput;
+  logisticsDeliveryAttempts?: Prisma.LogisticsDeliveryAttemptUpdateManyWithoutTenantNestedInput;
+  logisticsHubs?: Prisma.LogisticsHubUpdateManyWithoutTenantNestedInput;
+  logisticsZones?: Prisma.LogisticsZoneUpdateManyWithoutTenantNestedInput;
+  logisticsDeliveryRuns?: Prisma.LogisticsDeliveryRunUpdateManyWithoutTenantNestedInput;
+  logisticsPricingRules?: Prisma.LogisticsPricingRuleUpdateManyWithoutTenantNestedInput;
+  logisticsCodTransactions?: Prisma.LogisticsCodTransactionUpdateManyWithoutTenantNestedInput;
+  logisticsRiderCommissions?: Prisma.LogisticsRiderCommissionUpdateManyWithoutTenantNestedInput;
+  logisticsContacts?: Prisma.LogisticsContactUpdateManyWithoutTenantNestedInput;
+  propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutTenantNestedInput;
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUpdateManyWithoutTenantNestedInput;
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUpdateManyWithoutTenantNestedInput;
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUpdateManyWithoutTenantNestedInput;
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUpdateManyWithoutTenantNestedInput;
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUpdateManyWithoutTenantNestedInput;
+  aiTenantSettings?: Prisma.AiTenantSettingsUpdateOneWithoutTenantNestedInput;
+  aiConversations?: Prisma.AiConversationUpdateManyWithoutTenantNestedInput;
+  aiUsageRecords?: Prisma.AiUsageRecordUpdateManyWithoutTenantNestedInput;
+  aiAuditLogs?: Prisma.AiAuditLogUpdateManyWithoutTenantNestedInput;
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUpdateManyWithoutTenantNestedInput;
+  aiCreditBalances?: Prisma.AiCreditBalanceUpdateManyWithoutTenantNestedInput;
+  aiCreditTransactions?: Prisma.AiCreditTransactionUpdateManyWithoutTenantNestedInput;
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUpdateManyWithoutTenantNestedInput;
+  smsWallet?: Prisma.SmsWalletUpdateOneWithoutTenantNestedInput;
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUpdateManyWithoutTenantNestedInput;
+  smsSenderIds?: Prisma.SmsSenderIdUpdateManyWithoutTenantNestedInput;
+  bulkSmsMessages?: Prisma.BulkSmsMessageUpdateManyWithoutTenantNestedInput;
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUpdateManyWithoutTenantNestedInput;
+  creatorSettings?: Prisma.CreatorSettingsUpdateOneWithoutTenantNestedInput;
+  creatorBrandKits?: Prisma.CreatorBrandKitUpdateManyWithoutTenantNestedInput;
+  creatorSocialAccounts?: Prisma.CreatorSocialAccountUpdateManyWithoutTenantNestedInput;
+  creatorSocialAccountGroups?: Prisma.CreatorSocialAccountGroupUpdateManyWithoutTenantNestedInput;
+  creatorPosts?: Prisma.CreatorPostUpdateManyWithoutTenantNestedInput;
+  creatorPublishJobs?: Prisma.CreatorPublishJobUpdateManyWithoutTenantNestedInput;
+  creatorAuditLogs?: Prisma.CreatorAuditLogUpdateManyWithoutTenantNestedInput;
+  creatorScheduleSlots?: Prisma.CreatorScheduleSlotUpdateManyWithoutTenantNestedInput;
+  creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
+  creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
+  creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
+};
+
+export type TenantUncheckedUpdateWithoutCreatorGenerationJobsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  slug?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?:
+    | Prisma.EnumTenantStatusFieldUpdateOperationsInput
+    | $Enums.TenantStatus;
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  trialEndsAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  memberships?: Prisma.TenantMembershipUncheckedUpdateManyWithoutTenantNestedInput;
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput;
+  addons?: Prisma.TenantAddonUncheckedUpdateManyWithoutTenantNestedInput;
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutTenantNestedInput;
+  addonSubscriptions?: Prisma.AddonSubscriptionUncheckedUpdateManyWithoutTenantNestedInput;
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutTenantNestedInput;
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyEstates?: Prisma.PropertyEstateUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyKindOptions?: Prisma.PropertyKindOptionUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyListings?: Prisma.PropertyListingUncheckedUpdateManyWithoutTenantNestedInput;
+  owners?: Prisma.OwnerUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput;
+  residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput;
+  leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput;
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput;
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedUpdateManyWithoutTenantNestedInput;
+  tenancySettings?: Prisma.TenancySettingsUncheckedUpdateOneWithoutTenantNestedInput;
+  crmPipelineStages?: Prisma.CrmPipelineStageUncheckedUpdateManyWithoutTenantNestedInput;
+  crmContacts?: Prisma.CrmContactUncheckedUpdateManyWithoutTenantNestedInput;
+  crmContactDocuments?: Prisma.CrmContactDocumentUncheckedUpdateManyWithoutTenantNestedInput;
+  crmLeads?: Prisma.CrmLeadUncheckedUpdateManyWithoutTenantNestedInput;
+  crmActivities?: Prisma.CrmActivityUncheckedUpdateManyWithoutTenantNestedInput;
+  crmInvoices?: Prisma.CrmInvoiceUncheckedUpdateManyWithoutTenantNestedInput;
+  crmPayments?: Prisma.CrmPaymentUncheckedUpdateManyWithoutTenantNestedInput;
+  crmProductCategories?: Prisma.CrmProductCategoryUncheckedUpdateManyWithoutTenantNestedInput;
+  crmProducts?: Prisma.CrmProductUncheckedUpdateManyWithoutTenantNestedInput;
+  crmStockMovements?: Prisma.CrmStockMovementUncheckedUpdateManyWithoutTenantNestedInput;
+  crmInventoryAlerts?: Prisma.CrmInventoryAlertUncheckedUpdateManyWithoutTenantNestedInput;
+  crmLocations?: Prisma.CrmLocationUncheckedUpdateManyWithoutTenantNestedInput;
+  crmProductLocationStock?: Prisma.CrmProductLocationStockUncheckedUpdateManyWithoutTenantNestedInput;
+  accountingAccounts?: Prisma.AccountingAccountUncheckedUpdateManyWithoutTenantNestedInput;
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUncheckedUpdateManyWithoutTenantNestedInput;
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUncheckedUpdateManyWithoutTenantNestedInput;
+  accountingBankAccounts?: Prisma.AccountingBankAccountUncheckedUpdateManyWithoutTenantNestedInput;
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUncheckedUpdateManyWithoutTenantNestedInput;
+  accountingSettings?: Prisma.AccountingSettingsUncheckedUpdateOneWithoutTenantNestedInput;
+  hrDepartments?: Prisma.HrDepartmentUncheckedUpdateManyWithoutTenantNestedInput;
+  hrEmployees?: Prisma.HrEmployeeUncheckedUpdateManyWithoutTenantNestedInput;
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUncheckedUpdateManyWithoutTenantNestedInput;
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUncheckedUpdateManyWithoutTenantNestedInput;
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedUpdateManyWithoutTenantNestedInput;
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUncheckedUpdateManyWithoutTenantNestedInput;
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUncheckedUpdateManyWithoutTenantNestedInput;
+  tenantMediaFolders?: Prisma.TenantMediaFolderUncheckedUpdateManyWithoutTenantNestedInput;
+  tenantMediaFiles?: Prisma.TenantMediaFileUncheckedUpdateManyWithoutTenantNestedInput;
+  tenantMediaShares?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutTenantNestedInput;
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUncheckedUpdateManyWithoutTenantNestedInput;
+  hrPayslips?: Prisma.HrPayslipUncheckedUpdateManyWithoutTenantNestedInput;
+  hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedUpdateManyWithoutTenantNestedInput;
+  hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput;
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput;
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput;
+  payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput;
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput;
+  payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput;
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedUpdateManyWithoutTenantNestedInput;
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUncheckedUpdateManyWithoutTenantNestedInput;
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUncheckedUpdateManyWithoutTenantNestedInput;
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutTenantNestedInput;
+  projectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutTenantNestedInput;
+  projectExpenses?: Prisma.ProjectExpenseUncheckedUpdateManyWithoutTenantNestedInput;
+  projectIncomes?: Prisma.ProjectIncomeUncheckedUpdateManyWithoutTenantNestedInput;
+  workflowTypes?: Prisma.WorkflowTypeUncheckedUpdateManyWithoutTenantNestedInput;
+  workflowRequests?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutTenantNestedInput;
+  workflowDelegations?: Prisma.WorkflowDelegationUncheckedUpdateManyWithoutTenantNestedInput;
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitUncheckedUpdateManyWithoutTenantNestedInput;
+  calendarEntries?: Prisma.CalendarEntryUncheckedUpdateManyWithoutTenantNestedInput;
+  logisticsSettings?: Prisma.LogisticsSettingsUncheckedUpdateOneWithoutTenantNestedInput;
+  logisticsShipments?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutTenantNestedInput;
+  logisticsTrackingEvents?: Prisma.LogisticsTrackingEventUncheckedUpdateManyWithoutTenantNestedInput;
+  logisticsRiders?: Prisma.LogisticsRiderUncheckedUpdateManyWithoutTenantNestedInput;
+  logisticsDeliveryAttempts?: Prisma.LogisticsDeliveryAttemptUncheckedUpdateManyWithoutTenantNestedInput;
+  logisticsHubs?: Prisma.LogisticsHubUncheckedUpdateManyWithoutTenantNestedInput;
+  logisticsZones?: Prisma.LogisticsZoneUncheckedUpdateManyWithoutTenantNestedInput;
+  logisticsDeliveryRuns?: Prisma.LogisticsDeliveryRunUncheckedUpdateManyWithoutTenantNestedInput;
+  logisticsPricingRules?: Prisma.LogisticsPricingRuleUncheckedUpdateManyWithoutTenantNestedInput;
+  logisticsCodTransactions?: Prisma.LogisticsCodTransactionUncheckedUpdateManyWithoutTenantNestedInput;
+  logisticsRiderCommissions?: Prisma.LogisticsRiderCommissionUncheckedUpdateManyWithoutTenantNestedInput;
+  logisticsContacts?: Prisma.LogisticsContactUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUncheckedUpdateManyWithoutTenantNestedInput;
+  aiTenantSettings?: Prisma.AiTenantSettingsUncheckedUpdateOneWithoutTenantNestedInput;
+  aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutTenantNestedInput;
+  aiUsageRecords?: Prisma.AiUsageRecordUncheckedUpdateManyWithoutTenantNestedInput;
+  aiAuditLogs?: Prisma.AiAuditLogUncheckedUpdateManyWithoutTenantNestedInput;
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUncheckedUpdateManyWithoutTenantNestedInput;
+  aiCreditBalances?: Prisma.AiCreditBalanceUncheckedUpdateManyWithoutTenantNestedInput;
+  aiCreditTransactions?: Prisma.AiCreditTransactionUncheckedUpdateManyWithoutTenantNestedInput;
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUncheckedUpdateManyWithoutTenantNestedInput;
+  smsWallet?: Prisma.SmsWalletUncheckedUpdateOneWithoutTenantNestedInput;
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUncheckedUpdateManyWithoutTenantNestedInput;
+  smsSenderIds?: Prisma.SmsSenderIdUncheckedUpdateManyWithoutTenantNestedInput;
+  bulkSmsMessages?: Prisma.BulkSmsMessageUncheckedUpdateManyWithoutTenantNestedInput;
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorSettings?: Prisma.CreatorSettingsUncheckedUpdateOneWithoutTenantNestedInput;
+  creatorBrandKits?: Prisma.CreatorBrandKitUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorSocialAccounts?: Prisma.CreatorSocialAccountUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorSocialAccountGroups?: Prisma.CreatorSocialAccountGroupUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorPosts?: Prisma.CreatorPostUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorPublishJobs?: Prisma.CreatorPublishJobUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorAuditLogs?: Prisma.CreatorAuditLogUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorScheduleSlots?: Prisma.CreatorScheduleSlotUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
+};
+
+export type TenantCreateWithoutSupportTicketsInput = {
+  id?: string;
+  slug: string;
+  name: string;
+  status?: $Enums.TenantStatus;
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  trialEndsAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  industry?: Prisma.IndustryCreateNestedOneWithoutTenantsInput;
+  memberships?: Prisma.TenantMembershipCreateNestedManyWithoutTenantInput;
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput;
+  addons?: Prisma.TenantAddonCreateNestedManyWithoutTenantInput;
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutTenantInput;
+  addonSubscriptions?: Prisma.AddonSubscriptionCreateNestedManyWithoutTenantInput;
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutTenantInput;
+  properties?: Prisma.PropertyCreateNestedManyWithoutTenantInput;
+  propertyEstates?: Prisma.PropertyEstateCreateNestedManyWithoutTenantInput;
+  propertyKindOptions?: Prisma.PropertyKindOptionCreateNestedManyWithoutTenantInput;
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionCreateNestedManyWithoutTenantInput;
+  propertyStatusOptions?: Prisma.PropertyStatusOptionCreateNestedManyWithoutTenantInput;
+  propertyListings?: Prisma.PropertyListingCreateNestedManyWithoutTenantInput;
+  owners?: Prisma.OwnerCreateNestedManyWithoutTenantInput;
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutTenantInput;
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentCreateNestedManyWithoutTenantInput;
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput;
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput;
+  residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput;
+  leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput;
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput;
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionCreateNestedManyWithoutTenantInput;
+  tenancySettings?: Prisma.TenancySettingsCreateNestedOneWithoutTenantInput;
+  crmPipelineStages?: Prisma.CrmPipelineStageCreateNestedManyWithoutTenantInput;
+  crmContacts?: Prisma.CrmContactCreateNestedManyWithoutTenantInput;
+  crmContactDocuments?: Prisma.CrmContactDocumentCreateNestedManyWithoutTenantInput;
+  crmLeads?: Prisma.CrmLeadCreateNestedManyWithoutTenantInput;
+  crmActivities?: Prisma.CrmActivityCreateNestedManyWithoutTenantInput;
+  crmInvoices?: Prisma.CrmInvoiceCreateNestedManyWithoutTenantInput;
+  crmPayments?: Prisma.CrmPaymentCreateNestedManyWithoutTenantInput;
+  crmProductCategories?: Prisma.CrmProductCategoryCreateNestedManyWithoutTenantInput;
+  crmProducts?: Prisma.CrmProductCreateNestedManyWithoutTenantInput;
+  crmStockMovements?: Prisma.CrmStockMovementCreateNestedManyWithoutTenantInput;
+  crmInventoryAlerts?: Prisma.CrmInventoryAlertCreateNestedManyWithoutTenantInput;
+  crmLocations?: Prisma.CrmLocationCreateNestedManyWithoutTenantInput;
+  crmProductLocationStock?: Prisma.CrmProductLocationStockCreateNestedManyWithoutTenantInput;
+  accountingAccounts?: Prisma.AccountingAccountCreateNestedManyWithoutTenantInput;
+  accountingJournalEntries?: Prisma.AccountingJournalEntryCreateNestedManyWithoutTenantInput;
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineCreateNestedManyWithoutTenantInput;
+  accountingBankAccounts?: Prisma.AccountingBankAccountCreateNestedManyWithoutTenantInput;
+  accountingBankTransactions?: Prisma.AccountingBankTransactionCreateNestedManyWithoutTenantInput;
+  accountingSettings?: Prisma.AccountingSettingsCreateNestedOneWithoutTenantInput;
+  hrDepartments?: Prisma.HrDepartmentCreateNestedManyWithoutTenantInput;
+  hrEmployees?: Prisma.HrEmployeeCreateNestedManyWithoutTenantInput;
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentCreateNestedManyWithoutTenantInput;
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogCreateNestedManyWithoutTenantInput;
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderCreateNestedManyWithoutTenantInput;
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileCreateNestedManyWithoutTenantInput;
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareCreateNestedManyWithoutTenantInput;
+  tenantMediaFolders?: Prisma.TenantMediaFolderCreateNestedManyWithoutTenantInput;
+  tenantMediaFiles?: Prisma.TenantMediaFileCreateNestedManyWithoutTenantInput;
+  tenantMediaShares?: Prisma.TenantMediaShareCreateNestedManyWithoutTenantInput;
+  hrLeaveApplications?: Prisma.HrLeaveApplicationCreateNestedManyWithoutTenantInput;
+  hrPayslips?: Prisma.HrPayslipCreateNestedManyWithoutTenantInput;
+  hrLeaveTypes?: Prisma.HrLeaveTypeCreateNestedManyWithoutTenantInput;
+  hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput;
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput;
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput;
+  payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput;
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput;
+  payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput;
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefCreateNestedManyWithoutTenantInput;
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionCreateNestedManyWithoutTenantInput;
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureCreateNestedManyWithoutTenantInput;
+  projects?: Prisma.ProjectCreateNestedManyWithoutTenantInput;
+  projectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutTenantInput;
+  projectExpenses?: Prisma.ProjectExpenseCreateNestedManyWithoutTenantInput;
+  projectIncomes?: Prisma.ProjectIncomeCreateNestedManyWithoutTenantInput;
+  workflowTypes?: Prisma.WorkflowTypeCreateNestedManyWithoutTenantInput;
+  workflowRequests?: Prisma.WorkflowRequestCreateNestedManyWithoutTenantInput;
+  workflowDelegations?: Prisma.WorkflowDelegationCreateNestedManyWithoutTenantInput;
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitCreateNestedManyWithoutTenantInput;
+  calendarEntries?: Prisma.CalendarEntryCreateNestedManyWithoutTenantInput;
+  logisticsSettings?: Prisma.LogisticsSettingsCreateNestedOneWithoutTenantInput;
+  logisticsShipments?: Prisma.LogisticsShipmentCreateNestedManyWithoutTenantInput;
+  logisticsTrackingEvents?: Prisma.LogisticsTrackingEventCreateNestedManyWithoutTenantInput;
+  logisticsRiders?: Prisma.LogisticsRiderCreateNestedManyWithoutTenantInput;
+  logisticsDeliveryAttempts?: Prisma.LogisticsDeliveryAttemptCreateNestedManyWithoutTenantInput;
+  logisticsHubs?: Prisma.LogisticsHubCreateNestedManyWithoutTenantInput;
+  logisticsZones?: Prisma.LogisticsZoneCreateNestedManyWithoutTenantInput;
+  logisticsDeliveryRuns?: Prisma.LogisticsDeliveryRunCreateNestedManyWithoutTenantInput;
+  logisticsPricingRules?: Prisma.LogisticsPricingRuleCreateNestedManyWithoutTenantInput;
+  logisticsCodTransactions?: Prisma.LogisticsCodTransactionCreateNestedManyWithoutTenantInput;
+  logisticsRiderCommissions?: Prisma.LogisticsRiderCommissionCreateNestedManyWithoutTenantInput;
+  logisticsContacts?: Prisma.LogisticsContactCreateNestedManyWithoutTenantInput;
+  propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutTenantInput;
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryCreateNestedManyWithoutTenantInput;
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentCreateNestedManyWithoutTenantInput;
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionCreateNestedManyWithoutTenantInput;
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutCreateNestedManyWithoutTenantInput;
+  propertyAgentVisits?: Prisma.PropertyAgentVisitCreateNestedManyWithoutTenantInput;
+  aiTenantSettings?: Prisma.AiTenantSettingsCreateNestedOneWithoutTenantInput;
+  aiConversations?: Prisma.AiConversationCreateNestedManyWithoutTenantInput;
+  aiUsageRecords?: Prisma.AiUsageRecordCreateNestedManyWithoutTenantInput;
+  aiAuditLogs?: Prisma.AiAuditLogCreateNestedManyWithoutTenantInput;
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentCreateNestedManyWithoutTenantInput;
+  aiCreditBalances?: Prisma.AiCreditBalanceCreateNestedManyWithoutTenantInput;
+  aiCreditTransactions?: Prisma.AiCreditTransactionCreateNestedManyWithoutTenantInput;
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogCreateNestedManyWithoutTenantInput;
+  smsWallet?: Prisma.SmsWalletCreateNestedOneWithoutTenantInput;
+  smsPhoneGroups?: Prisma.SmsPhoneGroupCreateNestedManyWithoutTenantInput;
+  smsSenderIds?: Prisma.SmsSenderIdCreateNestedManyWithoutTenantInput;
+  bulkSmsMessages?: Prisma.BulkSmsMessageCreateNestedManyWithoutTenantInput;
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleCreateNestedManyWithoutTenantInput;
+  creatorSettings?: Prisma.CreatorSettingsCreateNestedOneWithoutTenantInput;
+  creatorBrandKits?: Prisma.CreatorBrandKitCreateNestedManyWithoutTenantInput;
+  creatorSocialAccounts?: Prisma.CreatorSocialAccountCreateNestedManyWithoutTenantInput;
+  creatorSocialAccountGroups?: Prisma.CreatorSocialAccountGroupCreateNestedManyWithoutTenantInput;
+  creatorPosts?: Prisma.CreatorPostCreateNestedManyWithoutTenantInput;
+  creatorPublishJobs?: Prisma.CreatorPublishJobCreateNestedManyWithoutTenantInput;
+  creatorAuditLogs?: Prisma.CreatorAuditLogCreateNestedManyWithoutTenantInput;
+  creatorScheduleSlots?: Prisma.CreatorScheduleSlotCreateNestedManyWithoutTenantInput;
+  creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput;
+  creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput;
+  creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput;
+};
+
+export type TenantUncheckedCreateWithoutSupportTicketsInput = {
+  id?: string;
+  slug: string;
+  name: string;
+  status?: $Enums.TenantStatus;
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  industryId?: string | null;
+  trialEndsAt?: Date | string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  memberships?: Prisma.TenantMembershipUncheckedCreateNestedManyWithoutTenantInput;
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput;
+  addons?: Prisma.TenantAddonUncheckedCreateNestedManyWithoutTenantInput;
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutTenantInput;
+  addonSubscriptions?: Prisma.AddonSubscriptionUncheckedCreateNestedManyWithoutTenantInput;
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutTenantInput;
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutTenantInput;
+  propertyEstates?: Prisma.PropertyEstateUncheckedCreateNestedManyWithoutTenantInput;
+  propertyKindOptions?: Prisma.PropertyKindOptionUncheckedCreateNestedManyWithoutTenantInput;
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUncheckedCreateNestedManyWithoutTenantInput;
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUncheckedCreateNestedManyWithoutTenantInput;
+  propertyListings?: Prisma.PropertyListingUncheckedCreateNestedManyWithoutTenantInput;
+  owners?: Prisma.OwnerUncheckedCreateNestedManyWithoutTenantInput;
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutTenantInput;
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedCreateNestedManyWithoutTenantInput;
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput;
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput;
+  residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput;
+  leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput;
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput;
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedCreateNestedManyWithoutTenantInput;
+  tenancySettings?: Prisma.TenancySettingsUncheckedCreateNestedOneWithoutTenantInput;
+  crmPipelineStages?: Prisma.CrmPipelineStageUncheckedCreateNestedManyWithoutTenantInput;
+  crmContacts?: Prisma.CrmContactUncheckedCreateNestedManyWithoutTenantInput;
+  crmContactDocuments?: Prisma.CrmContactDocumentUncheckedCreateNestedManyWithoutTenantInput;
+  crmLeads?: Prisma.CrmLeadUncheckedCreateNestedManyWithoutTenantInput;
+  crmActivities?: Prisma.CrmActivityUncheckedCreateNestedManyWithoutTenantInput;
+  crmInvoices?: Prisma.CrmInvoiceUncheckedCreateNestedManyWithoutTenantInput;
+  crmPayments?: Prisma.CrmPaymentUncheckedCreateNestedManyWithoutTenantInput;
+  crmProductCategories?: Prisma.CrmProductCategoryUncheckedCreateNestedManyWithoutTenantInput;
+  crmProducts?: Prisma.CrmProductUncheckedCreateNestedManyWithoutTenantInput;
+  crmStockMovements?: Prisma.CrmStockMovementUncheckedCreateNestedManyWithoutTenantInput;
+  crmInventoryAlerts?: Prisma.CrmInventoryAlertUncheckedCreateNestedManyWithoutTenantInput;
+  crmLocations?: Prisma.CrmLocationUncheckedCreateNestedManyWithoutTenantInput;
+  crmProductLocationStock?: Prisma.CrmProductLocationStockUncheckedCreateNestedManyWithoutTenantInput;
+  accountingAccounts?: Prisma.AccountingAccountUncheckedCreateNestedManyWithoutTenantInput;
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUncheckedCreateNestedManyWithoutTenantInput;
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUncheckedCreateNestedManyWithoutTenantInput;
+  accountingBankAccounts?: Prisma.AccountingBankAccountUncheckedCreateNestedManyWithoutTenantInput;
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUncheckedCreateNestedManyWithoutTenantInput;
+  accountingSettings?: Prisma.AccountingSettingsUncheckedCreateNestedOneWithoutTenantInput;
+  hrDepartments?: Prisma.HrDepartmentUncheckedCreateNestedManyWithoutTenantInput;
+  hrEmployees?: Prisma.HrEmployeeUncheckedCreateNestedManyWithoutTenantInput;
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUncheckedCreateNestedManyWithoutTenantInput;
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUncheckedCreateNestedManyWithoutTenantInput;
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedCreateNestedManyWithoutTenantInput;
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUncheckedCreateNestedManyWithoutTenantInput;
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUncheckedCreateNestedManyWithoutTenantInput;
+  tenantMediaFolders?: Prisma.TenantMediaFolderUncheckedCreateNestedManyWithoutTenantInput;
+  tenantMediaFiles?: Prisma.TenantMediaFileUncheckedCreateNestedManyWithoutTenantInput;
+  tenantMediaShares?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutTenantInput;
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUncheckedCreateNestedManyWithoutTenantInput;
+  hrPayslips?: Prisma.HrPayslipUncheckedCreateNestedManyWithoutTenantInput;
+  hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedCreateNestedManyWithoutTenantInput;
+  hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput;
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput;
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput;
+  payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput;
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput;
+  payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput;
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedCreateNestedManyWithoutTenantInput;
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUncheckedCreateNestedManyWithoutTenantInput;
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUncheckedCreateNestedManyWithoutTenantInput;
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutTenantInput;
+  projectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutTenantInput;
+  projectExpenses?: Prisma.ProjectExpenseUncheckedCreateNestedManyWithoutTenantInput;
+  projectIncomes?: Prisma.ProjectIncomeUncheckedCreateNestedManyWithoutTenantInput;
+  workflowTypes?: Prisma.WorkflowTypeUncheckedCreateNestedManyWithoutTenantInput;
+  workflowRequests?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutTenantInput;
+  workflowDelegations?: Prisma.WorkflowDelegationUncheckedCreateNestedManyWithoutTenantInput;
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitUncheckedCreateNestedManyWithoutTenantInput;
+  calendarEntries?: Prisma.CalendarEntryUncheckedCreateNestedManyWithoutTenantInput;
+  logisticsSettings?: Prisma.LogisticsSettingsUncheckedCreateNestedOneWithoutTenantInput;
+  logisticsShipments?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutTenantInput;
+  logisticsTrackingEvents?: Prisma.LogisticsTrackingEventUncheckedCreateNestedManyWithoutTenantInput;
+  logisticsRiders?: Prisma.LogisticsRiderUncheckedCreateNestedManyWithoutTenantInput;
+  logisticsDeliveryAttempts?: Prisma.LogisticsDeliveryAttemptUncheckedCreateNestedManyWithoutTenantInput;
+  logisticsHubs?: Prisma.LogisticsHubUncheckedCreateNestedManyWithoutTenantInput;
+  logisticsZones?: Prisma.LogisticsZoneUncheckedCreateNestedManyWithoutTenantInput;
+  logisticsDeliveryRuns?: Prisma.LogisticsDeliveryRunUncheckedCreateNestedManyWithoutTenantInput;
+  logisticsPricingRules?: Prisma.LogisticsPricingRuleUncheckedCreateNestedManyWithoutTenantInput;
+  logisticsCodTransactions?: Prisma.LogisticsCodTransactionUncheckedCreateNestedManyWithoutTenantInput;
+  logisticsRiderCommissions?: Prisma.LogisticsRiderCommissionUncheckedCreateNestedManyWithoutTenantInput;
+  logisticsContacts?: Prisma.LogisticsContactUncheckedCreateNestedManyWithoutTenantInput;
+  propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutTenantInput;
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUncheckedCreateNestedManyWithoutTenantInput;
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUncheckedCreateNestedManyWithoutTenantInput;
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUncheckedCreateNestedManyWithoutTenantInput;
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUncheckedCreateNestedManyWithoutTenantInput;
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUncheckedCreateNestedManyWithoutTenantInput;
+  aiTenantSettings?: Prisma.AiTenantSettingsUncheckedCreateNestedOneWithoutTenantInput;
+  aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutTenantInput;
+  aiUsageRecords?: Prisma.AiUsageRecordUncheckedCreateNestedManyWithoutTenantInput;
+  aiAuditLogs?: Prisma.AiAuditLogUncheckedCreateNestedManyWithoutTenantInput;
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUncheckedCreateNestedManyWithoutTenantInput;
+  aiCreditBalances?: Prisma.AiCreditBalanceUncheckedCreateNestedManyWithoutTenantInput;
+  aiCreditTransactions?: Prisma.AiCreditTransactionUncheckedCreateNestedManyWithoutTenantInput;
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUncheckedCreateNestedManyWithoutTenantInput;
+  smsWallet?: Prisma.SmsWalletUncheckedCreateNestedOneWithoutTenantInput;
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUncheckedCreateNestedManyWithoutTenantInput;
+  smsSenderIds?: Prisma.SmsSenderIdUncheckedCreateNestedManyWithoutTenantInput;
+  bulkSmsMessages?: Prisma.BulkSmsMessageUncheckedCreateNestedManyWithoutTenantInput;
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUncheckedCreateNestedManyWithoutTenantInput;
+  creatorSettings?: Prisma.CreatorSettingsUncheckedCreateNestedOneWithoutTenantInput;
+  creatorBrandKits?: Prisma.CreatorBrandKitUncheckedCreateNestedManyWithoutTenantInput;
+  creatorSocialAccounts?: Prisma.CreatorSocialAccountUncheckedCreateNestedManyWithoutTenantInput;
+  creatorSocialAccountGroups?: Prisma.CreatorSocialAccountGroupUncheckedCreateNestedManyWithoutTenantInput;
+  creatorPosts?: Prisma.CreatorPostUncheckedCreateNestedManyWithoutTenantInput;
+  creatorPublishJobs?: Prisma.CreatorPublishJobUncheckedCreateNestedManyWithoutTenantInput;
+  creatorAuditLogs?: Prisma.CreatorAuditLogUncheckedCreateNestedManyWithoutTenantInput;
+  creatorScheduleSlots?: Prisma.CreatorScheduleSlotUncheckedCreateNestedManyWithoutTenantInput;
+  creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput;
+  creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput;
+  creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput;
+};
+
+export type TenantCreateOrConnectWithoutSupportTicketsInput = {
+  where: Prisma.TenantWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.TenantCreateWithoutSupportTicketsInput,
+    Prisma.TenantUncheckedCreateWithoutSupportTicketsInput
+  >;
+};
+
+export type TenantUpsertWithoutSupportTicketsInput = {
+  update: Prisma.XOR<
+    Prisma.TenantUpdateWithoutSupportTicketsInput,
+    Prisma.TenantUncheckedUpdateWithoutSupportTicketsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.TenantCreateWithoutSupportTicketsInput,
+    Prisma.TenantUncheckedCreateWithoutSupportTicketsInput
+  >;
+  where?: Prisma.TenantWhereInput;
+};
+
+export type TenantUpdateToOneWithWhereWithoutSupportTicketsInput = {
+  where?: Prisma.TenantWhereInput;
+  data: Prisma.XOR<
+    Prisma.TenantUpdateWithoutSupportTicketsInput,
+    Prisma.TenantUncheckedUpdateWithoutSupportTicketsInput
+  >;
+};
+
+export type TenantUpdateWithoutSupportTicketsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  slug?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?:
+    | Prisma.EnumTenantStatusFieldUpdateOperationsInput
+    | $Enums.TenantStatus;
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  trialEndsAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  industry?: Prisma.IndustryUpdateOneWithoutTenantsNestedInput;
+  memberships?: Prisma.TenantMembershipUpdateManyWithoutTenantNestedInput;
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput;
+  addons?: Prisma.TenantAddonUpdateManyWithoutTenantNestedInput;
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutTenantNestedInput;
+  addonSubscriptions?: Prisma.AddonSubscriptionUpdateManyWithoutTenantNestedInput;
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutTenantNestedInput;
+  properties?: Prisma.PropertyUpdateManyWithoutTenantNestedInput;
+  propertyEstates?: Prisma.PropertyEstateUpdateManyWithoutTenantNestedInput;
+  propertyKindOptions?: Prisma.PropertyKindOptionUpdateManyWithoutTenantNestedInput;
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUpdateManyWithoutTenantNestedInput;
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUpdateManyWithoutTenantNestedInput;
+  propertyListings?: Prisma.PropertyListingUpdateManyWithoutTenantNestedInput;
+  owners?: Prisma.OwnerUpdateManyWithoutTenantNestedInput;
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUpdateManyWithoutTenantNestedInput;
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUpdateManyWithoutTenantNestedInput;
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput;
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput;
+  residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput;
+  leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput;
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput;
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUpdateManyWithoutTenantNestedInput;
+  tenancySettings?: Prisma.TenancySettingsUpdateOneWithoutTenantNestedInput;
+  crmPipelineStages?: Prisma.CrmPipelineStageUpdateManyWithoutTenantNestedInput;
+  crmContacts?: Prisma.CrmContactUpdateManyWithoutTenantNestedInput;
+  crmContactDocuments?: Prisma.CrmContactDocumentUpdateManyWithoutTenantNestedInput;
+  crmLeads?: Prisma.CrmLeadUpdateManyWithoutTenantNestedInput;
+  crmActivities?: Prisma.CrmActivityUpdateManyWithoutTenantNestedInput;
+  crmInvoices?: Prisma.CrmInvoiceUpdateManyWithoutTenantNestedInput;
+  crmPayments?: Prisma.CrmPaymentUpdateManyWithoutTenantNestedInput;
+  crmProductCategories?: Prisma.CrmProductCategoryUpdateManyWithoutTenantNestedInput;
+  crmProducts?: Prisma.CrmProductUpdateManyWithoutTenantNestedInput;
+  crmStockMovements?: Prisma.CrmStockMovementUpdateManyWithoutTenantNestedInput;
+  crmInventoryAlerts?: Prisma.CrmInventoryAlertUpdateManyWithoutTenantNestedInput;
+  crmLocations?: Prisma.CrmLocationUpdateManyWithoutTenantNestedInput;
+  crmProductLocationStock?: Prisma.CrmProductLocationStockUpdateManyWithoutTenantNestedInput;
+  accountingAccounts?: Prisma.AccountingAccountUpdateManyWithoutTenantNestedInput;
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUpdateManyWithoutTenantNestedInput;
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUpdateManyWithoutTenantNestedInput;
+  accountingBankAccounts?: Prisma.AccountingBankAccountUpdateManyWithoutTenantNestedInput;
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUpdateManyWithoutTenantNestedInput;
+  accountingSettings?: Prisma.AccountingSettingsUpdateOneWithoutTenantNestedInput;
+  hrDepartments?: Prisma.HrDepartmentUpdateManyWithoutTenantNestedInput;
+  hrEmployees?: Prisma.HrEmployeeUpdateManyWithoutTenantNestedInput;
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUpdateManyWithoutTenantNestedInput;
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUpdateManyWithoutTenantNestedInput;
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUpdateManyWithoutTenantNestedInput;
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUpdateManyWithoutTenantNestedInput;
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUpdateManyWithoutTenantNestedInput;
+  tenantMediaFolders?: Prisma.TenantMediaFolderUpdateManyWithoutTenantNestedInput;
+  tenantMediaFiles?: Prisma.TenantMediaFileUpdateManyWithoutTenantNestedInput;
+  tenantMediaShares?: Prisma.TenantMediaShareUpdateManyWithoutTenantNestedInput;
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUpdateManyWithoutTenantNestedInput;
+  hrPayslips?: Prisma.HrPayslipUpdateManyWithoutTenantNestedInput;
+  hrLeaveTypes?: Prisma.HrLeaveTypeUpdateManyWithoutTenantNestedInput;
+  hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput;
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput;
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput;
+  payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput;
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput;
+  payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput;
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUpdateManyWithoutTenantNestedInput;
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUpdateManyWithoutTenantNestedInput;
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUpdateManyWithoutTenantNestedInput;
+  projects?: Prisma.ProjectUpdateManyWithoutTenantNestedInput;
+  projectTasks?: Prisma.ProjectTaskUpdateManyWithoutTenantNestedInput;
+  projectExpenses?: Prisma.ProjectExpenseUpdateManyWithoutTenantNestedInput;
+  projectIncomes?: Prisma.ProjectIncomeUpdateManyWithoutTenantNestedInput;
+  workflowTypes?: Prisma.WorkflowTypeUpdateManyWithoutTenantNestedInput;
+  workflowRequests?: Prisma.WorkflowRequestUpdateManyWithoutTenantNestedInput;
+  workflowDelegations?: Prisma.WorkflowDelegationUpdateManyWithoutTenantNestedInput;
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitUpdateManyWithoutTenantNestedInput;
+  calendarEntries?: Prisma.CalendarEntryUpdateManyWithoutTenantNestedInput;
+  logisticsSettings?: Prisma.LogisticsSettingsUpdateOneWithoutTenantNestedInput;
+  logisticsShipments?: Prisma.LogisticsShipmentUpdateManyWithoutTenantNestedInput;
+  logisticsTrackingEvents?: Prisma.LogisticsTrackingEventUpdateManyWithoutTenantNestedInput;
+  logisticsRiders?: Prisma.LogisticsRiderUpdateManyWithoutTenantNestedInput;
+  logisticsDeliveryAttempts?: Prisma.LogisticsDeliveryAttemptUpdateManyWithoutTenantNestedInput;
+  logisticsHubs?: Prisma.LogisticsHubUpdateManyWithoutTenantNestedInput;
+  logisticsZones?: Prisma.LogisticsZoneUpdateManyWithoutTenantNestedInput;
+  logisticsDeliveryRuns?: Prisma.LogisticsDeliveryRunUpdateManyWithoutTenantNestedInput;
+  logisticsPricingRules?: Prisma.LogisticsPricingRuleUpdateManyWithoutTenantNestedInput;
+  logisticsCodTransactions?: Prisma.LogisticsCodTransactionUpdateManyWithoutTenantNestedInput;
+  logisticsRiderCommissions?: Prisma.LogisticsRiderCommissionUpdateManyWithoutTenantNestedInput;
+  logisticsContacts?: Prisma.LogisticsContactUpdateManyWithoutTenantNestedInput;
+  propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutTenantNestedInput;
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUpdateManyWithoutTenantNestedInput;
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUpdateManyWithoutTenantNestedInput;
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUpdateManyWithoutTenantNestedInput;
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUpdateManyWithoutTenantNestedInput;
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUpdateManyWithoutTenantNestedInput;
+  aiTenantSettings?: Prisma.AiTenantSettingsUpdateOneWithoutTenantNestedInput;
+  aiConversations?: Prisma.AiConversationUpdateManyWithoutTenantNestedInput;
+  aiUsageRecords?: Prisma.AiUsageRecordUpdateManyWithoutTenantNestedInput;
+  aiAuditLogs?: Prisma.AiAuditLogUpdateManyWithoutTenantNestedInput;
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUpdateManyWithoutTenantNestedInput;
+  aiCreditBalances?: Prisma.AiCreditBalanceUpdateManyWithoutTenantNestedInput;
+  aiCreditTransactions?: Prisma.AiCreditTransactionUpdateManyWithoutTenantNestedInput;
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUpdateManyWithoutTenantNestedInput;
+  smsWallet?: Prisma.SmsWalletUpdateOneWithoutTenantNestedInput;
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUpdateManyWithoutTenantNestedInput;
+  smsSenderIds?: Prisma.SmsSenderIdUpdateManyWithoutTenantNestedInput;
+  bulkSmsMessages?: Prisma.BulkSmsMessageUpdateManyWithoutTenantNestedInput;
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUpdateManyWithoutTenantNestedInput;
+  creatorSettings?: Prisma.CreatorSettingsUpdateOneWithoutTenantNestedInput;
+  creatorBrandKits?: Prisma.CreatorBrandKitUpdateManyWithoutTenantNestedInput;
+  creatorSocialAccounts?: Prisma.CreatorSocialAccountUpdateManyWithoutTenantNestedInput;
+  creatorSocialAccountGroups?: Prisma.CreatorSocialAccountGroupUpdateManyWithoutTenantNestedInput;
+  creatorPosts?: Prisma.CreatorPostUpdateManyWithoutTenantNestedInput;
+  creatorPublishJobs?: Prisma.CreatorPublishJobUpdateManyWithoutTenantNestedInput;
+  creatorAuditLogs?: Prisma.CreatorAuditLogUpdateManyWithoutTenantNestedInput;
+  creatorScheduleSlots?: Prisma.CreatorScheduleSlotUpdateManyWithoutTenantNestedInput;
+  creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
+  creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
+  creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+};
+
+export type TenantUncheckedUpdateWithoutSupportTicketsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  slug?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?:
+    | Prisma.EnumTenantStatusFieldUpdateOperationsInput
+    | $Enums.TenantStatus;
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  trialEndsAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  memberships?: Prisma.TenantMembershipUncheckedUpdateManyWithoutTenantNestedInput;
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput;
+  addons?: Prisma.TenantAddonUncheckedUpdateManyWithoutTenantNestedInput;
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutTenantNestedInput;
+  addonSubscriptions?: Prisma.AddonSubscriptionUncheckedUpdateManyWithoutTenantNestedInput;
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutTenantNestedInput;
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyEstates?: Prisma.PropertyEstateUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyKindOptions?: Prisma.PropertyKindOptionUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyListings?: Prisma.PropertyListingUncheckedUpdateManyWithoutTenantNestedInput;
+  owners?: Prisma.OwnerUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput;
+  residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput;
+  leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput;
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput;
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedUpdateManyWithoutTenantNestedInput;
+  tenancySettings?: Prisma.TenancySettingsUncheckedUpdateOneWithoutTenantNestedInput;
+  crmPipelineStages?: Prisma.CrmPipelineStageUncheckedUpdateManyWithoutTenantNestedInput;
+  crmContacts?: Prisma.CrmContactUncheckedUpdateManyWithoutTenantNestedInput;
+  crmContactDocuments?: Prisma.CrmContactDocumentUncheckedUpdateManyWithoutTenantNestedInput;
+  crmLeads?: Prisma.CrmLeadUncheckedUpdateManyWithoutTenantNestedInput;
+  crmActivities?: Prisma.CrmActivityUncheckedUpdateManyWithoutTenantNestedInput;
+  crmInvoices?: Prisma.CrmInvoiceUncheckedUpdateManyWithoutTenantNestedInput;
+  crmPayments?: Prisma.CrmPaymentUncheckedUpdateManyWithoutTenantNestedInput;
+  crmProductCategories?: Prisma.CrmProductCategoryUncheckedUpdateManyWithoutTenantNestedInput;
+  crmProducts?: Prisma.CrmProductUncheckedUpdateManyWithoutTenantNestedInput;
+  crmStockMovements?: Prisma.CrmStockMovementUncheckedUpdateManyWithoutTenantNestedInput;
+  crmInventoryAlerts?: Prisma.CrmInventoryAlertUncheckedUpdateManyWithoutTenantNestedInput;
+  crmLocations?: Prisma.CrmLocationUncheckedUpdateManyWithoutTenantNestedInput;
+  crmProductLocationStock?: Prisma.CrmProductLocationStockUncheckedUpdateManyWithoutTenantNestedInput;
+  accountingAccounts?: Prisma.AccountingAccountUncheckedUpdateManyWithoutTenantNestedInput;
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUncheckedUpdateManyWithoutTenantNestedInput;
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUncheckedUpdateManyWithoutTenantNestedInput;
+  accountingBankAccounts?: Prisma.AccountingBankAccountUncheckedUpdateManyWithoutTenantNestedInput;
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUncheckedUpdateManyWithoutTenantNestedInput;
+  accountingSettings?: Prisma.AccountingSettingsUncheckedUpdateOneWithoutTenantNestedInput;
+  hrDepartments?: Prisma.HrDepartmentUncheckedUpdateManyWithoutTenantNestedInput;
+  hrEmployees?: Prisma.HrEmployeeUncheckedUpdateManyWithoutTenantNestedInput;
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUncheckedUpdateManyWithoutTenantNestedInput;
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUncheckedUpdateManyWithoutTenantNestedInput;
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedUpdateManyWithoutTenantNestedInput;
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUncheckedUpdateManyWithoutTenantNestedInput;
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUncheckedUpdateManyWithoutTenantNestedInput;
+  tenantMediaFolders?: Prisma.TenantMediaFolderUncheckedUpdateManyWithoutTenantNestedInput;
+  tenantMediaFiles?: Prisma.TenantMediaFileUncheckedUpdateManyWithoutTenantNestedInput;
+  tenantMediaShares?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutTenantNestedInput;
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUncheckedUpdateManyWithoutTenantNestedInput;
+  hrPayslips?: Prisma.HrPayslipUncheckedUpdateManyWithoutTenantNestedInput;
+  hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedUpdateManyWithoutTenantNestedInput;
+  hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput;
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput;
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput;
+  payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput;
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput;
+  payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput;
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedUpdateManyWithoutTenantNestedInput;
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUncheckedUpdateManyWithoutTenantNestedInput;
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUncheckedUpdateManyWithoutTenantNestedInput;
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutTenantNestedInput;
+  projectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutTenantNestedInput;
+  projectExpenses?: Prisma.ProjectExpenseUncheckedUpdateManyWithoutTenantNestedInput;
+  projectIncomes?: Prisma.ProjectIncomeUncheckedUpdateManyWithoutTenantNestedInput;
+  workflowTypes?: Prisma.WorkflowTypeUncheckedUpdateManyWithoutTenantNestedInput;
+  workflowRequests?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutTenantNestedInput;
+  workflowDelegations?: Prisma.WorkflowDelegationUncheckedUpdateManyWithoutTenantNestedInput;
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitUncheckedUpdateManyWithoutTenantNestedInput;
+  calendarEntries?: Prisma.CalendarEntryUncheckedUpdateManyWithoutTenantNestedInput;
+  logisticsSettings?: Prisma.LogisticsSettingsUncheckedUpdateOneWithoutTenantNestedInput;
+  logisticsShipments?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutTenantNestedInput;
+  logisticsTrackingEvents?: Prisma.LogisticsTrackingEventUncheckedUpdateManyWithoutTenantNestedInput;
+  logisticsRiders?: Prisma.LogisticsRiderUncheckedUpdateManyWithoutTenantNestedInput;
+  logisticsDeliveryAttempts?: Prisma.LogisticsDeliveryAttemptUncheckedUpdateManyWithoutTenantNestedInput;
+  logisticsHubs?: Prisma.LogisticsHubUncheckedUpdateManyWithoutTenantNestedInput;
+  logisticsZones?: Prisma.LogisticsZoneUncheckedUpdateManyWithoutTenantNestedInput;
+  logisticsDeliveryRuns?: Prisma.LogisticsDeliveryRunUncheckedUpdateManyWithoutTenantNestedInput;
+  logisticsPricingRules?: Prisma.LogisticsPricingRuleUncheckedUpdateManyWithoutTenantNestedInput;
+  logisticsCodTransactions?: Prisma.LogisticsCodTransactionUncheckedUpdateManyWithoutTenantNestedInput;
+  logisticsRiderCommissions?: Prisma.LogisticsRiderCommissionUncheckedUpdateManyWithoutTenantNestedInput;
+  logisticsContacts?: Prisma.LogisticsContactUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUncheckedUpdateManyWithoutTenantNestedInput;
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUncheckedUpdateManyWithoutTenantNestedInput;
+  aiTenantSettings?: Prisma.AiTenantSettingsUncheckedUpdateOneWithoutTenantNestedInput;
+  aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutTenantNestedInput;
+  aiUsageRecords?: Prisma.AiUsageRecordUncheckedUpdateManyWithoutTenantNestedInput;
+  aiAuditLogs?: Prisma.AiAuditLogUncheckedUpdateManyWithoutTenantNestedInput;
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUncheckedUpdateManyWithoutTenantNestedInput;
+  aiCreditBalances?: Prisma.AiCreditBalanceUncheckedUpdateManyWithoutTenantNestedInput;
+  aiCreditTransactions?: Prisma.AiCreditTransactionUncheckedUpdateManyWithoutTenantNestedInput;
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUncheckedUpdateManyWithoutTenantNestedInput;
+  smsWallet?: Prisma.SmsWalletUncheckedUpdateOneWithoutTenantNestedInput;
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUncheckedUpdateManyWithoutTenantNestedInput;
+  smsSenderIds?: Prisma.SmsSenderIdUncheckedUpdateManyWithoutTenantNestedInput;
+  bulkSmsMessages?: Prisma.BulkSmsMessageUncheckedUpdateManyWithoutTenantNestedInput;
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorSettings?: Prisma.CreatorSettingsUncheckedUpdateOneWithoutTenantNestedInput;
+  creatorBrandKits?: Prisma.CreatorBrandKitUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorSocialAccounts?: Prisma.CreatorSocialAccountUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorSocialAccountGroups?: Prisma.CreatorSocialAccountGroupUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorPosts?: Prisma.CreatorPostUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorPublishJobs?: Prisma.CreatorPublishJobUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorAuditLogs?: Prisma.CreatorAuditLogUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorScheduleSlots?: Prisma.CreatorScheduleSlotUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantCreateManyIndustryInput = {
@@ -68297,6 +70407,8 @@ export type TenantUpdateWithoutIndustryInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateWithoutIndustryInput = {
@@ -68434,6 +70546,8 @@ export type TenantUncheckedUpdateWithoutIndustryInput = {
   creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput;
   creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput;
   creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput;
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput;
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput;
 };
 
 export type TenantUncheckedUpdateManyWithoutIndustryInput = {
@@ -68570,6 +70684,8 @@ export type TenantCountOutputType = {
   creatorEngagementItems: number;
   creatorCampaigns: number;
   creatorAutomations: number;
+  creatorGenerationJobs: number;
+  supportTickets: number;
 };
 
 export type TenantCountOutputTypeSelect<
@@ -68784,6 +70900,10 @@ export type TenantCountOutputTypeSelect<
   creatorAutomations?:
     | boolean
     | TenantCountOutputTypeCountCreatorAutomationsArgs;
+  creatorGenerationJobs?:
+    | boolean
+    | TenantCountOutputTypeCountCreatorGenerationJobsArgs;
+  supportTickets?: boolean | TenantCountOutputTypeCountSupportTicketsArgs;
 };
 
 /**
@@ -69859,6 +71979,26 @@ export type TenantCountOutputTypeCountCreatorAutomationsArgs<
   where?: Prisma.CreatorAutomationWhereInput;
 };
 
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountCreatorGenerationJobsArgs<
+  ExtArgs extends
+    runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.CreatorGenerationJobWhereInput;
+};
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountSupportTicketsArgs<
+  ExtArgs extends
+    runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.SupportTicketWhereInput;
+};
+
 export type TenantSelect<
   ExtArgs extends
     runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
@@ -70096,6 +72236,10 @@ export type TenantSelect<
     creatorAutomations?:
       | boolean
       | Prisma.Tenant$creatorAutomationsArgs<ExtArgs>;
+    creatorGenerationJobs?:
+      | boolean
+      | Prisma.Tenant$creatorGenerationJobsArgs<ExtArgs>;
+    supportTickets?: boolean | Prisma.Tenant$supportTicketsArgs<ExtArgs>;
     _count?: boolean | Prisma.TenantCountOutputTypeDefaultArgs<ExtArgs>;
   },
   ExtArgs['result']['tenant']
@@ -70383,6 +72527,10 @@ export type TenantInclude<
     | Prisma.Tenant$creatorEngagementItemsArgs<ExtArgs>;
   creatorCampaigns?: boolean | Prisma.Tenant$creatorCampaignsArgs<ExtArgs>;
   creatorAutomations?: boolean | Prisma.Tenant$creatorAutomationsArgs<ExtArgs>;
+  creatorGenerationJobs?:
+    | boolean
+    | Prisma.Tenant$creatorGenerationJobsArgs<ExtArgs>;
+  supportTickets?: boolean | Prisma.Tenant$supportTicketsArgs<ExtArgs>;
   _count?: boolean | Prisma.TenantCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type TenantIncludeCreateManyAndReturn<
@@ -70519,6 +72667,8 @@ export type $TenantPayload<
     creatorEngagementItems: Prisma.$CreatorEngagementItemPayload<ExtArgs>[];
     creatorCampaigns: Prisma.$CreatorCampaignPayload<ExtArgs>[];
     creatorAutomations: Prisma.$CreatorAutomationPayload<ExtArgs>[];
+    creatorGenerationJobs: Prisma.$CreatorGenerationJobPayload<ExtArgs>[];
+    supportTickets: Prisma.$SupportTicketPayload<ExtArgs>[];
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
@@ -72530,6 +74680,30 @@ export interface Prisma__TenantClient<
   ): Prisma.PrismaPromise<
     | runtime.Types.Result.GetResult<
         Prisma.$CreatorAutomationPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  creatorGenerationJobs<
+    T extends Prisma.Tenant$creatorGenerationJobsArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<T, Prisma.Tenant$creatorGenerationJobsArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$CreatorGenerationJobPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  supportTickets<T extends Prisma.Tenant$supportTicketsArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Tenant$supportTicketsArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$SupportTicketPayload<ExtArgs>,
         T,
         'findMany',
         GlobalOmitOptions
@@ -76518,6 +78692,68 @@ export type Tenant$creatorAutomationsArgs<
   distinct?:
     | Prisma.CreatorAutomationScalarFieldEnum
     | Prisma.CreatorAutomationScalarFieldEnum[];
+};
+
+/**
+ * Tenant.creatorGenerationJobs
+ */
+export type Tenant$creatorGenerationJobsArgs<
+  ExtArgs extends
+    runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the CreatorGenerationJob
+   */
+  select?: Prisma.CreatorGenerationJobSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the CreatorGenerationJob
+   */
+  omit?: Prisma.CreatorGenerationJobOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreatorGenerationJobInclude<ExtArgs> | null;
+  where?: Prisma.CreatorGenerationJobWhereInput;
+  orderBy?:
+    | Prisma.CreatorGenerationJobOrderByWithRelationInput
+    | Prisma.CreatorGenerationJobOrderByWithRelationInput[];
+  cursor?: Prisma.CreatorGenerationJobWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.CreatorGenerationJobScalarFieldEnum
+    | Prisma.CreatorGenerationJobScalarFieldEnum[];
+};
+
+/**
+ * Tenant.supportTickets
+ */
+export type Tenant$supportTicketsArgs<
+  ExtArgs extends
+    runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the SupportTicket
+   */
+  select?: Prisma.SupportTicketSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the SupportTicket
+   */
+  omit?: Prisma.SupportTicketOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SupportTicketInclude<ExtArgs> | null;
+  where?: Prisma.SupportTicketWhereInput;
+  orderBy?:
+    | Prisma.SupportTicketOrderByWithRelationInput
+    | Prisma.SupportTicketOrderByWithRelationInput[];
+  cursor?: Prisma.SupportTicketWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.SupportTicketScalarFieldEnum
+    | Prisma.SupportTicketScalarFieldEnum[];
 };
 
 /**

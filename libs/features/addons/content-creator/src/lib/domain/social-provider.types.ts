@@ -25,6 +25,8 @@ export interface SocialOAuthTokenResult {
   expiresAt?: Date;
   scopes: string[];
   account: SocialProviderAccount;
+  /** When a provider can return multiple publishable accounts (e.g. Facebook Pages). */
+  accounts?: SocialProviderAccount[];
 }
 
 export interface SocialProviderConfigStatus {
@@ -32,11 +34,18 @@ export interface SocialProviderConfigStatus {
   missingEnvVars: string[];
 }
 
+export interface SocialPublishMediaFile {
+  buffer: Buffer;
+  contentType: string;
+  fileName?: string;
+}
+
 export interface SocialPublishPayload {
   caption: string;
   hook?: string;
   hashtags?: string[];
   mediaUrls?: string[];
+  mediaFiles?: SocialPublishMediaFile[];
   platformSettings?: Record<string, unknown>;
 }
 
@@ -63,6 +72,13 @@ export interface SocialEngagementItem {
 export interface SocialEngagementReplyResult {
   externalReplyId: string;
   metadata?: Record<string, unknown>;
+}
+
+export interface SocialPostInsights {
+  impressions: number;
+  reach: number;
+  engagements: number;
+  clicks?: number;
 }
 
 export interface ISocialProvider {
@@ -96,6 +112,24 @@ export interface ISocialProvider {
     message: string,
     accountMetadata?: Record<string, unknown>,
   ): Promise<SocialEngagementReplyResult>;
+  fetchPostInsights?(
+    accessToken: string,
+    externalAccountId: string,
+    externalPostId: string,
+    accountMetadata?: Record<string, unknown>,
+  ): Promise<SocialPostInsights>;
+  fetchPageMetrics?(
+    accessToken: string,
+    externalAccountId: string,
+    accountMetadata?: Record<string, unknown>,
+  ): Promise<{ followers: number; fanCount?: number }>;
+  refreshPageCredentials?(
+    accessToken: string,
+    externalAccountId: string,
+    accountMetadata?: Record<string, unknown>,
+  ): Promise<{ pageAccessToken: string; metadata?: Record<string, unknown> }>;
+  /** Re-list publishable accounts (e.g. Facebook Pages) for an existing user token. */
+  listAccountsFromToken?(accessToken: string): Promise<SocialProviderAccount[]>;
 }
 
 export function isCreatorSocialPlatform(

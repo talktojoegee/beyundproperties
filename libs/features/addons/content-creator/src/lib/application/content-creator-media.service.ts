@@ -1,11 +1,15 @@
 import {
   BadRequestException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { API_PREFIX } from '@saas/constants';
+import type { EnvConfig } from '@saas/config';
 import { PrismaService, Prisma } from '@saas/database';
 import { randomUUID } from 'crypto';
+import * as path from 'path';
 import type {
   CreateCreatorMediaTemplateInput,
   ListCreatorMediaAssetsInput,
@@ -13,10 +17,12 @@ import type {
 } from '@saas/validation';
 import { ContentCreatorAuditService } from './content-creator-audit.service';
 import { ContentCreatorDefaultsService } from './content-creator-defaults.service';
+import { CreatorS3StorageService } from './creator-s3-storage.service';
 import {
   CreatorMediaTemplateRecord,
   defaultCreatorMediaTemplates,
 } from './content-creator-media-templates.util';
+import type { SocialPublishMediaFile } from '../domain/social-provider.types';
 
 export type { CreatorMediaTemplateRecord };
 
@@ -30,14 +36,29 @@ type MediaItemInput = {
 
 @Injectable()
 export class ContentCreatorMediaService {
+  private readonly logger = new Logger(ContentCreatorMediaService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly defaults: ContentCreatorDefaultsService,
     private readonly audit: ContentCreatorAuditService,
+    private readonly s3: CreatorS3StorageService,
+    private readonly config: ConfigService<EnvConfig, true>,
   ) {}
 
   buildAssetUrl(filePath: string): string {
+    if (this.s3.isS3FilePath(filePath)) {
+      return filePath;
+    }
     return `/${API_PREFIX}/uploads/media/${filePath.replace(/\\/g, '/')}`;
+  }
+
+  async resolveAssetUrl(filePath: string): Promise<string> {
+    const s3Url = await this.s3.resolveFileUrl(filePath);
+    if (s3Url) {
+      return s3Url;
+    }
+    return this.buildAssetUrl(filePath);
   }
 
   async resolveMediaAsset(tenantId: string, mediaAssetId: string) {
@@ -54,7 +75,7 @@ export class ContentCreatorMediaService {
     }
     return {
       mediaAssetId: file.id,
-      url: this.buildAssetUrl(file.filePath),
+      url: await this.resolveAssetUrl(file.filePath),
       mimeType: file.mimeType ?? undefined,
     };
   }
@@ -117,6 +138,161 @@ export class ContentCreatorMediaService {
     return urls;
   }
 
+  async resolvePublishMedia(
+    tenantId: string,
+    media: Array<{ mediaAssetId: string | null; url: string | null }>,
+  ): Promise<{ mediaUrls: string[]; mediaFiles: SocialPublishMediaFile[] }> {
+    const sourceUrls = await this.resolveMediaUrls(tenantId, media);
+    const mediaUrls: string[] = [];
+    const mediaFiles: SocialPublishMediaFile[] = [];
+
+    for (const sourceUrl of sourceUrls) {
+      const absoluteUrl = await this.toAbsoluteMediaUrl(sourceUrl);
+      if (!absoluteUrl) {
+        continue;
+      }
+
+      if (this.isOurPublicS3Url(absoluteUrl)) {
+        mediaUrls.push(absoluteUrl);
+        continue;
+      }
+
+      try {
+        const downloaded = await this.downloadMedia(absoluteUrl);
+        const hostedUrl = await this.hostMediaForPublish(
+          tenantId,
+          downloaded.buffer,
+          downloaded.contentType,
+          downloaded.fileName,
+        );
+        mediaUrls.push(hostedUrl);
+        mediaFiles.push({
+          buffer: downloaded.buffer,
+          contentType: downloaded.contentType,
+          fileName: downloaded.fileName,
+        });
+      } catch (error) {
+        this.logger.warn(
+          `Unable to prepare media for publish: ${absoluteUrl}`,
+          error instanceof Error ? error.message : String(error),
+        );
+        throw new BadRequestException(
+          'Could not store the image in cloud storage before publishing. Check S3 permissions and try again.',
+        );
+      }
+    }
+
+    return { mediaUrls, mediaFiles };
+  }
+
+  private async toAbsoluteMediaUrl(url: string): Promise<string | null> {
+    const trimmed = url.trim();
+    if (!trimmed) {
+      return null;
+    }
+
+    if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+      return trimmed;
+    }
+
+    const apiUrl = this.config.get('API_URL', { infer: true });
+    if (!apiUrl) {
+      return trimmed;
+    }
+
+    return `${apiUrl.replace(/\/$/, '')}${trimmed.startsWith('/') ? trimmed : `/${trimmed}`}`;
+  }
+
+  private isOurPublicS3Url(url: string): boolean {
+    const publicBase = this.config
+      .get('AWS_S3_PUBLIC_BASE_URL', { infer: true })
+      ?.replace(/\/$/, '')
+      .toLowerCase();
+    if (!publicBase) {
+      return false;
+    }
+    return url.toLowerCase().startsWith(publicBase);
+  }
+
+  private isSocialPlatformAccessibleUrl(url: string): boolean {
+    try {
+      const parsed = new URL(url);
+      const host = parsed.hostname.toLowerCase();
+      if (
+        host === 'localhost' ||
+        host === '127.0.0.1' ||
+        host.endsWith('.local')
+      ) {
+        return false;
+      }
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+        return false;
+      }
+      return this.isOurPublicS3Url(url);
+    } catch {
+      return false;
+    }
+  }
+
+  private async downloadMedia(url: string): Promise<{
+    buffer: Buffer;
+    contentType: string;
+    fileName: string;
+  }> {
+    const response = await fetch(url, { redirect: 'follow' });
+    if (!response.ok) {
+      throw new Error(`Media download failed (HTTP ${response.status}).`);
+    }
+
+    const buffer = Buffer.from(await response.arrayBuffer());
+    const contentType =
+      response.headers.get('content-type')?.split(';')[0]?.trim() ??
+      'application/octet-stream';
+    const fileName =
+      path.basename(new URL(url).pathname) ||
+      `publish-${randomUUID()}${this.extensionForMime(contentType)}`;
+
+    return { buffer, contentType, fileName };
+  }
+
+  private async hostMediaForPublish(
+    tenantId: string,
+    buffer: Buffer,
+    contentType: string,
+    fileName: string,
+  ): Promise<string> {
+    this.s3.assertConfigured();
+
+    const extension =
+      path.extname(fileName) || this.extensionForMime(contentType);
+    const key = this.s3.buildCreativeKey(
+      tenantId,
+      'Image',
+      `publish-${randomUUID()}`,
+      extension,
+    );
+
+    const stored = await this.s3.putObject(key, buffer, contentType);
+    const url = await this.s3.resolveFileUrl(stored.filePath);
+    if (!url) {
+      throw new Error('S3 upload succeeded but no public URL was returned.');
+    }
+    return url;
+  }
+
+  private extensionForMime(mimeType: string): string {
+    const map: Record<string, string> = {
+      'image/jpeg': '.jpg',
+      'image/jpg': '.jpg',
+      'image/png': '.png',
+      'image/webp': '.webp',
+      'image/gif': '.gif',
+      'video/mp4': '.mp4',
+      'video/webm': '.webm',
+    };
+    return map[mimeType] ?? '.bin';
+  }
+
   async listAssets(tenantId: string, query: ListCreatorMediaAssetsInput) {
     await this.defaults.ensureTenantDefaults(tenantId);
 
@@ -146,14 +322,16 @@ export class ContentCreatorMediaService {
     ]);
 
     return {
-      data: files.map((file) => ({
-        id: file.id,
-        fileName: file.fileName,
-        url: this.buildAssetUrl(file.filePath),
-        mimeType: file.mimeType,
-        fileSize: file.fileSize,
-        createdAt: file.createdAt.toISOString(),
-      })),
+      data: await Promise.all(
+        files.map(async (file) => ({
+          id: file.id,
+          fileName: file.fileName,
+          url: await this.resolveAssetUrl(file.filePath),
+          mimeType: file.mimeType,
+          fileSize: file.fileSize,
+          createdAt: file.createdAt.toISOString(),
+        })),
+      ),
       meta: {
         page,
         limit,
@@ -317,6 +495,9 @@ export class ContentCreatorMediaService {
           ],
         };
       case 'image':
+        return { mimeType: { startsWith: 'image/' } };
+      case 'audio':
+        return { mimeType: { startsWith: 'audio/' } };
       default:
         return { mimeType: { startsWith: 'image/' } };
     }

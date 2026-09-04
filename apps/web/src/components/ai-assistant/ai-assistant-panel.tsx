@@ -6,11 +6,8 @@ import {
   useAiConversation,
   useAiConversations,
   useAiCreditBalance,
-  useAiCreditPacks,
   useConfirmAiAction,
   useDeleteAiConversation,
-  useInitiateAiCreditPurchase,
-  useVerifyAiCreditPurchase,
 } from '@saas/hooks';
 import type {
   AiConversationSummaryDto,
@@ -24,8 +21,6 @@ import {
   notifyTransactionSuccess,
 } from '@saas/ui';
 import {
-  Check,
-  Coins,
   History,
   Loader2,
   MessageSquarePlus,
@@ -39,9 +34,9 @@ import {
 import { usePathname } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  loadPaystackScript,
-  openPaystackPopup,
-} from '../../lib/paystack-inline';
+  AiCreditWalletBadge,
+  AiCreditWalletInline,
+} from '../ai-credits/ai-credit-wallet';
 import { AI_ASSISTANT_TAGLINE } from './ai-assistant-copy';
 import {
   conversationPreview,
@@ -86,11 +81,6 @@ export function AiAssistantPanel({
   const confirmAction = useConfirmAiAction();
   const removeConversation = useDeleteAiConversation();
   const { data: creditBalance } = useAiCreditBalance(open);
-  const { data: creditPacks } = useAiCreditPacks(open);
-  const initiatePurchase = useInitiateAiCreditPurchase();
-  const verifyPurchase = useVerifyAiCreditPurchase();
-  const [topUpOpen, setTopUpOpen] = useState(false);
-  const [purchasingPackId, setPurchasingPackId] = useState<string | null>(null);
 
   const suggestedPrompts = useMemo(() => {
     return (
@@ -380,22 +370,7 @@ export function AiAssistantPanel({
               </div>
             </div>
             <div className="flex items-center gap-2">
-              {creditBalance ? (
-                <button
-                  type="button"
-                  onClick={() => setTopUpOpen(true)}
-                  className={cn(
-                    'flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors',
-                    Number(creditBalance.balance) <=
-                      Number(creditBalance.lowBalanceThreshold)
-                      ? 'bg-amber-50 text-amber-700 hover:bg-amber-100 dark:bg-amber-900/30 dark:text-amber-400'
-                      : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-900/30 dark:text-emerald-400',
-                  )}
-                >
-                  <Coins className="h-3.5 w-3.5" />
-                  {Number(creditBalance.balance).toLocaleString()} credits
-                </button>
-              ) : null}
+              <AiCreditWalletBadge enabled={open} />
               <button
                 type="button"
                 onClick={onClose}
@@ -467,29 +442,14 @@ export function AiAssistantPanel({
 
           <footer className="border-t border-slate-200/80 bg-white/80 p-4 dark:border-slate-800 dark:bg-slate-950/70">
             {creditBalance ? (
-              <div className="mb-2 flex items-center justify-between text-[11px] text-slate-500">
+              <div className="mb-2 flex items-center justify-between gap-3 text-[11px] text-slate-500">
                 <span>
                   <Zap className="mr-1 inline h-3 w-3" />
                   {creditBalance.creditsPerPrompt} credit
                   {Number(creditBalance.creditsPerPrompt) !== 1 ? 's' : ''} per
                   prompt
                 </span>
-                <button
-                  type="button"
-                  onClick={() => setTopUpOpen(true)}
-                  className={cn(
-                    'font-medium hover:underline',
-                    Number(creditBalance.balance) <=
-                      Number(creditBalance.lowBalanceThreshold)
-                      ? 'text-amber-600 dark:text-amber-400'
-                      : 'text-brand-600 dark:text-brand-400',
-                  )}
-                >
-                  {Number(creditBalance.balance) <=
-                  Number(creditBalance.lowBalanceThreshold)
-                    ? 'Low balance — Top up'
-                    : 'Top up credits'}
-                </button>
+                <AiCreditWalletInline enabled={open} />
               </div>
             ) : null}
             <form
@@ -524,136 +484,6 @@ export function AiAssistantPanel({
           </footer>
         </section>
       </aside>
-
-      {topUpOpen ? (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center">
-          <button
-            type="button"
-            aria-label="Close"
-            className="absolute inset-0 bg-slate-950/40 backdrop-blur-sm"
-            onClick={() => setTopUpOpen(false)}
-          />
-          <div className="relative w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-700 dark:bg-slate-900">
-            <div className="mb-5 flex items-center justify-between">
-              <div>
-                <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-                  Top Up Credits
-                </h2>
-                <p className="mt-0.5 text-sm text-slate-500">
-                  Current balance:{' '}
-                  <strong>
-                    {Number(creditBalance?.balance ?? 0).toLocaleString()}{' '}
-                    credits
-                  </strong>
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setTopUpOpen(false)}
-                className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {(creditPacks ?? []).map((pack) => (
-                <button
-                  key={pack.id}
-                  type="button"
-                  disabled={
-                    initiatePurchase.isPending || purchasingPackId === pack.id
-                  }
-                  onClick={async () => {
-                    setPurchasingPackId(pack.id);
-                    try {
-                      const session = await initiatePurchase.mutateAsync({
-                        packId: pack.id,
-                      });
-                      await loadPaystackScript();
-                      openPaystackPopup({
-                        accessCode: session.accessCode,
-                        publicKey: session.publicKey,
-                        email: session.email,
-                        amount: session.amount,
-                        reference: session.reference,
-                        currency: session.currency,
-                        onClose: () => setPurchasingPackId(null),
-                        onSuccess: async (reference) => {
-                          try {
-                            const result = await verifyPurchase.mutateAsync({
-                              reference,
-                            });
-                            notifyTransactionSuccess(
-                              `${result.creditsAdded} credits added! Balance: ${Number(result.balance).toLocaleString()}`,
-                            );
-                            setTopUpOpen(false);
-                          } catch (err) {
-                            notifyTransactionError(
-                              'Verification failed',
-                              err instanceof Error
-                                ? err.message
-                                : 'Please contact support.',
-                            );
-                          } finally {
-                            setPurchasingPackId(null);
-                          }
-                        },
-                      });
-                    } catch (error) {
-                      setPurchasingPackId(null);
-                      notifyTransactionError(
-                        'Purchase failed',
-                        error instanceof Error
-                          ? error.message
-                          : 'Please try again.',
-                      );
-                    }
-                  }}
-                  className="relative flex flex-col rounded-xl border border-slate-200 p-4 text-left transition hover:border-brand-500 hover:shadow-md dark:border-slate-700 dark:hover:border-brand-500"
-                >
-                  {pack.badge ? (
-                    <span className="absolute -top-2.5 right-3 rounded-full bg-gradient-to-r from-brand-500 to-violet-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow">
-                      {pack.badge}
-                    </span>
-                  ) : null}
-                  <p className="text-base font-bold text-slate-900 dark:text-white">
-                    {pack.name}
-                  </p>
-                  {pack.description ? (
-                    <p className="mt-0.5 text-xs text-slate-500">
-                      {pack.description}
-                    </p>
-                  ) : null}
-                  <div className="mt-3 flex items-baseline gap-1">
-                    <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
-                      {Number(pack.totalCredits).toLocaleString()}
-                    </span>
-                    <span className="text-sm text-slate-500">credits</span>
-                  </div>
-                  {Number(pack.bonusCredits) > 0 ? (
-                    <p className="mt-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-                      <Check className="mr-0.5 inline h-3 w-3" />
-                      Includes {Number(pack.bonusCredits).toLocaleString()}{' '}
-                      bonus credits
-                    </p>
-                  ) : null}
-                  <p className="mt-3 text-sm font-semibold text-slate-700 dark:text-slate-300">
-                    {pack.currency === 'NGN' ? '₦' : pack.currency}{' '}
-                    {Number(pack.price).toLocaleString()}
-                  </p>
-                </button>
-              ))}
-            </div>
-
-            {!creditPacks || creditPacks.length === 0 ? (
-              <p className="py-8 text-center text-sm text-slate-500">
-                No credit packs available. Contact your administrator.
-              </p>
-            ) : null}
-          </div>
-        </div>
-      ) : null}
     </div>
   );
 }

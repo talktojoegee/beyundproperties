@@ -8,7 +8,7 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: 'SaaS Properties',
+  title: 'Workspace',
   description: 'Property management platform',
 };
 

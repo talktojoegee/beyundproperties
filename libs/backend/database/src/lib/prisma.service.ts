@@ -574,6 +574,10 @@ export class PrismaService implements OnModuleInit, OnModuleDestroy {
     return this.db.platformConfig;
   }
 
+  get platformEnvVariable() {
+    return this.db.platformEnvVariable;
+  }
+
   get emailTemplate() {
     return this.db.emailTemplate;
   }
@@ -732,6 +736,18 @@ export class PrismaService implements OnModuleInit, OnModuleDestroy {
 
   get creatorAutomation() {
     return this.db.creatorAutomation;
+  }
+
+  get creatorGenerationJob() {
+    return this.db.creatorGenerationJob;
+  }
+
+  get supportTicket() {
+    return this.db.supportTicket;
+  }
+
+  get supportTicketMessage() {
+    return this.db.supportTicketMessage;
   }
 
   $transaction<R>(

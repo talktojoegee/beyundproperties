@@ -5,10 +5,9 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { Prisma, PrismaService } from '@saas/database';
+import { Prisma, ObjectStorageService, PrismaService } from '@saas/database';
 import { PaginatedResult } from '@saas/domain-property';
 import {
-  API_PREFIX,
   PROJECT_PRIORITIES,
   PROJECT_STATUSES,
   PROJECT_TASK_STATUSES,
@@ -189,7 +188,11 @@ function buildTaskDateRangeFilter(
 
   if (projectDateFilter) {
     conditions.push({
-      AND: [{ startDate: null }, { dueDate: null }, { project: projectDateFilter }],
+      AND: [
+        { startDate: null },
+        { dueDate: null },
+        { project: projectDateFilter },
+      ],
     });
   }
 
@@ -245,17 +248,21 @@ function mapCountStats<TRow extends { _count: { _all: number } }>(
     .filter((item) => item.count > 0);
 }
 
-function employeeName(employee?: {
-  firstName: string;
-  lastName: string;
-} | null) {
+function employeeName(
+  employee?: {
+    firstName: string;
+    lastName: string;
+  } | null,
+) {
   if (!employee) return null;
   return `${employee.firstName} ${employee.lastName}`.trim();
 }
 
-function membershipUserName(membership?: {
-  user: { firstName: string | null; lastName: string | null };
-} | null) {
+function membershipUserName(
+  membership?: {
+    user: { firstName: string | null; lastName: string | null };
+  } | null,
+) {
   if (!membership?.user) return null;
   return (
     `${membership.user.firstName ?? ''} ${membership.user.lastName ?? ''}`.trim() ||
@@ -268,17 +275,20 @@ function computeProgressPercent(completed: number, total: number) {
   return Math.round((completed / total) * 100);
 }
 
-function employeePhotoUrl(
-  documents?: Array<{ filePath: string }>,
-): string | null {
-  const filePath = documents?.[0]?.filePath;
-  if (!filePath) return null;
-  return `/${API_PREFIX}/uploads/hr-employees/${filePath.replace(/\\/g, '/')}`;
-}
-
 @Injectable()
 export class ProjectsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly objectStorage: ObjectStorageService,
+  ) {}
+
+  private employeePhotoUrl(
+    documents?: Array<{ filePath: string }>,
+  ): string | null {
+    const filePath = documents?.[0]?.filePath;
+    if (!filePath) return null;
+    return this.objectStorage.resolveFileUrl(filePath, 'hr-employees');
+  }
 
   async getOverview(
     tenantId: string,
@@ -405,8 +415,11 @@ export class ProjectsService {
       }),
     ]);
 
-    const { buckets: trendBuckets, start: trendStart, end: trendEnd } =
-      buildMonthlyTrendBuckets(query?.dateFrom, query?.dateTo);
+    const {
+      buckets: trendBuckets,
+      start: trendStart,
+      end: trendEnd,
+    } = buildMonthlyTrendBuckets(query?.dateFrom, query?.dateTo);
 
     await Promise.all(
       trendBuckets.map(async (bucket, index) => {
@@ -512,9 +525,7 @@ export class ProjectsService {
     const dueDateFilter: Prisma.DateTimeNullableFilter | undefined =
       query.dueDateFrom || query.dueDateTo
         ? {
-            ...(query.dueDateFrom
-              ? { gte: new Date(query.dueDateFrom) }
-              : {}),
+            ...(query.dueDateFrom ? { gte: new Date(query.dueDateFrom) } : {}),
             ...(query.dueDateTo ? { lte: new Date(query.dueDateTo) } : {}),
           }
         : undefined;
@@ -582,30 +593,30 @@ export class ProjectsService {
     await this.syncProgressCascade(id);
     const [milestones, members, recentTasks, activeTaskCount, completedTasks] =
       await Promise.all([
-      this.prisma.projectMilestone.findMany({
-        where: { projectId: id },
-        orderBy: [{ sortOrder: 'asc' }, { dueDate: 'asc' }],
-        include: MILESTONE_DTO_INCLUDE,
-      }),
-      this.prisma.projectMember.findMany({
-        where: { projectId: id },
-        orderBy: [{ status: 'asc' }, { createdAt: 'asc' }],
-        include: PROJECT_MEMBER_INCLUDE,
-      }),
-      this.prisma.projectTask.findMany({
-        where: { projectId: id },
-        orderBy: [{ sortOrder: 'asc' }, { createdAt: 'desc' }],
-        take: 10,
-        include: TASK_DTO_INCLUDE,
-      }),
-      this.prisma.projectTask.count({
-        where: { projectId: id, status: { not: 'cancelled' } },
-      }),
-      this.prisma.projectTask.findMany({
-        where: { projectId: id, status: 'done' },
-        select: { id: true },
-      }),
-    ]);
+        this.prisma.projectMilestone.findMany({
+          where: { projectId: id },
+          orderBy: [{ sortOrder: 'asc' }, { dueDate: 'asc' }],
+          include: MILESTONE_DTO_INCLUDE,
+        }),
+        this.prisma.projectMember.findMany({
+          where: { projectId: id },
+          orderBy: [{ status: 'asc' }, { createdAt: 'asc' }],
+          include: PROJECT_MEMBER_INCLUDE,
+        }),
+        this.prisma.projectTask.findMany({
+          where: { projectId: id },
+          orderBy: [{ sortOrder: 'asc' }, { createdAt: 'desc' }],
+          take: 10,
+          include: TASK_DTO_INCLUDE,
+        }),
+        this.prisma.projectTask.count({
+          where: { projectId: id, status: { not: 'cancelled' } },
+        }),
+        this.prisma.projectTask.findMany({
+          where: { projectId: id, status: 'done' },
+          select: { id: true },
+        }),
+      ]);
 
     return {
       ...this.projectToSummary({
@@ -614,7 +625,8 @@ export class ProjectsService {
         manager: project.manager,
         _count: {
           tasks: activeTaskCount,
-          members: members.filter((member) => member.status === 'active').length,
+          members: members.filter((member) => member.status === 'active')
+            .length,
         },
         tasks: completedTasks,
       }),
@@ -649,45 +661,45 @@ export class ProjectsService {
 
     const created = await this.prisma.$transaction(
       async (tx): Promise<ProjectSummaryRow> => {
-      const project = await tx.project.create({
-        data: {
-          tenantId,
-          propertyId: input.propertyId,
-          code: input.code,
-          name: input.name,
-          description: input.description,
-          status: input.status ?? 'planning',
-          priority: input.priority ?? 'medium',
-          startDate: input.startDate ? new Date(input.startDate) : undefined,
-          dueDate: input.dueDate ? new Date(input.dueDate) : undefined,
-          budget: input.budget,
-          managerEmployeeId: input.managerEmployeeId,
-          progressPercent: 0,
-          color: input.color,
-          estimatedCost: input.estimatedCost,
-          actualCost: input.actualCost,
-          currency: input.currency ?? 'NGN',
-          createdByMembershipId: membershipId,
-        },
-        include: PROJECT_SUMMARY_INCLUDE,
-      });
-
-      if (input.managerEmployeeId) {
-        await this.syncManagerMember(tx, project.id, input.managerEmployeeId);
-      }
-
-      const teamIds = input.teamEmployeeIds ?? [];
-      if (teamIds.length) {
-        await this.syncTeamMembers(tx, tenantId, project.id, teamIds, {
-          managerEmployeeId: input.managerEmployeeId,
+        const project = await tx.project.create({
+          data: {
+            tenantId,
+            propertyId: input.propertyId,
+            code: input.code,
+            name: input.name,
+            description: input.description,
+            status: input.status ?? 'planning',
+            priority: input.priority ?? 'medium',
+            startDate: input.startDate ? new Date(input.startDate) : undefined,
+            dueDate: input.dueDate ? new Date(input.dueDate) : undefined,
+            budget: input.budget,
+            managerEmployeeId: input.managerEmployeeId,
+            progressPercent: 0,
+            color: input.color,
+            estimatedCost: input.estimatedCost,
+            actualCost: input.actualCost,
+            currency: input.currency ?? 'NGN',
+            createdByMembershipId: membershipId,
+          },
+          include: PROJECT_SUMMARY_INCLUDE,
         });
-      }
 
-      return tx.project.findUniqueOrThrow({
-        where: { id: project.id },
-        include: PROJECT_SUMMARY_INCLUDE,
-      });
-    },
+        if (input.managerEmployeeId) {
+          await this.syncManagerMember(tx, project.id, input.managerEmployeeId);
+        }
+
+        const teamIds = input.teamEmployeeIds ?? [];
+        if (teamIds.length) {
+          await this.syncTeamMembers(tx, tenantId, project.id, teamIds, {
+            managerEmployeeId: input.managerEmployeeId,
+          });
+        }
+
+        return tx.project.findUniqueOrThrow({
+          where: { id: project.id },
+          include: PROJECT_SUMMARY_INCLUDE,
+        });
+      },
     );
 
     return this.projectToSummary(created as ProjectSummaryRow);
@@ -716,60 +728,69 @@ export class ProjectsService {
 
     const updated = await this.prisma.$transaction(
       async (tx): Promise<ProjectSummaryRow> => {
-      const project = await tx.project.update({
-        where: { id },
-        data: {
-          ...(input.propertyId !== undefined ? { propertyId: input.propertyId } : {}),
-          ...(input.code !== undefined ? { code: input.code } : {}),
-          ...(input.name !== undefined ? { name: input.name } : {}),
-          ...(input.description !== undefined
-            ? { description: input.description }
-            : {}),
-          ...(input.status !== undefined ? { status: input.status } : {}),
-          ...(input.priority !== undefined ? { priority: input.priority } : {}),
-          ...(input.startDate !== undefined
-            ? { startDate: input.startDate ? new Date(input.startDate) : null }
-            : {}),
-          ...(input.dueDate !== undefined
-            ? { dueDate: input.dueDate ? new Date(input.dueDate) : null }
-            : {}),
-          ...(input.budget !== undefined ? { budget: input.budget } : {}),
-          ...(input.managerEmployeeId !== undefined
-            ? { managerEmployeeId: input.managerEmployeeId }
-            : {}),
-          ...(input.color !== undefined ? { color: input.color } : {}),
-          ...(input.estimatedCost !== undefined
-            ? { estimatedCost: input.estimatedCost }
-            : {}),
-          ...(input.actualCost !== undefined
-            ? { actualCost: input.actualCost }
-            : {}),
-          ...(input.currency !== undefined ? { currency: input.currency } : {}),
-          ...(isCompleting
-            ? {
-                completedAt: new Date(),
-                completedByMembershipId: membershipId ?? null,
-              }
-            : {}),
-          ...(isReopening
-            ? { completedAt: null, completedByMembershipId: null }
-            : {}),
-        },
-        include: PROJECT_SUMMARY_INCLUDE,
-      });
-
-      if (input.managerEmployeeId) {
-        await this.syncManagerMember(tx, id, input.managerEmployeeId);
-      }
-
-      if (input.teamEmployeeIds) {
-        await this.syncTeamMembers(tx, tenantId, id, input.teamEmployeeIds, {
-          managerEmployeeId: input.managerEmployeeId ?? existing.managerEmployeeId,
+        const project = await tx.project.update({
+          where: { id },
+          data: {
+            ...(input.propertyId !== undefined
+              ? { propertyId: input.propertyId }
+              : {}),
+            ...(input.code !== undefined ? { code: input.code } : {}),
+            ...(input.name !== undefined ? { name: input.name } : {}),
+            ...(input.description !== undefined
+              ? { description: input.description }
+              : {}),
+            ...(input.status !== undefined ? { status: input.status } : {}),
+            ...(input.priority !== undefined
+              ? { priority: input.priority }
+              : {}),
+            ...(input.startDate !== undefined
+              ? {
+                  startDate: input.startDate ? new Date(input.startDate) : null,
+                }
+              : {}),
+            ...(input.dueDate !== undefined
+              ? { dueDate: input.dueDate ? new Date(input.dueDate) : null }
+              : {}),
+            ...(input.budget !== undefined ? { budget: input.budget } : {}),
+            ...(input.managerEmployeeId !== undefined
+              ? { managerEmployeeId: input.managerEmployeeId }
+              : {}),
+            ...(input.color !== undefined ? { color: input.color } : {}),
+            ...(input.estimatedCost !== undefined
+              ? { estimatedCost: input.estimatedCost }
+              : {}),
+            ...(input.actualCost !== undefined
+              ? { actualCost: input.actualCost }
+              : {}),
+            ...(input.currency !== undefined
+              ? { currency: input.currency }
+              : {}),
+            ...(isCompleting
+              ? {
+                  completedAt: new Date(),
+                  completedByMembershipId: membershipId ?? null,
+                }
+              : {}),
+            ...(isReopening
+              ? { completedAt: null, completedByMembershipId: null }
+              : {}),
+          },
+          include: PROJECT_SUMMARY_INCLUDE,
         });
-      }
 
-      return project;
-    },
+        if (input.managerEmployeeId) {
+          await this.syncManagerMember(tx, id, input.managerEmployeeId);
+        }
+
+        if (input.teamEmployeeIds) {
+          await this.syncTeamMembers(tx, tenantId, id, input.teamEmployeeIds, {
+            managerEmployeeId:
+              input.managerEmployeeId ?? existing.managerEmployeeId,
+          });
+        }
+
+        return project;
+      },
     );
 
     return this.projectToSummary(updated as ProjectSummaryRow);
@@ -810,7 +831,10 @@ export class ProjectsService {
       assigneeEmployeeIds = currentEmployeeId ? [currentEmployeeId] : undefined;
     }
 
-    const taskDateFilter = buildTaskDateRangeFilter(query.dateFrom, query.dateTo);
+    const taskDateFilter = buildTaskDateRangeFilter(
+      query.dateFrom,
+      query.dateTo,
+    );
 
     const where: Prisma.ProjectTaskWhereInput = {
       tenantId,
@@ -840,15 +864,17 @@ export class ProjectsService {
         where,
         skip: (query.page - 1) * query.limit,
         take: query.limit,
-        orderBy: [{ sortOrder: 'asc' }, { dueDate: 'asc' }, { createdAt: 'desc' }],
+        orderBy: [
+          { sortOrder: 'asc' },
+          { dueDate: 'asc' },
+          { createdAt: 'desc' },
+        ],
         include: TASK_DTO_INCLUDE,
       }),
     ]);
 
     return {
-      data: rows.map((row) =>
-        this.taskToDto(row, { currentEmployeeId }),
-      ),
+      data: rows.map((row) => this.taskToDto(row, { currentEmployeeId })),
       meta: {
         total,
         page: query.page,
@@ -860,7 +886,12 @@ export class ProjectsService {
 
   async getTaskBoard(
     tenantId: string,
-    query?: { projectId?: string; dateFrom?: string; dateTo?: string; limit?: number },
+    query?: {
+      projectId?: string;
+      dateFrom?: string;
+      dateTo?: string;
+      limit?: number;
+    },
     userId?: string,
   ) {
     const currentEmployeeId = userId
@@ -877,7 +908,9 @@ export class ProjectsService {
       ...(taskDateFilter ?? {}),
     };
 
-    const columns = PROJECT_TASK_STATUSES.filter((s) => s.value !== 'cancelled');
+    const columns = PROJECT_TASK_STATUSES.filter(
+      (s) => s.value !== 'cancelled',
+    );
 
     return Promise.all(
       columns.map(async (column) => {
@@ -960,48 +993,48 @@ export class ProjectsService {
 
     const created = await this.prisma.$transaction(
       async (tx): Promise<ProjectTaskRow> => {
-      const task = await tx.projectTask.create({
-        data: {
-          tenantId,
-          projectId: input.projectId,
-          milestoneId: input.milestoneId,
-          title: input.title,
-          description: input.description,
-          status: input.status ?? 'todo',
-          priority: input.priority ?? 'medium',
-          startDate: input.startDate ? new Date(input.startDate) : undefined,
-          dueDate: input.dueDate ? new Date(input.dueDate) : undefined,
-          sortOrder: input.sortOrder ?? 0,
-          estimatedHours: input.estimatedHours,
-          createdByMembershipId: membershipId,
-          ...(input.status === 'done'
-            ? {
-                completedAt: new Date(),
-                completedByMembershipId: membershipId ?? null,
-              }
-            : {}),
-        },
-      });
-
-      if (assigneeEmployeeIds.length) {
-        await tx.projectTaskAssignee.createMany({
-          data: assigneeEmployeeIds.map((employeeId) => ({
-            taskId: task.id,
-            employeeId,
-          })),
+        const task = await tx.projectTask.create({
+          data: {
+            tenantId,
+            projectId: input.projectId,
+            milestoneId: input.milestoneId,
+            title: input.title,
+            description: input.description,
+            status: input.status ?? 'todo',
+            priority: input.priority ?? 'medium',
+            startDate: input.startDate ? new Date(input.startDate) : undefined,
+            dueDate: input.dueDate ? new Date(input.dueDate) : undefined,
+            sortOrder: input.sortOrder ?? 0,
+            estimatedHours: input.estimatedHours,
+            createdByMembershipId: membershipId,
+            ...(input.status === 'done'
+              ? {
+                  completedAt: new Date(),
+                  completedByMembershipId: membershipId ?? null,
+                }
+              : {}),
+          },
         });
-      }
 
-      return tx.projectTask.findUniqueOrThrow({
-        where: { id: task.id },
-        include: TASK_DTO_INCLUDE,
-      });
-    },
+        if (assigneeEmployeeIds.length) {
+          await tx.projectTaskAssignee.createMany({
+            data: assigneeEmployeeIds.map((employeeId) => ({
+              taskId: task.id,
+              employeeId,
+            })),
+          });
+        }
+
+        return tx.projectTask.findUniqueOrThrow({
+          where: { id: task.id },
+          include: TASK_DTO_INCLUDE,
+        });
+      },
     );
 
     await this.syncProgressCascade(input.projectId, {
       completedByMembershipId:
-        input.status === 'done' ? membershipId ?? null : undefined,
+        input.status === 'done' ? (membershipId ?? null) : undefined,
     });
 
     return this.taskToDto(created as ProjectTaskRow);
@@ -1075,7 +1108,7 @@ export class ProjectsService {
 
     await this.syncProgressCascade(task.projectId, {
       completedByMembershipId: isDone
-        ? options?.membershipId ?? null
+        ? (options?.membershipId ?? null)
         : undefined,
     });
 
@@ -1111,61 +1144,67 @@ export class ProjectsService {
 
     const updated = await this.prisma.$transaction(
       async (tx): Promise<ProjectTaskRow> => {
-      const task = await tx.projectTask.update({
-        where: { id },
-        data: {
-          ...(input.milestoneId !== undefined
-            ? { milestoneId: input.milestoneId }
-            : {}),
-          ...(input.title !== undefined ? { title: input.title } : {}),
-          ...(input.description !== undefined
-            ? { description: input.description }
-            : {}),
-          ...(input.status !== undefined ? { status: input.status } : {}),
-          ...(input.priority !== undefined ? { priority: input.priority } : {}),
-          ...(input.startDate !== undefined
-            ? { startDate: input.startDate ? new Date(input.startDate) : null }
-            : {}),
-          ...(input.dueDate !== undefined
-            ? { dueDate: input.dueDate ? new Date(input.dueDate) : null }
-            : {}),
-          ...(input.sortOrder !== undefined ? { sortOrder: input.sortOrder } : {}),
-          ...(input.estimatedHours !== undefined
-            ? { estimatedHours: input.estimatedHours }
-            : {}),
-          ...(input.status === 'done'
-            ? {
-                completedAt: new Date(),
-                completedByMembershipId: membershipId ?? null,
-              }
-            : input.status !== undefined
-              ? { completedAt: null, completedByMembershipId: null }
+        const task = await tx.projectTask.update({
+          where: { id },
+          data: {
+            ...(input.milestoneId !== undefined
+              ? { milestoneId: input.milestoneId }
               : {}),
-        },
-      });
+            ...(input.title !== undefined ? { title: input.title } : {}),
+            ...(input.description !== undefined
+              ? { description: input.description }
+              : {}),
+            ...(input.status !== undefined ? { status: input.status } : {}),
+            ...(input.priority !== undefined
+              ? { priority: input.priority }
+              : {}),
+            ...(input.startDate !== undefined
+              ? {
+                  startDate: input.startDate ? new Date(input.startDate) : null,
+                }
+              : {}),
+            ...(input.dueDate !== undefined
+              ? { dueDate: input.dueDate ? new Date(input.dueDate) : null }
+              : {}),
+            ...(input.sortOrder !== undefined
+              ? { sortOrder: input.sortOrder }
+              : {}),
+            ...(input.estimatedHours !== undefined
+              ? { estimatedHours: input.estimatedHours }
+              : {}),
+            ...(input.status === 'done'
+              ? {
+                  completedAt: new Date(),
+                  completedByMembershipId: membershipId ?? null,
+                }
+              : input.status !== undefined
+                ? { completedAt: null, completedByMembershipId: null }
+                : {}),
+          },
+        });
 
-      if (assigneeEmployeeIds !== undefined) {
-        await tx.projectTaskAssignee.deleteMany({ where: { taskId: id } });
-        if (assigneeEmployeeIds.length) {
-          await tx.projectTaskAssignee.createMany({
-            data: assigneeEmployeeIds.map((employeeId) => ({
-              taskId: id,
-              employeeId,
-            })),
-          });
+        if (assigneeEmployeeIds !== undefined) {
+          await tx.projectTaskAssignee.deleteMany({ where: { taskId: id } });
+          if (assigneeEmployeeIds.length) {
+            await tx.projectTaskAssignee.createMany({
+              data: assigneeEmployeeIds.map((employeeId) => ({
+                taskId: id,
+                employeeId,
+              })),
+            });
+          }
         }
-      }
 
-      return tx.projectTask.findUniqueOrThrow({
-        where: { id: task.id },
-        include: TASK_DTO_INCLUDE,
-      });
-    },
+        return tx.projectTask.findUniqueOrThrow({
+          where: { id: task.id },
+          include: TASK_DTO_INCLUDE,
+        });
+      },
     );
 
     await this.syncProgressCascade(existing.projectId, {
       completedByMembershipId:
-        input.status === 'done' ? membershipId ?? null : undefined,
+        input.status === 'done' ? (membershipId ?? null) : undefined,
     });
 
     return this.taskToDto(updated as ProjectTaskRow);
@@ -1312,15 +1351,17 @@ export class ProjectsService {
         milestoneId: id,
         status: { not: 'cancelled' },
       },
-      orderBy: [{ sortOrder: 'asc' }, { dueDate: 'asc' }, { createdAt: 'desc' }],
+      orderBy: [
+        { sortOrder: 'asc' },
+        { dueDate: 'asc' },
+        { createdAt: 'desc' },
+      ],
       include: TASK_DTO_INCLUDE,
     });
 
     return {
       ...this.milestoneToDto(milestone),
-      tasks: tasks.map((task) =>
-        this.taskToDto(task, { currentEmployeeId }),
-      ),
+      tasks: tasks.map((task) => this.taskToDto(task, { currentEmployeeId })),
     };
   }
 
@@ -1356,7 +1397,9 @@ export class ProjectsService {
         ...(input.dueDate !== undefined
           ? { dueDate: input.dueDate ? new Date(input.dueDate) : null }
           : {}),
-        ...(input.sortOrder !== undefined ? { sortOrder: input.sortOrder } : {}),
+        ...(input.sortOrder !== undefined
+          ? { sortOrder: input.sortOrder }
+          : {}),
         ...(input.status !== undefined ? { status: input.status } : {}),
         ...(input.status === 'completed'
           ? { completedAt: new Date() }
@@ -1475,8 +1518,7 @@ export class ProjectsService {
         ...(input.status
           ? {
               status: input.status,
-              disengagedAt:
-                input.status === 'disengaged' ? new Date() : null,
+              disengagedAt: input.status === 'disengaged' ? new Date() : null,
             }
           : {}),
       },
@@ -1505,7 +1547,11 @@ export class ProjectsService {
       }),
       this.prisma.projectTask.findMany({
         where: { projectId, status: { not: 'cancelled' } },
-        orderBy: [{ startDate: 'asc' }, { dueDate: 'asc' }, { sortOrder: 'asc' }],
+        orderBy: [
+          { startDate: 'asc' },
+          { dueDate: 'asc' },
+          { sortOrder: 'asc' },
+        ],
         take: 200,
         select: {
           id: true,
@@ -1609,7 +1655,10 @@ export class ProjectsService {
   ) {
     const uniqueIds = [...new Set(teamEmployeeIds)];
     for (const employeeId of uniqueIds) {
-      if (options?.managerEmployeeId && employeeId === options.managerEmployeeId) {
+      if (
+        options?.managerEmployeeId &&
+        employeeId === options.managerEmployeeId
+      ) {
         continue;
       }
 
@@ -1953,7 +2002,7 @@ export class ProjectsService {
       employeeName: employeeName(row.employee),
       employeeNumber: row.employee?.employeeNumber ?? null,
       jobTitle: row.employee?.jobTitle ?? null,
-      employeePhotoUrl: employeePhotoUrl(row.employee?.documents),
+      employeePhotoUrl: this.employeePhotoUrl(row.employee?.documents),
     };
   }
 

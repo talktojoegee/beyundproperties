@@ -1,47 +1,14 @@
+import './instrument';
 import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { HttpExceptionFilter, ResponseInterceptor } from '@saas/backend-core';
 import { API_PREFIX } from '@saas/constants';
 import cookieParser from 'cookie-parser';
-import { config as loadEnv } from 'dotenv';
-import { existsSync } from 'fs';
-import { dirname, join, resolve } from 'path';
+import { join } from 'path';
 import { AppModule } from './app/app.module';
+import { loadedEnvPath } from './instrument';
 
-function findAndLoadEnv(): string | null {
-  const candidates: string[] = [];
-
-  if (require.main?.filename) {
-    candidates.push(resolve(dirname(require.main.filename), '../../../.env'));
-  }
-
-  candidates.push(resolve(process.cwd(), '.env'));
-
-  let searchDir = process.cwd();
-  for (let depth = 0; depth < 5; depth += 1) {
-    candidates.push(join(searchDir, '.env'));
-    const parent = dirname(searchDir);
-    if (parent === searchDir) {
-      break;
-    }
-    searchDir = parent;
-  }
-
-  const seen = new Set<string>();
-  for (const envPath of candidates) {
-    if (seen.has(envPath) || !existsSync(envPath)) {
-      continue;
-    }
-    seen.add(envPath);
-    loadEnv({ path: envPath, override: true });
-    return envPath;
-  }
-
-  return null;
-}
-
-const loadedEnvPath = findAndLoadEnv();
 if (process.env['NODE_ENV'] !== 'production') {
   Logger.log(
     `[env] ${loadedEnvPath ?? 'No .env file found'} (Mailtrap: ${

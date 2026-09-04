@@ -19,6 +19,7 @@ import {
 import { Badge, Button, Card, CardBody, Input, Textarea, cn } from '@saas/ui';
 import {
   BookmarkPlus,
+  CheckCircle2,
   Copy,
   ExternalLink,
   Lightbulb,
@@ -27,7 +28,6 @@ import {
   Wand2,
 } from 'lucide-react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { ContentCreatorAddonGate } from '../../../../../components/content-creator/content-creator-addon-gate';
 import { CreatorAiOptionPicker } from '../../../../../components/content-creator/creator-ai-option-picker';
@@ -50,7 +50,6 @@ function buildWriterTopic(idea: CreatorContentIdeaDto): string {
 }
 
 export default function ContentIdeasPage() {
-  const router = useRouter();
   const generateIdeas = useGenerateCreatorContentIdeas();
   const writeDraft = useGenerateCreatorContent();
   const { data: intelligence } = useCreatorIntelligence();
@@ -75,6 +74,9 @@ export default function ContentIdeasPage() {
   >([]);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [savingId, setSavingId] = useState<string | null>(null);
+  const [savedDrafts, setSavedDrafts] = useState<
+    Record<string, { postId: string; title: string }>
+  >({});
   const [filterPriority, setFilterPriority] = useState<
     'all' | 'high' | 'medium' | 'low'
   >('all');
@@ -206,9 +208,13 @@ export default function ContentIdeasPage() {
         saveAsDraft: true,
       });
       if (response.savedPost) {
-        router.push(
-          `/dashboard/content-creator/create?id=${response.savedPost.id}`,
-        );
+        setSavedDrafts((current) => ({
+          ...current,
+          [idea.id]: {
+            postId: response.savedPost!.id,
+            title: response.savedPost!.title ?? idea.title,
+          },
+        }));
       }
     } finally {
       setSavingId(null);
@@ -266,19 +272,32 @@ export default function ContentIdeasPage() {
           <Copy className="mr-1 h-3 w-3" />
           {copiedId === idea.id ? 'Copied' : 'Copy'}
         </Button>
-        <Button
-          size="sm"
-          variant="outline"
-          disabled={savingId === idea.id || writeDraft.isPending}
-          onClick={() => saveIdeaAsDraft(idea)}
-        >
-          {savingId === idea.id ? (
-            <Loader2 className="mr-1 h-3 w-3 animate-spin" />
-          ) : (
-            <BookmarkPlus className="mr-1 h-3 w-3" />
-          )}
-          Save as draft
-        </Button>
+        {savedDrafts[idea.id] ? (
+          <span className="inline-flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-300">
+            <CheckCircle2 className="h-3.5 w-3.5" />
+            Saved to library
+            <Link
+              href={`/dashboard/content-creator/library/${savedDrafts[idea.id].postId}`}
+              className="underline underline-offset-2 hover:text-emerald-900 dark:hover:text-emerald-100"
+            >
+              View
+            </Link>
+          </span>
+        ) : (
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={savingId === idea.id || writeDraft.isPending}
+            onClick={() => saveIdeaAsDraft(idea)}
+          >
+            {savingId === idea.id ? (
+              <Loader2 className="mr-1 h-3 w-3 animate-spin" />
+            ) : (
+              <BookmarkPlus className="mr-1 h-3 w-3" />
+            )}
+            Save as draft
+          </Button>
+        )}
         <Button asChild size="sm" variant="ghost">
           <Link
             href={`/dashboard/content-creator/create/ai-writer?topic=${encodeURIComponent(buildWriterTopic(idea))}`}

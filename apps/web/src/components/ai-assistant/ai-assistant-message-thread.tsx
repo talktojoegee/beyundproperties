@@ -5,13 +5,19 @@ import { Button, cn } from '@saas/ui';
 import { Bot, Check, Copy, Loader2, Pencil, User } from 'lucide-react';
 import { useState } from 'react';
 import { formatChatTime } from './ai-assistant-history';
-import { AiAssistantMarkdown } from './ai-assistant-markdown';
+import {
+  AiAssistantMessageContent,
+  assistantMessageHasToolResults,
+} from './ai-assistant-message-content';
 
 const COLLAPSE_CHARS = 480;
 const COLLAPSE_LINES = 8;
 
 function isLongContent(content: string) {
-  return content.length > COLLAPSE_CHARS || content.split('\n').length > COLLAPSE_LINES;
+  return (
+    content.length > COLLAPSE_CHARS ||
+    content.split('\n').length > COLLAPSE_LINES
+  );
 }
 
 function collapsedPreview(content: string) {
@@ -44,7 +50,10 @@ export function AiAssistantMessageThread({
   messages: AiMessageDto[];
   pending?: boolean;
   pendingConfirmations?: AiPendingConfirmationDto[];
-  onConfirm?: (confirmation: AiPendingConfirmationDto, confirmed: boolean) => void;
+  onConfirm?: (
+    confirmation: AiPendingConfirmationDto,
+    confirmed: boolean,
+  ) => void;
   onEditPrompt?: (content: string) => void;
 }) {
   return (
@@ -72,7 +81,9 @@ export function AiAssistantMessageThread({
           <p className="font-medium text-amber-900 dark:text-amber-200">
             Confirmation required
           </p>
-          <p className="mt-1 text-slate-700 dark:text-slate-300">{confirmation.summary}</p>
+          <p className="mt-1 text-slate-700 dark:text-slate-300">
+            {confirmation.summary}
+          </p>
           {onConfirm ? (
             <div className="mt-3 flex gap-2">
               <Button size="sm" onClick={() => onConfirm(confirmation, true)}>
@@ -102,11 +113,16 @@ function AiAssistantMessage({
   onEditPrompt?: (content: string) => void;
 }) {
   const isUser = message.role === 'user';
-  const canCollapse = !isUser && isLongContent(message.content);
+  const hasToolResults =
+    !isUser && assistantMessageHasToolResults(message.content);
+  const canCollapse =
+    !isUser && !hasToolResults && isLongContent(message.content);
   const [expanded, setExpanded] = useState(false);
   const [copied, setCopied] = useState(false);
   const visibleContent =
-    canCollapse && !expanded ? collapsedPreview(message.content) : message.content;
+    canCollapse && !expanded
+      ? collapsedPreview(message.content)
+      : message.content;
 
   async function handleCopy() {
     const copiedText = await copyToClipboard(message.content);
@@ -118,18 +134,26 @@ function AiAssistantMessage({
   }
 
   return (
-    <article className={cn('flex gap-3', isUser ? 'flex-row-reverse' : 'flex-row')}>
+    <article
+      className={cn('flex gap-3', isUser ? 'flex-row-reverse' : 'flex-row')}
+    >
       <div
         className={cn(
           'mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full',
           isUser
             ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
-            : 'bg-gradient-to-br from-brand-500 to-violet-600 text-white',
+            : 'bg-gradient-to-br from-brand-500 to-brand-700 text-white',
         )}
       >
         {isUser ? <User className="h-4 w-4" /> : <Bot className="h-4 w-4" />}
       </div>
-      <div className={cn('max-w-[82%] space-y-1', isUser ? 'items-end' : 'items-start')}>
+      <div
+        className={cn(
+          'space-y-1',
+          isUser ? 'items-end' : 'items-start',
+          hasToolResults ? 'w-full max-w-[min(100%,42rem)]' : 'max-w-[82%]',
+        )}
+      >
         <div
           className={cn(
             'rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed shadow-sm',
@@ -141,13 +165,16 @@ function AiAssistantMessage({
           {isUser ? (
             <p className="whitespace-pre-wrap">{visibleContent}</p>
           ) : (
-            <AiAssistantMarkdown content={visibleContent} />
+            <AiAssistantMessageContent
+              content={message.content}
+              collapsed={canCollapse && !expanded}
+            />
           )}
           {canCollapse ? (
             <button
               type="button"
               onClick={() => setExpanded((value) => !value)}
-              className="mt-2 text-xs font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300"
+              className="mt-3 inline-flex items-center rounded-lg border border-brand-200 bg-brand-50 px-3 py-1.5 text-xs font-medium text-brand-700 transition hover:bg-brand-100 dark:border-brand-800 dark:bg-brand-950/40 dark:text-brand-300 dark:hover:bg-brand-950/60"
             >
               {expanded ? 'Show less' : 'Show more'}
             </button>
@@ -169,7 +196,11 @@ function AiAssistantMessage({
               className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
               aria-label={copied ? 'Copied' : 'Copy message'}
             >
-              {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+              {copied ? (
+                <Check className="h-3 w-3" />
+              ) : (
+                <Copy className="h-3 w-3" />
+              )}
               {copied ? 'Copied' : 'Copy'}
             </button>
             {isUser && onEditPrompt ? (

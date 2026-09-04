@@ -167,7 +167,7 @@ export default function ContentCreatorAgentPage() {
           <CardBody className="flex flex-1 flex-col p-0">
             <div className="border-b border-slate-200 px-4 py-3 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-5 w-5 text-violet-500" />
+                <Sparkles className="h-5 w-5 text-brand-500" />
                 <div>
                   <p className="font-semibold text-slate-900 dark:text-white">
                     Creator Agent

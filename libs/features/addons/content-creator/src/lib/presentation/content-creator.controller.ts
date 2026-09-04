@@ -6,6 +6,7 @@ import {
   Param,
   Patch,
   Post,
+  Put,
   Query,
 } from '@nestjs/common';
 import { AuthenticatedUser } from '@saas/domain-identity';
@@ -25,8 +26,11 @@ import {
   createCreatorPostSchema,
   createCreatorScheduleSlotSchema,
   createCreatorSocialGroupSchema,
+  setCreatorSocialGroupMembersSchema,
+  updateCreatorSocialGroupSchema,
   creatorAgentChatSchema,
   creatorOAuthCallbackSchema,
+  creatorOAuthStartSchema,
   extractCreatorSourceSchema,
   generateCreatorContentSchema,
   generateCreatorContentIdeasSchema,
@@ -59,6 +63,8 @@ import { ContentCreatorAiService } from '../application/content-creator-ai.servi
 import { ContentCreatorIdeasService } from '../application/content-creator-ideas.service';
 import { ContentCreatorAgentService } from '../application/content-creator-agent.service';
 import { ContentCreatorAnalyticsService } from '../application/content-creator-analytics.service';
+import { ContentCreatorAnalyticsSyncService } from '../application/content-creator-analytics-sync.service';
+import { ContentCreatorAutomationRunnerService } from '../application/content-creator-automation-runner.service';
 import { ContentCreatorApprovalService } from '../application/content-creator-approval.service';
 import { ContentCreatorAutomationService } from '../application/content-creator-automation.service';
 import { ContentCreatorBrandKitService } from '../application/content-creator-brand-kit.service';
@@ -105,6 +111,8 @@ export class ContentCreatorController {
     private readonly engagement: ContentCreatorEngagementService,
     private readonly mediaStudio: ContentCreatorMediaService,
     private readonly analytics: ContentCreatorAnalyticsService,
+    private readonly analyticsSync: ContentCreatorAnalyticsSyncService,
+    private readonly automationRunner: ContentCreatorAutomationRunnerService,
     private readonly approvals: ContentCreatorApprovalService,
     private readonly campaigns: ContentCreatorCampaignService,
     private readonly automations: ContentCreatorAutomationService,
@@ -141,6 +149,15 @@ export class ContentCreatorController {
   ) {
     const parsed = listCreatorAnalyticsSchema.parse(query);
     return this.analytics.getOverview(tenant.tenantId!, parsed.range);
+  }
+
+  @Post('analytics/sync')
+  @RequirePermissions(CONTENT_CREATOR_PERMISSIONS.UPDATE)
+  syncAnalytics(
+    @CurrentTenant() tenant: TenantContextData,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.analyticsSync.syncTenant(tenant.tenantId!, user.membershipId);
   }
 
   @Get('analytics/posts')
@@ -233,11 +250,14 @@ export class ContentCreatorController {
     @CurrentTenant() tenant: TenantContextData,
     @CurrentUser() user: AuthenticatedUser,
     @Param('platform') platform: string,
+    @Body(ZodBody(creatorOAuthStartSchema))
+    body: z.infer<typeof creatorOAuthStartSchema>,
   ) {
     return this.socialAccounts.startOAuth(
       tenant.tenantId!,
       user.membershipId!,
       platform,
+      { accountId: body.accountId },
     );
   }
 
@@ -254,6 +274,20 @@ export class ContentCreatorController {
       user.membershipId!,
       body.code,
       body.state,
+    );
+  }
+
+  @Post('social-accounts/sync/:platform')
+  @RequirePermissions(CONTENT_CREATOR_PERMISSIONS.MANAGE_ACCOUNTS)
+  syncPlatformAccounts(
+    @CurrentTenant() tenant: TenantContextData,
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('platform') platform: string,
+  ) {
+    return this.socialAccounts.syncPlatformAccounts(
+      tenant.tenantId!,
+      user.membershipId!,
+      platform,
     );
   }
 
@@ -285,6 +319,32 @@ export class ContentCreatorController {
     body: z.infer<typeof createCreatorSocialGroupSchema>,
   ) {
     return this.socialAccounts.createGroup(tenant.tenantId!, body);
+  }
+
+  @Patch('social-account-groups/:id')
+  @RequirePermissions(CONTENT_CREATOR_PERMISSIONS.MANAGE_ACCOUNTS)
+  updateGroup(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id') id: string,
+    @Body(ZodBody(updateCreatorSocialGroupSchema))
+    body: z.infer<typeof updateCreatorSocialGroupSchema>,
+  ) {
+    return this.socialAccounts.updateGroup(tenant.tenantId!, id, body);
+  }
+
+  @Put('social-account-groups/:id/members')
+  @RequirePermissions(CONTENT_CREATOR_PERMISSIONS.MANAGE_ACCOUNTS)
+  setGroupMembers(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id') id: string,
+    @Body(ZodBody(setCreatorSocialGroupMembersSchema))
+    body: z.infer<typeof setCreatorSocialGroupMembersSchema>,
+  ) {
+    return this.socialAccounts.setGroupMembers(
+      tenant.tenantId!,
+      id,
+      body.accountIds,
+    );
   }
 
   @Get('posts')
@@ -774,6 +834,12 @@ export class ContentCreatorController {
   @RequirePermissions(CONTENT_CREATOR_PERMISSIONS.READ)
   listAutomations(@CurrentTenant() tenant: TenantContextData) {
     return this.automations.list(tenant.tenantId!);
+  }
+
+  @Get('automations/runs')
+  @RequirePermissions(CONTENT_CREATOR_PERMISSIONS.READ)
+  listAutomationRuns(@CurrentTenant() tenant: TenantContextData) {
+    return this.automationRunner.listRecentRuns(tenant.tenantId!);
   }
 
   @Post('automations')

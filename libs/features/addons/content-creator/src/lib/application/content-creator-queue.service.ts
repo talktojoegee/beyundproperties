@@ -4,6 +4,7 @@ import {
   CreatorSocialPlatform,
 } from '@saas/constants';
 import { PrismaService, Prisma } from '@saas/database';
+import { sanitizeUserErrorMessage } from '@saas/types';
 import { createHash } from 'crypto';
 import {
   CreatorTokenCryptoService,
@@ -12,6 +13,7 @@ import {
 import { SocialPublishPayload } from '../domain/social-provider.types';
 import { ContentCreatorAuditService } from './content-creator-audit.service';
 import { ContentCreatorMediaService } from './content-creator-media.service';
+import { classifySocialPublishError } from './social-publish-error.util';
 
 const RETRY_BASE_MS = 60_000;
 
@@ -171,6 +173,14 @@ export class ContentCreatorQueueService {
     }>,
   ) {
     const account = job.account!;
+    if (account.status === 'error' || account.status === 'expired') {
+      throw new Error(
+        account.healthMessage ??
+          (account.status === 'expired'
+            ? 'Connection expired. Reconnect this account in Social Accounts.'
+            : 'This account is restricted. Resolve the platform issue, then reconnect.'),
+      );
+    }
     if (account.status !== 'connected' || !account.accessTokenEnc) {
       throw new Error(
         `${CREATOR_PLATFORM_LABELS[account.platform as CreatorSocialPlatform]} account is disconnected. Please reconnect.`,
@@ -186,20 +196,64 @@ export class ContentCreatorQueueService {
       );
     }
 
-    const variant = job.post!.variants.find(
-      (item) => item.platform === account.platform,
+    const variant = this.resolveVariantForPublish(
+      job.post!.variants,
+      account.platform,
     );
     if (!variant) {
       throw new Error(`No content variant found for ${provider.label}.`);
     }
 
     const accessToken = this.tokenCrypto.decrypt(account.accessTokenEnc);
-    const accountMetadata =
+    let accountMetadata =
       typeof account.metadata === 'object' &&
       account.metadata &&
       !Array.isArray(account.metadata)
         ? (account.metadata as Record<string, unknown>)
         : {};
+
+    // Refresh Facebook Page token before publish so pages_manage_posts
+    // uses a current page access token when available.
+    if (account.platform === 'facebook' && provider.refreshPageCredentials) {
+      try {
+        const refreshed = await provider.refreshPageCredentials(
+          accessToken,
+          account.externalAccountId,
+          accountMetadata,
+        );
+        accountMetadata = refreshed.metadata ?? {
+          ...accountMetadata,
+          pageAccessToken: refreshed.pageAccessToken,
+        };
+        await this.prisma.creatorSocialAccount.update({
+          where: { id: account.id },
+          data: {
+            metadata: accountMetadata as Prisma.InputJsonValue,
+          },
+        });
+      } catch (error) {
+        this.logger.warn(
+          `Facebook page token refresh skipped for ${account.id}: ${
+            error instanceof Error ? error.message : String(error)
+          }`,
+        );
+      }
+    }
+
+    const publishMedia = await this.media.resolvePublishMedia(
+      job.tenantId,
+      variant.media,
+    );
+
+    if (
+      variant.media.length > 0 &&
+      !publishMedia.mediaUrls.length &&
+      !publishMedia.mediaFiles.length
+    ) {
+      throw new Error(
+        'Could not prepare the image for publishing. Check media storage permissions and try again.',
+      );
+    }
 
     const payload: SocialPublishPayload = {
       caption: variant.caption ?? '',
@@ -207,7 +261,8 @@ export class ContentCreatorQueueService {
       hashtags: Array.isArray(variant.hashtags)
         ? (variant.hashtags as string[])
         : [],
-      mediaUrls: await this.media.resolveMediaUrls(job.tenantId, variant.media),
+      mediaUrls: publishMedia.mediaUrls,
+      mediaFiles: publishMedia.mediaFiles,
       platformSettings:
         typeof variant.platformSettings === 'object' &&
         variant.platformSettings &&
@@ -224,6 +279,55 @@ export class ContentCreatorQueueService {
     );
   }
 
+  private resolveVariantForPublish(
+    variants: Array<{
+      platform: string;
+      caption: string | null;
+      hook: string | null;
+      hashtags: unknown;
+      platformSettings: unknown;
+      media: Array<{ mediaAssetId: string | null; url: string | null }>;
+    }>,
+    platform: string,
+  ) {
+    const platformVariant = variants.find((item) => item.platform === platform);
+    if (!platformVariant) {
+      return null;
+    }
+
+    const scoreVariant = (variant: (typeof variants)[number]) =>
+      (variant.media.length > 0 ? 10 : 0) +
+      (variant.caption?.trim() ? 5 : 0) +
+      (variant.hook?.trim() ? 2 : 0);
+
+    const fallback = [...variants].sort(
+      (left, right) => scoreVariant(right) - scoreVariant(left),
+    )[0];
+
+    return {
+      ...platformVariant,
+      caption: platformVariant.caption?.trim()
+        ? platformVariant.caption
+        : (fallback?.caption ?? ''),
+      hook: platformVariant.hook?.trim()
+        ? platformVariant.hook
+        : (fallback?.hook ?? undefined),
+      hashtags: this.readHashtags(platformVariant.hashtags).length
+        ? platformVariant.hashtags
+        : fallback?.hashtags,
+      media: platformVariant.media.length
+        ? platformVariant.media
+        : (fallback?.media ?? []),
+    };
+  }
+
+  private readHashtags(value: unknown): string[] {
+    if (!Array.isArray(value)) {
+      return [];
+    }
+    return value.filter((item): item is string => typeof item === 'string');
+  }
+
   private async handleJobFailure(
     job: {
       id: string;
@@ -236,9 +340,12 @@ export class ContentCreatorQueueService {
     },
     error: unknown,
   ) {
-    const message = this.formatUserError(error);
+    const classified = classifySocialPublishError(error);
+    const message = sanitizeUserErrorMessage(classified.userMessage, {
+      fallback: 'Publishing failed. Please try again.',
+    });
     const attempts = job.attemptCount + 1;
-    const shouldRetry = attempts < job.maxAttempts;
+    const shouldRetry = classified.retryable && attempts < job.maxAttempts;
     const retryAt = new Date(
       Date.now() + RETRY_BASE_MS * Math.pow(2, Math.max(0, attempts - 1)),
     );
@@ -251,6 +358,10 @@ export class ContentCreatorQueueService {
           lastError: message,
           scheduledFor: shouldRetry ? retryAt : undefined,
           completedAt: shouldRetry ? null : new Date(),
+          metadata: {
+            errorKind: classified.kind,
+            retryable: classified.retryable,
+          } as Prisma.InputJsonValue,
         },
       }),
       this.prisma.creatorPostTarget.updateMany({
@@ -265,6 +376,33 @@ export class ContentCreatorQueueService {
       }),
     ]);
 
+    if (classified.quarantineAccount && classified.accountStatus) {
+      const healthMessage = (classified.healthMessage ?? message).slice(0, 500);
+      await this.prisma.creatorSocialAccount.updateMany({
+        where: { id: job.accountId, tenantId: job.tenantId },
+        data: {
+          status: classified.accountStatus,
+          healthScore: classified.healthScore ?? 20,
+          healthMessage,
+        },
+      });
+
+      // Stop further automatic retries for this restricted account.
+      await this.prisma.creatorPublishJob.updateMany({
+        where: {
+          tenantId: job.tenantId,
+          accountId: job.accountId,
+          status: { in: ['pending', 'queued', 'retrying'] },
+          id: { not: job.id },
+        },
+        data: {
+          status: 'dead_letter',
+          lastError: healthMessage,
+          completedAt: new Date(),
+        },
+      });
+    }
+
     await this.syncPostStatus(job.tenantId, job.postId);
 
     await this.audit.log({
@@ -275,7 +413,10 @@ export class ContentCreatorQueueService {
       details: {
         accountId: job.accountId,
         error: message,
+        errorKind: classified.kind,
         retrying: shouldRetry,
+        quarantined: classified.quarantineAccount,
+        accountStatus: classified.accountStatus,
       },
     });
   }
@@ -309,20 +450,5 @@ export class ContentCreatorQueueService {
         } as Prisma.InputJsonValue,
       },
     });
-  }
-
-  private formatUserError(error: unknown): string {
-    const message =
-      error instanceof Error ? error.message : 'Publishing failed.';
-    if (/not configured/i.test(message)) {
-      return message;
-    }
-    if (/disconnected|expired|reconnect/i.test(message)) {
-      return message;
-    }
-    if (/does not support publishing/i.test(message)) {
-      return message;
-    }
-    return message.slice(0, 500);
   }
 }

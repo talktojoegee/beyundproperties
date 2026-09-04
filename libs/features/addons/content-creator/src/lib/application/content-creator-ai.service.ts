@@ -96,6 +96,46 @@ export class ContentCreatorAiService {
 
     let savedPost = null;
     if (input.saveAsDraft) {
+      let sharedMedia:
+        | Array<{
+            mediaAssetId?: string;
+            url?: string;
+            mimeType?: string;
+            sortOrder: number;
+          }>
+        | undefined;
+
+      if (input.sourcePostId) {
+        try {
+          const sourcePost = await this.posts.getById(
+            tenantId,
+            input.sourcePostId,
+          );
+          const sourceItems = sourcePost.variants.flatMap(
+            (variant) => variant.media,
+          );
+          if (sourceItems.length > 0) {
+            sharedMedia = sourceItems.map((item, index) => ({
+              mediaAssetId: item.mediaAssetId ?? undefined,
+              url: item.url ?? undefined,
+              mimeType: item.mimeType ?? undefined,
+              sortOrder: index,
+            }));
+          }
+        } catch {
+          // Source post may have been removed; continue without media.
+        }
+      }
+
+      const firstMime = sharedMedia?.[0]?.mimeType ?? '';
+      const contentType = firstMime.startsWith('video/')
+        ? 'video'
+        : firstMime.startsWith('audio/')
+          ? 'audio'
+          : sharedMedia?.length
+            ? 'image'
+            : 'post';
+
       savedPost = await this.posts.create(tenantId, membershipId, {
         title:
           input.title ??
@@ -104,13 +144,14 @@ export class ContentCreatorAiService {
             : input.mode === 'from_source'
               ? `From source: ${topic.slice(0, 220)}`
               : topic.slice(0, 255)),
-        contentType: 'post',
+        contentType,
         status: 'draft',
         variants: parsed.map((item) => ({
           platform: item.platform,
           caption: item.caption,
           hook: item.hook,
           hashtags: item.hashtags ?? [],
+          media: sharedMedia,
         })),
         metadata: {
           aiGenerated: true,

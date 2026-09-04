@@ -5,6 +5,7 @@ import {
   CalendarPlus2,
   ChevronDown,
   FileText,
+  LifeBuoy,
   LogOut,
   Menu,
   PanelLeftClose,
@@ -105,6 +106,15 @@ export function AppTopbar({
       </div>
 
       <div className="relative z-10 flex items-center gap-2">
+        <Link
+          href="/dashboard/support"
+          data-tour="nav-support-header"
+          title="Support"
+          aria-label="Support"
+          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-white/50 bg-white/60 text-slate-600 shadow-sm backdrop-blur-sm transition-all duration-300 hover:bg-white/80 hover:text-brand-600 hover:shadow-md dark:border-white/10 dark:bg-slate-800/60 dark:text-slate-200 dark:hover:bg-slate-800/80 dark:hover:text-brand-400"
+        >
+          <LifeBuoy size={18} />
+        </Link>
         <div data-tour="theme-toggle">
           <ThemeToggle />
         </div>

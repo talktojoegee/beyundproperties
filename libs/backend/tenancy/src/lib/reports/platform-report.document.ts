@@ -20,8 +20,13 @@ export type ReportDocument = {
   generatedBy: string;
   timezone: string;
   windowLabel: string;
+  dateRange?: string;
   confidential?: boolean;
-  kpis: Array<{ label: string; value: string }>;
+  kpis: Array<{
+    label: string;
+    value: string;
+    colorHint?: 'green' | 'red' | 'amber' | 'blue' | 'neutral';
+  }>;
   notes?: string[];
   tables: ReportTable[];
 };
@@ -105,6 +110,59 @@ export function windowLabel(window: '7d' | '30d' | '90d') {
   if (window === '7d') return 'Last 7 days';
   if (window === '90d') return 'Last 90 days';
   return 'Last 30 days';
+}
+
+export function formatLagosDayLabel(value: Date) {
+  return new Intl.DateTimeFormat('en-GB', {
+    timeZone: LAGOS,
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(value);
+}
+
+export function dateRangeLabel(window: '7d' | '30d' | '90d', now = new Date()) {
+  const since = new Date(now.getTime() - windowMs(window));
+  return `${formatLagosDayLabel(since)} – ${formatLagosDayLabel(now)}`;
+}
+
+export type ReportTimeRange = {
+  since: Date;
+  until: Date;
+  windowLabel: string;
+  dateRange: string;
+};
+
+/** Resolve preset window or explicit YYYY-MM-DD bounds (inclusive). */
+export function resolveReportRange(input: {
+  window: '7d' | '30d' | '90d';
+  dateFrom?: string;
+  dateTo?: string;
+  now?: Date;
+}): ReportTimeRange {
+  const now = input.now ?? new Date();
+
+  if (input.dateFrom && input.dateTo) {
+    const since = new Date(`${input.dateFrom}T00:00:00.000Z`);
+    const until = new Date(`${input.dateTo}T23:59:59.999Z`);
+    return {
+      since,
+      until,
+      windowLabel: 'Custom range',
+      dateRange: `${formatLagosDayLabel(since)} – ${formatLagosDayLabel(until)}`,
+    };
+  }
+
+  return {
+    since: new Date(now.getTime() - windowMs(input.window)),
+    until: now,
+    windowLabel: windowLabel(input.window),
+    dateRange: dateRangeLabel(input.window, now),
+  };
+}
+
+export function createdAtInRange(since: Date, until: Date) {
+  return { gte: since, lte: until };
 }
 
 export function slugifyFilename(value: string) {

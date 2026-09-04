@@ -9,6 +9,7 @@ import {
   useSubscriptions,
 } from '@saas/hooks';
 import { ApiError } from '@saas/api-client';
+import { queueAddonTour } from '@saas/constants';
 import { PageHeader } from '@saas/navigation';
 import { useCartStore } from '@saas/stores';
 import { AddonCatalogItemDto } from '@saas/types';
@@ -180,6 +181,7 @@ export function MarketplaceClient() {
         );
 
         if (tenantAddon?.status === 'active') {
+          queueAddonTour(checkoutAddon);
           const remaining = getCheckoutQueue().length;
           setQueuedCount(remaining);
           setSelectedSlugs((current) => {

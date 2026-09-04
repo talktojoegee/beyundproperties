@@ -421,6 +421,7 @@ export const ModelName = {
   AdminSession: 'AdminSession',
   PlatformAdminActivityLog: 'PlatformAdminActivityLog',
   PlatformConfig: 'PlatformConfig',
+  PlatformEnvVariable: 'PlatformEnvVariable',
   TenantMembership: 'TenantMembership',
   RefreshToken: 'RefreshToken',
   UserSession: 'UserSession',
@@ -588,6 +589,9 @@ export const ModelName = {
   CreatorEngagementItem: 'CreatorEngagementItem',
   CreatorCampaign: 'CreatorCampaign',
   CreatorAutomation: 'CreatorAutomation',
+  CreatorGenerationJob: 'CreatorGenerationJob',
+  SupportTicket: 'SupportTicket',
+  SupportTicketMessage: 'SupportTicketMessage',
 } as const;
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
@@ -619,6 +623,7 @@ export type TypeMap<
       | 'adminSession'
       | 'platformAdminActivityLog'
       | 'platformConfig'
+      | 'platformEnvVariable'
       | 'tenantMembership'
       | 'refreshToken'
       | 'userSession'
@@ -785,7 +790,10 @@ export type TypeMap<
       | 'creatorScheduleSlot'
       | 'creatorEngagementItem'
       | 'creatorCampaign'
-      | 'creatorAutomation';
+      | 'creatorAutomation'
+      | 'creatorGenerationJob'
+      | 'supportTicket'
+      | 'supportTicketMessage';
     txIsolationLevel: TransactionIsolationLevel;
   };
   model: {
@@ -1469,6 +1477,82 @@ export type TypeMap<
           args: Prisma.PlatformConfigCountArgs<ExtArgs>;
           result:
             | runtime.Types.Utils.Optional<Prisma.PlatformConfigCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    PlatformEnvVariable: {
+      payload: Prisma.$PlatformEnvVariablePayload<ExtArgs>;
+      fields: Prisma.PlatformEnvVariableFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.PlatformEnvVariableFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformEnvVariablePayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.PlatformEnvVariableFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformEnvVariablePayload>;
+        };
+        findFirst: {
+          args: Prisma.PlatformEnvVariableFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformEnvVariablePayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.PlatformEnvVariableFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformEnvVariablePayload>;
+        };
+        findMany: {
+          args: Prisma.PlatformEnvVariableFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformEnvVariablePayload>[];
+        };
+        create: {
+          args: Prisma.PlatformEnvVariableCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformEnvVariablePayload>;
+        };
+        createMany: {
+          args: Prisma.PlatformEnvVariableCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.PlatformEnvVariableCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformEnvVariablePayload>[];
+        };
+        delete: {
+          args: Prisma.PlatformEnvVariableDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformEnvVariablePayload>;
+        };
+        update: {
+          args: Prisma.PlatformEnvVariableUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformEnvVariablePayload>;
+        };
+        deleteMany: {
+          args: Prisma.PlatformEnvVariableDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.PlatformEnvVariableUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.PlatformEnvVariableUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformEnvVariablePayload>[];
+        };
+        upsert: {
+          args: Prisma.PlatformEnvVariableUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformEnvVariablePayload>;
+        };
+        aggregate: {
+          args: Prisma.PlatformEnvVariableAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePlatformEnvVariable>;
+        };
+        groupBy: {
+          args: Prisma.PlatformEnvVariableGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.PlatformEnvVariableGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.PlatformEnvVariableCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.PlatformEnvVariableCountAggregateOutputType>
             | number;
         };
       };
@@ -14165,6 +14249,234 @@ export type TypeMap<
         };
       };
     };
+    CreatorGenerationJob: {
+      payload: Prisma.$CreatorGenerationJobPayload<ExtArgs>;
+      fields: Prisma.CreatorGenerationJobFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.CreatorGenerationJobFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorGenerationJobPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.CreatorGenerationJobFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorGenerationJobPayload>;
+        };
+        findFirst: {
+          args: Prisma.CreatorGenerationJobFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorGenerationJobPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.CreatorGenerationJobFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorGenerationJobPayload>;
+        };
+        findMany: {
+          args: Prisma.CreatorGenerationJobFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorGenerationJobPayload>[];
+        };
+        create: {
+          args: Prisma.CreatorGenerationJobCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorGenerationJobPayload>;
+        };
+        createMany: {
+          args: Prisma.CreatorGenerationJobCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.CreatorGenerationJobCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorGenerationJobPayload>[];
+        };
+        delete: {
+          args: Prisma.CreatorGenerationJobDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorGenerationJobPayload>;
+        };
+        update: {
+          args: Prisma.CreatorGenerationJobUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorGenerationJobPayload>;
+        };
+        deleteMany: {
+          args: Prisma.CreatorGenerationJobDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.CreatorGenerationJobUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.CreatorGenerationJobUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorGenerationJobPayload>[];
+        };
+        upsert: {
+          args: Prisma.CreatorGenerationJobUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorGenerationJobPayload>;
+        };
+        aggregate: {
+          args: Prisma.CreatorGenerationJobAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCreatorGenerationJob>;
+        };
+        groupBy: {
+          args: Prisma.CreatorGenerationJobGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.CreatorGenerationJobGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.CreatorGenerationJobCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.CreatorGenerationJobCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    SupportTicket: {
+      payload: Prisma.$SupportTicketPayload<ExtArgs>;
+      fields: Prisma.SupportTicketFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.SupportTicketFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.SupportTicketFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketPayload>;
+        };
+        findFirst: {
+          args: Prisma.SupportTicketFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.SupportTicketFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketPayload>;
+        };
+        findMany: {
+          args: Prisma.SupportTicketFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketPayload>[];
+        };
+        create: {
+          args: Prisma.SupportTicketCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketPayload>;
+        };
+        createMany: {
+          args: Prisma.SupportTicketCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.SupportTicketCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketPayload>[];
+        };
+        delete: {
+          args: Prisma.SupportTicketDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketPayload>;
+        };
+        update: {
+          args: Prisma.SupportTicketUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketPayload>;
+        };
+        deleteMany: {
+          args: Prisma.SupportTicketDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.SupportTicketUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.SupportTicketUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketPayload>[];
+        };
+        upsert: {
+          args: Prisma.SupportTicketUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketPayload>;
+        };
+        aggregate: {
+          args: Prisma.SupportTicketAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSupportTicket>;
+        };
+        groupBy: {
+          args: Prisma.SupportTicketGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.SupportTicketGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.SupportTicketCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.SupportTicketCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    SupportTicketMessage: {
+      payload: Prisma.$SupportTicketMessagePayload<ExtArgs>;
+      fields: Prisma.SupportTicketMessageFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.SupportTicketMessageFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketMessagePayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.SupportTicketMessageFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketMessagePayload>;
+        };
+        findFirst: {
+          args: Prisma.SupportTicketMessageFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketMessagePayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.SupportTicketMessageFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketMessagePayload>;
+        };
+        findMany: {
+          args: Prisma.SupportTicketMessageFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketMessagePayload>[];
+        };
+        create: {
+          args: Prisma.SupportTicketMessageCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketMessagePayload>;
+        };
+        createMany: {
+          args: Prisma.SupportTicketMessageCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.SupportTicketMessageCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketMessagePayload>[];
+        };
+        delete: {
+          args: Prisma.SupportTicketMessageDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketMessagePayload>;
+        };
+        update: {
+          args: Prisma.SupportTicketMessageUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketMessagePayload>;
+        };
+        deleteMany: {
+          args: Prisma.SupportTicketMessageDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.SupportTicketMessageUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.SupportTicketMessageUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketMessagePayload>[];
+        };
+        upsert: {
+          args: Prisma.SupportTicketMessageUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SupportTicketMessagePayload>;
+        };
+        aggregate: {
+          args: Prisma.SupportTicketMessageAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSupportTicketMessage>;
+        };
+        groupBy: {
+          args: Prisma.SupportTicketMessageGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.SupportTicketMessageGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.SupportTicketMessageCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.SupportTicketMessageCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
   };
 } & {
   other: {
@@ -14325,6 +14637,17 @@ export const PlatformConfigScalarFieldEnum = {
 
 export type PlatformConfigScalarFieldEnum =
   (typeof PlatformConfigScalarFieldEnum)[keyof typeof PlatformConfigScalarFieldEnum];
+
+export const PlatformEnvVariableScalarFieldEnum = {
+  key: 'key',
+  section: 'section',
+  value: 'value',
+  isSecret: 'isSecret',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type PlatformEnvVariableScalarFieldEnum =
+  (typeof PlatformEnvVariableScalarFieldEnum)[keyof typeof PlatformEnvVariableScalarFieldEnum];
 
 export const TenantMembershipScalarFieldEnum = {
   id: 'id',
@@ -17252,6 +17575,7 @@ export const CreatorPostTargetScalarFieldEnum = {
   status: 'status',
   externalPostId: 'externalPostId',
   errorMessage: 'errorMessage',
+  metrics: 'metrics',
   publishedAt: 'publishedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -17395,6 +17719,64 @@ export const CreatorAutomationScalarFieldEnum = {
 
 export type CreatorAutomationScalarFieldEnum =
   (typeof CreatorAutomationScalarFieldEnum)[keyof typeof CreatorAutomationScalarFieldEnum];
+
+export const CreatorGenerationJobScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  membershipId: 'membershipId',
+  registryEntryId: 'registryEntryId',
+  modelKey: 'modelKey',
+  domain: 'domain',
+  featureName: 'featureName',
+  status: 'status',
+  providerName: 'providerName',
+  externalTaskId: 'externalTaskId',
+  input: 'input',
+  outputMediaAssetId: 'outputMediaAssetId',
+  outputPostId: 'outputPostId',
+  creditsCharged: 'creditsCharged',
+  errorMessage: 'errorMessage',
+  webhookReceivedAt: 'webhookReceivedAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type CreatorGenerationJobScalarFieldEnum =
+  (typeof CreatorGenerationJobScalarFieldEnum)[keyof typeof CreatorGenerationJobScalarFieldEnum];
+
+export const SupportTicketScalarFieldEnum = {
+  id: 'id',
+  reference: 'reference',
+  tenantId: 'tenantId',
+  createdByMembershipId: 'createdByMembershipId',
+  assignedAdminUserId: 'assignedAdminUserId',
+  subject: 'subject',
+  category: 'category',
+  priority: 'priority',
+  status: 'status',
+  lastMessageAt: 'lastMessageAt',
+  resolvedAt: 'resolvedAt',
+  closedAt: 'closedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type SupportTicketScalarFieldEnum =
+  (typeof SupportTicketScalarFieldEnum)[keyof typeof SupportTicketScalarFieldEnum];
+
+export const SupportTicketMessageScalarFieldEnum = {
+  id: 'id',
+  ticketId: 'ticketId',
+  body: 'body',
+  isInternalNote: 'isInternalNote',
+  authorMembershipId: 'authorMembershipId',
+  authorAdminUserId: 'authorAdminUserId',
+  createdAt: 'createdAt',
+} as const;
+
+export type SupportTicketMessageScalarFieldEnum =
+  (typeof SupportTicketMessageScalarFieldEnum)[keyof typeof SupportTicketMessageScalarFieldEnum];
 
 export const SortOrder = {
   asc: 'asc',
@@ -18880,6 +19262,54 @@ export type ListEnumCreatorAutomationActionFieldRefInput<$PrismaModel> =
   FieldRefInputType<$PrismaModel, 'CreatorAutomationAction[]'>;
 
 /**
+ * Reference to a field of type 'CreatorGenerationStatus'
+ */
+export type EnumCreatorGenerationStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'CreatorGenerationStatus'>;
+
+/**
+ * Reference to a field of type 'CreatorGenerationStatus[]'
+ */
+export type ListEnumCreatorGenerationStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'CreatorGenerationStatus[]'>;
+
+/**
+ * Reference to a field of type 'SupportTicketCategory'
+ */
+export type EnumSupportTicketCategoryFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'SupportTicketCategory'>;
+
+/**
+ * Reference to a field of type 'SupportTicketCategory[]'
+ */
+export type ListEnumSupportTicketCategoryFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'SupportTicketCategory[]'>;
+
+/**
+ * Reference to a field of type 'SupportTicketPriority'
+ */
+export type EnumSupportTicketPriorityFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'SupportTicketPriority'>;
+
+/**
+ * Reference to a field of type 'SupportTicketPriority[]'
+ */
+export type ListEnumSupportTicketPriorityFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'SupportTicketPriority[]'>;
+
+/**
+ * Reference to a field of type 'SupportTicketStatus'
+ */
+export type EnumSupportTicketStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'SupportTicketStatus'>;
+
+/**
+ * Reference to a field of type 'SupportTicketStatus[]'
+ */
+export type ListEnumSupportTicketStatusFieldRefInput<$PrismaModel> =
+  FieldRefInputType<$PrismaModel, 'SupportTicketStatus[]'>;
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<
@@ -19022,6 +19452,7 @@ export type GlobalOmitConfig = {
   adminSession?: Prisma.AdminSessionOmit;
   platformAdminActivityLog?: Prisma.PlatformAdminActivityLogOmit;
   platformConfig?: Prisma.PlatformConfigOmit;
+  platformEnvVariable?: Prisma.PlatformEnvVariableOmit;
   tenantMembership?: Prisma.TenantMembershipOmit;
   refreshToken?: Prisma.RefreshTokenOmit;
   userSession?: Prisma.UserSessionOmit;
@@ -19189,6 +19620,9 @@ export type GlobalOmitConfig = {
   creatorEngagementItem?: Prisma.CreatorEngagementItemOmit;
   creatorCampaign?: Prisma.CreatorCampaignOmit;
   creatorAutomation?: Prisma.CreatorAutomationOmit;
+  creatorGenerationJob?: Prisma.CreatorGenerationJobOmit;
+  supportTicket?: Prisma.SupportTicketOmit;
+  supportTicketMessage?: Prisma.SupportTicketMessageOmit;
 };
 
 /* Types for Logging */

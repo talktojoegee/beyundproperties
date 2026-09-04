@@ -3,7 +3,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { PrismaService, Prisma } from '@saas/database';
+import { ObjectStorageService, PrismaService, Prisma } from '@saas/database';
 import { PaginatedResult } from '@saas/domain-property';
 import {
   CreateCrmProductCategoryInput,
@@ -12,7 +12,6 @@ import {
   UpdateCrmProductCategoryInput,
   UpdateCrmProductInput,
 } from '@saas/validation';
-import { API_PREFIX } from '@saas/constants';
 import { CrmDefaultsService } from './crm-defaults.service';
 
 const INBOUND_TYPES = new Set([
@@ -27,6 +26,7 @@ export class CrmInventoryService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly defaults: CrmDefaultsService,
+    private readonly objectStorage: ObjectStorageService,
   ) {}
 
   async getStats(tenantId: string) {
@@ -778,11 +778,14 @@ export class CrmInventoryService {
       reorderQuantity: row.reorderQuantity?.toString() ?? null,
       downloadUrl: row.downloadUrl,
       downloadFileUrl: row.downloadFilePath
-        ? `/${API_PREFIX}/uploads/crm-product-downloads/${row.downloadFilePath.replace(/\\/g, '/')}`
+        ? this.objectStorage.resolveFileUrl(
+            row.downloadFilePath,
+            'crm-product-downloads',
+          )
         : null,
       images: row.images?.map((image) => ({
         id: image.id,
-        url: `/${API_PREFIX}/uploads/crm-products/${image.filePath.replace(/\\/g, '/')}`,
+        url: this.objectStorage.resolveFileUrl(image.filePath, 'crm-products'),
         sortOrder: image.sortOrder,
       })),
       isActive: row.isActive,

@@ -11,6 +11,7 @@ import { ReactNode, useEffect, useMemo, useState } from 'react';
 import { AppSidebar } from './app-sidebar';
 import { AppTopbar } from './app-topbar';
 import { RequestProgressBar } from './request-progress-bar';
+import { useAddonTour } from './addon-tour';
 import { useOnboardingTour } from './onboarding-tour';
 import {
   AppNavChild,
@@ -23,7 +24,11 @@ import {
   normalizeNavHref,
   resolveNavIcon,
 } from './nav-utils';
-import { isReadableAddonEntitlement } from '@saas/constants';
+import {
+  clearPendingAddonTour,
+  getPendingAddonTour,
+  isReadableAddonEntitlement,
+} from '@saas/constants';
 import { RegistryNavItemDto } from '@saas/types';
 import { cn } from '@saas/ui';
 
@@ -53,6 +58,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
     useMarketplaceRegistry(canFetch);
   const { data: installedAddons } = useInstalledAddons(canFetch);
   const { startTour, restartTour } = useOnboardingTour();
+  const { startAddonTour } = useAddonTour();
 
   useEffect(() => {
     setMounted(true);
@@ -125,25 +131,6 @@ export function DashboardShell({ children }: { children: ReactNode }) {
     void refetchPermissions();
   }, [registry?.navigation, refetchPermissions]);
 
-  useEffect(() => {
-    if (!authChecked || !isAuthed) {
-      return;
-    }
-
-    if (sessionStorage.getItem('saas-skip-tour-once') === '1') {
-      sessionStorage.removeItem('saas-skip-tour-once');
-      return;
-    }
-
-    const timer = window.setTimeout(() => startTour(), 2500);
-    return () => window.clearTimeout(timer);
-  }, [authChecked, isAuthed, startTour]);
-
-  const permissionSet = useMemo(
-    () => new Set(permissionsData?.permissions ?? []),
-    [permissionsData?.permissions],
-  );
-
   const installedAddonSlugs = useMemo(
     () =>
       new Set(
@@ -161,6 +148,60 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         .sort()
         .join('|'),
     [installedAddons],
+  );
+
+  useEffect(() => {
+    if (!authChecked || !isAuthed) {
+      return;
+    }
+
+    if (getPendingAddonTour()) {
+      return;
+    }
+
+    if (sessionStorage.getItem('saas-skip-tour-once') === '1') {
+      sessionStorage.removeItem('saas-skip-tour-once');
+      return;
+    }
+
+    const timer = window.setTimeout(() => startTour(), 2500);
+    return () => window.clearTimeout(timer);
+  }, [authChecked, isAuthed, startTour]);
+
+  useEffect(() => {
+    const pendingSlug = getPendingAddonTour();
+    if (!pendingSlug || !authChecked || !isAuthed) {
+      return;
+    }
+
+    const activeAddon = (installedAddons ?? []).find(
+      (addon) =>
+        addon.addonSlug === pendingSlug &&
+        isReadableAddonEntitlement(addon) &&
+        addon.status === 'active',
+    );
+
+    if (!activeAddon) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      clearPendingAddonTour();
+      startAddonTour(pendingSlug, activeAddon.addonName);
+    }, 1600);
+
+    return () => window.clearTimeout(timer);
+  }, [
+    authChecked,
+    isAuthed,
+    installedAddonSignature,
+    installedAddons,
+    startAddonTour,
+  ]);
+
+  const permissionSet = useMemo(
+    () => new Set(permissionsData?.permissions ?? []),
+    [permissionsData?.permissions],
   );
 
   useEffect(() => {

@@ -1,13 +1,14 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '@saas/database';
 import {
-  API_PREFIX,
-  getPropertyOwnershipDocumentLabel,
-} from '@saas/constants';
-import { randomUUID } from 'crypto';
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { ObjectStorageService, PrismaService } from '@saas/database';
+import { API_PREFIX, getPropertyOwnershipDocumentLabel } from '@saas/constants';
 import { createReadStream } from 'fs';
-import { access, mkdir, readFile, writeFile } from 'fs/promises';
+import { access, readFile } from 'fs/promises';
 import * as path from 'path';
+import { Readable } from 'stream';
 
 const MAX_OWNERSHIP_DOCUMENTS = 20;
 const MAX_DOCUMENT_SIZE_BYTES = 10 * 1024 * 1024;
@@ -37,7 +38,10 @@ export class PropertyOwnershipDocumentService {
     'property-ownership',
   );
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly objectStorage: ObjectStorageService,
+  ) {}
 
   async uploadDocuments(
     tenantId: string,
@@ -66,9 +70,6 @@ export class PropertyOwnershipDocumentService {
       );
     }
 
-    const targetDir = path.join(this.uploadRoot, tenantId, input.propertyId);
-    await mkdir(targetDir, { recursive: true });
-
     const created = [];
 
     for (let index = 0; index < input.files.length; index += 1) {
@@ -76,7 +77,9 @@ export class PropertyOwnershipDocumentService {
       const documentType = input.documentTypes[index];
 
       if (!documentType?.trim()) {
-        throw new BadRequestException('Document type is required for each file');
+        throw new BadRequestException(
+          'Document type is required for each file',
+        );
       }
 
       if (!ALLOWED_MIME_TYPES.has(file.mimetype)) {
@@ -91,16 +94,18 @@ export class PropertyOwnershipDocumentService {
         );
       }
 
-      const extension = path.extname(file.originalname) || '.bin';
-      const storedName = `${randomUUID()}${extension}`;
-      const relativePath = path.posix.join(
+      const stored = await this.objectStorage.putTenantObject(
         tenantId,
-        input.propertyId,
-        storedName,
+        'property-ownership',
+        {
+          buffer: file.buffer,
+          contentType: file.mimetype,
+          originalName: file.originalname,
+        },
+        {
+          extraSegments: [input.propertyId],
+        },
       );
-      const absolutePath = path.join(this.uploadRoot, relativePath);
-
-      await writeFile(absolutePath, file.buffer);
 
       const row = await this.prisma.propertyOwnershipDocument.create({
         data: {
@@ -111,7 +116,7 @@ export class PropertyOwnershipDocumentService {
           ownerId: input.ownerId ?? null,
           documentType,
           fileName: file.originalname,
-          filePath: relativePath,
+          filePath: stored.filePath,
           mimeType: file.mimetype,
           fileSize: file.size,
         },
@@ -217,6 +222,15 @@ export class PropertyOwnershipDocumentService {
       throw new NotFoundException('Document not found');
     }
 
+    if (this.objectStorage.isS3FilePath(row.filePath)) {
+      const buffer = await this.objectStorage.getObjectBuffer(row.filePath);
+      return {
+        stream: Readable.from(buffer),
+        fileName: row.fileName,
+        mimeType: row.mimeType ?? 'application/octet-stream',
+      };
+    }
+
     const absolutePath = path.join(this.uploadRoot, row.filePath);
     try {
       await access(absolutePath);
@@ -239,14 +253,18 @@ export class PropertyOwnershipDocumentService {
       throw new NotFoundException('Document not found');
     }
 
-    const absolutePath = path.join(this.uploadRoot, row.filePath);
-    try {
-      await access(absolutePath);
-    } catch {
-      throw new NotFoundException('Document file is unavailable');
+    let buffer: Buffer;
+    if (this.objectStorage.isS3FilePath(row.filePath)) {
+      buffer = await this.objectStorage.getObjectBuffer(row.filePath);
+    } else {
+      const absolutePath = path.join(this.uploadRoot, row.filePath);
+      try {
+        await access(absolutePath);
+      } catch {
+        throw new NotFoundException('Document file is unavailable');
+      }
+      buffer = await readFile(absolutePath);
     }
-
-    const buffer = await readFile(absolutePath);
 
     return {
       file: buffer.toString('base64'),
@@ -273,7 +291,10 @@ export class PropertyOwnershipDocumentService {
       documentType: row.documentType,
       documentLabel: getPropertyOwnershipDocumentLabel(row.documentType),
       fileName: row.fileName,
-      url: `/${API_PREFIX}/uploads/property-ownership/${row.filePath.replace(/\\/g, '/')}`,
+      url: this.objectStorage.resolveFileUrl(
+        row.filePath,
+        'property-ownership',
+      ),
       downloadUrl: `/${API_PREFIX}/property-ownership/documents/${row.id}/download`,
       mimeType: row.mimeType,
       fileSize: row.fileSize,
@@ -299,7 +320,10 @@ export class PropertyOwnershipDocumentService {
       documentType: row.documentType,
       documentLabel: getPropertyOwnershipDocumentLabel(row.documentType),
       fileName: row.fileName,
-      url: `/${API_PREFIX}/uploads/property-ownership/${row.filePath.replace(/\\/g, '/')}`,
+      url: this.objectStorage.resolveFileUrl(
+        row.filePath,
+        'property-ownership',
+      ),
       mimeType: row.mimeType,
       fileSize: row.fileSize,
       createdAt: row.createdAt.toISOString(),

@@ -6,6 +6,8 @@ import { seedAddonCatalog } from './addons.seed';
 import { seedPlatformAdminUser } from './platform-admin.seed';
 import { seedEmailTemplates } from './email-templates.seed';
 import { seedIndustries } from './industries.seed';
+import { seedModelRegistry } from './model-registry.seed';
+import { seedAiCreditPacks } from './ai-credit-packs.seed';
 
 async function main() {
   const connectionString = process.env['DATABASE_URL'];
@@ -22,10 +24,12 @@ async function main() {
     await seedAddonCatalog(tx);
     await seedPlatformAdminUser(tx);
     await seedEmailTemplates(tx);
+    await seedModelRegistry(tx);
+    await seedAiCreditPacks(tx);
   });
 
   console.log(
-    'Seeded industries, permissions, system roles, addon catalog, platform admin, and email templates.',
+    'Seeded industries, permissions, system roles, addon catalog, platform admin, email templates, model registry, and AI credit packs.',
   );
   await prisma.$disconnect();
   await pool.end();

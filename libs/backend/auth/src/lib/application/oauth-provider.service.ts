@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { API_PREFIX } from '@saas/constants';
+import { platformEnvRuntime } from '@saas/config';
 import type { OAuthProviderName } from './oauth-state.util';
 
 export interface OAuthProfile {
@@ -59,16 +60,26 @@ export class OAuthProviderService {
     return this.exchangeFacebookCode(code);
   }
 
+  private requireConfig(key: string): string {
+    const value = platformEnvRuntime.get(key)?.trim();
+    if (!value) {
+      throw new ServiceUnavailableException(
+        `${key.replace(/_/g, ' ')} is not configured on the server.`,
+      );
+    }
+    return value;
+  }
+
   isProviderConfigured(provider: OAuthProviderName): boolean {
     if (provider === 'google') {
       return Boolean(
-        this.configService.get<string>('GOOGLE_CLIENT_ID') &&
-          this.configService.get<string>('GOOGLE_CLIENT_SECRET'),
+        platformEnvRuntime.get('GOOGLE_CLIENT_ID') &&
+          platformEnvRuntime.get('GOOGLE_CLIENT_SECRET'),
       );
     }
     return Boolean(
-      this.configService.get<string>('FACEBOOK_APP_ID') &&
-        this.configService.get<string>('FACEBOOK_APP_SECRET'),
+      platformEnvRuntime.get('FACEBOOK_APP_ID') &&
+        platformEnvRuntime.get('FACEBOOK_APP_SECRET'),
     );
   }
 
@@ -216,17 +227,9 @@ export class OAuthProviderService {
 
   private getRedirectUri(provider: OAuthProviderName): string {
     const apiUrl =
-      this.configService.get<string>('API_URL') ?? 'http://localhost:3002';
+      platformEnvRuntime.get('API_URL') ??
+      this.configService.get<string>('API_URL') ??
+      'http://localhost:3002';
     return `${apiUrl.replace(/\/$/, '')}/${API_PREFIX}/auth/oauth/${provider}/callback`;
-  }
-
-  private requireConfig(key: string): string {
-    const value = this.configService.get<string>(key)?.trim();
-    if (!value) {
-      throw new ServiceUnavailableException(
-        `${key.replace(/_/g, ' ')} is not configured on the server.`,
-      );
-    }
-    return value;
   }
 }

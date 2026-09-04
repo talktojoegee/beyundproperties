@@ -19,6 +19,7 @@ import { AddonWorkflowModule } from '@saas/addon-workflow';
 import { AddonAiAssistantModule } from '@saas/addon-ai-assistant';
 import { AddonContentCreatorModule } from '@saas/addon-content-creator';
 import { AuthModule, JwtAuthGuard } from '@saas/auth';
+import { AnalyticsModule } from '@saas/analytics';
 import { BillingModule } from '@saas/billing';
 import { AuditModule } from '@saas/audit';
 import { DatabaseModule } from '@saas/database';
@@ -36,6 +37,7 @@ import { validateEnv } from '@saas/config';
 import { ScheduleModule } from '@nestjs/schedule';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { SentryContextInterceptor } from './sentry-context.interceptor';
 
 function resolveEnvPath(relativeFromApiDist: string): string {
   if (require.main?.filename) {
@@ -62,6 +64,7 @@ function resolveEnvPath(relativeFromApiDist: string): string {
     ]),
     DatabaseModule,
     ScheduleModule.forRoot(),
+    AnalyticsModule,
     AuthModule,
     TenancyModule,
     PermissionsModule,
@@ -92,6 +95,7 @@ function resolveEnvPath(relativeFromApiDist: string): string {
   controllers: [AppController],
   providers: [
     AppService,
+    { provide: APP_INTERCEPTOR, useClass: SentryContextInterceptor },
     { provide: APP_INTERCEPTOR, useClass: RequestMetricsInterceptor },
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     { provide: APP_GUARD, useClass: TenantGuard },

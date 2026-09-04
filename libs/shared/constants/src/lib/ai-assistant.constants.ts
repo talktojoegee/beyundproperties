@@ -48,7 +48,7 @@ export type AiActionClassification =
 export const AI_DEFAULT_MODELS = {
   openai: 'gpt-4o-mini',
   anthropic: 'claude-3-5-haiku-latest',
-  google: 'gemini-3.6-flash',
+  google: 'gemini-2.5-flash',
 } as const;
 
 const RETIRED_GOOGLE_MODELS = new Set([
@@ -67,7 +67,9 @@ export function resolveAiModel(
     return AI_DEFAULT_MODELS[provider];
   }
 
-  const normalized = model.startsWith('models/') ? model.slice('models/'.length) : model;
+  const normalized = model.startsWith('models/')
+    ? model.slice('models/'.length)
+    : model;
 
   if (provider === 'google' && RETIRED_GOOGLE_MODELS.has(normalized)) {
     return AI_DEFAULT_MODELS.google;
@@ -85,7 +87,7 @@ export const AI_SUGGESTED_PROMPTS: Record<string, string[]> = {
   crm: [
     'Show overdue invoices above ₦1 million',
     'Which customers have unpaid invoices?',
-    'Summarize this month\'s sales activity',
+    "Summarize this month's sales activity",
   ],
   hr: [
     'Show upcoming contract expirations',
@@ -93,12 +95,12 @@ export const AI_SUGGESTED_PROMPTS: Record<string, string[]> = {
     'List employees by department',
   ],
   accounting: [
-    'Summarize this month\'s expenses',
+    "Summarize this month's expenses",
     'Show recent journal entries',
     'Generate a financial summary',
   ],
   payroll: [
-    'Summarize this month\'s payroll activity',
+    "Summarize this month's payroll activity",
     'Look up an employee salary if I have permission',
   ],
   leave: [

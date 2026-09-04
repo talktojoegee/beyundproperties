@@ -145,6 +145,13 @@ export class ContentCreatorAnalyticsService {
 
     const socialAnalyticsEnabled = Boolean(featureFlags['SOCIAL_ANALYTICS']);
 
+    const providerMetrics = await this.loadProviderMetrics(
+      tenantId,
+      from,
+      to,
+      socialAnalyticsEnabled,
+    );
+
     const platformMap = new Map<
       string,
       { published: number; failed: number; engagement: number }
@@ -217,14 +224,7 @@ export class ContentCreatorAnalyticsService {
         replyRate,
         connectedAccounts,
       },
-      providerMetrics: {
-        reach: 0,
-        impressions: 0,
-        followers: 0,
-        growth: 0,
-        synced: false,
-        enabled: socialAnalyticsEnabled,
-      },
+      providerMetrics,
       platforms,
       engagementByType: engagementByType.map((row) => ({
         type: row.type,
@@ -523,5 +523,83 @@ export class ContentCreatorAnalyticsService {
     }
 
     return insights;
+  }
+
+  private async loadProviderMetrics(
+    tenantId: string,
+    from: Date,
+    to: Date,
+    enabled: boolean,
+  ) {
+    if (!enabled) {
+      return {
+        reach: 0,
+        impressions: 0,
+        followers: 0,
+        growth: 0,
+        synced: false,
+        enabled: false,
+        lastSyncedAt: null as string | null,
+      };
+    }
+
+    const targets = await this.prisma.creatorPostTarget.findMany({
+      where: {
+        status: 'published',
+        publishedAt: { gte: from, lte: to },
+        post: { tenantId, deletedAt: null },
+      },
+      select: { metrics: true },
+    });
+
+    let reach = 0;
+    let impressions = 0;
+    let syncedCount = 0;
+    let lastSyncedAt: Date | null = null;
+
+    for (const target of targets) {
+      const metrics =
+        typeof target.metrics === 'object' &&
+        target.metrics &&
+        !Array.isArray(target.metrics)
+          ? (target.metrics as Record<string, unknown>)
+          : null;
+      if (!metrics?.syncedAt) continue;
+
+      reach += Number(metrics.reach ?? 0);
+      impressions += Number(metrics.impressions ?? 0);
+      syncedCount += 1;
+
+      const syncedAt = new Date(String(metrics.syncedAt));
+      if (!lastSyncedAt || syncedAt > lastSyncedAt) {
+        lastSyncedAt = syncedAt;
+      }
+    }
+
+    const accounts = await this.prisma.creatorSocialAccount.findMany({
+      where: { tenantId, status: 'connected', deletedAt: null },
+      select: { metadata: true },
+    });
+
+    let followers = 0;
+    for (const account of accounts) {
+      const metadata =
+        typeof account.metadata === 'object' &&
+        account.metadata &&
+        !Array.isArray(account.metadata)
+          ? (account.metadata as Record<string, unknown>)
+          : {};
+      followers += Number(metadata.followers ?? metadata.fanCount ?? 0);
+    }
+
+    return {
+      reach,
+      impressions,
+      followers,
+      growth: 0,
+      synced: syncedCount > 0,
+      enabled: true,
+      lastSyncedAt: lastSyncedAt?.toISOString() ?? null,
+    };
   }
 }

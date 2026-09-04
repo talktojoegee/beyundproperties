@@ -3,10 +3,9 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { API_PREFIX, HrEmployeeDocumentType } from '@saas/constants';
-import { PrismaService } from '@saas/database';
-import { randomUUID } from 'crypto';
-import { mkdir, unlink, writeFile } from 'fs/promises';
+import { HrEmployeeDocumentType } from '@saas/constants';
+import { ObjectStorageService, PrismaService } from '@saas/database';
+import { unlink } from 'fs/promises';
 import * as path from 'path';
 
 const PROFILE_MIME_TYPES = new Set([
@@ -47,7 +46,10 @@ export class HrEmployeeDocumentService {
     'hr-employees',
   );
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly objectStorage: ObjectStorageService,
+  ) {}
 
   async listForEmployee(tenantId: string, employeeId: string) {
     await this.requireEmployee(tenantId, employeeId);
@@ -79,14 +81,19 @@ export class HrEmployeeDocumentService {
       },
     });
 
-    const extension =
-      path.extname(file.originalname) || this.defaultExtension(type);
-    const fileName = `${type}-${randomUUID()}${extension}`;
-    const relativePath = path.join(tenantId, employeeId, fileName);
-    const absolutePath = path.join(this.uploadRoot, relativePath);
-
-    await mkdir(path.dirname(absolutePath), { recursive: true });
-    await writeFile(absolutePath, file.buffer);
+    const stored = await this.objectStorage.putTenantObject(
+      tenantId,
+      'hr-employees',
+      {
+        buffer: file.buffer,
+        contentType: mimeType,
+        originalName: file.originalname,
+      },
+      {
+        extraSegments: [employeeId],
+        fallbackExt: this.defaultExtension(type),
+      },
+    );
 
     if (existing) {
       await this.removeFileIfExists(existing.filePath);
@@ -94,7 +101,7 @@ export class HrEmployeeDocumentService {
         where: { id: existing.id },
         data: {
           fileName: file.originalname,
-          filePath: relativePath,
+          filePath: stored.filePath,
           mimeType,
           fileSize: file.size,
         },
@@ -108,7 +115,7 @@ export class HrEmployeeDocumentService {
         employeeId,
         type,
         fileName: file.originalname,
-        filePath: relativePath,
+        filePath: stored.filePath,
         mimeType,
         fileSize: file.size,
       },
@@ -197,6 +204,11 @@ export class HrEmployeeDocumentService {
   }
 
   private async removeFileIfExists(relativePath: string) {
+    if (this.objectStorage.isS3FilePath(relativePath)) {
+      await this.objectStorage.deleteObject(relativePath);
+      return;
+    }
+
     try {
       await unlink(path.join(this.uploadRoot, relativePath));
     } catch {
@@ -217,7 +229,7 @@ export class HrEmployeeDocumentService {
       id: row.id,
       type: row.type,
       fileName: row.fileName,
-      url: `/${API_PREFIX}/uploads/hr-employees/${row.filePath.replace(/\\/g, '/')}`,
+      url: this.objectStorage.resolveFileUrl(row.filePath, 'hr-employees'),
       mimeType: row.mimeType,
       fileSize: row.fileSize,
       createdAt: row.createdAt.toISOString(),

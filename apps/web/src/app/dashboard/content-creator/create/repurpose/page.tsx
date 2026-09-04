@@ -32,6 +32,10 @@ import { ContentCreatorAddonGate } from '../../../../../components/content-creat
 import { CreatorAiOptionPicker } from '../../../../../components/content-creator/creator-ai-option-picker';
 import { creatorPostToSourceText } from '../../../../../components/content-creator/creator-post-source.util';
 import {
+  assetKindFromMime,
+  getPostPrimaryAsset,
+} from '../../../../../components/content-creator/creator-asset-utils';
+import {
   creatorSourceApiFields,
   isValidCreatorSourceUrl,
   type CreatorReferenceSourceType,
@@ -151,6 +155,13 @@ function RepurposeContentPageInner() {
   const { data: selectedPost } = useCreatorPost(
     tab === 'post' && selectedPostId ? selectedPostId : undefined,
   );
+
+  const selectedPostAsset = selectedPost
+    ? getPostPrimaryAsset(selectedPost)
+    : null;
+  const selectedAssetKind = selectedPostAsset
+    ? assetKindFromMime(selectedPostAsset.mimeType)
+    : null;
 
   const libraryPosts = useMemo(() => {
     const published = postsData?.data ?? [];
@@ -409,6 +420,35 @@ function RepurposeContentPageInner() {
                     Select published or draft content from your library to
                     repurpose into new platform variants.
                   </p>
+                  {selectedPostAsset ? (
+                    <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/50">
+                      {selectedAssetKind === 'video' ? (
+                        <video
+                          src={selectedPostAsset.url}
+                          controls
+                          className="max-h-48 w-full bg-black object-contain"
+                        />
+                      ) : selectedAssetKind === 'audio' ? (
+                        <div className="p-4">
+                          <audio
+                            src={selectedPostAsset.url}
+                            controls
+                            className="w-full"
+                          />
+                        </div>
+                      ) : (
+                        <img
+                          src={selectedPostAsset.url}
+                          alt="Source media"
+                          className="max-h-48 w-full object-contain"
+                        />
+                      )}
+                      <p className="border-t border-slate-200 px-3 py-2 text-xs text-slate-500 dark:border-slate-800">
+                        Source media will be carried into the composer when you
+                        save as draft.
+                      </p>
+                    </div>
+                  ) : null}
                   {postsLoading ? (
                     <div className="flex justify-center py-8">
                       <Loader2 className="h-6 w-6 animate-spin text-brand-500" />

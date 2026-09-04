@@ -58,6 +58,7 @@ export type CreatorPostTargetCountAggregateOutputType = {
   status: number;
   externalPostId: number;
   errorMessage: number;
+  metrics: number;
   publishedAt: number;
   createdAt: number;
   updatedAt: number;
@@ -98,6 +99,7 @@ export type CreatorPostTargetCountAggregateInputType = {
   status?: true;
   externalPostId?: true;
   errorMessage?: true;
+  metrics?: true;
   publishedAt?: true;
   createdAt?: true;
   updatedAt?: true;
@@ -197,6 +199,7 @@ export type CreatorPostTargetGroupByOutputType = {
   status: $Enums.CreatorPostStatus;
   externalPostId: string | null;
   errorMessage: string | null;
+  metrics: runtime.JsonValue;
   publishedAt: Date | null;
   createdAt: Date;
   updatedAt: Date;
@@ -245,6 +248,7 @@ export type CreatorPostTargetWhereInput = {
     | Prisma.StringNullableFilter<'CreatorPostTarget'>
     | string
     | null;
+  metrics?: Prisma.JsonFilter<'CreatorPostTarget'>;
   publishedAt?:
     | Prisma.DateTimeNullableFilter<'CreatorPostTarget'>
     | Date
@@ -271,6 +275,7 @@ export type CreatorPostTargetOrderByWithRelationInput = {
   status?: Prisma.SortOrder;
   externalPostId?: Prisma.SortOrderInput | Prisma.SortOrder;
   errorMessage?: Prisma.SortOrderInput | Prisma.SortOrder;
+  metrics?: Prisma.SortOrder;
   publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
@@ -306,6 +311,7 @@ export type CreatorPostTargetWhereUniqueInput = Prisma.AtLeast<
       | Prisma.StringNullableFilter<'CreatorPostTarget'>
       | string
       | null;
+    metrics?: Prisma.JsonFilter<'CreatorPostTarget'>;
     publishedAt?:
       | Prisma.DateTimeNullableFilter<'CreatorPostTarget'>
       | Date
@@ -334,6 +340,7 @@ export type CreatorPostTargetOrderByWithAggregationInput = {
   status?: Prisma.SortOrder;
   externalPostId?: Prisma.SortOrderInput | Prisma.SortOrder;
   errorMessage?: Prisma.SortOrderInput | Prisma.SortOrder;
+  metrics?: Prisma.SortOrder;
   publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
@@ -367,6 +374,7 @@ export type CreatorPostTargetScalarWhereWithAggregatesInput = {
     | Prisma.StringNullableWithAggregatesFilter<'CreatorPostTarget'>
     | string
     | null;
+  metrics?: Prisma.JsonWithAggregatesFilter<'CreatorPostTarget'>;
   publishedAt?:
     | Prisma.DateTimeNullableWithAggregatesFilter<'CreatorPostTarget'>
     | Date
@@ -388,6 +396,7 @@ export type CreatorPostTargetCreateInput = {
   status?: $Enums.CreatorPostStatus;
   externalPostId?: string | null;
   errorMessage?: string | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?: Date | string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -404,6 +413,7 @@ export type CreatorPostTargetUncheckedCreateInput = {
   status?: $Enums.CreatorPostStatus;
   externalPostId?: string | null;
   errorMessage?: string | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?: Date | string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -426,6 +436,7 @@ export type CreatorPostTargetUpdateInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -456,6 +467,7 @@ export type CreatorPostTargetUncheckedUpdateInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -474,6 +486,7 @@ export type CreatorPostTargetCreateManyInput = {
   status?: $Enums.CreatorPostStatus;
   externalPostId?: string | null;
   errorMessage?: string | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?: Date | string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -495,6 +508,7 @@ export type CreatorPostTargetUpdateManyMutationInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -522,6 +536,7 @@ export type CreatorPostTargetUncheckedUpdateManyInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -554,6 +569,7 @@ export type CreatorPostTargetCountOrderByAggregateInput = {
   status?: Prisma.SortOrder;
   externalPostId?: Prisma.SortOrder;
   errorMessage?: Prisma.SortOrder;
+  metrics?: Prisma.SortOrder;
   publishedAt?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
@@ -844,6 +860,7 @@ export type CreatorPostTargetCreateWithoutAccountInput = {
   status?: $Enums.CreatorPostStatus;
   externalPostId?: string | null;
   errorMessage?: string | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?: Date | string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -858,6 +875,7 @@ export type CreatorPostTargetUncheckedCreateWithoutAccountInput = {
   status?: $Enums.CreatorPostStatus;
   externalPostId?: string | null;
   errorMessage?: string | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?: Date | string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -932,6 +950,7 @@ export type CreatorPostTargetScalarWhereInput = {
     | Prisma.StringNullableFilter<'CreatorPostTarget'>
     | string
     | null;
+  metrics?: Prisma.JsonFilter<'CreatorPostTarget'>;
   publishedAt?:
     | Prisma.DateTimeNullableFilter<'CreatorPostTarget'>
     | Date
@@ -947,6 +966,7 @@ export type CreatorPostTargetCreateWithoutPostInput = {
   status?: $Enums.CreatorPostStatus;
   externalPostId?: string | null;
   errorMessage?: string | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?: Date | string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -961,6 +981,7 @@ export type CreatorPostTargetUncheckedCreateWithoutPostInput = {
   status?: $Enums.CreatorPostStatus;
   externalPostId?: string | null;
   errorMessage?: string | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?: Date | string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -1016,6 +1037,7 @@ export type CreatorPostTargetCreateWithoutPublishJobsInput = {
   status?: $Enums.CreatorPostStatus;
   externalPostId?: string | null;
   errorMessage?: string | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?: Date | string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -1031,6 +1053,7 @@ export type CreatorPostTargetUncheckedCreateWithoutPublishJobsInput = {
   status?: $Enums.CreatorPostStatus;
   externalPostId?: string | null;
   errorMessage?: string | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?: Date | string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -1080,6 +1103,7 @@ export type CreatorPostTargetUpdateWithoutPublishJobsInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1109,6 +1133,7 @@ export type CreatorPostTargetUncheckedUpdateWithoutPublishJobsInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1125,6 +1150,7 @@ export type CreatorPostTargetCreateManyAccountInput = {
   status?: $Enums.CreatorPostStatus;
   externalPostId?: string | null;
   errorMessage?: string | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?: Date | string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -1146,6 +1172,7 @@ export type CreatorPostTargetUpdateWithoutAccountInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1174,6 +1201,7 @@ export type CreatorPostTargetUncheckedUpdateWithoutAccountInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1201,6 +1229,7 @@ export type CreatorPostTargetUncheckedUpdateManyWithoutAccountInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1217,6 +1246,7 @@ export type CreatorPostTargetCreateManyPostInput = {
   status?: $Enums.CreatorPostStatus;
   externalPostId?: string | null;
   errorMessage?: string | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?: Date | string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -1238,6 +1268,7 @@ export type CreatorPostTargetUpdateWithoutPostInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1266,6 +1297,7 @@ export type CreatorPostTargetUncheckedUpdateWithoutPostInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1293,6 +1325,7 @@ export type CreatorPostTargetUncheckedUpdateManyWithoutPostInput = {
     | Prisma.NullableStringFieldUpdateOperationsInput
     | string
     | null;
+  metrics?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
   publishedAt?:
     | Prisma.NullableDateTimeFieldUpdateOperationsInput
     | Date
@@ -1352,6 +1385,7 @@ export type CreatorPostTargetSelect<
     status?: boolean;
     externalPostId?: boolean;
     errorMessage?: boolean;
+    metrics?: boolean;
     publishedAt?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
@@ -1377,6 +1411,7 @@ export type CreatorPostTargetSelectCreateManyAndReturn<
     status?: boolean;
     externalPostId?: boolean;
     errorMessage?: boolean;
+    metrics?: boolean;
     publishedAt?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
@@ -1398,6 +1433,7 @@ export type CreatorPostTargetSelectUpdateManyAndReturn<
     status?: boolean;
     externalPostId?: boolean;
     errorMessage?: boolean;
+    metrics?: boolean;
     publishedAt?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
@@ -1415,6 +1451,7 @@ export type CreatorPostTargetSelectScalar = {
   status?: boolean;
   externalPostId?: boolean;
   errorMessage?: boolean;
+  metrics?: boolean;
   publishedAt?: boolean;
   createdAt?: boolean;
   updatedAt?: boolean;
@@ -1431,6 +1468,7 @@ export type CreatorPostTargetOmit<
   | 'status'
   | 'externalPostId'
   | 'errorMessage'
+  | 'metrics'
   | 'publishedAt'
   | 'createdAt'
   | 'updatedAt',
@@ -1481,6 +1519,7 @@ export type $CreatorPostTargetPayload<
       status: $Enums.CreatorPostStatus;
       externalPostId: string | null;
       errorMessage: string | null;
+      metrics: runtime.JsonValue;
       publishedAt: Date | null;
       createdAt: Date;
       updatedAt: Date;
@@ -2147,6 +2186,7 @@ export interface CreatorPostTargetFieldRefs {
   readonly status: Prisma.FieldRef<'CreatorPostTarget', 'CreatorPostStatus'>;
   readonly externalPostId: Prisma.FieldRef<'CreatorPostTarget', 'String'>;
   readonly errorMessage: Prisma.FieldRef<'CreatorPostTarget', 'String'>;
+  readonly metrics: Prisma.FieldRef<'CreatorPostTarget', 'Json'>;
   readonly publishedAt: Prisma.FieldRef<'CreatorPostTarget', 'DateTime'>;
   readonly createdAt: Prisma.FieldRef<'CreatorPostTarget', 'DateTime'>;
   readonly updatedAt: Prisma.FieldRef<'CreatorPostTarget', 'DateTime'>;

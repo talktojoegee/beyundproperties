@@ -57,6 +57,8 @@ export const PERMISSIONS = {
   PLATFORM_REPORTS_READ: 'platform:reports:read',
   PLATFORM_EMAILS_READ: 'platform:emails:read',
   PLATFORM_EMAILS_WRITE: 'platform:emails:write',
+  PLATFORM_SUPPORT_READ: 'platform:support:read',
+  PLATFORM_SUPPORT_WRITE: 'platform:support:write',
 } as const;
 
 export type PermissionSlug = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];

@@ -90,6 +90,11 @@ export type PlatformAdminActivityLog = Prisma.PlatformAdminActivityLogModel;
  */
 export type PlatformConfig = Prisma.PlatformConfigModel;
 /**
+ * Model PlatformEnvVariable
+ *
+ */
+export type PlatformEnvVariable = Prisma.PlatformEnvVariableModel;
+/**
  * Model TenantMembership
  *
  */
@@ -927,3 +932,18 @@ export type CreatorCampaign = Prisma.CreatorCampaignModel;
  *
  */
 export type CreatorAutomation = Prisma.CreatorAutomationModel;
+/**
+ * Model CreatorGenerationJob
+ *
+ */
+export type CreatorGenerationJob = Prisma.CreatorGenerationJobModel;
+/**
+ * Model SupportTicket
+ *
+ */
+export type SupportTicket = Prisma.SupportTicketModel;
+/**
+ * Model SupportTicketMessage
+ *
+ */
+export type SupportTicketMessage = Prisma.SupportTicketMessageModel;

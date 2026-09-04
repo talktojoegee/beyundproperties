@@ -176,9 +176,23 @@ export const createCreatorSocialGroupSchema = z.object({
   accountIds: z.array(z.string().uuid()).optional(),
 });
 
+export const updateCreatorSocialGroupSchema = z.object({
+  name: z.string().min(1).max(120).optional(),
+  description: z.string().max(500).nullable().optional(),
+  color: z.string().max(32).nullable().optional(),
+});
+
+export const setCreatorSocialGroupMembersSchema = z.object({
+  accountIds: z.array(z.string().uuid()),
+});
+
 export const creatorOAuthCallbackSchema = z.object({
   code: z.string().min(1),
   state: z.string().min(1),
+});
+
+export const creatorOAuthStartSchema = z.object({
+  accountId: z.string().uuid().optional(),
 });
 
 export const scheduleCreatorPostSchema = z.object({
@@ -376,7 +390,7 @@ export const creatorMediaTemplateTypeSchema = z.enum([
 
 export const listCreatorMediaAssetsSchema = paginationSchema.extend({
   search: z.string().max(255).optional(),
-  mimeCategory: z.enum(['image', 'video', 'visual']).default('visual'),
+  mimeCategory: z.enum(['image', 'video', 'visual', 'audio']).default('visual'),
 });
 
 export const createCreatorMediaTemplateSchema = z.object({

@@ -14,11 +14,13 @@ export function ContentCreatorAddonGate({
   description,
   children,
   action,
+  hideHeader = false,
 }: {
   title: string;
   description: string;
   children: ReactNode;
   action?: ReactNode;
+  hideHeader?: boolean;
 }) {
   const media = useAddonAccess(ADDON_SLUGS.MEDIA);
   const contentCreator = useAddonAccess(ADDON_SLUGS.CONTENT_CREATOR);
@@ -83,7 +85,9 @@ export function ContentCreatorAddonGate({
 
   return (
     <>
-      <PageHeader title={title} description={description} action={action} />
+      {!hideHeader ? (
+        <PageHeader title={title} description={description} action={action} />
+      ) : null}
       {children}
     </>
   );

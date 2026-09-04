@@ -3,10 +3,22 @@
 import {
   useContentCreatorOverview,
   useContentCreatorSocialProviders,
+  useCreatorAnalyticsOverview,
 } from '@saas/hooks';
-import { Button, Card, CardBody, ColorStatCard } from '@saas/ui';
+import {
+  Button,
+  Card,
+  CardBody,
+  ColorStatCard,
+  EmptyRow,
+  Table,
+  Td,
+  Th,
+  formatDisplayDateTime,
+} from '@saas/ui';
 import {
   AlertTriangle,
+  BarChart3,
   CalendarClock,
   ClipboardCheck,
   FileText,
@@ -14,11 +26,19 @@ import {
   MessageCircle,
   Send,
   Sparkles,
+  TrendingUp,
   Users,
 } from 'lucide-react';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ContentCreatorAddonGate } from '../../../components/content-creator/content-creator-addon-gate';
+import {
+  DailyTrendChart,
+  HorizontalBarList,
+  PipelineChart,
+  SuccessRateRing,
+  TrendBadge,
+} from '../../../components/content-creator/content-creator-dashboard-charts';
 
 const ranges = [
   { value: 'today', label: 'Today' },
@@ -29,11 +49,36 @@ const ranges = [
 
 export default function ContentCreatorDashboardPage() {
   const [range, setRange] = useState<(typeof ranges)[number]['value']>('30d');
-  const { data: overview, isLoading } = useContentCreatorOverview(range);
+  const { data: overview, isLoading: overviewLoading } =
+    useContentCreatorOverview(range);
+  const { data: analytics, isLoading: analyticsLoading } =
+    useCreatorAnalyticsOverview(range);
   const { data: providers } = useContentCreatorSocialProviders();
 
+  const isLoading = overviewLoading || analyticsLoading;
   const configuredProviders =
     providers?.filter((provider) => provider.configured).length ?? 0;
+
+  const platformBars = useMemo(
+    () =>
+      (analytics?.platforms ?? []).map((row) => ({
+        label: row.label,
+        value: row.engagement,
+        hint: row.published > 0 ? `${row.published} published` : undefined,
+      })),
+    [analytics?.platforms],
+  );
+
+  const engagementTypeBars = useMemo(
+    () =>
+      (analytics?.engagementByType ?? []).map((item) => ({
+        label: item.type,
+        value: item.count,
+      })),
+    [analytics?.engagementByType],
+  );
+
+  const topPosts = analytics?.topPosts.slice(0, 5) ?? [];
 
   return (
     <ContentCreatorAddonGate
@@ -48,7 +93,7 @@ export default function ContentCreatorDashboardPage() {
         </Button>
       }
     >
-      <div className="mb-4 flex flex-wrap gap-2">
+      <div className="mb-4 flex flex-wrap items-center gap-2">
         {ranges.map((item) => (
           <Button
             key={item.value}
@@ -59,6 +104,9 @@ export default function ContentCreatorDashboardPage() {
             {item.label}
           </Button>
         ))}
+        {!isLoading && analytics?.summary ? (
+          <TrendBadge value={analytics.summary.engagementGrowth} />
+        ) : null}
       </div>
 
       <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
@@ -90,7 +138,13 @@ export default function ContentCreatorDashboardPage() {
         <ColorStatCard
           label="Published"
           value={
-            isLoading ? '—' : String(overview?.metrics.postsPublished ?? 0)
+            isLoading
+              ? '—'
+              : String(
+                  analytics?.summary.postsPublished ??
+                    overview?.metrics.postsPublished ??
+                    0,
+                )
           }
           hint="In selected period"
           color="emerald"
@@ -98,8 +152,20 @@ export default function ContentCreatorDashboardPage() {
         />
         <ColorStatCard
           label="Engagement"
-          value={isLoading ? '—' : String(overview?.metrics.engagement ?? 0)}
-          hint="In selected period"
+          value={
+            isLoading
+              ? '—'
+              : String(
+                  analytics?.summary.totalEngagement ??
+                    overview?.metrics.engagement ??
+                    0,
+                )
+          }
+          hint={
+            analytics?.summary
+              ? `${analytics.summary.replyRate ?? 0}% reply rate`
+              : 'In selected period'
+          }
           color="amber"
           icon={<MessageCircle className="h-5 w-5" />}
         />
@@ -132,21 +198,185 @@ export default function ContentCreatorDashboardPage() {
 
       {(overview?.metrics.failedPosts ?? 0) > 0 && (
         <Card className="mb-6 border-amber-200 bg-amber-50/60 dark:border-amber-900/40 dark:bg-amber-950/20">
-          <CardBody className="flex items-start gap-3 py-4">
-            <AlertTriangle className="mt-0.5 h-5 w-5 text-amber-600" />
-            <div>
-              <p className="font-medium text-amber-900 dark:text-amber-100">
-                {overview?.metrics.failedPosts} failed publication
-                {(overview?.metrics.failedPosts ?? 0) === 1 ? '' : 's'}
-              </p>
-              <p className="mt-1 text-sm text-amber-800/80 dark:text-amber-200/80">
-                Review failed posts in your calendar and retry when the content
-                is fixed.
-              </p>
+          <CardBody className="flex items-start justify-between gap-3 py-4">
+            <div className="flex items-start gap-3">
+              <AlertTriangle className="mt-0.5 h-5 w-5 text-amber-600" />
+              <div>
+                <p className="font-medium text-amber-900 dark:text-amber-100">
+                  {overview?.metrics.failedPosts} failed publication
+                  {(overview?.metrics.failedPosts ?? 0) === 1 ? '' : 's'}
+                </p>
+                <p className="mt-1 text-sm text-amber-800/80 dark:text-amber-200/80">
+                  Review failed posts in your calendar and retry when the
+                  content is fixed.
+                </p>
+              </div>
             </div>
+            <Button asChild size="sm" variant="outline">
+              <Link href="/dashboard/content-creator/calendar">
+                View calendar
+              </Link>
+            </Button>
           </CardBody>
         </Card>
       )}
+
+      <div className="mb-6 grid gap-6 xl:grid-cols-3">
+        <Card className="xl:col-span-2">
+          <CardBody>
+            <div className="mb-4 flex items-center justify-between">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                Engagement trend
+              </h3>
+              <Link
+                href="/dashboard/content-creator/analytics"
+                className="text-xs font-medium text-brand-600 hover:text-brand-700"
+              >
+                Full analytics
+              </Link>
+            </div>
+            {isLoading ? (
+              <p className="text-sm text-slate-500">Loading…</p>
+            ) : (
+              <DailyTrendChart data={analytics?.dailyTrend ?? []} />
+            )}
+          </CardBody>
+        </Card>
+
+        <Card>
+          <CardBody>
+            <div className="mb-4 flex items-center gap-2">
+              <BarChart3 className="h-4 w-4 text-brand-500" />
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                Publish success
+              </h3>
+            </div>
+            {isLoading ? (
+              <p className="text-sm text-slate-500">Loading…</p>
+            ) : (
+              <SuccessRateRing
+                rate={analytics?.summary.publishSuccessRate ?? null}
+                published={analytics?.summary.postsPublished ?? 0}
+                failed={analytics?.summary.postsFailed ?? 0}
+              />
+            )}
+          </CardBody>
+        </Card>
+
+        <Card className="xl:col-span-2">
+          <CardBody>
+            <h3 className="mb-4 text-sm font-semibold text-slate-900 dark:text-white">
+              Content pipeline
+            </h3>
+            {isLoading ? (
+              <p className="text-sm text-slate-500">Loading…</p>
+            ) : (
+              <PipelineChart
+                drafts={overview?.metrics.drafts ?? 0}
+                scheduled={overview?.metrics.scheduledPosts ?? 0}
+                published={
+                  analytics?.summary.postsPublished ??
+                  overview?.metrics.postsPublished ??
+                  0
+                }
+                failed={
+                  analytics?.summary.postsFailed ??
+                  overview?.metrics.failedPosts ??
+                  0
+                }
+              />
+            )}
+          </CardBody>
+        </Card>
+
+        <Card>
+          <CardBody>
+            <h3 className="mb-4 text-sm font-semibold text-slate-900 dark:text-white">
+              Engagement by type
+            </h3>
+            {isLoading ? (
+              <p className="text-sm text-slate-500">Loading…</p>
+            ) : (
+              <HorizontalBarList
+                items={engagementTypeBars}
+                emptyMessage="Sync engagement from the inbox to populate type breakdowns."
+              />
+            )}
+          </CardBody>
+        </Card>
+
+        <Card>
+          <CardBody>
+            <h3 className="mb-4 text-sm font-semibold text-slate-900 dark:text-white">
+              Platform engagement
+            </h3>
+            {isLoading ? (
+              <p className="text-sm text-slate-500">Loading…</p>
+            ) : (
+              <HorizontalBarList
+                items={platformBars}
+                emptyMessage="No platform activity in this period."
+              />
+            )}
+          </CardBody>
+        </Card>
+
+        <Card className="xl:col-span-2">
+          <CardBody>
+            <div className="mb-4 flex items-center justify-between">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                Top performing content
+              </h3>
+              <Link
+                href="/dashboard/content-creator/library"
+                className="text-xs font-medium text-brand-600 hover:text-brand-700"
+              >
+                View library
+              </Link>
+            </div>
+            <Table>
+              <thead>
+                <tr>
+                  <Th>Post</Th>
+                  <Th>Platforms</Th>
+                  <Th>Engagement</Th>
+                  <Th>Published</Th>
+                </tr>
+              </thead>
+              <tbody>
+                {isLoading ? (
+                  <EmptyRow colSpan={4} message="Loading top posts…" />
+                ) : topPosts.length === 0 ? (
+                  <EmptyRow
+                    colSpan={4}
+                    message="Publish content and sync engagement to see top performers."
+                  />
+                ) : (
+                  topPosts.map((post) => (
+                    <tr key={post.id}>
+                      <Td>
+                        <Link
+                          href={`/dashboard/content-creator/create?id=${post.id}`}
+                          className="font-medium text-brand-600 hover:underline"
+                        >
+                          {post.title ?? 'Untitled'}
+                        </Link>
+                      </Td>
+                      <Td>{post.platformLabels.join(', ') || '—'}</Td>
+                      <Td>{post.engagementInPeriod ?? post.engagementCount}</Td>
+                      <Td>
+                        {post.publishedAt
+                          ? formatDisplayDateTime(post.publishedAt)
+                          : '—'}
+                      </Td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </Table>
+          </CardBody>
+        </Card>
+      </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
@@ -155,14 +385,15 @@ export default function ContentCreatorDashboardPage() {
               Actionable insights
             </h3>
             <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
-              {(overview?.contentRecommendations ?? ['Loading insights…']).map(
-                (insight) => (
-                  <li key={insight} className="flex gap-2">
-                    <span className="text-brand-500">•</span>
-                    <span>{insight}</span>
-                  </li>
-                ),
-              )}
+              {(
+                analytics?.insights ??
+                overview?.contentRecommendations ?? ['Loading insights…']
+              ).map((insight) => (
+                <li key={insight} className="flex gap-2">
+                  <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
+                  <span>{insight}</span>
+                </li>
+              ))}
             </ul>
           </CardBody>
         </Card>
@@ -196,7 +427,7 @@ export default function ContentCreatorDashboardPage() {
                 View calendar
               </Link>
             </div>
-            {isLoading ? (
+            {overviewLoading ? (
               <p className="text-sm text-slate-500">Loading…</p>
             ) : (overview?.upcomingPosts?.length ?? 0) === 0 ? (
               <p className="text-sm text-slate-500">
@@ -252,7 +483,7 @@ export default function ContentCreatorDashboardPage() {
                 </Link>
               </Button>
               <Button asChild variant="outline" className="justify-start">
-                <Link href="/dashboard/content-creator/brand-kit">
+                <Link href="/dashboard/content-creator/settings?tab=brand-kit">
                   Configure brand kit
                 </Link>
               </Button>
@@ -262,7 +493,7 @@ export default function ContentCreatorDashboardPage() {
                 </Link>
               </Button>
               <Button asChild variant="outline" className="justify-start">
-                <Link href="/dashboard/content-creator/settings">
+                <Link href="/dashboard/content-creator/settings?tab=workspace">
                   Workspace settings
                 </Link>
               </Button>

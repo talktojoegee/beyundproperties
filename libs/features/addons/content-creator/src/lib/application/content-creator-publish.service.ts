@@ -12,6 +12,7 @@ import { ContentCreatorAuditService } from './content-creator-audit.service';
 import { ContentCreatorApprovalService } from './content-creator-approval.service';
 import { ContentCreatorQueueService } from './content-creator-queue.service';
 import { ContentCreatorScheduleSlotService } from './content-creator-schedule-slot.service';
+import { ContentCreatorSettingsService } from './content-creator-settings.service';
 
 @Injectable()
 export class ContentCreatorPublishService {
@@ -21,6 +22,7 @@ export class ContentCreatorPublishService {
     private readonly scheduleSlots: ContentCreatorScheduleSlotService,
     private readonly audit: ContentCreatorAuditService,
     private readonly approvals: ContentCreatorApprovalService,
+    private readonly settings: ContentCreatorSettingsService,
   ) {}
 
   async schedule(
@@ -29,6 +31,7 @@ export class ContentCreatorPublishService {
     membershipId: string | undefined,
     input: ScheduleCreatorPostInput,
   ) {
+    await this.settings.assertSocialPublishingEnabled(tenantId);
     const post = await this.findPostOrThrow(tenantId, postId);
     this.assertPublishable(post);
     await this.approvals.assertPublishAllowed(tenantId, post.status);
@@ -64,6 +67,8 @@ export class ContentCreatorPublishService {
       );
     }
 
+    this.assertTargetsHealthy(targets);
+
     await this.createJobsForTargets(post, targets, scheduledAt, 'scheduled');
 
     await this.prisma.creatorPost.update({
@@ -95,6 +100,7 @@ export class ContentCreatorPublishService {
     membershipId: string | undefined,
     input: PublishCreatorPostInput = { processImmediately: true },
   ) {
+    await this.settings.assertSocialPublishingEnabled(tenantId);
     const post = await this.findPostOrThrow(tenantId, postId);
     this.assertPublishable(post);
     await this.approvals.assertPublishAllowed(tenantId, post.status);
@@ -111,6 +117,8 @@ export class ContentCreatorPublishService {
         'Select at least one connected account to publish.',
       );
     }
+
+    this.assertTargetsHealthy(targets);
 
     const scheduledAt = new Date();
     await this.createJobsForTargets(post, targets, scheduledAt, 'publishing');
@@ -147,11 +155,14 @@ export class ContentCreatorPublishService {
     postId: string,
     membershipId: string | undefined,
   ) {
+    await this.settings.assertSocialPublishingEnabled(tenantId);
     const post = await this.findPostOrThrow(tenantId, postId);
     const failedTargets = post.targets.filter((t) => t.status === 'failed');
     if (failedTargets.length === 0) {
       throw new BadRequestException('No failed targets to retry.');
     }
+
+    this.assertTargetsHealthy(failedTargets);
 
     const scheduledAt = new Date();
     await this.createJobsForTargets(
@@ -337,11 +348,88 @@ export class ContentCreatorPublishService {
       );
     }
     const hasContent = post.variants.some(
-      (variant) => (variant.caption?.trim().length ?? 0) > 0,
+      (variant) =>
+        (variant.caption?.trim().length ?? 0) > 0 ||
+        (variant.hook?.trim().length ?? 0) > 0,
     );
     if (!hasContent) {
-      throw new BadRequestException('Add caption content before publishing.');
+      throw new BadRequestException(
+        'Add caption or hook content before publishing.',
+      );
     }
+
+    const metadata =
+      post.metadata &&
+      typeof post.metadata === 'object' &&
+      !Array.isArray(post.metadata)
+        ? (post.metadata as Record<string, unknown>)
+        : null;
+    const generationPrompt =
+      typeof metadata?.['generationPrompt'] === 'string'
+        ? metadata['generationPrompt'].trim()
+        : typeof post.title === 'string'
+          ? post.title.trim()
+          : '';
+    const isStudio = metadata?.['source'] === 'studio';
+    if (isStudio && generationPrompt) {
+      const captionIsPrompt = post.variants.some((variant) => {
+        const caption = variant.caption?.trim() ?? '';
+        if (!caption) return false;
+        if (caption === generationPrompt) return true;
+        // Legacy rows: title was truncated prompt, caption was the full prompt.
+        return (
+          generationPrompt.length >= 20 &&
+          caption.startsWith(generationPrompt) &&
+          caption.length > generationPrompt.length
+        );
+      });
+      if (captionIsPrompt) {
+        throw new BadRequestException(
+          'Write a social caption before publishing. The studio generation prompt cannot be posted as caption.',
+        );
+      }
+    }
+  }
+
+  private assertTargetsHealthy(
+    targets: Array<{
+      account?: {
+        displayName?: string | null;
+        username?: string | null;
+        status: string;
+        healthMessage?: string | null;
+      } | null;
+    }>,
+  ) {
+    const blocked = targets.filter((target) => {
+      const status = target.account?.status;
+      return (
+        status === 'error' || status === 'expired' || status === 'disconnected'
+      );
+    });
+
+    if (blocked.length === 0) {
+      return;
+    }
+
+    const details = blocked
+      .map((target) => {
+        const name =
+          target.account?.displayName ?? target.account?.username ?? 'account';
+        const reason =
+          target.account?.healthMessage ??
+          (target.account?.status === 'expired'
+            ? 'Connection expired — reconnect to continue.'
+            : target.account?.status === 'disconnected'
+              ? 'Account is disconnected — reconnect to continue.'
+              : 'Account is restricted — resolve the platform issue, then reconnect.');
+        return `${name}: ${reason}`;
+      })
+      .join(' ');
+
+    throw new BadRequestException(
+      `Cannot publish to restricted or disconnected accounts. ${details}`,
+    );
   }
 
   private async findPostOrThrow(tenantId: string, postId: string) {
@@ -358,6 +446,7 @@ export class ContentCreatorPublishService {
                 displayName: true,
                 username: true,
                 status: true,
+                healthMessage: true,
               },
             },
           },

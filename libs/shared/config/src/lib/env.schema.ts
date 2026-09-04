@@ -85,6 +85,37 @@ export const envSchema = z.object({
     }
     return val === true || val === 'true' || val === '1';
   }, z.boolean().default(true)),
+  POYO_API_KEY: optionalNonEmptyString,
+  POYO_API_BASE_URL: z.string().url().default('https://api.poyo.ai'),
+  POYO_ENHANCE_PROMPT_MODEL: z.string().default('gemini-3-flash-preview'),
+  POYO_WEBHOOK_SECRET: optionalNonEmptyString,
+  AWS_REGION: optionalNonEmptyString,
+  AWS_ACCESS_KEY_ID: optionalNonEmptyString,
+  AWS_SECRET_ACCESS_KEY: optionalNonEmptyString,
+  AWS_S3_BUCKET: optionalNonEmptyString,
+  AWS_S3_PRIVATE_BUCKET: z.preprocess((val) => {
+    if (val === undefined || val === null || val === '') {
+      return true;
+    }
+    return val === true || val === 'true' || val === '1';
+  }, z.boolean().default(true)),
+  AWS_S3_PRESIGN_EXPIRES_SECONDS: z.coerce.number().default(3600),
+  AWS_S3_PUBLIC_BASE_URL: optionalNonEmptyString,
+  // PostHog (product analytics) — optional; no-ops when unset
+  POSTHOG_API_KEY: optionalNonEmptyString,
+  POSTHOG_HOST: z.string().url().default('https://us.i.posthog.com'),
+  POSTHOG_ENABLED: z.preprocess((val) => {
+    if (val === undefined || val === null || val === '') {
+      return undefined;
+    }
+    return val === true || val === 'true' || val === '1';
+  }, z.boolean().optional()),
+  // Sentry (error monitoring) — optional; no-ops when unset
+  SENTRY_DSN: optionalNonEmptyString,
+  SENTRY_ENVIRONMENT: optionalNonEmptyString,
+  SENTRY_AUTH_TOKEN: optionalNonEmptyString,
+  SENTRY_ORG: optionalNonEmptyString,
+  SENTRY_PROJECT: optionalNonEmptyString,
 });
 
 export type EnvConfig = z.infer<typeof envSchema>;

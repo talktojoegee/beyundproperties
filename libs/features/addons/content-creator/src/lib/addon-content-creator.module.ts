@@ -10,6 +10,8 @@ import { ContentCreatorAgentToolRegistryService } from './application/content-cr
 import { ContentCreatorAiService } from './application/content-creator-ai.service';
 import { ContentCreatorIdeasService } from './application/content-creator-ideas.service';
 import { ContentCreatorAnalyticsService } from './application/content-creator-analytics.service';
+import { ContentCreatorAnalyticsSyncService } from './application/content-creator-analytics-sync.service';
+import { ContentCreatorAutomationRunnerService } from './application/content-creator-automation-runner.service';
 import { ContentCreatorApprovalService } from './application/content-creator-approval.service';
 import { ContentCreatorAutomationService } from './application/content-creator-automation.service';
 import { ContentCreatorAuditService } from './application/content-creator-audit.service';
@@ -23,6 +25,10 @@ import { ContentCreatorEngagementService } from './application/content-creator-e
 import { ContentCreatorEngagementSyncService } from './application/content-creator-engagement-sync.service';
 import { ContentCreatorEngagementSchedulerService } from './application/content-creator-engagement-scheduler.service';
 import { ContentCreatorMediaService } from './application/content-creator-media.service';
+import { ContentCreatorStudioService } from './application/content-creator-studio.service';
+import { ContentCreatorStudioPollerService } from './application/content-creator-studio-poller.service';
+import { CreatorS3StorageService } from './application/creator-s3-storage.service';
+import { PoyoClient } from './application/poyo.client';
 import { ContentCreatorPostService } from './application/content-creator-post.service';
 import { ContentCreatorPublishService } from './application/content-creator-publish.service';
 import { ContentCreatorPublishSchedulerService } from './application/content-creator-publish-scheduler.service';
@@ -39,9 +45,13 @@ import {
 import {
   CreatorTokenCryptoService,
   FacebookSocialProvider,
+  InstagramSocialProvider,
+  LinkedInSocialProvider,
   SocialProviderRegistry,
 } from './infrastructure/social-provider.registry';
 import { ContentCreatorController } from './presentation/content-creator.controller';
+import { ContentCreatorStudioController } from './presentation/content-creator-studio.controller';
+import { PoyoWebhookController } from './presentation/poyo-webhook.controller';
 
 @Module({
   imports: [
@@ -50,7 +60,11 @@ import { ContentCreatorController } from './presentation/content-creator.control
     PermissionsModule,
     AddonAiAssistantModule,
   ],
-  controllers: [ContentCreatorController],
+  controllers: [
+    ContentCreatorController,
+    ContentCreatorStudioController,
+    PoyoWebhookController,
+  ],
   providers: [
     ContentCreatorAddon,
     contentCreatorAddonProvider,
@@ -77,7 +91,13 @@ import { ContentCreatorController } from './presentation/content-creator.control
     ContentCreatorEngagementSyncService,
     ContentCreatorEngagementSchedulerService,
     ContentCreatorMediaService,
+    ContentCreatorStudioService,
+    ContentCreatorStudioPollerService,
+    CreatorS3StorageService,
+    PoyoClient,
     ContentCreatorAnalyticsService,
+    ContentCreatorAnalyticsSyncService,
+    ContentCreatorAutomationRunnerService,
     ContentCreatorApprovalService,
     ContentCreatorCampaignService,
     ContentCreatorAutomationService,
@@ -85,6 +105,8 @@ import { ContentCreatorController } from './presentation/content-creator.control
     ContentCreatorIntegrationsService,
     CreatorTokenCryptoService,
     FacebookSocialProvider,
+    InstagramSocialProvider,
+    LinkedInSocialProvider,
     SocialProviderRegistry,
   ],
   exports: [contentCreatorAddonProvider],

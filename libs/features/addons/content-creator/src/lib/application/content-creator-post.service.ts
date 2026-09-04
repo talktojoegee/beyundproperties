@@ -342,7 +342,7 @@ export class ContentCreatorPostService {
     tenantId: string,
     variants: CreateCreatorPostInput['variants'],
   ) {
-    return Promise.all(
+    const resolved = await Promise.all(
       variants.map(async (variant) => ({
         ...variant,
         media: variant.media?.length
@@ -350,6 +350,18 @@ export class ContentCreatorPostService {
           : undefined,
       })),
     );
+
+    const sharedMedia = resolved.find(
+      (variant) => variant.media?.length,
+    )?.media;
+    if (!sharedMedia?.length) {
+      return resolved;
+    }
+
+    return resolved.map((variant) => ({
+      ...variant,
+      media: variant.media?.length ? variant.media : sharedMedia,
+    }));
   }
 
   private async buildTargets(tenantId: string, accountIds: string[]) {

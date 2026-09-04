@@ -13,6 +13,7 @@ import {
   useSubmitCreatorPostForReview,
   useContentCreatorSettings,
   useUpdateCreatorPost,
+  useContentCreatorSocialAccountGroups,
 } from '@saas/hooks';
 import {
   CREATOR_AUDIENCE_OPTIONS,
@@ -31,7 +32,6 @@ import {
   Sparkles,
   Wand2,
   CalendarClock,
-  ImagePlus,
   Send,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -43,6 +43,12 @@ import {
   type CreatorMediaSelection,
 } from '../../../../components/content-creator/creator-media-picker';
 import { CreatorAiOptionPicker } from '../../../../components/content-creator/creator-ai-option-picker';
+import { TargetAccountsPicker } from '../../../../components/content-creator/target-accounts-picker';
+import {
+  composerMediaToApiPayload,
+  isStudioPromptUsedAsCaption,
+  variantMediaToComposerSelections,
+} from '../../../../components/content-creator/creator-asset-utils';
 
 type AiFieldMode = 'hook' | 'caption' | 'hashtags' | 'all';
 type AiFieldLoading = AiFieldMode | 'all-selected' | 'all-active' | null;
@@ -57,10 +63,22 @@ type VariantDraft = {
 function CreateContentPageContent() {
   const searchParams = useSearchParams();
   const postId = searchParams.get('id') ?? undefined;
+  const groupId = searchParams.get('groupId') ?? undefined;
   const router = useRouter();
 
   const { data: existingPost, isLoading: loadingPost } = useCreatorPost(postId);
   const { data: accounts } = useContentCreatorSocialAccounts();
+  const { data: accountGroups } = useContentCreatorSocialAccountGroups(
+    Boolean(groupId),
+  );
+  const preselectedGroup = useMemo(
+    () => accountGroups?.find((group) => group.id === groupId),
+    [accountGroups, groupId],
+  );
+  const connectedAccounts = useMemo(
+    () => (accounts ?? []).filter((account) => account.status === 'connected'),
+    [accounts],
+  );
   const createPost = useCreateCreatorPost();
   const updatePost = useUpdateCreatorPost();
   const generate = useGenerateCreatorContent();
@@ -91,6 +109,7 @@ function CreateContentPageContent() {
   const [aiTone, setAiTone] = useState('');
   const [aiCtas, setAiCtas] = useState<string[]>([]);
   const [aiFieldLoading, setAiFieldLoading] = useState<AiFieldLoading>(null);
+  const [publishError, setPublishError] = useState<string | null>(null);
   const [platformMedia, setPlatformMedia] = useState<
     Record<string, CreatorMediaSelection[]>
   >({});
@@ -104,21 +123,21 @@ function CreateContentPageContent() {
     const nextVariants: Record<string, VariantDraft> = {};
     const nextMedia: Record<string, CreatorMediaSelection[]> = {};
     for (const variant of existingPost.variants) {
+      const rawCaption = variant.caption ?? '';
       nextVariants[variant.platform] = {
         platform: variant.platform as CreatorSocialPlatform,
-        caption: variant.caption ?? '',
+        // Do not prefill the composer with a studio generation prompt.
+        caption: isStudioPromptUsedAsCaption(existingPost, rawCaption)
+          ? ''
+          : rawCaption,
         hook: variant.hook ?? '',
         hashtags: Array.isArray(variant.hashtags)
           ? (variant.hashtags as string[]).join(' ')
           : '',
       };
-      nextMedia[variant.platform] = (variant.media ?? [])
-        .map((item) => ({
-          mediaAssetId: item.mediaAssetId ?? '',
-          url: item.url ?? undefined,
-          mimeType: item.mimeType,
-        }))
-        .filter((item) => item.mediaAssetId);
+      nextMedia[variant.platform] = variantMediaToComposerSelections(
+        variant.media ?? [],
+      );
     }
     setVariants(nextVariants);
     setPlatformMedia(nextMedia);
@@ -129,6 +148,24 @@ function CreateContentPageContent() {
       );
     }
   }, [existingPost]);
+
+  useEffect(() => {
+    if (postId || !groupId || !accountGroups?.length) return;
+
+    const group = accountGroups.find((item) => item.id === groupId);
+    if (!group) return;
+
+    const connectedIds = new Set(
+      connectedAccounts.map((account) => account.id),
+    );
+    const groupAccountIds = group.accounts
+      .map((account) => account.id)
+      .filter((id) => connectedIds.has(id));
+
+    if (groupAccountIds.length > 0) {
+      setTargetAccountIds(groupAccountIds);
+    }
+  }, [postId, groupId, accountGroups, connectedAccounts]);
 
   const activeVariant = useMemo(() => {
     return (
@@ -143,15 +180,39 @@ function CreateContentPageContent() {
 
   const togglePlatform = (platform: CreatorSocialPlatform) => {
     setSelectedPlatforms((current) => {
-      if (current.includes(platform)) {
+      const isRemoving = current.includes(platform);
+      if (isRemoving) {
         return current.filter((item) => item !== platform);
       }
       return [...current, platform];
     });
-    if (!variants[platform]) {
-      setVariants((current) => ({
+
+    if (selectedPlatforms.includes(platform)) {
+      return;
+    }
+
+    const sourceVariant = variants[activePlatform] ?? activeVariant;
+    const sourceMedia = platformMedia[activePlatform] ?? [];
+    const sourceCaption =
+      existingPost &&
+      isStudioPromptUsedAsCaption(existingPost, sourceVariant.caption)
+        ? ''
+        : sourceVariant.caption;
+
+    setVariants((current) => ({
+      ...current,
+      [platform]: current[platform] ?? {
+        platform,
+        caption: sourceCaption,
+        hook: sourceVariant.hook,
+        hashtags: sourceVariant.hashtags,
+      },
+    }));
+
+    if (!platformMedia[platform]?.length && sourceMedia.length) {
+      setPlatformMedia((current) => ({
         ...current,
-        [platform]: { platform, caption: '', hook: '', hashtags: '' },
+        [platform]: sourceMedia,
       }));
     }
   };
@@ -163,38 +224,33 @@ function CreateContentPageContent() {
     }));
   };
 
+  const buildSavePayload = () => ({
+    title: title || 'Untitled',
+    status: 'draft' as const,
+    variants: selectedPlatforms.map((platform) => {
+      const variant = variants[platform] ?? {
+        platform,
+        caption: '',
+        hook: '',
+        hashtags: '',
+      };
+      const media = platformMedia[platform] ?? [];
+      return {
+        platform,
+        caption: variant.caption || undefined,
+        hook: variant.hook || undefined,
+        hashtags: variant.hashtags
+          .split(/[\s,]+/)
+          .map((tag) => tag.replace(/^#/, ''))
+          .filter(Boolean),
+        media: media.length ? composerMediaToApiPayload(media) : undefined,
+      };
+    }),
+    targetAccountIds,
+  });
+
   const handleSave = async () => {
-    const payload = {
-      title: title || 'Untitled',
-      status: 'draft',
-      variants: selectedPlatforms.map((platform) => {
-        const variant = variants[platform] ?? {
-          platform,
-          caption: '',
-          hook: '',
-          hashtags: '',
-        };
-        const media = platformMedia[platform] ?? [];
-        return {
-          platform,
-          caption: variant.caption || undefined,
-          hook: variant.hook || undefined,
-          hashtags: variant.hashtags
-            .split(/[\s,]+/)
-            .map((tag) => tag.replace(/^#/, ''))
-            .filter(Boolean),
-          media: media.length
-            ? media.map((item, index) => ({
-                mediaAssetId: item.mediaAssetId,
-                url: item.url,
-                mimeType: item.mimeType ?? undefined,
-                sortOrder: index,
-              }))
-            : undefined,
-        };
-      }),
-      targetAccountIds,
-    };
+    const payload = buildSavePayload();
 
     if (postId) {
       await updatePost.mutateAsync({ id: postId, ...payload });
@@ -297,63 +353,62 @@ function CreateContentPageContent() {
   };
 
   const ensureSavedPostId = async (): Promise<string | null> => {
+    const payload = buildSavePayload();
+
     if (postId) {
-      await handleSave();
+      await updatePost.mutateAsync({ id: postId, ...payload });
       return postId;
     }
-    const payload = {
-      title: title || 'Untitled',
-      status: 'draft',
-      variants: selectedPlatforms.map((platform) => {
-        const variant = variants[platform] ?? {
-          platform,
-          caption: '',
-          hook: '',
-          hashtags: '',
-        };
-        return {
-          platform,
-          caption: variant.caption || undefined,
-          hook: variant.hook || undefined,
-          hashtags: variant.hashtags
-            .split(/[\s,]+/)
-            .map((tag) => tag.replace(/^#/, ''))
-            .filter(Boolean),
-        };
-      }),
-      targetAccountIds,
-    };
+
     const created = await createPost.mutateAsync(payload);
     router.replace(`/dashboard/content-creator/create?id=${created.id}`);
     return created.id;
   };
 
   const handlePublishNow = async () => {
-    const id = await ensureSavedPostId();
-    if (!id) return;
-    await publishPost.mutateAsync({
-      id,
-      targetIds: targetAccountIds,
-    });
+    setPublishError(null);
+    try {
+      const id = await ensureSavedPostId();
+      if (!id) return;
+      await publishPost.mutateAsync({
+        id,
+        targetIds: targetAccountIds,
+      });
+    } catch (error) {
+      setPublishError(
+        error instanceof Error
+          ? error.message
+          : 'Publishing failed. Please try again.',
+      );
+    }
   };
 
   const handleSchedule = async () => {
-    const id = await ensureSavedPostId();
-    if (!id) return;
-    if (scheduleMode === 'slot') {
+    setPublishError(null);
+    try {
+      const id = await ensureSavedPostId();
+      if (!id) return;
+      if (scheduleMode === 'slot') {
+        await schedulePost.mutateAsync({
+          id,
+          useNextSlot: true,
+          targetIds: targetAccountIds,
+        });
+        return;
+      }
+      if (!scheduledAtLocal) return;
       await schedulePost.mutateAsync({
         id,
-        useNextSlot: true,
+        scheduledAt: new Date(scheduledAtLocal).toISOString(),
         targetIds: targetAccountIds,
       });
-      return;
+    } catch (error) {
+      setPublishError(
+        error instanceof Error
+          ? error.message
+          : 'Scheduling failed. Please try again.',
+      );
     }
-    if (!scheduledAtLocal) return;
-    await schedulePost.mutateAsync({
-      id,
-      scheduledAt: new Date(scheduledAtLocal).toISOString(),
-      targetIds: targetAccountIds,
-    });
   };
 
   if (loadingPost && postId) {
@@ -370,12 +425,6 @@ function CreateContentPageContent() {
       description="Compose once and adapt for each platform."
       action={
         <div className="flex gap-2">
-          <Button asChild variant="outline">
-            <Link href="/dashboard/content-creator/media-studio">
-              <ImagePlus className="mr-2 h-4 w-4" />
-              Media Studio
-            </Link>
-          </Button>
           <Button asChild variant="outline">
             <Link href="/dashboard/content-creator/create/ai-writer">
               <Sparkles className="mr-2 h-4 w-4" />
@@ -677,56 +726,40 @@ function CreateContentPageContent() {
 
           <Card>
             <CardBody className="space-y-3">
-              <h3 className="font-semibold text-slate-900 dark:text-white">
-                Target accounts
-              </h3>
-              {(accounts?.length ?? 0) === 0 ? (
-                <p className="text-sm text-slate-500">
-                  <Link
-                    href="/dashboard/content-creator/social-accounts/connect"
-                    className="text-brand-600"
-                  >
-                    Connect accounts
-                  </Link>{' '}
-                  to choose publish targets.
-                </p>
-              ) : (
-                <div className="space-y-2">
-                  {accounts?.map((account) => {
-                    const checked = targetAccountIds.includes(account.id);
-                    return (
-                      <label
-                        key={account.id}
-                        className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 px-3 py-2 dark:border-slate-800"
-                      >
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() =>
-                            setTargetAccountIds((current) =>
-                              checked
-                                ? current.filter((id) => id !== account.id)
-                                : [...current, account.id],
-                            )
-                          }
-                        />
-                        <div>
-                          <p className="text-sm font-medium">
-                            {account.displayName ?? account.username}
-                          </p>
-                          <p className="text-xs text-slate-500">
-                            {
-                              CREATOR_PLATFORM_LABELS[
-                                account.platform as CreatorSocialPlatform
-                              ]
-                            }
-                          </p>
-                        </div>
-                      </label>
-                    );
-                  })}
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h3 className="font-semibold text-slate-900 dark:text-white">
+                    Target accounts
+                  </h3>
+                  <p className="mt-1 text-xs text-slate-500">
+                    Choose profiles to publish to. Use account groups for
+                    one-click selection.
+                  </p>
                 </div>
-              )}
+              </div>
+              {preselectedGroup ? (
+                <div
+                  className="rounded-xl border px-3 py-2 text-sm"
+                  style={{
+                    borderColor: `${preselectedGroup.color ?? '#6366f1'}44`,
+                    backgroundColor: `${preselectedGroup.color ?? '#6366f1'}12`,
+                  }}
+                >
+                  <span className="font-medium text-slate-800 dark:text-slate-200">
+                    Group applied: {preselectedGroup.name}
+                  </span>
+                  <span className="text-slate-600 dark:text-slate-400">
+                    {' '}
+                    — connected accounts from this group are pre-selected as
+                    targets.
+                  </span>
+                </div>
+              ) : null}
+              <TargetAccountsPicker
+                accounts={accounts ?? []}
+                selectedAccountIds={targetAccountIds}
+                onChange={setTargetAccountIds}
+              />
             </CardBody>
           </Card>
 
@@ -832,9 +865,12 @@ function CreateContentPageContent() {
                 </Button>
               </div>
               <p className="text-xs text-slate-500">
-                Facebook page publishing is live when connected. Other platforms
-                require provider configuration.
+                Facebook and LinkedIn publishing are supported when accounts are
+                connected with the required platform permissions.
               </p>
+              {publishError ? (
+                <p className="text-xs text-rose-600">{publishError}</p>
+              ) : null}
             </CardBody>
           </Card>
 

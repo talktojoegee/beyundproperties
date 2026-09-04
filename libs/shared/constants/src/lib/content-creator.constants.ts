@@ -24,6 +24,14 @@ export const CREATOR_PLATFORM_LABELS: Record<CreatorSocialPlatform, string> = {
   bluesky: 'Bluesky',
 };
 
+/** Meta deprecated instagram_basic / instagram_content_publish in 2025. */
+export const DEFAULT_CREATOR_INSTAGRAM_OAUTH_SCOPES = [
+  'instagram_business_basic',
+  'instagram_business_content_publish',
+  'pages_show_list',
+  'pages_read_engagement',
+] as const;
+
 export const CREATOR_FEATURE_FLAGS = {
   CONTENT_CREATOR_SUITE: 'CONTENT_CREATOR_SUITE',
   AI_CREATOR_AGENT: 'AI_CREATOR_AGENT',
@@ -38,6 +46,27 @@ export const CREATOR_FEATURE_FLAGS = {
   ADVANCED_ANALYTICS: 'ADVANCED_ANALYTICS',
   REQUIRE_APPROVAL: 'REQUIRE_APPROVAL',
 } as const;
+
+export const CREATOR_STUDIO_FEATURES = [
+  'textToImage',
+  'imageToImage',
+  'textToVideo',
+  'imageToVideo',
+  'textToMusic',
+] as const;
+
+export type CreatorStudioFeature = (typeof CREATOR_STUDIO_FEATURES)[number];
+
+export const CREATOR_STUDIO_FEATURE_LABELS: Record<
+  CreatorStudioFeature,
+  string
+> = {
+  textToImage: 'Text to Image',
+  imageToImage: 'Image to Image',
+  textToVideo: 'Text to Video',
+  imageToVideo: 'Image to Video',
+  textToMusic: 'Text to Music',
+};
 
 export type CreatorFeatureFlag =
   (typeof CREATOR_FEATURE_FLAGS)[keyof typeof CREATOR_FEATURE_FLAGS];
@@ -187,6 +216,33 @@ export interface ContentCreatorNavItem {
 export const CONTENT_CREATOR_NAV: ContentCreatorNavItem[] = [
   { id: 'creator-dashboard', label: 'Dashboard', href: '/content-creator' },
   {
+    id: 'creator-studios',
+    label: 'Studios',
+    href: '/content-creator/studios',
+    children: [
+      {
+        id: 'creator-studios-overview',
+        label: 'Overview',
+        href: '/content-creator/studios',
+      },
+      {
+        id: 'creator-studios-image',
+        label: 'Image Studio',
+        href: '/content-creator/studios/image',
+      },
+      {
+        id: 'creator-studios-video',
+        label: 'Video Studio',
+        href: '/content-creator/studios/video',
+      },
+      {
+        id: 'creator-studios-audio',
+        label: 'Audio Studio',
+        href: '/content-creator/studios/audio',
+      },
+    ],
+  },
+  {
     id: 'creator-create',
     label: 'Create',
     href: '/content-creator/create',
@@ -229,55 +285,6 @@ export const CONTENT_CREATOR_NAV: ContentCreatorNavItem[] = [
         href: '/content-creator/library',
       },
       {
-        id: 'creator-media-studio',
-        label: 'Media Studio',
-        href: '/content-creator/media-studio',
-      },
-      {
-        id: 'creator-brand-kit',
-        label: 'Brand Kit',
-        href: '/content-creator/brand-kit',
-      },
-      {
-        id: 'creator-campaigns',
-        label: 'Campaigns',
-        href: '/content-creator/campaigns',
-      },
-    ],
-  },
-  {
-    id: 'creator-publishing',
-    label: 'Publishing',
-    href: '/content-creator/publish',
-    children: [
-      {
-        id: 'creator-social',
-        label: 'Social Accounts',
-        href: '/content-creator/social-accounts',
-        children: [
-          {
-            id: 'creator-social-connected',
-            label: 'Connected Accounts',
-            href: '/content-creator/social-accounts',
-          },
-          {
-            id: 'creator-social-connect',
-            label: 'Add Account',
-            href: '/content-creator/social-accounts/connect',
-          },
-          {
-            id: 'creator-social-groups',
-            label: 'Account Groups',
-            href: '/content-creator/social-accounts/groups',
-          },
-          {
-            id: 'creator-social-health',
-            label: 'Account Health',
-            href: '/content-creator/social-accounts/health',
-          },
-        ],
-      },
-      {
         id: 'creator-publish',
         label: 'Publish',
         href: '/content-creator/publish',
@@ -286,6 +293,33 @@ export const CONTENT_CREATOR_NAV: ContentCreatorNavItem[] = [
         id: 'creator-calendar',
         label: 'Content Calendar',
         href: '/content-creator/calendar',
+      },
+    ],
+  },
+  {
+    id: 'creator-social',
+    label: 'Social Accounts',
+    href: '/content-creator/social-accounts',
+    children: [
+      {
+        id: 'creator-social-connected',
+        label: 'Connected Accounts',
+        href: '/content-creator/social-accounts',
+      },
+      {
+        id: 'creator-social-connect',
+        label: 'Add Account',
+        href: '/content-creator/social-accounts/connect',
+      },
+      {
+        id: 'creator-social-groups',
+        label: 'Account Groups',
+        href: '/content-creator/social-accounts/groups',
+      },
+      {
+        id: 'creator-social-health',
+        label: 'Account Health',
+        href: '/content-creator/social-accounts/health',
       },
     ],
   },
@@ -329,26 +363,9 @@ export const CONTENT_CREATOR_NAV: ContentCreatorNavItem[] = [
     ],
   },
   {
-    id: 'creator-workspace',
-    label: 'Workspace',
+    id: 'creator-settings',
+    label: 'Settings',
     href: '/content-creator/settings',
-    children: [
-      {
-        id: 'creator-approvals',
-        label: 'Approvals',
-        href: '/content-creator/approvals',
-      },
-      {
-        id: 'creator-integrations',
-        label: 'Integrations',
-        href: '/content-creator/integrations',
-      },
-      {
-        id: 'creator-settings',
-        label: 'Settings',
-        href: '/content-creator/settings',
-      },
-    ],
   },
 ];
 

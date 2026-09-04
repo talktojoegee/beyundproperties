@@ -15,6 +15,10 @@ import { ChevronDown } from 'lucide-react';
 import { AppLogo } from './app-logo';
 import { AppNavChild, AppNavItem, AppNavSection } from './nav-utils';
 
+function resolveNavTourId(itemId: string): string {
+  return `nav-${itemId}`;
+}
+
 function isChildNavActive(child: AppNavChild, pathname: string): boolean {
   if (child.children?.length) {
     return child.children.some((nested) => isChildNavActive(nested, pathname));
@@ -523,6 +527,7 @@ function NavChildList({
             <li key={child.id}>
               <button
                 type="button"
+                data-tour={resolveNavTourId(child.id)}
                 onClick={() =>
                   setOpenGroups((current) => ({
                     ...current,
@@ -561,6 +566,7 @@ function NavChildList({
             <Link
               href={child.href}
               onClick={onNavigate}
+              data-tour={resolveNavTourId(child.id)}
               className={cn(
                 'block cursor-pointer rounded-xl px-3 py-2 text-sm transition-all duration-300',
                 childActive
@@ -858,14 +864,7 @@ export function AppSidebar({
                   const isOpen = openGroups[item.id] ?? groupActive;
                   const Icon = item.icon;
 
-                  const tourId =
-                    item.id === 'dashboard'
-                      ? 'nav-dashboard'
-                      : item.id === 'properties'
-                        ? 'nav-properties'
-                        : item.id === 'marketplace'
-                          ? 'nav-marketplace'
-                          : undefined;
+                  const tourId = resolveNavTourId(item.id);
 
                   if (collapsed) {
                     return (

@@ -8,7 +8,12 @@ import {
   forwardRef,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { SESSION_TTL_MS, SYSTEM_ROLES } from '@saas/constants';
+import {
+  SESSION_TTL_MS,
+  SYSTEM_ROLES,
+  ANALYTICS_EVENTS,
+} from '@saas/constants';
+import { PostHogService } from '@saas/analytics';
 import {
   AUTH_REPOSITORY,
   AuthContext,
@@ -64,6 +69,7 @@ export class AuthService {
     private readonly roleService: RoleService,
     @Inject(forwardRef(() => AddonLifecycleService))
     private readonly addonLifecycle: AddonLifecycleService,
+    private readonly analytics: PostHogService,
   ) {}
 
   async register(
@@ -218,6 +224,26 @@ export class AuthService {
       industryName,
     });
 
+    this.analytics.identify({
+      distinctId: account.user.id,
+      properties: {
+        email: account.user.email,
+        first_name: account.user.firstName,
+        last_name: account.user.lastName,
+      },
+      tenantId: account.tenant.id,
+    });
+    this.analytics.capture({
+      distinctId: account.user.id,
+      event: ANALYTICS_EVENTS.USER_SIGNED_UP,
+      tenantId: account.tenant.id,
+      tenantSlug: account.tenant.slug,
+      tenantName: account.tenant.name,
+      properties: {
+        industry_id: input.industryId ?? null,
+      },
+    });
+
     const accessToken = this.tokenService.createAccessToken({
       sub: account.user.id,
       email: account.user.email,
@@ -303,6 +329,26 @@ export class AuthService {
       context,
     });
 
+    this.analytics.identify({
+      distinctId: user.id,
+      properties: {
+        email: user.email,
+        first_name: user.firstName,
+        last_name: user.lastName,
+      },
+      tenantId: membership.tenant.id,
+    });
+    this.analytics.capture({
+      distinctId: user.id,
+      event: ANALYTICS_EVENTS.USER_LOGGED_IN,
+      tenantId: membership.tenant.id,
+      tenantSlug: membership.tenant.slug,
+      tenantName: membership.tenant.name,
+      properties: {
+        remember_me: Boolean(input.rememberMe),
+      },
+    });
+
     return this.issueTokens(
       {
         id: user.id,
@@ -347,7 +393,9 @@ export class AuthService {
     });
 
     if (session) {
-      await this.prisma.userSession.delete({ where: { id: session.id } });
+      // deleteMany avoids a hard failure when the session was already revoked
+      // by a concurrent refresh/logout.
+      await this.prisma.userSession.deleteMany({ where: { id: session.id } });
     }
 
     const membership = tenant

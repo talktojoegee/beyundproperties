@@ -1,12 +1,19 @@
 import { ApiError } from '@saas/api-client';
+import { sanitizeUserErrorMessage } from '@saas/types';
 import type { WorkflowAttachmentDto } from '@saas/types';
 
-export function workflowErrorMessage(error: unknown, fallback = 'Please try again.') {
+export function workflowErrorMessage(
+  error: unknown,
+  fallback = 'Please try again.',
+) {
   if (error instanceof ApiError) {
-    return error.message;
+    return sanitizeUserErrorMessage(error.message, {
+      fallback,
+      httpStatus: error.status,
+    });
   }
   if (error instanceof Error) {
-    return error.message;
+    return sanitizeUserErrorMessage(error.message, { fallback });
   }
   return fallback;
 }
@@ -18,9 +25,7 @@ export function resolveWorkflowAttachmentUrl(filePath: string): string {
 
   const apiBase =
     process.env['NEXT_PUBLIC_API_URL'] ?? 'http://localhost:3002/api/v1';
-  const relative = filePath
-    .replace(/\\/g, '/')
-    .replace(/^\/?uploads\//, '');
+  const relative = filePath.replace(/\\/g, '/').replace(/^\/?uploads\//, '');
 
   return `${apiBase}/uploads/${relative}`;
 }

@@ -63,6 +63,7 @@ export const ModelName = {
   AdminSession: 'AdminSession',
   PlatformAdminActivityLog: 'PlatformAdminActivityLog',
   PlatformConfig: 'PlatformConfig',
+  PlatformEnvVariable: 'PlatformEnvVariable',
   TenantMembership: 'TenantMembership',
   RefreshToken: 'RefreshToken',
   UserSession: 'UserSession',
@@ -230,6 +231,9 @@ export const ModelName = {
   CreatorEngagementItem: 'CreatorEngagementItem',
   CreatorCampaign: 'CreatorCampaign',
   CreatorAutomation: 'CreatorAutomation',
+  CreatorGenerationJob: 'CreatorGenerationJob',
+  SupportTicket: 'SupportTicket',
+  SupportTicketMessage: 'SupportTicketMessage',
 } as const;
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
@@ -369,6 +373,17 @@ export const PlatformConfigScalarFieldEnum = {
 
 export type PlatformConfigScalarFieldEnum =
   (typeof PlatformConfigScalarFieldEnum)[keyof typeof PlatformConfigScalarFieldEnum];
+
+export const PlatformEnvVariableScalarFieldEnum = {
+  key: 'key',
+  section: 'section',
+  value: 'value',
+  isSecret: 'isSecret',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type PlatformEnvVariableScalarFieldEnum =
+  (typeof PlatformEnvVariableScalarFieldEnum)[keyof typeof PlatformEnvVariableScalarFieldEnum];
 
 export const TenantMembershipScalarFieldEnum = {
   id: 'id',
@@ -3296,6 +3311,7 @@ export const CreatorPostTargetScalarFieldEnum = {
   status: 'status',
   externalPostId: 'externalPostId',
   errorMessage: 'errorMessage',
+  metrics: 'metrics',
   publishedAt: 'publishedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -3439,6 +3455,64 @@ export const CreatorAutomationScalarFieldEnum = {
 
 export type CreatorAutomationScalarFieldEnum =
   (typeof CreatorAutomationScalarFieldEnum)[keyof typeof CreatorAutomationScalarFieldEnum];
+
+export const CreatorGenerationJobScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  membershipId: 'membershipId',
+  registryEntryId: 'registryEntryId',
+  modelKey: 'modelKey',
+  domain: 'domain',
+  featureName: 'featureName',
+  status: 'status',
+  providerName: 'providerName',
+  externalTaskId: 'externalTaskId',
+  input: 'input',
+  outputMediaAssetId: 'outputMediaAssetId',
+  outputPostId: 'outputPostId',
+  creditsCharged: 'creditsCharged',
+  errorMessage: 'errorMessage',
+  webhookReceivedAt: 'webhookReceivedAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type CreatorGenerationJobScalarFieldEnum =
+  (typeof CreatorGenerationJobScalarFieldEnum)[keyof typeof CreatorGenerationJobScalarFieldEnum];
+
+export const SupportTicketScalarFieldEnum = {
+  id: 'id',
+  reference: 'reference',
+  tenantId: 'tenantId',
+  createdByMembershipId: 'createdByMembershipId',
+  assignedAdminUserId: 'assignedAdminUserId',
+  subject: 'subject',
+  category: 'category',
+  priority: 'priority',
+  status: 'status',
+  lastMessageAt: 'lastMessageAt',
+  resolvedAt: 'resolvedAt',
+  closedAt: 'closedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+} as const;
+
+export type SupportTicketScalarFieldEnum =
+  (typeof SupportTicketScalarFieldEnum)[keyof typeof SupportTicketScalarFieldEnum];
+
+export const SupportTicketMessageScalarFieldEnum = {
+  id: 'id',
+  ticketId: 'ticketId',
+  body: 'body',
+  isInternalNote: 'isInternalNote',
+  authorMembershipId: 'authorMembershipId',
+  authorAdminUserId: 'authorAdminUserId',
+  createdAt: 'createdAt',
+} as const;
+
+export type SupportTicketMessageScalarFieldEnum =
+  (typeof SupportTicketMessageScalarFieldEnum)[keyof typeof SupportTicketMessageScalarFieldEnum];
 
 export const SortOrder = {
   asc: 'asc',

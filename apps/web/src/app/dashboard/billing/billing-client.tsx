@@ -11,6 +11,7 @@ import {
   useSubscriptions,
 } from '@saas/hooks';
 import { ApiError } from '@saas/api-client';
+import { queueAddonTour } from '@saas/constants';
 import { PageHeader } from '@saas/navigation';
 import { useCartStore } from '@saas/stores';
 import { AddonSubscriptionDto, TenantAddonDto } from '@saas/types';
@@ -199,6 +200,7 @@ export function BillingClient() {
         );
 
         if (tenantAddon?.status === 'active') {
+          queueAddonTour(checkoutAddon);
           removeFromCart(checkoutAddon);
           setSelectedSlugs((current) => {
             const next = new Set(current);
@@ -306,6 +308,7 @@ export function BillingClient() {
       await completeBillingCheckout(session, {
         addonSlug: slug,
         onSuccess: async (addonSlug) => {
+          queueAddonTour(addonSlug);
           await queryClient.refetchQueries({ queryKey: ['marketplace'] });
           await queryClient.refetchQueries({ queryKey: ['billing'] });
 

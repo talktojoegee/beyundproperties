@@ -6,20 +6,24 @@ import {
   useReplyCreatorEngagement,
   useSyncCreatorEngagement,
   useUpdateCreatorEngagement,
+  type CreatorEngagementSyncResultDto,
 } from '@saas/hooks';
 import {
   CREATOR_PLATFORM_LABELS,
   CreatorSocialPlatform,
 } from '@saas/constants';
-import { Badge, Button, Card, CardBody, Input, Textarea } from '@saas/ui';
+import { Badge, Button, Card, CardBody, Input, Textarea, cn } from '@saas/ui';
 import {
+  AlertCircle,
   Archive,
+  CheckCircle2,
   Loader2,
   MessageCircle,
   RefreshCw,
   Reply,
 } from 'lucide-react';
-import { useState } from 'react';
+import Link from 'next/link';
+import { useMemo, useState } from 'react';
 import { ContentCreatorAddonGate } from '../../../../components/content-creator/content-creator-addon-gate';
 
 function statusTone(
@@ -37,11 +41,175 @@ function statusTone(
   }
 }
 
+function SyncFeedback({
+  result,
+  onDismiss,
+}: {
+  result: CreatorEngagementSyncResultDto;
+  onDismiss: () => void;
+}) {
+  const hasIssues = result.accounts.some(
+    (account) => account.error || account.hint,
+  );
+
+  return (
+    <Card
+      className={cn(
+        'mb-4 border',
+        result.imported > 0
+          ? 'border-emerald-200 bg-emerald-50/60 dark:border-emerald-900/40 dark:bg-emerald-950/20'
+          : hasIssues
+            ? 'border-amber-200 bg-amber-50/60 dark:border-amber-900/40 dark:bg-amber-950/20'
+            : 'border-slate-200 bg-slate-50/60 dark:border-slate-800 dark:bg-slate-900/40',
+      )}
+    >
+      <CardBody className="space-y-3">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="font-medium text-slate-900 dark:text-white">
+              {result.imported > 0
+                ? `Synced ${result.imported} comment${result.imported === 1 ? '' : 's'}`
+                : 'Sync completed — no new comments found'}
+            </p>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              Checked {result.connectedAccountCount} connected account
+              {result.connectedAccountCount === 1 ? '' : 's'}.
+              {(result.automationRuns ?? 0) > 0
+                ? ` ${result.automationRuns} automation${result.automationRuns === 1 ? '' : 's'} ran.`
+                : ''}
+            </p>
+          </div>
+          <Button type="button" size="sm" variant="ghost" onClick={onDismiss}>
+            Dismiss
+          </Button>
+        </div>
+
+        {result.accounts.length > 0 ? (
+          <div className="space-y-2">
+            {result.accounts.map((account) => (
+              <div
+                key={account.accountId}
+                className="rounded-xl border border-white/70 bg-white/80 px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-950/40"
+              >
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-medium text-slate-900 dark:text-white">
+                    {account.displayName ??
+                      CREATOR_PLATFORM_LABELS[
+                        account.platform as CreatorSocialPlatform
+                      ]}
+                  </span>
+                  <Badge tone="gray">{account.accountStatus}</Badge>
+                  {account.imported > 0 ? (
+                    <Badge tone="green">{account.imported} imported</Badge>
+                  ) : null}
+                  {account.commentsFetched != null &&
+                  account.commentsFetched > 0 ? (
+                    <Badge tone="blue">
+                      {account.commentsFetched} fetched from API
+                    </Badge>
+                  ) : null}
+                  {account.publishedPostCount > 0 ? (
+                    <Badge tone="gray">
+                      {account.publishedPostCount} post
+                      {account.publishedPostCount === 1 ? '' : 's'} checked
+                    </Badge>
+                  ) : null}
+                </div>
+                {account.error ? (
+                  <p className="mt-1 text-rose-700 dark:text-rose-300">
+                    {account.error}
+                  </p>
+                ) : null}
+                {account.hint ? (
+                  <p className="mt-1 text-slate-600 dark:text-slate-400">
+                    {account.hint}
+                  </p>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        ) : null}
+      </CardBody>
+    </Card>
+  );
+}
+
+function EngagementEmptyState() {
+  return (
+    <Card>
+      <CardBody className="space-y-4 py-10">
+        <div className="text-center">
+          <MessageCircle className="mx-auto h-10 w-10 text-slate-400" />
+          <h3 className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">
+            No comments in your inbox yet
+          </h3>
+          <p className="mx-auto mt-2 max-w-lg text-sm text-slate-600 dark:text-slate-400">
+            Comments only appear here when they are on posts published through
+            Content Creator. Native Facebook posts (published directly on
+            Facebook) are not synced.
+          </p>
+        </div>
+
+        <div className="mx-auto max-w-lg space-y-3 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 text-left dark:border-slate-800 dark:bg-slate-900/50">
+          <p className="text-sm font-semibold text-slate-900 dark:text-white">
+            Checklist
+          </p>
+          <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <li className="flex gap-2">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
+              <span>
+                Connect your Facebook Page under{' '}
+                <Link
+                  href="/dashboard/content-creator/social-accounts/connect"
+                  className="font-medium text-brand-600 hover:text-brand-700"
+                >
+                  Social accounts
+                </Link>
+                .
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
+              <span>
+                Publish the post from Content Creator (not only on Facebook
+                directly).
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+              <span>
+                For comment sync, Meta must approve{' '}
+                <code className="rounded bg-slate-200 px-1 py-0.5 text-xs dark:bg-slate-800">
+                  pages_read_user_content
+                </code>{' '}
+                and{' '}
+                <code className="rounded bg-slate-200 px-1 py-0.5 text-xs dark:bg-slate-800">
+                  pages_read_engagement
+                </code>{' '}
+                — update scopes in your environment, restart the API, then
+                reconnect Facebook.
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
+              <span>
+                Click Sync now after commenting on the published post.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </CardBody>
+    </Card>
+  );
+}
+
 export default function EngagementInboxPage() {
   const [status, setStatus] = useState('');
   const [search, setSearch] = useState('');
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
   const [activeReplyId, setActiveReplyId] = useState<string | null>(null);
+  const [lastSyncResult, setLastSyncResult] =
+    useState<CreatorEngagementSyncResultDto | null>(null);
 
   const { data: summary } = useCreatorEngagementSummary();
   const { data, isLoading, refetch } = useCreatorEngagement({
@@ -54,6 +222,16 @@ export default function EngagementInboxPage() {
   const reply = useReplyCreatorEngagement();
 
   const unreadCount = summary?.unread ?? 0;
+
+  const platformCards = useMemo(
+    () => (summary?.byPlatform ?? []).slice(0, 3),
+    [summary?.byPlatform],
+  );
+
+  const handleSync = async () => {
+    const result = await sync.mutateAsync();
+    setLastSyncResult(result);
+  };
 
   const handleReply = async (id: string) => {
     const message = replyDrafts[id]?.trim();
@@ -71,7 +249,7 @@ export default function EngagementInboxPage() {
         <Button
           variant="outline"
           disabled={sync.isPending}
-          onClick={() => sync.mutate()}
+          onClick={() => void handleSync()}
         >
           {sync.isPending ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -82,6 +260,13 @@ export default function EngagementInboxPage() {
         </Button>
       }
     >
+      {lastSyncResult ? (
+        <SyncFeedback
+          result={lastSyncResult}
+          onDismiss={() => setLastSyncResult(null)}
+        />
+      ) : null}
+
       <div className="mb-4 grid gap-4 md:grid-cols-4">
         <Card>
           <CardBody>
@@ -91,7 +276,7 @@ export default function EngagementInboxPage() {
             </p>
           </CardBody>
         </Card>
-        {(summary?.byPlatform ?? []).slice(0, 3).map((row) => (
+        {platformCards.map((row) => (
           <Card key={row.platform}>
             <CardBody>
               <p className="text-sm text-slate-500">{row.label}</p>
@@ -132,14 +317,7 @@ export default function EngagementInboxPage() {
             <Loader2 className="h-8 w-8 animate-spin text-brand-500" />
           </div>
         ) : (data?.items.length ?? 0) === 0 ? (
-          <Card>
-            <CardBody>
-              <p className="py-10 text-center text-sm text-slate-400">
-                No engagement yet. Publish content to Facebook, then sync to
-                pull comments.
-              </p>
-            </CardBody>
-          </Card>
+          <EngagementEmptyState />
         ) : (
           data?.items.map((item) => (
             <Card key={item.id}>
@@ -266,9 +444,16 @@ export default function EngagementInboxPage() {
       </div>
 
       <p className="mt-4 text-xs text-slate-500">
-        Facebook page comments are supported when accounts are connected with
-        engagement permissions. Instagram, LinkedIn, and X inboxes require
-        provider configuration.
+        Facebook comments sync for posts published from Content Creator when
+        your Page is connected with{' '}
+        <code className="rounded bg-slate-100 px-1 dark:bg-slate-800">
+          pages_read_user_content
+        </code>{' '}
+        and{' '}
+        <code className="rounded bg-slate-100 px-1 dark:bg-slate-800">
+          pages_read_engagement
+        </code>
+        . LinkedIn and Instagram inbox sync is not available yet.
       </p>
     </ContentCreatorAddonGate>
   );

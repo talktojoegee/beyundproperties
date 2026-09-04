@@ -162,6 +162,8 @@ model Tenant {
   creatorEngagementItems   CreatorEngagementItem[]
   creatorCampaigns         CreatorCampaign[]
   creatorAutomations       CreatorAutomation[]
+  creatorGenerationJobs    CreatorGenerationJob[]
+  supportTickets           SupportTicket[]
 
   @@index([industryId], map: "idx_tenants_industry_id")
   @@map("tenants")
@@ -249,6 +251,8 @@ model AdminUser {
   activityLogs    PlatformAdminActivityLog[] @relation("PlatformAdminActivitySubject")
   activityActions PlatformAdminActivityLog[] @relation("PlatformAdminActivityActor")
   addonSubscriptionPeriodsRenewed AddonSubscriptionPeriod[] @relation("AddonPeriodRenewedByAdmin")
+  supportTicketsAssigned SupportTicket[] @relation("SupportTicketAssignee")
+  supportTicketMessages  SupportTicketMessage[] @relation("SupportTicketMessageAdmin")
 
   @@index([status], map: "idx_admin_users_status")
   @@map("admin_users")
@@ -309,6 +313,17 @@ model PlatformConfig {
   @@map("platform_config")
 }
 
+model PlatformEnvVariable {
+  key       String   @id @db.VarChar(120)
+  section   String   @db.VarChar(60)
+  value     String?  @db.Text
+  isSecret  Boolean  @default(false) @map("is_secret")
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([section], map: "idx_platform_env_variables_section")
+  @@map("platform_env_variables")
+}
+
 model TenantMembership {
   id        String           @id @default(uuid()) @db.Uuid
   tenantId  String           @map("tenant_id") @db.Uuid
@@ -342,6 +357,8 @@ model TenantMembership {
   logisticsShipmentsCreated LogisticsShipment[] @relation("LogisticsShipmentCreatedBy")
   aiConversations           AiConversation[]
   aiCreditBalance           AiCreditBalance?
+  supportTicketsCreated     SupportTicket[] @relation("SupportTicketRequester")
+  supportTicketMessages     SupportTicketMessage[] @relation("SupportTicketMessageMember")
 
   @@unique([tenantId, userId])
   @@index([tenantId], map: "idx_memberships_tenant")
@@ -2262,6 +2279,7 @@ model TenantMediaFile {
   folder   TenantMediaFolder? @relation(fields: [folderId], references: [id], onDelete: SetNull)
   uploader User?              @relation("TenantMediaFileUploader", fields: [uploadedByUserId], references: [id], onDelete: SetNull)
   shares   TenantMediaShare[]
+  creatorGenerationOutputs CreatorGenerationJob[] @relation("CreatorGenerationOutputMedia")
 
   @@index([tenantId, folderId], map: "idx_tenant_media_files_tenant_folder")
   @@map("tenant_media_files")
@@ -3489,6 +3507,7 @@ model ModelRegistryEntry {
   family        ModelFamily?         @relation(fields: [familyId], references: [id], onDelete: SetNull)
   fallbackModel ModelRegistryEntry?  @relation("ModelFallback", fields: [fallbackModelId], references: [id], onDelete: SetNull)
   fallbackFor   ModelRegistryEntry[] @relation("ModelFallback")
+  generationJobs CreatorGenerationJob[]
 
   @@index([domain], map: "idx_model_registry_entries_domain")
   @@index([status], map: "idx_model_registry_entries_status")
@@ -4681,6 +4700,10 @@ enum CreatorAuditAction {
   campaign_updated
   automation_created
   automation_updated
+  automation_executed
+  analytics_synced
+  studio_generation_submitted
+  studio_generation_completed
 }
 
 model CreatorSettings {
@@ -4810,6 +4833,7 @@ model CreatorPost {
   targets     CreatorPostTarget[]
   publishJobs CreatorPublishJob[]
   engagementItems CreatorEngagementItem[]
+  generationJobs CreatorGenerationJob[] @relation("CreatorGenerationOutputPost")
 
   @@index([tenantId, status, scheduledAt], map: "idx_creator_posts_tenant_status_scheduled")
   @@index([tenantId, campaignId], map: "idx_creator_posts_tenant_campaign")
@@ -4860,6 +4884,7 @@ model CreatorPostTarget {
   status         CreatorPostStatus     @default(draft)
   externalPostId String?               @map("external_post_id") @db.VarChar(255)
   errorMessage   String?               @map("error_message") @db.Text
+  metrics        Json                  @default("{}")
   publishedAt    DateTime?             @map("published_at") @db.Timestamptz(6)
   createdAt      DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt      DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
@@ -5065,4 +5090,122 @@ model CreatorAutomation {
 
   @@index([tenantId, isActive], map: "idx_creator_automations_tenant_active")
   @@map("creator_automations")
+}
+
+enum CreatorGenerationStatus {
+  pending
+  submitted
+  processing
+  completing
+  completed
+  failed
+  cancelled
+
+  @@map("creator_generation_status")
+}
+
+model CreatorGenerationJob {
+  id                 String                  @id @default(uuid()) @db.Uuid
+  tenantId           String                  @map("tenant_id") @db.Uuid
+  membershipId       String?                 @map("membership_id") @db.Uuid
+  registryEntryId    String                  @map("registry_entry_id") @db.Uuid
+  modelKey           String                  @map("model_key") @db.VarChar(80)
+  domain             ModelFeatureDomain
+  featureName        String                  @map("feature_name") @db.VarChar(120)
+  status             CreatorGenerationStatus @default(pending)
+  providerName       String                  @default("PoYo") @map("provider_name") @db.VarChar(64)
+  externalTaskId     String?                 @map("external_task_id") @db.VarChar(255)
+  input              Json                    @default("{}")
+  outputMediaAssetId String?                 @map("output_media_asset_id") @db.Uuid
+  outputPostId       String?                 @map("output_post_id") @db.Uuid
+  creditsCharged     Decimal?                @map("credits_charged") @db.Decimal(12, 4)
+  errorMessage       String?                 @map("error_message") @db.Text
+  webhookReceivedAt  DateTime?               @map("webhook_received_at") @db.Timestamptz(6)
+  completedAt        DateTime?               @map("completed_at") @db.Timestamptz(6)
+  createdAt          DateTime                @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime                @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant        Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  registryEntry ModelRegistryEntry @relation(fields: [registryEntryId], references: [id], onDelete: Restrict)
+  outputMedia   TenantMediaFile?   @relation("CreatorGenerationOutputMedia", fields: [outputMediaAssetId], references: [id], onDelete: SetNull)
+  outputPost    CreatorPost?       @relation("CreatorGenerationOutputPost", fields: [outputPostId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, status], map: "idx_creator_generation_jobs_tenant_status")
+  @@index([externalTaskId], map: "idx_creator_generation_jobs_external_task")
+  @@index([outputPostId], map: "idx_creator_generation_jobs_output_post")
+  @@map("creator_generation_jobs")
+}
+
+enum SupportTicketStatus {
+  open
+  awaiting_customer
+  awaiting_support
+  resolved
+  closed
+
+  @@map("support_ticket_status")
+}
+
+enum SupportTicketPriority {
+  low
+  normal
+  high
+  urgent
+
+  @@map("support_ticket_priority")
+}
+
+enum SupportTicketCategory {
+  billing
+  technical
+  account
+  creative_studio
+  addon
+  other
+
+  @@map("support_ticket_category")
+}
+
+model SupportTicket {
+  id                   String                 @id @default(uuid()) @db.Uuid
+  reference            String                 @unique @db.VarChar(24)
+  tenantId             String                 @map("tenant_id") @db.Uuid
+  createdByMembershipId String                @map("created_by_membership_id") @db.Uuid
+  assignedAdminUserId  String?                @map("assigned_admin_user_id") @db.Uuid
+  subject              String                 @db.VarChar(200)
+  category             SupportTicketCategory  @default(other)
+  priority             SupportTicketPriority  @default(normal)
+  status               SupportTicketStatus    @default(open)
+  lastMessageAt        DateTime               @default(now()) @map("last_message_at") @db.Timestamptz(6)
+  resolvedAt           DateTime?              @map("resolved_at") @db.Timestamptz(6)
+  closedAt             DateTime?              @map("closed_at") @db.Timestamptz(6)
+  createdAt            DateTime               @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime               @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant      Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  createdBy   TenantMembership @relation("SupportTicketRequester", fields: [createdByMembershipId], references: [id], onDelete: Cascade)
+  assignee    AdminUser?       @relation("SupportTicketAssignee", fields: [assignedAdminUserId], references: [id], onDelete: SetNull)
+  messages    SupportTicketMessage[]
+
+  @@index([tenantId, status, updatedAt], map: "idx_support_tickets_tenant_status")
+  @@index([status, priority, lastMessageAt], map: "idx_support_tickets_queue")
+  @@index([assignedAdminUserId], map: "idx_support_tickets_assignee")
+  @@map("support_tickets")
+}
+
+model SupportTicketMessage {
+  id                   String   @id @default(uuid()) @db.Uuid
+  ticketId             String   @map("ticket_id") @db.Uuid
+  body                 String   @db.Text
+  isInternalNote       Boolean  @default(false) @map("is_internal_note")
+  authorMembershipId   String?  @map("author_membership_id") @db.Uuid
+  authorAdminUserId    String?  @map("author_admin_user_id") @db.Uuid
+  createdAt            DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  ticket           SupportTicket    @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  authorMembership TenantMembership? @relation("SupportTicketMessageMember", fields: [authorMembershipId], references: [id], onDelete: SetNull)
+  authorAdmin      AdminUser?       @relation("SupportTicketMessageAdmin", fields: [authorAdminUserId], references: [id], onDelete: SetNull)
+
+  @@index([ticketId, createdAt], map: "idx_support_ticket_messages_ticket")
+  @@map("support_ticket_messages")
 }

@@ -4,6 +4,8 @@ import {
   AccountingNavItem,
   ADDON_SLUGS,
   CRM_NAV_OPERATIONS,
+  CONTENT_CREATOR_NAV,
+  ContentCreatorNavItem,
   CrmNavItem,
   HR_NAV_OPERATIONS,
   HR_NESTED_ADDON_SLUGS,
@@ -36,6 +38,7 @@ import {
   CreditCard,
   FolderKanban,
   LayoutDashboard,
+  LifeBuoy,
   Mail,
   MessageSquare,
   Package,
@@ -76,6 +79,7 @@ const iconMap: Record<string, LucideIcon> = {
   media: Package,
   store: Store,
   calculator: Calculator,
+  support: LifeBuoy,
   workflow: GitBranch,
   truck: Truck,
   logistics: Truck,
@@ -149,6 +153,39 @@ export function filterNavByAddonEntitlements(
   }
 
   return result;
+}
+
+/** Ensures Content Creator always exposes its full sub-menu from constants */
+export function enrichContentCreatorNavigation(
+  items: RegistryNavItemDto[],
+): RegistryNavItemDto[] {
+  const mapNav = (
+    nav: ContentCreatorNavItem,
+    permission?: string,
+    addonSlug?: string,
+  ): RegistryNavItemDto => ({
+    id: nav.id,
+    label: nav.label,
+    href: nav.href,
+    permission,
+    addonSlug,
+    children: nav.children?.map((child) =>
+      mapNav(child, permission, addonSlug),
+    ),
+  });
+
+  return items.map((item) => {
+    if (item.id !== 'content-creator') {
+      return item;
+    }
+
+    return {
+      ...item,
+      children: CONTENT_CREATOR_NAV.map((nav) =>
+        mapNav(nav, item.permission, item.addonSlug),
+      ),
+    };
+  });
 }
 
 /** Ensures CRM always exposes its full operations sub-menu from constants */
@@ -431,14 +468,16 @@ export function enrichLogisticsNavigation(
 export function enrichAddonNavigation(
   items: RegistryNavItemDto[],
 ): RegistryNavItemDto[] {
-  const enriched = enrichLogisticsNavigation(
-    enrichWorkflowNavigation(
-      enrichProjectsNavigation(
-        enrichCalendarNavigation(
-          enrichPropertiesNavigation(
-            enrichPayrollNavigation(
-              enrichHrNavigation(
-                enrichAccountingNavigation(enrichCrmNavigation(items)),
+  const enriched = enrichContentCreatorNavigation(
+    enrichLogisticsNavigation(
+      enrichWorkflowNavigation(
+        enrichProjectsNavigation(
+          enrichCalendarNavigation(
+            enrichPropertiesNavigation(
+              enrichPayrollNavigation(
+                enrichHrNavigation(
+                  enrichAccountingNavigation(enrichCrmNavigation(items)),
+                ),
               ),
             ),
           ),
@@ -543,6 +582,12 @@ export const coreNavItems: AppNavItem[] = [
     icon: CreditCard,
   },
   {
+    id: 'support',
+    href: '/dashboard/support',
+    label: 'Support',
+    icon: LifeBuoy,
+  },
+  {
     id: 'settings',
     href: '/dashboard/settings',
     label: 'Settings',
@@ -582,7 +627,13 @@ export function buildNavSections(addonItems: AppNavItem[]): AppNavSection[] {
 
   sections.push({
     title: 'Manage',
-    items: [coreNavItems[2], coreNavItems[3], coreNavItems[1], coreNavItems[4]],
+    items: [
+      coreNavItems[2],
+      coreNavItems[3],
+      coreNavItems[4],
+      coreNavItems[1],
+      coreNavItems[5],
+    ],
   });
 
   return sections;

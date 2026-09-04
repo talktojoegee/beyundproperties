@@ -1,0 +1,8 @@
+{
+  "name": "backend-analytics",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/backend/analytics/src",
+  "projectType": "library",
+  "tags": ["scope:backend", "type:lib"],
+  "targets": {}
+}

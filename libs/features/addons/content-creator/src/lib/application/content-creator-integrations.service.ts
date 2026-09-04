@@ -77,7 +77,7 @@ export class ContentCreatorIntegrationsService {
       },
       mediaStorage: {
         status: 'connected',
-        description: 'Tenant media library for assets and Media Studio',
+        description: 'Tenant media library for assets and uploads',
       },
       automations: {
         activeCount: automationCount,

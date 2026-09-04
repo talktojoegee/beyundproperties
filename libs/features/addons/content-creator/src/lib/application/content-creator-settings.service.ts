@@ -1,4 +1,5 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
+import { CREATOR_FEATURE_FLAGS } from '@saas/constants';
 import { PrismaService, Prisma } from '@saas/database';
 import { ContentCreatorAuditService } from './content-creator-audit.service';
 import { ContentCreatorDefaultsService } from './content-creator-defaults.service';
@@ -25,6 +26,16 @@ export class ContentCreatorSettingsService {
       aiPermissionLevel: settings.aiPermissionLevel,
       defaultBrandKitId: settings.defaultBrandKitId,
       requireApproval: Boolean(featureFlags['REQUIRE_APPROVAL']),
+      socialPublishingEnabled: this.isFlagEnabled(
+        featureFlags,
+        CREATOR_FEATURE_FLAGS.SOCIAL_PUBLISHING,
+        true,
+      ),
+      mediaStudioEnabled: this.isFlagEnabled(
+        featureFlags,
+        CREATOR_FEATURE_FLAGS.MEDIA_STUDIO,
+        true,
+      ),
     };
   }
 
@@ -36,6 +47,17 @@ export class ContentCreatorSettingsService {
   async requiresApproval(tenantId: string): Promise<boolean> {
     const flags = await this.getFeatureFlags(tenantId);
     return Boolean(flags['REQUIRE_APPROVAL']);
+  }
+
+  async assertSocialPublishingEnabled(tenantId: string) {
+    const flags = await this.getFeatureFlags(tenantId);
+    if (
+      !this.isFlagEnabled(flags, CREATOR_FEATURE_FLAGS.SOCIAL_PUBLISHING, true)
+    ) {
+      throw new BadRequestException(
+        'Social publishing is disabled for this workspace. Enable it in Content Creator → Settings to allow posting to any connected platform, or contact support if your workspace was restricted.',
+      );
+    }
   }
 
   async updateSettings(
@@ -80,5 +102,17 @@ export class ContentCreatorSettingsService {
       return {};
     }
     return value as Record<string, boolean>;
+  }
+
+  /** Missing flag defaults to `defaultValue` so existing tenants stay enabled. */
+  private isFlagEnabled(
+    flags: Record<string, boolean>,
+    key: string,
+    defaultValue: boolean,
+  ) {
+    if (!(key in flags)) {
+      return defaultValue;
+    }
+    return Boolean(flags[key]);
   }
 }

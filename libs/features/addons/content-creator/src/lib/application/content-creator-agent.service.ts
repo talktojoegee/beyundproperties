@@ -29,6 +29,7 @@ import {
   CREATOR_AGENT_MODULE,
 } from './content-creator-agent-tool-registry.service';
 import { ContentCreatorAgentToolExecutorService } from './content-creator-agent-tool-executor.service';
+import { formatCreatorToolResultsMarkdown } from './content-creator-agent-reply-formatter';
 
 const SUGGESTED_PROMPTS = [
   'Generate a LinkedIn post about our latest product update',
@@ -486,10 +487,5 @@ function resolveAssistantReply(
     return 'How can I help with your content today?';
   }
 
-  return executedResults
-    .map((result) => {
-      const payload = JSON.stringify(result.output, null, 2);
-      return `**${result.toolName}**\n\`\`\`json\n${payload}\n\`\`\``;
-    })
-    .join('\n\n');
+  return formatCreatorToolResultsMarkdown(executedResults);
 }

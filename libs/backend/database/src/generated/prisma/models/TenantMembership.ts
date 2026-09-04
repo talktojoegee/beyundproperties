@@ -258,6 +258,8 @@ export type TenantMembershipWhereInput = {
     Prisma.AiCreditBalanceNullableScalarRelationFilter,
     Prisma.AiCreditBalanceWhereInput
   > | null;
+  supportTicketsCreated?: Prisma.SupportTicketListRelationFilter;
+  supportTicketMessages?: Prisma.SupportTicketMessageListRelationFilter;
 };
 
 export type TenantMembershipOrderByWithRelationInput = {
@@ -292,6 +294,8 @@ export type TenantMembershipOrderByWithRelationInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentOrderByRelationAggregateInput;
   aiConversations?: Prisma.AiConversationOrderByRelationAggregateInput;
   aiCreditBalance?: Prisma.AiCreditBalanceOrderByWithRelationInput;
+  supportTicketsCreated?: Prisma.SupportTicketOrderByRelationAggregateInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageOrderByRelationAggregateInput;
 };
 
 export type TenantMembershipWhereUniqueInput = Prisma.AtLeast<
@@ -347,6 +351,8 @@ export type TenantMembershipWhereUniqueInput = Prisma.AtLeast<
       Prisma.AiCreditBalanceNullableScalarRelationFilter,
       Prisma.AiCreditBalanceWhereInput
     > | null;
+    supportTicketsCreated?: Prisma.SupportTicketListRelationFilter;
+    supportTicketMessages?: Prisma.SupportTicketMessageListRelationFilter;
   },
   'id' | 'tenantId_userId'
 >;
@@ -430,6 +436,8 @@ export type TenantMembershipCreateInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUncheckedCreateInput = {
@@ -462,6 +470,8 @@ export type TenantMembershipUncheckedCreateInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUpdateInput = {
@@ -500,6 +510,8 @@ export type TenantMembershipUpdateInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateInput = {
@@ -538,6 +550,8 @@ export type TenantMembershipUncheckedUpdateInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipCreateManyInput = {
@@ -1437,6 +1451,61 @@ export type TenantMembershipUpdateOneWithoutLogisticsShipmentsCreatedNestedInput
     >;
   };
 
+export type TenantMembershipCreateNestedOneWithoutSupportTicketsCreatedInput = {
+  create?: Prisma.XOR<
+    Prisma.TenantMembershipCreateWithoutSupportTicketsCreatedInput,
+    Prisma.TenantMembershipUncheckedCreateWithoutSupportTicketsCreatedInput
+  >;
+  connectOrCreate?: Prisma.TenantMembershipCreateOrConnectWithoutSupportTicketsCreatedInput;
+  connect?: Prisma.TenantMembershipWhereUniqueInput;
+};
+
+export type TenantMembershipUpdateOneRequiredWithoutSupportTicketsCreatedNestedInput =
+  {
+    create?: Prisma.XOR<
+      Prisma.TenantMembershipCreateWithoutSupportTicketsCreatedInput,
+      Prisma.TenantMembershipUncheckedCreateWithoutSupportTicketsCreatedInput
+    >;
+    connectOrCreate?: Prisma.TenantMembershipCreateOrConnectWithoutSupportTicketsCreatedInput;
+    upsert?: Prisma.TenantMembershipUpsertWithoutSupportTicketsCreatedInput;
+    connect?: Prisma.TenantMembershipWhereUniqueInput;
+    update?: Prisma.XOR<
+      Prisma.XOR<
+        Prisma.TenantMembershipUpdateToOneWithWhereWithoutSupportTicketsCreatedInput,
+        Prisma.TenantMembershipUpdateWithoutSupportTicketsCreatedInput
+      >,
+      Prisma.TenantMembershipUncheckedUpdateWithoutSupportTicketsCreatedInput
+    >;
+  };
+
+export type TenantMembershipCreateNestedOneWithoutSupportTicketMessagesInput = {
+  create?: Prisma.XOR<
+    Prisma.TenantMembershipCreateWithoutSupportTicketMessagesInput,
+    Prisma.TenantMembershipUncheckedCreateWithoutSupportTicketMessagesInput
+  >;
+  connectOrCreate?: Prisma.TenantMembershipCreateOrConnectWithoutSupportTicketMessagesInput;
+  connect?: Prisma.TenantMembershipWhereUniqueInput;
+};
+
+export type TenantMembershipUpdateOneWithoutSupportTicketMessagesNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.TenantMembershipCreateWithoutSupportTicketMessagesInput,
+    Prisma.TenantMembershipUncheckedCreateWithoutSupportTicketMessagesInput
+  >;
+  connectOrCreate?: Prisma.TenantMembershipCreateOrConnectWithoutSupportTicketMessagesInput;
+  upsert?: Prisma.TenantMembershipUpsertWithoutSupportTicketMessagesInput;
+  disconnect?: Prisma.TenantMembershipWhereInput | boolean;
+  delete?: Prisma.TenantMembershipWhereInput | boolean;
+  connect?: Prisma.TenantMembershipWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.TenantMembershipUpdateToOneWithWhereWithoutSupportTicketMessagesInput,
+      Prisma.TenantMembershipUpdateWithoutSupportTicketMessagesInput
+    >,
+    Prisma.TenantMembershipUncheckedUpdateWithoutSupportTicketMessagesInput
+  >;
+};
+
 export type TenantMembershipCreateWithoutTenantInput = {
   id?: string;
   status?: $Enums.MembershipStatus;
@@ -1466,6 +1535,8 @@ export type TenantMembershipCreateWithoutTenantInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUncheckedCreateWithoutTenantInput = {
@@ -1497,6 +1568,8 @@ export type TenantMembershipUncheckedCreateWithoutTenantInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipCreateOrConnectWithoutTenantInput = {
@@ -1596,6 +1669,8 @@ export type TenantMembershipCreateWithoutUserInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUncheckedCreateWithoutUserInput = {
@@ -1627,6 +1702,8 @@ export type TenantMembershipUncheckedCreateWithoutUserInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipCreateOrConnectWithoutUserInput = {
@@ -1701,6 +1778,8 @@ export type TenantMembershipCreateWithoutRolesInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUncheckedCreateWithoutRolesInput = {
@@ -1732,6 +1811,8 @@ export type TenantMembershipUncheckedCreateWithoutRolesInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipCreateOrConnectWithoutRolesInput = {
@@ -1797,6 +1878,8 @@ export type TenantMembershipUpdateWithoutRolesInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateWithoutRolesInput = {
@@ -1834,6 +1917,8 @@ export type TenantMembershipUncheckedUpdateWithoutRolesInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipCreateWithoutCrmActivitiesInput = {
@@ -1865,6 +1950,8 @@ export type TenantMembershipCreateWithoutCrmActivitiesInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUncheckedCreateWithoutCrmActivitiesInput = {
@@ -1896,6 +1983,8 @@ export type TenantMembershipUncheckedCreateWithoutCrmActivitiesInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipCreateOrConnectWithoutCrmActivitiesInput = {
@@ -1961,6 +2050,8 @@ export type TenantMembershipUpdateWithoutCrmActivitiesInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateWithoutCrmActivitiesInput = {
@@ -1998,6 +2089,8 @@ export type TenantMembershipUncheckedUpdateWithoutCrmActivitiesInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipCreateWithoutCrmInvoicesCreatedInput = {
@@ -2029,6 +2122,8 @@ export type TenantMembershipCreateWithoutCrmInvoicesCreatedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUncheckedCreateWithoutCrmInvoicesCreatedInput = {
@@ -2060,6 +2155,8 @@ export type TenantMembershipUncheckedCreateWithoutCrmInvoicesCreatedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipCreateOrConnectWithoutCrmInvoicesCreatedInput = {
@@ -2126,6 +2223,8 @@ export type TenantMembershipUpdateWithoutCrmInvoicesCreatedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateWithoutCrmInvoicesCreatedInput = {
@@ -2163,6 +2262,8 @@ export type TenantMembershipUncheckedUpdateWithoutCrmInvoicesCreatedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipCreateWithoutCrmStockMovementsInput = {
@@ -2194,6 +2295,8 @@ export type TenantMembershipCreateWithoutCrmStockMovementsInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUncheckedCreateWithoutCrmStockMovementsInput = {
@@ -2225,6 +2328,8 @@ export type TenantMembershipUncheckedCreateWithoutCrmStockMovementsInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipCreateOrConnectWithoutCrmStockMovementsInput = {
@@ -2291,6 +2396,8 @@ export type TenantMembershipUpdateWithoutCrmStockMovementsInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateWithoutCrmStockMovementsInput = {
@@ -2328,6 +2435,8 @@ export type TenantMembershipUncheckedUpdateWithoutCrmStockMovementsInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipCreateWithoutAccountingJournalEntriesCreatedInput =
@@ -2360,6 +2469,8 @@ export type TenantMembershipCreateWithoutAccountingJournalEntriesCreatedInput =
     logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
     aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
     aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+    supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+    supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
   };
 
 export type TenantMembershipUncheckedCreateWithoutAccountingJournalEntriesCreatedInput =
@@ -2392,6 +2503,8 @@ export type TenantMembershipUncheckedCreateWithoutAccountingJournalEntriesCreate
     logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
     aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
     aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+    supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+    supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
   };
 
 export type TenantMembershipCreateOrConnectWithoutAccountingJournalEntriesCreatedInput =
@@ -2461,6 +2574,8 @@ export type TenantMembershipUpdateWithoutAccountingJournalEntriesCreatedInput =
     logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
     aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
     aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+    supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+    supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
   };
 
 export type TenantMembershipUncheckedUpdateWithoutAccountingJournalEntriesCreatedInput =
@@ -2499,6 +2614,8 @@ export type TenantMembershipUncheckedUpdateWithoutAccountingJournalEntriesCreate
     logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
     aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
     aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+    supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+    supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
   };
 
 export type TenantMembershipCreateWithoutTenantMediaSharesReceivedInput = {
@@ -2530,6 +2647,8 @@ export type TenantMembershipCreateWithoutTenantMediaSharesReceivedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUncheckedCreateWithoutTenantMediaSharesReceivedInput =
@@ -2562,6 +2681,8 @@ export type TenantMembershipUncheckedCreateWithoutTenantMediaSharesReceivedInput
     logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
     aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
     aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+    supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+    supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
   };
 
 export type TenantMembershipCreateOrConnectWithoutTenantMediaSharesReceivedInput =
@@ -2629,6 +2750,8 @@ export type TenantMembershipUpdateWithoutTenantMediaSharesReceivedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateWithoutTenantMediaSharesReceivedInput =
@@ -2667,6 +2790,8 @@ export type TenantMembershipUncheckedUpdateWithoutTenantMediaSharesReceivedInput
     logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
     aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
     aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+    supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+    supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
   };
 
 export type TenantMembershipCreateWithoutProjectsCreatedInput = {
@@ -2698,6 +2823,8 @@ export type TenantMembershipCreateWithoutProjectsCreatedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUncheckedCreateWithoutProjectsCreatedInput = {
@@ -2729,6 +2856,8 @@ export type TenantMembershipUncheckedCreateWithoutProjectsCreatedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipCreateOrConnectWithoutProjectsCreatedInput = {
@@ -2768,6 +2897,8 @@ export type TenantMembershipCreateWithoutProjectsCompletedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUncheckedCreateWithoutProjectsCompletedInput = {
@@ -2799,6 +2930,8 @@ export type TenantMembershipUncheckedCreateWithoutProjectsCompletedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipCreateOrConnectWithoutProjectsCompletedInput = {
@@ -2864,6 +2997,8 @@ export type TenantMembershipUpdateWithoutProjectsCreatedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateWithoutProjectsCreatedInput = {
@@ -2901,6 +3036,8 @@ export type TenantMembershipUncheckedUpdateWithoutProjectsCreatedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUpsertWithoutProjectsCompletedInput = {
@@ -2959,6 +3096,8 @@ export type TenantMembershipUpdateWithoutProjectsCompletedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateWithoutProjectsCompletedInput = {
@@ -2996,6 +3135,8 @@ export type TenantMembershipUncheckedUpdateWithoutProjectsCompletedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipCreateWithoutProjectMembersInput = {
@@ -3027,6 +3168,8 @@ export type TenantMembershipCreateWithoutProjectMembersInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUncheckedCreateWithoutProjectMembersInput = {
@@ -3058,6 +3201,8 @@ export type TenantMembershipUncheckedCreateWithoutProjectMembersInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipCreateOrConnectWithoutProjectMembersInput = {
@@ -3123,6 +3268,8 @@ export type TenantMembershipUpdateWithoutProjectMembersInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateWithoutProjectMembersInput = {
@@ -3160,6 +3307,8 @@ export type TenantMembershipUncheckedUpdateWithoutProjectMembersInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipCreateWithoutProjectTasksCreatedInput = {
@@ -3191,6 +3340,8 @@ export type TenantMembershipCreateWithoutProjectTasksCreatedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUncheckedCreateWithoutProjectTasksCreatedInput = {
@@ -3222,6 +3373,8 @@ export type TenantMembershipUncheckedCreateWithoutProjectTasksCreatedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipCreateOrConnectWithoutProjectTasksCreatedInput = {
@@ -3261,6 +3414,8 @@ export type TenantMembershipCreateWithoutProjectTasksCompletedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUncheckedCreateWithoutProjectTasksCompletedInput = {
@@ -3292,6 +3447,8 @@ export type TenantMembershipUncheckedCreateWithoutProjectTasksCompletedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipCreateOrConnectWithoutProjectTasksCompletedInput = {
@@ -3358,6 +3515,8 @@ export type TenantMembershipUpdateWithoutProjectTasksCreatedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateWithoutProjectTasksCreatedInput = {
@@ -3395,6 +3554,8 @@ export type TenantMembershipUncheckedUpdateWithoutProjectTasksCreatedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUpsertWithoutProjectTasksCompletedInput = {
@@ -3453,6 +3614,8 @@ export type TenantMembershipUpdateWithoutProjectTasksCompletedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateWithoutProjectTasksCompletedInput = {
@@ -3490,6 +3653,8 @@ export type TenantMembershipUncheckedUpdateWithoutProjectTasksCompletedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipCreateWithoutProjectTaskCommentsInput = {
@@ -3521,6 +3686,8 @@ export type TenantMembershipCreateWithoutProjectTaskCommentsInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUncheckedCreateWithoutProjectTaskCommentsInput = {
@@ -3552,6 +3719,8 @@ export type TenantMembershipUncheckedCreateWithoutProjectTaskCommentsInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipCreateOrConnectWithoutProjectTaskCommentsInput = {
@@ -3618,6 +3787,8 @@ export type TenantMembershipUpdateWithoutProjectTaskCommentsInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateWithoutProjectTaskCommentsInput = {
@@ -3655,6 +3826,8 @@ export type TenantMembershipUncheckedUpdateWithoutProjectTaskCommentsInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipCreateWithoutProjectExpensesCreatedInput = {
@@ -3686,6 +3859,8 @@ export type TenantMembershipCreateWithoutProjectExpensesCreatedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUncheckedCreateWithoutProjectExpensesCreatedInput =
@@ -3718,6 +3893,8 @@ export type TenantMembershipUncheckedCreateWithoutProjectExpensesCreatedInput =
     logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
     aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
     aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+    supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+    supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
   };
 
 export type TenantMembershipCreateOrConnectWithoutProjectExpensesCreatedInput =
@@ -3785,6 +3962,8 @@ export type TenantMembershipUpdateWithoutProjectExpensesCreatedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateWithoutProjectExpensesCreatedInput =
@@ -3823,6 +4002,8 @@ export type TenantMembershipUncheckedUpdateWithoutProjectExpensesCreatedInput =
     logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
     aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
     aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+    supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+    supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
   };
 
 export type TenantMembershipCreateWithoutProjectIncomesCreatedInput = {
@@ -3854,6 +4035,8 @@ export type TenantMembershipCreateWithoutProjectIncomesCreatedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUncheckedCreateWithoutProjectIncomesCreatedInput = {
@@ -3885,6 +4068,8 @@ export type TenantMembershipUncheckedCreateWithoutProjectIncomesCreatedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipCreateOrConnectWithoutProjectIncomesCreatedInput = {
@@ -3951,6 +4136,8 @@ export type TenantMembershipUpdateWithoutProjectIncomesCreatedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateWithoutProjectIncomesCreatedInput = {
@@ -3988,6 +4175,8 @@ export type TenantMembershipUncheckedUpdateWithoutProjectIncomesCreatedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipCreateWithoutWorkflowRequestsCreatedInput = {
@@ -4019,6 +4208,8 @@ export type TenantMembershipCreateWithoutWorkflowRequestsCreatedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUncheckedCreateWithoutWorkflowRequestsCreatedInput =
@@ -4051,6 +4242,8 @@ export type TenantMembershipUncheckedCreateWithoutWorkflowRequestsCreatedInput =
     logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
     aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
     aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+    supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+    supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
   };
 
 export type TenantMembershipCreateOrConnectWithoutWorkflowRequestsCreatedInput =
@@ -4118,6 +4311,8 @@ export type TenantMembershipUpdateWithoutWorkflowRequestsCreatedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateWithoutWorkflowRequestsCreatedInput =
@@ -4156,6 +4351,8 @@ export type TenantMembershipUncheckedUpdateWithoutWorkflowRequestsCreatedInput =
     logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
     aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
     aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+    supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+    supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
   };
 
 export type TenantMembershipCreateWithoutWorkflowActionsPerformedInput = {
@@ -4187,6 +4384,8 @@ export type TenantMembershipCreateWithoutWorkflowActionsPerformedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUncheckedCreateWithoutWorkflowActionsPerformedInput =
@@ -4219,6 +4418,8 @@ export type TenantMembershipUncheckedCreateWithoutWorkflowActionsPerformedInput 
     logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
     aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
     aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+    supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+    supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
   };
 
 export type TenantMembershipCreateOrConnectWithoutWorkflowActionsPerformedInput =
@@ -4286,6 +4487,8 @@ export type TenantMembershipUpdateWithoutWorkflowActionsPerformedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateWithoutWorkflowActionsPerformedInput =
@@ -4324,6 +4527,8 @@ export type TenantMembershipUncheckedUpdateWithoutWorkflowActionsPerformedInput 
     logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
     aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
     aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+    supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+    supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
   };
 
 export type TenantMembershipCreateWithoutCalendarEntriesCreatedInput = {
@@ -4355,6 +4560,8 @@ export type TenantMembershipCreateWithoutCalendarEntriesCreatedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUncheckedCreateWithoutCalendarEntriesCreatedInput =
@@ -4387,6 +4594,8 @@ export type TenantMembershipUncheckedCreateWithoutCalendarEntriesCreatedInput =
     logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
     aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
     aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+    supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+    supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
   };
 
 export type TenantMembershipCreateOrConnectWithoutCalendarEntriesCreatedInput =
@@ -4454,6 +4663,8 @@ export type TenantMembershipUpdateWithoutCalendarEntriesCreatedInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateWithoutCalendarEntriesCreatedInput =
@@ -4492,6 +4703,8 @@ export type TenantMembershipUncheckedUpdateWithoutCalendarEntriesCreatedInput =
     logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
     aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
     aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+    supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+    supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
   };
 
 export type TenantMembershipCreateWithoutAiConversationsInput = {
@@ -4523,6 +4736,8 @@ export type TenantMembershipCreateWithoutAiConversationsInput = {
   calendarEntriesCreated?: Prisma.CalendarEntryCreateNestedManyWithoutCreatedByInput;
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUncheckedCreateWithoutAiConversationsInput = {
@@ -4554,6 +4769,8 @@ export type TenantMembershipUncheckedCreateWithoutAiConversationsInput = {
   calendarEntriesCreated?: Prisma.CalendarEntryUncheckedCreateNestedManyWithoutCreatedByInput;
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipCreateOrConnectWithoutAiConversationsInput = {
@@ -4619,6 +4836,8 @@ export type TenantMembershipUpdateWithoutAiConversationsInput = {
   calendarEntriesCreated?: Prisma.CalendarEntryUpdateManyWithoutCreatedByNestedInput;
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateWithoutAiConversationsInput = {
@@ -4656,6 +4875,8 @@ export type TenantMembershipUncheckedUpdateWithoutAiConversationsInput = {
   calendarEntriesCreated?: Prisma.CalendarEntryUncheckedUpdateManyWithoutCreatedByNestedInput;
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipCreateWithoutAiCreditBalanceInput = {
@@ -4687,6 +4908,8 @@ export type TenantMembershipCreateWithoutAiCreditBalanceInput = {
   calendarEntriesCreated?: Prisma.CalendarEntryCreateNestedManyWithoutCreatedByInput;
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUncheckedCreateWithoutAiCreditBalanceInput = {
@@ -4718,6 +4941,8 @@ export type TenantMembershipUncheckedCreateWithoutAiCreditBalanceInput = {
   calendarEntriesCreated?: Prisma.CalendarEntryUncheckedCreateNestedManyWithoutCreatedByInput;
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipCreateOrConnectWithoutAiCreditBalanceInput = {
@@ -4783,6 +5008,8 @@ export type TenantMembershipUpdateWithoutAiCreditBalanceInput = {
   calendarEntriesCreated?: Prisma.CalendarEntryUpdateManyWithoutCreatedByNestedInput;
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateWithoutAiCreditBalanceInput = {
@@ -4820,6 +5047,8 @@ export type TenantMembershipUncheckedUpdateWithoutAiCreditBalanceInput = {
   calendarEntriesCreated?: Prisma.CalendarEntryUncheckedUpdateManyWithoutCreatedByNestedInput;
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipCreateWithoutLogisticsShipmentsCreatedInput = {
@@ -4851,6 +5080,8 @@ export type TenantMembershipCreateWithoutLogisticsShipmentsCreatedInput = {
   calendarEntriesCreated?: Prisma.CalendarEntryCreateNestedManyWithoutCreatedByInput;
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
 };
 
 export type TenantMembershipUncheckedCreateWithoutLogisticsShipmentsCreatedInput =
@@ -4883,6 +5114,8 @@ export type TenantMembershipUncheckedCreateWithoutLogisticsShipmentsCreatedInput
     calendarEntriesCreated?: Prisma.CalendarEntryUncheckedCreateNestedManyWithoutCreatedByInput;
     aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
     aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+    supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+    supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
   };
 
 export type TenantMembershipCreateOrConnectWithoutLogisticsShipmentsCreatedInput =
@@ -4950,6 +5183,8 @@ export type TenantMembershipUpdateWithoutLogisticsShipmentsCreatedInput = {
   calendarEntriesCreated?: Prisma.CalendarEntryUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateWithoutLogisticsShipmentsCreatedInput =
@@ -4988,7 +5223,355 @@ export type TenantMembershipUncheckedUpdateWithoutLogisticsShipmentsCreatedInput
     calendarEntriesCreated?: Prisma.CalendarEntryUncheckedUpdateManyWithoutCreatedByNestedInput;
     aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
     aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+    supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+    supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
   };
+
+export type TenantMembershipCreateWithoutSupportTicketsCreatedInput = {
+  id?: string;
+  status?: $Enums.MembershipStatus;
+  isOwner?: boolean;
+  joinedAt?: Date | string;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput;
+  user: Prisma.UserCreateNestedOneWithoutMembershipsInput;
+  roles?: Prisma.UserRoleCreateNestedManyWithoutMembershipInput;
+  crmActivities?: Prisma.CrmActivityCreateNestedManyWithoutCreatedByInput;
+  crmStockMovements?: Prisma.CrmStockMovementCreateNestedManyWithoutCreatedByInput;
+  crmInvoicesCreated?: Prisma.CrmInvoiceCreateNestedManyWithoutCreatedByInput;
+  accountingJournalEntriesCreated?: Prisma.AccountingJournalEntryCreateNestedManyWithoutCreatedByInput;
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareCreateNestedManyWithoutSharedWithInput;
+  projectsCreated?: Prisma.ProjectCreateNestedManyWithoutCreatedByInput;
+  projectsCompleted?: Prisma.ProjectCreateNestedManyWithoutCompletedByInput;
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutMembershipInput;
+  projectTasksCreated?: Prisma.ProjectTaskCreateNestedManyWithoutCreatedByInput;
+  projectTasksCompleted?: Prisma.ProjectTaskCreateNestedManyWithoutCompletedByInput;
+  projectTaskComments?: Prisma.ProjectTaskCommentCreateNestedManyWithoutAuthorInput;
+  projectExpensesCreated?: Prisma.ProjectExpenseCreateNestedManyWithoutCreatedByInput;
+  projectIncomesCreated?: Prisma.ProjectIncomeCreateNestedManyWithoutCreatedByInput;
+  workflowRequestsCreated?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterInput;
+  workflowActionsPerformed?: Prisma.WorkflowActionCreateNestedManyWithoutActorInput;
+  calendarEntriesCreated?: Prisma.CalendarEntryCreateNestedManyWithoutCreatedByInput;
+  logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
+  aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
+  aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput;
+};
+
+export type TenantMembershipUncheckedCreateWithoutSupportTicketsCreatedInput = {
+  id?: string;
+  tenantId: string;
+  userId: string;
+  status?: $Enums.MembershipStatus;
+  isOwner?: boolean;
+  joinedAt?: Date | string;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutMembershipInput;
+  crmActivities?: Prisma.CrmActivityUncheckedCreateNestedManyWithoutCreatedByInput;
+  crmStockMovements?: Prisma.CrmStockMovementUncheckedCreateNestedManyWithoutCreatedByInput;
+  crmInvoicesCreated?: Prisma.CrmInvoiceUncheckedCreateNestedManyWithoutCreatedByInput;
+  accountingJournalEntriesCreated?: Prisma.AccountingJournalEntryUncheckedCreateNestedManyWithoutCreatedByInput;
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutSharedWithInput;
+  projectsCreated?: Prisma.ProjectUncheckedCreateNestedManyWithoutCreatedByInput;
+  projectsCompleted?: Prisma.ProjectUncheckedCreateNestedManyWithoutCompletedByInput;
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutMembershipInput;
+  projectTasksCreated?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutCreatedByInput;
+  projectTasksCompleted?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutCompletedByInput;
+  projectTaskComments?: Prisma.ProjectTaskCommentUncheckedCreateNestedManyWithoutAuthorInput;
+  projectExpensesCreated?: Prisma.ProjectExpenseUncheckedCreateNestedManyWithoutCreatedByInput;
+  projectIncomesCreated?: Prisma.ProjectIncomeUncheckedCreateNestedManyWithoutCreatedByInput;
+  workflowRequestsCreated?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterInput;
+  workflowActionsPerformed?: Prisma.WorkflowActionUncheckedCreateNestedManyWithoutActorInput;
+  calendarEntriesCreated?: Prisma.CalendarEntryUncheckedCreateNestedManyWithoutCreatedByInput;
+  logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
+  aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
+  aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput;
+};
+
+export type TenantMembershipCreateOrConnectWithoutSupportTicketsCreatedInput = {
+  where: Prisma.TenantMembershipWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.TenantMembershipCreateWithoutSupportTicketsCreatedInput,
+    Prisma.TenantMembershipUncheckedCreateWithoutSupportTicketsCreatedInput
+  >;
+};
+
+export type TenantMembershipUpsertWithoutSupportTicketsCreatedInput = {
+  update: Prisma.XOR<
+    Prisma.TenantMembershipUpdateWithoutSupportTicketsCreatedInput,
+    Prisma.TenantMembershipUncheckedUpdateWithoutSupportTicketsCreatedInput
+  >;
+  create: Prisma.XOR<
+    Prisma.TenantMembershipCreateWithoutSupportTicketsCreatedInput,
+    Prisma.TenantMembershipUncheckedCreateWithoutSupportTicketsCreatedInput
+  >;
+  where?: Prisma.TenantMembershipWhereInput;
+};
+
+export type TenantMembershipUpdateToOneWithWhereWithoutSupportTicketsCreatedInput =
+  {
+    where?: Prisma.TenantMembershipWhereInput;
+    data: Prisma.XOR<
+      Prisma.TenantMembershipUpdateWithoutSupportTicketsCreatedInput,
+      Prisma.TenantMembershipUncheckedUpdateWithoutSupportTicketsCreatedInput
+    >;
+  };
+
+export type TenantMembershipUpdateWithoutSupportTicketsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?:
+    | Prisma.EnumMembershipStatusFieldUpdateOperationsInput
+    | $Enums.MembershipStatus;
+  isOwner?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput;
+  user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput;
+  roles?: Prisma.UserRoleUpdateManyWithoutMembershipNestedInput;
+  crmActivities?: Prisma.CrmActivityUpdateManyWithoutCreatedByNestedInput;
+  crmStockMovements?: Prisma.CrmStockMovementUpdateManyWithoutCreatedByNestedInput;
+  crmInvoicesCreated?: Prisma.CrmInvoiceUpdateManyWithoutCreatedByNestedInput;
+  accountingJournalEntriesCreated?: Prisma.AccountingJournalEntryUpdateManyWithoutCreatedByNestedInput;
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareUpdateManyWithoutSharedWithNestedInput;
+  projectsCreated?: Prisma.ProjectUpdateManyWithoutCreatedByNestedInput;
+  projectsCompleted?: Prisma.ProjectUpdateManyWithoutCompletedByNestedInput;
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutMembershipNestedInput;
+  projectTasksCreated?: Prisma.ProjectTaskUpdateManyWithoutCreatedByNestedInput;
+  projectTasksCompleted?: Prisma.ProjectTaskUpdateManyWithoutCompletedByNestedInput;
+  projectTaskComments?: Prisma.ProjectTaskCommentUpdateManyWithoutAuthorNestedInput;
+  projectExpensesCreated?: Prisma.ProjectExpenseUpdateManyWithoutCreatedByNestedInput;
+  projectIncomesCreated?: Prisma.ProjectIncomeUpdateManyWithoutCreatedByNestedInput;
+  workflowRequestsCreated?: Prisma.WorkflowRequestUpdateManyWithoutRequesterNestedInput;
+  workflowActionsPerformed?: Prisma.WorkflowActionUpdateManyWithoutActorNestedInput;
+  calendarEntriesCreated?: Prisma.CalendarEntryUpdateManyWithoutCreatedByNestedInput;
+  logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
+  aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
+  aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
+};
+
+export type TenantMembershipUncheckedUpdateWithoutSupportTicketsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string;
+  userId?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?:
+    | Prisma.EnumMembershipStatusFieldUpdateOperationsInput
+    | $Enums.MembershipStatus;
+  isOwner?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutMembershipNestedInput;
+  crmActivities?: Prisma.CrmActivityUncheckedUpdateManyWithoutCreatedByNestedInput;
+  crmStockMovements?: Prisma.CrmStockMovementUncheckedUpdateManyWithoutCreatedByNestedInput;
+  crmInvoicesCreated?: Prisma.CrmInvoiceUncheckedUpdateManyWithoutCreatedByNestedInput;
+  accountingJournalEntriesCreated?: Prisma.AccountingJournalEntryUncheckedUpdateManyWithoutCreatedByNestedInput;
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutSharedWithNestedInput;
+  projectsCreated?: Prisma.ProjectUncheckedUpdateManyWithoutCreatedByNestedInput;
+  projectsCompleted?: Prisma.ProjectUncheckedUpdateManyWithoutCompletedByNestedInput;
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutMembershipNestedInput;
+  projectTasksCreated?: Prisma.ProjectTaskUncheckedUpdateManyWithoutCreatedByNestedInput;
+  projectTasksCompleted?: Prisma.ProjectTaskUncheckedUpdateManyWithoutCompletedByNestedInput;
+  projectTaskComments?: Prisma.ProjectTaskCommentUncheckedUpdateManyWithoutAuthorNestedInput;
+  projectExpensesCreated?: Prisma.ProjectExpenseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  projectIncomesCreated?: Prisma.ProjectIncomeUncheckedUpdateManyWithoutCreatedByNestedInput;
+  workflowRequestsCreated?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterNestedInput;
+  workflowActionsPerformed?: Prisma.WorkflowActionUncheckedUpdateManyWithoutActorNestedInput;
+  calendarEntriesCreated?: Prisma.CalendarEntryUncheckedUpdateManyWithoutCreatedByNestedInput;
+  logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
+  aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
+  aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
+};
+
+export type TenantMembershipCreateWithoutSupportTicketMessagesInput = {
+  id?: string;
+  status?: $Enums.MembershipStatus;
+  isOwner?: boolean;
+  joinedAt?: Date | string;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput;
+  user: Prisma.UserCreateNestedOneWithoutMembershipsInput;
+  roles?: Prisma.UserRoleCreateNestedManyWithoutMembershipInput;
+  crmActivities?: Prisma.CrmActivityCreateNestedManyWithoutCreatedByInput;
+  crmStockMovements?: Prisma.CrmStockMovementCreateNestedManyWithoutCreatedByInput;
+  crmInvoicesCreated?: Prisma.CrmInvoiceCreateNestedManyWithoutCreatedByInput;
+  accountingJournalEntriesCreated?: Prisma.AccountingJournalEntryCreateNestedManyWithoutCreatedByInput;
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareCreateNestedManyWithoutSharedWithInput;
+  projectsCreated?: Prisma.ProjectCreateNestedManyWithoutCreatedByInput;
+  projectsCompleted?: Prisma.ProjectCreateNestedManyWithoutCompletedByInput;
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutMembershipInput;
+  projectTasksCreated?: Prisma.ProjectTaskCreateNestedManyWithoutCreatedByInput;
+  projectTasksCompleted?: Prisma.ProjectTaskCreateNestedManyWithoutCompletedByInput;
+  projectTaskComments?: Prisma.ProjectTaskCommentCreateNestedManyWithoutAuthorInput;
+  projectExpensesCreated?: Prisma.ProjectExpenseCreateNestedManyWithoutCreatedByInput;
+  projectIncomesCreated?: Prisma.ProjectIncomeCreateNestedManyWithoutCreatedByInput;
+  workflowRequestsCreated?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterInput;
+  workflowActionsPerformed?: Prisma.WorkflowActionCreateNestedManyWithoutActorInput;
+  calendarEntriesCreated?: Prisma.CalendarEntryCreateNestedManyWithoutCreatedByInput;
+  logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput;
+  aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput;
+  aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput;
+};
+
+export type TenantMembershipUncheckedCreateWithoutSupportTicketMessagesInput = {
+  id?: string;
+  tenantId: string;
+  userId: string;
+  status?: $Enums.MembershipStatus;
+  isOwner?: boolean;
+  joinedAt?: Date | string;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutMembershipInput;
+  crmActivities?: Prisma.CrmActivityUncheckedCreateNestedManyWithoutCreatedByInput;
+  crmStockMovements?: Prisma.CrmStockMovementUncheckedCreateNestedManyWithoutCreatedByInput;
+  crmInvoicesCreated?: Prisma.CrmInvoiceUncheckedCreateNestedManyWithoutCreatedByInput;
+  accountingJournalEntriesCreated?: Prisma.AccountingJournalEntryUncheckedCreateNestedManyWithoutCreatedByInput;
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutSharedWithInput;
+  projectsCreated?: Prisma.ProjectUncheckedCreateNestedManyWithoutCreatedByInput;
+  projectsCompleted?: Prisma.ProjectUncheckedCreateNestedManyWithoutCompletedByInput;
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutMembershipInput;
+  projectTasksCreated?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutCreatedByInput;
+  projectTasksCompleted?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutCompletedByInput;
+  projectTaskComments?: Prisma.ProjectTaskCommentUncheckedCreateNestedManyWithoutAuthorInput;
+  projectExpensesCreated?: Prisma.ProjectExpenseUncheckedCreateNestedManyWithoutCreatedByInput;
+  projectIncomesCreated?: Prisma.ProjectIncomeUncheckedCreateNestedManyWithoutCreatedByInput;
+  workflowRequestsCreated?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterInput;
+  workflowActionsPerformed?: Prisma.WorkflowActionUncheckedCreateNestedManyWithoutActorInput;
+  calendarEntriesCreated?: Prisma.CalendarEntryUncheckedCreateNestedManyWithoutCreatedByInput;
+  logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput;
+  aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput;
+  aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput;
+};
+
+export type TenantMembershipCreateOrConnectWithoutSupportTicketMessagesInput = {
+  where: Prisma.TenantMembershipWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.TenantMembershipCreateWithoutSupportTicketMessagesInput,
+    Prisma.TenantMembershipUncheckedCreateWithoutSupportTicketMessagesInput
+  >;
+};
+
+export type TenantMembershipUpsertWithoutSupportTicketMessagesInput = {
+  update: Prisma.XOR<
+    Prisma.TenantMembershipUpdateWithoutSupportTicketMessagesInput,
+    Prisma.TenantMembershipUncheckedUpdateWithoutSupportTicketMessagesInput
+  >;
+  create: Prisma.XOR<
+    Prisma.TenantMembershipCreateWithoutSupportTicketMessagesInput,
+    Prisma.TenantMembershipUncheckedCreateWithoutSupportTicketMessagesInput
+  >;
+  where?: Prisma.TenantMembershipWhereInput;
+};
+
+export type TenantMembershipUpdateToOneWithWhereWithoutSupportTicketMessagesInput =
+  {
+    where?: Prisma.TenantMembershipWhereInput;
+    data: Prisma.XOR<
+      Prisma.TenantMembershipUpdateWithoutSupportTicketMessagesInput,
+      Prisma.TenantMembershipUncheckedUpdateWithoutSupportTicketMessagesInput
+    >;
+  };
+
+export type TenantMembershipUpdateWithoutSupportTicketMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?:
+    | Prisma.EnumMembershipStatusFieldUpdateOperationsInput
+    | $Enums.MembershipStatus;
+  isOwner?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput;
+  user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput;
+  roles?: Prisma.UserRoleUpdateManyWithoutMembershipNestedInput;
+  crmActivities?: Prisma.CrmActivityUpdateManyWithoutCreatedByNestedInput;
+  crmStockMovements?: Prisma.CrmStockMovementUpdateManyWithoutCreatedByNestedInput;
+  crmInvoicesCreated?: Prisma.CrmInvoiceUpdateManyWithoutCreatedByNestedInput;
+  accountingJournalEntriesCreated?: Prisma.AccountingJournalEntryUpdateManyWithoutCreatedByNestedInput;
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareUpdateManyWithoutSharedWithNestedInput;
+  projectsCreated?: Prisma.ProjectUpdateManyWithoutCreatedByNestedInput;
+  projectsCompleted?: Prisma.ProjectUpdateManyWithoutCompletedByNestedInput;
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutMembershipNestedInput;
+  projectTasksCreated?: Prisma.ProjectTaskUpdateManyWithoutCreatedByNestedInput;
+  projectTasksCompleted?: Prisma.ProjectTaskUpdateManyWithoutCompletedByNestedInput;
+  projectTaskComments?: Prisma.ProjectTaskCommentUpdateManyWithoutAuthorNestedInput;
+  projectExpensesCreated?: Prisma.ProjectExpenseUpdateManyWithoutCreatedByNestedInput;
+  projectIncomesCreated?: Prisma.ProjectIncomeUpdateManyWithoutCreatedByNestedInput;
+  workflowRequestsCreated?: Prisma.WorkflowRequestUpdateManyWithoutRequesterNestedInput;
+  workflowActionsPerformed?: Prisma.WorkflowActionUpdateManyWithoutActorNestedInput;
+  calendarEntriesCreated?: Prisma.CalendarEntryUpdateManyWithoutCreatedByNestedInput;
+  logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
+  aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
+  aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+};
+
+export type TenantMembershipUncheckedUpdateWithoutSupportTicketMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string;
+  userId?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?:
+    | Prisma.EnumMembershipStatusFieldUpdateOperationsInput
+    | $Enums.MembershipStatus;
+  isOwner?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutMembershipNestedInput;
+  crmActivities?: Prisma.CrmActivityUncheckedUpdateManyWithoutCreatedByNestedInput;
+  crmStockMovements?: Prisma.CrmStockMovementUncheckedUpdateManyWithoutCreatedByNestedInput;
+  crmInvoicesCreated?: Prisma.CrmInvoiceUncheckedUpdateManyWithoutCreatedByNestedInput;
+  accountingJournalEntriesCreated?: Prisma.AccountingJournalEntryUncheckedUpdateManyWithoutCreatedByNestedInput;
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutSharedWithNestedInput;
+  projectsCreated?: Prisma.ProjectUncheckedUpdateManyWithoutCreatedByNestedInput;
+  projectsCompleted?: Prisma.ProjectUncheckedUpdateManyWithoutCompletedByNestedInput;
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutMembershipNestedInput;
+  projectTasksCreated?: Prisma.ProjectTaskUncheckedUpdateManyWithoutCreatedByNestedInput;
+  projectTasksCompleted?: Prisma.ProjectTaskUncheckedUpdateManyWithoutCompletedByNestedInput;
+  projectTaskComments?: Prisma.ProjectTaskCommentUncheckedUpdateManyWithoutAuthorNestedInput;
+  projectExpensesCreated?: Prisma.ProjectExpenseUncheckedUpdateManyWithoutCreatedByNestedInput;
+  projectIncomesCreated?: Prisma.ProjectIncomeUncheckedUpdateManyWithoutCreatedByNestedInput;
+  workflowRequestsCreated?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterNestedInput;
+  workflowActionsPerformed?: Prisma.WorkflowActionUncheckedUpdateManyWithoutActorNestedInput;
+  calendarEntriesCreated?: Prisma.CalendarEntryUncheckedUpdateManyWithoutCreatedByNestedInput;
+  logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
+  aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
+  aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+};
 
 export type TenantMembershipCreateManyTenantInput = {
   id?: string;
@@ -5036,6 +5619,8 @@ export type TenantMembershipUpdateWithoutTenantInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateWithoutTenantInput = {
@@ -5073,6 +5658,8 @@ export type TenantMembershipUncheckedUpdateWithoutTenantInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateManyWithoutTenantInput = {
@@ -5138,6 +5725,8 @@ export type TenantMembershipUpdateWithoutUserInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateWithoutUserInput = {
@@ -5175,6 +5764,8 @@ export type TenantMembershipUncheckedUpdateWithoutUserInput = {
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput;
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput;
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput;
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput;
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput;
 };
 
 export type TenantMembershipUncheckedUpdateManyWithoutUserInput = {
@@ -5218,6 +5809,8 @@ export type TenantMembershipCountOutputType = {
   calendarEntriesCreated: number;
   logisticsShipmentsCreated: number;
   aiConversations: number;
+  supportTicketsCreated: number;
+  supportTicketMessages: number;
 };
 
 export type TenantMembershipCountOutputTypeSelect<
@@ -5279,6 +5872,12 @@ export type TenantMembershipCountOutputTypeSelect<
   aiConversations?:
     | boolean
     | TenantMembershipCountOutputTypeCountAiConversationsArgs;
+  supportTicketsCreated?:
+    | boolean
+    | TenantMembershipCountOutputTypeCountSupportTicketsCreatedArgs;
+  supportTicketMessages?:
+    | boolean
+    | TenantMembershipCountOutputTypeCountSupportTicketMessagesArgs;
 };
 
 /**
@@ -5484,6 +6083,26 @@ export type TenantMembershipCountOutputTypeCountAiConversationsArgs<
   where?: Prisma.AiConversationWhereInput;
 };
 
+/**
+ * TenantMembershipCountOutputType without action
+ */
+export type TenantMembershipCountOutputTypeCountSupportTicketsCreatedArgs<
+  ExtArgs extends
+    runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.SupportTicketWhereInput;
+};
+
+/**
+ * TenantMembershipCountOutputType without action
+ */
+export type TenantMembershipCountOutputTypeCountSupportTicketMessagesArgs<
+  ExtArgs extends
+    runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.SupportTicketMessageWhereInput;
+};
+
 export type TenantMembershipSelect<
   ExtArgs extends
     runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
@@ -5558,6 +6177,12 @@ export type TenantMembershipSelect<
     aiCreditBalance?:
       | boolean
       | Prisma.TenantMembership$aiCreditBalanceArgs<ExtArgs>;
+    supportTicketsCreated?:
+      | boolean
+      | Prisma.TenantMembership$supportTicketsCreatedArgs<ExtArgs>;
+    supportTicketMessages?:
+      | boolean
+      | Prisma.TenantMembership$supportTicketMessagesArgs<ExtArgs>;
     _count?:
       | boolean
       | Prisma.TenantMembershipCountOutputTypeDefaultArgs<ExtArgs>;
@@ -5694,6 +6319,12 @@ export type TenantMembershipInclude<
   aiCreditBalance?:
     | boolean
     | Prisma.TenantMembership$aiCreditBalanceArgs<ExtArgs>;
+  supportTicketsCreated?:
+    | boolean
+    | Prisma.TenantMembership$supportTicketsCreatedArgs<ExtArgs>;
+  supportTicketMessages?:
+    | boolean
+    | Prisma.TenantMembership$supportTicketMessagesArgs<ExtArgs>;
   _count?: boolean | Prisma.TenantMembershipCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type TenantMembershipIncludeCreateManyAndReturn<
@@ -5739,6 +6370,8 @@ export type $TenantMembershipPayload<
     logisticsShipmentsCreated: Prisma.$LogisticsShipmentPayload<ExtArgs>[];
     aiConversations: Prisma.$AiConversationPayload<ExtArgs>[];
     aiCreditBalance: Prisma.$AiCreditBalancePayload<ExtArgs> | null;
+    supportTicketsCreated: Prisma.$SupportTicketPayload<ExtArgs>[];
+    supportTicketMessages: Prisma.$SupportTicketMessagePayload<ExtArgs>[];
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
@@ -6668,6 +7301,38 @@ export interface Prisma__TenantMembershipClient<
     null,
     ExtArgs,
     GlobalOmitOptions
+  >;
+  supportTicketsCreated<
+    T extends Prisma.TenantMembership$supportTicketsCreatedArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<
+      T,
+      Prisma.TenantMembership$supportTicketsCreatedArgs<ExtArgs>
+    >,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$SupportTicketPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  supportTicketMessages<
+    T extends Prisma.TenantMembership$supportTicketMessagesArgs<ExtArgs> = {},
+  >(
+    args?: Prisma.Subset<
+      T,
+      Prisma.TenantMembership$supportTicketMessagesArgs<ExtArgs>
+    >,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$SupportTicketMessagePayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
   >;
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -7798,6 +8463,68 @@ export type TenantMembership$aiCreditBalanceArgs<
    */
   include?: Prisma.AiCreditBalanceInclude<ExtArgs> | null;
   where?: Prisma.AiCreditBalanceWhereInput;
+};
+
+/**
+ * TenantMembership.supportTicketsCreated
+ */
+export type TenantMembership$supportTicketsCreatedArgs<
+  ExtArgs extends
+    runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the SupportTicket
+   */
+  select?: Prisma.SupportTicketSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the SupportTicket
+   */
+  omit?: Prisma.SupportTicketOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SupportTicketInclude<ExtArgs> | null;
+  where?: Prisma.SupportTicketWhereInput;
+  orderBy?:
+    | Prisma.SupportTicketOrderByWithRelationInput
+    | Prisma.SupportTicketOrderByWithRelationInput[];
+  cursor?: Prisma.SupportTicketWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.SupportTicketScalarFieldEnum
+    | Prisma.SupportTicketScalarFieldEnum[];
+};
+
+/**
+ * TenantMembership.supportTicketMessages
+ */
+export type TenantMembership$supportTicketMessagesArgs<
+  ExtArgs extends
+    runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the SupportTicketMessage
+   */
+  select?: Prisma.SupportTicketMessageSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the SupportTicketMessage
+   */
+  omit?: Prisma.SupportTicketMessageOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SupportTicketMessageInclude<ExtArgs> | null;
+  where?: Prisma.SupportTicketMessageWhereInput;
+  orderBy?:
+    | Prisma.SupportTicketMessageOrderByWithRelationInput
+    | Prisma.SupportTicketMessageOrderByWithRelationInput[];
+  cursor?: Prisma.SupportTicketMessageWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.SupportTicketMessageScalarFieldEnum
+    | Prisma.SupportTicketMessageScalarFieldEnum[];
 };
 
 /**

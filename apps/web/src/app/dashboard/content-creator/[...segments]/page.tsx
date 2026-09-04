@@ -27,10 +27,6 @@ const descriptions: Record<string, string> = {
   intelligence:
     'Content gaps, best hooks, posting windows, and topic recommendations.',
   analytics: 'Cross-platform performance, growth, and AI insights.',
-  'media-studio':
-    'Uploads, templates, carousels, quote cards, and AI media generation.',
-  campaigns:
-    'Organize multi-post campaigns with objectives and performance tracking.',
   'brand-kit':
     'Logos, colors, fonts, voice, and content rules for consistent AI output.',
   approvals: 'Review workflows for teams and agencies before publishing.',

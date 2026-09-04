@@ -92,8 +92,67 @@ export class AiCreditService {
   async assertSufficientCredits(membershipId: string): Promise<void> {
     const settings = await this.getSettings();
     const creditsNeeded = Number(settings.creditsPerPrompt);
+    await this.assertCreditsForAmount(membershipId, creditsNeeded);
+  }
 
-    if (creditsNeeded <= 0) return;
+  async ensureMonthlyFreeCredits(
+    tenantId: string,
+    membershipId: string,
+  ): Promise<void> {
+    const settings = await this.getSettings();
+    const freeAmount = Number(settings.freeMonthlyCredits);
+    if (freeAmount <= 0) {
+      return;
+    }
+
+    const balance = await this.prisma.aiCreditBalance.findUnique({
+      where: { membershipId },
+    });
+    const currentBalance = balance ? Number(balance.balance) : 0;
+    const creditsNeeded = Number(settings.creditsPerPrompt);
+    if (currentBalance >= creditsNeeded) {
+      return;
+    }
+
+    const monthStart = new Date();
+    monthStart.setUTCDate(1);
+    monthStart.setUTCHours(0, 0, 0, 0);
+
+    const existingGrant = await this.prisma.aiCreditTransaction.findFirst({
+      where: {
+        membershipId,
+        type: 'bonus',
+        createdAt: { gte: monthStart },
+        description: 'Monthly free AI credits',
+      },
+    });
+    if (existingGrant) {
+      return;
+    }
+
+    await this.topUp(
+      tenantId,
+      membershipId,
+      freeAmount,
+      'Monthly free AI credits',
+    );
+  }
+
+  async assertSufficientCreditsForTenant(
+    tenantId: string,
+    membershipId: string,
+  ): Promise<void> {
+    await this.ensureMonthlyFreeCredits(tenantId, membershipId);
+    await this.assertSufficientCredits(membershipId);
+  }
+
+  async assertCreditsForAmount(
+    membershipId: string,
+    amount: number,
+  ): Promise<void> {
+    if (amount <= 0) {
+      return;
+    }
 
     const balance = await this.prisma.aiCreditBalance.findUnique({
       where: { membershipId },
@@ -101,11 +160,125 @@ export class AiCreditService {
 
     const currentBalance = balance ? Number(balance.balance) : 0;
 
-    if (currentBalance < creditsNeeded) {
+    if (currentBalance < amount) {
       throw new BadRequestException(
-        `Insufficient AI credits. You need ${creditsNeeded} credits but have ${currentBalance}. Please top up your credits.`,
+        `Insufficient AI credits. You need ${amount} credits but have ${currentBalance}. Please top up your credits.`,
       );
     }
+  }
+
+  async deductFixedCredits(
+    tenantId: string,
+    membershipId: string,
+    amount: number,
+    description: string,
+    metadata?: Record<string, unknown>,
+  ): Promise<{ creditsUsed: string; balanceAfter: string }> {
+    if (amount <= 0) {
+      const balance = await this.getBalance(tenantId, membershipId);
+      return { creditsUsed: '0', balanceAfter: balance.balance };
+    }
+
+    const result = await this.prisma.$transaction(async (tx) => {
+      const bal = await tx.aiCreditBalance.upsert({
+        where: { membershipId },
+        create: { membershipId, tenantId, balance: 0 },
+        update: {},
+      });
+
+      const newBalance = Math.max(0, Number(bal.balance) - amount);
+      const newTotalUsed = Number(bal.totalUsed) + amount;
+
+      await tx.aiCreditBalance.update({
+        where: { membershipId },
+        data: {
+          balance: new Prisma.Decimal(newBalance),
+          totalUsed: new Prisma.Decimal(newTotalUsed),
+        },
+      });
+
+      await tx.aiCreditTransaction.create({
+        data: {
+          tenantId,
+          membershipId,
+          type: 'deduction',
+          amount: new Prisma.Decimal(-amount),
+          balanceAfter: new Prisma.Decimal(newBalance),
+          description,
+          metadata: (metadata ?? {}) as Prisma.InputJsonValue,
+        },
+      });
+
+      return {
+        creditsUsed: amount.toFixed(2),
+        balanceAfter: newBalance.toFixed(2),
+      };
+    });
+
+    return result;
+  }
+
+  async refundCredits(
+    tenantId: string,
+    membershipId: string,
+    amount: number,
+    description: string,
+    metadata?: Record<string, unknown>,
+  ): Promise<{ creditsRefunded: string; balanceAfter: string }> {
+    if (amount <= 0) {
+      const balance = await this.getBalance(tenantId, membershipId);
+      return { creditsRefunded: '0', balanceAfter: balance.balance };
+    }
+
+    const result = await this.prisma.$transaction(async (tx) => {
+      const bal = await tx.aiCreditBalance.upsert({
+        where: { membershipId },
+        create: { membershipId, tenantId, balance: 0 },
+        update: {},
+      });
+
+      const newBalance = Number(bal.balance) + amount;
+      const newTotalUsed = Math.max(0, Number(bal.totalUsed) - amount);
+
+      await tx.aiCreditBalance.update({
+        where: { membershipId },
+        data: {
+          balance: new Prisma.Decimal(newBalance),
+          totalUsed: new Prisma.Decimal(newTotalUsed),
+        },
+      });
+
+      await tx.aiCreditTransaction.create({
+        data: {
+          tenantId,
+          membershipId,
+          type: 'refund',
+          amount: new Prisma.Decimal(amount),
+          balanceAfter: new Prisma.Decimal(newBalance),
+          description,
+          metadata: (metadata ?? {}) as Prisma.InputJsonValue,
+        },
+      });
+
+      return {
+        creditsRefunded: amount.toFixed(2),
+        balanceAfter: newBalance.toFixed(2),
+      };
+    });
+
+    return result;
+  }
+
+  async findJobRefundTransaction(jobId: string) {
+    const rows = await this.prisma.aiCreditTransaction.findMany({
+      where: {
+        type: 'refund',
+        metadata: { path: ['jobId'], equals: jobId },
+      },
+      orderBy: { createdAt: 'desc' },
+      take: 1,
+    });
+    return rows[0] ?? null;
   }
 
   async deductCredits(

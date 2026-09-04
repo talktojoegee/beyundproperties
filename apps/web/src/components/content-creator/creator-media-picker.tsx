@@ -15,6 +15,8 @@ export type CreatorMediaSelection = {
   url?: string;
   mimeType?: string | null;
   fileName?: string;
+  /** Studio / external URL media without a tenant media library record */
+  isExternal?: boolean;
 };
 
 type CreatorMediaPickerProps = {
@@ -56,13 +58,14 @@ export function CreatorMediaPicker({
 
   const applySelection = () => {
     const assets = data?.data ?? [];
+    const externalItems = selected.filter((item) => item.isExternal);
     const next = pendingIds
       .map((id) => {
         const existing = selected.find((item) => item.mediaAssetId === id);
         if (existing) return existing;
         const asset = assets.find((item) => item.id === id);
         if (!asset) {
-          return { mediaAssetId: id };
+          return null;
         }
         return {
           mediaAssetId: asset.id,
@@ -72,7 +75,7 @@ export function CreatorMediaPicker({
         };
       })
       .filter(Boolean) as CreatorMediaSelection[];
-    onChange(next);
+    onChange([...externalItems, ...next]);
     setDialogOpen(false);
   };
 
@@ -109,11 +112,19 @@ export function CreatorMediaPicker({
               className="group relative h-20 w-20 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-900"
             >
               {item.url ? (
-                <img
-                  src={resolveApiAssetUrl(item.url)}
-                  alt={item.fileName ?? 'Media'}
-                  className="h-full w-full object-cover"
-                />
+                item.mimeType?.startsWith('video/') ? (
+                  <video
+                    src={resolveApiAssetUrl(item.url)}
+                    className="h-full w-full object-cover"
+                    muted
+                  />
+                ) : (
+                  <img
+                    src={resolveApiAssetUrl(item.url)}
+                    alt={item.fileName ?? 'Media'}
+                    className="h-full w-full object-cover"
+                  />
+                )
               ) : (
                 <div className="flex h-full w-full items-center justify-center text-slate-400">
                   <ImagePlus className="h-5 w-5" />
@@ -136,7 +147,11 @@ export function CreatorMediaPicker({
         variant="outline"
         size={compact ? 'sm' : 'default'}
         onClick={() => {
-          setPendingIds(selected.map((item) => item.mediaAssetId));
+          setPendingIds(
+            selected
+              .filter((item) => !item.isExternal)
+              .map((item) => item.mediaAssetId),
+          );
           setDialogOpen(true);
         }}
       >

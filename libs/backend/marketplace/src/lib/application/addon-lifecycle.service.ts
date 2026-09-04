@@ -10,9 +10,11 @@ import {
 import {
   CORE_ADDON_SLUGS,
   ADDON_SLUGS,
+  ANALYTICS_EVENTS,
   parseAddonBillingConfig,
 } from '@saas/constants';
 import { Prisma, PrismaService } from '@saas/database';
+import { PostHogService } from '@saas/analytics';
 import { InstallAddonInput } from '@saas/validation';
 import { RoleService } from '@saas/permissions';
 import { AddonCatalogService } from './addon-catalog.service';
@@ -35,6 +37,7 @@ export class AddonLifecycleService {
     private readonly registry: AddonRegistryService,
     private readonly roleService: RoleService,
     private readonly periods: AddonPeriodHistoryService,
+    private readonly analytics: PostHogService,
   ) {}
 
   async install(tenantId: string, slug: string, input: InstallAddonInput = {}) {
@@ -55,6 +58,16 @@ export class AddonLifecycleService {
       addon,
       input.config ?? {},
     );
+
+    this.analytics.capture({
+      distinctId: `tenant:${tenantId}`,
+      event: ANALYTICS_EVENTS.ADDON_INSTALLED,
+      tenantId,
+      properties: {
+        addon_slug: slug,
+        addon_name: addon.name,
+      },
+    });
 
     return this.catalog.toTenantAddonSummary(tenantAddon);
   }
@@ -190,6 +203,16 @@ export class AddonLifecycleService {
     await this.grantEntitlementsForAddon(tenantId, slug, updated.addon.name);
     await this.syncActiveAddonPermissions(tenantId);
 
+    this.analytics.capture({
+      distinctId: `tenant:${tenantId}`,
+      event: ANALYTICS_EVENTS.ADDON_ACTIVATED,
+      tenantId,
+      properties: {
+        addon_slug: slug,
+        addon_name: updated.addon.name,
+      },
+    });
+
     return this.catalog.toTenantAddonSummary(updated);
   }
 
@@ -254,6 +277,16 @@ export class AddonLifecycleService {
     }
 
     await this.roleService.revokeAddonAccessFromTenant(tenantId, slug);
+
+    this.analytics.capture({
+      distinctId: `tenant:${tenantId}`,
+      event: ANALYTICS_EVENTS.ADDON_DEACTIVATED,
+      tenantId,
+      properties: {
+        addon_slug: slug,
+        addon_name: updated.addon.name,
+      },
+    });
 
     return this.catalog.toTenantAddonSummary(updated);
   }

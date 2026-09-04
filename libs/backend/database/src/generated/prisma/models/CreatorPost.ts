@@ -283,6 +283,7 @@ export type CreatorPostWhereInput = {
   targets?: Prisma.CreatorPostTargetListRelationFilter;
   publishJobs?: Prisma.CreatorPublishJobListRelationFilter;
   engagementItems?: Prisma.CreatorEngagementItemListRelationFilter;
+  generationJobs?: Prisma.CreatorGenerationJobListRelationFilter;
 };
 
 export type CreatorPostOrderByWithRelationInput = {
@@ -306,6 +307,7 @@ export type CreatorPostOrderByWithRelationInput = {
   targets?: Prisma.CreatorPostTargetOrderByRelationAggregateInput;
   publishJobs?: Prisma.CreatorPublishJobOrderByRelationAggregateInput;
   engagementItems?: Prisma.CreatorEngagementItemOrderByRelationAggregateInput;
+  generationJobs?: Prisma.CreatorGenerationJobOrderByRelationAggregateInput;
 };
 
 export type CreatorPostWhereUniqueInput = Prisma.AtLeast<
@@ -356,6 +358,7 @@ export type CreatorPostWhereUniqueInput = Prisma.AtLeast<
     targets?: Prisma.CreatorPostTargetListRelationFilter;
     publishJobs?: Prisma.CreatorPublishJobListRelationFilter;
     engagementItems?: Prisma.CreatorEngagementItemListRelationFilter;
+    generationJobs?: Prisma.CreatorGenerationJobListRelationFilter;
   },
   'id'
 >;
@@ -455,6 +458,7 @@ export type CreatorPostCreateInput = {
   targets?: Prisma.CreatorPostTargetCreateNestedManyWithoutPostInput;
   publishJobs?: Prisma.CreatorPublishJobCreateNestedManyWithoutPostInput;
   engagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutPostInput;
+  generationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutOutputPostInput;
 };
 
 export type CreatorPostUncheckedCreateInput = {
@@ -476,6 +480,7 @@ export type CreatorPostUncheckedCreateInput = {
   targets?: Prisma.CreatorPostTargetUncheckedCreateNestedManyWithoutPostInput;
   publishJobs?: Prisma.CreatorPublishJobUncheckedCreateNestedManyWithoutPostInput;
   engagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutPostInput;
+  generationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutOutputPostInput;
 };
 
 export type CreatorPostUpdateInput = {
@@ -517,6 +522,7 @@ export type CreatorPostUpdateInput = {
   targets?: Prisma.CreatorPostTargetUpdateManyWithoutPostNestedInput;
   publishJobs?: Prisma.CreatorPublishJobUpdateManyWithoutPostNestedInput;
   engagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutPostNestedInput;
+  generationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutOutputPostNestedInput;
 };
 
 export type CreatorPostUncheckedUpdateInput = {
@@ -558,6 +564,7 @@ export type CreatorPostUncheckedUpdateInput = {
   targets?: Prisma.CreatorPostTargetUncheckedUpdateManyWithoutPostNestedInput;
   publishJobs?: Prisma.CreatorPublishJobUncheckedUpdateManyWithoutPostNestedInput;
   engagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutPostNestedInput;
+  generationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutOutputPostNestedInput;
 };
 
 export type CreatorPostCreateManyInput = {
@@ -1048,6 +1055,34 @@ export type CreatorPostUncheckedUpdateManyWithoutCampaignNestedInput = {
     | Prisma.CreatorPostScalarWhereInput[];
 };
 
+export type CreatorPostCreateNestedOneWithoutGenerationJobsInput = {
+  create?: Prisma.XOR<
+    Prisma.CreatorPostCreateWithoutGenerationJobsInput,
+    Prisma.CreatorPostUncheckedCreateWithoutGenerationJobsInput
+  >;
+  connectOrCreate?: Prisma.CreatorPostCreateOrConnectWithoutGenerationJobsInput;
+  connect?: Prisma.CreatorPostWhereUniqueInput;
+};
+
+export type CreatorPostUpdateOneWithoutGenerationJobsNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.CreatorPostCreateWithoutGenerationJobsInput,
+    Prisma.CreatorPostUncheckedCreateWithoutGenerationJobsInput
+  >;
+  connectOrCreate?: Prisma.CreatorPostCreateOrConnectWithoutGenerationJobsInput;
+  upsert?: Prisma.CreatorPostUpsertWithoutGenerationJobsInput;
+  disconnect?: Prisma.CreatorPostWhereInput | boolean;
+  delete?: Prisma.CreatorPostWhereInput | boolean;
+  connect?: Prisma.CreatorPostWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.CreatorPostUpdateToOneWithWhereWithoutGenerationJobsInput,
+      Prisma.CreatorPostUpdateWithoutGenerationJobsInput
+    >,
+    Prisma.CreatorPostUncheckedUpdateWithoutGenerationJobsInput
+  >;
+};
+
 export type CreatorPostCreateWithoutTenantInput = {
   id?: string;
   title?: string | null;
@@ -1066,6 +1101,7 @@ export type CreatorPostCreateWithoutTenantInput = {
   targets?: Prisma.CreatorPostTargetCreateNestedManyWithoutPostInput;
   publishJobs?: Prisma.CreatorPublishJobCreateNestedManyWithoutPostInput;
   engagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutPostInput;
+  generationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutOutputPostInput;
 };
 
 export type CreatorPostUncheckedCreateWithoutTenantInput = {
@@ -1086,6 +1122,7 @@ export type CreatorPostUncheckedCreateWithoutTenantInput = {
   targets?: Prisma.CreatorPostTargetUncheckedCreateNestedManyWithoutPostInput;
   publishJobs?: Prisma.CreatorPublishJobUncheckedCreateNestedManyWithoutPostInput;
   engagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutPostInput;
+  generationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutOutputPostInput;
 };
 
 export type CreatorPostCreateOrConnectWithoutTenantInput = {
@@ -1190,6 +1227,7 @@ export type CreatorPostCreateWithoutVariantsInput = {
   targets?: Prisma.CreatorPostTargetCreateNestedManyWithoutPostInput;
   publishJobs?: Prisma.CreatorPublishJobCreateNestedManyWithoutPostInput;
   engagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutPostInput;
+  generationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutOutputPostInput;
 };
 
 export type CreatorPostUncheckedCreateWithoutVariantsInput = {
@@ -1210,6 +1248,7 @@ export type CreatorPostUncheckedCreateWithoutVariantsInput = {
   targets?: Prisma.CreatorPostTargetUncheckedCreateNestedManyWithoutPostInput;
   publishJobs?: Prisma.CreatorPublishJobUncheckedCreateNestedManyWithoutPostInput;
   engagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutPostInput;
+  generationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutOutputPostInput;
 };
 
 export type CreatorPostCreateOrConnectWithoutVariantsInput = {
@@ -1278,6 +1317,7 @@ export type CreatorPostUpdateWithoutVariantsInput = {
   targets?: Prisma.CreatorPostTargetUpdateManyWithoutPostNestedInput;
   publishJobs?: Prisma.CreatorPublishJobUpdateManyWithoutPostNestedInput;
   engagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutPostNestedInput;
+  generationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutOutputPostNestedInput;
 };
 
 export type CreatorPostUncheckedUpdateWithoutVariantsInput = {
@@ -1318,6 +1358,7 @@ export type CreatorPostUncheckedUpdateWithoutVariantsInput = {
   targets?: Prisma.CreatorPostTargetUncheckedUpdateManyWithoutPostNestedInput;
   publishJobs?: Prisma.CreatorPublishJobUncheckedUpdateManyWithoutPostNestedInput;
   engagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutPostNestedInput;
+  generationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutOutputPostNestedInput;
 };
 
 export type CreatorPostCreateWithoutTargetsInput = {
@@ -1338,6 +1379,7 @@ export type CreatorPostCreateWithoutTargetsInput = {
   variants?: Prisma.CreatorPostVariantCreateNestedManyWithoutPostInput;
   publishJobs?: Prisma.CreatorPublishJobCreateNestedManyWithoutPostInput;
   engagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutPostInput;
+  generationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutOutputPostInput;
 };
 
 export type CreatorPostUncheckedCreateWithoutTargetsInput = {
@@ -1358,6 +1400,7 @@ export type CreatorPostUncheckedCreateWithoutTargetsInput = {
   variants?: Prisma.CreatorPostVariantUncheckedCreateNestedManyWithoutPostInput;
   publishJobs?: Prisma.CreatorPublishJobUncheckedCreateNestedManyWithoutPostInput;
   engagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutPostInput;
+  generationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutOutputPostInput;
 };
 
 export type CreatorPostCreateOrConnectWithoutTargetsInput = {
@@ -1426,6 +1469,7 @@ export type CreatorPostUpdateWithoutTargetsInput = {
   variants?: Prisma.CreatorPostVariantUpdateManyWithoutPostNestedInput;
   publishJobs?: Prisma.CreatorPublishJobUpdateManyWithoutPostNestedInput;
   engagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutPostNestedInput;
+  generationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutOutputPostNestedInput;
 };
 
 export type CreatorPostUncheckedUpdateWithoutTargetsInput = {
@@ -1466,6 +1510,7 @@ export type CreatorPostUncheckedUpdateWithoutTargetsInput = {
   variants?: Prisma.CreatorPostVariantUncheckedUpdateManyWithoutPostNestedInput;
   publishJobs?: Prisma.CreatorPublishJobUncheckedUpdateManyWithoutPostNestedInput;
   engagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutPostNestedInput;
+  generationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutOutputPostNestedInput;
 };
 
 export type CreatorPostCreateWithoutPublishJobsInput = {
@@ -1486,6 +1531,7 @@ export type CreatorPostCreateWithoutPublishJobsInput = {
   variants?: Prisma.CreatorPostVariantCreateNestedManyWithoutPostInput;
   targets?: Prisma.CreatorPostTargetCreateNestedManyWithoutPostInput;
   engagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutPostInput;
+  generationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutOutputPostInput;
 };
 
 export type CreatorPostUncheckedCreateWithoutPublishJobsInput = {
@@ -1506,6 +1552,7 @@ export type CreatorPostUncheckedCreateWithoutPublishJobsInput = {
   variants?: Prisma.CreatorPostVariantUncheckedCreateNestedManyWithoutPostInput;
   targets?: Prisma.CreatorPostTargetUncheckedCreateNestedManyWithoutPostInput;
   engagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutPostInput;
+  generationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutOutputPostInput;
 };
 
 export type CreatorPostCreateOrConnectWithoutPublishJobsInput = {
@@ -1574,6 +1621,7 @@ export type CreatorPostUpdateWithoutPublishJobsInput = {
   variants?: Prisma.CreatorPostVariantUpdateManyWithoutPostNestedInput;
   targets?: Prisma.CreatorPostTargetUpdateManyWithoutPostNestedInput;
   engagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutPostNestedInput;
+  generationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutOutputPostNestedInput;
 };
 
 export type CreatorPostUncheckedUpdateWithoutPublishJobsInput = {
@@ -1614,6 +1662,7 @@ export type CreatorPostUncheckedUpdateWithoutPublishJobsInput = {
   variants?: Prisma.CreatorPostVariantUncheckedUpdateManyWithoutPostNestedInput;
   targets?: Prisma.CreatorPostTargetUncheckedUpdateManyWithoutPostNestedInput;
   engagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutPostNestedInput;
+  generationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutOutputPostNestedInput;
 };
 
 export type CreatorPostCreateWithoutEngagementItemsInput = {
@@ -1634,6 +1683,7 @@ export type CreatorPostCreateWithoutEngagementItemsInput = {
   variants?: Prisma.CreatorPostVariantCreateNestedManyWithoutPostInput;
   targets?: Prisma.CreatorPostTargetCreateNestedManyWithoutPostInput;
   publishJobs?: Prisma.CreatorPublishJobCreateNestedManyWithoutPostInput;
+  generationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutOutputPostInput;
 };
 
 export type CreatorPostUncheckedCreateWithoutEngagementItemsInput = {
@@ -1654,6 +1704,7 @@ export type CreatorPostUncheckedCreateWithoutEngagementItemsInput = {
   variants?: Prisma.CreatorPostVariantUncheckedCreateNestedManyWithoutPostInput;
   targets?: Prisma.CreatorPostTargetUncheckedCreateNestedManyWithoutPostInput;
   publishJobs?: Prisma.CreatorPublishJobUncheckedCreateNestedManyWithoutPostInput;
+  generationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutOutputPostInput;
 };
 
 export type CreatorPostCreateOrConnectWithoutEngagementItemsInput = {
@@ -1722,6 +1773,7 @@ export type CreatorPostUpdateWithoutEngagementItemsInput = {
   variants?: Prisma.CreatorPostVariantUpdateManyWithoutPostNestedInput;
   targets?: Prisma.CreatorPostTargetUpdateManyWithoutPostNestedInput;
   publishJobs?: Prisma.CreatorPublishJobUpdateManyWithoutPostNestedInput;
+  generationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutOutputPostNestedInput;
 };
 
 export type CreatorPostUncheckedUpdateWithoutEngagementItemsInput = {
@@ -1762,6 +1814,7 @@ export type CreatorPostUncheckedUpdateWithoutEngagementItemsInput = {
   variants?: Prisma.CreatorPostVariantUncheckedUpdateManyWithoutPostNestedInput;
   targets?: Prisma.CreatorPostTargetUncheckedUpdateManyWithoutPostNestedInput;
   publishJobs?: Prisma.CreatorPublishJobUncheckedUpdateManyWithoutPostNestedInput;
+  generationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutOutputPostNestedInput;
 };
 
 export type CreatorPostCreateWithoutCampaignInput = {
@@ -1782,6 +1835,7 @@ export type CreatorPostCreateWithoutCampaignInput = {
   targets?: Prisma.CreatorPostTargetCreateNestedManyWithoutPostInput;
   publishJobs?: Prisma.CreatorPublishJobCreateNestedManyWithoutPostInput;
   engagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutPostInput;
+  generationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutOutputPostInput;
 };
 
 export type CreatorPostUncheckedCreateWithoutCampaignInput = {
@@ -1802,6 +1856,7 @@ export type CreatorPostUncheckedCreateWithoutCampaignInput = {
   targets?: Prisma.CreatorPostTargetUncheckedCreateNestedManyWithoutPostInput;
   publishJobs?: Prisma.CreatorPublishJobUncheckedCreateNestedManyWithoutPostInput;
   engagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutPostInput;
+  generationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutOutputPostInput;
 };
 
 export type CreatorPostCreateOrConnectWithoutCampaignInput = {
@@ -1845,6 +1900,158 @@ export type CreatorPostUpdateManyWithWhereWithoutCampaignInput = {
     Prisma.CreatorPostUpdateManyMutationInput,
     Prisma.CreatorPostUncheckedUpdateManyWithoutCampaignInput
   >;
+};
+
+export type CreatorPostCreateWithoutGenerationJobsInput = {
+  id?: string;
+  title?: string | null;
+  status?: $Enums.CreatorPostStatus;
+  contentType?: string;
+  scheduledAt?: Date | string | null;
+  publishedAt?: Date | string | null;
+  createdByMembershipId?: string | null;
+  idempotencyKey?: string | null;
+  metadata?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  tenant: Prisma.TenantCreateNestedOneWithoutCreatorPostsInput;
+  campaign?: Prisma.CreatorCampaignCreateNestedOneWithoutPostsInput;
+  variants?: Prisma.CreatorPostVariantCreateNestedManyWithoutPostInput;
+  targets?: Prisma.CreatorPostTargetCreateNestedManyWithoutPostInput;
+  publishJobs?: Prisma.CreatorPublishJobCreateNestedManyWithoutPostInput;
+  engagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutPostInput;
+};
+
+export type CreatorPostUncheckedCreateWithoutGenerationJobsInput = {
+  id?: string;
+  tenantId: string;
+  campaignId?: string | null;
+  title?: string | null;
+  status?: $Enums.CreatorPostStatus;
+  contentType?: string;
+  scheduledAt?: Date | string | null;
+  publishedAt?: Date | string | null;
+  createdByMembershipId?: string | null;
+  idempotencyKey?: string | null;
+  metadata?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  deletedAt?: Date | string | null;
+  variants?: Prisma.CreatorPostVariantUncheckedCreateNestedManyWithoutPostInput;
+  targets?: Prisma.CreatorPostTargetUncheckedCreateNestedManyWithoutPostInput;
+  publishJobs?: Prisma.CreatorPublishJobUncheckedCreateNestedManyWithoutPostInput;
+  engagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutPostInput;
+};
+
+export type CreatorPostCreateOrConnectWithoutGenerationJobsInput = {
+  where: Prisma.CreatorPostWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.CreatorPostCreateWithoutGenerationJobsInput,
+    Prisma.CreatorPostUncheckedCreateWithoutGenerationJobsInput
+  >;
+};
+
+export type CreatorPostUpsertWithoutGenerationJobsInput = {
+  update: Prisma.XOR<
+    Prisma.CreatorPostUpdateWithoutGenerationJobsInput,
+    Prisma.CreatorPostUncheckedUpdateWithoutGenerationJobsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.CreatorPostCreateWithoutGenerationJobsInput,
+    Prisma.CreatorPostUncheckedCreateWithoutGenerationJobsInput
+  >;
+  where?: Prisma.CreatorPostWhereInput;
+};
+
+export type CreatorPostUpdateToOneWithWhereWithoutGenerationJobsInput = {
+  where?: Prisma.CreatorPostWhereInput;
+  data: Prisma.XOR<
+    Prisma.CreatorPostUpdateWithoutGenerationJobsInput,
+    Prisma.CreatorPostUncheckedUpdateWithoutGenerationJobsInput
+  >;
+};
+
+export type CreatorPostUpdateWithoutGenerationJobsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?:
+    | Prisma.EnumCreatorPostStatusFieldUpdateOperationsInput
+    | $Enums.CreatorPostStatus;
+  contentType?: Prisma.StringFieldUpdateOperationsInput | string;
+  scheduledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  publishedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdByMembershipId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  idempotencyKey?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  metadata?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutCreatorPostsNestedInput;
+  campaign?: Prisma.CreatorCampaignUpdateOneWithoutPostsNestedInput;
+  variants?: Prisma.CreatorPostVariantUpdateManyWithoutPostNestedInput;
+  targets?: Prisma.CreatorPostTargetUpdateManyWithoutPostNestedInput;
+  publishJobs?: Prisma.CreatorPublishJobUpdateManyWithoutPostNestedInput;
+  engagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutPostNestedInput;
+};
+
+export type CreatorPostUncheckedUpdateWithoutGenerationJobsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string;
+  campaignId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  status?:
+    | Prisma.EnumCreatorPostStatusFieldUpdateOperationsInput
+    | $Enums.CreatorPostStatus;
+  contentType?: Prisma.StringFieldUpdateOperationsInput | string;
+  scheduledAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  publishedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  createdByMembershipId?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  idempotencyKey?:
+    | Prisma.NullableStringFieldUpdateOperationsInput
+    | string
+    | null;
+  metadata?: Prisma.JsonNullValueInput | runtime.InputJsonValue;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  deletedAt?:
+    | Prisma.NullableDateTimeFieldUpdateOperationsInput
+    | Date
+    | string
+    | null;
+  variants?: Prisma.CreatorPostVariantUncheckedUpdateManyWithoutPostNestedInput;
+  targets?: Prisma.CreatorPostTargetUncheckedUpdateManyWithoutPostNestedInput;
+  publishJobs?: Prisma.CreatorPublishJobUncheckedUpdateManyWithoutPostNestedInput;
+  engagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutPostNestedInput;
 };
 
 export type CreatorPostCreateManyTenantInput = {
@@ -1901,6 +2108,7 @@ export type CreatorPostUpdateWithoutTenantInput = {
   targets?: Prisma.CreatorPostTargetUpdateManyWithoutPostNestedInput;
   publishJobs?: Prisma.CreatorPublishJobUpdateManyWithoutPostNestedInput;
   engagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutPostNestedInput;
+  generationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutOutputPostNestedInput;
 };
 
 export type CreatorPostUncheckedUpdateWithoutTenantInput = {
@@ -1941,6 +2149,7 @@ export type CreatorPostUncheckedUpdateWithoutTenantInput = {
   targets?: Prisma.CreatorPostTargetUncheckedUpdateManyWithoutPostNestedInput;
   publishJobs?: Prisma.CreatorPublishJobUncheckedUpdateManyWithoutPostNestedInput;
   engagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutPostNestedInput;
+  generationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutOutputPostNestedInput;
 };
 
 export type CreatorPostUncheckedUpdateManyWithoutTenantInput = {
@@ -2033,6 +2242,7 @@ export type CreatorPostUpdateWithoutCampaignInput = {
   targets?: Prisma.CreatorPostTargetUpdateManyWithoutPostNestedInput;
   publishJobs?: Prisma.CreatorPublishJobUpdateManyWithoutPostNestedInput;
   engagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutPostNestedInput;
+  generationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutOutputPostNestedInput;
 };
 
 export type CreatorPostUncheckedUpdateWithoutCampaignInput = {
@@ -2073,6 +2283,7 @@ export type CreatorPostUncheckedUpdateWithoutCampaignInput = {
   targets?: Prisma.CreatorPostTargetUncheckedUpdateManyWithoutPostNestedInput;
   publishJobs?: Prisma.CreatorPublishJobUncheckedUpdateManyWithoutPostNestedInput;
   engagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutPostNestedInput;
+  generationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutOutputPostNestedInput;
 };
 
 export type CreatorPostUncheckedUpdateManyWithoutCampaignInput = {
@@ -2120,6 +2331,7 @@ export type CreatorPostCountOutputType = {
   targets: number;
   publishJobs: number;
   engagementItems: number;
+  generationJobs: number;
 };
 
 export type CreatorPostCountOutputTypeSelect<
@@ -2132,6 +2344,7 @@ export type CreatorPostCountOutputTypeSelect<
   engagementItems?:
     | boolean
     | CreatorPostCountOutputTypeCountEngagementItemsArgs;
+  generationJobs?: boolean | CreatorPostCountOutputTypeCountGenerationJobsArgs;
 };
 
 /**
@@ -2187,6 +2400,16 @@ export type CreatorPostCountOutputTypeCountEngagementItemsArgs<
   where?: Prisma.CreatorEngagementItemWhereInput;
 };
 
+/**
+ * CreatorPostCountOutputType without action
+ */
+export type CreatorPostCountOutputTypeCountGenerationJobsArgs<
+  ExtArgs extends
+    runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.CreatorGenerationJobWhereInput;
+};
+
 export type CreatorPostSelect<
   ExtArgs extends
     runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
@@ -2212,6 +2435,7 @@ export type CreatorPostSelect<
     targets?: boolean | Prisma.CreatorPost$targetsArgs<ExtArgs>;
     publishJobs?: boolean | Prisma.CreatorPost$publishJobsArgs<ExtArgs>;
     engagementItems?: boolean | Prisma.CreatorPost$engagementItemsArgs<ExtArgs>;
+    generationJobs?: boolean | Prisma.CreatorPost$generationJobsArgs<ExtArgs>;
     _count?: boolean | Prisma.CreatorPostCountOutputTypeDefaultArgs<ExtArgs>;
   },
   ExtArgs['result']['creatorPost']
@@ -2314,6 +2538,7 @@ export type CreatorPostInclude<
   targets?: boolean | Prisma.CreatorPost$targetsArgs<ExtArgs>;
   publishJobs?: boolean | Prisma.CreatorPost$publishJobsArgs<ExtArgs>;
   engagementItems?: boolean | Prisma.CreatorPost$engagementItemsArgs<ExtArgs>;
+  generationJobs?: boolean | Prisma.CreatorPost$generationJobsArgs<ExtArgs>;
   _count?: boolean | Prisma.CreatorPostCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type CreatorPostIncludeCreateManyAndReturn<
@@ -2343,6 +2568,7 @@ export type $CreatorPostPayload<
     targets: Prisma.$CreatorPostTargetPayload<ExtArgs>[];
     publishJobs: Prisma.$CreatorPublishJobPayload<ExtArgs>[];
     engagementItems: Prisma.$CreatorEngagementItemPayload<ExtArgs>[];
+    generationJobs: Prisma.$CreatorGenerationJobPayload<ExtArgs>[];
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
@@ -2980,6 +3206,17 @@ export interface Prisma__CreatorPostClient<
   ): Prisma.PrismaPromise<
     | runtime.Types.Result.GetResult<
         Prisma.$CreatorEngagementItemPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
+  generationJobs<T extends Prisma.CreatorPost$generationJobsArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.CreatorPost$generationJobsArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$CreatorGenerationJobPayload<ExtArgs>,
         T,
         'findMany',
         GlobalOmitOptions
@@ -3657,6 +3894,37 @@ export type CreatorPost$engagementItemsArgs<
   distinct?:
     | Prisma.CreatorEngagementItemScalarFieldEnum
     | Prisma.CreatorEngagementItemScalarFieldEnum[];
+};
+
+/**
+ * CreatorPost.generationJobs
+ */
+export type CreatorPost$generationJobsArgs<
+  ExtArgs extends
+    runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the CreatorGenerationJob
+   */
+  select?: Prisma.CreatorGenerationJobSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the CreatorGenerationJob
+   */
+  omit?: Prisma.CreatorGenerationJobOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreatorGenerationJobInclude<ExtArgs> | null;
+  where?: Prisma.CreatorGenerationJobWhereInput;
+  orderBy?:
+    | Prisma.CreatorGenerationJobOrderByWithRelationInput
+    | Prisma.CreatorGenerationJobOrderByWithRelationInput[];
+  cursor?: Prisma.CreatorGenerationJobWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?:
+    | Prisma.CreatorGenerationJobScalarFieldEnum
+    | Prisma.CreatorGenerationJobScalarFieldEnum[];
 };
 
 /**

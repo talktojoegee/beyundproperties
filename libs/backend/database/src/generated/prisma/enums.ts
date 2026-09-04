@@ -1073,6 +1073,10 @@ export const CreatorAuditAction = {
   campaign_updated: 'campaign_updated',
   automation_created: 'automation_created',
   automation_updated: 'automation_updated',
+  automation_executed: 'automation_executed',
+  analytics_synced: 'analytics_synced',
+  studio_generation_submitted: 'studio_generation_submitted',
+  studio_generation_completed: 'studio_generation_completed',
 } as const;
 
 export type CreatorAuditAction =
@@ -1127,3 +1131,49 @@ export const CreatorAutomationAction = {
 
 export type CreatorAutomationAction =
   (typeof CreatorAutomationAction)[keyof typeof CreatorAutomationAction];
+
+export const CreatorGenerationStatus = {
+  pending: 'pending',
+  submitted: 'submitted',
+  processing: 'processing',
+  completing: 'completing',
+  completed: 'completed',
+  failed: 'failed',
+  cancelled: 'cancelled',
+} as const;
+
+export type CreatorGenerationStatus =
+  (typeof CreatorGenerationStatus)[keyof typeof CreatorGenerationStatus];
+
+export const SupportTicketStatus = {
+  open: 'open',
+  awaiting_customer: 'awaiting_customer',
+  awaiting_support: 'awaiting_support',
+  resolved: 'resolved',
+  closed: 'closed',
+} as const;
+
+export type SupportTicketStatus =
+  (typeof SupportTicketStatus)[keyof typeof SupportTicketStatus];
+
+export const SupportTicketPriority = {
+  low: 'low',
+  normal: 'normal',
+  high: 'high',
+  urgent: 'urgent',
+} as const;
+
+export type SupportTicketPriority =
+  (typeof SupportTicketPriority)[keyof typeof SupportTicketPriority];
+
+export const SupportTicketCategory = {
+  billing: 'billing',
+  technical: 'technical',
+  account: 'account',
+  creative_studio: 'creative_studio',
+  addon: 'addon',
+  other: 'other',
+} as const;
+
+export type SupportTicketCategory =
+  (typeof SupportTicketCategory)[keyof typeof SupportTicketCategory];
