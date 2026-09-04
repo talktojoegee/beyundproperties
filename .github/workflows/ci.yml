@@ -12,6 +12,8 @@ concurrency:
 
 env:
   NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_ACCESS_TOKEN }}
+  # Dummy URL so `prisma generate` (postinstall) can run without a real DB
+  DATABASE_URL: postgresql://postgres:postgres@localhost:5432/workspace_engine_ci
 
 jobs:
   ci:
