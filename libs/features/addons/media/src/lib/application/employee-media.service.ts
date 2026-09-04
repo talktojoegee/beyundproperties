@@ -6,7 +6,6 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { PasswordService } from '@saas/auth';
-import { API_PREFIX } from '@saas/constants';
 import { Prisma, PrismaService } from '@saas/database';
 import {
   CreateEmployeeMediaFolderInput,
@@ -15,7 +14,10 @@ import {
   LockEmployeeMediaInput,
   UpdateEmployeeMediaFolderInput,
 } from '@saas/validation';
-import { MediaStorageService, UploadedMediaFile } from './media-storage.service';
+import {
+  MediaStorageService,
+  UploadedMediaFile,
+} from './media-storage.service';
 import { MediaUnlockService } from './media-unlock.service';
 
 @Injectable()
@@ -118,7 +120,10 @@ export class EmployeeMediaService {
     );
 
     const legacyFiles =
-      !hasAdvancedFilters && folderId === null && query.page === 1 && !query.search
+      !hasAdvancedFilters &&
+      folderId === null &&
+      query.page === 1 &&
+      !query.search
         ? await this.legacyDocumentFiles(tenantId, employeeId, unlockToken)
         : [];
 
@@ -555,7 +560,9 @@ export class EmployeeMediaService {
     existingToken?: string,
   ) {
     if (!permissions.canUpload) {
-      throw new ForbiddenException('You do not have permission to remove locks');
+      throw new ForbiddenException(
+        'You do not have permission to remove locks',
+      );
     }
 
     await this.requireFolder(tenantId, employeeId, folderId);
@@ -630,7 +637,9 @@ export class EmployeeMediaService {
     permissions: { canManage: boolean; canUpload: boolean },
   ) {
     if (!permissions.canUpload) {
-      throw new ForbiddenException('You do not have permission to remove locks');
+      throw new ForbiddenException(
+        'You do not have permission to remove locks',
+      );
     }
 
     await this.requireFile(tenantId, employeeId, fileId);
@@ -819,7 +828,9 @@ export class EmployeeMediaService {
       return;
     }
 
-    throw new ForbiddenException('You do not have access to this media library');
+    throw new ForbiddenException(
+      'You do not have access to this media library',
+    );
   }
 
   private async assertWriteAccess(
@@ -946,7 +957,9 @@ export class EmployeeMediaService {
     return documents.map((document) => ({
       id: document.id,
       fileName: document.fileName,
-      url: `/${API_PREFIX}/uploads/hr-employees/${document.filePath.replace(/\\/g, '/')}`,
+      url: document.filePath.startsWith('s3:')
+        ? this.storage.resolvePublicUrl(document.filePath)
+        : `/api/v1/uploads/hr-employees/${document.filePath.replace(/\\/g, '/')}`,
       mimeType: document.mimeType,
       fileSize: document.fileSize,
       folderId: null,
@@ -1039,7 +1052,9 @@ export class EmployeeMediaService {
       id: file.id,
       fileName: file.fileName,
       url: isUnlocked
-        ? `/${API_PREFIX}/uploads/hr-employees/${file.filePath.replace(/\\/g, '/')}`
+        ? file.filePath.startsWith('s3:')
+          ? this.storage.resolvePublicUrl(file.filePath)
+          : `/api/v1/uploads/hr-employees/${file.filePath.replace(/\\/g, '/')}`
         : null,
       mimeType: file.mimeType,
       fileSize: file.fileSize,

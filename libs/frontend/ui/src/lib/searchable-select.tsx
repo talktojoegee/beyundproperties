@@ -241,34 +241,44 @@ export function SearchableSelect({
       : null;
 
   return (
-    <div className={cn('relative', className)}>
-      <button
-        ref={triggerRef}
-        id={selectId}
-        type="button"
-        disabled={disabled}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        onClick={() => setOpen((current) => !current)}
-        className={cn(
-          'flex h-10 w-full cursor-pointer items-center justify-between rounded-xl border border-white/60 bg-white/70 px-3 py-2 text-left text-sm text-slate-900 shadow-sm backdrop-blur-sm transition-all duration-300',
-          'hover:border-white/80 hover:bg-white/85 focus-visible:border-brand-400/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/20',
-          'disabled:cursor-not-allowed disabled:opacity-50',
-          'dark:border-white/10 dark:bg-slate-900/50 dark:text-slate-100 dark:hover:bg-slate-900/70',
-          !selected && 'text-slate-400',
-        )}
-      >
-        <span className="truncate">
-          {selected?.label ?? resolvedPlaceholder}
-        </span>
-        <ChevronDown
+    <div className={cn('w-full', className)}>
+      {label ? (
+        <label
+          htmlFor={selectId}
+          className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300"
+        >
+          {label}
+        </label>
+      ) : null}
+      <div className="relative">
+        <button
+          ref={triggerRef}
+          id={selectId}
+          type="button"
+          disabled={disabled}
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          onClick={() => setOpen((current) => !current)}
           className={cn(
-            'h-4 w-4 shrink-0 text-slate-400 transition-transform',
-            open && 'rotate-180',
+            'flex h-10 w-full cursor-pointer items-center justify-between rounded-xl border border-white/60 bg-white/70 px-3 py-2 text-left text-sm text-slate-900 shadow-sm backdrop-blur-sm transition-all duration-300',
+            'hover:border-white/80 hover:bg-white/85 focus-visible:border-brand-400/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/20',
+            'disabled:cursor-not-allowed disabled:opacity-50',
+            'dark:border-white/10 dark:bg-slate-900/50 dark:text-slate-100 dark:hover:bg-slate-900/70',
+            !selected && 'text-slate-400',
           )}
-        />
-      </button>
-      {menu}
+        >
+          <span className="truncate">
+            {selected?.label ?? resolvedPlaceholder}
+          </span>
+          <ChevronDown
+            className={cn(
+              'h-4 w-4 shrink-0 text-slate-400 transition-transform',
+              open && 'rotate-180',
+            )}
+          />
+        </button>
+        {menu}
+      </div>
     </div>
   );
 }

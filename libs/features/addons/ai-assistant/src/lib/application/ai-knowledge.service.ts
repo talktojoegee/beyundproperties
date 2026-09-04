@@ -1,8 +1,9 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
-import { randomUUID } from 'crypto';
-import { mkdir, writeFile, unlink } from 'fs/promises';
-import * as path from 'path';
-import { PrismaService, Prisma } from '@saas/database';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { ObjectStorageService, PrismaService, Prisma } from '@saas/database';
 import type { AiToolContext } from '../domain/ai.types';
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
@@ -22,7 +23,10 @@ export interface UploadedKnowledgeFile {
 
 @Injectable()
 export class AiKnowledgeService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly objectStorage: ObjectStorageService,
+  ) {}
 
   async list(tenantId: string) {
     const rows = await this.prisma.aiKnowledgeDocument.findMany({
@@ -54,15 +58,21 @@ export class AiKnowledgeService {
       throw new BadRequestException('No file provided');
     }
     if (file.size > MAX_FILE_SIZE) {
-      throw new BadRequestException('Each knowledge file must be 10 MB or smaller');
+      throw new BadRequestException(
+        'Each knowledge file must be 10 MB or smaller',
+      );
     }
 
     const safeName = sanitizeFileName(file.originalname);
-    const targetDir = path.join(process.cwd(), 'uploads', 'ai-knowledge', tenantId);
-    await mkdir(targetDir, { recursive: true });
-    const storedName = `${randomUUID()}-${safeName}`;
-    const relativePath = path.join('uploads', 'ai-knowledge', tenantId, storedName);
-    await writeFile(path.join(targetDir, storedName), file.buffer);
+    const stored = await this.objectStorage.putTenantObject(
+      tenantId,
+      'ai-knowledge',
+      {
+        buffer: file.buffer,
+        contentType: file.mimetype,
+        originalName: safeName,
+      },
+    );
 
     const document = await this.prisma.aiKnowledgeDocument.create({
       data: {
@@ -70,7 +80,7 @@ export class AiKnowledgeService {
         title: meta?.title?.trim() || stripExtension(safeName),
         category: meta?.category ?? null,
         fileName: safeName,
-        filePath: relativePath,
+        filePath: stored.filePath,
         mimeType: file.mimetype,
         fileSize: file.size,
         status: 'processing',
@@ -117,7 +127,9 @@ export class AiKnowledgeService {
 
     await this.prisma.aiKnowledgeDocument.delete({ where: { id: documentId } });
     try {
-      await unlink(path.join(process.cwd(), document.filePath));
+      if (this.objectStorage.isS3FilePath(document.filePath)) {
+        await this.objectStorage.deleteObject(document.filePath);
+      }
     } catch {
       // File may already be missing; DB row is gone.
     }
@@ -128,7 +140,8 @@ export class AiKnowledgeService {
     if (query.length < 3) {
       return {
         found: false,
-        message: "I couldn't find this information in your organization's knowledge base.",
+        message:
+          "I couldn't find this information in your organization's knowledge base.",
       };
     }
 
@@ -156,7 +169,8 @@ export class AiKnowledgeService {
     if (chunks.length === 0) {
       return {
         found: false,
-        message: "I couldn't find this information in your organization's knowledge base.",
+        message:
+          "I couldn't find this information in your organization's knowledge base.",
       };
     }
 
@@ -215,7 +229,7 @@ function extractText(file: UploadedKnowledgeFile): string | null {
 }
 
 function chunkText(text: string, size = 900, overlap = 120) {
-  const cleaned = text.replace(/\u0000/g, '').trim();
+  const cleaned = text.replaceAll('\0', '').trim();
   if (!cleaned) return [];
   const chunks: string[] = [];
   let index = 0;

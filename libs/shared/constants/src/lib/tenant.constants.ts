@@ -13,6 +13,8 @@ export const TENANT_SCOPED_MODELS = new Set([
   'Owner',
   'Resident',
   'Lease',
+  'LeasePayment',
+  'TenancySettings',
   'PayrollRun',
   'PayrollSettings',
   'HrPayslip',

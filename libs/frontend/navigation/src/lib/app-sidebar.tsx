@@ -2,11 +2,22 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
+import { createPortal } from 'react-dom';
 import { cn } from '@saas/ui';
 import { ChevronDown } from 'lucide-react';
 import { AppLogo } from './app-logo';
-import { AppNavChild, AppNavSection } from './nav-utils';
+import { AppNavChild, AppNavItem, AppNavSection } from './nav-utils';
+
+function resolveNavTourId(itemId: string): string {
+  return `nav-${itemId}`;
+}
 
 function isChildNavActive(child: AppNavChild, pathname: string): boolean {
   if (child.children?.length) {
@@ -59,10 +70,6 @@ function isChildNavActive(child: AppNavChild, pathname: string): boolean {
 
   if (child.id === 'properties-ownership') {
     return pathname.startsWith('/dashboard/properties/ownership');
-  }
-
-  if (child.id === 'properties-documents') {
-    return pathname.startsWith('/dashboard/properties/documents');
   }
 
   if (child.id === 'properties-tenancy') {
@@ -312,8 +319,7 @@ function isChildNavActive(child: AppNavChild, pathname: string): boolean {
 
   if (child.id === 'payroll-overview' || child.id === 'payroll') {
     return (
-      pathname === '/dashboard/payroll' ||
-      pathname === '/dashboard/payroll/'
+      pathname === '/dashboard/payroll' || pathname === '/dashboard/payroll/'
     );
   }
 
@@ -346,13 +352,14 @@ function isChildNavActive(child: AppNavChild, pathname: string): boolean {
   }
 
   if (child.id === 'payroll') {
-    return pathname === '/dashboard/payroll' || pathname === '/dashboard/payroll/';
+    return (
+      pathname === '/dashboard/payroll' || pathname === '/dashboard/payroll/'
+    );
   }
 
   if (child.id === 'projects-overview' || child.id === 'projects') {
     return (
-      pathname === '/dashboard/projects' ||
-      pathname === '/dashboard/projects/'
+      pathname === '/dashboard/projects' || pathname === '/dashboard/projects/'
     );
   }
 
@@ -378,13 +385,51 @@ function isChildNavActive(child: AppNavChild, pathname: string): boolean {
 
   if (child.id === 'calendar-overview' || child.id === 'calendar') {
     return (
-      pathname === '/dashboard/calendar' ||
-      pathname === '/dashboard/calendar/'
+      pathname === '/dashboard/calendar' || pathname === '/dashboard/calendar/'
     );
   }
 
   if (child.id === 'workflow-overview' || child.id === 'workflow') {
     return pathname === '/dashboard/workflow';
+  }
+
+  if (child.id === 'logistics-overview') {
+    return pathname === '/dashboard/logistics';
+  }
+
+  if (child.id === 'logistics-create') {
+    return pathname.startsWith('/dashboard/logistics/shipments/new');
+  }
+
+  if (
+    child.id === 'logistics-shipments' ||
+    child.id === 'logistics-shipments-manage'
+  ) {
+    return (
+      (pathname === '/dashboard/logistics/shipments' ||
+        pathname.startsWith('/dashboard/logistics/shipments/')) &&
+      !pathname.startsWith('/dashboard/logistics/shipments/new')
+    );
+  }
+
+  if (child.id === 'logistics-reports-overview') {
+    return pathname === '/dashboard/logistics/reports';
+  }
+
+  if (child.id === 'logistics-reports') {
+    return pathname.startsWith('/dashboard/logistics/reports');
+  }
+
+  if (child.id === 'logistics-settings-general') {
+    return pathname === '/dashboard/logistics/settings';
+  }
+
+  if (child.id === 'logistics-settings') {
+    return (
+      pathname === '/dashboard/logistics/settings' ||
+      pathname.startsWith('/dashboard/logistics/hubs') ||
+      pathname.startsWith('/dashboard/logistics/zones')
+    );
   }
 
   if (child.id === 'workflow-my-requests') {
@@ -482,6 +527,7 @@ function NavChildList({
             <li key={child.id}>
               <button
                 type="button"
+                data-tour={resolveNavTourId(child.id)}
                 onClick={() =>
                   setOpenGroups((current) => ({
                     ...current,
@@ -520,6 +566,7 @@ function NavChildList({
             <Link
               href={child.href}
               onClick={onNavigate}
+              data-tour={resolveNavTourId(child.id)}
               className={cn(
                 'block cursor-pointer rounded-xl px-3 py-2 text-sm transition-all duration-300',
                 childActive
@@ -536,23 +583,223 @@ function NavChildList({
   );
 }
 
+function CollapsedNavFlyout({
+  item,
+  pathname,
+  anchorEl,
+  onNavigate,
+  onClose,
+  onKeepOpen,
+}: {
+  item: AppNavItem;
+  pathname: string;
+  anchorEl: HTMLElement;
+  onNavigate?: () => void;
+  onClose: () => void;
+  onKeepOpen: () => void;
+}) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [coords, setCoords] = useState({ top: 0, left: 0 });
+
+  const updatePosition = useCallback(() => {
+    const rect = anchorEl.getBoundingClientRect();
+    const panelWidth = 240;
+    const gap = 8;
+    const viewportPadding = 12;
+    let top = rect.top;
+    let left = rect.right + gap;
+
+    if (typeof window !== 'undefined') {
+      const panelHeight = panelRef.current?.offsetHeight ?? 280;
+      top = Math.min(
+        Math.max(viewportPadding, top),
+        window.innerHeight - panelHeight - viewportPadding,
+      );
+
+      if (left + panelWidth > window.innerWidth - viewportPadding) {
+        left = Math.max(viewportPadding, rect.left - panelWidth - gap);
+      }
+    }
+
+    setCoords({ top, left });
+  }, [anchorEl]);
+
+  useLayoutEffect(() => {
+    updatePosition();
+  }, [updatePosition]);
+
+  useEffect(() => {
+    const onScrollOrResize = () => updatePosition();
+    window.addEventListener('resize', onScrollOrResize);
+    window.addEventListener('scroll', onScrollOrResize, true);
+    return () => {
+      window.removeEventListener('resize', onScrollOrResize);
+      window.removeEventListener('scroll', onScrollOrResize, true);
+    };
+  }, [updatePosition]);
+
+  useLayoutEffect(() => {
+    updatePosition();
+  }, [updatePosition, item.id]);
+
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
+    <div
+      ref={panelRef}
+      className="fixed z-[80]"
+      style={{ top: coords.top, left: coords.left }}
+      onMouseEnter={onKeepOpen}
+      onMouseLeave={onClose}
+    >
+      {/* Hit bridge so the cursor can travel from icon → panel without closing */}
+      <div
+        aria-hidden
+        className="absolute right-full top-0 h-full w-3"
+        onMouseEnter={onKeepOpen}
+      />
+      <div className="w-60 overflow-hidden rounded-2xl border border-white/10 bg-slate-950/95 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.65)] backdrop-blur-xl ring-1 ring-white/5">
+        <div className="border-b border-white/5 px-3 py-2.5">
+          <p className="truncate text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+            {item.label}
+          </p>
+        </div>
+        <div className="max-h-[min(70vh,28rem)] overflow-y-auto p-2">
+          {item.children ? (
+            <NavChildList
+              items={item.children}
+              pathname={pathname}
+              onNavigate={() => {
+                onClose();
+                onNavigate?.();
+              }}
+            />
+          ) : null}
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+function CollapsedNavItem({
+  item,
+  pathname,
+  tourId,
+  groupActive,
+  onNavigate,
+}: {
+  item: AppNavItem;
+  pathname: string;
+  tourId?: string;
+  groupActive: boolean;
+  onNavigate?: () => void;
+}) {
+  const hasChildren = Boolean(item.children?.length);
+  const Icon = item.icon;
+  const itemRef = useRef<HTMLLIElement>(null);
+  const [open, setOpen] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearCloseTimer = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+
+  const openFlyout = () => {
+    if (!hasChildren) return;
+    clearCloseTimer();
+    setOpen(true);
+  };
+
+  const scheduleClose = () => {
+    clearCloseTimer();
+    closeTimer.current = setTimeout(() => setOpen(false), 160);
+  };
+
+  useEffect(() => () => clearCloseTimer(), []);
+
+  const iconButtonClass = cn(
+    'flex w-full cursor-pointer items-center justify-center rounded-xl p-2.5 transition-all duration-300',
+    groupActive || open
+      ? 'bg-white/10 text-white shadow-lg shadow-black/20 ring-1 ring-white/10'
+      : 'text-slate-300 hover:bg-white/5 hover:text-white',
+  );
+
+  return (
+    <li
+      ref={itemRef}
+      className="relative"
+      onMouseEnter={openFlyout}
+      onMouseLeave={scheduleClose}
+    >
+      {hasChildren ? (
+        <button
+          type="button"
+          data-tour={tourId}
+          title={item.label}
+          aria-label={item.label}
+          aria-expanded={open}
+          aria-haspopup="menu"
+          onClick={openFlyout}
+          className={iconButtonClass}
+        >
+          <Icon className="h-[18px] w-[18px] shrink-0" />
+        </button>
+      ) : (
+        <Link
+          href={item.href}
+          onClick={onNavigate}
+          data-tour={tourId}
+          title={item.label}
+          aria-label={item.label}
+          className="block cursor-pointer"
+        >
+          <span className={iconButtonClass}>
+            <Icon className="h-[18px] w-[18px] shrink-0" />
+          </span>
+        </Link>
+      )}
+
+      {open && hasChildren && itemRef.current ? (
+        <CollapsedNavFlyout
+          item={item}
+          pathname={pathname}
+          anchorEl={itemRef.current}
+          onNavigate={onNavigate}
+          onKeepOpen={openFlyout}
+          onClose={() => {
+            clearCloseTimer();
+            setOpen(false);
+          }}
+        />
+      ) : null}
+    </li>
+  );
+}
+
 export function AppSidebar({
   sections,
   tenantName,
+  collapsed = false,
   onNavigate,
 }: {
   sections: AppNavSection[];
   tenantName?: string;
+  collapsed?: boolean;
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
     properties: pathname.startsWith('/dashboard/properties'),
-    'properties-ownership': pathname.startsWith('/dashboard/properties/ownership'),
+    'properties-ownership': pathname.startsWith(
+      '/dashboard/properties/ownership',
+    ),
     'properties-maintenance': pathname.startsWith(
       '/dashboard/properties/maintenance',
     ),
-    'properties-documents': pathname.startsWith('/dashboard/properties/documents'),
     'properties-tenancy': pathname.startsWith('/dashboard/properties/tenancy'),
     'properties-reports': pathname.startsWith('/dashboard/properties/reports'),
     'properties-agents': pathname.startsWith('/dashboard/agents'),
@@ -564,23 +811,48 @@ export function AppSidebar({
 
   return (
     <aside
-      className="relative flex h-full w-64 flex-col border-r border-white/5 bg-gradient-to-b from-slate-900 via-slate-900/95 to-slate-950 shadow-[4px_0_32px_-8px_rgba(0,0,0,0.4)] backdrop-blur-xl"
+      className={cn(
+        'relative flex h-full flex-col border-r border-white/5 bg-gradient-to-b from-slate-900 via-slate-900/95 to-slate-950 shadow-[4px_0_32px_-8px_rgba(0,0,0,0.4)] backdrop-blur-xl transition-[width] duration-300 ease-out',
+        collapsed ? 'w-[4.5rem]' : 'w-64',
+      )}
       data-tour="sidebar"
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-brand-600/10 via-transparent to-indigo-600/10 pointer-events-none" />
-      <div className="relative flex h-16 items-center border-b border-white/5 px-4">
-        <AppLogo name={tenantName} onNavigate={onNavigate} />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand-600/10 via-transparent to-indigo-600/10" />
+      <div
+        className={cn(
+          'relative flex h-16 items-center border-b border-white/5',
+          collapsed ? 'justify-center px-2' : 'px-4',
+        )}
+      >
+        <AppLogo
+          name={tenantName}
+          showName={!collapsed}
+          onNavigate={onNavigate}
+          className={collapsed ? 'justify-center' : undefined}
+        />
       </div>
 
-      <nav className="relative flex-1 space-y-6 overflow-y-auto px-3 py-5">
+      <nav
+        className={cn(
+          'relative flex-1 space-y-6 overflow-y-auto py-5',
+          collapsed ? 'overflow-x-visible px-2' : 'overflow-x-hidden px-3',
+        )}
+      >
         {sections.map((section) => {
           if (section.items.length === 0) return null;
 
           return (
             <div key={section.title}>
-              <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                {section.title}
-              </p>
+              {!collapsed ? (
+                <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  {section.title}
+                </p>
+              ) : (
+                <div
+                  className="mx-auto mb-2 h-px w-6 bg-white/10"
+                  aria-hidden
+                />
+              )}
               <ul className="space-y-1">
                 {section.items.map((item) => {
                   const hasChildren = Boolean(item.children?.length);
@@ -592,14 +864,20 @@ export function AppSidebar({
                   const isOpen = openGroups[item.id] ?? groupActive;
                   const Icon = item.icon;
 
-                  const tourId =
-                    item.id === 'dashboard'
-                      ? 'nav-dashboard'
-                      : item.id === 'properties'
-                        ? 'nav-properties'
-                        : item.id === 'marketplace'
-                          ? 'nav-marketplace'
-                          : undefined;
+                  const tourId = resolveNavTourId(item.id);
+
+                  if (collapsed) {
+                    return (
+                      <CollapsedNavItem
+                        key={item.id}
+                        item={item}
+                        pathname={pathname}
+                        tourId={tourId}
+                        groupActive={groupActive}
+                        onNavigate={onNavigate}
+                      />
+                    );
+                  }
 
                   if (hasChildren) {
                     return (
@@ -630,7 +908,7 @@ export function AppSidebar({
                           />
                         </button>
                         {isOpen ? (
-                          <div className="mt-1 border-l border-white/10 pl-3 ml-4">
+                          <div className="mt-1 ml-4 border-l border-white/10 pl-3">
                             <NavChildList
                               items={item.children!}
                               pathname={pathname}

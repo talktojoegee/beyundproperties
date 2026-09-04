@@ -1,15 +1,22 @@
 import { ApiError } from '@saas/api-client';
+import { sanitizeUserErrorMessage } from '@saas/types';
 
 export function formatApiError(err: unknown, fallback: string): string {
   if (err instanceof ApiError) {
     if (err.details?.length) {
-      return err.details.map((detail) => detail.message).join('. ');
+      return err.details
+        .map((detail) => sanitizeUserErrorMessage(detail.message, { fallback }))
+        .join('. ');
     }
-    return err.message;
+
+    return sanitizeUserErrorMessage(err.message, {
+      fallback,
+      httpStatus: err.status,
+    });
   }
 
   if (err instanceof Error) {
-    return err.message;
+    return sanitizeUserErrorMessage(err.message, { fallback });
   }
 
   return fallback;

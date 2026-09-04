@@ -1,17 +1,24 @@
 'use client';
 
-import { AddonCatalogItemDto, AddonSubscriptionDto, TenantAddonDto } from '@saas/types';
+import {
+  AddonCatalogItemDto,
+  AddonSubscriptionDto,
+  TenantAddonDto,
+} from '@saas/types';
 import { Badge, Button, Checkbox, CurrencyDisplay, cn } from '@saas/ui';
 import { CircleCheck, Eye } from 'lucide-react';
-import { isExpiredAddonEntitlement } from '@saas/constants';
+import { addonOffersTrial, isExpiredAddonEntitlement } from '@saas/constants';
 import {
   getAddonActiveLabel,
   getAddonCheckoutAction,
   getAddonCheckoutActionLabel,
+  getAddonLifecycleState,
+  getAddonLifecycleLabel,
   getAddonScheduleCaption,
   isAddonActiveForTenant,
 } from '../../lib/marketplace-utils';
 import { isAddonCheckoutEligible } from './selection-toolbar';
+import { AddonLifecycleActions } from './addon-lifecycle-actions';
 
 export function AddonCatalogCard({
   addon,
@@ -24,6 +31,8 @@ export function AddonCatalogCard({
   onViewDetails,
   onCheckout,
   onAddToCart,
+  onError,
+  onBanner,
 }: {
   addon: AddonCatalogItemDto;
   tenantAddon?: TenantAddonDto;
@@ -35,19 +44,25 @@ export function AddonCatalogCard({
   onViewDetails: () => void;
   onCheckout: () => void;
   onAddToCart: () => void;
+  onError: (message: string) => void;
+  onBanner: (message: string) => void;
 }) {
   const isActiveForTenant = isAddonActiveForTenant(tenantAddon, subscription);
+  const lifecycle = getAddonLifecycleState(tenantAddon, subscription);
   const expired = Boolean(
     tenantAddon &&
       isExpiredAddonEntitlement({
         ...tenantAddon,
         currentPeriodEnd:
-          tenantAddon.currentPeriodEnd ?? subscription?.currentPeriodEnd ?? null,
+          tenantAddon.currentPeriodEnd ??
+          subscription?.currentPeriodEnd ??
+          null,
       }),
   );
   const activeLabel = getAddonActiveLabel(tenantAddon, subscription);
   const price = Number(addon.price);
   const isPaid = price > 0;
+  const offersTrial = addonOffersTrial(price, addon.trialDays);
   const checkoutAction = getAddonCheckoutAction(tenantAddon, subscription);
   const scheduleCaption = getAddonScheduleCaption(tenantAddon, subscription, {
     isPaid,
@@ -100,6 +115,10 @@ export function AddonCatalogCard({
             <Badge tone="green" className="mt-2 capitalize">
               {activeLabel}
             </Badge>
+          ) : lifecycle === 'installed_inactive' ? (
+            <Badge tone="amber" className="mt-2">
+              {getAddonLifecycleLabel(lifecycle)}
+            </Badge>
           ) : expired ? (
             <Badge tone="amber" className="mt-2">
               Expired
@@ -132,6 +151,19 @@ export function AddonCatalogCard({
       ) : null}
 
       <div className="mt-auto flex flex-col gap-2">
+        <AddonLifecycleActions
+          addon={addon}
+          tenantAddon={tenantAddon}
+          subscription={subscription}
+          isPaid={isPaid}
+          offersTrial={offersTrial}
+          enabledProvidersCount={enabledProvidersCount}
+          isCheckingOut={isCheckingOut}
+          onCheckout={onCheckout}
+          onError={onError}
+          onBanner={onBanner}
+          compact
+        />
         <Button
           type="button"
           variant="outline"

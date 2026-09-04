@@ -87,7 +87,11 @@ export function AppLogo({
       <Link
         href={href}
         onClick={onNavigate}
-        className="min-w-0 flex-1 cursor-pointer"
+        className={cn(
+          'min-w-0 cursor-pointer',
+          showName ? 'flex-1' : 'shrink-0',
+        )}
+        title={displayName}
       >
         {content}
       </Link>

@@ -1,7 +1,11 @@
 'use client';
 
-import type { CalendarEntryDto } from '@saas/types';
-import { useCalendarEntries, useUpdateCalendarEntry } from '@saas/hooks';
+import type { CalendarEntryDto, HrPublicHolidayDto } from '@saas/types';
+import {
+  useCalendarEntries,
+  useCalendarPublicHolidays,
+  useUpdateCalendarEntry,
+} from '@saas/hooks';
 import { Button } from '@saas/ui';
 import { Plus } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -9,7 +13,12 @@ import {
   CALENDAR_ENTRY_CATEGORIES,
   CALENDAR_ENTRY_TYPES,
 } from '@saas/constants';
-import { getMonthRangeIso, shiftEntryToDay, startOfMonth } from '../../lib/calendar-utils';
+import {
+  getMonthRangeIso,
+  getVisibleHolidayYears,
+  shiftEntryToDay,
+  startOfMonth,
+} from '../../lib/calendar-utils';
 import { CalendarEntryDialog } from './calendar-entry-dialog';
 import { CalendarMonthView } from './calendar-month-view';
 import { CalendarSidebar, type CalendarFilters } from './calendar-sidebar';
@@ -17,7 +26,37 @@ import { CalendarSidebar, type CalendarFilters } from './calendar-sidebar';
 const defaultFilters: CalendarFilters = {
   types: new Set(CALENDAR_ENTRY_TYPES.map((item) => item.value)),
   categories: new Set(CALENDAR_ENTRY_CATEGORIES.map((item) => item.value)),
+  showPublicHolidays: true,
 };
+
+function useCalendarHolidaysForMonth(month: Date) {
+  const years = useMemo(() => getVisibleHolidayYears(month), [month]);
+  const primaryYear = years[0] ?? month.getFullYear();
+  const secondaryYear = years[1];
+
+  const primary = useCalendarPublicHolidays(primaryYear);
+  const secondary = useCalendarPublicHolidays(
+    secondaryYear ?? primaryYear,
+    Boolean(secondaryYear),
+  );
+
+  const holidays = useMemo(() => {
+    const byId = new Map<string, HrPublicHolidayDto>();
+    for (const holiday of [
+      ...(primary.data ?? []),
+      ...(secondary.data ?? []),
+    ]) {
+      byId.set(holiday.id, holiday);
+    }
+    return [...byId.values()];
+  }, [primary.data, secondary.data]);
+
+  return {
+    holidays,
+    isLoading:
+      primary.isLoading || (Boolean(secondaryYear) && secondary.isLoading),
+  };
+}
 
 export function CalendarApp() {
   const [month, setMonth] = useState(() => startOfMonth(new Date()));
@@ -25,20 +64,30 @@ export function CalendarApp() {
   const [search, setSearch] = useState('');
   const [filters, setFilters] = useState<CalendarFilters>(defaultFilters);
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [editingEntry, setEditingEntry] = useState<CalendarEntryDto | null>(null);
+  const [editingEntry, setEditingEntry] = useState<CalendarEntryDto | null>(
+    null,
+  );
   const [createDate, setCreateDate] = useState<Date | null>(null);
 
   const range = useMemo(() => getMonthRangeIso(month), [month]);
   const { data: entries = [], isLoading } = useCalendarEntries(range);
+  const { holidays, isLoading: holidaysLoading } =
+    useCalendarHolidaysForMonth(month);
   const updateEntry = useUpdateCalendarEntry();
 
   const visibleEntries = useMemo(
     () =>
       entries.filter(
         (entry) =>
-          filters.types.has(entry.type) && filters.categories.has(entry.category),
+          filters.types.has(entry.type) &&
+          filters.categories.has(entry.category),
       ),
     [entries, filters],
+  );
+
+  const visibleHolidays = useMemo(
+    () => (filters.showPublicHolidays ? holidays : []),
+    [filters.showPublicHolidays, holidays],
   );
 
   function openCreateDialog(date?: Date) {
@@ -83,6 +132,13 @@ export function CalendarApp() {
     });
   }
 
+  function togglePublicHolidays() {
+    setFilters((current) => ({
+      ...current,
+      showPublicHolidays: !current.showPublicHolidays,
+    }));
+  }
+
   function goToToday() {
     const today = new Date();
     setMonth(startOfMonth(today));
@@ -91,7 +147,10 @@ export function CalendarApp() {
 
   function handleSelectDate(date: Date) {
     setSelectedDate(date);
-    if (date.getMonth() !== month.getMonth() || date.getFullYear() !== month.getFullYear()) {
+    if (
+      date.getMonth() !== month.getMonth() ||
+      date.getFullYear() !== month.getFullYear()
+    ) {
       setMonth(startOfMonth(date));
     }
   }
@@ -126,11 +185,13 @@ export function CalendarApp() {
           month={month}
           selectedDate={selectedDate}
           entries={visibleEntries}
+          holidays={visibleHolidays}
           filters={filters}
           onMonthChange={setMonth}
           onSelectDate={handleSelectDate}
           onToggleType={toggleType}
           onToggleCategory={toggleCategory}
+          onTogglePublicHolidays={togglePublicHolidays}
           onCreateEntry={() => openCreateDialog()}
         />
 
@@ -138,8 +199,9 @@ export function CalendarApp() {
           month={month}
           selectedDate={selectedDate}
           entries={visibleEntries}
+          holidays={visibleHolidays}
           search={search}
-          isLoading={isLoading}
+          isLoading={isLoading || holidaysLoading}
           onMonthChange={setMonth}
           onSelectDate={handleSelectDate}
           onSelectEntry={openEditDialog}

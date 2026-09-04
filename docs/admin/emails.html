@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Templates — SaaS Properties Admin</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="assets/admin-theme.js"></script>
+    <link rel="stylesheet" href="assets/admin.css" />
+    <style>
+      .email-layout {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 1rem;
+        align-items: start;
+      }
+      @media (max-width: 980px) {
+        .email-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+      .email-list button.email-item {
+        width: 100%;
+        text-align: left;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: inherit;
+        border-radius: 12px;
+        padding: 0.85rem 0.95rem;
+        margin-bottom: 0.55rem;
+        cursor: pointer;
+      }
+      .email-list button.email-item.active {
+        border-color: var(--brand);
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand) 35%, transparent);
+      }
+      .email-list .meta {
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-top: 0.25rem;
+      }
+      .email-editor textarea {
+        width: 100%;
+        min-height: 280px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 12px;
+        line-height: 1.5;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--surface-2, var(--surface));
+        color: inherit;
+        padding: 0.85rem;
+      }
+      .email-preview-frame {
+        width: 100%;
+        min-height: 560px;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: #fff;
+      }
+      .tag-chip {
+        display: inline-block;
+        margin: 0 0.35rem 0.35rem 0;
+        padding: 0.2rem 0.5rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        font-size: 0.72rem;
+        font-family: 'JetBrains Mono', monospace;
+        cursor: pointer;
+      }
+      .split-preview {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      @media (max-width: 1100px) {
+        .split-preview {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body data-page="emails">
+    <div class="layout">
+      <aside class="sidebar" id="admin-sidebar"></aside>
+      <main class="main" id="page-root"></main>
+    </div>
+    <script src="assets/admin.js"></script>
+    <script>
+      const Emails = (() => {
+        let templates = [];
+        let selectedId = null;
+        let draft = null;
+        let previewHtml = '';
+        let previewSubject = '';
+        let statusMsg = '';
+        let errorMsg = '';
+        let saving = false;
+
+        function selected() {
+          return templates.find((t) => t.id === selectedId) || null;
+        }
+
+        function setDraftFromTemplate(template) {
+          draft = {
+            id: template.id,
+            name: template.name || '',
+            description: template.description || '',
+            subject: template.subject || '',
+            preheader: template.preheader || '',
+            htmlBody: template.htmlBody || '',
+            textBody: template.textBody || '',
+            isActive: Boolean(template.isActive),
+            triggerKey: template.triggerKey || '',
+            variables: Array.isArray(template.variables)
+              ? template.variables
+              : [],
+            category: template.category || 'transactional',
+          };
+        }
+
+        async function load() {
+          errorMsg = '';
+          try {
+            templates = await Admin.api.request('/platform/emails/templates');
+            if (!selectedId && templates.length) {
+              selectedId = templates[0].id;
+            }
+            const current = selected();
+            if (current) setDraftFromTemplate(current);
+            await refreshPreview();
+          } catch (err) {
+            errorMsg = err.message || 'Failed to load templates';
+            templates = [];
+          }
+          render();
+        }
+
+        async function refreshPreview() {
+          if (!draft?.id) {
+            previewHtml = '';
+            previewSubject = '';
+            return;
+          }
+          try {
+            const rendered = await Admin.api.request(
+              '/platform/emails/preview',
+              {
+                method: 'POST',
+                body: JSON.stringify({
+                  templateId: draft.id,
+                  variables: {},
+                }),
+              },
+            );
+            // Preview endpoint uses DB template; show draft HTML with merge tags replaced locally for live edit feel
+            previewSubject = replaceTags(draft.subject, sampleVars());
+            previewHtml = replaceTags(draft.htmlBody, sampleVars());
+            if (!previewHtml && rendered?.html) previewHtml = rendered.html;
+            if (!previewSubject && rendered?.subject)
+              previewSubject = rendered.subject;
+          } catch (err) {
+            previewSubject = replaceTags(draft.subject, sampleVars());
+            previewHtml = replaceTags(draft.htmlBody, sampleVars());
+            if (!previewHtml) errorMsg = err.message || 'Preview failed';
+          }
+        }
+
+        function sampleVars() {
+          return {
+            firstName: 'Alex',
+            lastName: 'Johnson',
+            customerName: 'Alex Johnson',
+            customerEmail: 'alex@example.com',
+            tenantName: 'Acme Properties',
+            industryName: 'Real Estate & Property Management',
+            verifyUrl: 'https://app.example.com/verify-email?token=preview',
+            loginUrl: 'https://app.example.com/login',
+            dashboardUrl: 'https://app.example.com/dashboard',
+            marketplaceUrl: 'https://app.example.com/dashboard/marketplace',
+            trialDays: '14',
+            appName: 'SaaS Properties',
+            supportEmail: 'support@example.com',
+            addonName: 'CRM Suite',
+            addonSlug: 'crm',
+            termMonths: '3',
+            termLabel: '3 months',
+            amountFormatted: '₦45,000',
+            periodStart: '21 Aug 2026',
+            periodEnd: '21 Nov 2026',
+            actionLabel: 'Subscription confirmed',
+          };
+        }
+
+        function replaceTags(input, vars) {
+          return String(input || '').replace(
+            /\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g,
+            (_, key) => vars[key] ?? '',
+          );
+        }
+
+        function selectTemplate(id) {
+          selectedId = id;
+          const current = selected();
+          if (current) setDraftFromTemplate(current);
+          statusMsg = '';
+          errorMsg = '';
+          refreshPreview().then(render);
+          render();
+        }
+
+        function updateField(field, value) {
+          if (!draft) return;
+          draft[field] = value;
+          if (field === 'subject' || field === 'htmlBody') {
+            previewSubject = replaceTags(draft.subject, sampleVars());
+            previewHtml = replaceTags(draft.htmlBody, sampleVars());
+            const subj = document.getElementById('preview-subject');
+            const frame = document.getElementById('preview-frame');
+            if (subj) subj.textContent = previewSubject || '—';
+            if (frame)
+              frame.srcdoc =
+                previewHtml ||
+                '<p style="padding:24px;font-family:sans-serif;color:#64748b">No preview</p>';
+          }
+        }
+
+        function insertTag(tag) {
+          const el = document.getElementById('html-body');
+          if (!el || !draft) return;
+          const start = el.selectionStart ?? draft.htmlBody.length;
+          const end = el.selectionEnd ?? start;
+          const token = `{{${tag}}}`;
+          draft.htmlBody =
+            draft.htmlBody.slice(0, start) + token + draft.htmlBody.slice(end);
+          previewHtml = replaceTags(draft.htmlBody, sampleVars());
+          render();
+          requestAnimationFrame(() => {
+            const next = document.getElementById('html-body');
+            if (!next) return;
+            next.focus();
+            const pos = start + token.length;
+            next.setSelectionRange(pos, pos);
+          });
+        }
+
+        async function save() {
+          if (!draft?.id || saving) return;
+          saving = true;
+          statusMsg = '';
+          errorMsg = '';
+          render();
+          try {
+            const updated = await Admin.api.request(
+              `/platform/emails/templates/${draft.id}`,
+              {
+                method: 'PATCH',
+                body: JSON.stringify({
+                  name: draft.name,
+                  description: draft.description || null,
+                  subject: draft.subject,
+                  preheader: draft.preheader || null,
+                  htmlBody: draft.htmlBody,
+                  textBody: draft.textBody || null,
+                  isActive: draft.isActive,
+                }),
+              },
+            );
+            templates = templates.map((t) =>
+              t.id === updated.id ? updated : t,
+            );
+            setDraftFromTemplate(updated);
+            await refreshPreview();
+            statusMsg = 'Template saved.';
+          } catch (err) {
+            errorMsg = err.message || 'Save failed';
+          } finally {
+            saving = false;
+            render();
+          }
+        }
+
+        async function sendTest() {
+          if (!draft?.id) return;
+          const to = window.prompt('Send test email to:');
+          if (!to) return;
+          try {
+            // Save first so test uses latest content
+            await save();
+            const result = await Admin.api.request(
+              '/platform/emails/test-send',
+              {
+                method: 'POST',
+                body: JSON.stringify({ templateId: draft.id, to }),
+              },
+            );
+            statusMsg = result?.message || `Test sent to ${to}`;
+          } catch (err) {
+            errorMsg = err.message || 'Test send failed';
+          }
+          render();
+        }
+
+        function renderList() {
+          if (!templates.length) {
+            return `<p class="subtitle">No templates found. Run <code>pnpm db:seed</code> after migrating.</p>`;
+          }
+          return templates
+            .map((t) => {
+              const active = t.id === selectedId ? 'active' : '';
+              return `<button type="button" class="email-item ${active}" onclick="Emails.selectTemplate('${t.id}')">
+                <strong>${escapeHtml(t.name)}</strong>
+                <div class="meta">${escapeHtml(t.triggerKey || 'manual')} · ${escapeHtml(t.category)} · ${t.isActive ? 'active' : 'inactive'}</div>
+              </button>`;
+            })
+            .join('');
+        }
+
+        function escapeHtml(value) {
+          return String(value || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function renderEditor() {
+          if (!draft) {
+            return `<div class="card"><div class="card-body"><p class="subtitle">Select a template to edit.</p></div></div>`;
+          }
+          const tags = (draft.variables || [])
+            .map(
+              (tag) =>
+                `<span class="tag-chip" title="Insert {{${tag}}}" onclick="Emails.insertTag('${tag}')">{{${tag}}}</span>`,
+            )
+            .join('');
+
+          return `
+            <div class="card mb-3">
+              <div class="card-header" style="display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap;">
+                <div>
+                  <h3 style="margin:0;">${escapeHtml(draft.name)}</h3>
+                  <p class="subtitle" style="margin:0.25rem 0 0;">Trigger: <code>${escapeHtml(draft.triggerKey || '—')}</code></p>
+                </div>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                  <button class="btn btn-ghost" type="button" onclick="Emails.refreshPreview().then(() => Emails.render())">Refresh preview</button>
+                  <button class="btn btn-ghost" type="button" onclick="Emails.sendTest()">Send test</button>
+                  <button class="btn btn-primary" type="button" onclick="Emails.save()" ${saving ? 'disabled' : ''}>${saving ? 'Saving…' : 'Save template'}</button>
+                </div>
+              </div>
+              <div class="card-body form-grid">
+                ${statusMsg ? `<div class="status healthy"><span class="dot"></span> ${escapeHtml(statusMsg)}</div>` : ''}
+                ${errorMsg ? `<div class="status down"><span class="dot"></span> ${escapeHtml(errorMsg)}</div>` : ''}
+                <div class="form-field"><label>Name</label><input value="${escapeHtml(draft.name)}" oninput="Emails.updateField('name', this.value)" /></div>
+                <div class="form-field"><label>Subject</label><input value="${escapeHtml(draft.subject)}" oninput="Emails.updateField('subject', this.value)" /></div>
+                <div class="form-field"><label>Preheader</label><input value="${escapeHtml(draft.preheader)}" oninput="Emails.updateField('preheader', this.value)" /></div>
+                <div class="form-field"><label>Description</label><input value="${escapeHtml(draft.description)}" oninput="Emails.updateField('description', this.value)" /></div>
+                <div class="split-item" style="border:none;padding:0;"><div><h4>Active</h4><p>Disable to pause automated sends for this template’s trigger</p></div>
+                  <label class="switch"><input type="checkbox" ${draft.isActive ? 'checked' : ''} onchange="Emails.updateField('isActive', this.checked)" /><span class="track"></span></label>
+                </div>
+                <div>
+                  <label style="display:block;margin-bottom:0.4rem;font-size:0.85rem;font-weight:600;">Merge tags</label>
+                  <div>${tags || '<span class="subtitle">No merge tags listed</span>'}</div>
+                </div>
+              </div>
+            </div>
+            <div class="split-preview">
+              <div class="card">
+                <div class="card-header"><h3>HTML body</h3></div>
+                <div class="card-body">
+                  <textarea id="html-body" oninput="Emails.updateField('htmlBody', this.value)">${escapeHtml(draft.htmlBody)}</textarea>
+                  <div class="form-field" style="margin-top:0.85rem;">
+                    <label>Text body</label>
+                    <textarea style="min-height:120px;" oninput="Emails.updateField('textBody', this.value)">${escapeHtml(draft.textBody)}</textarea>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <h3>Live preview</h3>
+                  <p class="subtitle" id="preview-subject" style="margin:0.25rem 0 0;">Subject: ${escapeHtml(previewSubject || '—')}</p>
+                </div>
+                <div class="card-body">
+                  <iframe id="preview-frame" class="email-preview-frame" sandbox=""></iframe>
+                </div>
+              </div>
+            </div>`;
+        }
+
+        function escapeAttr(value) {
+          return String(value || '')
+            .replace(/&/g, '&amp;')
+            .replace(/"/g, '&quot;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+        }
+
+        function paintPreview() {
+          const subj = document.getElementById('preview-subject');
+          const frame = document.getElementById('preview-frame');
+          if (subj) subj.textContent = `Subject: ${previewSubject || '—'}`;
+          if (frame) {
+            frame.srcdoc =
+              previewHtml ||
+              '<p style="padding:24px;font-family:sans-serif;color:#64748b">No preview</p>';
+          }
+        }
+
+        function render() {
+          Admin.mountPage(
+            Admin.topbar(
+              'Email Templates',
+              'Edit and preview transactional emails — including verify & welcome.',
+              `<button class="btn btn-ghost" type="button" onclick="Emails.load()">Refresh</button>`,
+            ) +
+              `<div class="email-layout">
+                <div class="card"><div class="card-header"><h3>Templates</h3></div><div class="card-body email-list">${renderList()}</div></div>
+                <div>${renderEditor()}</div>
+              </div>`,
+          );
+          paintPreview();
+        }
+
+        return {
+          load,
+          render,
+          selectTemplate,
+          updateField,
+          insertTag,
+          save,
+          sendTest,
+          refreshPreview,
+        };
+      })();
+
+      Admin.mountPage(
+        Admin.topbar('Email Templates', 'Loading…', '') +
+          `<div class="card"><div class="card-body"><p class="subtitle">Loading templates…</p></div></div>`,
+      );
+      Emails.load();
+    </script>
+  </body>
+</html>

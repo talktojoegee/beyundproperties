@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, Get, Param, Post } from '@nestjs/common';
 import { ZodBody } from '@saas/backend-core';
-import { PERMISSIONS } from '@saas/constants';
+import { PERMISSIONS, isReadableAddonEntitlement } from '@saas/constants';
 import { RequirePermissions } from '@saas/permissions';
 import { CurrentTenant, RequireTenant } from '@saas/tenancy';
 import { TenantContextData } from '@saas/utils';
@@ -44,7 +44,18 @@ export class MarketplaceController {
     await this.lifecycle.syncActiveAddonPermissions(tenant.tenantId!);
 
     const installed = await this.catalog.listTenantAddons(tenant.tenantId!);
-    const activeSlugs = new Set(installed.map((item) => item.addonSlug));
+    const activeSlugs = new Set(
+      installed
+        .filter((item) =>
+          isReadableAddonEntitlement({
+            status: item.status,
+            trialEndsAt: item.trialEndsAt,
+            graceEndsAt: item.graceEndsAt,
+            currentPeriodEnd: item.currentPeriodEnd,
+          }),
+        )
+        .map((item) => item.addonSlug),
+    );
     const catalogBySlug = new Map(
       (await this.catalog.listCatalog()).map((addon) => [addon.slug, addon]),
     );
@@ -76,6 +87,7 @@ export class MarketplaceController {
   }
 
   @Post('addons/:slug/activate')
+  @RequirePermissions(PERMISSIONS.TENANT_READ)
   activate(
     @CurrentTenant() tenant: TenantContextData,
     @Param('slug') slug: string,
@@ -84,7 +96,7 @@ export class MarketplaceController {
   }
 
   @Post('addons/:slug/deactivate')
-  @RequirePermissions(PERMISSIONS.ADDON_MANAGE)
+  @RequirePermissions(PERMISSIONS.TENANT_READ)
   deactivate(
     @CurrentTenant() tenant: TenantContextData,
     @Param('slug') slug: string,

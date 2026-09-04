@@ -1,16 +1,16 @@
 'use client';
 
-import { PropertyOwnershipAuditPanel } from '../../../components/properties/property-ownership-requests';
 import { PageHeader } from '@saas/navigation';
+import { TenantAuditTrailPanel } from '../../../components/audit/tenant-audit-trail-panel';
 
 export default function AuditTrailPage() {
   return (
     <>
       <PageHeader
         title="Audit Trail"
-        description="Tenant-scoped activity log across ownership requests, approvals, allocations, and removals."
+        description="Tenant-wide activity log with filters and exportable reports for compliance and review."
       />
-      <PropertyOwnershipAuditPanel />
+      <TenantAuditTrailPanel />
     </>
   );
 }

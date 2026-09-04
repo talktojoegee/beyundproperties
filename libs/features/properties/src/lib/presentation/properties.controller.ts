@@ -13,7 +13,13 @@ import {
 } from '@nestjs/common';
 import { FilesInterceptor } from '@nestjs/platform-express';
 import { ZodBody } from '@saas/backend-core';
-import { ADDON_SLUGS, MAX_PROPERTY_IMAGES, PERMISSIONS, PROPERTY_IMPORT_COLUMNS, PROPERTY_IMPORT_EXAMPLE } from '@saas/constants';
+import {
+  ADDON_SLUGS,
+  MAX_PROPERTY_IMAGES,
+  PERMISSIONS,
+  PROPERTY_IMPORT_COLUMNS,
+  PROPERTY_IMPORT_EXAMPLE,
+} from '@saas/constants';
 import { RequireAddon } from '@saas/marketplace';
 import { RequirePermissions } from '@saas/permissions';
 import { CurrentTenant, RequireTenant } from '@saas/tenancy';
@@ -68,7 +74,10 @@ export class PropertiesController {
     return {
       columns: PROPERTY_IMPORT_COLUMNS,
       example: PROPERTY_IMPORT_EXAMPLE,
-      csv: [PROPERTY_IMPORT_COLUMNS.join(','), PROPERTY_IMPORT_EXAMPLE.join(',')].join('\n'),
+      csv: [
+        PROPERTY_IMPORT_COLUMNS.join(','),
+        PROPERTY_IMPORT_EXAMPLE.join(','),
+      ].join('\n'),
     };
   }
 
@@ -224,7 +233,7 @@ export class UnitsController {
 
 @Controller('owners')
 @RequireTenant()
-@RequireAddon(ADDON_SLUGS.PROPERTIES)
+@RequireAddon(ADDON_SLUGS.OWNERSHIP)
 export class OwnersController {
   constructor(private readonly properties: PropertyService) {}
 

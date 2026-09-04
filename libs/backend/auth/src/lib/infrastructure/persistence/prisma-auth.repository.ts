@@ -60,6 +60,7 @@ export class PrismaAuthRepository implements IAuthRepository {
           data: {
             slug: input.tenantSlug.toLowerCase(),
             name: input.tenantName,
+            industryId: input.industryId,
             status: 'trial',
             trialEndsAt: new Date(Date.now() + 14 * 86_400_000),
           },

@@ -36,6 +36,7 @@ export interface RegisterAccountInput {
   lastName: string;
   tenantName: string;
   tenantSlug: string;
+  industryId: string;
 }
 
 export interface LoginInput {

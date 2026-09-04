@@ -5,20 +5,75 @@ import {
 } from '@nestjs/common';
 import { Prisma, PrismaService } from '@saas/database';
 import {
+  LeaseFeeLineItemSummary,
+  LeasePaymentSummary,
   LeaseSummary,
   PaginatedResult,
   ResidentSummary,
 } from '@saas/domain-property';
 import {
+  CreateLeaseFeeLineItemInput,
   CreateLeaseInput,
+  CreateLeasePaymentInput,
   CreateResidentInput,
   UpdateLeaseInput,
   UpdateResidentInput,
 } from '@saas/validation';
+import { TenancyFeeTypeService } from './tenancy-fee-type.service';
+
+type LeaseWithRelations = {
+  id: string;
+  unitId: string;
+  residentId: string;
+  startDate: Date;
+  endDate: Date | null;
+  rentAmount: Prisma.Decimal;
+  depositAmount: Prisma.Decimal | null;
+  status: string;
+  signedAt: Date | null;
+  unit: { unitNumber: string };
+  resident: { firstName: string; lastName: string };
+  payments?: Array<{
+    type: string;
+    amount: Prisma.Decimal;
+    deletedAt: Date | null;
+    feeLineItemId?: string | null;
+  }>;
+  feeLineItems?: Array<{
+    id: string;
+    feeTypeOptionId: string | null;
+    feeTypeSlug: string;
+    label: string;
+    amount: Prisma.Decimal;
+    sortOrder: number;
+  }>;
+};
 
 @Injectable()
 export class LeaseService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly feeTypes: TenancyFeeTypeService,
+  ) {}
+
+  private leaseInclude() {
+    return {
+      unit: true,
+      resident: true,
+      payments: {
+        where: { deletedAt: null },
+        select: {
+          type: true,
+          amount: true,
+          deletedAt: true,
+          feeLineItemId: true,
+        },
+      },
+      feeLineItems: {
+        orderBy: [{ sortOrder: 'asc' as const }, { createdAt: 'asc' as const }],
+      },
+    };
+  }
 
   async listResidents(
     tenantId: string,
@@ -31,8 +86,10 @@ export class LeaseService {
         ? {
             OR: [
               { firstName: { contains: query.search, mode: 'insensitive' } },
+              { middleName: { contains: query.search, mode: 'insensitive' } },
               { lastName: { contains: query.search, mode: 'insensitive' } },
               { email: { contains: query.search, mode: 'insensitive' } },
+              { phone: { contains: query.search, mode: 'insensitive' } },
             ],
           }
         : {}),
@@ -56,14 +113,7 @@ export class LeaseService {
     ]);
 
     return {
-      data: rows.map((resident) => ({
-        id: resident.id,
-        firstName: resident.firstName,
-        lastName: resident.lastName,
-        email: resident.email,
-        phone: resident.phone,
-        activeLeases: resident._count.leases,
-      })),
+      data: rows.map((resident) => this.toResidentSummary(resident)),
       meta: {
         page: query.page,
         limit: query.limit,
@@ -89,14 +139,7 @@ export class LeaseService {
       throw new NotFoundException('Resident not found');
     }
 
-    return {
-      id: resident.id,
-      firstName: resident.firstName,
-      lastName: resident.lastName,
-      email: resident.email,
-      phone: resident.phone,
-      activeLeases: resident._count.leases,
-    };
+    return this.toResidentSummary(resident);
   }
 
   async createResident(tenantId: string, input: CreateResidentInput) {
@@ -104,9 +147,12 @@ export class LeaseService {
       data: {
         tenantId,
         firstName: input.firstName,
+        middleName: input.middleName,
         lastName: input.lastName,
         email: input.email,
         phone: input.phone,
+        alternatePhone: input.alternatePhone,
+        profile: (input.profile ?? {}) as Prisma.InputJsonValue,
       },
     });
 
@@ -123,10 +169,21 @@ export class LeaseService {
     await this.prisma.resident.update({
       where: { id },
       data: {
-        firstName: input.firstName,
-        lastName: input.lastName,
-        email: input.email,
-        phone: input.phone,
+        ...(input.firstName !== undefined
+          ? { firstName: input.firstName }
+          : {}),
+        ...(input.middleName !== undefined
+          ? { middleName: input.middleName ?? null }
+          : {}),
+        ...(input.lastName !== undefined ? { lastName: input.lastName } : {}),
+        ...(input.email !== undefined ? { email: input.email ?? null } : {}),
+        ...(input.phone !== undefined ? { phone: input.phone ?? null } : {}),
+        ...(input.alternatePhone !== undefined
+          ? { alternatePhone: input.alternatePhone ?? null }
+          : {}),
+        ...(input.profile !== undefined
+          ? { profile: input.profile as Prisma.InputJsonValue }
+          : {}),
       },
     });
 
@@ -140,16 +197,74 @@ export class LeaseService {
       limit: number;
       search?: string;
       status?: string;
+      statuses?: string;
       unitId?: string;
       residentId?: string;
+      renewalWithinDays?: number;
     },
   ): Promise<PaginatedResult<LeaseSummary>> {
+    const statusList = query.statuses
+      ? query.statuses
+          .split(',')
+          .map((item) => item.trim())
+          .filter(Boolean)
+      : query.status
+        ? [query.status]
+        : undefined;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const renewalEnd =
+      query.renewalWithinDays != null
+        ? new Date(
+            today.getTime() + query.renewalWithinDays * 24 * 60 * 60 * 1000,
+          )
+        : null;
+
     const where: Prisma.LeaseWhereInput = {
       tenantId,
       deletedAt: null,
-      ...(query.status ? { status: query.status as never } : {}),
+      ...(statusList?.length ? { status: { in: statusList as never[] } } : {}),
       ...(query.unitId ? { unitId: query.unitId } : {}),
       ...(query.residentId ? { residentId: query.residentId } : {}),
+      ...(renewalEnd
+        ? {
+            status: 'active',
+            endDate: {
+              gte: today,
+              lte: renewalEnd,
+            },
+          }
+        : {}),
+      ...(query.search
+        ? {
+            OR: [
+              {
+                unit: {
+                  unitNumber: { contains: query.search, mode: 'insensitive' },
+                },
+              },
+              {
+                resident: {
+                  OR: [
+                    {
+                      firstName: {
+                        contains: query.search,
+                        mode: 'insensitive',
+                      },
+                    },
+                    {
+                      lastName: {
+                        contains: query.search,
+                        mode: 'insensitive',
+                      },
+                    },
+                  ],
+                },
+              },
+            ],
+          }
+        : {}),
     };
 
     const [total, rows] = await Promise.all([
@@ -159,15 +274,26 @@ export class LeaseService {
         skip: (query.page - 1) * query.limit,
         take: query.limit,
         orderBy: { createdAt: 'desc' },
-        include: {
-          unit: true,
-          resident: true,
-        },
+        include: this.leaseInclude(),
       }),
     ]);
 
+    await Promise.all(
+      rows.map((lease) =>
+        this.ensureInitialPaymentRecorded(tenantId, lease.id),
+      ),
+    );
+
+    const refreshed = await this.prisma.lease.findMany({
+      where: { id: { in: rows.map((row) => row.id) } },
+      include: this.leaseInclude(),
+    });
+    const byId = new Map(refreshed.map((row) => [row.id, row]));
+
     return {
-      data: rows.map((lease) => this.toLeaseSummary(lease)),
+      data: rows.map((lease) =>
+        this.toLeaseSummary(byId.get(lease.id) ?? lease),
+      ),
       meta: {
         page: query.page,
         limit: query.limit,
@@ -178,9 +304,11 @@ export class LeaseService {
   }
 
   async getLease(tenantId: string, id: string): Promise<LeaseSummary> {
+    await this.ensureInitialPaymentRecorded(tenantId, id);
+
     const lease = await this.prisma.lease.findFirst({
       where: { id, tenantId, deletedAt: null },
-      include: { unit: true, resident: true },
+      include: this.leaseInclude(),
     });
 
     if (!lease) {
@@ -193,6 +321,18 @@ export class LeaseService {
   async createLease(tenantId: string, input: CreateLeaseInput) {
     await this.requireUnit(tenantId, input.unitId);
     await this.requireResident(tenantId, input.residentId);
+    await this.feeTypes.ensureDefaults(tenantId);
+
+    const amountPaidNow = input.amountPaidNow ?? input.depositAmount ?? null;
+    const feeLineInputs = input.feeLineItems ?? [];
+    const feesTotal = feeLineInputs.reduce((sum, item) => sum + item.amount, 0);
+    const maxPayable = input.rentAmount + feesTotal;
+
+    if (amountPaidNow != null && amountPaidNow > maxPayable + 0.0001) {
+      throw new BadRequestException(
+        'Amount paid now cannot exceed annual rent plus selected fees',
+      );
+    }
 
     const activeLease = await this.prisma.lease.findFirst({
       where: {
@@ -207,6 +347,11 @@ export class LeaseService {
       throw new BadRequestException('Unit already has an active lease');
     }
 
+    const resolvedFees = await this.resolveFeeLineInputs(
+      tenantId,
+      feeLineInputs,
+    );
+
     const lease = await this.prisma.lease.create({
       data: {
         tenantId,
@@ -215,14 +360,25 @@ export class LeaseService {
         startDate: input.startDate,
         endDate: input.endDate,
         rentAmount: input.rentAmount,
-        depositAmount: input.depositAmount,
+        depositAmount: amountPaidNow,
         terms: (input.terms ?? {}) as Prisma.InputJsonValue,
         status: 'draft',
+        feeLineItems: resolvedFees.length
+          ? {
+              create: resolvedFees.map((fee, index) => ({
+                tenantId,
+                feeTypeOptionId: fee.feeTypeOptionId,
+                feeTypeSlug: fee.feeTypeSlug,
+                label: fee.label,
+                amount: fee.amount,
+                sortOrder: index,
+              })),
+            }
+          : undefined,
       },
-      include: { unit: true, resident: true },
     });
 
-    return this.toLeaseSummary(lease);
+    return this.getLease(tenantId, lease.id);
   }
 
   async updateLease(tenantId: string, id: string, input: UpdateLeaseInput) {
@@ -232,19 +388,82 @@ export class LeaseService {
       throw new BadRequestException('Only draft leases can be updated');
     }
 
-    const updated = await this.prisma.lease.update({
-      where: { id },
-      data: {
-        startDate: input.startDate,
-        endDate: input.endDate,
-        rentAmount: input.rentAmount,
-        depositAmount: input.depositAmount,
-        terms: input.terms as Prisma.InputJsonValue | undefined,
-      },
-      include: { unit: true, resident: true },
-    });
+    const rentAmount = input.rentAmount ?? Number(lease.rentAmount.toString());
+    const amountPaidNow =
+      input.amountPaidNow !== undefined
+        ? input.amountPaidNow
+        : input.depositAmount !== undefined
+          ? input.depositAmount
+          : lease.depositAmount
+            ? Number(lease.depositAmount.toString())
+            : null;
 
-    return this.toLeaseSummary(updated);
+    if (input.feeLineItems) {
+      const resolvedFees = await this.resolveFeeLineInputs(
+        tenantId,
+        input.feeLineItems,
+      );
+      const feesTotal = resolvedFees.reduce(
+        (sum, item) => sum + item.amount,
+        0,
+      );
+      if (
+        amountPaidNow != null &&
+        amountPaidNow > rentAmount + feesTotal + 0.0001
+      ) {
+        throw new BadRequestException(
+          'Amount paid now cannot exceed annual rent plus selected fees',
+        );
+      }
+
+      await this.prisma.$transaction(async (tx) => {
+        await tx.leaseFeeLineItem.deleteMany({
+          where: { leaseId: id, tenantId },
+        });
+        if (resolvedFees.length) {
+          await tx.leaseFeeLineItem.createMany({
+            data: resolvedFees.map((fee, index) => ({
+              tenantId,
+              leaseId: id,
+              feeTypeOptionId: fee.feeTypeOptionId,
+              feeTypeSlug: fee.feeTypeSlug,
+              label: fee.label,
+              amount: fee.amount,
+              sortOrder: index,
+            })),
+          });
+        }
+        await tx.lease.update({
+          where: { id },
+          data: {
+            startDate: input.startDate,
+            endDate: input.endDate,
+            rentAmount: input.rentAmount,
+            depositAmount: amountPaidNow,
+            terms: input.terms as Prisma.InputJsonValue | undefined,
+          },
+        });
+      });
+    } else {
+      if (amountPaidNow != null && amountPaidNow > rentAmount + 0.0001) {
+        throw new BadRequestException(
+          'Amount paid now cannot exceed annual rent when fee lines are unchanged',
+        );
+      }
+
+      await this.prisma.lease.update({
+        where: { id },
+        data: {
+          startDate: input.startDate,
+          endDate: input.endDate,
+          rentAmount: input.rentAmount,
+          depositAmount: amountPaidNow,
+          terms: input.terms as Prisma.InputJsonValue | undefined,
+        },
+      });
+    }
+
+    return this.getLease(tenantId, id);
   }
 
   async activateLease(tenantId: string, id: string) {
@@ -268,13 +487,12 @@ export class LeaseService {
       throw new BadRequestException('Unit already has an active lease');
     }
 
-    const updated = await this.prisma.lease.update({
+    await this.prisma.lease.update({
       where: { id },
       data: {
         status: 'active',
         signedAt: new Date(),
       },
-      include: { unit: true, resident: true },
     });
 
     await this.prisma.unit.update({
@@ -282,7 +500,24 @@ export class LeaseService {
       data: { status: 'occupied' },
     });
 
-    return this.toLeaseSummary(updated);
+    await this.ensureInitialPaymentRecorded(tenantId, id);
+
+    return this.getLease(tenantId, id);
+  }
+
+  async cancelDraftLease(tenantId: string, id: string) {
+    const lease = await this.requireLease(tenantId, id);
+
+    if (lease.status !== 'draft') {
+      throw new BadRequestException('Only draft leases can be cancelled');
+    }
+
+    await this.prisma.lease.update({
+      where: { id },
+      data: { status: 'cancelled' },
+    });
+
+    return this.getLease(tenantId, id);
   }
 
   async terminateLease(tenantId: string, id: string) {
@@ -292,10 +527,9 @@ export class LeaseService {
       throw new BadRequestException('Only active leases can be terminated');
     }
 
-    const updated = await this.prisma.lease.update({
+    await this.prisma.lease.update({
       where: { id },
       data: { status: 'terminated' },
-      include: { unit: true, resident: true },
     });
 
     await this.prisma.unit.update({
@@ -303,7 +537,394 @@ export class LeaseService {
       data: { status: 'vacant' },
     });
 
-    return this.toLeaseSummary(updated);
+    return this.getLease(tenantId, id);
+  }
+
+  async listLeasePayments(
+    tenantId: string,
+    leaseId: string,
+  ): Promise<LeasePaymentSummary[]> {
+    await this.requireLease(tenantId, leaseId);
+    await this.ensureInitialPaymentRecorded(tenantId, leaseId);
+
+    const rows = await this.prisma.leasePayment.findMany({
+      where: { tenantId, leaseId, deletedAt: null },
+      orderBy: { paidAt: 'desc' },
+    });
+
+    return rows.map((row) => this.toPaymentSummary(row));
+  }
+
+  async createLeasePayment(
+    tenantId: string,
+    leaseId: string,
+    input: CreateLeasePaymentInput,
+  ): Promise<LeasePaymentSummary> {
+    const lease = await this.requireLease(tenantId, leaseId);
+
+    if (
+      lease.status === 'cancelled' ||
+      lease.status === 'draft' ||
+      lease.status === 'terminated'
+    ) {
+      throw new BadRequestException(
+        'Payments can only be recorded on active leases',
+      );
+    }
+
+    await this.ensureInitialPaymentRecorded(tenantId, leaseId);
+
+    const summary = await this.getLease(tenantId, leaseId);
+    const amount = input.amount;
+
+    if (input.type === 'fee') {
+      const remainingFees = Math.max(
+        0,
+        Number(summary.feesDue) - Number(summary.feesPaid),
+      );
+      if (amount > remainingFees + 0.0001) {
+        throw new BadRequestException(
+          `Fee payment exceeds remaining fees due (₦${remainingFees.toLocaleString()})`,
+        );
+      }
+    }
+
+    if (input.type === 'rent' || input.type === 'balance') {
+      const remainingRent = Math.max(
+        0,
+        Number(summary.rentAmount) - Number(summary.rentPaid),
+      );
+      if (amount > remainingRent + 0.0001) {
+        throw new BadRequestException(
+          `Payment exceeds remaining rent balance (₦${remainingRent.toLocaleString()})`,
+        );
+      }
+    }
+
+    if (input.type === 'deposit') {
+      const remainingOverall = Number(summary.balanceDue);
+      if (amount > remainingOverall + 0.0001) {
+        throw new BadRequestException(
+          `Payment exceeds remaining balance due (₦${remainingOverall.toLocaleString()})`,
+        );
+      }
+    }
+
+    const payment = await this.prisma.leasePayment.create({
+      data: {
+        tenantId,
+        leaseId,
+        type: input.type,
+        amount,
+        method: input.method,
+        reference: input.reference?.trim() || null,
+        notes: input.notes?.trim() || null,
+        paidAt: input.paidAt ?? new Date(),
+        postedToGl: false,
+      },
+    });
+
+    return this.toPaymentSummary(payment);
+  }
+
+  async getLeaseReceipt(tenantId: string, leaseId: string) {
+    await this.ensureInitialPaymentRecorded(tenantId, leaseId);
+
+    const lease = await this.prisma.lease.findFirst({
+      where: { id: leaseId, tenantId, deletedAt: null },
+      include: {
+        unit: { select: { unitNumber: true } },
+        resident: {
+          select: {
+            firstName: true,
+            lastName: true,
+            email: true,
+            phone: true,
+          },
+        },
+        payments: {
+          where: { deletedAt: null },
+          orderBy: { paidAt: 'asc' },
+        },
+        feeLineItems: {
+          orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
+        },
+      },
+    });
+
+    if (!lease) {
+      throw new NotFoundException('Lease not found');
+    }
+
+    const tenant = await this.prisma.tenant.findFirst({
+      where: { id: tenantId },
+      select: { name: true },
+    });
+
+    const summary = this.toLeaseSummary({
+      ...lease,
+      unit: lease.unit,
+      resident: lease.resident,
+      payments: lease.payments,
+      feeLineItems: lease.feeLineItems,
+    });
+
+    const invoiceLines = [
+      ...lease.feeLineItems.map((item) => ({
+        description: item.label,
+        amount: item.amount.toString(),
+        category: 'Fee / charge',
+      })),
+      {
+        description: 'Annual rent',
+        amount: lease.rentAmount.toString(),
+        category: 'Rent',
+      },
+    ];
+
+    const invoiceTotal = invoiceLines
+      .reduce((sum, line) => sum + Number(line.amount), 0)
+      .toFixed(2);
+
+    const paymentLines = lease.payments.map((payment) => {
+      let description =
+        payment.type === 'fee'
+          ? 'Fee payment'
+          : payment.type === 'deposit'
+            ? 'Initial payment'
+            : payment.type === 'balance'
+              ? 'Balance payment'
+              : 'Annual rent';
+
+      if (payment.type === 'fee' && payment.notes) {
+        description = payment.notes.split('—')[0]?.trim() || description;
+      } else if (payment.feeLineItemId) {
+        const fee = lease.feeLineItems.find(
+          (item) => item.id === payment.feeLineItemId,
+        );
+        if (fee) {
+          description = fee.label;
+        }
+      }
+
+      return {
+        description,
+        amount: payment.amount.toString(),
+        method: payment.method,
+        paidAt: payment.paidAt,
+        reference: payment.reference,
+      };
+    });
+
+    const { buildLeaseReceiptPdf } = await import(
+      './lease-payment-receipt-pdf.builder'
+    );
+
+    const issuedAt =
+      lease.payments[lease.payments.length - 1]?.paidAt ??
+      lease.signedAt ??
+      lease.startDate ??
+      new Date();
+
+    const buffer = await buildLeaseReceiptPdf({
+      tenantName: tenant?.name ?? 'Property management',
+      receiptNumber: `LR-${lease.id.slice(0, 8).toUpperCase()}`,
+      issuedAt,
+      unitNumber: lease.unit.unitNumber,
+      residentName:
+        `${lease.resident.firstName} ${lease.resident.lastName}`.trim(),
+      residentEmail: lease.resident.email,
+      residentPhone: lease.resident.phone,
+      leaseStart: lease.startDate,
+      leaseEnd: lease.endDate,
+      leaseStatus: lease.status,
+      invoiceLines,
+      paymentLines,
+      invoiceTotal,
+      amountPaid: summary.amountPaid,
+      balanceDue: summary.balanceDue,
+    });
+
+    return {
+      pdf: buffer.toString('base64'),
+      filename: `lease-receipt-${lease.unit.unitNumber.replace(/\s+/g, '-').toLowerCase()}-${lease.id.slice(0, 8)}.pdf`,
+      contentType: 'application/pdf' as const,
+    };
+  }
+
+  async getLeasePaymentReceipt(
+    tenantId: string,
+    leaseId: string,
+    _paymentId: string,
+  ) {
+    // Per-payment downloads now return the consolidated lease receipt.
+    return this.getLeaseReceipt(tenantId, leaseId);
+  }
+
+  /**
+   * Amount paid now on a lease is money collected at signing / move-in.
+   * Allocates across fee line items first, then rent. Legacy leases without
+   * fee lines continue to record a deposit payment for the full amount.
+   */
+  private async ensureInitialPaymentRecorded(
+    tenantId: string,
+    leaseId: string,
+  ) {
+    const lease = await this.prisma.lease.findFirst({
+      where: { id: leaseId, tenantId, deletedAt: null },
+      include: {
+        payments: {
+          where: { deletedAt: null },
+          select: {
+            type: true,
+            amount: true,
+            feeLineItemId: true,
+            notes: true,
+          },
+        },
+        feeLineItems: {
+          orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
+        },
+      },
+    });
+
+    if (!lease) {
+      return;
+    }
+
+    if (lease.status === 'draft' || lease.status === 'cancelled') {
+      return;
+    }
+
+    const amountPaidNow = Number(lease.depositAmount?.toString() ?? 0);
+    if (amountPaidNow <= 0) {
+      return;
+    }
+
+    const paidAt = lease.signedAt ?? lease.startDate ?? new Date();
+    const feeLines = lease.feeLineItems;
+    const alreadyRecorded = lease.payments.reduce(
+      (sum, payment) => sum + Number(payment.amount.toString()),
+      0,
+    );
+    let remaining = amountPaidNow - alreadyRecorded;
+    if (remaining <= 0.009) {
+      return;
+    }
+
+    if (!feeLines.length) {
+      await this.prisma.leasePayment.create({
+        data: {
+          tenantId,
+          leaseId,
+          type: 'deposit',
+          amount: remaining,
+          method: 'bank_transfer',
+          reference: null,
+          notes: 'Amount paid now recorded from lease agreement',
+          paidAt,
+          postedToGl: false,
+        },
+      });
+      return;
+    }
+
+    for (const line of feeLines) {
+      if (remaining <= 0.009) {
+        break;
+      }
+
+      const lineDue = Number(line.amount.toString());
+      const linePaid = lease.payments
+        .filter(
+          (payment) =>
+            payment.type === 'fee' && payment.feeLineItemId === line.id,
+        )
+        .reduce((sum, payment) => sum + Number(payment.amount.toString()), 0);
+      const lineRemaining = Math.max(0, lineDue - linePaid);
+      const pay = Math.min(remaining, lineRemaining);
+
+      if (pay <= 0.009) {
+        continue;
+      }
+
+      await this.prisma.leasePayment.create({
+        data: {
+          tenantId,
+          leaseId,
+          feeLineItemId: line.id,
+          type: 'fee',
+          amount: pay,
+          method: 'bank_transfer',
+          reference: null,
+          notes: `${line.label} — allocated from amount paid now`,
+          paidAt,
+          postedToGl: false,
+        },
+      });
+      remaining -= pay;
+    }
+
+    if (remaining <= 0.009) {
+      return;
+    }
+
+    const rentPaid = lease.payments
+      .filter(
+        (payment) => payment.type === 'rent' || payment.type === 'balance',
+      )
+      .reduce((sum, payment) => sum + Number(payment.amount.toString()), 0);
+    const rentDue = Number(lease.rentAmount.toString());
+    const rentRemaining = Math.max(0, rentDue - rentPaid);
+    const rentPay = Math.min(remaining, rentRemaining);
+
+    if (rentPay <= 0.009) {
+      return;
+    }
+
+    await this.prisma.leasePayment.create({
+      data: {
+        tenantId,
+        leaseId,
+        type: 'rent',
+        amount: rentPay,
+        method: 'bank_transfer',
+        reference: null,
+        notes: 'Rent portion allocated from amount paid now',
+        paidAt,
+        postedToGl: false,
+      },
+    });
+  }
+
+  private async resolveFeeLineInputs(
+    tenantId: string,
+    inputs: CreateLeaseFeeLineItemInput[],
+  ) {
+    const resolved: Array<{
+      feeTypeOptionId: string | null;
+      feeTypeSlug: string;
+      label: string;
+      amount: number;
+    }> = [];
+
+    for (const input of inputs) {
+      const feeType = await this.feeTypes.resolveFeeType(tenantId, input);
+      if (!feeType) {
+        throw new BadRequestException(
+          'Each fee line must reference a fee type or include a label',
+        );
+      }
+
+      resolved.push({
+        feeTypeOptionId: feeType.id,
+        feeTypeSlug: feeType.slug,
+        label: input.label?.trim() || feeType.label,
+        amount: input.amount,
+      });
+    }
+
+    return resolved;
   }
 
   private async requireResident(tenantId: string, id: string) {
@@ -336,19 +957,95 @@ export class LeaseService {
     return lease;
   }
 
-  private toLeaseSummary(lease: {
+  private toResidentSummary(resident: {
     id: string;
-    unitId: string;
-    residentId: string;
-    startDate: Date;
-    endDate: Date | null;
-    rentAmount: Prisma.Decimal;
-    depositAmount: Prisma.Decimal | null;
-    status: string;
-    signedAt: Date | null;
-    unit: { unitNumber: string };
-    resident: { firstName: string; lastName: string };
-  }): LeaseSummary {
+    firstName: string;
+    middleName: string | null;
+    lastName: string;
+    email: string | null;
+    phone: string | null;
+    alternatePhone: string | null;
+    profile: unknown;
+    _count: { leases: number };
+  }): ResidentSummary {
+    return {
+      id: resident.id,
+      firstName: resident.firstName,
+      middleName: resident.middleName,
+      lastName: resident.lastName,
+      email: resident.email,
+      phone: resident.phone,
+      alternatePhone: resident.alternatePhone,
+      profile: this.parseResidentProfile(resident.profile),
+      activeLeases: resident._count.leases,
+    };
+  }
+
+  private parseResidentProfile(profile: unknown): ResidentSummary['profile'] {
+    if (!profile || typeof profile !== 'object' || Array.isArray(profile)) {
+      return {};
+    }
+    return profile as ResidentSummary['profile'];
+  }
+
+  private paymentTotals(lease: LeaseWithRelations) {
+    const payments = (lease.payments ?? []).filter((p) => !p.deletedAt);
+    let rentPaid = 0;
+    let depositPaid = 0;
+    let feesPaid = 0;
+
+    for (const payment of payments) {
+      const amount = Number(payment.amount.toString());
+      if (payment.type === 'deposit') {
+        depositPaid += amount;
+      } else if (payment.type === 'fee') {
+        feesPaid += amount;
+      } else {
+        rentPaid += amount;
+      }
+    }
+
+    const rentAmount = Number(lease.rentAmount.toString());
+    const feesDue = (lease.feeLineItems ?? []).reduce(
+      (sum, item) => sum + Number(item.amount.toString()),
+      0,
+    );
+    const amountPaidNow = Number(lease.depositAmount?.toString() ?? 0);
+    const recordedPaid = rentPaid + depositPaid + feesPaid;
+
+    // Amount paid now counts as collected cash even before activation creates
+    // payment rows (draft leases) or if allocation has not caught up yet.
+    const amountPaid = Math.max(recordedPaid, amountPaidNow);
+    const totalDue = rentAmount + feesDue;
+    const balanceDue = Math.max(0, totalDue - amountPaid);
+
+    return {
+      rentPaid: rentPaid.toFixed(2),
+      depositPaid: depositPaid.toFixed(2),
+      feesDue: feesDue.toFixed(2),
+      feesPaid: feesPaid.toFixed(2),
+      amountPaid: amountPaid.toFixed(2),
+      balanceDue: balanceDue.toFixed(2),
+    };
+  }
+
+  private toFeeLineSummaries(
+    lease: LeaseWithRelations,
+  ): LeaseFeeLineItemSummary[] {
+    return (lease.feeLineItems ?? []).map((item) => ({
+      id: item.id,
+      feeTypeOptionId: item.feeTypeOptionId,
+      feeTypeSlug: item.feeTypeSlug,
+      label: item.label,
+      amount: item.amount.toString(),
+      sortOrder: item.sortOrder,
+    }));
+  }
+
+  private toLeaseSummary(lease: LeaseWithRelations): LeaseSummary {
+    const totals = this.paymentTotals(lease);
+    const amountPaidNow = lease.depositAmount?.toString() ?? null;
+
     return {
       id: lease.id,
       unitId: lease.unitId,
@@ -358,9 +1055,41 @@ export class LeaseService {
       startDate: lease.startDate.toISOString().slice(0, 10),
       endDate: lease.endDate?.toISOString().slice(0, 10) ?? null,
       rentAmount: lease.rentAmount.toString(),
-      depositAmount: lease.depositAmount?.toString() ?? null,
+      depositAmount: amountPaidNow,
+      amountPaidNow,
+      amountPaid: totals.amountPaid,
+      depositPaid: totals.depositPaid,
+      rentPaid: totals.rentPaid,
+      feesDue: totals.feesDue,
+      feesPaid: totals.feesPaid,
+      balanceDue: totals.balanceDue,
+      feeLineItems: this.toFeeLineSummaries(lease),
       status: lease.status as LeaseSummary['status'],
       signedAt: lease.signedAt?.toISOString() ?? null,
+    };
+  }
+
+  private toPaymentSummary(row: {
+    id: string;
+    leaseId: string;
+    type: string;
+    amount: Prisma.Decimal;
+    method: string;
+    reference: string | null;
+    notes: string | null;
+    paidAt: Date;
+    postedToGl: boolean;
+  }): LeasePaymentSummary {
+    return {
+      id: row.id,
+      leaseId: row.leaseId,
+      type: row.type as LeasePaymentSummary['type'],
+      amount: row.amount.toString(),
+      method: row.method as LeasePaymentSummary['method'],
+      reference: row.reference,
+      notes: row.notes,
+      paidAt: row.paidAt.toISOString(),
+      postedToGl: row.postedToGl,
     };
   }
 }

@@ -1,4 +1,5 @@
 import { ApiErrorResponse, ApiSuccessResponse } from '@saas/types';
+import { sanitizeUserErrorMessage } from '@saas/types';
 import { beginRequest, endRequest } from './request-progress';
 
 export class ApiError extends Error {
@@ -73,7 +74,10 @@ export class ApiClient {
         const errorBody = body as ApiErrorResponse;
         throw new ApiError(
           errorBody.error?.code ?? 'REQUEST_FAILED',
-          errorBody.error?.message ?? 'Request failed',
+          sanitizeUserErrorMessage(errorBody.error?.message, {
+            fallback: 'Request failed. Please try again.',
+            httpStatus: response.status,
+          }),
           response.status,
           errorBody.error?.details,
         );
@@ -101,6 +105,13 @@ export class ApiClient {
   patch<T>(path: string, data: unknown) {
     return this.request<T>(path, {
       method: 'PATCH',
+      body: JSON.stringify(data),
+    });
+  }
+
+  put<T>(path: string, data: unknown) {
+    return this.request<T>(path, {
+      method: 'PUT',
       body: JSON.stringify(data),
     });
   }

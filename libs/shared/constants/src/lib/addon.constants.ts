@@ -55,6 +55,14 @@ export function parseAddonBillingConfig(
   };
 }
 
+/** Paid addons with trialDays > 0 offer a free trial; trialDays 0 means pay-first. */
+export function addonOffersTrial(
+  price: number | string | null | undefined,
+  trialDays?: number | null,
+): boolean {
+  return Number(price ?? 0) > 0 && Number(trialDays ?? 0) > 0;
+}
+
 export const ADDON_BILLING_TERMS = [1, 3, 6, 12] as const;
 
 export type AddonBillingTermMonths = (typeof ADDON_BILLING_TERMS)[number];
@@ -154,12 +162,14 @@ export function getAddonPriceSuffix(interval?: string | null): string {
   return interval === ADDON_BILLING_INTERVAL.YEAR ? '/yr' : '/mo';
 }
 
-export function getAddonCatalogBilling(item?: {
-  billingInterval?: string | null;
-  trialDays?: number | null;
-  annualDiscountType?: string | null;
-  annualDiscount?: number | null;
-} | null): AddonBillingConfig {
+export function getAddonCatalogBilling(
+  item?: {
+    billingInterval?: string | null;
+    trialDays?: number | null;
+    annualDiscountType?: string | null;
+    annualDiscount?: number | null;
+  } | null,
+): AddonBillingConfig {
   return parseAddonBillingConfig({
     billing: {
       interval: item?.billingInterval,
@@ -178,9 +188,12 @@ export const ADDON_SLUGS = {
   CRM: 'crm',
   INSPECTION: 'inspection',
   AGENTS: 'agents',
+  TENANCY: 'tenancy',
+  OWNERSHIP: 'ownership',
   RENT_COLLECTION: 'rent-collection',
   VISITORS: 'visitors',
   MESSAGING: 'messaging',
+  BULK_SMS: 'bulk-sms',
   CALENDAR: 'calendar',
   TASKS: 'tasks',
   PROJECTS: 'projects',
@@ -190,6 +203,8 @@ export const ADDON_SLUGS = {
   ACCOUNTING: 'accounting',
   MEDIA: 'media',
   WORKFLOW: 'workflow',
+  LOGISTICS: 'logistics',
+  CONTENT_CREATOR: 'content-creator',
 } as const;
 
 export type AddonSlug = (typeof ADDON_SLUGS)[keyof typeof ADDON_SLUGS];
@@ -210,6 +225,8 @@ export const HR_NESTED_ADDON_SLUGS: AddonSlug[] = [ADDON_SLUGS.LEAVE];
 export const PROPERTIES_NESTED_ADDON_SLUGS: AddonSlug[] = [
   ADDON_SLUGS.AGENTS,
   ADDON_SLUGS.INSPECTION,
+  ADDON_SLUGS.TENANCY,
+  ADDON_SLUGS.OWNERSHIP,
 ];
 
 /**
@@ -222,6 +239,28 @@ export const PROJECTS_NESTED_ADDON_SLUGS: AddonSlug[] = [ADDON_SLUGS.TASKS];
  * Installed add-ons that should not appear in the sidebar at all.
  */
 export const SUPPRESSED_ADDON_NAV_SLUGS: AddonSlug[] = [ADDON_SLUGS.VISITORS];
+
+/** Where nested premium addons appear in the sidebar (marketplace + docs). */
+export const ADDON_NAV_PARENT_LABELS: Partial<Record<AddonSlug, string>> = {
+  [ADDON_SLUGS.LEAVE]: 'HR → Leave management',
+  [ADDON_SLUGS.AGENTS]: 'Properties → Agents',
+  [ADDON_SLUGS.INSPECTION]: 'Properties → Inspections',
+  [ADDON_SLUGS.TENANCY]: 'Properties → Tenancy',
+  [ADDON_SLUGS.OWNERSHIP]: 'Properties → Ownership',
+  [ADDON_SLUGS.TASKS]: 'Projects → Tasks',
+};
+
+export function getAddonNavPlacementLabel(slug: string): string | null {
+  return ADDON_NAV_PARENT_LABELS[slug as AddonSlug] ?? null;
+}
+
+export function isNestedPremiumAddonSlug(slug: string): boolean {
+  return (
+    HR_NESTED_ADDON_SLUGS.includes(slug as AddonSlug) ||
+    PROPERTIES_NESTED_ADDON_SLUGS.includes(slug as AddonSlug) ||
+    PROJECTS_NESTED_ADDON_SLUGS.includes(slug as AddonSlug)
+  );
+}
 
 /**
  * Add-ons that appear under the Portfolio sidebar section (not Extensions).

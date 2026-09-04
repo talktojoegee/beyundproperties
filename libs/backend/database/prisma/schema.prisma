@@ -20,6 +20,20 @@ enum MembershipStatus {
   suspended
 }
 
+model Industry {
+  id        String   @id @db.VarChar(64)
+  name      String   @unique @db.VarChar(150)
+  sortOrder Int      @default(0) @map("sort_order")
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenants Tenant[]
+
+  @@index([sortOrder], map: "idx_industries_sort_order")
+  @@map("industries")
+}
+
 model Tenant {
   id           String       @id @default(uuid()) @db.Uuid
   slug         String       @unique @db.VarChar(63)
@@ -27,11 +41,13 @@ model Tenant {
   status       TenantStatus @default(active)
   branding     Json         @default("{}")
   config       Json         @default("{}")
+  industryId   String?      @map("industry_id") @db.VarChar(64)
   trialEndsAt  DateTime?    @map("trial_ends_at") @db.Timestamptz(6)
   createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt    DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
   deletedAt    DateTime?    @map("deleted_at") @db.Timestamptz(6)
 
+  industry    Industry? @relation(fields: [industryId], references: [id], onDelete: SetNull)
   memberships TenantMembership[]
   roles       Role[]
   addons      TenantAddon[]
@@ -50,6 +66,10 @@ model Tenant {
   propertyOwnershipRequests PropertyOwnershipRequest[]
   propertyOwnershipAuditLogs PropertyOwnershipAuditLog[]
   residents          Resident[]
+  leasePayments      LeasePayment[]
+  leaseFeeLineItems  LeaseFeeLineItem[]
+  tenancyFeeTypeOptions TenancyFeeTypeOption[]
+  tenancySettings    TenancySettings?
   crmPipelineStages  CrmPipelineStage[]
   crmContacts        CrmContact[]
   crmContactDocuments CrmContactDocument[]
@@ -100,6 +120,18 @@ model Tenant {
   workflowDelegations    WorkflowDelegation[]
   workflowAuthorizationLimits WorkflowAuthorizationLimit[]
   calendarEntries        CalendarEntry[]
+  logisticsSettings      LogisticsSettings?
+  logisticsShipments     LogisticsShipment[]
+  logisticsTrackingEvents LogisticsTrackingEvent[]
+  logisticsRiders        LogisticsRider[]
+  logisticsDeliveryAttempts LogisticsDeliveryAttempt[]
+  logisticsHubs          LogisticsHub[]
+  logisticsZones         LogisticsZone[]
+  logisticsDeliveryRuns  LogisticsDeliveryRun[]
+  logisticsPricingRules  LogisticsPricingRule[]
+  logisticsCodTransactions LogisticsCodTransaction[]
+  logisticsRiderCommissions LogisticsRiderCommission[]
+  logisticsContacts          LogisticsContact[]
   propertyAgents         PropertyAgent[]
   propertyAgentTerritories PropertyAgentTerritory[]
   propertyAgentAssignments PropertyAgentAssignment[]
@@ -111,8 +143,29 @@ model Tenant {
   aiUsageRecords           AiUsageRecord[]
   aiAuditLogs              AiAuditLog[]
   aiKnowledgeDocuments     AiKnowledgeDocument[]
+  aiCreditBalances         AiCreditBalance[]
+  aiCreditTransactions     AiCreditTransaction[]
   emailDeliveryLogs        EmailDeliveryLog[]
+  smsWallet                SmsWallet?
+  smsPhoneGroups           SmsPhoneGroup[]
+  smsSenderIds             SmsSenderId[]
+  bulkSmsMessages          BulkSmsMessage[]
+  bulkSmsSchedules         BulkSmsSchedule[]
+  creatorSettings          CreatorSettings?
+  creatorBrandKits         CreatorBrandKit[]
+  creatorSocialAccounts    CreatorSocialAccount[]
+  creatorSocialAccountGroups CreatorSocialAccountGroup[]
+  creatorPosts             CreatorPost[]
+  creatorPublishJobs       CreatorPublishJob[]
+  creatorAuditLogs         CreatorAuditLog[]
+  creatorScheduleSlots     CreatorScheduleSlot[]
+  creatorEngagementItems   CreatorEngagementItem[]
+  creatorCampaigns         CreatorCampaign[]
+  creatorAutomations       CreatorAutomation[]
+  creatorGenerationJobs    CreatorGenerationJob[]
+  supportTickets           SupportTicket[]
 
+  @@index([industryId], map: "idx_tenants_industry_id")
   @@map("tenants")
 }
 
@@ -150,8 +203,31 @@ model User {
   propertyOwnershipEventsActed       PropertyOwnershipEvent[]    @relation("PropertyOwnershipEventActor")
   adminAuditTrailLogs                AdminAuditTrailLog[]        @relation("AdminAuditTrailActor")
   addonSubscriptionPeriodsRenewed    AddonSubscriptionPeriod[]   @relation("AddonPeriodRenewedByUser")
+  oauthAccounts                      UserOAuthAccount[]
 
   @@map("users")
+}
+
+enum OAuthProvider {
+  google
+  facebook
+}
+
+model UserOAuthAccount {
+  id             String        @id @default(uuid()) @db.Uuid
+  userId         String        @map("user_id") @db.Uuid
+  provider       OAuthProvider
+  providerUserId String        @map("provider_user_id") @db.VarChar(255)
+  email          String?       @db.VarChar(255)
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerUserId])
+  @@unique([userId, provider])
+  @@index([userId], map: "idx_user_oauth_accounts_user_id")
+  @@map("user_oauth_accounts")
 }
 
 enum AdminUserStatus {
@@ -175,6 +251,8 @@ model AdminUser {
   activityLogs    PlatformAdminActivityLog[] @relation("PlatformAdminActivitySubject")
   activityActions PlatformAdminActivityLog[] @relation("PlatformAdminActivityActor")
   addonSubscriptionPeriodsRenewed AddonSubscriptionPeriod[] @relation("AddonPeriodRenewedByAdmin")
+  supportTicketsAssigned SupportTicket[] @relation("SupportTicketAssignee")
+  supportTicketMessages  SupportTicketMessage[] @relation("SupportTicketMessageAdmin")
 
   @@index([status], map: "idx_admin_users_status")
   @@map("admin_users")
@@ -235,6 +313,17 @@ model PlatformConfig {
   @@map("platform_config")
 }
 
+model PlatformEnvVariable {
+  key       String   @id @db.VarChar(120)
+  section   String   @db.VarChar(60)
+  value     String?  @db.Text
+  isSecret  Boolean  @default(false) @map("is_secret")
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([section], map: "idx_platform_env_variables_section")
+  @@map("platform_env_variables")
+}
+
 model TenantMembership {
   id        String           @id @default(uuid()) @db.Uuid
   tenantId  String           @map("tenant_id") @db.Uuid
@@ -265,7 +354,11 @@ model TenantMembership {
   workflowRequestsCreated   WorkflowRequest[]  @relation("WorkflowRequestRequester")
   workflowActionsPerformed  WorkflowAction[]   @relation("WorkflowActionActor")
   calendarEntriesCreated    CalendarEntry[]    @relation("CalendarEntryCreatedBy")
+  logisticsShipmentsCreated LogisticsShipment[] @relation("LogisticsShipmentCreatedBy")
   aiConversations           AiConversation[]
+  aiCreditBalance           AiCreditBalance?
+  supportTicketsCreated     SupportTicket[] @relation("SupportTicketRequester")
+  supportTicketMessages     SupportTicketMessage[] @relation("SupportTicketMessageMember")
 
   @@unique([tenantId, userId])
   @@index([tenantId], map: "idx_memberships_tenant")
@@ -710,6 +803,22 @@ enum LeaseStatus {
   active
   expired
   terminated
+  cancelled
+}
+
+enum LeasePaymentType {
+  rent
+  deposit
+  balance
+  fee
+}
+
+enum LeasePaymentMethod {
+  cash
+  bank_transfer
+  card
+  cheque
+  other
 }
 
 model PropertyEstate {
@@ -1041,16 +1150,41 @@ model PropertyOwnershipAuditLog {
   @@map("property_ownership_audit_logs")
 }
 
+model GeoState {
+  id        String   @id @db.VarChar(10)
+  name      String   @unique @db.VarChar(100)
+  slug      String   @unique @db.VarChar(120)
+  sortOrder Int      @default(0) @map("sort_order")
+  lgas      GeoLga[]
+
+  @@map("geo_states")
+}
+
+model GeoLga {
+  id      String   @id @db.VarChar(10)
+  stateId String   @map("state_id") @db.VarChar(10)
+  name    String   @db.VarChar(150)
+  slug    String   @db.VarChar(160)
+  state   GeoState @relation(fields: [stateId], references: [id], onDelete: Cascade)
+
+  @@unique([stateId, name], map: "geo_lgas_state_id_name_key")
+  @@index([stateId], map: "idx_geo_lgas_state_id")
+  @@map("geo_lgas")
+}
+
 model Resident {
-  id        String    @id @default(uuid()) @db.Uuid
-  tenantId  String    @map("tenant_id") @db.Uuid
-  firstName String    @map("first_name") @db.VarChar(100)
-  lastName  String    @map("last_name") @db.VarChar(100)
-  email     String?   @db.VarChar(255)
-  phone     String?   @db.VarChar(50)
-  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
-  deletedAt DateTime? @map("deleted_at") @db.Timestamptz(6)
+  id             String    @id @default(uuid()) @db.Uuid
+  tenantId       String    @map("tenant_id") @db.Uuid
+  firstName      String    @map("first_name") @db.VarChar(100)
+  middleName     String?   @map("middle_name") @db.VarChar(100)
+  lastName       String    @map("last_name") @db.VarChar(100)
+  email          String?   @db.VarChar(255)
+  phone          String?   @db.VarChar(50)
+  alternatePhone String?   @map("alternate_phone") @db.VarChar(50)
+  profile        Json      @default("{}")
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt      DateTime? @map("deleted_at") @db.Timestamptz(6)
 
   tenant Tenant  @relation(fields: [tenantId], references: [id])
   leases Lease[]
@@ -1067,6 +1201,7 @@ model Lease {
   startDate     DateTime    @map("start_date") @db.Date
   endDate       DateTime?   @map("end_date") @db.Date
   rentAmount    Decimal     @map("rent_amount") @db.Decimal(12, 2)
+  /// Amount collected from the tenant at signing / move-in (amount paid now).
   depositAmount Decimal?    @map("deposit_amount") @db.Decimal(12, 2)
   status        LeaseStatus @default(draft)
   terms         Json        @default("{}")
@@ -1075,13 +1210,111 @@ model Lease {
   updatedAt     DateTime    @updatedAt @map("updated_at") @db.Timestamptz(6)
   deletedAt     DateTime?   @map("deleted_at") @db.Timestamptz(6)
 
-  unit     Unit     @relation(fields: [unitId], references: [id])
-  resident Resident @relation(fields: [residentId], references: [id])
+  unit         Unit               @relation(fields: [unitId], references: [id])
+  resident     Resident           @relation(fields: [residentId], references: [id])
+  payments     LeasePayment[]
+  feeLineItems LeaseFeeLineItem[]
 
   @@index([tenantId], map: "idx_leases_tenant")
   @@index([unitId], map: "idx_leases_unit")
   @@index([residentId], map: "idx_leases_resident")
   @@map("leases")
+}
+
+model TenancyFeeTypeOption {
+  id           String   @id @default(uuid()) @db.Uuid
+  tenantId     String   @map("tenant_id") @db.Uuid
+  slug         String   @db.VarChar(50)
+  label        String   @db.VarChar(100)
+  description  String?  @db.Text
+  sortOrder    Int      @default(0) @map("sort_order")
+  isSystem     Boolean  @default(false) @map("is_system")
+  isActive     Boolean  @default(true) @map("is_active")
+  isRefundable Boolean  @default(false) @map("is_refundable")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant       Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  feeLineItems LeaseFeeLineItem[]
+
+  @@unique([tenantId, slug], map: "uq_tenancy_fee_type_options_tenant_slug")
+  @@index([tenantId], map: "idx_tenancy_fee_type_options_tenant")
+  @@map("tenancy_fee_type_options")
+}
+
+model LeaseFeeLineItem {
+  id              String   @id @default(uuid()) @db.Uuid
+  tenantId        String   @map("tenant_id") @db.Uuid
+  leaseId         String   @map("lease_id") @db.Uuid
+  feeTypeOptionId String?  @map("fee_type_option_id") @db.Uuid
+  feeTypeSlug     String   @map("fee_type_slug") @db.VarChar(50)
+  label           String   @db.VarChar(100)
+  amount          Decimal  @db.Decimal(12, 2)
+  sortOrder       Int      @default(0) @map("sort_order")
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  lease         Lease                 @relation(fields: [leaseId], references: [id], onDelete: Cascade)
+  tenant        Tenant                @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  feeTypeOption TenancyFeeTypeOption? @relation(fields: [feeTypeOptionId], references: [id], onDelete: SetNull)
+  payments      LeasePayment[]
+
+  @@index([tenantId], map: "idx_lease_fee_line_items_tenant")
+  @@index([leaseId], map: "idx_lease_fee_line_items_lease")
+  @@index([feeTypeOptionId], map: "idx_lease_fee_line_items_fee_type")
+  @@map("lease_fee_line_items")
+}
+
+model LeasePayment {
+  id            String             @id @default(uuid()) @db.Uuid
+  tenantId      String             @map("tenant_id") @db.Uuid
+  leaseId       String             @map("lease_id") @db.Uuid
+  feeLineItemId String?            @map("fee_line_item_id") @db.Uuid
+  type          LeasePaymentType
+  amount        Decimal            @db.Decimal(12, 2)
+  method        LeasePaymentMethod @default(bank_transfer)
+  reference     String?            @db.VarChar(100)
+  notes         String?            @db.Text
+  paidAt        DateTime           @map("paid_at") @db.Timestamptz(6)
+  postedToGl    Boolean            @default(false) @map("posted_to_gl")
+  createdAt     DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt     DateTime?          @map("deleted_at") @db.Timestamptz(6)
+
+  lease       Lease             @relation(fields: [leaseId], references: [id], onDelete: Cascade)
+  tenant      Tenant            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  feeLineItem LeaseFeeLineItem? @relation(fields: [feeLineItemId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId], map: "idx_lease_payments_tenant")
+  @@index([leaseId], map: "idx_lease_payments_lease")
+  @@index([feeLineItemId], map: "idx_lease_payments_fee_line")
+  @@index([paidAt], map: "idx_lease_payments_paid_at")
+  @@map("lease_payments")
+}
+
+model TenancySettings {
+  id                     String   @id @default(uuid()) @db.Uuid
+  tenantId               String   @unique @map("tenant_id") @db.Uuid
+  renewalReminderDays    Int      @default(90) @map("renewal_reminder_days")
+  rentDueReminderDays    Int      @default(14) @map("rent_due_reminder_days")
+  noticePeriodDays       Int      @default(30) @map("notice_period_days")
+  defaultLeaseTermMonths Int      @default(12) @map("default_lease_term_months")
+  postPaymentsToLedger   Boolean  @default(false) @map("post_payments_to_ledger")
+  emailRenewalSubject    String?  @map("email_renewal_subject") @db.VarChar(255)
+  emailRenewalBody       String?  @map("email_renewal_body") @db.Text
+  emailRentDueSubject    String?  @map("email_rent_due_subject") @db.VarChar(255)
+  emailRentDueBody       String?  @map("email_rent_due_body") @db.Text
+  emailWelcomeSubject    String?  @map("email_welcome_subject") @db.VarChar(255)
+  emailWelcomeBody       String?  @map("email_welcome_body") @db.Text
+  smsRenewalTemplate     String?  @map("sms_renewal_template") @db.Text
+  smsRentDueTemplate     String?  @map("sms_rent_due_template") @db.Text
+  smsWelcomeTemplate     String?  @map("sms_welcome_template") @db.Text
+  createdAt              DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@map("tenancy_settings")
 }
 
 enum CrmContactType {
@@ -1560,6 +1793,7 @@ enum AccountingJournalSourceType {
   project_expense
   project_income
   payroll_run
+  lease_payment
 }
 
 enum AccountingBankTransactionType {
@@ -2045,6 +2279,7 @@ model TenantMediaFile {
   folder   TenantMediaFolder? @relation(fields: [folderId], references: [id], onDelete: SetNull)
   uploader User?              @relation("TenantMediaFileUploader", fields: [uploadedByUserId], references: [id], onDelete: SetNull)
   shares   TenantMediaShare[]
+  creatorGenerationOutputs CreatorGenerationJob[] @relation("CreatorGenerationOutputMedia")
 
   @@index([tenantId, folderId], map: "idx_tenant_media_files_tenant_folder")
   @@map("tenant_media_files")
@@ -2293,15 +2528,31 @@ model PayrollSalaryStructureComponent {
   @@map("payroll_salary_structure_components")
 }
 
+enum HrLeaveGenderApplicability {
+  both
+  male
+  female
+}
+
+enum HrLeaveAccrualFrequency {
+  weekly
+  monthly
+  annual
+}
+
 model HrLeaveType {
-  id          String   @id @default(uuid()) @db.Uuid
-  tenantId    String   @map("tenant_id") @db.Uuid
-  name        String   @db.VarChar(100)
-  defaultDays Decimal  @default(0) @map("default_days") @db.Decimal(5, 1)
-  isPaid      Boolean  @default(true) @map("is_paid")
-  isActive    Boolean  @default(true) @map("is_active")
-  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id                   String                   @id @default(uuid()) @db.Uuid
+  tenantId             String                   @map("tenant_id") @db.Uuid
+  name                 String                   @db.VarChar(100)
+  defaultDays          Decimal                  @default(0) @map("default_days") @db.Decimal(5, 1)
+  isPaid               Boolean                  @default(true) @map("is_paid")
+  isActive             Boolean                  @default(true) @map("is_active")
+  isAccruable          Boolean                  @default(false) @map("is_accruable")
+  genderApplicability  HrLeaveGenderApplicability @default(both) @map("gender_applicability")
+  accrualFrequency     HrLeaveAccrualFrequency? @map("accrual_frequency")
+  accrualDays          Decimal?                 @map("accrual_days") @db.Decimal(5, 2)
+  createdAt            DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime                 @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
@@ -3256,6 +3507,7 @@ model ModelRegistryEntry {
   family        ModelFamily?         @relation(fields: [familyId], references: [id], onDelete: SetNull)
   fallbackModel ModelRegistryEntry?  @relation("ModelFallback", fields: [fallbackModelId], references: [id], onDelete: SetNull)
   fallbackFor   ModelRegistryEntry[] @relation("ModelFallback")
+  generationJobs CreatorGenerationJob[]
 
   @@index([domain], map: "idx_model_registry_entries_domain")
   @@index([status], map: "idx_model_registry_entries_status")
@@ -3503,6 +3755,228 @@ model AiKnowledgeChunk {
   @@map("ai_knowledge_chunks")
 }
 
+model AiCreditBalance {
+  membershipId   String   @id @map("membership_id") @db.Uuid
+  tenantId       String   @map("tenant_id") @db.Uuid
+  balance        Decimal  @default(0) @db.Decimal(15, 2)
+  totalPurchased Decimal  @default(0) @map("total_purchased") @db.Decimal(15, 2)
+  totalUsed      Decimal  @default(0) @map("total_used") @db.Decimal(15, 2)
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  membership TenantMembership @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+  tenant     Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId], map: "idx_ai_credit_balances_tenant")
+  @@map("ai_credit_balances")
+}
+
+enum SmsSenderIdStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  @@map("sms_sender_id_status")
+}
+
+enum BulkSmsStatus {
+  SENT
+  FAILED
+  @@map("bulk_sms_status")
+}
+
+enum BulkSmsRecurrence {
+  ONCE
+  WEEKLY
+  @@map("bulk_sms_recurrence")
+}
+
+enum BulkSmsScheduleStatus {
+  ACTIVE
+  COMPLETED
+  CANCELLED
+  FAILED
+  @@map("bulk_sms_schedule_status")
+}
+
+enum SmsWalletTxType {
+  CREDIT
+  DEBIT
+  @@map("sms_wallet_tx_type")
+}
+
+/** Tenant SMS wallet (NGN) for Bulk SMS. */
+model SmsWallet {
+  id        String   @id @default(uuid()) @db.Uuid
+  tenantId  String   @unique @map("tenant_id") @db.Uuid
+  balance   Decimal  @default(0) @db.Decimal(12, 2)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant       Tenant                 @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  transactions SmsWalletTransaction[]
+
+  @@map("sms_wallets")
+}
+
+model SmsWalletTransaction {
+  id          String          @id @default(uuid()) @db.Uuid
+  walletId    String          @map("wallet_id") @db.Uuid
+  type        SmsWalletTxType
+  amount      Decimal         @db.Decimal(12, 2)
+  description String          @db.Text
+  reference   String?         @db.VarChar(255)
+  provider    String?         @db.VarChar(64)
+  externalRef String?         @map("external_ref") @db.VarChar(255)
+  createdAt   DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  wallet SmsWallet @relation(fields: [walletId], references: [id], onDelete: Cascade)
+
+  @@index([walletId], map: "idx_sms_wallet_tx_wallet")
+  @@index([externalRef], map: "idx_sms_wallet_tx_external_ref")
+  @@map("sms_wallet_transactions")
+}
+
+model SmsPhoneGroup {
+  id           String   @id @default(uuid()) @db.Uuid
+  tenantId     String   @map("tenant_id") @db.Uuid
+  name         String   @db.VarChar(255)
+  phoneNumbers String   @map("phone_numbers") @db.Text
+  createdById  String?  @map("created_by_id") @db.Uuid
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId], map: "idx_sms_phone_groups_tenant")
+  @@map("sms_phone_groups")
+}
+
+model SmsSenderId {
+  id          String            @id @default(uuid()) @db.Uuid
+  tenantId    String            @map("tenant_id") @db.Uuid
+  senderId    String            @map("sender_id") @db.VarChar(11)
+  purpose     String            @db.Text
+  status      SmsSenderIdStatus @default(PENDING)
+  createdById String?           @map("created_by_id") @db.Uuid
+  createdAt   DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId], map: "idx_sms_sender_ids_tenant")
+  @@map("sms_sender_ids")
+}
+
+model BulkSmsMessage {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  scheduleId     String?       @map("schedule_id") @db.Uuid
+  senderIdLabel  String        @map("sender_id_label") @db.VarChar(32)
+  phoneNumbers   String        @map("phone_numbers") @db.Text
+  message        String        @db.Text
+  pages          Int
+  recipientCount Int           @map("recipient_count")
+  cost           Decimal       @db.Decimal(12, 2)
+  status         BulkSmsStatus
+  gateway        String?       @db.VarChar(64)
+  responseData   Json?         @map("response_data")
+  sentById       String?       @map("sent_by_id") @db.Uuid
+  sentAt         DateTime?     @map("sent_at") @db.Timestamptz(6)
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant   Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  schedule BulkSmsSchedule? @relation(fields: [scheduleId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId], map: "idx_bulk_sms_messages_tenant")
+  @@index([status], map: "idx_bulk_sms_messages_status")
+  @@index([scheduleId], map: "idx_bulk_sms_messages_schedule")
+  @@map("bulk_sms_messages")
+}
+
+model BulkSmsSchedule {
+  id             String                @id @default(uuid()) @db.Uuid
+  tenantId       String                @map("tenant_id") @db.Uuid
+  senderId       String                @map("sender_id") @db.VarChar(32)
+  phoneGroupIds  Json?                 @map("phone_group_ids")
+  phoneNumbers   String?               @map("phone_numbers") @db.Text
+  message        String                @db.Text
+  recurrence     BulkSmsRecurrence     @default(ONCE)
+  recurrenceDays Json?                 @map("recurrence_days")
+  scheduledAt    DateTime              @map("scheduled_at") @db.Timestamptz(6)
+  nextRunAt      DateTime              @map("next_run_at") @db.Timestamptz(6)
+  lastRunAt      DateTime?             @map("last_run_at") @db.Timestamptz(6)
+  lastRunError   String?               @map("last_run_error") @db.Text
+  status         BulkSmsScheduleStatus @default(ACTIVE)
+  createdById    String?               @map("created_by_id") @db.Uuid
+  createdAt      DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant   Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  messages BulkSmsMessage[]
+
+  @@index([tenantId], map: "idx_bulk_sms_schedules_tenant")
+  @@index([status], map: "idx_bulk_sms_schedules_status")
+  @@index([nextRunAt], map: "idx_bulk_sms_schedules_next_run")
+  @@map("bulk_sms_schedules")
+}
+
+enum AiCreditTransactionType {
+  purchase
+  deduction
+  refund
+  bonus
+  adjustment
+  @@map("ai_credit_transaction_type")
+}
+
+model AiCreditTransaction {
+  id             String                    @id @default(uuid()) @db.Uuid
+  tenantId       String                    @map("tenant_id") @db.Uuid
+  membershipId   String?                   @map("membership_id") @db.Uuid
+  type           AiCreditTransactionType
+  amount         Decimal                   @db.Decimal(15, 2)
+  balanceAfter   Decimal                   @map("balance_after") @db.Decimal(15, 2)
+  description    String                    @db.VarChar(500)
+  conversationId String?                   @map("conversation_id") @db.Uuid
+  packId         String?                   @map("pack_id") @db.Uuid
+  paymentRef     String?                   @map("payment_ref") @db.VarChar(255)
+  metadata       Json                      @default("{}")
+  createdAt      DateTime                  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, createdAt(sort: Desc)], map: "idx_ai_credit_tx_tenant")
+  @@index([tenantId, type], map: "idx_ai_credit_tx_type")
+  @@map("ai_credit_transactions")
+}
+
+model AiCreditPack {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String   @db.VarChar(120)
+  description  String?  @db.VarChar(500)
+  credits      Decimal  @db.Decimal(15, 2)
+  price        Decimal  @db.Decimal(15, 2)
+  currency     String   @default("NGN") @db.VarChar(3)
+  bonusCredits Decimal  @default(0) @map("bonus_credits") @db.Decimal(15, 2)
+  isActive     Boolean  @default(true) @map("is_active")
+  sortOrder    Int      @default(0) @map("sort_order")
+  badge        String?  @db.VarChar(50)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("ai_credit_packs")
+}
+
+model AiCreditSettings {
+  id                  String   @id @default("global") @db.VarChar(50)
+  creditsPerPrompt    Decimal  @default(1) @map("credits_per_prompt") @db.Decimal(10, 2)
+  creditsPerToolCall  Decimal  @default(0.5) @map("credits_per_tool_call") @db.Decimal(10, 2)
+  freeMonthlyCredits  Decimal  @default(50) @map("free_monthly_credits") @db.Decimal(15, 2)
+  lowBalanceThreshold Decimal  @default(10) @map("low_balance_threshold") @db.Decimal(15, 2)
+  updatedAt           DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("ai_credit_settings")
+}
+
 enum EmailTemplateCategory {
   transactional
   marketing
@@ -3514,6 +3988,8 @@ enum EmailTriggerKey {
   addon_renew
   addon_extend
   addon_admin_extend
+  auth_verify_email
+  auth_welcome
 }
 
 model EmailTemplate {
@@ -3577,4 +4053,1159 @@ model EmailDeliveryLog {
   @@index([tenantId, createdAt(sort: Desc)], map: "idx_email_delivery_tenant")
   @@index([triggerKey, createdAt(sort: Desc)], map: "idx_email_delivery_trigger")
   @@map("email_delivery_logs")
+}
+
+// ─── Logistics & Parcel Management ───────────────────────────────────────────
+
+enum LogisticsShipmentStatus {
+  draft
+  created
+  awaiting_pickup
+  rider_assigned
+  pickup_in_progress
+  picked_up
+  at_origin_hub
+  in_transit
+  at_destination_hub
+  assigned_for_delivery
+  out_for_delivery
+  delivery_attempted
+  delivered
+  delivery_failed
+  rescheduled
+  returned
+  cancelled
+  lost
+  damaged
+}
+
+enum LogisticsPaymentStatus {
+  unpaid
+  partial
+  paid
+  refunded
+  not_applicable
+}
+
+enum LogisticsCodStatus {
+  not_applicable
+  pending
+  assigned
+  collected
+  partially_collected
+  failed
+  refunded
+  settled
+}
+
+enum LogisticsPriority {
+  standard
+  express
+  same_day
+}
+
+enum LogisticsPackageType {
+  document
+  parcel
+  fragile
+  perishable
+  bulk
+  other
+}
+
+model LogisticsSettings {
+  id                     String   @id @default(uuid()) @db.Uuid
+  tenantId               String   @unique @map("tenant_id") @db.Uuid
+  trackingPrefix         String   @default("LGS") @map("tracking_prefix") @db.VarChar(16)
+  currencyCode           String   @default("NGN") @map("currency_code") @db.VarChar(3)
+  defaultCountry         String   @default("NG") @map("default_country") @db.VarChar(2)
+  allowCod               Boolean  @default(true) @map("allow_cod")
+  requireWeight          Boolean  @default(false) @map("require_weight")
+  requireDimensions      Boolean  @default(false) @map("require_dimensions")
+  allowInsurance         Boolean  @default(true) @map("allow_insurance")
+  maxDeliveryAttempts    Int      @default(3) @map("max_delivery_attempts")
+  requirePodSignature    Boolean  @default(false) @map("require_pod_signature")
+  requirePodPhoto        Boolean  @default(false) @map("require_pod_photo")
+  requirePodOtp          Boolean  @default(false) @map("require_pod_otp")
+  defaultBaseFee         Decimal  @default(1500) @map("default_base_fee") @db.Decimal(15, 2)
+  pricePerKg             Decimal  @default(100) @map("price_per_kg") @db.Decimal(15, 2)
+  pricePerKm             Decimal  @default(50) @map("price_per_km") @db.Decimal(15, 2)
+  expressSurcharge       Decimal  @default(500) @map("express_surcharge") @db.Decimal(15, 2)
+  sameDaySurcharge       Decimal  @default(1500) @map("same_day_surcharge") @db.Decimal(15, 2)
+  insuranceRatePercent   Decimal  @default(1) @map("insurance_rate_percent") @db.Decimal(8, 4)
+  defaultCommissionType  LogisticsCommissionType @default(fixed) @map("default_commission_type")
+  defaultCommissionValue Decimal  @default(500) @map("default_commission_value") @db.Decimal(15, 2)
+  mapProvider            String   @default("osm") @map("map_provider") @db.VarChar(32)
+  enableLiveRiderTracking Boolean @default(false) @map("enable_live_rider_tracking")
+  defaultMapLat          Decimal  @default(9.0820) @map("default_map_lat") @db.Decimal(10, 8)
+  defaultMapLng          Decimal  @default(8.6753) @map("default_map_lng") @db.Decimal(11, 8)
+  defaultMapZoom         Int      @default(6) @map("default_map_zoom")
+  sequenceDate           String?  @map("sequence_date") @db.VarChar(8)
+  dailySequence          Int      @default(0) @map("daily_sequence")
+  createdAt              DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@map("logistics_settings")
+}
+
+model LogisticsShipment {
+  id                      String                   @id @default(uuid()) @db.Uuid
+  tenantId                String                   @map("tenant_id") @db.Uuid
+  trackingNumber          String                   @unique @map("tracking_number") @db.VarChar(64)
+  shipmentReference       String?                  @map("shipment_reference") @db.VarChar(100)
+  orderReference          String?                  @map("order_reference") @db.VarChar(100)
+  status                  LogisticsShipmentStatus  @default(draft)
+  priority                LogisticsPriority        @default(standard)
+  packageType             LogisticsPackageType     @default(parcel) @map("package_type")
+  packageDescription      String?                  @map("package_description") @db.Text
+  quantity                Int                      @default(1)
+  weightKg                Decimal?                 @map("weight_kg") @db.Decimal(12, 3)
+  lengthCm                Decimal?                 @map("length_cm") @db.Decimal(12, 2)
+  widthCm                 Decimal?                 @map("width_cm") @db.Decimal(12, 2)
+  heightCm                Decimal?                 @map("height_cm") @db.Decimal(12, 2)
+  declaredValue           Decimal?                 @map("declared_value") @db.Decimal(15, 2)
+  deliveryFee             Decimal                  @default(0) @map("delivery_fee") @db.Decimal(15, 2)
+  insuranceFee            Decimal                  @default(0) @map("insurance_fee") @db.Decimal(15, 2)
+  codAmount               Decimal                  @default(0) @map("cod_amount") @db.Decimal(15, 2)
+  paymentStatus           LogisticsPaymentStatus   @default(unpaid) @map("payment_status")
+  codStatus               LogisticsCodStatus       @default(not_applicable) @map("cod_status")
+  codCollectedAmount      Decimal                  @default(0) @map("cod_collected_amount") @db.Decimal(15, 2)
+  codCollectedAt          DateTime?                @map("cod_collected_at") @db.Timestamptz(6)
+  codCollectedByRiderId   String?                  @map("cod_collected_by_rider_id") @db.Uuid
+  codPaymentMethod        LogisticsCodPaymentMethod? @map("cod_payment_method")
+  codSettledAt            DateTime?                @map("cod_settled_at") @db.Timestamptz(6)
+  currencyCode            String                   @default("NGN") @map("currency_code") @db.VarChar(3)
+  currentLocation         String?                  @map("current_location") @db.VarChar(255)
+  senderName              String                   @map("sender_name") @db.VarChar(255)
+  senderPhone             String                   @map("sender_phone") @db.VarChar(40)
+  senderEmail             String?                  @map("sender_email") @db.VarChar(255)
+  senderAddressLine1      String                   @map("sender_address_line1") @db.VarChar(255)
+  senderAddressLine2      String?                  @map("sender_address_line2") @db.VarChar(255)
+  senderLandmark          String?                  @map("sender_landmark") @db.VarChar(255)
+  senderCity              String?                  @map("sender_city") @db.VarChar(120)
+  senderState             String?                  @map("sender_state") @db.VarChar(120)
+  senderLga               String?                  @map("sender_lga") @db.VarChar(120)
+  senderCountry           String                   @default("NG") @map("sender_country") @db.VarChar(2)
+  senderLat               Decimal?                 @map("sender_lat") @db.Decimal(10, 8)
+  senderLng               Decimal?                 @map("sender_lng") @db.Decimal(11, 8)
+  recipientName           String                   @map("recipient_name") @db.VarChar(255)
+  recipientPhone          String                   @map("recipient_phone") @db.VarChar(40)
+  recipientEmail          String?                  @map("recipient_email") @db.VarChar(255)
+  recipientAddressLine1   String                   @map("recipient_address_line1") @db.VarChar(255)
+  recipientAddressLine2   String?                  @map("recipient_address_line2") @db.VarChar(255)
+  recipientLandmark       String?                  @map("recipient_landmark") @db.VarChar(255)
+  recipientCity           String?                  @map("recipient_city") @db.VarChar(120)
+  recipientState          String?                  @map("recipient_state") @db.VarChar(120)
+  recipientLga            String?                  @map("recipient_lga") @db.VarChar(120)
+  recipientCountry        String                   @default("NG") @map("recipient_country") @db.VarChar(2)
+  recipientLat            Decimal?                 @map("recipient_lat") @db.Decimal(10, 8)
+  recipientLng            Decimal?                 @map("recipient_lng") @db.Decimal(11, 8)
+  pickupAt                DateTime?                @map("pickup_at") @db.Timestamptz(6)
+  expectedDeliveryAt      DateTime?                @map("expected_delivery_at") @db.Timestamptz(6)
+  actualDeliveryAt        DateTime?                @map("actual_delivery_at") @db.Timestamptz(6)
+  notes                   String?                  @db.Text
+  specialInstructions     String?                  @map("special_instructions") @db.Text
+  failureReason           String?                  @map("failure_reason") @db.VarChar(255)
+  deliveryAttemptCount    Int                      @default(0) @map("delivery_attempt_count")
+  assignedRiderId         String?                  @map("assigned_rider_id") @db.Uuid
+  currentHubId            String?                  @map("current_hub_id") @db.Uuid
+  destinationZoneId       String?                  @map("destination_zone_id") @db.Uuid
+  createdByMembershipId   String?                  @map("created_by_membership_id") @db.Uuid
+  createdAt               DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime                 @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant           Tenant                      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  createdBy        TenantMembership?           @relation("LogisticsShipmentCreatedBy", fields: [createdByMembershipId], references: [id], onDelete: SetNull)
+  assignedRider    LogisticsRider?             @relation(fields: [assignedRiderId], references: [id], onDelete: SetNull)
+  codCollectedByRider LogisticsRider?          @relation("LogisticsShipmentCodCollector", fields: [codCollectedByRiderId], references: [id], onDelete: SetNull)
+  currentHub       LogisticsHub?               @relation("LogisticsShipmentCurrentHub", fields: [currentHubId], references: [id], onDelete: SetNull)
+  destinationZone  LogisticsZone?              @relation(fields: [destinationZoneId], references: [id], onDelete: SetNull)
+  items            LogisticsShipmentItem[]
+  events           LogisticsTrackingEvent[]
+  deliveryAttempts LogisticsDeliveryAttempt[]
+  deliveryRunLinks LogisticsDeliveryRunShipment[]
+  codTransactions  LogisticsCodTransaction[]
+  riderCommissions LogisticsRiderCommission[]
+
+  @@index([tenantId, status], map: "idx_logistics_shipments_tenant_status")
+  @@index([tenantId, createdAt(sort: Desc)], map: "idx_logistics_shipments_tenant_created")
+  @@index([tenantId, recipientPhone], map: "idx_logistics_shipments_tenant_recipient_phone")
+  @@index([tenantId, senderPhone], map: "idx_logistics_shipments_tenant_sender_phone")
+  @@index([tenantId, assignedRiderId], map: "idx_logistics_shipments_tenant_rider")
+  @@index([tenantId, currentHubId], map: "idx_logistics_shipments_tenant_hub")
+  @@index([tenantId, destinationZoneId], map: "idx_logistics_shipments_tenant_zone")
+  @@map("logistics_shipments")
+}
+
+model LogisticsShipmentItem {
+  id          String   @id @default(uuid()) @db.Uuid
+  tenantId    String   @map("tenant_id") @db.Uuid
+  shipmentId  String   @map("shipment_id") @db.Uuid
+  description String   @db.VarChar(255)
+  quantity    Int      @default(1)
+  weightKg    Decimal? @map("weight_kg") @db.Decimal(12, 3)
+  declaredValue Decimal? @map("declared_value") @db.Decimal(15, 2)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  shipment LogisticsShipment @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, shipmentId], map: "idx_logistics_shipment_items_tenant_shipment")
+  @@map("logistics_shipment_items")
+}
+
+model LogisticsTrackingEvent {
+  id                   String                  @id @default(uuid()) @db.Uuid
+  tenantId             String                  @map("tenant_id") @db.Uuid
+  shipmentId           String                  @map("shipment_id") @db.Uuid
+  previousStatus       LogisticsShipmentStatus? @map("previous_status")
+  newStatus            LogisticsShipmentStatus @map("new_status")
+  location             String?                 @db.VarChar(255)
+  reason               String?                 @db.VarChar(255)
+  notes                String?                 @db.Text
+  actorMembershipId    String?                 @map("actor_membership_id") @db.Uuid
+  actorLabel           String?                 @map("actor_label") @db.VarChar(255)
+  latitude             Decimal?                @db.Decimal(10, 8)
+  longitude            Decimal?                @db.Decimal(11, 8)
+  metadata             Json                    @default("{}")
+  createdAt            DateTime                @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant   Tenant            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  shipment LogisticsShipment @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, shipmentId, createdAt], map: "idx_logistics_tracking_events_shipment")
+  @@index([tenantId, createdAt(sort: Desc)], map: "idx_logistics_tracking_events_tenant")
+  @@map("logistics_tracking_events")
+}
+
+enum LogisticsRiderStatus {
+  active
+  inactive
+  suspended
+  on_leave
+  offline
+  available
+  busy
+}
+
+enum LogisticsVehicleType {
+  motorcycle
+  car
+  van
+  truck
+  bicycle
+  other
+}
+
+enum LogisticsDeliveryAttemptOutcome {
+  delivered
+  failed
+  rescheduled
+  returned
+}
+
+model LogisticsRider {
+  id                    String               @id @default(uuid()) @db.Uuid
+  tenantId              String               @map("tenant_id") @db.Uuid
+  riderCode             String?              @map("rider_code") @db.VarChar(50)
+  firstName             String               @map("first_name") @db.VarChar(100)
+  lastName              String               @map("last_name") @db.VarChar(100)
+  phone                 String               @db.VarChar(40)
+  email                 String?              @db.VarChar(255)
+  address               String?              @db.VarChar(255)
+  status                LogisticsRiderStatus @default(available)
+  vehicleType           LogisticsVehicleType @default(motorcycle) @map("vehicle_type")
+  vehicleRegistration   String?              @map("vehicle_registration") @db.VarChar(50)
+  vehicleModel          String?              @map("vehicle_model") @db.VarChar(100)
+  licenseNumber         String?              @map("license_number") @db.VarChar(100)
+  licenseExpiry         DateTime?            @map("license_expiry") @db.Date
+  idType                String?              @map("id_type") @db.VarChar(50)
+  idNumber              String?              @map("id_number") @db.VarChar(100)
+  emergencyContactName  String?              @map("emergency_contact_name") @db.VarChar(255)
+  emergencyContactPhone String?              @map("emergency_contact_phone") @db.VarChar(40)
+  bankName              String?              @map("bank_name") @db.VarChar(100)
+  bankAccountName       String?              @map("bank_account_name") @db.VarChar(255)
+  bankAccountNumber     String?              @map("bank_account_number") @db.VarChar(50)
+  notes                 String?              @db.Text
+  hubId                 String?              @map("hub_id") @db.Uuid
+  createdAt             DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt             DateTime?            @map("deleted_at") @db.Timestamptz(6)
+
+  tenant             Tenant                     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  hub                LogisticsHub?              @relation(fields: [hubId], references: [id], onDelete: SetNull)
+  shipments          LogisticsShipment[]
+  codCollections     LogisticsShipment[]        @relation("LogisticsShipmentCodCollector")
+  deliveryAttempts   LogisticsDeliveryAttempt[]
+  deliveryRuns       LogisticsDeliveryRun[]
+  codTransactions    LogisticsCodTransaction[]
+  commissions        LogisticsRiderCommission[]
+
+  @@unique([tenantId, riderCode], map: "uq_logistics_riders_tenant_code")
+  @@index([tenantId, status], map: "idx_logistics_riders_tenant_status")
+  @@index([tenantId, phone], map: "idx_logistics_riders_tenant_phone")
+  @@index([tenantId, hubId], map: "idx_logistics_riders_tenant_hub")
+  @@map("logistics_riders")
+}
+
+model LogisticsDeliveryAttempt {
+  id              String                          @id @default(uuid()) @db.Uuid
+  tenantId        String                          @map("tenant_id") @db.Uuid
+  shipmentId      String                          @map("shipment_id") @db.Uuid
+  riderId         String?                         @map("rider_id") @db.Uuid
+  attemptNumber   Int                             @map("attempt_number")
+  outcome         LogisticsDeliveryAttemptOutcome
+  failureReason   String?                         @map("failure_reason") @db.VarChar(255)
+  notes           String?                         @db.Text
+  location        String?                         @db.VarChar(255)
+  latitude        Decimal?                        @db.Decimal(10, 8)
+  longitude       Decimal?                        @db.Decimal(11, 8)
+  attemptedAt     DateTime                        @default(now()) @map("attempted_at") @db.Timestamptz(6)
+  createdAt       DateTime                        @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant   Tenant            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  shipment LogisticsShipment @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+  rider    LogisticsRider?   @relation(fields: [riderId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, shipmentId], map: "idx_logistics_delivery_attempts_shipment")
+  @@map("logistics_delivery_attempts")
+}
+
+enum LogisticsHubStatus {
+  active
+  inactive
+}
+
+enum LogisticsDeliveryRunStatus {
+  draft
+  assigned
+  in_progress
+  completed
+  cancelled
+}
+
+model LogisticsHub {
+  id          String             @id @default(uuid()) @db.Uuid
+  tenantId    String             @map("tenant_id") @db.Uuid
+  name        String             @db.VarChar(150)
+  code        String             @db.VarChar(50)
+  phone       String?            @db.VarChar(40)
+  email       String?            @db.VarChar(255)
+  addressLine1 String            @map("address_line1") @db.VarChar(255)
+  addressLine2 String?           @map("address_line2") @db.VarChar(255)
+  landmark    String?            @db.VarChar(255)
+  city        String?            @db.VarChar(120)
+  state       String?            @db.VarChar(120)
+  lga         String?            @db.VarChar(120)
+  country     String             @default("NG") @db.VarChar(2)
+  latitude    Decimal?           @db.Decimal(10, 8)
+  longitude   Decimal?           @db.Decimal(11, 8)
+  managerName String?            @map("manager_name") @db.VarChar(255)
+  status      LogisticsHubStatus @default(active)
+  createdAt   DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant     Tenant              @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  riders     LogisticsRider[]
+  shipments  LogisticsShipment[] @relation("LogisticsShipmentCurrentHub")
+  zones      LogisticsZone[]
+  deliveryRuns LogisticsDeliveryRun[]
+
+  @@unique([tenantId, code], map: "uq_logistics_hubs_tenant_code")
+  @@index([tenantId, status], map: "idx_logistics_hubs_tenant_status")
+  @@map("logistics_hubs")
+}
+
+model LogisticsZone {
+  id                  String   @id @default(uuid()) @db.Uuid
+  tenantId            String   @map("tenant_id") @db.Uuid
+  name                String   @db.VarChar(150)
+  code                String   @db.VarChar(50)
+  state               String?  @db.VarChar(120)
+  lga                 String?  @db.VarChar(120)
+  coverageDescription String?  @map("coverage_description") @db.Text
+  baseDeliveryFee     Decimal  @default(0) @map("base_delivery_fee") @db.Decimal(15, 2)
+  additionalFee       Decimal  @default(0) @map("additional_fee") @db.Decimal(15, 2)
+  estimatedHours      Int?     @map("estimated_hours")
+  hubId               String?  @map("hub_id") @db.Uuid
+  isActive            Boolean  @default(true) @map("is_active")
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant    Tenant              @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  hub       LogisticsHub?       @relation(fields: [hubId], references: [id], onDelete: SetNull)
+  shipments LogisticsShipment[]
+  originRules LogisticsPricingRule[] @relation("LogisticsPricingRuleOriginZone")
+  destinationRules LogisticsPricingRule[] @relation("LogisticsPricingRuleDestinationZone")
+
+  @@unique([tenantId, code], map: "uq_logistics_zones_tenant_code")
+  @@index([tenantId, isActive], map: "idx_logistics_zones_tenant_active")
+  @@map("logistics_zones")
+}
+
+model LogisticsDeliveryRun {
+  id                 String                     @id @default(uuid()) @db.Uuid
+  tenantId           String                     @map("tenant_id") @db.Uuid
+  runNumber          String                     @map("run_number") @db.VarChar(64)
+  status             LogisticsDeliveryRunStatus @default(draft)
+  riderId            String?                    @map("rider_id") @db.Uuid
+  hubId              String?                    @map("hub_id") @db.Uuid
+  vehicleLabel       String?                    @map("vehicle_label") @db.VarChar(100)
+  notes              String?                    @db.Text
+  startedAt          DateTime?                  @map("started_at") @db.Timestamptz(6)
+  completedAt        DateTime?                  @map("completed_at") @db.Timestamptz(6)
+  distanceKm         Decimal?                   @map("distance_km") @db.Decimal(12, 2)
+  successfulCount    Int                        @default(0) @map("successful_count")
+  failedCount        Int                        @default(0) @map("failed_count")
+  codCollectedAmount Decimal                    @default(0) @map("cod_collected_amount") @db.Decimal(15, 2)
+  createdAt          DateTime                   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime                   @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant     Tenant                       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  rider      LogisticsRider?              @relation(fields: [riderId], references: [id], onDelete: SetNull)
+  hub        LogisticsHub?                @relation(fields: [hubId], references: [id], onDelete: SetNull)
+  shipments  LogisticsDeliveryRunShipment[]
+
+  @@unique([tenantId, runNumber], map: "uq_logistics_delivery_runs_tenant_number")
+  @@index([tenantId, status], map: "idx_logistics_delivery_runs_tenant_status")
+  @@map("logistics_delivery_runs")
+}
+
+model LogisticsDeliveryRunShipment {
+  id         String   @id @default(uuid()) @db.Uuid
+  tenantId   String   @map("tenant_id") @db.Uuid
+  runId      String   @map("run_id") @db.Uuid
+  shipmentId String   @map("shipment_id") @db.Uuid
+  sortOrder  Int      @default(0) @map("sort_order")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  run      LogisticsDeliveryRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  shipment LogisticsShipment    @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+
+  @@unique([runId, shipmentId], map: "uq_logistics_run_shipment")
+  @@index([tenantId, runId], map: "idx_logistics_run_shipments_run")
+  @@map("logistics_delivery_run_shipments")
+}
+
+enum LogisticsCommissionType {
+  fixed
+  percent_of_fee
+}
+
+enum LogisticsCodPaymentMethod {
+  cash
+  pos
+  bank_transfer
+  online
+}
+
+enum LogisticsCodTxnType {
+  collection
+  remittance
+  settlement
+  adjustment
+}
+
+enum LogisticsCodTxnStatus {
+  pending
+  completed
+  disputed
+}
+
+enum LogisticsCommissionStatus {
+  pending
+  approved
+  paid
+  void
+}
+
+model LogisticsPricingRule {
+  id                 String                @id @default(uuid()) @db.Uuid
+  tenantId           String                @map("tenant_id") @db.Uuid
+  name               String                @db.VarChar(150)
+  originZoneId       String?               @map("origin_zone_id") @db.Uuid
+  destinationZoneId  String?               @map("destination_zone_id") @db.Uuid
+  packageType        LogisticsPackageType? @map("package_type")
+  priority           LogisticsPriority?
+  minWeightKg        Decimal?              @map("min_weight_kg") @db.Decimal(12, 3)
+  maxWeightKg        Decimal?              @map("max_weight_kg") @db.Decimal(12, 3)
+  basePrice          Decimal               @default(0) @map("base_price") @db.Decimal(15, 2)
+  pricePerKg         Decimal               @default(0) @map("price_per_kg") @db.Decimal(15, 2)
+  pricePerKm         Decimal               @default(0) @map("price_per_km") @db.Decimal(15, 2)
+  expressSurcharge   Decimal               @default(0) @map("express_surcharge") @db.Decimal(15, 2)
+  sameDaySurcharge   Decimal               @default(0) @map("same_day_surcharge") @db.Decimal(15, 2)
+  sortOrder          Int                   @default(100) @map("sort_order")
+  isActive           Boolean               @default(true) @map("is_active")
+  createdAt          DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant          Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  originZone      LogisticsZone? @relation("LogisticsPricingRuleOriginZone", fields: [originZoneId], references: [id], onDelete: SetNull)
+  destinationZone LogisticsZone? @relation("LogisticsPricingRuleDestinationZone", fields: [destinationZoneId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, isActive, sortOrder], map: "idx_logistics_pricing_rules_active")
+  @@map("logistics_pricing_rules")
+}
+
+model LogisticsCodTransaction {
+  id                   String                   @id @default(uuid()) @db.Uuid
+  tenantId             String                   @map("tenant_id") @db.Uuid
+  shipmentId           String                   @map("shipment_id") @db.Uuid
+  riderId              String?                  @map("rider_id") @db.Uuid
+  type                 LogisticsCodTxnType
+  status               LogisticsCodTxnStatus    @default(completed)
+  amount               Decimal                  @db.Decimal(15, 2)
+  paymentMethod        LogisticsCodPaymentMethod? @map("payment_method")
+  notes                String?                  @db.Text
+  createdByMembershipId String?                 @map("created_by_membership_id") @db.Uuid
+  createdAt            DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant    Tenant            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  shipment  LogisticsShipment @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+  rider     LogisticsRider?   @relation(fields: [riderId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, type, createdAt(sort: Desc)], map: "idx_logistics_cod_txns_tenant_type")
+  @@index([tenantId, shipmentId], map: "idx_logistics_cod_txns_shipment")
+  @@index([tenantId, riderId], map: "idx_logistics_cod_txns_rider")
+  @@map("logistics_cod_transactions")
+}
+
+model LogisticsRiderCommission {
+  id             String                     @id @default(uuid()) @db.Uuid
+  tenantId       String                     @map("tenant_id") @db.Uuid
+  riderId        String                     @map("rider_id") @db.Uuid
+  shipmentId     String                     @map("shipment_id") @db.Uuid
+  amount         Decimal                    @db.Decimal(15, 2)
+  commissionType LogisticsCommissionType    @map("commission_type")
+  rateOrValue    Decimal                    @map("rate_or_value") @db.Decimal(15, 4)
+  status         LogisticsCommissionStatus  @default(pending)
+  notes          String?                    @db.Text
+  earnedAt       DateTime                   @default(now()) @map("earned_at") @db.Timestamptz(6)
+  paidAt         DateTime?                  @map("paid_at") @db.Timestamptz(6)
+  createdAt      DateTime                   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime                   @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant   Tenant            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  rider    LogisticsRider    @relation(fields: [riderId], references: [id], onDelete: Cascade)
+  shipment LogisticsShipment @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+
+  @@unique([shipmentId], map: "uq_logistics_commission_shipment")
+  @@index([tenantId, riderId, status], map: "idx_logistics_commissions_rider_status")
+  @@index([tenantId, earnedAt(sort: Desc)], map: "idx_logistics_commissions_earned")
+  @@map("logistics_rider_commissions")
+}
+
+enum LogisticsContactRole {
+  sender
+  recipient
+  both
+}
+
+model LogisticsContact {
+  id            String               @id @default(uuid()) @db.Uuid
+  tenantId      String               @map("tenant_id") @db.Uuid
+  role          LogisticsContactRole @default(both)
+  name          String               @db.VarChar(255)
+  phone         String               @db.VarChar(40)
+  email         String?              @db.VarChar(255)
+  addressLine1  String               @map("address_line1") @db.VarChar(255)
+  addressLine2  String?              @map("address_line2") @db.VarChar(255)
+  landmark      String?              @db.VarChar(255)
+  city          String?              @db.VarChar(120)
+  state         String?              @db.VarChar(120)
+  lga           String?              @db.VarChar(120)
+  country       String               @default("NG") @db.VarChar(2)
+  lat           Decimal?             @db.Decimal(10, 7)
+  lng           Decimal?             @db.Decimal(10, 7)
+  notes         String?              @db.Text
+  lastUsedAt    DateTime?            @map("last_used_at") @db.Timestamptz(6)
+  createdAt     DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt     DateTime?            @map("deleted_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, name], map: "idx_logistics_contacts_name")
+  @@index([tenantId, phone], map: "idx_logistics_contacts_phone")
+  @@index([tenantId, role], map: "idx_logistics_contacts_role")
+  @@map("logistics_contacts")
+}
+
+enum CreatorSocialPlatform {
+  facebook
+  instagram
+  linkedin
+  x
+  tiktok
+  youtube
+  threads
+  pinterest
+  bluesky
+}
+
+enum CreatorSocialAccountStatus {
+  pending
+  connected
+  expired
+  disconnected
+  error
+}
+
+enum CreatorPostStatus {
+  draft
+  pending_review
+  approved
+  scheduled
+  publishing
+  published
+  failed
+  cancelled
+}
+
+enum CreatorPublishJobStatus {
+  pending
+  validating
+  queued
+  processing
+  completed
+  failed
+  retrying
+  dead_letter
+}
+
+enum CreatorAuditAction {
+  account_connected
+  account_disconnected
+  account_refreshed
+  post_created
+  post_updated
+  post_scheduled
+  post_published
+  post_failed
+  settings_updated
+  brand_kit_updated
+  oauth_started
+  oauth_completed
+  oauth_failed
+  agent_confirmation_required
+  agent_tool_executed
+  engagement_synced
+  engagement_replied
+  engagement_read
+  post_submitted_for_review
+  post_approved
+  post_rejected
+  campaign_created
+  campaign_updated
+  automation_created
+  automation_updated
+  automation_executed
+  analytics_synced
+  studio_generation_submitted
+  studio_generation_completed
+}
+
+model CreatorSettings {
+  id                    String    @id @default(uuid()) @db.Uuid
+  tenantId              String    @unique @map("tenant_id") @db.Uuid
+  timezone              String    @default("Africa/Lagos") @db.VarChar(64)
+  onboardingStep        Int       @default(0) @map("onboarding_step")
+  onboardingCompletedAt DateTime? @map("onboarding_completed_at") @db.Timestamptz(6)
+  featureFlags          Json      @default("{}") @map("feature_flags")
+  aiPermissionLevel     String    @default("draft") @map("ai_permission_level") @db.VarChar(32)
+  defaultBrandKitId     String?   @map("default_brand_kit_id") @db.Uuid
+  createdAt             DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@map("creator_settings")
+}
+
+model CreatorBrandKit {
+  id           String   @id @default(uuid()) @db.Uuid
+  tenantId     String   @map("tenant_id") @db.Uuid
+  name         String   @default("Default") @db.VarChar(120)
+  isDefault    Boolean  @default(false) @map("is_default")
+  voice        Json     @default("{}")
+  colors       Json     @default("[]")
+  fonts        Json     @default("{}")
+  logos        Json     @default("{}")
+  contentRules Json     @default("{}") @map("content_rules")
+  templates    Json     @default("[]")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant         Tenant                 @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  socialAccounts CreatorSocialAccount[]
+
+  @@index([tenantId, isDefault], map: "idx_creator_brand_kits_tenant_default")
+  @@map("creator_brand_kits")
+}
+
+model CreatorSocialAccount {
+  id                      String                     @id @default(uuid()) @db.Uuid
+  tenantId                String                     @map("tenant_id") @db.Uuid
+  platform                CreatorSocialPlatform
+  externalAccountId       String                     @map("external_account_id") @db.VarChar(255)
+  username                String?                    @db.VarChar(255)
+  displayName             String?                    @map("display_name") @db.VarChar(255)
+  profileImageUrl         String?                    @map("profile_image_url") @db.VarChar(500)
+  status                  CreatorSocialAccountStatus @default(pending)
+  healthScore             Int?                       @map("health_score")
+  healthMessage           String?                    @map("health_message") @db.VarChar(500)
+  accessTokenEnc          String?                    @map("access_token_enc") @db.Text
+  refreshTokenEnc         String?                    @map("refresh_token_enc") @db.Text
+  tokenExpiresAt          DateTime?                  @map("token_expires_at") @db.Timestamptz(6)
+  scopes                  Json                       @default("[]")
+  metadata                Json                       @default("{}")
+  brandKitId              String?                    @map("brand_kit_id") @db.Uuid
+  connectedByMembershipId String?                    @map("connected_by_membership_id") @db.Uuid
+  connectedAt             DateTime?                  @map("connected_at") @db.Timestamptz(6)
+  lastSyncedAt            DateTime?                  @map("last_synced_at") @db.Timestamptz(6)
+  disconnectedAt          DateTime?                  @map("disconnected_at") @db.Timestamptz(6)
+  createdAt               DateTime                   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime                   @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt               DateTime?                  @map("deleted_at") @db.Timestamptz(6)
+
+  tenant       Tenant                            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  brandKit     CreatorBrandKit?                  @relation(fields: [brandKitId], references: [id], onDelete: SetNull)
+  groupMembers CreatorSocialAccountGroupMember[]
+  postTargets  CreatorPostTarget[]
+  publishJobs  CreatorPublishJob[]
+  scheduleSlots CreatorScheduleSlot[]
+  engagementItems CreatorEngagementItem[]
+
+  @@unique([tenantId, platform, externalAccountId], map: "uq_creator_social_account")
+  @@index([tenantId, platform, status], map: "idx_creator_social_accounts_tenant_platform")
+  @@map("creator_social_accounts")
+}
+
+model CreatorSocialAccountGroup {
+  id          String   @id @default(uuid()) @db.Uuid
+  tenantId    String   @map("tenant_id") @db.Uuid
+  name        String   @db.VarChar(120)
+  description String?  @db.VarChar(500)
+  color       String?  @db.VarChar(32)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant  Tenant                            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  members CreatorSocialAccountGroupMember[]
+
+  @@unique([tenantId, name], map: "uq_creator_social_account_group_name")
+  @@map("creator_social_account_groups")
+}
+
+model CreatorSocialAccountGroupMember {
+  id        String   @id @default(uuid()) @db.Uuid
+  groupId   String   @map("group_id") @db.Uuid
+  accountId String   @map("account_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  group   CreatorSocialAccountGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  account CreatorSocialAccount      @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, accountId], map: "uq_creator_social_account_group_member")
+  @@map("creator_social_account_group_members")
+}
+
+model CreatorPost {
+  id                    String            @id @default(uuid()) @db.Uuid
+  tenantId              String            @map("tenant_id") @db.Uuid
+  campaignId            String?           @map("campaign_id") @db.Uuid
+  title                 String?           @db.VarChar(255)
+  status                CreatorPostStatus @default(draft)
+  contentType           String            @default("post") @map("content_type") @db.VarChar(32)
+  scheduledAt           DateTime?         @map("scheduled_at") @db.Timestamptz(6)
+  publishedAt           DateTime?         @map("published_at") @db.Timestamptz(6)
+  createdByMembershipId String?           @map("created_by_membership_id") @db.Uuid
+  idempotencyKey        String?           @map("idempotency_key") @db.VarChar(64)
+  metadata              Json              @default("{}")
+  createdAt             DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt             DateTime?         @map("deleted_at") @db.Timestamptz(6)
+
+  tenant      Tenant              @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  campaign    CreatorCampaign?    @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  variants    CreatorPostVariant[]
+  targets     CreatorPostTarget[]
+  publishJobs CreatorPublishJob[]
+  engagementItems CreatorEngagementItem[]
+  generationJobs CreatorGenerationJob[] @relation("CreatorGenerationOutputPost")
+
+  @@index([tenantId, status, scheduledAt], map: "idx_creator_posts_tenant_status_scheduled")
+  @@index([tenantId, campaignId], map: "idx_creator_posts_tenant_campaign")
+  @@map("creator_posts")
+}
+
+model CreatorPostVariant {
+  id               String                @id @default(uuid()) @db.Uuid
+  postId           String                @map("post_id") @db.Uuid
+  platform         CreatorSocialPlatform
+  caption          String?               @db.Text
+  hook             String?               @db.Text
+  hashtags         Json                  @default("[]")
+  platformSettings Json                  @default("{}") @map("platform_settings")
+  contentScore     Int?                  @map("content_score")
+  version          Int                   @default(1)
+  createdAt        DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  post  CreatorPost        @relation(fields: [postId], references: [id], onDelete: Cascade)
+  media CreatorPostMedia[]
+
+  @@unique([postId, platform, version], map: "uq_creator_post_variant")
+  @@map("creator_post_variants")
+}
+
+model CreatorPostMedia {
+  id           String   @id @default(uuid()) @db.Uuid
+  variantId    String   @map("variant_id") @db.Uuid
+  mediaAssetId String?  @map("media_asset_id") @db.Uuid
+  url          String?  @db.VarChar(500)
+  mimeType     String?  @map("mime_type") @db.VarChar(120)
+  sortOrder    Int      @default(0) @map("sort_order")
+  metadata     Json     @default("{}")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  variant CreatorPostVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+
+  @@index([variantId, sortOrder], map: "idx_creator_post_media_variant_sort")
+  @@map("creator_post_media")
+}
+
+model CreatorPostTarget {
+  id             String                @id @default(uuid()) @db.Uuid
+  postId         String                @map("post_id") @db.Uuid
+  accountId      String                @map("account_id") @db.Uuid
+  platform       CreatorSocialPlatform
+  status         CreatorPostStatus     @default(draft)
+  externalPostId String?               @map("external_post_id") @db.VarChar(255)
+  errorMessage   String?               @map("error_message") @db.Text
+  metrics        Json                  @default("{}")
+  publishedAt    DateTime?             @map("published_at") @db.Timestamptz(6)
+  createdAt      DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  post        CreatorPost         @relation(fields: [postId], references: [id], onDelete: Cascade)
+  account     CreatorSocialAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  publishJobs CreatorPublishJob[]
+
+  @@unique([postId, accountId], map: "uq_creator_post_target")
+  @@index([accountId, status], map: "idx_creator_post_targets_account_status")
+  @@map("creator_post_targets")
+}
+
+model CreatorPublishJob {
+  id             String                  @id @default(uuid()) @db.Uuid
+  tenantId       String                  @map("tenant_id") @db.Uuid
+  postId         String                  @map("post_id") @db.Uuid
+  targetId       String?                 @map("target_id") @db.Uuid
+  accountId      String                  @map("account_id") @db.Uuid
+  status         CreatorPublishJobStatus @default(pending)
+  attemptCount   Int                     @default(0) @map("attempt_count")
+  maxAttempts    Int                     @default(5) @map("max_attempts")
+  idempotencyKey String                  @map("idempotency_key") @db.VarChar(64)
+  scheduledFor   DateTime?               @map("scheduled_for") @db.Timestamptz(6)
+  startedAt      DateTime?               @map("started_at") @db.Timestamptz(6)
+  completedAt    DateTime?               @map("completed_at") @db.Timestamptz(6)
+  lastError      String?                 @map("last_error") @db.Text
+  metadata       Json                    @default("{}")
+  createdAt      DateTime                @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime                @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant  Tenant               @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  post    CreatorPost          @relation(fields: [postId], references: [id], onDelete: Cascade)
+  target  CreatorPostTarget?   @relation(fields: [targetId], references: [id], onDelete: SetNull)
+  account CreatorSocialAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@unique([idempotencyKey], map: "uq_creator_publish_job_idempotency")
+  @@index([tenantId, status, scheduledFor], map: "idx_creator_publish_jobs_tenant_status")
+  @@map("creator_publish_jobs")
+}
+
+model CreatorOAuthState {
+  id           String                @id @default(uuid()) @db.Uuid
+  tenantId     String                @map("tenant_id") @db.Uuid
+  membershipId String                @map("membership_id") @db.Uuid
+  platform     CreatorSocialPlatform
+  stateNonce   String                @unique @map("state_nonce") @db.VarChar(64)
+  redirectUri  String?               @map("redirect_uri") @db.VarChar(500)
+  expiresAt    DateTime              @map("expires_at") @db.Timestamptz(6)
+  metadata     Json                  @default("{}")
+  createdAt    DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([expiresAt], map: "idx_creator_oauth_states_expires")
+  @@map("creator_oauth_states")
+}
+
+model CreatorAuditLog {
+  id           String             @id @default(uuid()) @db.Uuid
+  tenantId     String             @map("tenant_id") @db.Uuid
+  membershipId String?            @map("membership_id") @db.Uuid
+  action       CreatorAuditAction
+  resourceType String             @map("resource_type") @db.VarChar(64)
+  resourceId   String?            @map("resource_id") @db.VarChar(64)
+  details      Json               @default("{}")
+  ipAddress    String?            @map("ip_address") @db.VarChar(45)
+  userAgent    String?            @map("user_agent") @db.VarChar(500)
+  createdAt    DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, createdAt(sort: Desc)], map: "idx_creator_audit_logs_tenant_created")
+  @@map("creator_audit_logs")
+}
+
+model CreatorScheduleSlot {
+  id        String                 @id @default(uuid()) @db.Uuid
+  tenantId  String                 @map("tenant_id") @db.Uuid
+  platform  CreatorSocialPlatform?
+  accountId String?                @map("account_id") @db.Uuid
+  label     String?                @db.VarChar(120)
+  dayOfWeek Int                    @map("day_of_week")
+  timeLocal String                 @map("time_local") @db.VarChar(5)
+  timezone  String                 @default("Africa/Lagos") @db.VarChar(64)
+  isActive  Boolean                @default(true) @map("is_active")
+  sortOrder Int                    @default(100) @map("sort_order")
+  createdAt DateTime               @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime               @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant  Tenant                @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  account CreatorSocialAccount? @relation(fields: [accountId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, isActive, dayOfWeek], map: "idx_creator_schedule_slots_tenant_day")
+  @@map("creator_schedule_slots")
+}
+
+enum CreatorEngagementType {
+  comment
+  mention
+  dm
+  reply
+}
+
+enum CreatorEngagementStatus {
+  unread
+  read
+  replied
+  archived
+  hidden
+}
+
+model CreatorEngagementItem {
+  id                    String                  @id @default(uuid()) @db.Uuid
+  tenantId              String                  @map("tenant_id") @db.Uuid
+  accountId             String                  @map("account_id") @db.Uuid
+  platform              CreatorSocialPlatform
+  postId                String?                 @map("post_id") @db.Uuid
+  type                  CreatorEngagementType
+  status                CreatorEngagementStatus @default(unread)
+  externalId            String                  @map("external_id") @db.VarChar(255)
+  externalPostId        String?                 @map("external_post_id") @db.VarChar(255)
+  parentExternalId      String?                 @map("parent_external_id") @db.VarChar(255)
+  authorName            String?                 @map("author_name") @db.VarChar(255)
+  authorUsername        String?                 @map("author_username") @db.VarChar(255)
+  authorExternalId      String?                 @map("author_external_id") @db.VarChar(255)
+  authorAvatarUrl       String?                 @map("author_avatar_url") @db.VarChar(500)
+  message               String                  @db.Text
+  replyMessage          String?                 @map("reply_message") @db.Text
+  repliedAt             DateTime?               @map("replied_at") @db.Timestamptz(6)
+  repliedByMembershipId String?                 @map("replied_by_membership_id") @db.Uuid
+  readAt                DateTime?               @map("read_at") @db.Timestamptz(6)
+  externalCreatedAt     DateTime                @map("external_created_at") @db.Timestamptz(6)
+  syncedAt              DateTime                @default(now()) @map("synced_at") @db.Timestamptz(6)
+  metadata              Json                    @default("{}")
+  createdAt             DateTime                @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime                @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant  Tenant               @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  account CreatorSocialAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  post    CreatorPost?         @relation(fields: [postId], references: [id], onDelete: SetNull)
+
+  @@unique([tenantId, accountId, externalId], map: "uq_creator_engagement_external")
+  @@index([tenantId, status, externalCreatedAt(sort: Desc)], map: "idx_creator_engagement_tenant_status")
+  @@index([tenantId, platform, type], map: "idx_creator_engagement_tenant_platform")
+  @@map("creator_engagement_items")
+}
+
+enum CreatorCampaignStatus {
+  draft
+  active
+  paused
+  completed
+  archived
+}
+
+model CreatorCampaign {
+  id          String                @id @default(uuid()) @db.Uuid
+  tenantId    String                @map("tenant_id") @db.Uuid
+  name        String                @db.VarChar(120)
+  description String?               @db.VarChar(500)
+  objective   String?               @db.VarChar(120)
+  status      CreatorCampaignStatus @default(draft)
+  startsAt    DateTime?             @map("starts_at") @db.Timestamptz(6)
+  endsAt      DateTime?             @map("ends_at") @db.Timestamptz(6)
+  color       String?               @db.VarChar(32)
+  metadata    Json                  @default("{}")
+  createdAt   DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  posts  CreatorPost[]
+
+  @@unique([tenantId, name], map: "uq_creator_campaign_name")
+  @@index([tenantId, status], map: "idx_creator_campaigns_tenant_status")
+  @@map("creator_campaigns")
+}
+
+enum CreatorAutomationTrigger {
+  engagement_keyword
+  engagement_comment
+  post_published
+}
+
+enum CreatorAutomationAction {
+  send_dm
+  reply_comment
+  notify_team
+}
+
+model CreatorAutomation {
+  id           String                   @id @default(uuid()) @db.Uuid
+  tenantId     String                   @map("tenant_id") @db.Uuid
+  name         String                   @db.VarChar(120)
+  description  String?                  @db.VarChar(500)
+  triggerType  CreatorAutomationTrigger @map("trigger_type")
+  actionType   CreatorAutomationAction  @map("action_type")
+  conditions   Json                     @default("{}")
+  actionConfig Json                     @default("{}") @map("action_config")
+  isActive     Boolean                  @default(true) @map("is_active")
+  createdAt    DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime                 @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, isActive], map: "idx_creator_automations_tenant_active")
+  @@map("creator_automations")
+}
+
+enum CreatorGenerationStatus {
+  pending
+  submitted
+  processing
+  completing
+  completed
+  failed
+  cancelled
+
+  @@map("creator_generation_status")
+}
+
+model CreatorGenerationJob {
+  id                 String                  @id @default(uuid()) @db.Uuid
+  tenantId           String                  @map("tenant_id") @db.Uuid
+  membershipId       String?                 @map("membership_id") @db.Uuid
+  registryEntryId    String                  @map("registry_entry_id") @db.Uuid
+  modelKey           String                  @map("model_key") @db.VarChar(80)
+  domain             ModelFeatureDomain
+  featureName        String                  @map("feature_name") @db.VarChar(120)
+  status             CreatorGenerationStatus @default(pending)
+  providerName       String                  @default("PoYo") @map("provider_name") @db.VarChar(64)
+  externalTaskId     String?                 @map("external_task_id") @db.VarChar(255)
+  input              Json                    @default("{}")
+  outputMediaAssetId String?                 @map("output_media_asset_id") @db.Uuid
+  outputPostId       String?                 @map("output_post_id") @db.Uuid
+  creditsCharged     Decimal?                @map("credits_charged") @db.Decimal(12, 4)
+  errorMessage       String?                 @map("error_message") @db.Text
+  webhookReceivedAt  DateTime?               @map("webhook_received_at") @db.Timestamptz(6)
+  completedAt        DateTime?               @map("completed_at") @db.Timestamptz(6)
+  createdAt          DateTime                @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime                @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant        Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  registryEntry ModelRegistryEntry @relation(fields: [registryEntryId], references: [id], onDelete: Restrict)
+  outputMedia   TenantMediaFile?   @relation("CreatorGenerationOutputMedia", fields: [outputMediaAssetId], references: [id], onDelete: SetNull)
+  outputPost    CreatorPost?       @relation("CreatorGenerationOutputPost", fields: [outputPostId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, status], map: "idx_creator_generation_jobs_tenant_status")
+  @@index([externalTaskId], map: "idx_creator_generation_jobs_external_task")
+  @@index([outputPostId], map: "idx_creator_generation_jobs_output_post")
+  @@map("creator_generation_jobs")
+}
+
+enum SupportTicketStatus {
+  open
+  awaiting_customer
+  awaiting_support
+  resolved
+  closed
+
+  @@map("support_ticket_status")
+}
+
+enum SupportTicketPriority {
+  low
+  normal
+  high
+  urgent
+
+  @@map("support_ticket_priority")
+}
+
+enum SupportTicketCategory {
+  billing
+  technical
+  account
+  creative_studio
+  addon
+  other
+
+  @@map("support_ticket_category")
+}
+
+model SupportTicket {
+  id                   String                 @id @default(uuid()) @db.Uuid
+  reference            String                 @unique @db.VarChar(24)
+  tenantId             String                 @map("tenant_id") @db.Uuid
+  createdByMembershipId String                @map("created_by_membership_id") @db.Uuid
+  assignedAdminUserId  String?                @map("assigned_admin_user_id") @db.Uuid
+  subject              String                 @db.VarChar(200)
+  category             SupportTicketCategory  @default(other)
+  priority             SupportTicketPriority  @default(normal)
+  status               SupportTicketStatus    @default(open)
+  lastMessageAt        DateTime               @default(now()) @map("last_message_at") @db.Timestamptz(6)
+  resolvedAt           DateTime?              @map("resolved_at") @db.Timestamptz(6)
+  closedAt             DateTime?              @map("closed_at") @db.Timestamptz(6)
+  createdAt            DateTime               @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime               @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant      Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  createdBy   TenantMembership @relation("SupportTicketRequester", fields: [createdByMembershipId], references: [id], onDelete: Cascade)
+  assignee    AdminUser?       @relation("SupportTicketAssignee", fields: [assignedAdminUserId], references: [id], onDelete: SetNull)
+  messages    SupportTicketMessage[]
+
+  @@index([tenantId, status, updatedAt], map: "idx_support_tickets_tenant_status")
+  @@index([status, priority, lastMessageAt], map: "idx_support_tickets_queue")
+  @@index([assignedAdminUserId], map: "idx_support_tickets_assignee")
+  @@map("support_tickets")
+}
+
+model SupportTicketMessage {
+  id                   String   @id @default(uuid()) @db.Uuid
+  ticketId             String   @map("ticket_id") @db.Uuid
+  body                 String   @db.Text
+  isInternalNote       Boolean  @default(false) @map("is_internal_note")
+  authorMembershipId   String?  @map("author_membership_id") @db.Uuid
+  authorAdminUserId    String?  @map("author_admin_user_id") @db.Uuid
+  createdAt            DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  ticket           SupportTicket    @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  authorMembership TenantMembership? @relation("SupportTicketMessageMember", fields: [authorMembershipId], references: [id], onDelete: SetNull)
+  authorAdmin      AdminUser?       @relation("SupportTicketMessageAdmin", fields: [authorAdminUserId], references: [id], onDelete: SetNull)
+
+  @@index([ticketId, createdAt], map: "idx_support_ticket_messages_ticket")
+  @@map("support_ticket_messages")
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import type { CalendarEntryDto } from '@saas/types';
+import type { CalendarEntryDto, HrPublicHolidayDto } from '@saas/types';
 import { Button, cn, Tooltip } from '@saas/ui';
 import { Bell, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import { useRef, useState } from 'react';
@@ -12,6 +12,7 @@ import {
   formatMonthYear,
   getCategoryStyle,
   getEntriesForDay,
+  getHolidaysForDay,
   getMonthGridDays,
   isSameDay,
   isSameMonth,
@@ -77,10 +78,29 @@ function CalendarEventBlock({
   );
 }
 
+function CalendarHolidayBlock({ holiday }: { holiday: HrPublicHolidayDto }) {
+  const rangeLabel =
+    holiday.startDate === holiday.endDate
+      ? holiday.startDate
+      : `${holiday.startDate} – ${holiday.endDate}`;
+
+  return (
+    <Tooltip content={`Public holiday\n${holiday.name}\n${rangeLabel}`}>
+      <div
+        className="flex w-full items-center rounded-lg border border-amber-200/80 bg-amber-50 px-2 py-1 text-left text-[11px] font-medium text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-100"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <span className="truncate">{holiday.name}</span>
+      </div>
+    </Tooltip>
+  );
+}
+
 export function CalendarMonthView({
   month,
   selectedDate,
   entries,
+  holidays = [],
   search,
   isLoading,
   onMonthChange,
@@ -94,6 +114,7 @@ export function CalendarMonthView({
   month: Date;
   selectedDate: Date;
   entries: CalendarEntryDto[];
+  holidays?: HrPublicHolidayDto[];
   search: string;
   isLoading?: boolean;
   onMonthChange: (month: Date) => void;
@@ -122,6 +143,12 @@ export function CalendarMonthView({
       })
     : entries;
 
+  const filteredHolidays = normalizedSearch
+    ? holidays.filter((holiday) =>
+        holiday.name.toLowerCase().includes(normalizedSearch),
+      )
+    : holidays;
+
   function handleDrop(day: Date, event: React.DragEvent<HTMLDivElement>) {
     event.preventDefault();
     event.stopPropagation();
@@ -146,6 +173,17 @@ export function CalendarMonthView({
     setDraggingEntryId(null);
   }
 
+  const monthHolidayCount = filteredHolidays.filter((holiday) => {
+    const monthStart = `${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, '0')}-01`;
+    const lastDay = new Date(
+      month.getFullYear(),
+      month.getMonth() + 1,
+      0,
+    ).getDate();
+    const monthEnd = `${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
+    return holiday.endDate >= monthStart && holiday.startDate <= monthEnd;
+  }).length;
+
   return (
     <section className="min-w-0 flex-1">
       <div className="glass-card rounded-3xl p-4 sm:p-5">
@@ -156,8 +194,11 @@ export function CalendarMonthView({
             </h2>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               {filteredEntries.length} entr
-              {filteredEntries.length === 1 ? 'y' : 'ies'} this month · drag to
-              reschedule
+              {filteredEntries.length === 1 ? 'y' : 'ies'}
+              {monthHolidayCount > 0
+                ? ` · ${monthHolidayCount} public holiday${monthHolidayCount === 1 ? '' : 's'}`
+                : ''}{' '}
+              this month · drag to reschedule
             </p>
           </div>
 
@@ -218,9 +259,20 @@ export function CalendarMonthView({
               const inMonth = isSameMonth(day, month);
               const selected = isSameDay(day, selectedDate);
               const today = isSameDay(day, new Date());
-              const dayEntries = getEntriesForDay(filteredEntries, day).slice(0, 3);
+              const dayHolidays = getHolidaysForDay(filteredHolidays, day);
+              const dayEntries = getEntriesForDay(filteredEntries, day);
+              const visibleSlots = [
+                ...dayHolidays.map((holiday) => ({
+                  kind: 'holiday' as const,
+                  holiday,
+                })),
+                ...dayEntries.map((entry) => ({
+                  kind: 'entry' as const,
+                  entry,
+                })),
+              ].slice(0, 3);
               const overflow =
-                getEntriesForDay(filteredEntries, day).length - dayEntries.length;
+                dayHolidays.length + dayEntries.length - visibleSlots.length;
               const isDropTarget = dropTargetKey === dayKey;
 
               return (
@@ -237,7 +289,11 @@ export function CalendarMonthView({
                     }
                   }}
                   onDragOver={(event) => {
-                    if (!event.dataTransfer.types.includes(CALENDAR_ENTRY_DRAG_TYPE)) {
+                    if (
+                      !event.dataTransfer.types.includes(
+                        CALENDAR_ENTRY_DRAG_TYPE,
+                      )
+                    ) {
                       return;
                     }
                     event.preventDefault();
@@ -254,7 +310,12 @@ export function CalendarMonthView({
                     'min-h-[120px] border-b border-r border-slate-200/70 p-2 text-left transition dark:border-slate-800',
                     !inMonth && 'bg-slate-50/70 dark:bg-slate-900/40',
                     selected && 'bg-brand-50/60 dark:bg-brand-950/20',
-                    !selected && 'hover:bg-slate-50/80 dark:hover:bg-slate-900/60',
+                    !selected &&
+                      dayHolidays.length > 0 &&
+                      inMonth &&
+                      'bg-amber-50/40 dark:bg-amber-950/10',
+                    !selected &&
+                      'hover:bg-slate-50/80 dark:hover:bg-slate-900/60',
                     isDropTarget &&
                       'bg-brand-100/70 ring-2 ring-inset ring-brand-400 dark:bg-brand-950/40',
                   )}
@@ -274,16 +335,23 @@ export function CalendarMonthView({
                   </div>
 
                   <div className="space-y-1">
-                    {dayEntries.map((entry) => (
-                      <CalendarEventBlock
-                        key={entry.id}
-                        entry={entry}
-                        isDragging={draggingEntryId === entry.id}
-                        onSelect={onSelectEntry}
-                        onDragStart={(item) => setDraggingEntryId(item.id)}
-                        onDragEnd={() => setDraggingEntryId(null)}
-                      />
-                    ))}
+                    {visibleSlots.map((slot) =>
+                      slot.kind === 'holiday' ? (
+                        <CalendarHolidayBlock
+                          key={`holiday-${slot.holiday.id}`}
+                          holiday={slot.holiday}
+                        />
+                      ) : (
+                        <CalendarEventBlock
+                          key={slot.entry.id}
+                          entry={slot.entry}
+                          isDragging={draggingEntryId === slot.entry.id}
+                          onSelect={onSelectEntry}
+                          onDragStart={(item) => setDraggingEntryId(item.id)}
+                          onDragEnd={() => setDraggingEntryId(null)}
+                        />
+                      ),
+                    )}
                     {overflow > 0 ? (
                       <p className="px-1 text-[10px] font-medium text-slate-500 dark:text-slate-400">
                         +{overflow} more

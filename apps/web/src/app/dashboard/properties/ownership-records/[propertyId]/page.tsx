@@ -2,7 +2,7 @@
 
 import { use } from 'react';
 import { PropertyOwnershipPropertyDetail } from '../../../../../components/properties/property-ownership-property-detail';
-import { PropertiesRecordsShell } from '../../../../../components/properties/properties-records-shell';
+import { PropertiesOwnershipShell } from '../../../../../components/properties/properties-ownership-shell';
 
 export default function PropertyOwnershipRecordDetailPage({
   params,
@@ -12,11 +12,12 @@ export default function PropertyOwnershipRecordDetailPage({
   const { propertyId } = use(params);
 
   return (
-    <PropertiesRecordsShell
+    <PropertiesOwnershipShell
       title="Property ownership"
       description="Ownership breakdown for this property with approval-gated removal requests."
+      subNav="records"
     >
       <PropertyOwnershipPropertyDetail propertyId={propertyId} />
-    </PropertiesRecordsShell>
+    </PropertiesOwnershipShell>
   );
 }

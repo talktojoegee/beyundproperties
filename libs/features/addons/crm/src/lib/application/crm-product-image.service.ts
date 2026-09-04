@@ -3,11 +3,8 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { API_PREFIX, MAX_CRM_PRODUCT_IMAGES } from '@saas/constants';
-import { PrismaService } from '@saas/database';
-import { randomUUID } from 'crypto';
-import { mkdir, writeFile } from 'fs/promises';
-import * as path from 'path';
+import { MAX_CRM_PRODUCT_IMAGES } from '@saas/constants';
+import { ObjectStorageService, PrismaService } from '@saas/database';
 
 const ALLOWED_IMAGE_TYPES = new Set([
   'image/jpeg',
@@ -32,18 +29,10 @@ export interface UploadedProductFile {
 
 @Injectable()
 export class CrmProductImageService {
-  private readonly imageRoot = path.join(
-    process.cwd(),
-    'uploads',
-    'crm-products',
-  );
-  private readonly downloadRoot = path.join(
-    process.cwd(),
-    'uploads',
-    'crm-product-downloads',
-  );
-
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly objectStorage: ObjectStorageService,
+  ) {}
 
   async uploadImages(
     tenantId: string,
@@ -70,9 +59,6 @@ export class CrmProductImageService {
       );
     }
 
-    const targetDir = path.join(this.imageRoot, tenantId, productId);
-    await mkdir(targetDir, { recursive: true });
-
     const created = [];
     let sortOrder = existingCount;
 
@@ -86,15 +72,24 @@ export class CrmProductImageService {
         throw new BadRequestException('Each image must be 5MB or smaller');
       }
 
-      const extension = path.extname(file.originalname) || '.jpg';
-      const filename = `${randomUUID()}${extension}`;
-      const filePath = path.join(targetDir, filename);
-      await writeFile(filePath, file.buffer);
+      const stored = await this.objectStorage.putTenantObject(
+        tenantId,
+        'crm-products',
+        {
+          buffer: file.buffer,
+          contentType: file.mimetype,
+          originalName: file.originalname,
+        },
+        {
+          extraSegments: [productId],
+          fallbackExt: '.jpg',
+        },
+      );
 
       const image = await this.prisma.crmProductImage.create({
         data: {
           productId,
-          filePath: path.join(tenantId, productId, filename),
+          filePath: stored.filePath,
           sortOrder,
         },
       });
@@ -123,22 +118,30 @@ export class CrmProductImageService {
       throw new BadRequestException('Download file must be 25MB or smaller');
     }
 
-    const targetDir = path.join(this.downloadRoot, tenantId, productId);
-    await mkdir(targetDir, { recursive: true });
-
-    const extension = path.extname(file.originalname) || '.bin';
-    const filename = `${randomUUID()}${extension}`;
-    const relativePath = path.join(tenantId, productId, filename);
-    await writeFile(path.join(this.downloadRoot, relativePath), file.buffer);
+    const stored = await this.objectStorage.putTenantObject(
+      tenantId,
+      'crm-product-downloads',
+      {
+        buffer: file.buffer,
+        contentType: file.mimetype,
+        originalName: file.originalname,
+      },
+      {
+        extraSegments: [productId],
+      },
+    );
 
     await this.prisma.crmProduct.update({
       where: { id: productId },
-      data: { downloadFilePath: relativePath.replace(/\\/g, '/') },
+      data: { downloadFilePath: stored.filePath },
     });
 
     return {
-      downloadFilePath: relativePath.replace(/\\/g, '/'),
-      downloadUrl: `/${API_PREFIX}/uploads/crm-product-downloads/${relativePath.replace(/\\/g, '/')}`,
+      downloadFilePath: stored.filePath,
+      downloadUrl: this.objectStorage.resolveFileUrl(
+        stored.filePath,
+        'crm-product-downloads',
+      ),
     };
   }
 
@@ -160,7 +163,7 @@ export class CrmProductImageService {
   }) {
     return {
       id: row.id,
-      url: `/${API_PREFIX}/uploads/crm-products/${row.filePath.replace(/\\/g, '/')}`,
+      url: this.objectStorage.resolveFileUrl(row.filePath, 'crm-products'),
       sortOrder: row.sortOrder,
       createdAt: row.createdAt.toISOString(),
     };

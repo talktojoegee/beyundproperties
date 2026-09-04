@@ -46,3 +46,28 @@ export function partitionMarketplaceCatalog(catalog: AddonCatalogItemDto[]) {
 
   return { portfolio, extensions };
 }
+
+export type MarketplacePricingTab = 'free' | 'premium';
+
+export function partitionMarketplaceByPricing(catalog: AddonCatalogItemDto[]) {
+  const free: AddonCatalogItemDto[] = [];
+  const premium: AddonCatalogItemDto[] = [];
+
+  for (const addon of catalog) {
+    if (Number(addon.price) > 0) {
+      premium.push(addon);
+    } else {
+      free.push(addon);
+    }
+  }
+
+  return { free, premium };
+}
+
+export function filterMarketplaceByPricingTab(
+  catalog: AddonCatalogItemDto[],
+  tab: MarketplacePricingTab,
+): AddonCatalogItemDto[] {
+  const { free, premium } = partitionMarketplaceByPricing(catalog);
+  return tab === 'free' ? free : premium;
+}

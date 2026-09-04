@@ -3,15 +3,11 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { PrismaService } from '@saas/database';
+import { ObjectStorageService, PrismaService } from '@saas/database';
 import {
   MAX_PROPERTY_IMAGE_SIZE_BYTES,
   MAX_PROPERTY_IMAGES,
-  API_PREFIX,
 } from '@saas/constants';
-import { randomUUID } from 'crypto';
-import { mkdir, writeFile } from 'fs/promises';
-import * as path from 'path';
 
 const ALLOWED_MIME_TYPES = new Set([
   'image/jpeg',
@@ -29,13 +25,10 @@ export interface UploadedImageFile {
 
 @Injectable()
 export class PropertyImageService {
-  private readonly uploadRoot = path.join(
-    process.cwd(),
-    'uploads',
-    'properties',
-  );
-
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly objectStorage: ObjectStorageService,
+  ) {}
 
   async uploadImages(
     tenantId: string,
@@ -62,9 +55,6 @@ export class PropertyImageService {
       );
     }
 
-    const targetDir = path.join(this.uploadRoot, tenantId, propertyId);
-    await mkdir(targetDir, { recursive: true });
-
     const created = [];
     let sortOrder = existingCount;
 
@@ -81,18 +71,25 @@ export class PropertyImageService {
         );
       }
 
-      const extension = path.extname(file.originalname) || '.jpg';
-      const storedName = `${randomUUID()}${extension}`;
-      const relativePath = path.posix.join(tenantId, propertyId, storedName);
-      const absolutePath = path.join(this.uploadRoot, relativePath);
-
-      await writeFile(absolutePath, file.buffer);
+      const stored = await this.objectStorage.putTenantObject(
+        tenantId,
+        'properties',
+        {
+          buffer: file.buffer,
+          contentType: file.mimetype,
+          originalName: file.originalname,
+        },
+        {
+          extraSegments: [propertyId],
+          fallbackExt: '.jpg',
+        },
+      );
 
       const image = await this.prisma.propertyImage.create({
         data: {
           tenantId,
           propertyId,
-          filePath: relativePath,
+          filePath: stored.filePath,
           fileName: file.originalname,
           sortOrder,
           isPrimary: existingCount === 0 && sortOrder === 0,
@@ -115,7 +112,7 @@ export class PropertyImageService {
   }) {
     return {
       id: image.id,
-      url: `/${API_PREFIX}/uploads/properties/${image.filePath.replace(/\\/g, '/')}`,
+      url: this.objectStorage.resolveFileUrl(image.filePath, 'properties'),
       fileName: image.fileName,
       sortOrder: image.sortOrder,
       isPrimary: image.isPrimary,

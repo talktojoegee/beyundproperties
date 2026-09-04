@@ -20,6 +20,18 @@ const PLATFORM_PERMISSION_SEEDS = [
     description: 'Generate and export Control Centre reports as PDF or Excel',
     module: 'platform',
   },
+  {
+    slug: PERMISSIONS.PLATFORM_SUPPORT_READ,
+    name: 'Read Support Tickets',
+    description: 'View tenant support tickets and conversation threads',
+    module: 'platform',
+  },
+  {
+    slug: PERMISSIONS.PLATFORM_SUPPORT_WRITE,
+    name: 'Manage Support Tickets',
+    description: 'Reply to, assign, and resolve tenant support tickets',
+    module: 'platform',
+  },
 ];
 
 const PLATFORM_ADMIN_SLUGS = [
@@ -34,6 +46,8 @@ const PLATFORM_ADMIN_SLUGS = [
   PERMISSIONS.PLATFORM_ADMINS_READ,
   PERMISSIONS.PLATFORM_ADMINS_WRITE,
   PERMISSIONS.PLATFORM_REPORTS_READ,
+  PERMISSIONS.PLATFORM_SUPPORT_READ,
+  PERMISSIONS.PLATFORM_SUPPORT_WRITE,
 ];
 
 const PLATFORM_OPERATOR_SLUGS = [
@@ -43,6 +57,8 @@ const PLATFORM_OPERATOR_SLUGS = [
   PERMISSIONS.PLATFORM_TENANTS_READ,
   PERMISSIONS.PLATFORM_ADMINS_READ,
   PERMISSIONS.PLATFORM_REPORTS_READ,
+  PERMISSIONS.PLATFORM_SUPPORT_READ,
+  PERMISSIONS.PLATFORM_SUPPORT_WRITE,
 ];
 
 let bootstrapping: Promise<void> | null = null;
@@ -71,10 +87,16 @@ async function bootstrap(prisma: PrismaService) {
   }
 
   const permissions = await prisma.permission.findMany({
-    where: { slug: { in: [...new Set([...PLATFORM_ADMIN_SLUGS, ...PLATFORM_OPERATOR_SLUGS])] } },
+    where: {
+      slug: {
+        in: [...new Set([...PLATFORM_ADMIN_SLUGS, ...PLATFORM_OPERATOR_SLUGS])],
+      },
+    },
     select: { id: true, slug: true },
   });
-  const permissionBySlug = new Map(permissions.map((row) => [row.slug, row.id]));
+  const permissionBySlug = new Map(
+    permissions.map((row) => [row.slug, row.id]),
+  );
 
   await syncRole(
     prisma,

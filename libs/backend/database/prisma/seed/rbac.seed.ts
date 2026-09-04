@@ -170,19 +170,22 @@ export const PERMISSION_SEEDS: PermissionSeed[] = [
   {
     slug: PERMISSIONS.PLATFORM_ADDON_CATALOG_WRITE,
     name: 'Manage Addon Catalog',
-    description: 'Update marketplace addon prices, billing interval, and trial length',
+    description:
+      'Update marketplace addon prices, billing interval, and trial length',
     module: 'platform',
   },
   {
     slug: PERMISSIONS.PLATFORM_TENANTS_READ,
     name: 'Read Platform Tenants',
-    description: 'View all workspaces, members, addon adoption, and tenant counters',
+    description:
+      'View all workspaces, members, addon adoption, and tenant counters',
     module: 'platform',
   },
   {
     slug: PERMISSIONS.PLATFORM_TENANTS_WRITE,
     name: 'Manage Platform Tenants',
-    description: 'Provision and update workspaces from the platform control centre',
+    description:
+      'Provision and update workspaces from the platform control centre',
     module: 'platform',
   },
   {
@@ -206,13 +209,26 @@ export const PERMISSION_SEEDS: PermissionSeed[] = [
   {
     slug: PERMISSIONS.PLATFORM_EMAILS_READ,
     name: 'Read Email Templates',
-    description: 'View transactional email templates, automations, and delivery logs',
+    description:
+      'View transactional email templates, automations, and delivery logs',
     module: 'platform',
   },
   {
     slug: PERMISSIONS.PLATFORM_EMAILS_WRITE,
     name: 'Manage Email Templates',
     description: 'Edit email templates, automations, and send test messages',
+    module: 'platform',
+  },
+  {
+    slug: PERMISSIONS.PLATFORM_SUPPORT_READ,
+    name: 'Read Support Tickets',
+    description: 'View tenant support tickets and conversation threads',
+    module: 'platform',
+  },
+  {
+    slug: PERMISSIONS.PLATFORM_SUPPORT_WRITE,
+    name: 'Manage Support Tickets',
+    description: 'Reply to, assign, and resolve tenant support tickets',
     module: 'platform',
   },
 ];
@@ -314,7 +330,8 @@ export const SYSTEM_ROLE_SEEDS: SystemRoleSeed[] = [
   {
     slug: SYSTEM_ROLES.PLATFORM_ADMIN,
     name: 'Platform Admin',
-    description: 'Full Control Centre access — tenants, billing, operators, and reports',
+    description:
+      'Full Control Centre access — tenants, billing, operators, and reports',
     permissionSlugs: [
       PERMISSIONS.PLATFORM_MODEL_SETTINGS_READ,
       PERMISSIONS.PLATFORM_MODEL_SETTINGS_WRITE,
@@ -329,12 +346,15 @@ export const SYSTEM_ROLE_SEEDS: SystemRoleSeed[] = [
       PERMISSIONS.PLATFORM_REPORTS_READ,
       PERMISSIONS.PLATFORM_EMAILS_READ,
       PERMISSIONS.PLATFORM_EMAILS_WRITE,
+      PERMISSIONS.PLATFORM_SUPPORT_READ,
+      PERMISSIONS.PLATFORM_SUPPORT_WRITE,
     ],
   },
   {
     slug: SYSTEM_ROLES.PLATFORM_OPERATOR,
     name: 'Platform Operator',
-    description: 'Read-only Control Centre access — cannot manage other operators',
+    description:
+      'Read-only Control Centre access — cannot manage other operators',
     permissionSlugs: [
       PERMISSIONS.PLATFORM_MODEL_SETTINGS_READ,
       PERMISSIONS.PLATFORM_MODEL_REGISTRY_READ,
@@ -343,6 +363,8 @@ export const SYSTEM_ROLE_SEEDS: SystemRoleSeed[] = [
       PERMISSIONS.PLATFORM_ADMINS_READ,
       PERMISSIONS.PLATFORM_REPORTS_READ,
       PERMISSIONS.PLATFORM_EMAILS_READ,
+      PERMISSIONS.PLATFORM_SUPPORT_READ,
+      PERMISSIONS.PLATFORM_SUPPORT_WRITE,
     ],
   },
 ];

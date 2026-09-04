@@ -6,7 +6,6 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { PasswordService } from '@saas/auth';
-import { API_PREFIX } from '@saas/constants';
 import { Prisma, PrismaService } from '@saas/database';
 import {
   CreateEmployeeMediaFolderInput,
@@ -16,7 +15,10 @@ import {
   LockEmployeeMediaInput,
   UpdateEmployeeMediaFolderInput,
 } from '@saas/validation';
-import { MediaStorageService, UploadedMediaFile } from './media-storage.service';
+import {
+  MediaStorageService,
+  UploadedMediaFile,
+} from './media-storage.service';
 import { MediaUnlockService } from './media-unlock.service';
 
 type MediaPermissions = {
@@ -138,8 +140,7 @@ export class TenantMediaService {
     });
 
     const recipientFilters: Array<
-      | { sharedWithMembershipId: string }
-      | { sharedWithEmployeeId: string }
+      { sharedWithMembershipId: string } | { sharedWithEmployeeId: string }
     > = [];
 
     if (membershipId) {
@@ -765,13 +766,17 @@ export class TenantMediaService {
 
   private assertUpload(permissions: MediaPermissions) {
     if (!permissions.canUpload) {
-      throw new ForbiddenException('You do not have permission to upload media');
+      throw new ForbiddenException(
+        'You do not have permission to upload media',
+      );
     }
   }
 
   private assertManage(permissions: MediaPermissions) {
     if (!permissions.canManage) {
-      throw new ForbiddenException('You do not have permission to manage media');
+      throw new ForbiddenException(
+        'You do not have permission to manage media',
+      );
     }
   }
 
@@ -824,10 +829,7 @@ export class TenantMediaService {
     return crumbs;
   }
 
-  private async collectDescendantFolderIds(
-    tenantId: string,
-    folderId: string,
-  ) {
+  private async collectDescendantFolderIds(tenantId: string, folderId: string) {
     const children = await this.prisma.tenantMediaFolder.findMany({
       where: { tenantId, parentId: folderId },
       select: { id: true },
@@ -963,9 +965,7 @@ export class TenantMediaService {
     return {
       id: file.id,
       fileName: file.fileName,
-      url: isUnlocked
-        ? `/${API_PREFIX}/uploads/media/${file.filePath.replace(/\\/g, '/')}`
-        : null,
+      url: isUnlocked ? this.storage.resolvePublicUrl(file.filePath) : null,
       mimeType: file.mimeType,
       fileSize: file.fileSize,
       folderId: file.folderId,

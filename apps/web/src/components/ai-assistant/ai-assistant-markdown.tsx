@@ -12,9 +12,14 @@ export function AiAssistantMarkdown({ content }: { content: string }) {
       {blocks.map((block, index) => {
         if (block.type === 'list') {
           return (
-            <ul key={index} className="list-disc space-y-1 pl-5 marker:text-slate-400">
+            <ul
+              key={index}
+              className="list-disc space-y-1 pl-5 marker:text-slate-400"
+            >
               {block.items.map((item, itemIndex) => (
-                <li key={itemIndex}>{renderInline(item, `l-${index}-${itemIndex}`)}</li>
+                <li key={itemIndex}>
+                  {renderInline(item, `l-${index}-${itemIndex}`)}
+                </li>
               ))}
             </ul>
           );
@@ -22,19 +27,38 @@ export function AiAssistantMarkdown({ content }: { content: string }) {
 
         if (block.type === 'ordered') {
           return (
-            <ol key={index} className="list-decimal space-y-1 pl-5 marker:text-slate-400">
+            <ol
+              key={index}
+              className="list-decimal space-y-1 pl-5 marker:text-slate-400"
+            >
               {block.items.map((item, itemIndex) => (
-                <li key={itemIndex}>{renderInline(item, `o-${index}-${itemIndex}`)}</li>
+                <li key={itemIndex}>
+                  {renderInline(item, `o-${index}-${itemIndex}`)}
+                </li>
               ))}
             </ol>
           );
         }
 
+        if (block.type === 'quote') {
+          return (
+            <blockquote
+              key={index}
+              className="border-l-2 border-brand-300/80 pl-3 text-sm italic text-slate-600 dark:border-brand-700 dark:text-slate-300"
+            >
+              {renderInline(block.text, `q-${index}`)}
+            </blockquote>
+          );
+        }
+
         if (block.type === 'heading') {
           return (
-            <p key={index} className="font-semibold text-slate-900 dark:text-slate-100">
+            <h3
+              key={index}
+              className="text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100"
+            >
               {renderInline(block.text, `h-${index}`)}
-            </p>
+            </h3>
           );
         }
 
@@ -47,6 +71,7 @@ export function AiAssistantMarkdown({ content }: { content: string }) {
 type MarkdownBlock =
   | { type: 'paragraph'; text: string }
   | { type: 'heading'; text: string }
+  | { type: 'quote'; text: string }
   | { type: 'list'; items: string[] }
   | { type: 'ordered'; items: string[] };
 
@@ -84,6 +109,7 @@ function parseBlocks(content: string): MarkdownBlock[] {
     const bullet = line.match(/^[-*+•]\s+(.*)$/);
     const ordered = line.match(/^\d+[.)]\s+(.*)$/);
     const heading = line.match(/^#{1,6}\s+(.*)$/);
+    const quote = line.match(/^>\s?(.*)$/);
 
     if (!line) {
       flushParagraph();
@@ -114,6 +140,14 @@ function parseBlocks(content: string): MarkdownBlock[] {
       continue;
     }
 
+    if (quote) {
+      flushParagraph();
+      flushBullets();
+      flushNumbered();
+      blocks.push({ type: 'quote', text: quote[1] ?? '' });
+      continue;
+    }
+
     flushBullets();
     flushNumbered();
     paragraph.push(line);
@@ -135,7 +169,9 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
   while ((match = pattern.exec(text))) {
     if (match.index > lastIndex) {
       nodes.push(
-        <Fragment key={`${keyPrefix}-t-${index}`}>{text.slice(lastIndex, match.index)}</Fragment>,
+        <Fragment key={`${keyPrefix}-t-${index}`}>
+          {text.slice(lastIndex, match.index)}
+        </Fragment>,
       );
       index += 1;
     }
@@ -165,7 +201,9 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
   }
 
   if (lastIndex < text.length) {
-    nodes.push(<Fragment key={`${keyPrefix}-t-end`}>{text.slice(lastIndex)}</Fragment>);
+    nodes.push(
+      <Fragment key={`${keyPrefix}-t-end`}>{text.slice(lastIndex)}</Fragment>,
+    );
   }
 
   return nodes;

@@ -1,5 +1,5 @@
 export interface IOAuthStrategy {
-  readonly provider: 'google' | 'microsoft' | 'magic-link';
+  readonly provider: 'google' | 'facebook' | 'microsoft' | 'magic-link';
 
   getAuthorizationUrl(state: string): Promise<string>;
   handleCallback(code: string): Promise<{

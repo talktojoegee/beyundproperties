@@ -5,10 +5,15 @@ import {
   useAiChat,
   useAiConversation,
   useAiConversations,
+  useAiCreditBalance,
   useConfirmAiAction,
   useDeleteAiConversation,
 } from '@saas/hooks';
-import type { AiConversationSummaryDto, AiMessageDto, AiPendingConfirmationDto } from '@saas/types';
+import type {
+  AiConversationSummaryDto,
+  AiMessageDto,
+  AiPendingConfirmationDto,
+} from '@saas/types';
 import {
   Button,
   cn,
@@ -24,9 +29,14 @@ import {
   Sparkles,
   Trash2,
   X,
+  Zap,
 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  AiCreditWalletBadge,
+  AiCreditWalletInline,
+} from '../ai-credits/ai-credit-wallet';
 import { AI_ASSISTANT_TAGLINE } from './ai-assistant-copy';
 import {
   conversationPreview,
@@ -61,7 +71,8 @@ export function AiAssistantPanel({
   const composerRef = useRef<HTMLTextAreaElement>(null);
 
   const { data: briefing } = useAiBriefing(open);
-  const { data: conversations, isLoading: historyLoading } = useAiConversations(open);
+  const { data: conversations, isLoading: historyLoading } =
+    useAiConversations(open);
   const { data: conversation, isFetching: threadLoading } = useAiConversation(
     conversationId,
     open && Boolean(conversationId),
@@ -69,6 +80,7 @@ export function AiAssistantPanel({
   const chat = useAiChat();
   const confirmAction = useConfirmAiAction();
   const removeConversation = useDeleteAiConversation();
+  const { data: creditBalance } = useAiCreditBalance(open);
 
   const suggestedPrompts = useMemo(() => {
     return (
@@ -87,7 +99,8 @@ export function AiAssistantPanel({
       return rows;
     }
     return rows.filter((item) => {
-      const haystack = `${item.title} ${item.lastMessagePreview ?? ''}`.toLowerCase();
+      const haystack =
+        `${item.title} ${item.lastMessagePreview ?? ''}`.toLowerCase();
       return haystack.includes(needle);
     });
   }, [conversations, query]);
@@ -109,7 +122,10 @@ export function AiAssistantPanel({
       setDraft(initialDraft);
       window.setTimeout(() => {
         composerRef.current?.focus();
-        composerRef.current?.setSelectionRange(initialDraft.length, initialDraft.length);
+        composerRef.current?.setSelectionRange(
+          initialDraft.length,
+          initialDraft.length,
+        );
       }, 50);
     }
   }, [open, initialConversationId, initialDraft]);
@@ -183,13 +199,18 @@ export function AiAssistantPanel({
     }
   }
 
-  async function handleConfirm(confirmation: AiPendingConfirmationDto, confirmed: boolean) {
+  async function handleConfirm(
+    confirmation: AiPendingConfirmationDto,
+    confirmed: boolean,
+  ) {
     try {
       await confirmAction.mutateAsync({
         confirmationId: confirmation.id,
         input: { confirmed },
       });
-      notifyTransactionSuccess(confirmed ? 'Action confirmed' : 'Action cancelled');
+      notifyTransactionSuccess(
+        confirmed ? 'Action confirmed' : 'Action cancelled',
+      );
     } catch (error) {
       notifyTransactionError(
         'Could not resolve action',
@@ -216,7 +237,8 @@ export function AiAssistantPanel({
   if (!open) return null;
 
   const activeTitle =
-    conversations?.find((item) => item.id === conversationId)?.title ?? 'New conversation';
+    conversations?.find((item) => item.id === conversationId)?.title ??
+    'New conversation';
 
   return (
     <div className="fixed inset-0 z-[70] flex justify-end">
@@ -259,7 +281,9 @@ export function AiAssistantPanel({
 
           <div className="flex-1 overflow-y-auto px-2 py-3">
             {historyLoading ? (
-              <p className="px-3 py-6 text-sm text-slate-500">Loading history…</p>
+              <p className="px-3 py-6 text-sm text-slate-500">
+                Loading history…
+              </p>
             ) : null}
             {!historyLoading && historyGroups.length === 0 ? (
               <p className="px-3 py-6 text-sm text-slate-500">
@@ -299,8 +323,11 @@ export function AiAssistantPanel({
                           {conversationPreview(item)}
                         </p>
                         <p className="mt-1 text-[11px] text-slate-400">
-                          {item.messageCount} message{item.messageCount === 1 ? '' : 's'}
-                          {item.updatedAt ? ` · ${formatChatTime(item.updatedAt)}` : ''}
+                          {item.messageCount} message
+                          {item.messageCount === 1 ? '' : 's'}
+                          {item.updatedAt
+                            ? ` · ${formatChatTime(item.updatedAt)}`
+                            : ''}
                         </p>
                       </button>
                       <button
@@ -337,10 +364,13 @@ export function AiAssistantPanel({
                 <p className="truncate font-semibold text-slate-900 dark:text-slate-100">
                   {activeTitle}
                 </p>
-                <p className="truncate text-xs text-slate-500">{AI_ASSISTANT_TAGLINE}</p>
+                <p className="truncate text-xs text-slate-500">
+                  {AI_ASSISTANT_TAGLINE}
+                </p>
               </div>
             </div>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-2">
+              <AiCreditWalletBadge enabled={open} />
               <button
                 type="button"
                 onClick={onClose}
@@ -380,8 +410,9 @@ export function AiAssistantPanel({
                   Start a conversation
                 </p>
                 <p className="mt-1">
-                  Ask about approvals, invoices, employees, or workflows. Previous chats stay in
-                  history so you can reopen any question and its answer.
+                  Ask about approvals, invoices, employees, or workflows.
+                  Previous chats stay in history so you can reopen any question
+                  and its answer.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {suggestedPrompts.map((prompt) => (
@@ -410,6 +441,17 @@ export function AiAssistantPanel({
           </div>
 
           <footer className="border-t border-slate-200/80 bg-white/80 p-4 dark:border-slate-800 dark:bg-slate-950/70">
+            {creditBalance ? (
+              <div className="mb-2 flex items-center justify-between gap-3 text-[11px] text-slate-500">
+                <span>
+                  <Zap className="mr-1 inline h-3 w-3" />
+                  {creditBalance.creditsPerPrompt} credit
+                  {Number(creditBalance.creditsPerPrompt) !== 1 ? 's' : ''} per
+                  prompt
+                </span>
+                <AiCreditWalletInline enabled={open} />
+              </div>
+            ) : null}
             <form
               onSubmit={(event) => {
                 event.preventDefault();

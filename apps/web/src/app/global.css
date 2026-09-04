@@ -87,6 +87,17 @@ body {
   color: #f1f5f9;
 }
 
+/* Marketing pages use a flat surface instead of the app-wide gradient mesh */
+.landing-page {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.dark .landing-page {
+  background-color: #020617;
+  color: #f1f5f9;
+}
+
 /* Liquid glass surfaces */
 .liquid-surface {
   border: 1px solid rgba(255, 255, 255, 0.55);
@@ -324,4 +335,43 @@ label[for] {
   align-items: center;
   padding-right: 0.75rem;
   pointer-events: auto;
+}
+
+@keyframes auth-promo-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-promo-slide-enter {
+  animation: auth-promo-fade-in 0.45s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-promo-slide-enter {
+    animation: none;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-safe\:animate-\[float_6s_ease-in-out_infinite\],
+  .motion-safe\:animate-\[float_7s_ease-in-out_infinite\],
+  .motion-safe\:animate-\[float_5\.5s_ease-in-out_infinite\] {
+    animation: none !important;
+  }
 }

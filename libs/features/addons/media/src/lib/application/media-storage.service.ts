@@ -1,9 +1,6 @@
-import {
-  BadRequestException,
-  Injectable,
-} from '@nestjs/common';
-import { randomUUID } from 'crypto';
-import { mkdir, unlink, writeFile } from 'fs/promises';
+import { BadRequestException, Injectable } from '@nestjs/common';
+import { ObjectStorageService } from '@saas/database';
+import { unlink } from 'fs/promises';
 import * as path from 'path';
 import {
   MEDIA_ALLOWED_MIME_TYPES,
@@ -32,6 +29,8 @@ export class MediaStorageService {
     'media',
   );
 
+  constructor(private readonly objectStorage: ObjectStorageService) {}
+
   validateFile(file: UploadedMediaFile) {
     if (!file?.buffer?.length) {
       throw new BadRequestException('No file provided');
@@ -55,20 +54,22 @@ export class MediaStorageService {
     file: UploadedMediaFile,
   ) {
     const mimeType = this.validateFile(file);
-    const extension =
-      path.extname(file.originalname) ||
-      this.extensionForMime(mimeType) ||
-      '.bin';
-    const storedName = `${randomUUID()}${extension}`;
-    const relativePath = path.join(tenantId, employeeId, 'media', storedName);
-    const absolutePath = path.join(this.employeeUploadRoot, relativePath);
-
-    await mkdir(path.dirname(absolutePath), { recursive: true });
-    await writeFile(absolutePath, file.buffer);
+    const stored = await this.objectStorage.putTenantObject(
+      tenantId,
+      'hr-employees',
+      {
+        buffer: file.buffer,
+        contentType: mimeType,
+        originalName: file.originalname,
+      },
+      {
+        extraSegments: [employeeId, 'media'],
+      },
+    );
 
     return {
       fileName: file.originalname,
-      filePath: relativePath,
+      filePath: stored.filePath,
       mimeType,
       fileSize: file.size,
     };
@@ -76,36 +77,48 @@ export class MediaStorageService {
 
   async saveTenantFile(tenantId: string, file: UploadedMediaFile) {
     const mimeType = this.validateFile(file);
-    const extension =
-      path.extname(file.originalname) ||
-      this.extensionForMime(mimeType) ||
-      '.bin';
-    const storedName = `${randomUUID()}${extension}`;
-    const relativePath = path.join(tenantId, 'files', storedName);
-    const absolutePath = path.join(this.tenantUploadRoot, relativePath);
-
-    await mkdir(path.dirname(absolutePath), { recursive: true });
-    await writeFile(absolutePath, file.buffer);
+    const stored = await this.objectStorage.putTenantObject(tenantId, 'media', {
+      buffer: file.buffer,
+      contentType: mimeType,
+      originalName: file.originalname,
+    });
 
     return {
       fileName: file.originalname,
-      filePath: relativePath,
+      filePath: stored.filePath,
       mimeType,
       fileSize: file.size,
     };
   }
 
-  async removeEmployeeFile(relativePath: string) {
+  async removeTenantFile(relativePath: string) {
+    if (this.objectStorage.isS3FilePath(relativePath)) {
+      await this.objectStorage.deleteObject(relativePath);
+      return;
+    }
+
     try {
-      await unlink(path.join(this.employeeUploadRoot, relativePath));
+      await unlink(path.join(this.tenantUploadRoot, relativePath));
     } catch {
       // ignore missing files
     }
   }
 
-  async removeTenantFile(relativePath: string) {
+  resolvePublicUrl(filePath: string): string {
+    if (this.objectStorage.isS3FilePath(filePath)) {
+      return this.objectStorage.resolvePublicUrl(filePath);
+    }
+    return `/api/v1/uploads/media/${filePath.replace(/\\/g, '/')}`;
+  }
+
+  async removeEmployeeFile(relativePath: string) {
+    if (this.objectStorage.isS3FilePath(relativePath)) {
+      await this.objectStorage.deleteObject(relativePath);
+      return;
+    }
+
     try {
-      await unlink(path.join(this.tenantUploadRoot, relativePath));
+      await unlink(path.join(this.employeeUploadRoot, relativePath));
     } catch {
       // ignore missing files
     }
@@ -123,12 +136,5 @@ export class MediaStorageService {
 
     const extension = path.extname(file.originalname).toLowerCase();
     return MEDIA_MIME_EXTENSION_MAP[extension] ?? file.mimetype;
-  }
-
-  private extensionForMime(mimeType: string) {
-    const entry = Object.entries(MEDIA_MIME_EXTENSION_MAP).find(
-      ([, value]) => value === mimeType,
-    );
-    return entry?.[0] ?? null;
   }
 }

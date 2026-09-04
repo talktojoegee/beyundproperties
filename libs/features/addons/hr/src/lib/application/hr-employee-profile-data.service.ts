@@ -3,15 +3,21 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { API_PREFIX } from '@saas/constants';
-import { PrismaService } from '@saas/database';
+import { ObjectStorageService, PrismaService } from '@saas/database';
+import {
+  calculateLeaveBalance,
+  isLeaveTypeApplicableToEmployee,
+} from '@saas/utils';
 import { listHrEmployeeMediaSchema } from '@saas/validation';
 import { z } from 'zod';
 import { buildPayslipPdf } from './hr-payslip-pdf.builder';
 
 @Injectable()
 export class HrEmployeeProfileDataService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly objectStorage: ObjectStorageService,
+  ) {}
 
   async listMedia(
     tenantId: string,
@@ -178,18 +184,28 @@ export class HrEmployeeProfileDataService {
       canManageHr,
     );
 
-    const [employeeRow, leaveTypes, approvedApplications] = await Promise.all([
+    const [employeeRow, leaveTypes, applications] = await Promise.all([
       this.prisma.hrEmployee.findFirst({
         where: { id: employeeId, tenantId, deletedAt: null },
-        select: { id: true, firstName: true, lastName: true },
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+          gender: true,
+          hireDate: true,
+        },
       }),
       this.prisma.hrLeaveType.findMany({
         where: { tenantId, isActive: true },
         orderBy: { name: 'asc' },
       }),
       this.prisma.hrLeaveApplication.findMany({
-        where: { tenantId, employeeId, status: 'approved' },
-        select: { leaveType: true, days: true },
+        where: {
+          tenantId,
+          employeeId,
+          status: { in: ['pending', 'approved'] },
+        },
+        select: { leaveType: true, days: true, status: true },
       }),
     ]);
 
@@ -197,30 +213,56 @@ export class HrEmployeeProfileDataService {
       throw new NotFoundException('Employee not found');
     }
 
-    const usedDays = new Map<string, number>();
-    for (const application of approvedApplications) {
-      usedDays.set(
-        application.leaveType,
-        (usedDays.get(application.leaveType) ?? 0) + Number(application.days),
-      );
-    }
-
     const employeeName =
       `${employeeRow.firstName} ${employeeRow.lastName}`.trim();
+    const profile = {
+      gender: employeeRow.gender,
+      hireDate: employeeRow.hireDate,
+    };
+    const usage = applications.map((application) => ({
+      leaveType: application.leaveType,
+      days: Number(application.days),
+      status: application.status as 'pending' | 'approved',
+    }));
 
-    return leaveTypes.map((leaveType) => {
-      const allocatedDays = Number(leaveType.defaultDays);
-      const used = usedDays.get(leaveType.name) ?? 0;
+    return leaveTypes
+      .filter((leaveType) =>
+        isLeaveTypeApplicableToEmployee(
+          {
+            genderApplicability: leaveType.genderApplicability,
+          },
+          employeeRow.gender,
+        ),
+      )
+      .map((leaveType) => {
+        const balance = calculateLeaveBalance(
+          {
+            name: leaveType.name,
+            defaultDays: Number(leaveType.defaultDays),
+            isAccruable: leaveType.isAccruable,
+            genderApplicability: leaveType.genderApplicability,
+            accrualFrequency: leaveType.accrualFrequency,
+            accrualDays:
+              leaveType.accrualDays == null
+                ? null
+                : Number(leaveType.accrualDays),
+          },
+          profile,
+          usage,
+        );
 
-      return {
-        employeeId: employeeRow.id,
-        employeeName,
-        leaveType: leaveType.name,
-        allocatedDays,
-        usedDays: used,
-        remainingDays: Math.max(allocatedDays - used, 0),
-      };
-    });
+        return {
+          employeeId: employeeRow.id,
+          employeeName,
+          leaveType: balance.leaveType,
+          allocatedDays: balance.allocatedDays,
+          usedDays: balance.usedDays,
+          pendingDays: balance.pendingDays,
+          remainingDays: balance.remainingDays,
+          isAccruable: balance.isAccruable,
+          genderApplicability: balance.genderApplicability,
+        };
+      });
   }
 
   async listPayslips(
@@ -423,7 +465,7 @@ export class HrEmployeeProfileDataService {
     return documents.map((document) => ({
       id: document.id,
       fileName: document.fileName,
-      url: `/${API_PREFIX}/uploads/hr-employees/${document.filePath.replace(/\\/g, '/')}`,
+      url: this.objectStorage.resolveFileUrl(document.filePath, 'hr-employees'),
       mimeType: document.mimeType,
       fileSize: document.fileSize,
       folderId: null,
@@ -445,7 +487,7 @@ export class HrEmployeeProfileDataService {
     return {
       id: file.id,
       fileName: file.fileName,
-      url: `/${API_PREFIX}/uploads/hr-employees/${file.filePath.replace(/\\/g, '/')}`,
+      url: this.objectStorage.resolveFileUrl(file.filePath, 'hr-employees'),
       mimeType: file.mimeType,
       fileSize: file.fileSize,
       folderId: file.folderId,

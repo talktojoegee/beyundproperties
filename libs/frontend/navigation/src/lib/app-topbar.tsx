@@ -1,7 +1,17 @@
 'use client';
 
 import { useState } from 'react';
-import { CalendarPlus2, ChevronDown, FileText, LogOut, Menu, User } from 'lucide-react';
+import {
+  CalendarPlus2,
+  ChevronDown,
+  FileText,
+  LifeBuoy,
+  LogOut,
+  Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
+  User,
+} from 'lucide-react';
 import Link from 'next/link';
 import {
   useHasHrAddon,
@@ -15,10 +25,14 @@ import { UserAvatar } from './user-avatar';
 
 export function AppTopbar({
   onMenu,
+  sidebarCollapsed = false,
+  menuOpen = false,
   onLogout,
   onRestartTour,
 }: {
   onMenu?: () => void;
+  sidebarCollapsed?: boolean;
+  menuOpen?: boolean;
   onLogout: () => void;
   onRestartTour?: () => void;
 }) {
@@ -32,32 +46,75 @@ export function AppTopbar({
   const close = () => setOpen(false);
   const firstName = user?.firstName ?? '';
   const lastName = user?.lastName ?? '';
-  const profileHref = myProfile ? `/dashboard/hr/employees/${myProfile.id}` : null;
+  const profileHref = myProfile
+    ? `/dashboard/hr/employees/${myProfile.id}`
+    : null;
   const documentsHref = myProfile
     ? `/dashboard/hr/employees/${myProfile.id}?tab=documents`
     : null;
   const canShowProfileActions = Boolean(myProfile && hasHr);
   const canShowDocumentsAction = Boolean(myProfile && hasHr && hasMedia);
   const canShowLeaveAction = Boolean(myProfile && hasLeave);
+  const workspaceName = tenant?.name?.trim() || 'Workspace';
 
   return (
-    <header className="liquid-surface z-10 flex h-16 items-center justify-between border-b border-white/40 px-4 sm:px-6 dark:border-white/5">
+    <header className="liquid-surface relative z-10 flex h-16 items-center justify-between border-b border-white/40 px-4 sm:px-6 dark:border-white/5">
       <button
         type="button"
         onClick={onMenu}
-        className="cursor-pointer rounded-xl p-2 text-slate-500 transition-all duration-300 hover:bg-white/50 dark:text-slate-400 dark:hover:bg-white/10"
-        aria-label="Toggle menu"
+        className="relative z-10 cursor-pointer rounded-xl p-2 text-slate-500 transition-all duration-300 hover:bg-white/50 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-slate-100"
+        aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+        aria-expanded={!sidebarCollapsed || menuOpen}
       >
-        <Menu size={20} />
+        <span className="hidden lg:inline-flex">
+          {sidebarCollapsed ? (
+            <PanelLeftOpen size={20} />
+          ) : (
+            <PanelLeftClose size={20} />
+          )}
+        </span>
+        <span className="inline-flex lg:hidden">
+          <Menu size={20} />
+        </span>
       </button>
 
-      <div className="hidden lg:block">
-        <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
-          {tenant?.name ?? 'Workspace'}
-        </p>
+      <div className="pointer-events-none absolute inset-x-0 top-0 hidden h-16 items-center justify-center lg:flex">
+        <div className="pointer-events-auto group relative max-w-[min(42vw,28rem)]">
+          <div
+            aria-hidden
+            className="absolute -inset-x-3 -inset-y-1 rounded-full bg-gradient-to-r from-brand-500/10 via-amber-400/10 to-sky-400/10 opacity-0 blur-md transition duration-500 group-hover:opacity-100"
+          />
+          <div className="relative flex items-center gap-2.5 rounded-full border border-slate-200/80 bg-white/70 px-4 py-1.5 shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_8px_24px_-12px_rgba(15,23,42,0.25)] backdrop-blur-xl transition duration-300 group-hover:border-brand-300/50 dark:border-white/10 dark:bg-slate-900/55 dark:shadow-[0_1px_0_rgba(255,255,255,0.06)_inset,0_12px_28px_-14px_rgba(0,0,0,0.65)] dark:group-hover:border-brand-400/30">
+            <span className="relative flex h-2 w-2 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-500/40 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-600 shadow-[0_0_0_3px_rgba(220,38,38,0.12)] dark:bg-brand-400" />
+            </span>
+            <div className="min-w-0 text-center">
+              <p className="truncate bg-gradient-to-b from-slate-900 to-slate-600 bg-clip-text text-[13px] font-semibold tracking-[0.04em] text-transparent dark:from-white dark:to-slate-300">
+                {workspaceName}
+              </p>
+            </div>
+            <span
+              aria-hidden
+              className="h-3 w-px shrink-0 bg-gradient-to-b from-transparent via-slate-300 to-transparent dark:via-slate-600"
+            />
+            <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500">
+              Hub
+            </span>
+          </div>
+        </div>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="relative z-10 flex items-center gap-2">
+        <Link
+          href="/dashboard/support"
+          data-tour="nav-support-header"
+          title="Support"
+          aria-label="Support"
+          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-white/50 bg-white/60 text-slate-600 shadow-sm backdrop-blur-sm transition-all duration-300 hover:bg-white/80 hover:text-brand-600 hover:shadow-md dark:border-white/10 dark:bg-slate-800/60 dark:text-slate-200 dark:hover:bg-slate-800/80 dark:hover:text-brand-400"
+        >
+          <LifeBuoy size={18} />
+        </Link>
         <div data-tour="theme-toggle">
           <ThemeToggle />
         </div>
@@ -124,7 +181,9 @@ export function AppTopbar({
                   </button>
                 )}
 
-                {canShowProfileActions || canShowDocumentsAction || canShowLeaveAction ? (
+                {canShowProfileActions ||
+                canShowDocumentsAction ||
+                canShowLeaveAction ? (
                   <>
                     <div className="my-1 border-t border-slate-100 dark:border-slate-700" />
 

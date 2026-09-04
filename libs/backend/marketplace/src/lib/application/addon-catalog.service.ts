@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import {
   AddonEntitlementStatus,
+  ADDON_SLUGS,
   addAddonBillingMonths,
   CORE_ADDON_SLUGS,
   EXPIRED_ADDON_STATUSES,
@@ -123,7 +124,11 @@ export class AddonCatalogService {
 
     return rows
       .filter((row) => {
-        if (CORE_ADDON_SLUGS.includes(row.addon.slug as (typeof CORE_ADDON_SLUGS)[number])) {
+        if (
+          CORE_ADDON_SLUGS.includes(
+            row.addon.slug as (typeof CORE_ADDON_SLUGS)[number],
+          )
+        ) {
           return !EXPIRED_ADDON_STATUSES.has(row.status);
         }
         return isReadableAddonEntitlement(this.toEntitlementDates(row));
@@ -172,7 +177,8 @@ export class AddonCatalogService {
       config: (row.config as Record<string, unknown>) ?? {},
       trialEndsAt: row.trialEndsAt?.toISOString() ?? null,
       graceEndsAt: row.graceEndsAt?.toISOString() ?? null,
-      currentPeriodEnd: row.subscription?.currentPeriodEnd?.toISOString() ?? null,
+      currentPeriodEnd:
+        row.subscription?.currentPeriodEnd?.toISOString() ?? null,
       installedAt: row.installedAt.toISOString(),
       activatedAt: row.activatedAt?.toISOString() ?? null,
     };
@@ -204,14 +210,20 @@ export class AddonCatalogService {
     const expiredIds = rows
       .filter((row) => {
         const slug =
-          'addon' in row && row.addon && typeof row.addon === 'object' && 'slug' in row.addon
+          'addon' in row &&
+          row.addon &&
+          typeof row.addon === 'object' &&
+          'slug' in row.addon
             ? String((row.addon as { slug?: string }).slug ?? '')
             : '';
-        if (CORE_ADDON_SLUGS.includes(slug as (typeof CORE_ADDON_SLUGS)[number])) {
+        if (
+          CORE_ADDON_SLUGS.includes(slug as (typeof CORE_ADDON_SLUGS)[number])
+        ) {
           return false;
         }
         return (
-          resolveEffectiveAddonStatus(this.toEntitlementDates(row)) !== row.status
+          resolveEffectiveAddonStatus(this.toEntitlementDates(row)) !==
+          row.status
         );
       })
       .map((row) => row.id);
@@ -310,6 +322,9 @@ export class AddonCatalogService {
       ...new Set([...dependencySlugs, ...dependentSlugs]),
     ].filter((slug) => slug !== addon.slug);
     const billing = parseAddonBillingConfig(metadata);
+    const payFirst =
+      addon.slug === ADDON_SLUGS.TENANCY ||
+      addon.slug === ADDON_SLUGS.OWNERSHIP;
 
     return {
       id: addon.id,
@@ -325,7 +340,7 @@ export class AddonCatalogService {
       dependencies: dependencySlugs,
       relatedAddons,
       billingInterval: billing.interval,
-      trialDays: billing.trialDays,
+      trialDays: payFirst ? 0 : billing.trialDays,
       annualDiscountType: billing.annualDiscountType,
       annualDiscount: billing.annualDiscount,
     };
@@ -371,8 +386,7 @@ export class AddonCatalogService {
       mix,
       adoptionLeaders: [...items]
         .sort(
-          (a, b) =>
-            b.liveCount - a.liveCount || b.tenantCount - a.tenantCount,
+          (a, b) => b.liveCount - a.liveCount || b.tenantCount - a.tenantCount,
         )
         .slice(0, 8)
         .map((item) => ({
@@ -444,7 +458,9 @@ export class AddonCatalogService {
         tenantCount,
         liveCount,
         statusCounts: mix,
-        estimatedMrr: addon.isCore ? 0 : Math.round(price * mix.active * 100) / 100,
+        estimatedMrr: addon.isCore
+          ? 0
+          : Math.round(price * mix.active * 100) / 100,
         attachRate:
           workspaceCount > 0
             ? Math.round((liveCount / workspaceCount) * 100)
@@ -455,7 +471,9 @@ export class AddonCatalogService {
   }
 
   private matchesAdminCatalogQuery(
-    item: Awaited<ReturnType<AddonCatalogService['loadAdminCatalogItems']>>[number],
+    item: Awaited<
+      ReturnType<AddonCatalogService['loadAdminCatalogItems']>
+    >[number],
     query: ListPlatformAddonCatalogQuery,
   ) {
     const search = query.search?.trim().toLowerCase();

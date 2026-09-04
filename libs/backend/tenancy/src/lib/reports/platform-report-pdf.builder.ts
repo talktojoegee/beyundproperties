@@ -42,7 +42,9 @@ export function buildPlatformReportPdf(doc: ReportDocument): Promise<Buffer> {
     y += 6;
 
     pdf.font('Helvetica').fontSize(9).fillColor(MUTED);
-    pdf.text(doc.platformName.toUpperCase(), left, y, { characterSpacing: 1.2 });
+    pdf.text(doc.platformName.toUpperCase(), left, y, {
+      characterSpacing: 1.2,
+    });
     pdf
       .font('Helvetica')
       .fontSize(9)
@@ -50,16 +52,24 @@ export function buildPlatformReportPdf(doc: ReportDocument): Promise<Buffer> {
       .text('CONTROL CENTRE REPORT', left, y, { width, align: 'right' });
     y += 18;
 
-    pdf.font('Helvetica-Bold').fontSize(20).fillColor(INK).text(doc.title, left, y);
+    pdf
+      .font('Helvetica-Bold')
+      .fontSize(20)
+      .fillColor(INK)
+      .text(doc.title, left, y);
     y = pdf.y + 6;
-    pdf.font('Helvetica').fontSize(10).fillColor(MUTED).text(doc.subtitle, left, y, {
-      width,
-    });
+    pdf
+      .font('Helvetica')
+      .fontSize(10)
+      .fillColor(MUTED)
+      .text(doc.subtitle, left, y, {
+        width,
+      });
     y = pdf.y + 10;
 
     pdf.font('Helvetica').fontSize(8).fillColor(MUTED);
     pdf.text(
-      `Generated ${formatLagosDateTime(doc.generatedAt)} (${doc.timezone})  ·  ${doc.windowLabel}  ·  Prepared by ${doc.generatedBy}`,
+      `Generated ${formatLagosDateTime(doc.generatedAt)} (${doc.timezone})  ·  ${doc.windowLabel}${doc.dateRange ? ` (${doc.dateRange})` : ''}  ·  Prepared by ${doc.generatedBy}`,
       left,
       y,
       { width },
@@ -72,7 +82,11 @@ export function buildPlatformReportPdf(doc: ReportDocument): Promise<Buffer> {
     }
 
     if (doc.notes && doc.notes.length > 0) {
-      pdf.font('Helvetica-Bold').fontSize(9).fillColor(INK).text('Notes', left, y);
+      pdf
+        .font('Helvetica-Bold')
+        .fontSize(9)
+        .fillColor(INK)
+        .text('Notes', left, y);
       y = pdf.y + 4;
       pdf.font('Helvetica').fontSize(8).fillColor(MUTED);
       for (const note of doc.notes) {
@@ -84,7 +98,11 @@ export function buildPlatformReportPdf(doc: ReportDocument): Promise<Buffer> {
 
     for (const table of doc.tables) {
       y = ensureSpace(pdf, y, 72);
-      pdf.font('Helvetica-Bold').fontSize(11).fillColor(INK).text(table.title, left, y);
+      pdf
+        .font('Helvetica-Bold')
+        .fontSize(11)
+        .fillColor(INK)
+        .text(table.title, left, y);
       y = pdf.y + 8;
       y = drawTable(pdf, table, left, y, width);
       y += 16;
@@ -134,7 +152,11 @@ function drawKpis(
       rowY += boxH + gap;
       x = left;
     }
-    pdf.roundedRect(x, rowY, boxW, boxH, 4).lineWidth(0.8).strokeColor(RULE).stroke();
+    pdf
+      .roundedRect(x, rowY, boxW, boxH, 4)
+      .lineWidth(0.8)
+      .strokeColor(RULE)
+      .stroke();
     pdf.rect(x, rowY, 3, boxH).fill(BRAND);
     pdf
       .font('Helvetica')
@@ -189,7 +211,12 @@ function drawTable(
     y += rowH;
   });
 
-  pdf.moveTo(left, y).lineTo(left + width, y).strokeColor(RULE).lineWidth(0.5).stroke();
+  pdf
+    .moveTo(left, y)
+    .lineTo(left + width, y)
+    .strokeColor(RULE)
+    .lineWidth(0.5)
+    .stroke();
   y += 6;
   pdf.font('Helvetica').fontSize(7).fillColor(MUTED);
   if (table.rows.length > PDF_ROW_CAP) {
@@ -209,7 +236,11 @@ function drawTable(
     );
     y = pdf.y + 2;
   } else {
-    pdf.text(`${table.rows.length} row${table.rows.length === 1 ? '' : 's'}`, left, y);
+    pdf.text(
+      `${table.rows.length} row${table.rows.length === 1 ? '' : 's'}`,
+      left,
+      y,
+    );
     y = pdf.y + 2;
   }
   return y;
@@ -240,7 +271,11 @@ function drawHeader(
   return y + 18;
 }
 
-function ensureSpace(pdf: InstanceType<typeof PDFDocument>, y: number, needed: number) {
+function ensureSpace(
+  pdf: InstanceType<typeof PDFDocument>,
+  y: number,
+  needed: number,
+) {
   const bottom = pdf.page.height - pdf.page.margins.bottom - 24;
   if (y + needed <= bottom) {
     return y;

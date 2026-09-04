@@ -70,7 +70,10 @@ export function EmployeeLeaveBalanceCards({
           </p>
           <p className="mt-1 text-xs text-slate-500">days remaining</p>
           <p className="mt-2 text-xs text-slate-500">
-            {balance.usedDays} used · {balance.allocatedDays} allocated
+            {balance.usedDays} used
+            {balance.pendingDays > 0 ? ` · ${balance.pendingDays} pending` : ''}
+            {' · '}
+            {balance.allocatedDays} allocated
           </p>
         </div>
       ))}

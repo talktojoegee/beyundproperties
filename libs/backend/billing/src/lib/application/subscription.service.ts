@@ -8,6 +8,7 @@ import {
   BILLING_CURRENCY,
   BILLING_GRACE_DAYS,
   BillingProvider,
+  ANALYTICS_EVENTS,
   addAddonBillingMonths,
   getAddonCheckoutAmount,
   getAddonPeriodStart,
@@ -15,13 +16,17 @@ import {
   parseAddonBillingTermMonths,
 } from '@saas/constants';
 import { PrismaService } from '@saas/database';
+import { PostHogService } from '@saas/analytics';
 import {
   AddonSubscriptionSummary,
   CheckoutSessionResult,
   ParsedWebhookEvent,
   SubscriptionStatus,
 } from '@saas/domain-billing';
-import { AddonLifecycleService, AddonPeriodHistoryService } from '@saas/marketplace';
+import {
+  AddonLifecycleService,
+  AddonPeriodHistoryService,
+} from '@saas/marketplace';
 import { TransactionalEmailService } from '@saas/notifications';
 import { CheckoutInput } from '@saas/validation';
 import { BillingCustomerService } from './billing-customer.service';
@@ -39,6 +44,7 @@ export class SubscriptionService {
     private readonly addonLifecycle: AddonLifecycleService,
     private readonly periods: AddonPeriodHistoryService,
     private readonly transactionalEmail: TransactionalEmailService,
+    private readonly analytics: PostHogService,
   ) {}
 
   listProviders() {
@@ -167,6 +173,19 @@ export class SubscriptionService {
 
     if (provider === BillingProvider.Paystack) {
       const publicKey = this.configService.get<string>('PAYSTACK_PUBLIC_KEY');
+      this.analytics.capture({
+        distinctId: actorUserId ?? `tenant:${tenantId}`,
+        event: ANALYTICS_EVENTS.CHECKOUT_STARTED,
+        tenantId,
+        properties: {
+          addon_slug: addon.slug,
+          addon_name: addon.name,
+          provider,
+          amount: checkoutAmount,
+          currency,
+          term_months: termMonths,
+        },
+      });
       return {
         ...session,
         publicKey,
@@ -175,6 +194,20 @@ export class SubscriptionService {
         currency,
       };
     }
+
+    this.analytics.capture({
+      distinctId: actorUserId ?? `tenant:${tenantId}`,
+      event: ANALYTICS_EVENTS.CHECKOUT_STARTED,
+      tenantId,
+      properties: {
+        addon_slug: addon.slug,
+        addon_name: addon.name,
+        provider,
+        amount: checkoutAmount,
+        currency,
+        term_months: termMonths,
+      },
+    });
 
     return session;
   }
@@ -199,6 +232,15 @@ export class SubscriptionService {
     ) {
       await this.addonLifecycle.activate(tenantId, addonSlug, {
         skipBillingCheck: true,
+      });
+      this.analytics.capture({
+        distinctId: `tenant:${tenantId}`,
+        event: ANALYTICS_EVENTS.CHECKOUT_COMPLETED,
+        tenantId,
+        properties: {
+          addon_slug: addonSlug,
+          status: subscription.status,
+        },
       });
       return {
         addonSlug,
@@ -274,6 +316,16 @@ export class SubscriptionService {
 
     await this.addonLifecycle.markCancelled(tenantId, addonSlug);
 
+    this.analytics.capture({
+      distinctId: `tenant:${tenantId}`,
+      event: ANALYTICS_EVENTS.SUBSCRIPTION_CANCELLED,
+      tenantId,
+      properties: {
+        addon_slug: addonSlug,
+        provider: subscription.provider,
+      },
+    });
+
     return { message: 'Subscription cancelled' };
   }
 
@@ -318,8 +370,8 @@ export class SubscriptionService {
         subscription.currentPeriodEnd &&
           subscription.currentPeriodEnd.getTime() > Date.now(),
       );
-      const checkoutTrigger = this.transactionalEmail.resolveAddonCheckoutTrigger(
-        {
+      const checkoutTrigger =
+        this.transactionalEmail.resolveAddonCheckoutTrigger({
           tenantAddon: {
             status: tenantAddon.status,
             trialEndsAt: tenantAddon.trialEndsAt,
@@ -328,8 +380,7 @@ export class SubscriptionService {
           },
           subscriptionCurrentPeriodEnd: subscription.currentPeriodEnd,
           hadActivePeriod,
-        },
-      );
+        });
       const actor = await this.resolvePeriodActor(
         subscription.pendingActorUserId,
         subscription.billingCustomer.email,
@@ -360,7 +411,9 @@ export class SubscriptionService {
           startsAt: start,
           endsAt: nextPeriodEnd,
           actor,
-          note: hadActivePeriod ? 'Subscription renewed' : 'Subscription started',
+          note: hadActivePeriod
+            ? 'Subscription renewed'
+            : 'Subscription started',
         });
 
         await this.addonLifecycle.activate(event.tenantId, event.addonSlug, {

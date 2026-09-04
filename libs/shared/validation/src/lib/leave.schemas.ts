@@ -52,14 +52,75 @@ export const listLeavePublicHolidaysSchema = z.object({
   year: z.coerce.number().int().min(2000).max(2100).optional(),
 });
 
-export const createLeaveTypeSchema = z.object({
+export const leaveGenderApplicabilityEnum = z.enum(['both', 'male', 'female']);
+export const leaveAccrualFrequencyEnum = z.enum([
+  'weekly',
+  'monthly',
+  'annual',
+]);
+
+const leaveTypePolicyFields = {
   name: z.string().min(1).max(100),
   defaultDays: z.coerce.number().min(0).max(365),
   isPaid: z.boolean().optional(),
   isActive: z.boolean().optional(),
-});
+  isAccruable: z.boolean().optional(),
+  genderApplicability: leaveGenderApplicabilityEnum.optional(),
+  accrualFrequency: leaveAccrualFrequencyEnum.nullable().optional(),
+  accrualDays: z.coerce.number().min(0.01).max(31).nullable().optional(),
+};
 
-export const updateLeaveTypeSchema = createLeaveTypeSchema.partial();
+function refineLeaveTypePolicy<
+  T extends z.ZodType<{
+    isAccruable?: boolean;
+    accrualFrequency?: string | null;
+    accrualDays?: number | null;
+    defaultDays?: number;
+  }>,
+>(schema: T) {
+  return schema.superRefine((data, ctx) => {
+    const isAccruable = data.isAccruable ?? false;
+
+    if (isAccruable) {
+      if (!data.accrualFrequency) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Accrual frequency is required for accruable leave types',
+          path: ['accrualFrequency'],
+        });
+      }
+      if (data.accrualDays == null) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Accrual days are required for accruable leave types',
+          path: ['accrualDays'],
+        });
+      }
+    } else if (data.accrualFrequency || data.accrualDays != null) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Accrual settings apply only to accruable leave types',
+        path: ['isAccruable'],
+      });
+    }
+
+    if (isAccruable && (data.defaultDays ?? 0) <= 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Accruable leave types need an annual cap (default days)',
+        path: ['defaultDays'],
+      });
+    }
+  });
+}
+
+export const createLeaveTypeSchema = refineLeaveTypePolicy(
+  z.object(leaveTypePolicyFields),
+);
+
+export const updateLeaveTypeSchema = refineLeaveTypePolicy(
+  z.object(leaveTypePolicyFields).partial(),
+);
 
 export type ListLeaveApplicationsInput = z.infer<
   typeof listLeaveApplicationsSchema

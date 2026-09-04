@@ -8,7 +8,12 @@ import {
   forwardRef,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { SESSION_TTL_MS, SYSTEM_ROLES } from '@saas/constants';
+import {
+  SESSION_TTL_MS,
+  SYSTEM_ROLES,
+  ANALYTICS_EVENTS,
+} from '@saas/constants';
+import { PostHogService } from '@saas/analytics';
 import {
   AUTH_REPOSITORY,
   AuthContext,
@@ -64,6 +69,7 @@ export class AuthService {
     private readonly roleService: RoleService,
     @Inject(forwardRef(() => AddonLifecycleService))
     private readonly addonLifecycle: AddonLifecycleService,
+    private readonly analytics: PostHogService,
   ) {}
 
   async register(
@@ -94,6 +100,7 @@ export class AuthService {
           data: {
             slug: tenantSlug,
             name: input.tenantName,
+            industryId: input.industryId,
             status: 'trial',
             trialEndsAt: new Date(Date.now() + 14 * 86_400_000),
           },
@@ -196,10 +203,46 @@ export class AuthService {
 
     await this.addonLifecycle.ensureCoreAddonsForTenant(account.tenant.id);
 
-    await this.emailService.sendVerificationEmail(
-      account.user.email,
-      verificationToken,
-    );
+    const industryName = await this.resolveIndustryName(account.tenant.id);
+
+    await this.emailService.sendVerificationEmail({
+      email: account.user.email,
+      token: verificationToken,
+      firstName: account.user.firstName,
+      lastName: account.user.lastName,
+      tenantName: account.tenant.name,
+      tenantId: account.tenant.id,
+      industryName,
+    });
+
+    await this.emailService.sendWelcomeEmail({
+      email: account.user.email,
+      firstName: account.user.firstName,
+      lastName: account.user.lastName,
+      tenantName: account.tenant.name,
+      tenantId: account.tenant.id,
+      industryName,
+    });
+
+    this.analytics.identify({
+      distinctId: account.user.id,
+      properties: {
+        email: account.user.email,
+        first_name: account.user.firstName,
+        last_name: account.user.lastName,
+      },
+      tenantId: account.tenant.id,
+    });
+    this.analytics.capture({
+      distinctId: account.user.id,
+      event: ANALYTICS_EVENTS.USER_SIGNED_UP,
+      tenantId: account.tenant.id,
+      tenantSlug: account.tenant.slug,
+      tenantName: account.tenant.name,
+      properties: {
+        industry_id: input.industryId ?? null,
+      },
+    });
 
     const accessToken = this.tokenService.createAccessToken({
       sub: account.user.id,
@@ -286,6 +329,26 @@ export class AuthService {
       context,
     });
 
+    this.analytics.identify({
+      distinctId: user.id,
+      properties: {
+        email: user.email,
+        first_name: user.firstName,
+        last_name: user.lastName,
+      },
+      tenantId: membership.tenant.id,
+    });
+    this.analytics.capture({
+      distinctId: user.id,
+      event: ANALYTICS_EVENTS.USER_LOGGED_IN,
+      tenantId: membership.tenant.id,
+      tenantSlug: membership.tenant.slug,
+      tenantName: membership.tenant.name,
+      properties: {
+        remember_me: Boolean(input.rememberMe),
+      },
+    });
+
     return this.issueTokens(
       {
         id: user.id,
@@ -330,7 +393,9 @@ export class AuthService {
     });
 
     if (session) {
-      await this.prisma.userSession.delete({ where: { id: session.id } });
+      // deleteMany avoids a hard failure when the session was already revoked
+      // by a concurrent refresh/logout.
+      await this.prisma.userSession.deleteMany({ where: { id: session.id } });
     }
 
     const membership = tenant
@@ -447,7 +512,9 @@ export class AuthService {
     email: string;
   }) {
     const email = employee.email.trim().toLowerCase();
-    const placeholderHash = await this.passwordService.hash(generateSecureToken());
+    const placeholderHash = await this.passwordService.hash(
+      generateSecureToken(),
+    );
 
     type ProvisionedLogin = { userId: string; membershipId: string };
 
@@ -606,6 +673,45 @@ export class AuthService {
 
   async listSessions(userId: string, currentSessionId: string) {
     return this.tokenRepository.listSessions(userId, currentSessionId);
+  }
+
+  async issueOAuthSession(
+    userId: string,
+    context: AuthContext,
+  ): Promise<AuthResult> {
+    const user = await this.authRepository.findUserById(userId);
+    if (!user) {
+      throw new UnauthorizedException('Account is not available.');
+    }
+
+    const membership = await this.authRepository.resolveMembership(userId);
+    if (!membership) {
+      throw new UnauthorizedException('No active tenant membership found.');
+    }
+
+    await this.roleService.syncMembershipAccess(
+      membership.membershipId,
+      membership.tenant.id,
+    );
+
+    await this.authRepository.updateLastLogin(userId);
+
+    this.recordAuthAttempt({
+      email: user.email,
+      success: true,
+      reason: 'oauth_login',
+      userId: user.id,
+      tenantId: membership.tenant.id,
+      context,
+    });
+
+    return this.issueTokens(
+      user,
+      membership.tenant,
+      true,
+      context,
+      membership.membershipId,
+    );
   }
 
   private async issueTokens(
@@ -790,7 +896,41 @@ export class AuthService {
       tokenHash: hashToken(token),
       expiresAt: addDuration(new Date(), '24h'),
     });
-    await this.emailService.sendVerificationEmail(email, token);
+
+    const membership = await this.prisma.tenantMembership.findFirst({
+      where: { userId, deletedAt: null, status: 'active' },
+      include: {
+        tenant: {
+          select: {
+            id: true,
+            name: true,
+            industry: { select: { name: true } },
+          },
+        },
+        user: { select: { firstName: true, lastName: true } },
+      },
+      orderBy: { createdAt: 'asc' },
+    });
+
+    await this.emailService.sendVerificationEmail({
+      email,
+      token,
+      firstName: membership?.user.firstName,
+      lastName: membership?.user.lastName,
+      tenantName: membership?.tenant.name ?? 'your workspace',
+      tenantId: membership?.tenant.id,
+      industryName: membership?.tenant.industry?.name ?? null,
+    });
+  }
+
+  private async resolveIndustryName(tenantId: string): Promise<string | null> {
+    const tenant = await this.prisma.tenant.findUnique({
+      where: { id: tenantId },
+      select: {
+        industry: { select: { name: true } },
+      },
+    });
+    return tenant?.industry?.name ?? null;
   }
 
   private recordAuthAttempt(input: {

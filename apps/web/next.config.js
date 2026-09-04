@@ -1,5 +1,6 @@
 //@ts-check
 
+const { withSentryConfig } = require('@sentry/nextjs/config');
 const path = require('path');
 
 const workspaceRoot = path.join(__dirname, '../..');
@@ -27,7 +28,11 @@ function buildImageRemotePatterns() {
       seen.add(key);
       /** @type {'http' | 'https' | undefined} */
       const protocol =
-        url.protocol === 'http:' ? 'http' : url.protocol === 'https:' ? 'https' : undefined;
+        url.protocol === 'http:'
+          ? 'http'
+          : url.protocol === 'https:'
+            ? 'https'
+            : undefined;
       patterns.push({
         protocol,
         hostname: url.hostname,
@@ -63,4 +68,18 @@ const nextConfig = {
   },
 };
 
-module.exports = nextConfig;
+module.exports = withSentryConfig(nextConfig, {
+  org: process.env.SENTRY_ORG,
+  project: process.env.SENTRY_PROJECT,
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  silent: !process.env.CI,
+  widenClientFileUpload: true,
+  sourcemaps: {
+    disable: !process.env.SENTRY_AUTH_TOKEN,
+  },
+  webpack: {
+    treeshake: {
+      removeDebugLogging: true,
+    },
+  },
+});

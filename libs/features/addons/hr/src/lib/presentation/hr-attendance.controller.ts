@@ -7,7 +7,11 @@ import { RequireAddon } from '@saas/marketplace';
 import { RequirePermissions } from '@saas/permissions';
 import { CurrentTenant, RequireTenant } from '@saas/tenancy';
 import { TenantContextData } from '@saas/utils';
-import { updateHrAttendanceSettingsSchema, listHrAttendanceEntriesSchema } from '@saas/validation';
+import {
+  updateHrAttendanceSettingsSchema,
+  listHrAttendanceEntriesSchema,
+  exportHrAttendanceSchema,
+} from '@saas/validation';
 import { Request } from 'express';
 import { HR_PERMISSIONS } from '../hr.addon';
 import { HrAttendanceSettingsService } from '../application/hr-attendance-settings.service';
@@ -37,6 +41,16 @@ export class HrAttendanceController {
   ) {
     const parsed = listHrAttendanceEntriesSchema.parse(query);
     return this.attendance.listEntries(tenant.tenantId!, parsed);
+  }
+
+  @Get('export')
+  @RequirePermissions(HR_PERMISSIONS.READ)
+  exportEntries(
+    @CurrentTenant() tenant: TenantContextData,
+    @Query() query: Record<string, string>,
+  ) {
+    const parsed = exportHrAttendanceSchema.parse(query);
+    return this.attendance.exportEntries(tenant.tenantId!, parsed);
   }
 
   @Get('settings')

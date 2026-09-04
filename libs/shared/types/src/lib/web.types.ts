@@ -140,6 +140,185 @@ export interface PropertyDetailDto
   }>;
 }
 
+export type LeaseStatusDto =
+  | 'draft'
+  | 'active'
+  | 'expired'
+  | 'terminated'
+  | 'cancelled';
+
+export type LeasePaymentTypeDto = 'rent' | 'deposit' | 'balance' | 'fee';
+export type LeasePaymentMethodDto =
+  | 'cash'
+  | 'bank_transfer'
+  | 'card'
+  | 'cheque'
+  | 'other';
+
+export type UnitStatusDto = 'vacant' | 'occupied' | 'maintenance';
+
+export interface UnitSummaryDto {
+  id: string;
+  buildingId: string;
+  unitNumber: string;
+  floor: number | null;
+  bedrooms: number | null;
+  bathrooms: string | null;
+  sqft: number | null;
+  rentAmount: string | null;
+  status: UnitStatusDto;
+}
+
+export interface GeoStateDto {
+  id: string;
+  name: string;
+}
+
+export interface GeoLgaDto {
+  id: string;
+  stateId: string;
+  name: string;
+}
+
+export interface ResidentDto {
+  id: string;
+  firstName: string;
+  middleName: string | null;
+  lastName: string;
+  email: string | null;
+  phone: string | null;
+  alternatePhone: string | null;
+  profile: ResidentProfileDto;
+  activeLeases: number;
+}
+
+export interface ResidentContactPersonDto {
+  fullName: string;
+  relationship?: string | null;
+  phone: string;
+  address?: string | null;
+}
+
+export interface ResidentProfileDto {
+  title?: string | null;
+  dateOfBirth?: string | null;
+  gender?: 'male' | 'female' | 'other' | null;
+  maritalStatus?:
+    | 'single'
+    | 'married'
+    | 'divorced'
+    | 'widowed'
+    | 'other'
+    | null;
+  nationality?: string | null;
+  stateOfOriginId?: string | null;
+  lgaId?: string | null;
+  stateOfOrigin?: string | null;
+  lga?: string | null;
+  currentAddress?: string | null;
+  currentCity?: string | null;
+  currentStateId?: string | null;
+  currentState?: string | null;
+  idType?:
+    | 'nin'
+    | 'passport'
+    | 'drivers_license'
+    | 'voters_card'
+    | 'other'
+    | null;
+  idNumber?: string | null;
+  occupation?: string | null;
+  employerName?: string | null;
+  employerAddress?: string | null;
+  monthlyIncome?: number | null;
+  numberOfOccupants?: number | null;
+  nextOfKin?: ResidentContactPersonDto | null;
+  emergencyContact?: ResidentContactPersonDto | null;
+  previousLandlord?: {
+    fullName?: string | null;
+    phone?: string | null;
+    address?: string | null;
+  } | null;
+  guarantor?: {
+    fullName: string;
+    phone: string;
+    address?: string | null;
+    occupation?: string | null;
+  } | null;
+}
+
+export interface LeaseFeeLineItemDto {
+  id: string;
+  feeTypeOptionId: string | null;
+  feeTypeSlug: string;
+  label: string;
+  amount: string;
+  sortOrder: number;
+}
+
+export interface LeaseDto {
+  id: string;
+  unitId: string;
+  residentId: string;
+  unitNumber: string;
+  residentName: string;
+  startDate: string;
+  endDate: string | null;
+  rentAmount: string;
+  depositAmount: string | null;
+  amountPaidNow: string | null;
+  amountPaid: string;
+  depositPaid: string;
+  rentPaid: string;
+  feesDue: string;
+  feesPaid: string;
+  balanceDue: string;
+  feeLineItems: LeaseFeeLineItemDto[];
+  status: LeaseStatusDto;
+  signedAt: string | null;
+}
+
+export interface TenancyFeeTypeOptionDto {
+  id: string;
+  slug: string;
+  label: string;
+  description: string | null;
+  sortOrder: number;
+  isSystem: boolean;
+  isActive: boolean;
+  isRefundable: boolean;
+}
+
+export interface LeasePaymentDto {
+  id: string;
+  leaseId: string;
+  type: LeasePaymentTypeDto;
+  amount: string;
+  method: LeasePaymentMethodDto;
+  reference: string | null;
+  notes: string | null;
+  paidAt: string;
+  postedToGl: boolean;
+}
+
+export interface TenancySettingsDto {
+  id: string;
+  renewalReminderDays: number;
+  rentDueReminderDays: number;
+  noticePeriodDays: number;
+  defaultLeaseTermMonths: number;
+  postPaymentsToLedger: boolean;
+  emailRenewalSubject: string | null;
+  emailRenewalBody: string | null;
+  emailRentDueSubject: string | null;
+  emailRentDueBody: string | null;
+  emailWelcomeSubject: string | null;
+  emailWelcomeBody: string | null;
+  smsRenewalTemplate: string | null;
+  smsRentDueTemplate: string | null;
+  smsWelcomeTemplate: string | null;
+}
+
 export type PropertyListingStatus =
   | 'draft'
   | 'published'
@@ -387,6 +566,19 @@ export interface PropertyOwnershipAuditLogDto {
   summary: string;
   metadata: Record<string, unknown>;
   actor: { id: string; name: string; email: string } | null;
+  createdAt: string;
+}
+
+export interface TenantAuditTrailEntryDto {
+  id: string;
+  source: string;
+  addonSlug: string;
+  module: string;
+  action: string;
+  summary: string;
+  actorName: string | null;
+  actorEmail: string | null;
+  entityLabel: string | null;
   createdAt: string;
 }
 
@@ -1062,7 +1254,8 @@ export interface AccountingPendingPostingDto {
     | 'crm_payment'
     | 'project_expense'
     | 'project_income'
-    | 'payroll_run';
+    | 'payroll_run'
+    | 'lease_payment';
   reference: string;
   description: string;
   customerName: string | null;
@@ -1082,6 +1275,7 @@ export interface AccountingPendingPostingsSummaryDto {
   projectExpenseCount: number;
   projectIncomeCount: number;
   payrollRunCount: number;
+  leasePaymentCount: number;
   totalCount: number;
 }
 
@@ -1525,6 +1719,10 @@ export interface HrLeaveTypeDto {
   defaultDays: number;
   isPaid: boolean;
   isActive: boolean;
+  isAccruable: boolean;
+  genderApplicability: 'both' | 'male' | 'female';
+  accrualFrequency: 'weekly' | 'monthly' | 'annual' | null;
+  accrualDays: number | null;
 }
 
 export interface LeaveBalanceDto {
@@ -1533,7 +1731,10 @@ export interface LeaveBalanceDto {
   leaveType: string;
   allocatedDays: number;
   usedDays: number;
+  pendingDays: number;
   remainingDays: number;
+  isAccruable: boolean;
+  genderApplicability: 'both' | 'male' | 'female';
 }
 
 export interface LeaveCalendarItemDto {
@@ -2110,6 +2311,483 @@ export interface CalendarEntryDto {
   updatedAt: string;
 }
 
+export interface LogisticsPartyDto {
+  name: string;
+  phone: string;
+  email: string | null;
+  addressLine1: string;
+  addressLine2: string | null;
+  landmark: string | null;
+  city: string | null;
+  state: string | null;
+  lga: string | null;
+  country: string;
+  lat: number | null;
+  lng: number | null;
+}
+
+export interface LogisticsShipmentItemDto {
+  id: string;
+  description: string;
+  quantity: number;
+  weightKg: number | null;
+  declaredValue: number | null;
+}
+
+export interface LogisticsTrackingEventDto {
+  id: string;
+  previousStatus: string | null;
+  newStatus: string;
+  location: string | null;
+  reason: string | null;
+  notes: string | null;
+  actorLabel: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  createdAt: string;
+}
+
+export interface LogisticsShipmentDto {
+  id: string;
+  trackingNumber: string;
+  shipmentReference: string | null;
+  orderReference: string | null;
+  status: string;
+  priority: string;
+  packageType: string;
+  packageDescription: string | null;
+  quantity: number;
+  weightKg: number | null;
+  lengthCm: number | null;
+  widthCm: number | null;
+  heightCm: number | null;
+  declaredValue: number | null;
+  deliveryFee: number;
+  insuranceFee: number;
+  codAmount: number;
+  paymentStatus: string;
+  codStatus: string;
+  codCollectedAmount: number;
+  codCollectedAt: string | null;
+  codCollectedByRiderId: string | null;
+  codPaymentMethod: string | null;
+  codSettledAt: string | null;
+  currencyCode: string;
+  currentLocation: string | null;
+  assignedRiderId: string | null;
+  assignedRider: LogisticsRiderSummaryDto | null;
+  currentHubId: string | null;
+  currentHub: LogisticsHubSummaryDto | null;
+  destinationZoneId: string | null;
+  destinationZone: LogisticsZoneSummaryDto | null;
+  deliveryAttemptCount: number;
+  sender: LogisticsPartyDto;
+  recipient: LogisticsPartyDto;
+  pickupAt: string | null;
+  expectedDeliveryAt: string | null;
+  actualDeliveryAt: string | null;
+  notes: string | null;
+  specialInstructions: string | null;
+  failureReason: string | null;
+  items: LogisticsShipmentItemDto[];
+  events?: LogisticsTrackingEventDto[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface LogisticsRiderSummaryDto {
+  id: string;
+  firstName: string;
+  lastName: string;
+  fullName: string;
+  phone: string;
+  status: string;
+  vehicleType: string;
+}
+
+export interface LogisticsRiderDto extends LogisticsRiderSummaryDto {
+  riderCode: string | null;
+  email: string | null;
+  address: string | null;
+  hubId: string | null;
+  vehicleRegistration: string | null;
+  vehicleModel: string | null;
+  licenseNumber: string | null;
+  licenseExpiry: string | null;
+  idType: string | null;
+  idNumber: string | null;
+  emergencyContactName: string | null;
+  emergencyContactPhone: string | null;
+  bankName: string | null;
+  bankAccountName: string | null;
+  bankAccountNumber: string | null;
+  notes: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface LogisticsHubSummaryDto {
+  id: string;
+  name: string;
+  code: string;
+  status: string;
+  city: string | null;
+  state: string | null;
+}
+
+export interface LogisticsHubDto extends LogisticsHubSummaryDto {
+  phone: string | null;
+  email: string | null;
+  addressLine1: string;
+  addressLine2: string | null;
+  landmark: string | null;
+  lga: string | null;
+  country: string;
+  managerName: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface LogisticsZoneSummaryDto {
+  id: string;
+  name: string;
+  code: string;
+  isActive: boolean;
+  baseDeliveryFee: number;
+}
+
+export interface LogisticsZoneDto extends LogisticsZoneSummaryDto {
+  state: string | null;
+  lga: string | null;
+  coverageDescription: string | null;
+  additionalFee: number;
+  estimatedHours: number | null;
+  hubId: string | null;
+  hub: LogisticsHubSummaryDto | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface LogisticsDeliveryRunDto {
+  id: string;
+  runNumber: string;
+  status: string;
+  riderId: string | null;
+  rider: LogisticsRiderSummaryDto | null;
+  hubId: string | null;
+  hub: LogisticsHubSummaryDto | null;
+  vehicleLabel: string | null;
+  notes: string | null;
+  startedAt: string | null;
+  completedAt: string | null;
+  distanceKm: number | null;
+  successfulCount: number;
+  failedCount: number;
+  codCollectedAmount: number;
+  shipmentCount: number;
+  shipments: Array<{
+    id: string;
+    trackingNumber: string;
+    status: string;
+    recipientName: string;
+    sortOrder: number;
+  }>;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface LogisticsDispatchBoardDto {
+  pendingPickup: number;
+  readyForDispatch: number;
+  outForDelivery: number;
+  unassigned: number;
+  availableRiders: number;
+  activeRuns: number;
+}
+
+export interface LogisticsSettingsDto {
+  trackingPrefix: string;
+  currencyCode: string;
+  defaultCountry: string;
+  allowCod: boolean;
+  requireWeight: boolean;
+  requireDimensions: boolean;
+  allowInsurance: boolean;
+  maxDeliveryAttempts: number;
+  requirePodSignature: boolean;
+  requirePodPhoto: boolean;
+  requirePodOtp: boolean;
+  defaultBaseFee: number;
+  pricePerKg: number;
+  pricePerKm: number;
+  expressSurcharge: number;
+  sameDaySurcharge: number;
+  insuranceRatePercent: number;
+  defaultCommissionType: string;
+  defaultCommissionValue: number;
+  mapProvider: string;
+  enableLiveRiderTracking: boolean;
+  defaultMapLat: number;
+  defaultMapLng: number;
+  defaultMapZoom: number;
+}
+
+export interface LogisticsPricingRuleDto {
+  id: string;
+  name: string;
+  originZoneId: string | null;
+  destinationZoneId: string | null;
+  originZone: LogisticsZoneSummaryDto | null;
+  destinationZone: LogisticsZoneSummaryDto | null;
+  packageType: string | null;
+  priority: string | null;
+  minWeightKg: number | null;
+  maxWeightKg: number | null;
+  basePrice: number;
+  pricePerKg: number;
+  pricePerKm: number;
+  expressSurcharge: number;
+  sameDaySurcharge: number;
+  sortOrder: number;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface LogisticsPricingQuoteDto {
+  currencyCode: string;
+  deliveryFee: number;
+  insuranceFee: number;
+  totalFee: number;
+  breakdown: {
+    base: number;
+    weight: number;
+    distance: number;
+    prioritySurcharge: number;
+    zoneAdditional: number;
+    insurance: number;
+  };
+  matchedRuleId: string | null;
+  matchedRuleName: string | null;
+}
+
+export interface LogisticsCodOverviewDto {
+  pendingAmount: number;
+  collectedAmount: number;
+  settledAmount: number;
+  outstandingHeld: number;
+  pendingCount: number;
+  collectedCount: number;
+  settledCount: number;
+}
+
+export interface LogisticsCodShipmentDto {
+  id: string;
+  trackingNumber: string;
+  status: string;
+  recipientName: string;
+  codAmount: number;
+  codCollectedAmount: number;
+  codStatus: string;
+  codPaymentMethod: string | null;
+  assignedRider: LogisticsRiderSummaryDto | null;
+  codCollectedAt: string | null;
+  codSettledAt: string | null;
+}
+
+export interface LogisticsCodTransactionDto {
+  id: string;
+  shipmentId: string;
+  trackingNumber: string;
+  riderId: string | null;
+  type: string;
+  status: string;
+  amount: number;
+  paymentMethod: string | null;
+  notes: string | null;
+  createdAt: string;
+}
+
+export interface LogisticsRiderCommissionDto {
+  id: string;
+  riderId: string;
+  rider: LogisticsRiderSummaryDto | null;
+  shipmentId: string;
+  trackingNumber: string;
+  amount: number;
+  commissionType: string;
+  rateOrValue: number;
+  status: string;
+  notes: string | null;
+  earnedAt: string;
+  paidAt: string | null;
+}
+
+export interface LogisticsOverviewDto {
+  totalShipments: number;
+  byStatus: Record<string, number>;
+  pendingPickup: number;
+  inTransit: number;
+  outForDelivery: number;
+  delivered: number;
+  failed: number;
+  returned: number;
+  cancelled: number;
+  /** Shipment counts */
+  codPending: number;
+  codCollected: number;
+  /** Fee revenue (delivery + insurance), excluding cancelled */
+  revenue: number;
+  deliveryFeeRevenue: number;
+  insuranceFeeRevenue: number;
+  /** COD money movement */
+  codPendingAmount: number;
+  codCollectedAmount: number;
+  codSettledAmount: number;
+  codOutstandingHeld: number;
+  /** Rider commission ledger */
+  commissionPendingAmount: number;
+  commissionApprovedAmount: number;
+  commissionPaidAmount: number;
+  activeRiders: number;
+  activeHubs: number;
+  activeZones: number;
+}
+
+export interface LogisticsContactDto {
+  id: string;
+  role: string;
+  name: string;
+  phone: string;
+  email: string | null;
+  addressLine1: string;
+  addressLine2: string | null;
+  landmark: string | null;
+  city: string | null;
+  state: string | null;
+  lga: string | null;
+  country: string;
+  lat: number | null;
+  lng: number | null;
+  notes: string | null;
+  lastUsedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface LogisticsContactShipmentActivityDto {
+  id: string;
+  trackingNumber: string;
+  status: string;
+  partyRole: 'sender' | 'recipient' | 'both';
+  counterpartName: string;
+  counterpartPhone: string;
+  origin: string;
+  destination: string;
+  deliveryFee: number;
+  insuranceFee: number;
+  codAmount: number;
+  declaredValue: number | null;
+  assignedRider: { id: string; fullName: string } | null;
+  createdAt: string;
+  actualDeliveryAt: string | null;
+}
+
+export interface LogisticsContactProfileDto {
+  contact: LogisticsContactDto;
+  summary: {
+    totalShipments: number;
+    asSender: number;
+    asRecipient: number;
+    delivered: number;
+    inTransit: number;
+    failedOrReturned: number;
+    totalDeliveryFees: number;
+    totalInsuranceFees: number;
+    totalCodAmount: number;
+    totalDeclaredValue: number;
+    firstShipmentAt: string | null;
+    lastShipmentAt: string | null;
+  };
+  shipments: {
+    data: LogisticsContactShipmentActivityDto[];
+    meta: {
+      total: number;
+      page: number;
+      limit: number;
+      totalPages: number;
+    };
+  };
+}
+
+export interface LogisticsPublicTrackingDto {
+  trackingNumber: string;
+  status: string;
+  statusLabel: string;
+  currentLocation: string | null;
+  origin: string | null;
+  destination: string | null;
+  originCoords: { lat: number; lng: number } | null;
+  destinationCoords: { lat: number; lng: number } | null;
+  expectedDeliveryAt: string | null;
+  pickupAt: string | null;
+  actualDeliveryAt: string | null;
+  packageDescription: string | null;
+  events: Array<{
+    status: string;
+    statusLabel: string;
+    location: string | null;
+    notes: string | null;
+    createdAt: string;
+  }>;
+  branding: {
+    tenantName: string;
+    logoUrl: string | null;
+    primaryColor: string | null;
+    contactPhone: string | null;
+    contactEmail: string | null;
+  };
+}
+
+export interface LogisticsMapMarkerDto {
+  id: string;
+  kind: string;
+  label: string;
+  lat: number;
+  lng: number;
+  meta?: Record<string, string | number | null>;
+}
+
+export interface LogisticsMapViewDto {
+  center: { lat: number; lng: number };
+  zoom: number;
+  markers: LogisticsMapMarkerDto[];
+  distanceKm: number | null;
+}
+
+export interface LogisticsMapConfigDto {
+  mapProvider: string;
+  enableLiveRiderTracking: boolean;
+  defaultCenter: { lat: number; lng: number };
+  defaultZoom: number;
+  providers: {
+    map: { id: string; label: string };
+    geocoding: { id: string };
+    routing: { id: string };
+  };
+}
+
+export interface LogisticsGeocodeResultDto {
+  lat: number;
+  lng: number;
+  displayName: string;
+  city?: string | null;
+  state?: string | null;
+  country?: string | null;
+}
+
 export interface PropertyAgentDto {
   id: string;
   agentCode: string | null;
@@ -2475,6 +3153,10 @@ export interface AiChatResponseDto {
     promptTokens: number;
     completionTokens: number;
     totalTokens: number;
+  };
+  credits?: {
+    used: string;
+    balance: string;
   };
 }
 

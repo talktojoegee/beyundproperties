@@ -13,20 +13,31 @@ import { AddonProjectsModule } from '@saas/addon-projects';
 import { AddonPropertiesModule } from '@saas/addon-properties';
 import { AddonCalendarModule } from '@saas/addon-calendar';
 import { AddonAgentsModule } from '@saas/addon-agents';
+import { AddonBulkSmsModule } from '@saas/addon-bulk-sms';
+import { AddonLogisticsModule } from '@saas/addon-logistics';
 import { AddonWorkflowModule } from '@saas/addon-workflow';
 import { AddonAiAssistantModule } from '@saas/addon-ai-assistant';
+import { AddonContentCreatorModule } from '@saas/addon-content-creator';
 import { AuthModule, JwtAuthGuard } from '@saas/auth';
+import { AnalyticsModule } from '@saas/analytics';
 import { BillingModule } from '@saas/billing';
+import { AuditModule } from '@saas/audit';
 import { DatabaseModule } from '@saas/database';
 import { FeatureLeasesModule } from '@saas/feature-leases';
 import { AddonEntitlementGuard, MarketplaceModule } from '@saas/marketplace';
 import { NotificationsModule } from '@saas/notifications';
 import { PermissionGuard, PermissionsModule } from '@saas/permissions';
 import { AdminPermissionGuard } from '@saas/permissions';
-import { TenantGuard, TenancyModule, RequestMetricsInterceptor } from '@saas/tenancy';
+import {
+  TenantGuard,
+  TenancyModule,
+  RequestMetricsInterceptor,
+} from '@saas/tenancy';
 import { validateEnv } from '@saas/config';
+import { ScheduleModule } from '@nestjs/schedule';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { SentryContextInterceptor } from './sentry-context.interceptor';
 
 function resolveEnvPath(relativeFromApiDist: string): string {
   if (require.main?.filename) {
@@ -52,6 +63,8 @@ function resolveEnvPath(relativeFromApiDist: string): string {
       },
     ]),
     DatabaseModule,
+    ScheduleModule.forRoot(),
+    AnalyticsModule,
     AuthModule,
     TenancyModule,
     PermissionsModule,
@@ -67,17 +80,22 @@ function resolveEnvPath(relativeFromApiDist: string): string {
         AddonPropertiesModule,
         AddonCalendarModule,
         AddonAgentsModule,
+        AddonBulkSmsModule,
+        AddonLogisticsModule,
         AddonWorkflowModule,
         AddonAiAssistantModule,
+        AddonContentCreatorModule,
       ],
     }),
     BillingModule,
+    AuditModule,
     NotificationsModule,
     FeatureLeasesModule,
   ],
   controllers: [AppController],
   providers: [
     AppService,
+    { provide: APP_INTERCEPTOR, useClass: SentryContextInterceptor },
     { provide: APP_INTERCEPTOR, useClass: RequestMetricsInterceptor },
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     { provide: APP_GUARD, useClass: TenantGuard },
@@ -88,5 +106,3 @@ function resolveEnvPath(relativeFromApiDist: string): string {
   ],
 })
 export class AppModule {}
-
-

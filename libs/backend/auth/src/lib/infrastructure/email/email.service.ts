@@ -1,6 +1,7 @@
 import { BadGatewayException, Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { request as httpsRequest } from 'node:https';
+import { PrismaService } from '@saas/database';
 import {
   buildInvoiceEmailHtml,
   buildInvoiceEmailText,
@@ -22,11 +23,46 @@ export interface EmailMessage {
   text?: string;
 }
 
+export interface AuthLifecycleEmailContext {
+  email: string;
+  firstName?: string | null;
+  lastName?: string | null;
+  tenantName: string;
+  tenantId?: string;
+  industryName?: string | null;
+  token?: string;
+}
+
+const MERGE_TAG_PATTERN = /\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g;
+
+function renderMergeTags(
+  subject: string,
+  htmlBody: string,
+  textBody: string | null | undefined,
+  variables: Record<string, string>,
+) {
+  const replaceTags = (input: string) =>
+    input.replace(MERGE_TAG_PATTERN, (_, key: string) => variables[key] ?? '');
+  const html = replaceTags(htmlBody);
+  const text = replaceTags(
+    textBody?.trim() ||
+      html
+        .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim(),
+  );
+  return { subject: replaceTags(subject), html, text };
+}
+
 @Injectable()
 export class EmailService {
   private readonly logger = new Logger(EmailService.name);
 
-  constructor(private readonly configService: ConfigService) {}
+  constructor(
+    private readonly configService: ConfigService,
+    private readonly prisma: PrismaService,
+  ) {}
 
   hasDeliveryConfigured(): boolean {
     return Boolean(this.configService.get<string>('MAILTRAP_API_TOKEN'));
@@ -270,19 +306,128 @@ export class EmailService {
     });
   }
 
-  async sendVerificationEmail(email: string, token: string): Promise<void> {
+  async sendVerificationEmail(
+    context: AuthLifecycleEmailContext & { token: string },
+  ): Promise<void> {
     const appUrl = this.configService.get<string>(
       'APP_URL',
       'http://localhost:4300',
     );
-    const link = `${appUrl}/verify-email?token=${token}`;
+    const verifyUrl = `${appUrl}/verify-email?token=${encodeURIComponent(context.token)}`;
+    const variables = this.buildAuthVariables(context, { verifyUrl });
 
+    const rendered = await this.renderAuthTemplate(
+      'auth_verify_email',
+      variables,
+    );
+
+    if (rendered) {
+      await this.send({
+        to: context.email,
+        subject: rendered.subject,
+        html: rendered.html,
+        text: rendered.text,
+      });
+      return;
+    }
+
+    // Fallback if templates are not seeded yet
     await this.send({
-      to: email,
-      subject: 'Verify your email',
-      html: `<p>Click <a href="${link}">here</a> to verify your email.</p>`,
-      text: `Verify your email: ${link}`,
+      to: context.email,
+      subject: `Verify your email for ${context.tenantName}`,
+      html: `<p>Hi ${variables.firstName},</p><p>Click <a href="${verifyUrl}">here</a> to verify your email for <strong>${context.tenantName}</strong>.</p>`,
+      text: `Verify your email: ${verifyUrl}`,
     });
+  }
+
+  async sendWelcomeEmail(context: AuthLifecycleEmailContext): Promise<void> {
+    const variables = this.buildAuthVariables(context);
+    const rendered = await this.renderAuthTemplate('auth_welcome', variables);
+
+    if (rendered) {
+      await this.send({
+        to: context.email,
+        subject: rendered.subject,
+        html: rendered.html,
+        text: rendered.text,
+      });
+      return;
+    }
+
+    const dashboardUrl = variables.dashboardUrl;
+    await this.send({
+      to: context.email,
+      subject: `Welcome to ${context.tenantName}`,
+      html: `<p>Hi ${variables.firstName},</p><p>Your workspace <strong>${context.tenantName}</strong> is ready. <a href="${dashboardUrl}">Open dashboard</a></p>`,
+      text: `Welcome to ${context.tenantName}. Open dashboard: ${dashboardUrl}`,
+    });
+  }
+
+  private buildAuthVariables(
+    context: AuthLifecycleEmailContext,
+    extra: Record<string, string> = {},
+  ): Record<string, string> {
+    const appUrl = this.configService.get<string>(
+      'APP_URL',
+      'http://localhost:4300',
+    );
+    const appName = this.configService.get<string>(
+      'MAILTRAP_FROM_NAME',
+      'SaaS Properties',
+    );
+    const supportEmail = this.configService.get<string>(
+      'MAILTRAP_FROM_EMAIL',
+      'support@example.com',
+    );
+    const firstName = context.firstName?.trim() || 'there';
+    const lastName = context.lastName?.trim() || '';
+    const customerName =
+      [firstName, lastName].filter(Boolean).join(' ') || context.email;
+
+    return {
+      firstName,
+      lastName,
+      customerName,
+      customerEmail: context.email,
+      tenantName: context.tenantName,
+      industryName: context.industryName?.trim() || 'Your industry',
+      verifyUrl: extra.verifyUrl ?? '',
+      loginUrl: `${appUrl}/login`,
+      dashboardUrl: `${appUrl}/dashboard`,
+      trialDays: '14',
+      appName,
+      supportEmail,
+      ...extra,
+    };
+  }
+
+  private async renderAuthTemplate(
+    triggerKey: 'auth_verify_email' | 'auth_welcome',
+    variables: Record<string, string>,
+  ) {
+    try {
+      const automation = await this.prisma.emailAutomation.findUnique({
+        where: { triggerKey: triggerKey as never },
+        include: { template: true },
+      });
+      const template = automation?.template;
+      if (!automation?.isActive || !template?.isActive) {
+        return null;
+      }
+      return renderMergeTags(
+        template.subject,
+        template.htmlBody,
+        template.textBody,
+        variables,
+      );
+    } catch (error) {
+      this.logger.warn(
+        `Auth email template lookup failed for ${triggerKey}: ${
+          error instanceof Error ? error.message : 'unknown error'
+        }`,
+      );
+      return null;
+    }
   }
 
   async sendPasswordResetEmail(

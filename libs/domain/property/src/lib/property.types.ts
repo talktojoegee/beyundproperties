@@ -9,7 +9,20 @@ export type PropertyType =
   | 'condo';
 export type PropertyStatus = string;
 export type UnitStatus = 'vacant' | 'occupied' | 'maintenance';
-export type LeaseStatus = 'draft' | 'active' | 'expired' | 'terminated';
+export type LeaseStatus =
+  | 'draft'
+  | 'active'
+  | 'expired'
+  | 'terminated'
+  | 'cancelled';
+
+export type LeasePaymentType = 'rent' | 'deposit' | 'balance' | 'fee';
+export type LeasePaymentMethod =
+  | 'cash'
+  | 'bank_transfer'
+  | 'card'
+  | 'cheque'
+  | 'other';
 
 export interface PropertyImageSummary {
   id: string;
@@ -97,13 +110,82 @@ export interface PropertyOwnerSummary extends OwnerSummary {
   ownershipPct: string;
 }
 
+export interface ResidentContactPerson {
+  fullName: string;
+  relationship?: string | null;
+  phone: string;
+  address?: string | null;
+}
+
+export interface ResidentGuarantor {
+  fullName: string;
+  phone: string;
+  address?: string | null;
+  occupation?: string | null;
+}
+
+export interface ResidentProfile {
+  title?: string | null;
+  dateOfBirth?: string | null;
+  gender?: 'male' | 'female' | 'other' | null;
+  maritalStatus?:
+    | 'single'
+    | 'married'
+    | 'divorced'
+    | 'widowed'
+    | 'other'
+    | null;
+  nationality?: string | null;
+  stateOfOriginId?: string | null;
+  lgaId?: string | null;
+  stateOfOrigin?: string | null;
+  lga?: string | null;
+  currentAddress?: string | null;
+  currentCity?: string | null;
+  currentStateId?: string | null;
+  currentState?: string | null;
+  idType?:
+    | 'nin'
+    | 'passport'
+    | 'drivers_license'
+    | 'voters_card'
+    | 'other'
+    | null;
+  idNumber?: string | null;
+  occupation?: string | null;
+  employerName?: string | null;
+  employerAddress?: string | null;
+  monthlyIncome?: number | null;
+  numberOfOccupants?: number | null;
+  nextOfKin?: ResidentContactPerson | null;
+  emergencyContact?: ResidentContactPerson | null;
+  previousLandlord?: {
+    fullName?: string | null;
+    phone?: string | null;
+    address?: string | null;
+  } | null;
+  guarantor?: ResidentGuarantor | null;
+}
+
 export interface ResidentSummary {
   id: string;
   firstName: string;
+  middleName: string | null;
   lastName: string;
   email: string | null;
   phone: string | null;
+  alternatePhone: string | null;
+  profile: ResidentProfile;
   activeLeases: number;
+}
+
+export interface LeaseFeeLineItemSummary {
+  id: string;
+  feeTypeOptionId: string | null;
+  feeTypeSlug: string;
+  label: string;
+  amount: string;
+  sortOrder: number;
 }
 
 export interface LeaseSummary {
@@ -115,9 +197,59 @@ export interface LeaseSummary {
   startDate: string;
   endDate: string | null;
   rentAmount: string;
+  /** Amount paid now at signing (stored as depositAmount). */
   depositAmount: string | null;
+  amountPaidNow: string | null;
+  amountPaid: string;
+  depositPaid: string;
+  rentPaid: string;
+  feesDue: string;
+  feesPaid: string;
+  balanceDue: string;
+  feeLineItems: LeaseFeeLineItemSummary[];
   status: LeaseStatus;
   signedAt: string | null;
+}
+
+export interface TenancyFeeTypeOptionSummary {
+  id: string;
+  slug: string;
+  label: string;
+  description: string | null;
+  sortOrder: number;
+  isSystem: boolean;
+  isActive: boolean;
+  isRefundable: boolean;
+}
+
+export interface LeasePaymentSummary {
+  id: string;
+  leaseId: string;
+  type: LeasePaymentType;
+  amount: string;
+  method: LeasePaymentMethod;
+  reference: string | null;
+  notes: string | null;
+  paidAt: string;
+  postedToGl: boolean;
+}
+
+export interface TenancySettingsSummary {
+  id: string;
+  renewalReminderDays: number;
+  rentDueReminderDays: number;
+  noticePeriodDays: number;
+  defaultLeaseTermMonths: number;
+  postPaymentsToLedger: boolean;
+  emailRenewalSubject: string | null;
+  emailRenewalBody: string | null;
+  emailRentDueSubject: string | null;
+  emailRentDueBody: string | null;
+  emailWelcomeSubject: string | null;
+  emailWelcomeBody: string | null;
+  smsRenewalTemplate: string | null;
+  smsRentDueTemplate: string | null;
+  smsWelcomeTemplate: string | null;
 }
 
 export interface PaginatedResult<T> {

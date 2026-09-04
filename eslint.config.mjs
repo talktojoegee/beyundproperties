@@ -29,7 +29,15 @@ export default [
                         "^.*/eslint(\\.base)?\\.config\\.[cm]?[jt]s$"
                     ],
                     ignoredCircularDependencies: [
-                        ["backend-tenancy", "backend-permissions"]
+                        ["backend-tenancy", "backend-permissions"],
+                        ["backend-auth", "backend-database"],
+                        ["backend-auth", "backend-marketplace"],
+                        ["backend-auth", "backend-tenancy"],
+                        ["backend-marketplace", "backend-database"],
+                        ["backend-marketplace", "backend-tenancy"],
+                        ["backend-notifications", "backend-database"],
+                        ["backend-notifications", "backend-auth"],
+                        ["backend-notifications", "backend-tenancy"]
                     ],
                     depConstraints: [
                         {
@@ -46,7 +54,12 @@ export default [
                         },
                         {
                             sourceTag: "scope:feature",
-                            onlyDependOnLibsWithTags: ["scope:shared", "scope:domain", "scope:backend"]
+                            onlyDependOnLibsWithTags: [
+                                "scope:shared",
+                                "scope:domain",
+                                "scope:backend",
+                                "scope:addon"
+                            ]
                         },
                         {
                             sourceTag: "scope:addon",

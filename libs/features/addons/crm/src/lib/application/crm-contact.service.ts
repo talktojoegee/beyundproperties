@@ -1,6 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '@saas/database';
-import { API_PREFIX } from '@saas/constants';
+import { ObjectStorageService, PrismaService } from '@saas/database';
 import { PaginatedResult } from '@saas/domain-property';
 import {
   BulkImportCrmContactRowInput,
@@ -11,7 +10,10 @@ import {
 
 @Injectable()
 export class CrmContactService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly objectStorage: ObjectStorageService,
+  ) {}
 
   async list(
     tenantId: string,
@@ -194,7 +196,9 @@ export class CrmContactService {
           input.notes === undefined ? undefined : input.notes?.trim() || null,
         meansOfIdentification: input.meansOfIdentification,
         idNumber:
-          input.idNumber === undefined ? undefined : input.idNumber?.trim() || null,
+          input.idNumber === undefined
+            ? undefined
+            : input.idNumber?.trim() || null,
       },
     });
 
@@ -256,7 +260,10 @@ export class CrmContactService {
       meansOfIdentification: row.meansOfIdentification,
       idNumber: row.idNumber,
       profilePictureUrl: row.profilePicturePath
-        ? `/${API_PREFIX}/uploads/crm-contacts/${row.profilePicturePath.replace(/\\/g, '/')}`
+        ? this.objectStorage.resolveFileUrl(
+            row.profilePicturePath,
+            'crm-contacts',
+          )
         : null,
       leadCount,
       createdAt: row.createdAt.toISOString(),

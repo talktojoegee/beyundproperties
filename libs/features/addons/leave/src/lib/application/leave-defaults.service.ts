@@ -22,6 +22,10 @@ export class LeaveDefaultsService {
         defaultDays: item.defaultDays,
         isPaid: item.isPaid,
         isActive: true,
+        isAccruable: item.isAccruable,
+        genderApplicability: item.genderApplicability,
+        accrualFrequency: item.accrualFrequency,
+        accrualDays: item.accrualDays,
       })),
     });
 

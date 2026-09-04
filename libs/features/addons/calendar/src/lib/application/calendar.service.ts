@@ -1,10 +1,8 @@
-import {
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma, PrismaService } from '@saas/database';
 import {
   CreateCalendarEntryInput,
+  ListCalendarPublicHolidaysInput,
   UpdateCalendarEntryInput,
 } from '@saas/validation';
 
@@ -58,6 +56,27 @@ export class CalendarService {
     });
 
     return entries.map(toDto);
+  }
+
+  async listPublicHolidays(
+    tenantId: string,
+    query: ListCalendarPublicHolidaysInput,
+  ) {
+    const rows = await this.prisma.hrPublicHoliday.findMany({
+      where: {
+        tenantId,
+        startDate: { lte: new Date(Date.UTC(query.year, 11, 31)) },
+        endDate: { gte: new Date(Date.UTC(query.year, 0, 1)) },
+      },
+      orderBy: [{ startDate: 'asc' }, { name: 'asc' }],
+    });
+
+    return rows.map((row) => ({
+      id: row.id,
+      name: row.name,
+      startDate: row.startDate.toISOString().slice(0, 10),
+      endDate: row.endDate.toISOString().slice(0, 10),
+    }));
   }
 
   async getEntry(tenantId: string, id: string) {

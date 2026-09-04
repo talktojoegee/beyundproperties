@@ -6,28 +6,49 @@ import {
   useAuth,
 } from '@saas/web-auth';
 import { ApiError } from '@saas/api-client';
-import { AppLogo } from '@saas/navigation';
+import {
+  DEFAULT_TENANT_INDUSTRY_ID,
+  NIGERIA_INDUSTRIES,
+} from '@saas/constants';
 import {
   RegisterFormInput,
   buildRegisterInput,
   registerFormSchema,
 } from '@saas/validation';
-import { Button, Input } from '@saas/ui';
+import { Button, Input, SearchableSelect } from '@saas/ui';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useEffect, useMemo, useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import {
+  AuthEyeIcon,
+  AuthEyeOffIcon,
+} from '../../../components/auth/auth-icons';
+import { AuthSocialButtons } from '../../../components/auth/auth-social-buttons';
+import { AuthSplitLayout } from '../../../components/auth/auth-split-layout';
+import { authFieldClassName } from '../../../components/auth/auth-shared';
 import { WorkspaceUrlPreview } from '../../../components/auth/workspace-url-preview';
 
 export default function RegisterPage() {
   const router = useRouter();
   const { isAuthenticated, hydrated } = useAuth();
   const [error, setError] = useState<string | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
   const [isRedirecting, setIsRedirecting] = useState(false);
+
+  const industryOptions = useMemo(
+    () =>
+      NIGERIA_INDUSTRIES.map((industry) => ({
+        value: industry.id,
+        label: industry.name,
+      })),
+    [],
+  );
 
   const {
     register,
+    control,
     handleSubmit,
     watch,
     formState: { errors, isSubmitting },
@@ -35,6 +56,7 @@ export default function RegisterPage() {
     resolver: zodResolver(registerFormSchema),
     defaultValues: {
       tenantSlug: '',
+      industryId: DEFAULT_TENANT_INDUSTRY_ID,
     },
   });
 
@@ -69,128 +91,182 @@ export default function RegisterPage() {
 
   if (isRedirecting) {
     return (
-      <main className="auth-page flex min-h-screen items-center justify-center bg-gradient-to-br from-brand-50 via-white to-orange-50 px-4">
+      <main className="auth-page flex min-h-screen items-center justify-center bg-slate-50">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
       </main>
     );
   }
 
   return (
-    <main className="auth-page flex min-h-screen items-center justify-center bg-gradient-to-br from-brand-50 via-white to-orange-50 px-4">
-      <div className="w-full max-w-lg">
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex justify-center">
-            <AppLogo href="/" variant="login" showName />
-          </div>
-          <h1 className="text-2xl font-bold text-slate-900">Create account</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Start your organization with a 14-day trial
+    <AuthSplitLayout promoVariant="register">
+      <div className="mb-6">
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+          Sign Up
+        </h1>
+        <p className="mt-2 text-sm text-slate-500">
+          Create your workspace and start with the modules you need
+        </p>
+      </div>
+
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Input
+            id="firstName"
+            label="First name"
+            placeholder="Jane"
+            disabled={busy}
+            error={errors.firstName?.message}
+            className={authFieldClassName}
+            {...register('firstName')}
+          />
+          <Input
+            id="lastName"
+            label="Last name"
+            placeholder="Doe"
+            disabled={busy}
+            error={errors.lastName?.message}
+            className={authFieldClassName}
+            {...register('lastName')}
+          />
+        </div>
+
+        <Input
+          id="email"
+          label="Email"
+          type="email"
+          placeholder="Enter your email"
+          disabled={busy}
+          error={errors.email?.message}
+          className={authFieldClassName}
+          {...register('email')}
+        />
+
+        <Input
+          id="password"
+          label="Password"
+          type={showPassword ? 'text' : 'password'}
+          placeholder="At least 8 characters"
+          disabled={busy}
+          error={errors.password?.message}
+          className={authFieldClassName}
+          suffix={
+            <button
+              type="button"
+              tabIndex={-1}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              onClick={() => setShowPassword((value) => !value)}
+              className="rounded p-0.5 text-slate-400 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            >
+              {showPassword ? (
+                <AuthEyeOffIcon className="h-[18px] w-[18px]" />
+              ) : (
+                <AuthEyeIcon className="h-[18px] w-[18px]" />
+              )}
+            </button>
+          }
+          {...register('password')}
+        />
+
+        <Input
+          id="tenantName"
+          label="Organization name"
+          placeholder="Acme Property Group"
+          disabled={busy}
+          error={errors.tenantName?.message}
+          className={authFieldClassName}
+          {...register('tenantName')}
+        />
+
+        <div className="space-y-1.5">
+          <Controller
+            name="industryId"
+            control={control}
+            render={({ field }) => (
+              <SearchableSelect
+                id="industryId"
+                name="industryId"
+                label="Industry"
+                value={field.value}
+                onChange={field.onChange}
+                options={industryOptions}
+                placeholder="Select industry"
+                searchPlaceholder="Search industries…"
+                emptyMessage="No industries match your search"
+                disabled={busy}
+              />
+            )}
+          />
+          {errors.industryId?.message ? (
+            <p className="text-xs text-rose-600">{errors.industryId.message}</p>
+          ) : (
+            <p className="text-xs text-slate-400">
+              Choose the sector that best describes your organization.
+            </p>
+          )}
+        </div>
+
+        <div className="space-y-1.5">
+          <Input
+            id="tenantSlug"
+            label="Workspace slug"
+            placeholder="acme-properties"
+            disabled={busy}
+            error={errors.tenantSlug?.message}
+            className={authFieldClassName}
+            {...register('tenantSlug')}
+          />
+          <WorkspaceUrlPreview
+            slug={tenantSlug ?? ''}
+            organizationName={tenantName ?? ''}
+          />
+          <p className="text-xs text-slate-400">
+            Optional. Leave blank to generate from your organization name.
           </p>
         </div>
 
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+        {error ? (
+          <div className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">
+            <p>{error}</p>
+            {error.toLowerCase().includes('already registered') ? (
+              <Link
+                href="/login"
+                className="mt-2 inline-block font-medium text-brand-600 hover:text-brand-700"
+              >
+                Go to sign in →
+              </Link>
+            ) : null}
+          </div>
+        ) : null}
+
+        <Button
+          type="submit"
+          className="auth-submit h-11 w-full rounded-lg bg-brand-600 shadow-none hover:bg-brand-700"
+          loading={busy}
         >
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Input
-              id="firstName"
-              label="First name"
-              placeholder="Jane"
-              disabled={busy}
-              error={errors.firstName?.message}
-              {...register('firstName')}
-            />
-            <Input
-              id="lastName"
-              label="Last name"
-              placeholder="Doe"
-              disabled={busy}
-              error={errors.lastName?.message}
-              {...register('lastName')}
-            />
+          Create account
+        </Button>
+
+        <div className="relative py-1">
+          <div className="absolute inset-0 flex items-center">
+            <div className="w-full border-t border-slate-200" />
           </div>
-
-          <Input
-            id="email"
-            label="Email"
-            type="email"
-            placeholder="you@company.com"
-            disabled={busy}
-            error={errors.email?.message}
-            {...register('email')}
-          />
-
-          <Input
-            id="password"
-            label="Password"
-            type="password"
-            placeholder="At least 8 characters"
-            disabled={busy}
-            error={errors.password?.message}
-            {...register('password')}
-          />
-
-          <Input
-            id="tenantName"
-            label="Organization name"
-            placeholder="Acme Property Group"
-            disabled={busy}
-            error={errors.tenantName?.message}
-            {...register('tenantName')}
-          />
-
-          <div className="space-y-1.5">
-            <Input
-              id="tenantSlug"
-              label="Workspace slug"
-              placeholder="acme-properties"
-              disabled={busy}
-              error={errors.tenantSlug?.message}
-              {...register('tenantSlug')}
-            />
-            <WorkspaceUrlPreview
-              slug={tenantSlug ?? ''}
-              organizationName={tenantName ?? ''}
-            />
-            <p className="text-xs text-slate-400">
-              Optional. Leave blank to generate from your organization name.
-            </p>
+          <div className="relative flex justify-center text-xs uppercase">
+            <span className="bg-white px-3 text-slate-400">or</span>
           </div>
+        </div>
 
-          {error && (
-            <div className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">
-              <p>{error}</p>
-              {error.toLowerCase().includes('already registered') && (
-                <Link
-                  href="/login"
-                  className="mt-2 inline-block font-medium text-brand-600 hover:text-brand-700"
-                >
-                  Go to sign in →
-                </Link>
-              )}
-            </div>
-          )}
+        <AuthSocialButtons mode="signup" />
+      </form>
 
-          <Button type="submit" className="auth-submit w-full" loading={busy}>
-            Create account
-          </Button>
-        </form>
-
-        <p className="mt-6 text-center text-sm text-slate-500">
-          Already have an account?{' '}
-          <Link
-            href="/login"
-            className="font-semibold text-brand-600 hover:text-brand-700"
-          >
-            Sign in
-          </Link>
-        </p>
-
-        <p className="mt-4 text-center text-xs text-slate-400">
-          SaaS Properties
-        </p>
-      </div>
-    </main>
+      <p className="mt-8 text-center text-sm text-slate-500">
+        Already have an account?{' '}
+        <Link
+          href="/login"
+          className="font-semibold text-slate-900 hover:text-brand-600"
+        >
+          Sign in
+        </Link>
+      </p>
+    </AuthSplitLayout>
   );
 }

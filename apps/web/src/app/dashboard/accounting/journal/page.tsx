@@ -40,6 +40,7 @@ const SOURCE_OPTIONS = [
   { value: '', label: 'All sources' },
   { value: 'crm_invoice', label: 'CRM invoices' },
   { value: 'crm_payment', label: 'CRM payments' },
+  { value: 'lease_payment', label: 'Lease payments' },
   { value: 'manual', label: 'Manual entries' },
 ];
 
@@ -53,6 +54,10 @@ const STATUS_OPTIONS = [
 function sourceLabel(sourceType: string | null) {
   if (sourceType === 'crm_invoice') return 'CRM invoice';
   if (sourceType === 'crm_payment') return 'CRM payment';
+  if (sourceType === 'lease_payment') return 'Lease payment';
+  if (sourceType === 'payroll_run') return 'Payroll run';
+  if (sourceType === 'project_expense') return 'Project expense';
+  if (sourceType === 'project_income') return 'Project income';
   return 'Manual';
 }
 

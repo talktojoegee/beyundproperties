@@ -7,7 +7,8 @@ export type PendingPostingSourceType =
   | 'crm_payment'
   | 'project_expense'
   | 'project_income'
-  | 'payroll_run';
+  | 'payroll_run'
+  | 'lease_payment';
 
 export interface PendingPostingItem {
   id: string;
@@ -62,14 +63,15 @@ export class AccountingPostingsService {
       tenantId,
       'payroll_run',
     );
+    const postedLeasePaymentIds = await this.getPostedSourceIds(
+      tenantId,
+      'lease_payment',
+    );
     const search = query.search?.trim().toLowerCase();
 
     const items: PendingPostingItem[] = [];
 
-    if (
-      !query.sourceType ||
-      query.sourceType === 'crm_invoice'
-    ) {
+    if (!query.sourceType || query.sourceType === 'crm_invoice') {
       const invoices = await this.prisma.crmInvoice.findMany({
         where: {
           tenantId,
@@ -124,10 +126,7 @@ export class AccountingPostingsService {
       }
     }
 
-    if (
-      !query.sourceType ||
-      query.sourceType === 'crm_payment'
-    ) {
+    if (!query.sourceType || query.sourceType === 'crm_payment') {
       const payments = await this.prisma.crmPayment.findMany({
         where: {
           tenantId,
@@ -184,10 +183,7 @@ export class AccountingPostingsService {
       }
     }
 
-    if (
-      !query.sourceType ||
-      query.sourceType === 'project_expense'
-    ) {
+    if (!query.sourceType || query.sourceType === 'project_expense') {
       const expenses = await this.prisma.projectExpense.findMany({
         where: {
           tenantId,
@@ -238,10 +234,7 @@ export class AccountingPostingsService {
       }
     }
 
-    if (
-      !query.sourceType ||
-      query.sourceType === 'project_income'
-    ) {
+    if (!query.sourceType || query.sourceType === 'project_income') {
       const incomes = await this.prisma.projectIncome.findMany({
         where: {
           tenantId,
@@ -260,12 +253,7 @@ export class AccountingPostingsService {
 
         if (
           search &&
-          ![
-            reference,
-            description,
-            customerName ?? '',
-            projectName,
-          ]
+          ![reference, description, customerName ?? '', projectName]
             .join(' ')
             .toLowerCase()
             .includes(search)
@@ -290,10 +278,7 @@ export class AccountingPostingsService {
       }
     }
 
-    if (
-      !query.sourceType ||
-      query.sourceType === 'payroll_run'
-    ) {
+    if (!query.sourceType || query.sourceType === 'payroll_run') {
       const runs = await this.prisma.payrollRun.findMany({
         where: {
           tenantId,
@@ -329,8 +314,7 @@ export class AccountingPostingsService {
         const periodStart = run.periodStart.toISOString().slice(0, 10);
         const periodEnd = run.periodEnd.toISOString().slice(0, 10);
         const reference =
-          run.label?.trim() ||
-          `PR-${run.id.slice(0, 8).toUpperCase()}`;
+          run.label?.trim() || `PR-${run.id.slice(0, 8).toUpperCase()}`;
         const description = `Payroll ${periodStart} – ${periodEnd} (${run.employeeCount} employees)`;
         const employerPension = employerPensionByRun.get(run.id) ?? 0;
         const amount = (Number(run.totalGross) + employerPension).toFixed(2);
@@ -358,6 +342,67 @@ export class AccountingPostingsService {
           invoiceNumber: null,
           projectId: null,
           projectName: null,
+        });
+      }
+    }
+
+    if (!query.sourceType || query.sourceType === 'lease_payment') {
+      const leasePayments = await this.prisma.leasePayment.findMany({
+        where: {
+          tenantId,
+          deletedAt: null,
+          postedToGl: false,
+          id: { notIn: postedLeasePaymentIds },
+        },
+        include: {
+          lease: {
+            include: {
+              unit: { select: { unitNumber: true } },
+              resident: { select: { firstName: true, lastName: true } },
+            },
+          },
+        },
+        orderBy: [{ paidAt: 'desc' }],
+      });
+
+      for (const payment of leasePayments) {
+        const customerName =
+          `${payment.lease.resident.firstName} ${payment.lease.resident.lastName}`.trim();
+        const typeLabel =
+          payment.type === 'deposit'
+            ? 'Deposit'
+            : payment.type === 'balance'
+              ? 'Rent balance'
+              : 'Annual rent';
+        const reference =
+          payment.reference?.trim() ||
+          `LP-${payment.id.slice(0, 8).toUpperCase()}`;
+        const description = `${typeLabel} — ${payment.lease.unit.unitNumber}`;
+
+        if (
+          search &&
+          ![reference, description, customerName, payment.type, payment.method]
+            .join(' ')
+            .toLowerCase()
+            .includes(search)
+        ) {
+          continue;
+        }
+
+        items.push({
+          id: payment.id,
+          sourceType: 'lease_payment',
+          reference,
+          description,
+          customerName,
+          amount: payment.amount.toString(),
+          transactionDate: payment.paidAt,
+          status: payment.postedToGl ? 'posted' : 'pending',
+          invoiceId: null,
+          invoiceNumber: null,
+          projectId: null,
+          projectName: null,
+          paymentMethod: payment.method,
         });
       }
     }
@@ -392,12 +437,14 @@ export class AccountingPostingsService {
       projectExpenseCount,
       projectIncomeCount,
       payrollRunCount,
+      leasePaymentCount,
     ] = await Promise.all([
       this.countPendingInvoices(tenantId),
       this.countPendingPayments(tenantId),
       this.countPendingProjectExpenses(tenantId),
       this.countPendingProjectIncomes(tenantId),
       this.countPendingPayrollRuns(tenantId),
+      this.countPendingLeasePayments(tenantId),
     ]);
 
     return {
@@ -406,12 +453,14 @@ export class AccountingPostingsService {
       projectExpenseCount,
       projectIncomeCount,
       payrollRunCount,
+      leasePaymentCount,
       totalCount:
         invoiceCount +
         paymentCount +
         projectExpenseCount +
         projectIncomeCount +
-        payrollRunCount,
+        payrollRunCount +
+        leasePaymentCount,
     };
   }
 
@@ -439,7 +488,10 @@ export class AccountingPostingsService {
   }
 
   private async countPendingProjectExpenses(tenantId: string) {
-    const postedIds = await this.getPostedSourceIds(tenantId, 'project_expense');
+    const postedIds = await this.getPostedSourceIds(
+      tenantId,
+      'project_expense',
+    );
     return this.prisma.projectExpense.count({
       where: {
         tenantId,
@@ -466,6 +518,18 @@ export class AccountingPostingsService {
       where: {
         tenantId,
         status: 'paid',
+        id: { notIn: postedIds },
+      },
+    });
+  }
+
+  private async countPendingLeasePayments(tenantId: string) {
+    const postedIds = await this.getPostedSourceIds(tenantId, 'lease_payment');
+    return this.prisma.leasePayment.count({
+      where: {
+        tenantId,
+        deletedAt: null,
+        postedToGl: false,
         id: { notIn: postedIds },
       },
     });

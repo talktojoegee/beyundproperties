@@ -33,15 +33,14 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { ReactNode } from 'react';
+import { PropertyBuildingsPanel } from './property-buildings-panel';
 import { PropertyImageCarousel } from './property-image-carousel';
 import { PropertyDetailListingsPanel } from './property-detail-listings-panel';
 import {
   PropertyDetailOwnershipPanel,
   PropertyDetailSaleAgentsPanel,
 } from './property-detail-sidebar-panels';
-import {
-  PROPERTY_COUNTRY_OPTIONS,
-} from '../../lib/property-constants';
+import { PROPERTY_COUNTRY_OPTIONS } from '../../lib/property-constants';
 import {
   getStatusBadgeTone,
   getStatusLabel,
@@ -491,6 +490,11 @@ export function PropertyDetailView({
               )}
             </CardBody>
           </Card>
+
+          <PropertyBuildingsPanel
+            propertyId={property.id}
+            buildings={property.buildings}
+          />
 
           <PropertyDetailListingsPanel propertyId={property.id} />
 

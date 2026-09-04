@@ -8,21 +8,11 @@ import {
   usePropertyAgentsAll,
 } from '@saas/hooks';
 import { AGENT_PAYOUT_STATUSES } from '@saas/constants';
-import {
-  Button,
-  EmptyRow,
-  Dialog,
-  Pagination,
-  SearchableSelect,
-  SerialTd,
-  SerialTh,
-  Table,
-  Td,
-  Th,
-} from '@saas/ui';
-import { Plus } from 'lucide-react';
+import { Button, Dialog, Pagination, SearchableSelect } from '@saas/ui';
+import { Plus, Wallet } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { AgentStatusBadge, formatAgentMoney } from './agents-shared';
+import { AgentPayoutCard } from './agent-payout-card';
+import { formatAgentMoney } from './agents-shared';
 
 export function AgentsPayoutsPanel() {
   const [page, setPage] = useState(1);
@@ -30,7 +20,7 @@ export function AgentsPayoutsPanel() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [agentId, setAgentId] = useState('');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  const limit = 20;
+  const limit = 12;
 
   const { data, isLoading } = usePropertyAgentPayouts({
     page,
@@ -72,8 +62,8 @@ export function AgentsPayoutsPanel() {
   }
 
   return (
-    <>
-      <div className="mb-4 flex flex-wrap items-end gap-3">
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-end gap-3">
         <div className="w-44">
           <SearchableSelect
             label="Status"
@@ -97,65 +87,52 @@ export function AgentsPayoutsPanel() {
         </Button>
       </div>
 
-      <Table>
-        <thead>
-          <tr>
-            <SerialTh />
-            <Th>Reference</Th>
-            <Th>Agent</Th>
-            <Th>Commissions</Th>
-            <Th>Total</Th>
-            <Th>Status</Th>
-            <Th className="text-right">Actions</Th>
-          </tr>
-        </thead>
-        <tbody>
-          {isLoading ? (
-            <EmptyRow colSpan={7} message="Loading payouts…" />
-          ) : !data?.data.length ? (
-            <EmptyRow colSpan={7} message="No payouts yet." />
-          ) : (
-            data.data.map((row, index) => (
-              <tr key={row.id}>
-                <SerialTd index={index} page={page} limit={limit} />
-                <Td className="font-medium">{row.reference}</Td>
-                <Td>{row.agentName}</Td>
-                <Td>{row.commissionCount ?? '—'}</Td>
-                <Td>{formatAgentMoney(row.totalAmount)}</Td>
-                <Td>
-                  <AgentStatusBadge status={row.status} />
-                </Td>
-                <Td className="text-right">
-                  {row.status === 'draft' ? (
-                    <Button
-                      size="sm"
-                      onClick={() => markPaid.mutate(row.id)}
-                      disabled={markPaid.isPending}
-                    >
-                      Mark paid
-                    </Button>
-                  ) : (
-                    <span className="text-xs text-slate-500">
-                      {row.paidAt
-                        ? new Date(row.paidAt).toLocaleDateString()
-                        : '—'}
-                    </span>
-                  )}
-                </Td>
-              </tr>
-            ))
-          )}
-        </tbody>
-      </Table>
-
-      {data?.meta ? (
-        <div className="mt-4">
-          <Pagination
-            page={data.meta.page}
-            totalPages={data.meta.totalPages}
-            onPageChange={setPage}
-          />
+      {isLoading ? (
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {Array.from({ length: 6 }).map((_, index) => (
+            <div
+              key={index}
+              className="h-52 animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-800"
+            />
+          ))}
         </div>
+      ) : !data?.data.length ? (
+        <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/50 px-6 py-16 text-center dark:border-slate-700 dark:bg-slate-900/30">
+          <Wallet className="mx-auto h-10 w-10 text-slate-300" />
+          <p className="mt-4 text-base font-medium text-slate-700 dark:text-slate-200">
+            No payouts yet
+          </p>
+          <p className="mt-1 text-sm text-slate-500">
+            Batch approved commissions into payout runs and mark them as paid.
+          </p>
+          <Button className="mt-6" onClick={() => setDialogOpen(true)}>
+            <Plus className="mr-2 h-4 w-4" />
+            Create payout
+          </Button>
+        </div>
+      ) : (
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {data.data.map((row) => (
+            <AgentPayoutCard
+              key={row.id}
+              payout={row}
+              onMarkPaid={
+                row.status === 'draft'
+                  ? () => markPaid.mutate(row.id)
+                  : undefined
+              }
+              markingPaid={markPaid.isPending}
+            />
+          ))}
+        </div>
+      )}
+
+      {data?.meta && data.meta.totalPages > 1 ? (
+        <Pagination
+          page={data.meta.page}
+          totalPages={data.meta.totalPages}
+          onPageChange={setPage}
+        />
       ) : null}
 
       <Dialog
@@ -186,7 +163,10 @@ export function AgentsPayoutsPanel() {
               {approvedForAgent.length ? (
                 <ul className="max-h-64 divide-y divide-slate-100 overflow-y-auto dark:divide-slate-800">
                   {approvedForAgent.map((row) => (
-                    <li key={row.id} className="flex items-center gap-3 px-3 py-2">
+                    <li
+                      key={row.id}
+                      className="flex items-center gap-3 px-3 py-2"
+                    >
                       <input
                         type="checkbox"
                         checked={selectedIds.includes(row.id)}
@@ -231,14 +211,12 @@ export function AgentsPayoutsPanel() {
           </Button>
           <Button
             onClick={handleCreatePayout}
-            disabled={
-              !agentId || !selectedIds.length || createPayout.isPending
-            }
+            disabled={!agentId || !selectedIds.length || createPayout.isPending}
           >
             Create payout
           </Button>
         </div>
       </Dialog>
-    </>
+    </div>
   );
 }

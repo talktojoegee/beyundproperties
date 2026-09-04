@@ -44,6 +44,7 @@
       "@saas/billing": ["./libs/backend/billing/src/index.ts"],
       "@saas/marketplace": ["./libs/backend/marketplace/src/index.ts"],
       "@saas/audit": ["./libs/backend/audit/src/index.ts"],
+      "@saas/analytics": ["./libs/backend/analytics/src/index.ts"],
       "@saas/feature-users": ["./libs/features/users/src/index.ts"],
       "@saas/feature-teams": ["./libs/features/teams/src/index.ts"],
       "@saas/feature-organization": [
@@ -55,7 +56,9 @@
       "@saas/feature-documents": ["./libs/features/documents/src/index.ts"],
       "@saas/addon-payroll": ["./libs/features/addons/payroll/src/index.ts"],
       "@saas/addon-projects": ["./libs/features/addons/projects/src/index.ts"],
-      "@saas/addon-properties": ["./libs/features/addons/properties/src/index.ts"],
+      "@saas/addon-properties": [
+        "./libs/features/addons/properties/src/index.ts"
+      ],
       "@saas/addon-leave": ["./libs/features/addons/leave/src/index.ts"],
       "@saas/addon-workflow": ["./libs/features/addons/workflow/src/index.ts"],
       "@saas/addon-media": ["./libs/features/addons/media/src/index.ts"],
@@ -68,6 +71,7 @@
         "./libs/features/addons/inspection/src/index.ts"
       ],
       "@saas/addon-agents": ["./libs/features/addons/agents/src/index.ts"],
+      "@saas/addon-bulk-sms": ["./libs/features/addons/bulk-sms/src/index.ts"],
       "@saas/addon-rent-collection": [
         "./libs/features/addons/rent-collection/src/index.ts"
       ],
@@ -76,11 +80,17 @@
         "./libs/features/addons/messaging/src/index.ts"
       ],
       "@saas/addon-calendar": ["./libs/features/addons/calendar/src/index.ts"],
+      "@saas/addon-logistics": [
+        "./libs/features/addons/logistics/src/index.ts"
+      ],
       "@saas/addon-tasks": ["./libs/features/addons/tasks/src/index.ts"],
       "@saas/addon-chat": ["./libs/features/addons/chat/src/index.ts"],
       "@saas/addon-reports": ["./libs/features/addons/reports/src/index.ts"],
       "@saas/addon-ai-assistant": [
         "./libs/features/addons/ai-assistant/src/index.ts"
+      ],
+      "@saas/addon-content-creator": [
+        "./libs/features/addons/content-creator/src/index.ts"
       ],
       "@saas/ui": ["./libs/frontend/ui/src/index.ts"],
       "@saas/api-client": ["./libs/frontend/api-client/src/index.ts"],

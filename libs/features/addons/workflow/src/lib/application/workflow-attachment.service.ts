@@ -1,8 +1,9 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '@saas/database';
-import { randomUUID } from 'crypto';
-import { mkdir, writeFile } from 'fs/promises';
-import * as path from 'path';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { ObjectStorageService, PrismaService } from '@saas/database';
 import { canEditWorkflowRequest } from '../domain/workflow-transitions';
 
 const MAX_ATTACHMENTS = 10;
@@ -30,9 +31,10 @@ export interface UploadedWorkflowAttachmentFile {
 
 @Injectable()
 export class WorkflowAttachmentService {
-  private readonly uploadRoot = path.join(process.cwd(), 'uploads', 'workflow');
-
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly objectStorage: ObjectStorageService,
+  ) {}
 
   async uploadAttachments(
     tenantId: string,
@@ -44,7 +46,11 @@ export class WorkflowAttachmentService {
       return [];
     }
 
-    const request = await this.requireEditableRequest(tenantId, requestId, userId);
+    const request = await this.requireEditableRequest(
+      tenantId,
+      requestId,
+      userId,
+    );
     const existingCount = await this.prisma.workflowAttachment.count({
       where: { requestId: request.id },
     });
@@ -55,26 +61,31 @@ export class WorkflowAttachmentService {
       );
     }
 
-    const targetDir = path.join(this.uploadRoot, tenantId, request.id);
-    await mkdir(targetDir, { recursive: true });
-
     const created = [];
 
     for (const file of files) {
       this.assertAllowedFile(file);
 
       const safeName = this.sanitizeFileName(file.originalname);
-      const storedName = `${randomUUID()}-${safeName}`;
-      const absolutePath = path.join(targetDir, storedName);
-      const relativePath = path.join('uploads', 'workflow', tenantId, request.id, storedName);
 
-      await writeFile(absolutePath, file.buffer);
+      const stored = await this.objectStorage.putTenantObject(
+        tenantId,
+        'workflow',
+        {
+          buffer: file.buffer,
+          contentType: file.mimetype,
+          originalName: safeName,
+        },
+        {
+          extraSegments: [request.id],
+        },
+      );
 
       const row = await this.prisma.workflowAttachment.create({
         data: {
           requestId: request.id,
           fileName: safeName,
-          filePath: relativePath,
+          filePath: stored.filePath,
           mimeType: file.mimetype,
           fileSize: file.size,
         },
@@ -110,7 +121,12 @@ export class WorkflowAttachmentService {
       throw new NotFoundException('Attachment not found');
     }
 
-    await this.prisma.workflowAttachment.delete({ where: { id: attachmentId } });
+    await this.prisma.workflowAttachment.delete({
+      where: { id: attachmentId },
+    });
+    if (this.objectStorage.isS3FilePath(attachment.filePath)) {
+      await this.objectStorage.deleteObject(attachment.filePath);
+    }
     return { message: 'Attachment removed' };
   }
 
@@ -131,7 +147,9 @@ export class WorkflowAttachmentService {
     }
 
     if (request.requester.userId !== userId) {
-      throw new BadRequestException('Only the requester can manage attachments');
+      throw new BadRequestException(
+        'Only the requester can manage attachments',
+      );
     }
 
     if (!canEditWorkflowRequest(request.status)) {
@@ -156,7 +174,10 @@ export class WorkflowAttachmentService {
   }
 
   private sanitizeFileName(name: string) {
-    const base = path.basename(name).replace(/[^\w.\-()+\s]/g, '_').trim();
+    const base = name
+      .replace(/^.*[\\/]/, '')
+      .replace(/[^\w.\-()+\s]/g, '_')
+      .trim();
     return base || 'attachment';
   }
 }

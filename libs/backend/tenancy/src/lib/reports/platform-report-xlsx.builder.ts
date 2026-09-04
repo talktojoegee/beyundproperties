@@ -1,5 +1,8 @@
 import ExcelJS from 'exceljs';
-import { ReportDocument, formatLagosDateTime } from './platform-report.document';
+import {
+  ReportDocument,
+  formatLagosDateTime,
+} from './platform-report.document';
 
 const BRAND = 'FFD21010';
 const INK = 'FF18181B';
@@ -7,7 +10,9 @@ const MUTED = 'FF71717A';
 const HEADER_FILL = 'FFFAFAFA';
 const WHITE = 'FFFFFFFF';
 
-export async function buildPlatformReportXlsx(doc: ReportDocument): Promise<Buffer> {
+export async function buildPlatformReportXlsx(
+  doc: ReportDocument,
+): Promise<Buffer> {
   const workbook = new ExcelJS.Workbook();
   workbook.creator = doc.platformName;
   workbook.lastModifiedBy = doc.generatedBy;
@@ -18,11 +23,7 @@ export async function buildPlatformReportXlsx(doc: ReportDocument): Promise<Buff
   const cover = workbook.addWorksheet('Summary', {
     views: [{ showGridLines: false }],
   });
-  cover.columns = [
-    { width: 36 },
-    { width: 42 },
-    { width: 28 },
-  ];
+  cover.columns = [{ width: 36 }, { width: 42 }, { width: 28 }];
 
   cover.mergeCells('A1:C1');
   cover.getCell('A1').value = doc.platformName.toUpperCase();
@@ -44,19 +45,34 @@ export async function buildPlatformReportXlsx(doc: ReportDocument): Promise<Buff
 
   cover.mergeCells('A3:C3');
   cover.getCell('A3').value = doc.subtitle;
-  cover.getCell('A3').font = { name: 'Calibri', size: 11, color: { argb: MUTED } };
+  cover.getCell('A3').font = {
+    name: 'Calibri',
+    size: 11,
+    color: { argb: MUTED },
+  };
 
   cover.getCell('A5').value = 'Generated';
-  cover.getCell('B5').value = `${formatLagosDateTime(doc.generatedAt)} (${doc.timezone})`;
+  cover.getCell('B5').value =
+    `${formatLagosDateTime(doc.generatedAt)} (${doc.timezone})`;
   cover.getCell('A6').value = 'Prepared by';
   cover.getCell('B6').value = doc.generatedBy;
   cover.getCell('A7').value = 'Window';
-  cover.getCell('B7').value = doc.windowLabel;
+  cover.getCell('B7').value = doc.dateRange
+    ? `${doc.windowLabel} (${doc.dateRange})`
+    : doc.windowLabel;
   ['A5', 'A6', 'A7'].forEach((ref) => {
-    cover.getCell(ref).font = { name: 'Calibri', size: 10, color: { argb: MUTED } };
+    cover.getCell(ref).font = {
+      name: 'Calibri',
+      size: 10,
+      color: { argb: MUTED },
+    };
   });
   ['B5', 'B6', 'B7'].forEach((ref) => {
-    cover.getCell(ref).font = { name: 'Calibri', size: 10, color: { argb: INK } };
+    cover.getCell(ref).font = {
+      name: 'Calibri',
+      size: 10,
+      color: { argb: INK },
+    };
   });
 
   cover.getCell('A9').value = 'Key figures';
@@ -182,6 +198,9 @@ function styleHeader(row: ExcelJS.Row, columns: number) {
 }
 
 function safeSheetName(title: string) {
-  const cleaned = title.replace(/[\\/?*[\]]/g, ' ').trim().slice(0, 31);
+  const cleaned = title
+    .replace(/[\\/?*[\]]/g, ' ')
+    .trim()
+    .slice(0, 31);
   return cleaned || 'Sheet';
 }

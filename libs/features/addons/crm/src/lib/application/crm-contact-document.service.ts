@@ -1,8 +1,11 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '@saas/database';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { ObjectStorageService, PrismaService } from '@saas/database';
 import { API_PREFIX, getCrmContactDocumentLabel } from '@saas/constants';
-import { randomUUID } from 'crypto';
-import { access, mkdir, readFile, writeFile } from 'fs/promises';
+import { access, readFile } from 'fs/promises';
 import * as path from 'path';
 
 const MAX_CONTACT_DOCUMENTS = 20;
@@ -32,9 +35,16 @@ export interface UploadedContactDocumentFile {
 
 @Injectable()
 export class CrmContactDocumentService {
-  private readonly uploadRoot = path.join(process.cwd(), 'uploads', 'crm-contacts');
+  private readonly uploadRoot = path.join(
+    process.cwd(),
+    'uploads',
+    'crm-contacts',
+  );
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly objectStorage: ObjectStorageService,
+  ) {}
 
   async uploadDocuments(
     tenantId: string,
@@ -66,9 +76,6 @@ export class CrmContactDocumentService {
       );
     }
 
-    const targetDir = path.join(this.uploadRoot, tenantId, input.contactId);
-    await mkdir(targetDir, { recursive: true });
-
     const created = [];
 
     for (let index = 0; index < input.files.length; index += 1) {
@@ -76,7 +83,9 @@ export class CrmContactDocumentService {
       const documentType = input.documentTypes[index];
 
       if (!documentType?.trim()) {
-        throw new BadRequestException('Document type is required for each file');
+        throw new BadRequestException(
+          'Document type is required for each file',
+        );
       }
 
       if (!ALLOWED_KYC_DOCUMENT_MIME_TYPES.has(file.mimetype)) {
@@ -91,16 +100,18 @@ export class CrmContactDocumentService {
         );
       }
 
-      const extension = path.extname(file.originalname) || '.bin';
-      const storedName = `${randomUUID()}${extension}`;
-      const relativePath = path.posix.join(
+      const stored = await this.objectStorage.putTenantObject(
         tenantId,
-        input.contactId,
-        storedName,
+        'crm-contacts',
+        {
+          buffer: file.buffer,
+          contentType: file.mimetype,
+          originalName: file.originalname,
+        },
+        {
+          extraSegments: [input.contactId],
+        },
       );
-      const absolutePath = path.join(this.uploadRoot, relativePath);
-
-      await writeFile(absolutePath, file.buffer);
 
       const row = await this.prisma.crmContactDocument.create({
         data: {
@@ -108,7 +119,7 @@ export class CrmContactDocumentService {
           contactId: input.contactId,
           documentType,
           fileName: file.originalname,
-          filePath: relativePath,
+          filePath: stored.filePath,
           mimeType: file.mimetype,
           fileSize: file.size,
         },
@@ -142,23 +153,28 @@ export class CrmContactDocumentService {
 
     await this.requireContact(tenantId, contactId);
 
-    const targetDir = path.join(this.uploadRoot, tenantId, contactId);
-    await mkdir(targetDir, { recursive: true });
-
     const extension = path.extname(file.originalname) || '.jpg';
-    const storedName = `profile${extension}`;
-    const relativePath = path.posix.join(tenantId, contactId, storedName);
-    const absolutePath = path.join(this.uploadRoot, relativePath);
-
-    await writeFile(absolutePath, file.buffer);
+    const stored = await this.objectStorage.putTenantObject(
+      tenantId,
+      'crm-contacts',
+      {
+        buffer: file.buffer,
+        contentType: file.mimetype,
+        originalName: file.originalname,
+      },
+      {
+        fileName: `profile${extension}`,
+        extraSegments: [contactId],
+      },
+    );
 
     await this.prisma.crmContact.update({
       where: { id: contactId },
-      data: { profilePicturePath: relativePath },
+      data: { profilePicturePath: stored.filePath },
     });
 
     return {
-      profilePictureUrl: this.buildPublicUrl(relativePath),
+      profilePictureUrl: this.buildPublicUrl(stored.filePath),
     };
   }
 
@@ -181,14 +197,18 @@ export class CrmContactDocumentService {
       throw new NotFoundException('Document not found');
     }
 
-    const absolutePath = path.join(this.uploadRoot, row.filePath);
-    try {
-      await access(absolutePath);
-    } catch {
-      throw new NotFoundException('Document file is unavailable');
+    let buffer: Buffer;
+    if (this.objectStorage.isS3FilePath(row.filePath)) {
+      buffer = await this.objectStorage.getObjectBuffer(row.filePath);
+    } else {
+      const absolutePath = path.join(this.uploadRoot, row.filePath);
+      try {
+        await access(absolutePath);
+      } catch {
+        throw new NotFoundException('Document file is unavailable');
+      }
+      buffer = await readFile(absolutePath);
     }
-
-    const buffer = await readFile(absolutePath);
 
     return {
       file: buffer.toString('base64'),
@@ -197,7 +217,11 @@ export class CrmContactDocumentService {
     };
   }
 
-  async removeDocument(tenantId: string, contactId: string, documentId: string) {
+  async removeDocument(
+    tenantId: string,
+    contactId: string,
+    documentId: string,
+  ) {
     const row = await this.prisma.crmContactDocument.findFirst({
       where: { id: documentId, tenantId, contactId },
     });
@@ -220,7 +244,7 @@ export class CrmContactDocumentService {
   }
 
   private buildPublicUrl(relativePath: string) {
-    return `/${API_PREFIX}/uploads/crm-contacts/${relativePath.replace(/\\/g, '/')}`;
+    return this.objectStorage.resolveFileUrl(relativePath, 'crm-contacts');
   }
 
   toPublicSummary(row: {

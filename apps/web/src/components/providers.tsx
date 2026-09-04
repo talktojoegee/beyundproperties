@@ -4,13 +4,17 @@ import { initAuthLifecycle } from '@saas/web-auth';
 import { AlertProvider, CurrencyProvider, ThemeProvider } from '@saas/ui';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactNode, useEffect, useState } from 'react';
+import { PostHogProvider } from './posthog-provider';
 
 async function loadPlatformCurrency(): Promise<string> {
   const base = process.env['NEXT_PUBLIC_API_URL'] ?? '/api/v1';
   try {
-    const response = await fetch(`${base.replace(/\/$/, '')}/platform/settings`, {
-      cache: 'no-store',
-    });
+    const response = await fetch(
+      `${base.replace(/\/$/, '')}/platform/settings`,
+      {
+        cache: 'no-store',
+      },
+    );
     if (!response.ok) {
       return 'NGN';
     }
@@ -47,7 +51,9 @@ export function Providers({ children }: { children: ReactNode }) {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <CurrencyProvider currency={currency}>
-          <AlertProvider>{children}</AlertProvider>
+          <AlertProvider>
+            <PostHogProvider>{children}</PostHogProvider>
+          </AlertProvider>
         </CurrencyProvider>
       </ThemeProvider>
     </QueryClientProvider>
