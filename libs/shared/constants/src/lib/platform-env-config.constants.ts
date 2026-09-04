@@ -54,7 +54,7 @@ export const PLATFORM_ENV_SECTIONS: PlatformEnvSectionDefinition[] = [
         key: 'DATABASE_URL',
         label: 'Database URL',
         secret: true,
-        placeholder: 'postgresql://user@localhost:5432/saas_properties',
+        placeholder: 'postgresql://user@localhost:5432/workspace_engine',
       },
     ],
   },

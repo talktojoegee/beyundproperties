@@ -5,7 +5,7 @@ const siteUrl =
   process.env['NEXT_PUBLIC_APP_URL'] ?? 'https://saasproperties.com';
 
 export const metadata: Metadata = {
-  title: 'Your Business. Your Way. | SaaS Properties',
+  title: 'Your Business. Your Way. | Workspace Engine',
   description:
     'Manage your business from one powerful platform. Choose the features you need, add powerful addons as you grow, and pay only for what you use.',
   keywords: [
@@ -19,16 +19,16 @@ export const metadata: Metadata = {
     'Nigeria business software',
   ],
   openGraph: {
-    title: 'Your Business. Your Way. | SaaS Properties',
+    title: 'Your Business. Your Way. | Workspace Engine',
     description:
       'Manage your business from one powerful platform. Choose the features you need, add powerful addons as you grow, and pay only for what you use.',
     type: 'website',
     url: siteUrl,
-    siteName: 'SaaS Properties',
+    siteName: 'Workspace Engine',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Your Business. Your Way. | SaaS Properties',
+    title: 'Your Business. Your Way. | Workspace Engine',
     description:
       'Manage your business from one powerful platform. Choose the features you need, add powerful addons as you grow, and pay only for what you use.',
   },
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'SaaS Properties',
+  name: 'Workspace Engine',
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web',
   offers: {

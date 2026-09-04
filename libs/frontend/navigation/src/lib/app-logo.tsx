@@ -21,7 +21,7 @@ export function AppLogo({
   className?: string;
   onNavigate?: () => void;
 }) {
-  const displayName = name ?? 'SaaS Properties';
+  const displayName = name ?? 'Workspace Engine';
   const usesDefaultLogo = !logoUrl;
 
   const logoDims =

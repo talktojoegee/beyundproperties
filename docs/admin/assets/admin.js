@@ -1,4 +1,4 @@
-/* SaaS Properties — Platform Control Centre shared shell */
+/* Workspace Engine — Platform Control Centre shared shell */
 (function () {
   const ICONS = {
     dashboard:
@@ -190,7 +190,7 @@
     },
     {
       name: 'PostgreSQL',
-      detail: 'saas_properties @ :5432',
+      detail: 'workspace_engine @ :5432',
       icon: '🗄',
       cls: 'green',
       status: 'healthy',
@@ -471,7 +471,7 @@
         <div class="brand-row">
           <div class="brand-logo">${ICONS.logo}</div>
           <div class="brand-text">
-            <h1>SaaS Properties</h1>
+            <h1>Workspace Engine</h1>
             <p>Control Centre</p>
           </div>
         </div>

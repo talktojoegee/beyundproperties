@@ -6,14 +6,14 @@ services:
     build:
       context: ..
       dockerfile: apps/api/Dockerfile
-    container_name: saas-properties-api
+    container_name: workspace-engine-api
     restart: unless-stopped
     ports:
       - '3000:3000'
     environment:
       NODE_ENV: development
       PORT: 3000
-      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/saas_properties
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/workspace_engine
       REDIS_URL: redis://redis:6379
     depends_on:
       postgres:
@@ -30,7 +30,7 @@ services:
       args:
         NEXT_PUBLIC_API_URL: http://localhost:3000/api/v1
         NEXT_PUBLIC_ROOT_DOMAIN: localhost
-    container_name: saas-properties-web
+    container_name: workspace-engine-web
     restart: unless-stopped
     ports:
       - '4300:4300'

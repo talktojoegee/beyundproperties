@@ -230,7 +230,7 @@ function AuthPage({
           </Link>
         </p>
         <p className="mt-4 text-center text-xs text-slate-400">
-          SaaS Properties
+          Workspace Engine
         </p>
       </div>
     </main>

@@ -1,10 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CRM & Accounting — SaaS Properties Admin</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <title>CRM & Accounting — Workspace Engine Admin</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <script src="assets/admin-theme.js"></script>
     <link rel="stylesheet" href="assets/admin.css" />
   </head>
@@ -16,8 +19,12 @@
     <script src="assets/admin.js"></script>
     <script>
       Admin.mountPage(
-        Admin.topbar('CRM & Accounting', 'Leads, invoices, payments, journal entries, and ledger health across tenants.', Admin.defaultActions()) +
-        `<div class="grid grid-kpi mb-3">
+        Admin.topbar(
+          'CRM & Accounting',
+          'Leads, invoices, payments, journal entries, and ledger health across tenants.',
+          Admin.defaultActions(),
+        ) +
+          `<div class="grid grid-kpi mb-3">
           <div class="card kpi blue"><div class="kpi-label">CRM invoices (30d)</div><div class="kpi-value">3,284</div><div class="kpi-trend up">$1.2M volume</div></div>
           <div class="card kpi green"><div class="kpi-label">Payments collected</div><div class="kpi-value">$984k</div><div class="kpi-trend up">81% collection rate</div></div>
           <div class="card kpi violet"><div class="kpi-label">Journal entries</div><div class="kpi-value">12,408</div><div class="kpi-trend neutral">Balanced</div></div>
@@ -36,8 +43,13 @@
           <tr><td>Greenfield PM</td><td>412</td><td class="mono">$284k</td><td class="mono">$18k</td><td>2,841</td></tr>
           <tr><td>Acme Estates</td><td>298</td><td class="mono">$192k</td><td class="mono">$12k</td><td>1,902</td></tr>
           <tr><td>Urban Living Co</td><td>186</td><td class="mono">$98k</td><td class="mono">$8k</td><td>1,104</td></tr>
-        </tbody></table></div></div>`);
-      Admin.renderChart('invoice-chart', [62, 28, 10], ['Paid', 'Pending', 'Overdue']);
+        </tbody></table></div></div>`,
+      );
+      Admin.renderChart(
+        'invoice-chart',
+        [62, 28, 10],
+        ['Paid', 'Pending', 'Overdue'],
+      );
     </script>
   </body>
 </html>

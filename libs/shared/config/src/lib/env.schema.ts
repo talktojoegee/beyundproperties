@@ -38,7 +38,7 @@ export const envSchema = z.object({
   ROOT_DOMAIN: z.string().default('localhost'),
   SMTP_HOST: z.string().default('localhost'),
   SMTP_PORT: z.coerce.number().default(1025),
-  SMTP_FROM: z.string().email().default('noreply@saas-properties.local'),
+  SMTP_FROM: z.string().email().default('noreply@workspace-engine.local'),
   MAILTRAP_API_TOKEN: optionalNonEmptyString,
   MAILTRAP_INBOX_ID: optionalNonEmptyString,
   MAILTRAP_USE_SANDBOX: z.preprocess((val) => {

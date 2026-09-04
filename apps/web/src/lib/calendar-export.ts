@@ -87,12 +87,12 @@ export function buildGoogleCalendarUrl(event: CalendarExportEvent) {
 export function buildAppleCalendarIcs(event: CalendarExportEvent) {
   const start = new Date(event.startAt);
   const end = new Date(event.endAt);
-  const uid = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}@saas-properties`;
+  const uid = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}@workspace-engine`;
 
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//SaaS Properties//Team Calendar//EN',
+    'PRODID:-//Workspace Engine//Team Calendar//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
@@ -111,7 +111,9 @@ export function buildAppleCalendarIcs(event: CalendarExportEvent) {
   lines.push(foldIcsLine(`SUMMARY:${escapeIcsText(event.title.trim())}`));
 
   if (event.description?.trim()) {
-    lines.push(foldIcsLine(`DESCRIPTION:${escapeIcsText(event.description.trim())}`));
+    lines.push(
+      foldIcsLine(`DESCRIPTION:${escapeIcsText(event.description.trim())}`),
+    );
   }
   if (event.location?.trim()) {
     lines.push(foldIcsLine(`LOCATION:${escapeIcsText(event.location.trim())}`));
@@ -139,11 +141,17 @@ export function openGoogleCalendarEvent(event: CalendarExportEvent) {
   window.open(buildGoogleCalendarUrl(event), '_blank', 'noopener,noreferrer');
 }
 
-export function canExportCalendarEvent(event: Partial<CalendarExportEvent>): event is CalendarExportEvent {
+export function canExportCalendarEvent(
+  event: Partial<CalendarExportEvent>,
+): event is CalendarExportEvent {
   if (!event.title?.trim() || !event.startAt || !event.endAt) {
     return false;
   }
   const start = new Date(event.startAt);
   const end = new Date(event.endAt);
-  return !Number.isNaN(start.getTime()) && !Number.isNaN(end.getTime()) && end >= start;
+  return (
+    !Number.isNaN(start.getTime()) &&
+    !Number.isNaN(end.getTime()) &&
+    end >= start
+  );
 }

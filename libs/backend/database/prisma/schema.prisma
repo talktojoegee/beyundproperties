@@ -305,7 +305,7 @@ model PlatformAdminActivityLog {
 
 model PlatformConfig {
   id              String   @id @default("platform")
-  name            String   @default("SaaS Properties") @db.VarChar(120)
+  name            String   @default("Workspace Engine") @db.VarChar(120)
   defaultCurrency String   @default("NGN") @map("default_currency") @db.VarChar(3)
   defaultTimezone String   @default("Africa/Lagos") @map("default_timezone") @db.VarChar(80)
   updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)

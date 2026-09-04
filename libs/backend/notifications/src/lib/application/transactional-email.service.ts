@@ -214,7 +214,7 @@ export class TransactionalEmailService {
     );
     const appName = this.configService.get<string>(
       'MAILTRAP_FROM_NAME',
-      'SaaS Properties',
+      'Workspace Engine',
     );
     const supportEmail = this.configService.get<string>(
       'MAILTRAP_FROM_EMAIL',

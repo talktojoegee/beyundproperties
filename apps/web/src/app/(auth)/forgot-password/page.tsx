@@ -4,7 +4,10 @@ import { requestPasswordReset } from '@saas/web-auth';
 import { ApiError } from '@saas/api-client';
 import { AppLogo } from '@saas/navigation';
 import { useAuthStore } from '@saas/stores';
-import { forgotPasswordSchema, type ForgotPasswordInput } from '@saas/validation';
+import {
+  forgotPasswordSchema,
+  type ForgotPasswordInput,
+} from '@saas/validation';
 import { Button, Input } from '@saas/ui';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { MailCheck } from 'lucide-react';
@@ -134,7 +137,7 @@ export default function ForgotPasswordPage() {
         ) : null}
 
         <p className="mt-4 text-center text-xs text-slate-400">
-          SaaS Properties
+          Workspace Engine
         </p>
       </div>
     </main>

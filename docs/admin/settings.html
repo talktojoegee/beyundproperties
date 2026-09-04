@@ -1,10 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Settings — SaaS Properties Admin</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <title>Settings — Workspace Engine Admin</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <script src="assets/admin-theme.js"></script>
     <link rel="stylesheet" href="assets/admin.css" />
   </head>
@@ -21,59 +24,306 @@
       const CURRENCY = { symbol: '₦', code: 'NGN' };
 
       const MODELS = [
-        ['GPT-4o', 'gpt-4o', 'OpenAI', 'LLM', 'chat / vision', 'Active', '$2.50 / 1M in', '640ms'],
-        ['GPT-4o-mini', 'gpt-4o-mini', 'OpenAI', 'LLM', 'chat', 'Active', '$0.15 / 1M in', '310ms'],
-        ['Claude 3.5 Sonnet', 'claude-3-5-sonnet', 'Anthropic', 'LLM', 'chat / vision', 'Active', '$3.00 / 1M in', '720ms'],
-        ['text-embedding-3-large', 'embed-3-large', 'OpenAI', 'Embedding', 'search', 'Active', '$0.13 / 1M', '95ms'],
-        ['Stable Diffusion XL', 'sdxl', 'Stability', 'Image', 'generation', 'Active', '$0.009 / img', '2.4s'],
-        ['DALL·E 3', 'dall-e-3', 'OpenAI', 'Image', 'generation', 'Beta', '$0.040 / img', '5.1s'],
-        ['Runway Gen-3', 'gen-3', 'Runway', 'Video', 'avatar / clip', 'Beta', '$0.05 / sec', '38s'],
-        ['ElevenLabs v2', 'eleven-v2', 'ElevenLabs', 'Voice', 'TTS', 'Beta', '$0.30 / 1k chars', '1.2s'],
-        ['Whisper Large v3', 'whisper-v3', 'OpenAI', 'Voice', 'STT', 'Disabled', '$0.006 / min', '—'],
+        [
+          'GPT-4o',
+          'gpt-4o',
+          'OpenAI',
+          'LLM',
+          'chat / vision',
+          'Active',
+          '$2.50 / 1M in',
+          '640ms',
+        ],
+        [
+          'GPT-4o-mini',
+          'gpt-4o-mini',
+          'OpenAI',
+          'LLM',
+          'chat',
+          'Active',
+          '$0.15 / 1M in',
+          '310ms',
+        ],
+        [
+          'Claude 3.5 Sonnet',
+          'claude-3-5-sonnet',
+          'Anthropic',
+          'LLM',
+          'chat / vision',
+          'Active',
+          '$3.00 / 1M in',
+          '720ms',
+        ],
+        [
+          'text-embedding-3-large',
+          'embed-3-large',
+          'OpenAI',
+          'Embedding',
+          'search',
+          'Active',
+          '$0.13 / 1M',
+          '95ms',
+        ],
+        [
+          'Stable Diffusion XL',
+          'sdxl',
+          'Stability',
+          'Image',
+          'generation',
+          'Active',
+          '$0.009 / img',
+          '2.4s',
+        ],
+        [
+          'DALL·E 3',
+          'dall-e-3',
+          'OpenAI',
+          'Image',
+          'generation',
+          'Beta',
+          '$0.040 / img',
+          '5.1s',
+        ],
+        [
+          'Runway Gen-3',
+          'gen-3',
+          'Runway',
+          'Video',
+          'avatar / clip',
+          'Beta',
+          '$0.05 / sec',
+          '38s',
+        ],
+        [
+          'ElevenLabs v2',
+          'eleven-v2',
+          'ElevenLabs',
+          'Voice',
+          'TTS',
+          'Beta',
+          '$0.30 / 1k chars',
+          '1.2s',
+        ],
+        [
+          'Whisper Large v3',
+          'whisper-v3',
+          'OpenAI',
+          'Voice',
+          'STT',
+          'Disabled',
+          '$0.006 / min',
+          '—',
+        ],
       ];
 
       const TENANTS = [
-        { name: 'Acme Estates', slug: 'acme-estates', status: 'active', mrr: 248, addons: 8, users: 24, plan: 'Scale' },
-        { name: 'Urban Living Co', slug: 'urban-living', status: 'active', mrr: 189, addons: 6, users: 18, plan: 'Growth' },
-        { name: 'Greenfield PM', slug: 'greenfield-pm', status: 'active', mrr: 312, addons: 11, users: 31, plan: 'Scale' },
-        { name: 'Skyline Rentals', slug: 'skyline-rentals', status: 'trial', mrr: 0, addons: 4, users: 7, plan: 'Trial' },
-        { name: 'Harbor Properties', slug: 'harbor-props', status: 'active', mrr: 156, addons: 5, users: 12, plan: 'Growth' },
-        { name: 'Northgate Homes', slug: 'northgate', status: 'suspended', mrr: 0, addons: 3, users: 9, plan: 'Starter' },
+        {
+          name: 'Acme Estates',
+          slug: 'acme-estates',
+          status: 'active',
+          mrr: 248,
+          addons: 8,
+          users: 24,
+          plan: 'Scale',
+        },
+        {
+          name: 'Urban Living Co',
+          slug: 'urban-living',
+          status: 'active',
+          mrr: 189,
+          addons: 6,
+          users: 18,
+          plan: 'Growth',
+        },
+        {
+          name: 'Greenfield PM',
+          slug: 'greenfield-pm',
+          status: 'active',
+          mrr: 312,
+          addons: 11,
+          users: 31,
+          plan: 'Scale',
+        },
+        {
+          name: 'Skyline Rentals',
+          slug: 'skyline-rentals',
+          status: 'trial',
+          mrr: 0,
+          addons: 4,
+          users: 7,
+          plan: 'Trial',
+        },
+        {
+          name: 'Harbor Properties',
+          slug: 'harbor-props',
+          status: 'active',
+          mrr: 156,
+          addons: 5,
+          users: 12,
+          plan: 'Growth',
+        },
+        {
+          name: 'Northgate Homes',
+          slug: 'northgate',
+          status: 'suspended',
+          mrr: 0,
+          addons: 3,
+          users: 9,
+          plan: 'Starter',
+        },
       ];
 
       const TICKETS = [
-        { id: 'TKT-4821', subject: 'Payroll run stuck in "processing"', tenant: 'Acme Estates', priority: 'urgent', status: 'open', channel: 'email', assignee: 'You', age: '18m', body: 'Our July payroll run has been stuck on processing for 40 minutes. 24 employees affected — payday is tomorrow. Please escalate.' },
-        { id: 'TKT-4820', subject: 'How do I enable annual billing?', tenant: 'Urban Living Co', priority: 'normal', status: 'open', channel: 'chat', assignee: 'Unassigned', age: '52m', body: 'We want to switch our CRM addon to annual billing to get the discount. Where is that setting?' },
-        { id: 'TKT-4818', subject: 'Invoice PDF shows wrong VAT', tenant: 'Greenfield PM', priority: 'high', status: 'pending', channel: 'email', assignee: 'Ada O.', age: '3h', body: 'The generated invoice PDF applies 7.5% VAT but our region should be 5%. Attaching a sample invoice.' },
-        { id: 'TKT-4815', subject: 'Request: bulk import properties', tenant: 'Harbor Properties', priority: 'low', status: 'open', channel: 'portal', assignee: 'Unassigned', age: '6h', body: 'Is there a CSV importer for properties? We are migrating ~300 units from a spreadsheet.' },
-        { id: 'TKT-4809', subject: 'MFA reset for finance lead', tenant: 'Northgate Homes', priority: 'high', status: 'open', channel: 'email', assignee: 'You', age: '1d', body: 'Our finance lead lost their authenticator device. Need an admin-assisted MFA reset. Verified identity over call.' },
+        {
+          id: 'TKT-4821',
+          subject: 'Payroll run stuck in "processing"',
+          tenant: 'Acme Estates',
+          priority: 'urgent',
+          status: 'open',
+          channel: 'email',
+          assignee: 'You',
+          age: '18m',
+          body: 'Our July payroll run has been stuck on processing for 40 minutes. 24 employees affected — payday is tomorrow. Please escalate.',
+        },
+        {
+          id: 'TKT-4820',
+          subject: 'How do I enable annual billing?',
+          tenant: 'Urban Living Co',
+          priority: 'normal',
+          status: 'open',
+          channel: 'chat',
+          assignee: 'Unassigned',
+          age: '52m',
+          body: 'We want to switch our CRM addon to annual billing to get the discount. Where is that setting?',
+        },
+        {
+          id: 'TKT-4818',
+          subject: 'Invoice PDF shows wrong VAT',
+          tenant: 'Greenfield PM',
+          priority: 'high',
+          status: 'pending',
+          channel: 'email',
+          assignee: 'Ada O.',
+          age: '3h',
+          body: 'The generated invoice PDF applies 7.5% VAT but our region should be 5%. Attaching a sample invoice.',
+        },
+        {
+          id: 'TKT-4815',
+          subject: 'Request: bulk import properties',
+          tenant: 'Harbor Properties',
+          priority: 'low',
+          status: 'open',
+          channel: 'portal',
+          assignee: 'Unassigned',
+          age: '6h',
+          body: 'Is there a CSV importer for properties? We are migrating ~300 units from a spreadsheet.',
+        },
+        {
+          id: 'TKT-4809',
+          subject: 'MFA reset for finance lead',
+          tenant: 'Northgate Homes',
+          priority: 'high',
+          status: 'open',
+          channel: 'email',
+          assignee: 'You',
+          age: '1d',
+          body: 'Our finance lead lost their authenticator device. Need an admin-assisted MFA reset. Verified identity over call.',
+        },
       ];
 
       const CHATS = [
-        { id: 'c1', name: 'Skyline Rentals', who: 'Tobi A.', status: 'live', unread: 2, last: 'The trial banner still shows after upgrade', ago: 'now' },
-        { id: 'c2', name: 'Urban Living Co', who: 'Grace M.', status: 'live', unread: 0, last: 'Perfect, that worked — thank you!', ago: '2m' },
-        { id: 'c3', name: 'Acme Estates', who: 'David K.', status: 'waiting', unread: 1, last: 'Can someone check our payroll ticket?', ago: '5m' },
-        { id: 'c4', name: 'Harbor Properties', who: 'Lena T.', status: 'idle', unread: 0, last: 'Will do, appreciate it.', ago: '22m' },
+        {
+          id: 'c1',
+          name: 'Skyline Rentals',
+          who: 'Tobi A.',
+          status: 'live',
+          unread: 2,
+          last: 'The trial banner still shows after upgrade',
+          ago: 'now',
+        },
+        {
+          id: 'c2',
+          name: 'Urban Living Co',
+          who: 'Grace M.',
+          status: 'live',
+          unread: 0,
+          last: 'Perfect, that worked — thank you!',
+          ago: '2m',
+        },
+        {
+          id: 'c3',
+          name: 'Acme Estates',
+          who: 'David K.',
+          status: 'waiting',
+          unread: 1,
+          last: 'Can someone check our payroll ticket?',
+          ago: '5m',
+        },
+        {
+          id: 'c4',
+          name: 'Harbor Properties',
+          who: 'Lena T.',
+          status: 'idle',
+          unread: 0,
+          last: 'Will do, appreciate it.',
+          ago: '22m',
+        },
       ];
 
       const CHAT_MESSAGES = {
         c1: [
-          { dir: 'in', text: 'Hi — we upgraded from trial to the Growth plan but still see the "trial ending" banner.', at: '10:02' },
-          { dir: 'out', text: 'Thanks for reaching out! Let me check your subscription status. One moment.', at: '10:03' },
-          { dir: 'out', text: 'I can see the upgrade went through at 09:58. The banner is cached — a hard refresh (Cmd/Ctrl+Shift+R) should clear it.', at: '10:04' },
-          { dir: 'in', text: 'The trial banner still shows after upgrade', at: '10:06' },
+          {
+            dir: 'in',
+            text: 'Hi — we upgraded from trial to the Growth plan but still see the "trial ending" banner.',
+            at: '10:02',
+          },
+          {
+            dir: 'out',
+            text: 'Thanks for reaching out! Let me check your subscription status. One moment.',
+            at: '10:03',
+          },
+          {
+            dir: 'out',
+            text: 'I can see the upgrade went through at 09:58. The banner is cached — a hard refresh (Cmd/Ctrl+Shift+R) should clear it.',
+            at: '10:04',
+          },
+          {
+            dir: 'in',
+            text: 'The trial banner still shows after upgrade',
+            at: '10:06',
+          },
         ],
         c2: [
-          { dir: 'in', text: 'How do I move CRM to annual billing?', at: '09:40' },
-          { dir: 'out', text: 'Go to Billing → Subscriptions → CRM and pick the Annual cycle. You get 20% off.', at: '09:41' },
+          {
+            dir: 'in',
+            text: 'How do I move CRM to annual billing?',
+            at: '09:40',
+          },
+          {
+            dir: 'out',
+            text: 'Go to Billing → Subscriptions → CRM and pick the Annual cycle. You get 20% off.',
+            at: '09:41',
+          },
           { dir: 'in', text: 'Perfect, that worked — thank you!', at: '09:43' },
         ],
         c3: [
-          { dir: 'in', text: 'Can someone check our payroll ticket? It is urgent.', at: '09:58' },
+          {
+            dir: 'in',
+            text: 'Can someone check our payroll ticket? It is urgent.',
+            at: '09:58',
+          },
         ],
         c4: [
-          { dir: 'in', text: 'Do you support bulk property import?', at: '09:20' },
-          { dir: 'out', text: 'A CSV importer is on the roadmap. I can share a template you can use with our API today.', at: '09:22' },
+          {
+            dir: 'in',
+            text: 'Do you support bulk property import?',
+            at: '09:20',
+          },
+          {
+            dir: 'out',
+            text: 'A CSV importer is on the roadmap. I can share a template you can use with our API today.',
+            at: '09:22',
+          },
           { dir: 'in', text: 'Will do, appreciate it.', at: '09:24' },
         ],
       };
@@ -81,11 +331,19 @@
       // ============================================================
       //  Helpers
       // ============================================================
-      const money = (n) => CURRENCY.symbol + Number(n).toLocaleString(undefined, { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+      const money = (n) =>
+        CURRENCY.symbol +
+        Number(n).toLocaleString(undefined, {
+          minimumFractionDigits: n % 1 ? 2 : 0,
+          maximumFractionDigits: 2,
+        });
 
       function computeAnnual(p) {
         const base = p.monthly * 12;
-        let annual = p.discountType === 'rate' ? base * (1 - p.discount / 100) : base - p.discount;
+        let annual =
+          p.discountType === 'rate'
+            ? base * (1 - p.discount / 100)
+            : base - p.discount;
         annual = Math.max(0, annual);
         const savings = base - annual;
         const savingsPct = base > 0 ? (savings / base) * 100 : 0;
@@ -93,11 +351,24 @@
       }
 
       const statusPill = (s) => {
-        const map = { active: 'healthy', trial: 'degraded', suspended: 'down', Active: 'healthy', Beta: 'planned', Disabled: 'down' };
+        const map = {
+          active: 'healthy',
+          trial: 'degraded',
+          suspended: 'down',
+          Active: 'healthy',
+          Beta: 'planned',
+          Disabled: 'down',
+        };
         return `<span class="status ${map[s] || 'healthy'}"><span class="dot"></span> ${s}</span>`;
       };
 
-      const initials = (name) => name.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+      const initials = (name) =>
+        name
+          .split(' ')
+          .map((w) => w[0])
+          .slice(0, 2)
+          .join('')
+          .toUpperCase();
 
       // ============================================================
       //  Tab panels
@@ -109,10 +380,10 @@
             <div class="form-field"><label>API URL</label><input type="text" value="http://localhost:3002/api/v1" readonly /></div>
             <div class="form-field"><label>Web URL</label><input type="text" value="http://localhost:4300" readonly /></div>
             <div class="form-field"><label>Root domain</label><input type="text" value="localhost" readonly /></div>
-            <div class="form-field"><label>Database</label><input type="text" value="postgresql://***@localhost:5432/saas_properties" readonly /></div>
+            <div class="form-field"><label>Database</label><input type="text" value="postgresql://***@localhost:5432/workspace_engine" readonly /></div>
           </div></div>
           <div class="card"><div class="card-header"><h3>Brand &amp; localization</h3></div><div class="card-body form-grid">
-            <div class="form-field"><label>Platform name</label><input type="text" value="SaaS Properties" /></div>
+            <div class="form-field"><label>Platform name</label><input type="text" value="Workspace Engine" /></div>
             <div class="form-field"><label>Default currency</label><select><option>USD ($)</option><option>NGN (₦)</option><option>GBP (£)</option><option>EUR (€)</option></select></div>
             <div class="form-field"><label>Default timezone</label><select><option>UTC</option><option>Africa/Lagos</option><option>Europe/London</option><option>America/New_York</option></select></div>
             <div class="form-field"><label>Date format</label><select><option>YYYY-MM-DD</option><option>DD/MM/YYYY</option><option>MM/DD/YYYY</option></select></div>
@@ -129,13 +400,38 @@
 
       function flagsPanel() {
         const flags = [
-          ['Creative Studio', 'AI avatar, image, and video generation', false, 'Beta'],
+          [
+            'Creative Studio',
+            'AI avatar, image, and video generation',
+            false,
+            'Beta',
+          ],
           ['Payroll GL posting', 'Auto journal entries on approval', true, ''],
-          ['Employee self-service payslips', 'PDF download from employee profile', true, ''],
-          ['HR attendance IP lock', 'Enforce office-network clock-in', true, ''],
+          [
+            'Employee self-service payslips',
+            'PDF download from employee profile',
+            true,
+            '',
+          ],
+          [
+            'HR attendance IP lock',
+            'Enforce office-network clock-in',
+            true,
+            '',
+          ],
           ['Stripe billing', 'Alternate payment provider', false, ''],
-          ['Annual billing discounts', 'Expose annual pricing to tenants', true, ''],
-          ['AI ticket triage', 'Auto-classify inbound support tickets', false, 'Beta'],
+          [
+            'Annual billing discounts',
+            'Expose annual pricing to tenants',
+            true,
+            '',
+          ],
+          [
+            'AI ticket triage',
+            'Auto-classify inbound support tickets',
+            false,
+            'Beta',
+          ],
           ['Live chat widget', 'In-app chat for tenant users', true, ''],
         ];
         return `
@@ -211,7 +507,9 @@
           discount: Number(item.annualDiscount) || 0,
           trial: Number(item.trialDays) || 0,
           tenants: Number(item.tenantCount) || 0,
-          dependencies: Array.isArray(item.dependencies) ? item.dependencies : [],
+          dependencies: Array.isArray(item.dependencies)
+            ? item.dependencies
+            : [],
         };
       }
 
@@ -252,7 +550,8 @@
       }
 
       function tenantsPanel() {
-        const rows = TENANTS.map((t) => `<tr>
+        const rows = TENANTS.map(
+          (t) => `<tr>
           <td><strong>${t.name}</strong><div class="mono muted" style="font-size:0.7rem">${t.slug}</div></td>
           <td>${statusPill(t.status)}</td>
           <td><span class="tag brand">${t.plan}</span></td>
@@ -265,7 +564,8 @@
             <a class="btn btn-ghost btn-sm" href="billing.html">Billing</a>
             <button class="btn btn-sm ${t.status === 'suspended' ? 'btn-ghost' : 'btn-danger'}" type="button">${t.status === 'suspended' ? 'Reactivate' : 'Suspend'}</button>
           </div></td>
-        </tr>`).join('');
+        </tr>`,
+        ).join('');
         return `
         <div class="toolbar">
           <input class="search-input" type="search" placeholder="Search tenant by name or slug…" />
@@ -282,7 +582,8 @@
       }
 
       function ticketsPanel() {
-        const list = TICKETS.map((t, i) => `
+        const list = TICKETS.map(
+          (t, i) => `
           <div class="list-row ${i === 0 ? 'active' : ''}" data-ticket="${t.id}">
             <span class="pri ${t.priority}"></span>
             <div style="flex:1;min-width:0">
@@ -290,7 +591,8 @@
               <div class="list-sub">${t.tenant} · ${t.id} · ${t.age}</div>
             </div>
             <span class="tag ${t.status === 'open' ? 'brand' : 'warn'}">${t.status}</span>
-          </div>`).join('');
+          </div>`,
+        ).join('');
         return `
         <div class="grid grid-kpi mb-3">
           <div class="card kpi blue"><div class="kpi-label">Open tickets</div><div class="kpi-value">${TICKETS.filter((t) => t.status === 'open').length}</div><div class="kpi-trend neutral">2 unassigned</div></div>
@@ -339,7 +641,8 @@
       }
 
       function chatPanel() {
-        const list = CHATS.map((c, i) => `
+        const list = CHATS.map(
+          (c, i) => `
           <div class="list-row ${i === 0 ? 'active' : ''}" data-chat="${c.id}">
             <div class="avatar sm">${initials(c.name)}</div>
             <div style="flex:1;min-width:0">
@@ -347,7 +650,8 @@
               <div class="list-sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.last}</div>
             </div>
             <div style="text-align:right"><div class="list-sub">${c.ago}</div>${c.unread ? `<span class="tag brand" style="margin-top:0.2rem">${c.unread}</span>` : `<span class="status ${c.status === 'live' ? 'healthy' : c.status === 'waiting' ? 'degraded' : 'planned'}" style="margin-top:0.2rem"><span class="dot"></span> ${c.status}</span>`}</div>
-          </div>`).join('');
+          </div>`,
+        ).join('');
         return `
         <div class="toolbar">
           <div style="display:flex;align-items:center;gap:0.6rem">
@@ -366,8 +670,12 @@
       }
 
       function chatWindow(c) {
-        const msgs = (CHAT_MESSAGES[c.id] || []).map((m) => `
-          <div class="msg ${m.dir}">${m.text}<div class="msg-meta">${m.dir === 'out' ? 'Agent' : c.who} · ${m.at}</div></div>`).join('');
+        const msgs = (CHAT_MESSAGES[c.id] || [])
+          .map(
+            (m) => `
+          <div class="msg ${m.dir}">${m.text}<div class="msg-meta">${m.dir === 'out' ? 'Agent' : c.who} · ${m.at}</div></div>`,
+          )
+          .join('');
         return `
           <div class="card-header">
             <div style="display:flex;align-items:center;gap:0.6rem"><div class="avatar sm">${initials(c.name)}</div><div><h3>${c.name}</h3><span class="meta">${c.who} · ${c.status}</span></div></div>
@@ -469,17 +777,35 @@
         { id: 'models', label: 'Model Registry', render: modelsPanel },
         { id: 'pricing', label: 'Addon Pricing', render: pricingPanel },
         { id: 'tenants', label: 'Tenant Ops', render: tenantsPanel },
-        { id: 'tickets', label: 'Support Tickets', render: ticketsPanel, count: TICKETS.filter((t) => t.status === 'open').length },
-        { id: 'chat', label: 'Live Chat', render: chatPanel, count: CHATS.reduce((n, c) => n + c.unread, 0) },
-        { id: 'integrations', label: 'Integrations', render: integrationsPanel },
+        {
+          id: 'tickets',
+          label: 'Support Tickets',
+          render: ticketsPanel,
+          count: TICKETS.filter((t) => t.status === 'open').length,
+        },
+        {
+          id: 'chat',
+          label: 'Live Chat',
+          render: chatPanel,
+          count: CHATS.reduce((n, c) => n + c.unread, 0),
+        },
+        {
+          id: 'integrations',
+          label: 'Integrations',
+          render: integrationsPanel,
+        },
         { id: 'security', label: 'Security', render: securityPanel },
       ];
 
       const state = { pricing: null, catalog: [] };
 
       function selectTab(id) {
-        document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === id));
-        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.dataset.panel === id));
+        document
+          .querySelectorAll('.tab')
+          .forEach((t) => t.classList.toggle('active', t.dataset.tab === id));
+        document
+          .querySelectorAll('.tab-panel')
+          .forEach((p) => p.classList.toggle('active', p.dataset.panel === id));
         if (id === 'pricing') wirePricing();
         if (id === 'tickets') wireTickets();
         if (id === 'chat') wireChats();
@@ -494,9 +820,10 @@
           <div class="card kpi green"><div class="kpi-label">Core (free)</div><div class="kpi-value">${state.catalog.filter((p) => p.core).length}</div></div>
           <div class="card kpi blue"><div class="kpi-label">Monthly catalog</div><div class="kpi-value">${money(monthly)}</div></div>
           <div class="card kpi cyan"><div class="kpi-label">Installs</div><div class="kpi-value">${tenants}</div></div>`;
-        document.getElementById('pricing-rows').innerHTML = state.catalog.map((p) => {
-          const c = computeAnnual(p);
-          return `<tr data-price-row="${p.slug}" style="cursor:pointer">
+        document.getElementById('pricing-rows').innerHTML = state.catalog
+          .map((p) => {
+            const c = computeAnnual(p);
+            return `<tr data-price-row="${p.slug}" style="cursor:pointer">
             <td><strong>${p.name}</strong>${p.core ? ' <span class="tag green">Core</span>' : ''}<div class="mono muted" style="font-size:0.7rem">${p.slug}</div></td>
             <td class="muted">${p.interval}</td>
             <td class="mono">${money(p.monthly)}${p.interval === 'year' ? '/yr billed' : '/mo'}</td>
@@ -504,7 +831,8 @@
             <td class="mono">${p.trial ? p.trial + 'd' : '—'}</td>
             <td class="mono">${p.tenants}</td>
           </tr>`;
-        }).join('');
+          })
+          .join('');
         document.querySelectorAll('[data-price-row]').forEach((row) => {
           row.onclick = () => loadPricing(row.dataset.priceRow);
         });
@@ -518,9 +846,11 @@
           renderPriceBook();
           const first = state.catalog.find((p) => !p.core) || state.catalog[0];
           if (first) loadPricing(first.slug);
-          if (status) status.textContent = `Loaded ${state.catalog.length} addons from the live catalog.`;
+          if (status)
+            status.textContent = `Loaded ${state.catalog.length} addons from the live catalog.`;
         } catch (err) {
-          if (status) status.textContent = err.message || 'Unable to load catalog.';
+          if (status)
+            status.textContent = err.message || 'Unable to load catalog.';
         }
       }
 
@@ -529,8 +859,14 @@
         if (!src) return;
         state.pricing = JSON.parse(JSON.stringify(src));
         document.getElementById('pricing-editing').textContent = src.name;
-        document.getElementById('pricing-editor').innerHTML = pricingEditor(state.pricing);
-        document.querySelectorAll('[data-price-row]').forEach((r) => r.classList.toggle('active', r.dataset.priceRow === slug));
+        document.getElementById('pricing-editor').innerHTML = pricingEditor(
+          state.pricing,
+        );
+        document
+          .querySelectorAll('[data-price-row]')
+          .forEach((r) =>
+            r.classList.toggle('active', r.dataset.priceRow === slug),
+          );
         bindEditor();
       }
 
@@ -550,7 +886,8 @@
           document.getElementById('pv-qtr').textContent = money(p.monthly * 3);
           document.getElementById('pv-half').textContent = money(p.monthly * 6);
           document.getElementById('pv-base').textContent = money(c.base);
-          document.getElementById('pv-save').textContent = '− ' + money(c.savings) + ' (' + Math.round(c.savingsPct) + '%)';
+          document.getElementById('pv-save').textContent =
+            '− ' + money(c.savings) + ' (' + Math.round(c.savingsPct) + '%)';
           document.getElementById('pv-annual').textContent = money(c.annual);
         };
         monthly.addEventListener('input', recompute);
@@ -559,13 +896,20 @@
         document.querySelectorAll('#ed-disc-type button').forEach((b) => {
           b.addEventListener('click', () => {
             p.discountType = b.dataset.disc;
-            document.querySelectorAll('#ed-disc-type button').forEach((x) => x.classList.toggle('active', x === b));
-            affix.textContent = p.discountType === 'rate' ? '%' : CURRENCY.symbol;
+            document
+              .querySelectorAll('#ed-disc-type button')
+              .forEach((x) => x.classList.toggle('active', x === b));
+            affix.textContent =
+              p.discountType === 'rate' ? '%' : CURRENCY.symbol;
             recompute();
           });
         });
-        document.getElementById('pricing-reload')?.addEventListener('click', () => void fetchCatalog());
-        document.getElementById('pricing-save')?.addEventListener('click', () => void savePricing());
+        document
+          .getElementById('pricing-reload')
+          ?.addEventListener('click', () => void fetchCatalog());
+        document
+          .getElementById('pricing-save')
+          ?.addEventListener('click', () => void savePricing());
       }
 
       async function savePricing() {
@@ -573,21 +917,27 @@
         const status = document.getElementById('pricing-status');
         if (!p || p.core) return;
         try {
-          const saved = await Admin.api.request(`/platform/addons/${p.slug}/pricing`, {
-            method: 'PATCH',
-            body: JSON.stringify({
-              price: p.monthly,
-              interval: 'month',
-              trialDays: p.trial,
-              annualDiscountType: p.discountType,
-              annualDiscount: p.discount,
-            }),
-          });
+          const saved = await Admin.api.request(
+            `/platform/addons/${p.slug}/pricing`,
+            {
+              method: 'PATCH',
+              body: JSON.stringify({
+                price: p.monthly,
+                interval: 'month',
+                trialDays: p.trial,
+                annualDiscountType: p.discountType,
+                annualDiscount: p.discount,
+              }),
+            },
+          );
           const mapped = mapCatalogItem({ ...saved, tenantCount: p.tenants });
-          state.catalog = state.catalog.map((item) => item.slug === mapped.slug ? mapped : item);
+          state.catalog = state.catalog.map((item) =>
+            item.slug === mapped.slug ? mapped : item,
+          );
           renderPriceBook();
           loadPricing(mapped.slug);
-          if (status) status.textContent = `Saved ${mapped.name}. Tenants will see the new price on the next marketplace refresh.`;
+          if (status)
+            status.textContent = `Saved ${mapped.name}. Tenants will see the new price on the next marketplace refresh.`;
         } catch (err) {
           if (status) status.textContent = err.message || 'Save failed.';
         }
@@ -621,7 +971,11 @@
       function showTicket(id) {
         const t = TICKETS.find((x) => x.id === id);
         document.getElementById('ticket-detail').innerHTML = ticketDetail(t);
-        document.querySelectorAll('[data-ticket]').forEach((r) => r.classList.toggle('active', r.dataset.ticket === id));
+        document
+          .querySelectorAll('[data-ticket]')
+          .forEach((r) =>
+            r.classList.toggle('active', r.dataset.ticket === id),
+          );
       }
 
       function wireTickets() {
@@ -635,7 +989,9 @@
       function showChat(id) {
         const c = CHATS.find((x) => x.id === id);
         document.getElementById('chat-window').innerHTML = chatWindow(c);
-        document.querySelectorAll('[data-chat]').forEach((r) => r.classList.toggle('active', r.dataset.chat === id));
+        document
+          .querySelectorAll('[data-chat]')
+          .forEach((r) => r.classList.toggle('active', r.dataset.chat === id));
         const scroll = document.getElementById('chat-scroll');
         if (scroll) scroll.scrollTop = scroll.scrollHeight;
       }
@@ -651,7 +1007,14 @@
         const input = document.getElementById('chat-input');
         if (!input || !input.value.trim()) return;
         CHAT_MESSAGES[id] = CHAT_MESSAGES[id] || [];
-        CHAT_MESSAGES[id].push({ dir: 'out', text: input.value.trim(), at: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+        CHAT_MESSAGES[id].push({
+          dir: 'out',
+          text: input.value.trim(),
+          at: new Date().toLocaleTimeString([], {
+            hour: '2-digit',
+            minute: '2-digit',
+          }),
+        });
         showChat(id);
       }
 
@@ -661,14 +1024,21 @@
       //  Render
       // ============================================================
       const tabBar = `<div class="tabs">${TABS.map((t, i) => `<button class="tab ${i === 0 ? 'active' : ''}" data-tab="${t.id}" onclick="Settings.selectTab('${t.id}')">${t.label}${t.count ? `<span class="tab-count">${t.count}</span>` : ''}</button>`).join('')}</div>`;
-      const panels = TABS.map((t, i) => `<div class="tab-panel ${i === 0 ? 'active' : ''}" data-panel="${t.id}">${t.render()}</div>`).join('');
+      const panels = TABS.map(
+        (t, i) =>
+          `<div class="tab-panel ${i === 0 ? 'active' : ''}" data-panel="${t.id}">${t.render()}</div>`,
+      ).join('');
 
       Admin.mountPage(
         Admin.topbar(
           'Platform Settings',
           'Environment, feature flags, model registry, addon pricing, tenant operations, and support.',
-          Admin.defaultActions() + '<button class="btn btn-primary" type="button">Save changes</button>'
-        ) + tabBar + panels);
+          Admin.defaultActions() +
+            '<button class="btn btn-primary" type="button">Save changes</button>',
+        ) +
+          tabBar +
+          panels,
+      );
     </script>
   </body>
 </html>

@@ -3,6 +3,6 @@ import { Injectable } from '@nestjs/common';
 @Injectable()
 export class AppService {
   getHealth(): { status: string; service: string } {
-    return { status: 'ok', service: 'saas-properties-api' };
+    return { status: 'ok', service: 'workspace-engine-api' };
   }
 }

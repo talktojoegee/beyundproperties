@@ -51,7 +51,7 @@ export function LandingNavbar() {
             <Building2 className="h-5 w-5" />
           </div>
           <span className="truncate text-sm font-semibold text-slate-900 dark:text-white">
-            SaaS Properties
+            Workspace Engine
           </span>
         </Link>
 

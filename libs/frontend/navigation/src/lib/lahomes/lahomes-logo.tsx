@@ -28,7 +28,7 @@ export function LahomesSidebarBrand({
         className="saas-sidebar-brand text-decoration-none d-flex align-items-center"
       >
         <BrandIcon size="sm" />
-        <span className="saas-brand-name fw-semibold">SaaS Properties</span>
+        <span className="saas-brand-name fw-semibold">Workspace Engine</span>
       </Link>
     </div>
   );
@@ -39,11 +39,11 @@ export function LahomesAuthLogo({ href = '/' }: { href?: string }) {
     <div className="mx-auto mb-4 text-center auth-logo">
       <Link href={href} className="logo-dark text-decoration-none">
         <BrandIcon />
-        <div className="fw-bold text-dark mt-2 fs-16">SaaS Properties</div>
+        <div className="fw-bold text-dark mt-2 fs-16">Workspace Engine</div>
       </Link>
       <Link href={href} className="logo-light text-decoration-none">
         <BrandIcon />
-        <div className="fw-bold text-white mt-2 fs-16">SaaS Properties</div>
+        <div className="fw-bold text-white mt-2 fs-16">Workspace Engine</div>
       </Link>
     </div>
   );

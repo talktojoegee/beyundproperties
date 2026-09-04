@@ -1,10 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>System Health — SaaS Properties Admin</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <title>System Health — Workspace Engine Admin</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <script src="assets/admin-theme.js"></script>
     <link rel="stylesheet" href="assets/admin.css" />
   </head>
@@ -16,8 +19,12 @@
     <script src="assets/admin.js"></script>
     <script>
       Admin.mountPage(
-        Admin.topbar('System Health', 'Service uptime, dependency checks, and SLA tracking.', Admin.defaultActions()) +
-        `<div class="grid grid-kpi mb-3">
+        Admin.topbar(
+          'System Health',
+          'Service uptime, dependency checks, and SLA tracking.',
+          Admin.defaultActions(),
+        ) +
+          `<div class="grid grid-kpi mb-3">
           <div class="card kpi green"><div class="kpi-label">Platform uptime (30d)</div><div class="kpi-value">99.98%</div><div class="kpi-trend up">SLA 99.9%</div></div>
           <div class="card kpi blue"><div class="kpi-label">Healthy services</div><div class="kpi-value">6 / 7</div><div class="kpi-trend neutral">Stripe not configured</div></div>
           <div class="card kpi cyan"><div class="kpi-label">Mean response time</div><div class="kpi-value">62ms</div><div class="kpi-trend up">Improved 8%</div></div>
@@ -34,9 +41,14 @@
           </div></div>
         </div>
         <div class="section-title">Uptime history</div>
-        <div class="card"><div class="card-body"><div class="chart-wrap" id="uptime-chart"></div></div></div>`);
+        <div class="card"><div class="card-body"><div class="chart-wrap" id="uptime-chart"></div></div></div>`,
+      );
       Admin.renderServices('service-list');
-      Admin.renderChart('uptime-chart', [100, 100, 99.9, 100, 100, 99.8, 100], ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']);
+      Admin.renderChart(
+        'uptime-chart',
+        [100, 100, 99.9, 100, 100, 99.8, 100],
+        ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      );
     </script>
   </body>
 </html>

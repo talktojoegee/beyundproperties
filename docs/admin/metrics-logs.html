@@ -1,10 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Metrics & Logs — SaaS Properties Admin</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <title>Metrics & Logs — Workspace Engine Admin</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <script src="assets/admin-theme.js"></script>
     <link rel="stylesheet" href="assets/admin.css" />
   </head>
@@ -16,8 +19,12 @@
     <script src="assets/admin.js"></script>
     <script>
       Admin.mountPage(
-        Admin.topbar('Metrics & Logs', 'Request metrics, error rates, and platform audit stream.', Admin.defaultActions()) +
-        `<div class="grid grid-kpi mb-3">
+        Admin.topbar(
+          'Metrics & Logs',
+          'Request metrics, error rates, and platform audit stream.',
+          Admin.defaultActions(),
+        ) +
+          `<div class="grid grid-kpi mb-3">
           <div class="card kpi blue"><div class="kpi-label">Requests / min</div><div class="kpi-value">1,284</div><div class="kpi-trend up">Peak 2,104</div></div>
           <div class="card kpi green"><div class="kpi-label">Success rate</div><div class="kpi-value">99.4%</div><div class="kpi-trend neutral">24h rolling</div></div>
           <div class="card kpi violet"><div class="kpi-label">4xx errors</div><div class="kpi-value">42</div><div class="kpi-trend neutral">Mostly 401</div></div>
@@ -38,16 +45,49 @@
           <div class="card"><div class="card-header"><h3>Error rate</h3><span class="meta">Last 24 hours</span></div><div class="card-body"><div class="chart-wrap" id="error-chart"></div></div></div>
         </div>
         <div class="section-title">Live log stream</div>
-        <div class="card"><div class="card-body"><div class="log-viewer" id="log-viewer"></div></div></div>`);
-      Admin.renderChart('error-chart', [2, 1, 4, 3, 2, 5, 3], ['00', '04', '08', '12', '16', '20', 'now']);
+        <div class="card"><div class="card-body"><div class="log-viewer" id="log-viewer"></div></div></div>`,
+      );
+      Admin.renderChart(
+        'error-chart',
+        [2, 1, 4, 3, 2, 5, 3],
+        ['00', '04', '08', '12', '16', '20', 'now'],
+      );
       Admin.renderLogs('log-viewer', [
-        { time: '22:41:02', level: 'info', msg: 'api GET /api/v1/properties?page=1 — 200 68ms tenant=acme-estates' },
-        { time: '22:40:58', level: 'warn', msg: 'media upload slow path tenant=urban-living duration=2.8s size=4.2MB' },
-        { time: '22:40:44', level: 'info', msg: 'auth login success user=helene@acme.com tenant=acme-estates' },
-        { time: '22:40:31', level: 'error', msg: 'billing stripe webhook skipped — STRIPE_SECRET_KEY missing' },
-        { time: '22:40:12', level: 'info', msg: 'payroll run PR-2026-06 approved tenant=acme-estates' },
-        { time: '22:39:55', level: 'warn', msg: 'postgres pool utilization 18/20 connections' },
-        { time: '22:39:40', level: 'info', msg: 'hr attendance clock-out employee=… duration=7h 42m' },
+        {
+          time: '22:41:02',
+          level: 'info',
+          msg: 'api GET /api/v1/properties?page=1 — 200 68ms tenant=acme-estates',
+        },
+        {
+          time: '22:40:58',
+          level: 'warn',
+          msg: 'media upload slow path tenant=urban-living duration=2.8s size=4.2MB',
+        },
+        {
+          time: '22:40:44',
+          level: 'info',
+          msg: 'auth login success user=helene@acme.com tenant=acme-estates',
+        },
+        {
+          time: '22:40:31',
+          level: 'error',
+          msg: 'billing stripe webhook skipped — STRIPE_SECRET_KEY missing',
+        },
+        {
+          time: '22:40:12',
+          level: 'info',
+          msg: 'payroll run PR-2026-06 approved tenant=acme-estates',
+        },
+        {
+          time: '22:39:55',
+          level: 'warn',
+          msg: 'postgres pool utilization 18/20 connections',
+        },
+        {
+          time: '22:39:40',
+          level: 'info',
+          msg: 'hr attendance clock-out employee=… duration=7h 42m',
+        },
       ]);
     </script>
   </body>

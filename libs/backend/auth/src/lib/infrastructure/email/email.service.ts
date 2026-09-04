@@ -83,7 +83,7 @@ export class EmailService {
 
     const from = this.configService.get<string>(
       'SMTP_FROM',
-      'noreply@saas-properties.local',
+      'noreply@workspace-engine.local',
     );
 
     this.logger.warn(
@@ -105,7 +105,7 @@ export class EmailService {
     );
     const fromName = this.configService.get<string>(
       'MAILTRAP_FROM_NAME',
-      'SaaS Properties',
+      'Workspace Engine',
     );
     const inboxId = this.configService.get<string>('MAILTRAP_INBOX_ID');
     const useSandbox = this.isMailtrapSandboxEnabled() || Boolean(inboxId);
@@ -373,7 +373,7 @@ export class EmailService {
     );
     const appName = this.configService.get<string>(
       'MAILTRAP_FROM_NAME',
-      'SaaS Properties',
+      'Workspace Engine',
     );
     const supportEmail = this.configService.get<string>(
       'MAILTRAP_FROM_EMAIL',
@@ -448,7 +448,7 @@ export class EmailService {
     );
     const appName = this.configService.get<string>(
       'MAILTRAP_FROM_NAME',
-      'SaaS Properties',
+      'Workspace Engine',
     );
     const link = `${appUrl}/reset-password?token=${encodeURIComponent(token)}`;
     const params = { resetUrl: link, tenantName, appName };

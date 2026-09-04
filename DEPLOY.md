@@ -1,6 +1,6 @@
 # Deployment Guide
 
-Production deployment for the SaaS Properties monorepo using Docker Compose.
+Production deployment for the Workspace Engine monorepo using Docker Compose.
 
 ## Architecture
 
@@ -14,12 +14,12 @@ Production deployment for the SaaS Properties monorepo using Docker Compose.
                     └─────────────┘     └──────────────┘
 ```
 
-| Service    | Image                 | Port (default) |
-| ---------- | --------------------- | -------------- |
-| `web`      | `saas-properties-web` | 4200           |
-| `api`      | `saas-properties-api` | 3000           |
-| `postgres` | `postgres:16-alpine`  | internal only  |
-| `redis`    | `redis:7-alpine`      | internal only  |
+| Service    | Image                  | Port (default) |
+| ---------- | ---------------------- | -------------- |
+| `web`      | `workspace-engine-web` | 4200           |
+| `api`      | `workspace-engine-api` | 3000           |
+| `postgres` | `postgres:16-alpine`   | internal only  |
+| `redis`    | `redis:7-alpine`       | internal only  |
 
 ## Prerequisites
 
@@ -62,7 +62,7 @@ With the stack running and Postgres reachable:
 
 ```bash
 # Point DATABASE_URL at the compose Postgres port if running seed from host:
-export DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/saas_properties
+export DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/workspace_engine
 pnpm db:seed
 ```
 
@@ -72,7 +72,7 @@ pnpm db:seed
 
 ```bash
 curl http://localhost:3000/api/v1/health
-# {"status":"ok","service":"saas-properties-api"}
+# {"status":"ok","service":"workspace-engine-api"}
 
 open http://localhost:4200
 ```
@@ -164,8 +164,8 @@ GitHub Actions runs lint, test, and build on every PR. On `main`, it also verifi
 For registry-based deploys, push images and pull on your server:
 
 ```bash
-docker tag saas-properties-api:latest registry.example.com/saas-properties-api:latest
-docker push registry.example.com/saas-properties-api:latest
+docker tag workspace-engine-api:latest registry.example.com/workspace-engine-api:latest
+docker push registry.example.com/workspace-engine-api:latest
 ```
 
 ## Development vs production compose
@@ -188,7 +188,7 @@ pnpm dev:web            # Web on :4200
 
 **API fails on startup — environment validation**
 
-Check API logs: `docker logs saas-properties-api`. Ensure JWT secrets are at least 32 characters.
+Check API logs: `docker logs workspace-engine-api`. Ensure JWT secrets are at least 32 characters.
 
 **Web shows wrong API URL**
 

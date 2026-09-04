@@ -54,7 +54,7 @@ export class PlatformSettingsService {
     return this.prisma.platformConfig.create({
       data: {
         id: PLATFORM_CONFIG_ID,
-        name: 'SaaS Properties',
+        name: 'Workspace Engine',
         defaultCurrency: DEFAULT_PLATFORM_CURRENCY,
         defaultTimezone: 'Africa/Lagos',
       },

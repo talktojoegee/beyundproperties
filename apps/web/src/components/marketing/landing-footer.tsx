@@ -36,7 +36,7 @@ export function LandingFooter() {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="text-lg font-bold text-slate-900 dark:text-white">
-              SaaS Properties
+              Workspace Engine
             </p>
             <p className="mt-2 max-w-xs text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               One modular platform for business operations. Pay for what you
@@ -64,7 +64,7 @@ export function LandingFooter() {
           ))}
         </div>
         <div className="mt-10 border-t border-slate-200/80 pt-6 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
-          © {new Date().getFullYear()} SaaS Properties. All rights reserved.
+          © {new Date().getFullYear()} Workspace Engine. All rights reserved.
         </div>
       </div>
     </footer>

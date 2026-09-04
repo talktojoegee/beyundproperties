@@ -56,7 +56,7 @@ export class TenancyReminderService {
     const workspaceName = workspace?.name?.trim() || 'Property Management';
     const appName =
       this.configService.get<string>('MAILTRAP_FROM_NAME')?.trim() ||
-      'SaaS Properties';
+      'Workspace Engine';
 
     const lease = input.leaseId
       ? await this.prisma.lease.findFirst({
