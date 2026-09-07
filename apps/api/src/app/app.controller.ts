@@ -1,6 +1,6 @@
 import { Controller, Get } from '@nestjs/common';
 import { Public } from '@saas/backend-core';
-import { SkipTenant } from '@saas/tenancy';
+import { SkipTenant } from '@saas/tenancy/decorators';
 import * as Sentry from '@sentry/nestjs';
 import { AppService } from './app.service';
 

@@ -7,7 +7,7 @@ import {
   OnModuleInit,
   UnauthorizedException,
 } from '@nestjs/common';
-import { PasswordService } from '@saas/auth';
+import { PasswordService } from '@saas/auth/password';
 import { SYSTEM_ROLES } from '@saas/constants';
 import { Prisma, PrismaService } from '@saas/database';
 import {
@@ -279,7 +279,9 @@ export class PlatformAdminsService implements OnModuleInit {
       adminUserId: id,
       actorAdminUserId: actorId,
       action: 'password_changed',
-      summary: isSelf ? 'Password changed' : 'Password reset by another operator',
+      summary: isSelf
+        ? 'Password changed'
+        : 'Password reset by another operator',
       ipAddress,
     });
 
@@ -330,7 +332,9 @@ export class PlatformAdminsService implements OnModuleInit {
   async create(input: CreatePlatformAdminInput, actorId: string) {
     await this.assertActorCanWrite(actorId);
     const email = input.email.trim().toLowerCase();
-    const existing = await this.prisma.adminUser.findUnique({ where: { email } });
+    const existing = await this.prisma.adminUser.findUnique({
+      where: { email },
+    });
     if (existing) {
       throw new ConflictException('An admin with this email already exists');
     }
@@ -410,7 +414,9 @@ export class PlatformAdminsService implements OnModuleInit {
       : undefined;
 
     if (nextRoleIds) {
-      await this.prisma.adminUserRole.deleteMany({ where: { adminUserId: id } });
+      await this.prisma.adminUserRole.deleteMany({
+        where: { adminUserId: id },
+      });
       await this.prisma.adminUserRole.createMany({
         data: nextRoleIds.map((roleId) => ({ adminUserId: id, roleId })),
       });

@@ -2311,6 +2311,136 @@ export interface CalendarEntryDto {
   updatedAt: string;
 }
 
+export interface ChatMemberDto {
+  membershipId: string;
+  userId: string;
+  firstName: string | null;
+  lastName: string | null;
+  email: string;
+  avatarUrl: string | null;
+  role: 'member' | 'admin';
+}
+
+export interface ChatAttachmentDto {
+  id: string;
+  mediaFileId: string;
+  fileName: string;
+  mimeType: string | null;
+  fileSize: number | null;
+  url: string;
+}
+
+export interface ChatMessageDto {
+  id: string;
+  roomId: string;
+  body: string;
+  createdAt: string;
+  sender: ChatMemberDto;
+  attachments: ChatAttachmentDto[];
+  /** True when other participants have read up to/past this message. */
+  readByPeers: boolean;
+}
+
+export interface ChatRoomDto {
+  id: string;
+  type: 'dm' | 'group';
+  name: string | null;
+  title: string;
+  updatedAt: string;
+  unreadCount: number;
+  /** Earliest peer last-read cursor used for receipts (ISO). */
+  peerReadAt: string | null;
+  members: ChatMemberDto[];
+  lastMessage: ChatMessageDto | null;
+}
+
+export interface ChatUnreadSummaryDto {
+  totalUnread: number;
+  rooms: Array<{ roomId: string; unreadCount: number }>;
+}
+
+export type OfficeMemoKind = 'memo' | 'circular' | 'notice' | 'directive';
+export type OfficeMemoPriority = 'normal' | 'urgent' | 'confidential';
+export type OfficeMemoStatus = 'draft' | 'published' | 'archived';
+export type OfficeMemoAudience = 'all_staff' | 'departments' | 'members';
+export type OfficeMemoFolder = 'inbox' | 'sent' | 'drafts';
+
+export interface OfficeMemoPersonDto {
+  membershipId: string;
+  userId: string;
+  email: string;
+  firstName: string | null;
+  lastName: string | null;
+  displayName: string;
+}
+
+export interface OfficeMemoDepartmentDto {
+  id: string;
+  name: string;
+}
+
+export interface OfficeMemoListItemDto {
+  id: string;
+  referenceNo: string;
+  kind: OfficeMemoKind;
+  priority: OfficeMemoPriority;
+  status: OfficeMemoStatus;
+  audience: OfficeMemoAudience;
+  subject: string;
+  requiresAcknowledgement: boolean;
+  publishedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+  author: OfficeMemoPersonDto;
+  unread: boolean;
+  acknowledged: boolean;
+  recipientCount: number;
+  acknowledgedCount: number;
+}
+
+export interface OfficeMemoDetailDto extends OfficeMemoListItemDto {
+  body: string;
+  departments: OfficeMemoDepartmentDto[];
+  myReadAt: string | null;
+  myAcknowledgedAt: string | null;
+  canAcknowledge: boolean;
+  canEdit: boolean;
+  canArchive: boolean;
+}
+
+export interface OfficeMemoDirectoryDto {
+  members: OfficeMemoPersonDto[];
+  departments: OfficeMemoDepartmentDto[];
+}
+
+export interface OfficeMemoFolderCountsDto {
+  inbox: number;
+  inboxUnread: number;
+  sent: number;
+  drafts: number;
+}
+
+export interface InAppNotificationDto {
+  id: string;
+  tenantId: string;
+  userId: string;
+  membershipId: string | null;
+  category: string;
+  type: string;
+  title: string;
+  body: string | null;
+  href: string | null;
+  addonSlug: string | null;
+  metadata: Record<string, unknown> | null;
+  readAt: string | null;
+  createdAt: string;
+}
+
+export interface InAppNotificationListDto {
+  unreadCount: number;
+  items: InAppNotificationDto[];
+}
+
 export interface LogisticsPartyDto {
   name: string;
   phone: string;

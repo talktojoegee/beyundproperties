@@ -15,6 +15,8 @@ import {
   getAddonLifecycleState,
   getAddonLifecycleLabel,
   getAddonScheduleCaption,
+  findUnmetPaidDependency,
+  formatPaidDependencyRequirement,
   isAddonActiveForTenant,
 } from '../../lib/marketplace-utils';
 import { isAddonCheckoutEligible } from './selection-toolbar';
@@ -24,6 +26,9 @@ export function AddonCatalogCard({
   addon,
   tenantAddon,
   subscription,
+  catalogBySlug,
+  installedBySlug,
+  subscriptionBySlug,
   isSelected,
   isCheckingOut,
   enabledProvidersCount,
@@ -37,6 +42,9 @@ export function AddonCatalogCard({
   addon: AddonCatalogItemDto;
   tenantAddon?: TenantAddonDto;
   subscription?: AddonSubscriptionDto;
+  catalogBySlug: Map<string, AddonCatalogItemDto>;
+  installedBySlug: Map<string, TenantAddonDto>;
+  subscriptionBySlug: Map<string, AddonSubscriptionDto>;
   isSelected: boolean;
   isCheckingOut: boolean;
   enabledProvidersCount: number;
@@ -49,6 +57,12 @@ export function AddonCatalogCard({
 }) {
   const isActiveForTenant = isAddonActiveForTenant(tenantAddon, subscription);
   const lifecycle = getAddonLifecycleState(tenantAddon, subscription);
+  const unmetPaidDependency = findUnmetPaidDependency(
+    addon,
+    catalogBySlug,
+    installedBySlug,
+    subscriptionBySlug,
+  );
   const expired = Boolean(
     tenantAddon &&
       isExpiredAddonEntitlement({
@@ -145,8 +159,11 @@ export function AddonCatalogCard({
       ) : null}
 
       {(addon.dependencies ?? []).length > 0 ? (
-        <p className="mb-4 text-xs text-slate-500 dark:text-slate-400">
-          Requires: {(addon.dependencies ?? []).join(', ')}
+        <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">
+          Requires:{' '}
+          {(addon.dependencies ?? [])
+            .map((slug) => catalogBySlug.get(slug)?.name ?? slug)
+            .join(', ')}
         </p>
       ) : null}
 
@@ -159,6 +176,7 @@ export function AddonCatalogCard({
           offersTrial={offersTrial}
           enabledProvidersCount={enabledProvidersCount}
           isCheckingOut={isCheckingOut}
+          unmetPaidDependency={unmetPaidDependency}
           onCheckout={onCheckout}
           onError={onError}
           onBanner={onBanner}
@@ -180,7 +198,18 @@ export function AddonCatalogCard({
               type="button"
               size="sm"
               disabled={isCheckingOut || enabledProvidersCount === 0}
-              onClick={onCheckout}
+              onClick={() => {
+                if (unmetPaidDependency) {
+                  onError(
+                    formatPaidDependencyRequirement(
+                      addon.name,
+                      unmetPaidDependency.name,
+                    ),
+                  );
+                  return;
+                }
+                onCheckout();
+              }}
             >
               {isCheckingOut
                 ? 'Opening payment…'

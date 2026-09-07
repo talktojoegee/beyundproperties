@@ -17,6 +17,8 @@ export * from './lib/leave.schemas';
 export * from './lib/payroll.schemas';
 export * from './lib/projects.schemas';
 export * from './lib/calendar.schemas';
+export * from './lib/chat.schemas';
+export * from './lib/memo.schemas';
 export * from './lib/agents.schemas';
 export * from './lib/project-finance.schemas';
 export * from './lib/media.schemas';

@@ -32,7 +32,11 @@ import {
   startCheckoutQueue,
 } from '../../../lib/checkout-queue';
 import { completeBillingCheckout } from '../../../lib/billing-checkout';
-import { getAddonCheckoutAction } from '../../../lib/marketplace-utils';
+import {
+  getAddonCheckoutAction,
+  findUnmetPaidDependency,
+  formatPaidDependencyRequirement,
+} from '../../../lib/marketplace-utils';
 import {
   filterMarketplaceCatalog,
   filterMarketplaceByPricingTab,
@@ -97,6 +101,10 @@ export function MarketplaceClient() {
   const subscriptionBySlug = useMemo(
     () => new Map((subscriptions ?? []).map((item) => [item.addonSlug, item])),
     [subscriptions],
+  );
+  const catalogBySlug = useMemo(
+    () => new Map((catalog ?? []).map((item) => [item.slug, item])),
+    [catalog],
   );
 
   const filteredCatalog = useMemo(
@@ -248,6 +256,20 @@ export function MarketplaceClient() {
       return;
     }
 
+    const catalogItem = catalogBySlug.get(slug);
+    if (catalogItem) {
+      const unmet = findUnmetPaidDependency(
+        catalogItem,
+        catalogBySlug,
+        installedBySlug,
+        subscriptionBySlug,
+      );
+      if (unmet) {
+        setError(formatPaidDependencyRequirement(catalogItem.name, unmet.name));
+        return;
+      }
+    }
+
     setError(null);
     setCheckoutSlug(slug);
     if (queueRemaining.length > 0) {
@@ -346,6 +368,9 @@ export function MarketplaceClient() {
             addon={addon}
             tenantAddon={installedBySlug.get(addon.slug)}
             subscription={subscriptionBySlug.get(addon.slug)}
+            catalogBySlug={catalogBySlug}
+            installedBySlug={installedBySlug}
+            subscriptionBySlug={subscriptionBySlug}
             isSelected={selectedSlugs.has(addon.slug)}
             isCheckingOut={checkoutSlug === addon.slug}
             enabledProvidersCount={enabledProviders.length}
@@ -549,6 +574,8 @@ export function MarketplaceClient() {
         subscription={
           selectedAddon ? subscriptionBySlug.get(selectedAddon.slug) : undefined
         }
+        installedBySlug={installedBySlug}
+        subscriptionBySlug={subscriptionBySlug}
         open={Boolean(selectedAddon)}
         onClose={() => setSelectedAddonSlug(null)}
         onSelectAddon={setSelectedAddonSlug}

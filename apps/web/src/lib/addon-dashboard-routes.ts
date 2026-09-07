@@ -12,6 +12,8 @@ const DEDICATED_ADDON_DASHBOARD_PATHS: Record<string, string> = {
   payroll: '/dashboard/payroll',
   projects: '/dashboard/projects',
   calendar: '/dashboard/calendar',
+  chat: '/dashboard/chat',
+  memo: '/dashboard/memo',
   agents: '/dashboard/agents',
   inspection: '/dashboard/inspection',
   tenancy: '/dashboard/properties/tenancy',

@@ -15,6 +15,16 @@ import {
   buildPasswordResetEmailHtml,
   buildPasswordResetEmailText,
 } from './password-reset-email.template';
+import {
+  buildAuthLifecycleEmailHtml,
+  buildAuthLifecycleEmailText,
+  defaultAuthEmailSubject,
+} from './auth-lifecycle-email.template';
+import {
+  buildEmployeeWelcomeEmailHtml,
+  buildEmployeeWelcomeEmailText,
+  type EmployeeWelcomeEmailTemplateParams,
+} from './employee-welcome-email.template';
 
 export interface EmailMessage {
   to: string;
@@ -334,9 +344,18 @@ export class EmailService {
     // Fallback if templates are not seeded yet
     await this.send({
       to: context.email,
-      subject: `Verify your email for ${context.tenantName}`,
-      html: `<p>Hi ${variables.firstName},</p><p>Click <a href="${verifyUrl}">here</a> to verify your email for <strong>${context.tenantName}</strong>.</p>`,
-      text: `Verify your email: ${verifyUrl}`,
+      subject: this.applyMergeTags(
+        defaultAuthEmailSubject('auth_verify_email'),
+        variables,
+      ),
+      html: this.applyMergeTags(
+        buildAuthLifecycleEmailHtml('auth_verify_email'),
+        variables,
+      ),
+      text: this.applyMergeTags(
+        buildAuthLifecycleEmailText('auth_verify_email'),
+        variables,
+      ),
     });
   }
 
@@ -354,12 +373,32 @@ export class EmailService {
       return;
     }
 
-    const dashboardUrl = variables.dashboardUrl;
     await this.send({
       to: context.email,
-      subject: `Welcome to ${context.tenantName}`,
-      html: `<p>Hi ${variables.firstName},</p><p>Your workspace <strong>${context.tenantName}</strong> is ready. <a href="${dashboardUrl}">Open dashboard</a></p>`,
-      text: `Welcome to ${context.tenantName}. Open dashboard: ${dashboardUrl}`,
+      subject: this.applyMergeTags(
+        defaultAuthEmailSubject('auth_welcome'),
+        variables,
+      ),
+      html: this.applyMergeTags(
+        buildAuthLifecycleEmailHtml('auth_welcome'),
+        variables,
+      ),
+      text: this.applyMergeTags(
+        buildAuthLifecycleEmailText('auth_welcome'),
+        variables,
+      ),
+    });
+  }
+
+  async sendEmployeeWelcomeEmail(
+    to: string,
+    params: EmployeeWelcomeEmailTemplateParams,
+  ): Promise<void> {
+    await this.send({
+      to,
+      subject: `Your ${params.tenantName} login details`,
+      html: buildEmployeeWelcomeEmailHtml(params),
+      text: buildEmployeeWelcomeEmailText(params),
     });
   }
 
@@ -394,11 +433,22 @@ export class EmailService {
       verifyUrl: extra.verifyUrl ?? '',
       loginUrl: `${appUrl}/login`,
       dashboardUrl: `${appUrl}/dashboard`,
-      trialDays: '14',
+      marketplaceUrl: `${appUrl}/dashboard/marketplace`,
+      billingUrl: `${appUrl}/dashboard/billing`,
+      trialDays: '7',
       appName,
       supportEmail,
       ...extra,
     };
+  }
+
+  private applyMergeTags(
+    template: string,
+    variables: Record<string, string>,
+  ): string {
+    return template.replace(MERGE_TAG_PATTERN, (_, key: string) => {
+      return variables[key] ?? '';
+    });
   }
 
   private async renderAuthTemplate(

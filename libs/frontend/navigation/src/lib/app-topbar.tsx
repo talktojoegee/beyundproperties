@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   CalendarPlus2,
   ChevronDown,
@@ -13,6 +13,7 @@ import {
   User,
 } from 'lucide-react';
 import Link from 'next/link';
+import { getApiBaseUrl } from '@saas/api-client';
 import {
   useHasHrAddon,
   useHasLeaveAddon,
@@ -22,6 +23,20 @@ import {
 import { useAuth } from '@saas/web-auth';
 import { cn, ThemeToggle } from '@saas/ui';
 import { UserAvatar } from './user-avatar';
+import { NotificationBell } from './notification-bell';
+
+function resolveAvatarUrl(path?: string | null): string | null {
+  if (!path?.trim()) return null;
+  const value = path.trim();
+  if (value === 'null' || value === 'undefined') return null;
+  if (value.startsWith('http://') || value.startsWith('https://')) {
+    return value;
+  }
+
+  const apiBase = getApiBaseUrl();
+  const origin = apiBase.replace(/\/api\/v1\/?$/, '');
+  return value.startsWith('/') ? `${origin}${value}` : `${origin}/${value}`;
+}
 
 export function AppTopbar({
   onMenu,
@@ -46,6 +61,12 @@ export function AppTopbar({
   const close = () => setOpen(false);
   const firstName = user?.firstName ?? '';
   const lastName = user?.lastName ?? '';
+  const avatarUrl = useMemo(() => {
+    const profilePicture = myProfile?.documents?.find(
+      (document) => document.type === 'profile_picture',
+    );
+    return resolveAvatarUrl(profilePicture?.url);
+  }, [myProfile?.documents]);
   const profileHref = myProfile
     ? `/dashboard/hr/employees/${myProfile.id}`
     : null;
@@ -106,6 +127,7 @@ export function AppTopbar({
       </div>
 
       <div className="relative z-10 flex items-center gap-2">
+        <NotificationBell />
         <Link
           href="/dashboard/support"
           data-tour="nav-support-header"
@@ -132,7 +154,12 @@ export function AppTopbar({
                 : 'hover:bg-white/50 dark:hover:bg-white/5',
             )}
           >
-            <UserAvatar firstName={firstName} lastName={lastName} size="sm" />
+            <UserAvatar
+              avatarUrl={avatarUrl}
+              firstName={firstName}
+              lastName={lastName}
+              size="sm"
+            />
             <div className="hidden text-left sm:block">
               <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
                 {firstName} {lastName}

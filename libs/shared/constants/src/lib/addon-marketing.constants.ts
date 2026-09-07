@@ -112,13 +112,13 @@ export const ADDON_MARKETING: Record<string, AddonMarketingContent> = {
       'Meet compliance requirements for site access',
     ],
   },
-  messaging: {
+  memo: {
     longDescription:
-      'Send announcements and targeted messages to tenants, owners, and internal teams from one hub.',
+      'Issue formal internal memos, circulars, notices, and directives the way Nigerian and global offices already work — with reference numbers, distribution lists, and acknowledgement tracking.',
     businessBenefits: [
-      'Reach the right audience without group-chat chaos',
-      'Keep a record of important communications',
-      'Reduce missed updates on policy or maintenance',
+      'Replace scattered WhatsApp announcements with an auditable memo trail',
+      'Target all staff, departments, or named recipients with one publish action',
+      'Track who has read and acknowledged policy or operational directives',
     ],
   },
   'bulk-sms': {
@@ -168,11 +168,12 @@ export const ADDON_MARKETING: Record<string, AddonMarketingContent> = {
   },
   chat: {
     longDescription:
-      'Real-time chat for your property team — discuss units, tenants, and deals without leaving the platform.',
+      'Real-time team chat with direct messages, group rooms, emoji, Media file sharing, and unread notifications — built for property and operations teams.',
     businessBenefits: [
-      'Faster decisions on active issues',
-      'Context stays with the property record',
-      'Replace scattered WhatsApp threads',
+      'Faster decisions with teammates in one place',
+      'Share documents and photos via the Media library',
+      'Groups and DMs keep conversations organized',
+      'Unread badges keep you on top of active threads',
     ],
   },
   reports: {

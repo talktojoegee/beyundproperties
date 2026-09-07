@@ -2,7 +2,7 @@ import { Body, Controller, Get, Param, Patch, Query } from '@nestjs/common';
 import { ZodBody } from '@saas/backend-core';
 import { PERMISSIONS } from '@saas/constants';
 import { RequireAdminPermissions } from '@saas/permissions';
-import { SkipTenant } from '@saas/tenancy';
+import { SkipTenant } from '@saas/tenancy/decorators';
 import {
   listPlatformAddonCatalogSchema,
   updateAddonPricingSchema,

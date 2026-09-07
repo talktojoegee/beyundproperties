@@ -12,6 +12,8 @@ import { AddonPayrollModule } from '@saas/addon-payroll';
 import { AddonProjectsModule } from '@saas/addon-projects';
 import { AddonPropertiesModule } from '@saas/addon-properties';
 import { AddonCalendarModule } from '@saas/addon-calendar';
+import { AddonChatModule } from '@saas/addon-chat';
+import { AddonMemoModule } from '@saas/addon-memo';
 import { AddonAgentsModule } from '@saas/addon-agents';
 import { AddonBulkSmsModule } from '@saas/addon-bulk-sms';
 import { AddonLogisticsModule } from '@saas/addon-logistics';
@@ -26,6 +28,7 @@ import { DatabaseModule } from '@saas/database';
 import { FeatureLeasesModule } from '@saas/feature-leases';
 import { AddonEntitlementGuard, MarketplaceModule } from '@saas/marketplace';
 import { NotificationsModule } from '@saas/notifications';
+import { InAppNotificationsHttpModule } from '@saas/notifications/http';
 import { PermissionGuard, PermissionsModule } from '@saas/permissions';
 import { AdminPermissionGuard } from '@saas/permissions';
 import {
@@ -79,6 +82,8 @@ function resolveEnvPath(relativeFromApiDist: string): string {
         AddonProjectsModule,
         AddonPropertiesModule,
         AddonCalendarModule,
+        AddonChatModule,
+        AddonMemoModule,
         AddonAgentsModule,
         AddonBulkSmsModule,
         AddonLogisticsModule,
@@ -90,6 +95,7 @@ function resolveEnvPath(relativeFromApiDist: string): string {
     BillingModule,
     AuditModule,
     NotificationsModule,
+    InAppNotificationsHttpModule,
     FeatureLeasesModule,
   ],
   controllers: [AppController],

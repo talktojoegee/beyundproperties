@@ -16,6 +16,7 @@ import {
 import { Prisma, PrismaService } from '@saas/database';
 import { PostHogService } from '@saas/analytics';
 import { InstallAddonInput } from '@saas/validation';
+import { InAppNotificationService } from '@saas/notifications/in-app';
 import { RoleService } from '@saas/permissions';
 import { AddonCatalogService } from './addon-catalog.service';
 import { AddonPeriodHistoryService } from './addon-period-history.service';
@@ -38,6 +39,7 @@ export class AddonLifecycleService {
     private readonly roleService: RoleService,
     private readonly periods: AddonPeriodHistoryService,
     private readonly analytics: PostHogService,
+    private readonly notifications: InAppNotificationService,
   ) {}
 
   async install(tenantId: string, slug: string, input: InstallAddonInput = {}) {
@@ -51,7 +53,10 @@ export class AddonLifecycleService {
       throw new ConflictException(`Addon "${slug}" is already installed`);
     }
 
-    await this.installMissingDependencies(tenantId, addon.dependencies);
+    await this.installMissingDependencies(tenantId, addon.dependencies, {
+      slug: addon.slug,
+      name: addon.name,
+    });
 
     const tenantAddon = await this.createTrialInstallation(
       tenantId,
@@ -67,6 +72,15 @@ export class AddonLifecycleService {
         addon_slug: slug,
         addon_name: addon.name,
       },
+    });
+
+    void this.notifications.notifyTenantMembers(tenantId, {
+      category: 'marketplace',
+      type: 'addon.installed',
+      title: `${addon.name} installed`,
+      body: `${addon.name} is now available in your workspace.`,
+      href: '/dashboard/marketplace',
+      addonSlug: slug,
     });
 
     return this.catalog.toTenantAddonSummary(tenantAddon);
@@ -148,7 +162,10 @@ export class AddonLifecycleService {
         continue;
       }
 
-      await this.installMissingDependencies(tenantId, addon.dependencies);
+      await this.installMissingDependencies(tenantId, addon.dependencies, {
+        slug: addon.slug,
+        name: addon.name,
+      });
       await this.createTrialInstallation(tenantId, addon);
     }
 
@@ -179,6 +196,10 @@ export class AddonLifecycleService {
   ) {
     if (!options?.skipBillingCheck) {
       await this.requireSubscriptionIfPaid(tenantId, slug);
+    }
+    const catalogAddon = await this.catalog.findBySlug(slug);
+    if (catalogAddon) {
+      await this.assertPaidDependenciesReadable(tenantId, catalogAddon);
     }
     const tenantAddon = await this.requireTenantAddon(tenantId, slug);
     const paidPeriodEnd = tenantAddon.subscription?.currentPeriodEnd ?? null;
@@ -211,6 +232,15 @@ export class AddonLifecycleService {
         addon_slug: slug,
         addon_name: updated.addon.name,
       },
+    });
+
+    void this.notifications.notifyTenantMembers(tenantId, {
+      category: 'marketplace',
+      type: 'addon.activated',
+      title: `${updated.addon.name} is active`,
+      body: `You can start using ${updated.addon.name} from your dashboard.`,
+      href: '/dashboard/marketplace',
+      addonSlug: slug,
     });
 
     return this.catalog.toTenantAddonSummary(updated);
@@ -395,31 +425,36 @@ export class AddonLifecycleService {
     return tenantAddon;
   }
 
+  private isPaidCatalogAddon(addon: {
+    price: { toString(): string } | number | string;
+    isCore?: boolean;
+  }): boolean {
+    return !addon.isCore && Number(addon.price) > 0;
+  }
+
+  private paidDependencyRequirementMessage(
+    addonName: string,
+    dependencyName: string,
+    state: 'missing' | 'inactive',
+  ): string {
+    if (state === 'missing') {
+      return `${addonName} requires ${dependencyName}. Install and activate or subscribe to ${dependencyName} in the marketplace before using ${addonName}.`;
+    }
+    return `${addonName} requires ${dependencyName}. Activate or subscribe to ${dependencyName} before using ${addonName}.`;
+  }
+
+  /**
+   * Paid parent addons are never auto-installed/activated. Free/core parents
+   * still resolve automatically (WordPress-style required free plugins).
+   */
   private async installMissingDependencies(
     tenantId: string,
     dependencies: Array<{ dependsOn: { slug: string } }>,
+    forAddon: { slug: string; name: string },
   ): Promise<void> {
     for (const dependency of dependencies) {
       const depSlug = dependency.dependsOn.slug;
       const existing = await this.catalog.getTenantAddon(tenantId, depSlug);
-
-      if (
-        existing &&
-        this.catalog.isReadableStatus(
-          existing.status,
-          existing.trialEndsAt,
-          existing.graceEndsAt,
-        )
-      ) {
-        continue;
-      }
-
-      if (existing) {
-        throw new BadRequestException(
-          `Dependency "${depSlug}" is installed but not available. Reactivate it first.`,
-        );
-      }
-
       const depAddon = await this.catalog.findBySlug(depSlug);
       if (!depAddon) {
         throw new NotFoundException(
@@ -427,8 +462,86 @@ export class AddonLifecycleService {
         );
       }
 
-      await this.installMissingDependencies(tenantId, depAddon.dependencies);
+      const depReadable = Boolean(
+        existing &&
+          this.catalog.isReadableStatus(
+            existing.status,
+            existing.trialEndsAt,
+            existing.graceEndsAt,
+          ),
+      );
+
+      if (depReadable) {
+        continue;
+      }
+
+      if (this.isPaidCatalogAddon(depAddon)) {
+        throw new BadRequestException(
+          this.paidDependencyRequirementMessage(
+            forAddon.name,
+            depAddon.name,
+            existing ? 'inactive' : 'missing',
+          ),
+        );
+      }
+
+      if (existing) {
+        // Free/core dependency installed but inactive — bring it online.
+        await this.activate(tenantId, depSlug, { skipBillingCheck: true });
+        continue;
+      }
+
+      await this.installMissingDependencies(
+        tenantId,
+        depAddon.dependencies,
+        forAddon,
+      );
       await this.createTrialInstallation(tenantId, depAddon);
+
+      const installed = await this.catalog.getTenantAddon(tenantId, depSlug);
+      if (
+        installed &&
+        !this.catalog.isReadableStatus(
+          installed.status,
+          installed.trialEndsAt,
+          installed.graceEndsAt,
+        )
+      ) {
+        await this.activate(tenantId, depSlug, { skipBillingCheck: true });
+      }
+    }
+  }
+
+  private async assertPaidDependenciesReadable(
+    tenantId: string,
+    addon: NonNullable<Awaited<ReturnType<AddonCatalogService['findBySlug']>>>,
+  ): Promise<void> {
+    for (const dependency of addon.dependencies) {
+      const depSlug = dependency.dependsOn.slug;
+      const depAddon = await this.catalog.findBySlug(depSlug);
+      if (!depAddon || !this.isPaidCatalogAddon(depAddon)) {
+        continue;
+      }
+
+      const existing = await this.catalog.getTenantAddon(tenantId, depSlug);
+      const readable = Boolean(
+        existing &&
+          this.catalog.isReadableStatus(
+            existing.status,
+            existing.trialEndsAt,
+            existing.graceEndsAt,
+          ),
+      );
+
+      if (!readable) {
+        throw new BadRequestException(
+          this.paidDependencyRequirementMessage(
+            addon.name,
+            depAddon.name,
+            existing ? 'inactive' : 'missing',
+          ),
+        );
+      }
     }
   }
 
@@ -466,12 +579,42 @@ export class AddonLifecycleService {
       },
     });
 
-    if (!subscription) {
-      throw new HttpException(
-        `Active subscription required for addon "${slug}"`,
-        HttpStatus.PAYMENT_REQUIRED,
-      );
+    if (subscription) {
+      return;
     }
+
+    // Trial installs do not create an AddonSubscription row. Allow reactivation
+    // while the tenant addon trial window is still open.
+    const tenantAddon = await this.prisma.tenantAddon.findFirst({
+      where: {
+        tenantId,
+        addon: { slug },
+      },
+      select: {
+        trialEndsAt: true,
+        status: true,
+      },
+    });
+
+    const trialStillValid =
+      tenantAddon?.trialEndsAt != null &&
+      tenantAddon.trialEndsAt.getTime() > Date.now();
+
+    if (trialStillValid) {
+      return;
+    }
+
+    const billing = parseAddonBillingConfig(
+      (addon.metadata as Record<string, unknown>) ?? {},
+    );
+    const payFirst = PAY_FIRST_ADDON_SLUGS.has(slug) || billing.trialDays <= 0;
+
+    throw new HttpException(
+      payFirst
+        ? `${addon.name} does not include a free trial. Subscribe to activate it.`
+        : `Your trial for ${addon.name} has ended. Subscribe to reactivate it.`,
+      HttpStatus.PAYMENT_REQUIRED,
+    );
   }
 
   private async requireTenantAddon(tenantId: string, slug: string) {

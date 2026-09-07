@@ -7,14 +7,16 @@ import {
 } from '@saas/constants';
 import {
   AUTH_EMAIL_VARIABLES,
-  buildAddonSubscriptionEmailHtml,
-  buildAddonSubscriptionEmailText,
   buildAuthLifecycleEmailHtml,
   buildAuthLifecycleEmailText,
-  defaultAddonEmailPreheader,
-  defaultAddonEmailSubject,
   defaultAuthEmailPreheader,
   defaultAuthEmailSubject,
+} from '@saas/auth';
+import {
+  buildAddonSubscriptionEmailHtml,
+  buildAddonSubscriptionEmailText,
+  defaultAddonEmailPreheader,
+  defaultAddonEmailSubject,
 } from '@saas/notifications';
 
 const ADDON_TEMPLATE_SLUGS: Record<
@@ -117,6 +119,12 @@ export async function seedEmailTemplates(
           category:
             triggerKey === 'auth_welcome' ? 'lifecycle' : 'transactional',
           triggerKey,
+          subject: defaultAuthEmailSubject(triggerKey),
+          preheader: defaultAuthEmailPreheader(triggerKey),
+          htmlBody: buildAuthLifecycleEmailHtml(triggerKey),
+          textBody: buildAuthLifecycleEmailText(triggerKey),
+          variables: [...AUTH_EMAIL_VARIABLES],
+          isActive: true,
           isSystem: true,
         },
       });
@@ -162,6 +170,12 @@ export async function seedEmailTemplates(
         description: ADDON_AUTOMATION_NAMES[triggerKey],
         category: 'transactional',
         triggerKey,
+        subject: defaultAddonEmailSubject(triggerKey),
+        preheader: defaultAddonEmailPreheader(triggerKey),
+        htmlBody: buildAddonSubscriptionEmailHtml({ triggerKey }),
+        textBody: buildAddonSubscriptionEmailText(triggerKey),
+        variables: ADDON_VARIABLES,
+        isActive: true,
         isSystem: true,
       },
     });

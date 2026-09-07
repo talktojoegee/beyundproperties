@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { ADDON_TRIAL_DAYS } from '@saas/constants';
 import {
   AUTH_REPOSITORY,
   AuthTenant,
@@ -62,7 +63,7 @@ export class PrismaAuthRepository implements IAuthRepository {
             name: input.tenantName,
             industryId: input.industryId,
             status: 'trial',
-            trialEndsAt: new Date(Date.now() + 14 * 86_400_000),
+            trialEndsAt: new Date(Date.now() + ADDON_TRIAL_DAYS * 86_400_000),
           },
         });
 

@@ -393,7 +393,7 @@
         <div class="card"><div class="card-body split-list">
           <div class="split-item"><div><h4>Maintenance mode</h4><p>Take the platform offline for all tenants</p></div><label class="switch"><input type="checkbox" /><span class="track"></span></label></div>
           <div class="split-item"><div><h4>Allow new tenant self-signup</h4><p>Public registration without invite</p></div><label class="switch"><input type="checkbox" checked /><span class="track"></span></label></div>
-          <div class="split-item"><div><h4>Default trial length</h4><p>Applied to new tenants &amp; addons</p></div><span class="mono muted">14 days</span></div>
+          <div class="split-item"><div><h4>Default trial length</h4><p>Applied to new tenants &amp; addons when catalog trial is unset. Per-addon overrides live in Addon Pricing.</p></div><span class="mono muted">7 days</span></div>
           <div class="split-item" style="align-items:flex-start"><div style="flex:1"><h4>Maintenance message</h4><p>Shown to tenants during downtime</p><textarea style="margin-top:0.5rem;width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:0.82rem;padding:0.6rem 0.75rem;min-height:70px" placeholder="We'll be back shortly…"></textarea></div></div>
         </div></div>`;
       }
@@ -533,6 +533,7 @@
           </div>
           <div class="form-field"><label>Free trial</label>
             <div class="input-affix"><input type="number" id="ed-trial" value="${p.trial}" min="0" step="1" ${p.core ? 'readonly' : ''} /><span class="affix suffix">days</span></div>
+            <div class="field-hint">Default is 7 days. Set to 0 for pay-first (no free trial). Saves to this addon’s catalog billing config.</div>
           </div>
           ${p.dependencies?.length ? `<div class="form-field"><label>Requires</label><input type="text" value="${p.dependencies.join(', ')}" readonly /><div class="field-hint">Install-time dependencies from the catalog graph. Not edited here.</div></div>` : ''}
           <div class="price-preview" id="ed-preview">

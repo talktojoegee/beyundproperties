@@ -120,6 +120,9 @@ model Tenant {
   workflowDelegations    WorkflowDelegation[]
   workflowAuthorizationLimits WorkflowAuthorizationLimit[]
   calendarEntries        CalendarEntry[]
+  chatRooms              ChatRoom[]
+  officeMemos            OfficeMemo[]
+  inAppNotifications     InAppNotification[]
   logisticsSettings      LogisticsSettings?
   logisticsShipments     LogisticsShipment[]
   logisticsTrackingEvents LogisticsTrackingEvent[]
@@ -204,6 +207,7 @@ model User {
   adminAuditTrailLogs                AdminAuditTrailLog[]        @relation("AdminAuditTrailActor")
   addonSubscriptionPeriodsRenewed    AddonSubscriptionPeriod[]   @relation("AddonPeriodRenewedByUser")
   oauthAccounts                      UserOAuthAccount[]
+  inAppNotifications                 InAppNotification[]
 
   @@map("users")
 }
@@ -354,6 +358,11 @@ model TenantMembership {
   workflowRequestsCreated   WorkflowRequest[]  @relation("WorkflowRequestRequester")
   workflowActionsPerformed  WorkflowAction[]   @relation("WorkflowActionActor")
   calendarEntriesCreated    CalendarEntry[]    @relation("CalendarEntryCreatedBy")
+  chatRoomsCreated          ChatRoom[]         @relation("ChatRoomCreatedBy")
+  chatRoomMemberships       ChatRoomMember[]
+  chatMessagesSent          ChatMessage[]      @relation("ChatMessageSender")
+  officeMemosAuthored       OfficeMemo[]       @relation("OfficeMemoAuthor")
+  officeMemoRecipients      OfficeMemoRecipient[]
   logisticsShipmentsCreated LogisticsShipment[] @relation("LogisticsShipmentCreatedBy")
   aiConversations           AiConversation[]
   aiCreditBalance           AiCreditBalance?
@@ -1999,6 +2008,7 @@ model HrDepartment {
   children  HrDepartment[] @relation("HrDepartmentHierarchy")
   employees HrEmployee[]
   workflowRequests WorkflowRequest[]
+  officeMemoDepartments OfficeMemoDepartment[]
 
   @@unique([tenantId, slug], map: "uq_hr_departments_tenant_slug")
   @@index([tenantId], map: "idx_hr_departments_tenant")
@@ -2280,6 +2290,7 @@ model TenantMediaFile {
   uploader User?              @relation("TenantMediaFileUploader", fields: [uploadedByUserId], references: [id], onDelete: SetNull)
   shares   TenantMediaShare[]
   creatorGenerationOutputs CreatorGenerationJob[] @relation("CreatorGenerationOutputMedia")
+  chatMessageAttachments   ChatMessageAttachment[]
 
   @@index([tenantId, folderId], map: "idx_tenant_media_files_tenant_folder")
   @@map("tenant_media_files")
@@ -5208,4 +5219,190 @@ model SupportTicketMessage {
 
   @@index([ticketId, createdAt], map: "idx_support_ticket_messages_ticket")
   @@map("support_ticket_messages")
+}
+
+// ─── Team Chat ───────────────────────────────────────────────────────────────
+
+enum ChatRoomType {
+  dm
+  group
+}
+
+enum ChatMemberRole {
+  member
+  admin
+}
+
+model ChatRoom {
+  id                    String       @id @default(uuid()) @db.Uuid
+  tenantId              String       @map("tenant_id") @db.Uuid
+  type                  ChatRoomType
+  name                  String?      @db.VarChar(120)
+  dmKey                 String?      @map("dm_key") @db.VarChar(80)
+  createdByMembershipId String?      @map("created_by_membership_id") @db.Uuid
+  createdAt             DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant    Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  createdBy TenantMembership?  @relation("ChatRoomCreatedBy", fields: [createdByMembershipId], references: [id], onDelete: SetNull)
+  members   ChatRoomMember[]
+  messages  ChatMessage[]
+
+  @@unique([tenantId, dmKey], map: "uq_chat_rooms_tenant_dm_key")
+  @@index([tenantId, updatedAt], map: "idx_chat_rooms_tenant_updated")
+  @@map("chat_rooms")
+}
+
+model ChatRoomMember {
+  id           String         @id @default(uuid()) @db.Uuid
+  roomId       String         @map("room_id") @db.Uuid
+  membershipId String         @map("membership_id") @db.Uuid
+  role         ChatMemberRole @default(member)
+  lastReadAt   DateTime?      @map("last_read_at") @db.Timestamptz(6)
+  joinedAt     DateTime       @default(now()) @map("joined_at") @db.Timestamptz(6)
+
+  room       ChatRoom         @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  membership TenantMembership @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, membershipId], map: "uq_chat_room_members_room_membership")
+  @@index([membershipId], map: "idx_chat_room_members_membership")
+  @@map("chat_room_members")
+}
+
+model ChatMessage {
+  id                 String    @id @default(uuid()) @db.Uuid
+  roomId             String    @map("room_id") @db.Uuid
+  senderMembershipId String    @map("sender_membership_id") @db.Uuid
+  body               String    @db.Text
+  createdAt          DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  deletedAt          DateTime? @map("deleted_at") @db.Timestamptz(6)
+
+  room         ChatRoom                @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  sender       TenantMembership        @relation("ChatMessageSender", fields: [senderMembershipId], references: [id], onDelete: Cascade)
+  attachments  ChatMessageAttachment[]
+
+  @@index([roomId, createdAt], map: "idx_chat_messages_room_created")
+  @@map("chat_messages")
+}
+
+model ChatMessageAttachment {
+  id               String   @id @default(uuid()) @db.Uuid
+  messageId        String   @map("message_id") @db.Uuid
+  tenantMediaFileId String  @map("tenant_media_file_id") @db.Uuid
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  message ChatMessage     @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  file    TenantMediaFile @relation(fields: [tenantMediaFileId], references: [id], onDelete: Cascade)
+
+  @@index([messageId], map: "idx_chat_message_attachments_message")
+  @@map("chat_message_attachments")
+}
+
+// ─── Office Memo (formal internal circulars / notices) ───────────────────────
+
+enum OfficeMemoKind {
+  memo
+  circular
+  notice
+  directive
+}
+
+enum OfficeMemoPriority {
+  normal
+  urgent
+  confidential
+}
+
+enum OfficeMemoStatus {
+  draft
+  published
+  archived
+}
+
+enum OfficeMemoAudience {
+  all_staff
+  departments
+  members
+}
+
+model OfficeMemo {
+  id                       String             @id @default(uuid()) @db.Uuid
+  tenantId                 String             @map("tenant_id") @db.Uuid
+  referenceNo              String             @map("reference_no") @db.VarChar(40)
+  kind                     OfficeMemoKind     @default(memo)
+  priority                 OfficeMemoPriority @default(normal)
+  status                   OfficeMemoStatus   @default(draft)
+  audience                 OfficeMemoAudience @default(all_staff)
+  subject                  String             @db.VarChar(300)
+  body                     String             @db.Text
+  requiresAcknowledgement  Boolean            @default(true) @map("requires_acknowledgement")
+  authorMembershipId       String             @map("author_membership_id") @db.Uuid
+  publishedAt              DateTime?          @map("published_at") @db.Timestamptz(6)
+  createdAt                DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant       Tenant                  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  author       TenantMembership        @relation("OfficeMemoAuthor", fields: [authorMembershipId], references: [id], onDelete: Restrict)
+  departments  OfficeMemoDepartment[]
+  recipients   OfficeMemoRecipient[]
+
+  @@unique([tenantId, referenceNo], map: "uq_office_memos_tenant_reference")
+  @@index([tenantId, status, publishedAt], map: "idx_office_memos_tenant_status_published")
+  @@index([tenantId, authorMembershipId], map: "idx_office_memos_tenant_author")
+  @@map("office_memos")
+}
+
+model OfficeMemoDepartment {
+  id           String   @id @default(uuid()) @db.Uuid
+  memoId       String   @map("memo_id") @db.Uuid
+  departmentId String   @map("department_id") @db.Uuid
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  memo       OfficeMemo   @relation(fields: [memoId], references: [id], onDelete: Cascade)
+  department HrDepartment @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+
+  @@unique([memoId, departmentId], map: "uq_office_memo_departments_memo_dept")
+  @@index([departmentId], map: "idx_office_memo_departments_dept")
+  @@map("office_memo_departments")
+}
+
+model OfficeMemoRecipient {
+  id               String    @id @default(uuid()) @db.Uuid
+  memoId           String    @map("memo_id") @db.Uuid
+  membershipId     String    @map("membership_id") @db.Uuid
+  readAt           DateTime? @map("read_at") @db.Timestamptz(6)
+  acknowledgedAt   DateTime? @map("acknowledged_at") @db.Timestamptz(6)
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  memo       OfficeMemo       @relation(fields: [memoId], references: [id], onDelete: Cascade)
+  membership TenantMembership @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+
+  @@unique([memoId, membershipId], map: "uq_office_memo_recipients_memo_membership")
+  @@index([membershipId, readAt], map: "idx_office_memo_recipients_membership_read")
+  @@map("office_memo_recipients")
+}
+
+// ─── In-app notifications (cross-addon) ──────────────────────────────────────
+
+model InAppNotification {
+  id           String    @id @default(uuid()) @db.Uuid
+  tenantId     String    @map("tenant_id") @db.Uuid
+  userId       String    @map("user_id") @db.Uuid
+  membershipId String?   @map("membership_id") @db.Uuid
+  category     String    @db.VarChar(40)
+  type         String    @db.VarChar(80)
+  title        String    @db.VarChar(200)
+  body         String?   @db.VarChar(500)
+  href         String?   @db.VarChar(500)
+  addonSlug    String?   @map("addon_slug") @db.VarChar(80)
+  metadata     Json?
+  readAt       DateTime? @map("read_at") @db.Timestamptz(6)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, tenantId, createdAt(sort: Desc)], map: "idx_in_app_notifications_user_tenant_created")
+  @@index([userId, tenantId, readAt], map: "idx_in_app_notifications_user_tenant_read")
+  @@map("in_app_notifications")
 }

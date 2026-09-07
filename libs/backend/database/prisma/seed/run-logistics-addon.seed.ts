@@ -1,7 +1,11 @@
 import { PrismaClient } from '../../src/generated/prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 import pg from 'pg';
-import { ADDON_SLUGS, getAddonMarketing } from '@saas/constants';
+import {
+  ADDON_SLUGS,
+  ADDON_TRIAL_DAYS,
+  getAddonMarketing,
+} from '@saas/constants';
 
 async function main() {
   const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
@@ -24,7 +28,7 @@ async function main() {
           businessBenefits: marketing.businessBenefits,
           billing: {
             interval: 'month',
-            trialDays: 14,
+            trialDays: ADDON_TRIAL_DAYS,
             annualDiscountType: 'rate',
             annualDiscount: 0,
           },
@@ -40,7 +44,7 @@ async function main() {
           businessBenefits: marketing.businessBenefits,
           billing: {
             interval: 'month',
-            trialDays: 14,
+            trialDays: ADDON_TRIAL_DAYS,
             annualDiscountType: 'rate',
             annualDiscount: 0,
           },

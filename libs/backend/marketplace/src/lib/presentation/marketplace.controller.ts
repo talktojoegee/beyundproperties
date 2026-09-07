@@ -2,7 +2,7 @@ import { Body, Controller, Delete, Get, Param, Post } from '@nestjs/common';
 import { ZodBody } from '@saas/backend-core';
 import { PERMISSIONS, isReadableAddonEntitlement } from '@saas/constants';
 import { RequirePermissions } from '@saas/permissions';
-import { CurrentTenant, RequireTenant } from '@saas/tenancy';
+import { CurrentTenant, RequireTenant } from '@saas/tenancy/decorators';
 import { TenantContextData } from '@saas/utils';
 import { installAddonSchema } from '@saas/validation';
 import { AddonCatalogService } from '../application/addon-catalog.service';

@@ -1,4 +1,9 @@
-import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import {
+  MiddlewareConsumer,
+  Module,
+  NestModule,
+  forwardRef,
+} from '@nestjs/common';
 import { AuthModule } from '@saas/auth';
 import { NotificationsModule } from '@saas/notifications';
 import { TenantGuard } from './guards/tenant.guard';
@@ -41,7 +46,10 @@ import { TenantService } from './services/tenant.service';
 import { TenantAssetService } from './services/tenant-asset.service';
 
 @Module({
-  imports: [AuthModule, NotificationsModule],
+  imports: [
+    forwardRef(() => AuthModule),
+    forwardRef(() => NotificationsModule),
+  ],
   controllers: [
     TenantController,
     TenantSupportController,

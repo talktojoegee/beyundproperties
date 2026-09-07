@@ -414,6 +414,38 @@ export class PrismaService implements OnModuleInit, OnModuleDestroy {
     return this.db.calendarEntry;
   }
 
+  get chatRoom() {
+    return this.db.chatRoom;
+  }
+
+  get chatRoomMember() {
+    return this.db.chatRoomMember;
+  }
+
+  get chatMessage() {
+    return this.db.chatMessage;
+  }
+
+  get chatMessageAttachment() {
+    return this.db.chatMessageAttachment;
+  }
+
+  get officeMemo() {
+    return this.db.officeMemo;
+  }
+
+  get officeMemoDepartment() {
+    return this.db.officeMemoDepartment;
+  }
+
+  get officeMemoRecipient() {
+    return this.db.officeMemoRecipient;
+  }
+
+  get inAppNotification() {
+    return this.db.inAppNotification;
+  }
+
   get workflowType() {
     return this.db.workflowType;
   }

@@ -229,7 +229,7 @@ function extractText(file: UploadedKnowledgeFile): string | null {
 }
 
 function chunkText(text: string, size = 900, overlap = 120) {
-  const cleaned = text.replaceAll('\0', '').trim();
+  const cleaned = text.replace(/\0/g, '').trim();
   if (!cleaned) return [];
   const chunks: string[] = [];
   let index = 0;

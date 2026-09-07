@@ -8,6 +8,17 @@ import {
   AddonSubscriptionDto,
   BillingProviderDto,
   CalendarEntryDto,
+  ChatMemberDto,
+  ChatMessageDto,
+  ChatRoomDto,
+  ChatUnreadSummaryDto,
+  OfficeMemoDetailDto,
+  OfficeMemoDirectoryDto,
+  OfficeMemoFolder,
+  OfficeMemoFolderCountsDto,
+  OfficeMemoListItemDto,
+  InAppNotificationDto,
+  InAppNotificationListDto,
   LogisticsOverviewDto,
   LogisticsPublicTrackingDto,
   LogisticsRiderDto,
@@ -332,6 +343,8 @@ import {
   CreateAiConversationInput,
   UpdateAiConversationInput,
   UpdateAiSettingsInput,
+  CreateOfficeMemoInput,
+  UpdateOfficeMemoInput,
 } from '@saas/validation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError } from '@saas/api-client';
@@ -5784,6 +5797,7 @@ export function useUploadTenantMediaFiles() {
       files: File[];
       folderId?: string | null;
       fileNames?: string[];
+      onUploadProgress?: (percent: number) => void;
     }) => {
       const formData = new FormData();
       for (const file of input.files) {
@@ -5800,6 +5814,7 @@ export function useUploadTenantMediaFiles() {
       return getApiClient().postForm<HrEmployeeMediaFileDto[]>(
         `/media/storage/files${query ? `?${query}` : ''}`,
         formData,
+        { onUploadProgress: input.onUploadProgress },
       );
     },
     onSuccess: async () => {
@@ -6383,6 +6398,9 @@ export function useUploadHrEmployeeDocument() {
       await queryClient.invalidateQueries({
         queryKey: ['hr', 'employees', variables.employeeId],
       });
+      await queryClient.invalidateQueries({
+        queryKey: ['hr', 'employees', 'me', 'profile'],
+      });
     },
   });
 }
@@ -6923,6 +6941,277 @@ export function useDeleteCalendarEntry() {
       getApiClient().delete<{ message: string }>(`/calendar/entries/${id}`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['calendar', 'entries'] });
+    },
+  });
+}
+
+export function useChatRooms(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['chat', 'rooms'],
+    queryFn: () => getApiClient().get<ChatRoomDto[]>('/chat/rooms'),
+    enabled: canFetch,
+    refetchInterval: 2500,
+  });
+}
+
+export function useChatDirectory(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['chat', 'directory'],
+    queryFn: () => getApiClient().get<ChatMemberDto[]>('/chat/directory'),
+    enabled: canFetch,
+  });
+}
+
+export function useChatUnreadSummary(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['chat', 'unread'],
+    queryFn: () => getApiClient().get<ChatUnreadSummaryDto>('/chat/unread'),
+    enabled: canFetch,
+    refetchInterval: 5000,
+  });
+}
+
+export function useChatMessages(roomId: string | null, enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled && Boolean(roomId));
+  return useQuery({
+    queryKey: ['chat', 'messages', roomId],
+    queryFn: () =>
+      getApiClient().get<ChatMessageDto[]>(
+        `/chat/rooms/${roomId}/messages?limit=80`,
+      ),
+    enabled: canFetch,
+    refetchInterval: 2000,
+  });
+}
+
+export function useCreateChatRoom() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: {
+      type: 'dm' | 'group';
+      name?: string;
+      memberMembershipIds: string[];
+    }) => getApiClient().post<ChatRoomDto>('/chat/rooms', input),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['chat'] });
+    },
+  });
+}
+
+export function useSendChatMessage(roomId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { body?: string; mediaFileIds?: string[] }) =>
+      getApiClient().post<ChatMessageDto>(
+        `/chat/rooms/${roomId}/messages`,
+        input,
+      ),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: ['chat', 'messages', roomId],
+        }),
+        queryClient.invalidateQueries({ queryKey: ['chat', 'rooms'] }),
+        queryClient.invalidateQueries({ queryKey: ['chat', 'unread'] }),
+      ]);
+    },
+  });
+}
+
+export function useMarkChatRead() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (roomId: string) =>
+      getApiClient().post<{ ok: boolean }>(`/chat/rooms/${roomId}/read`, {}),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['chat', 'rooms'] }),
+        queryClient.invalidateQueries({ queryKey: ['chat', 'unread'] }),
+      ]);
+    },
+  });
+}
+
+export function useAddChatRoomMembers(roomId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { memberMembershipIds: string[] }) =>
+      getApiClient().post<ChatRoomDto | null>(
+        `/chat/rooms/${roomId}/members`,
+        input,
+      ),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['chat'] });
+    },
+  });
+}
+
+export function useMemoFolderCounts(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['memo', 'counts'],
+    queryFn: () =>
+      getApiClient().get<OfficeMemoFolderCountsDto>('/memo/counts'),
+    enabled: canFetch,
+    refetchInterval: 15_000,
+  });
+}
+
+export function useMemoDirectory(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['memo', 'directory'],
+    queryFn: () =>
+      getApiClient().get<OfficeMemoDirectoryDto>('/memo/directory'),
+    enabled: canFetch,
+  });
+}
+
+export function useOfficeMemos(
+  folder: OfficeMemoFolder,
+  q?: string,
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['memo', 'list', folder, q ?? ''],
+    queryFn: () => {
+      const params = new URLSearchParams({ folder });
+      if (q?.trim()) params.set('q', q.trim());
+      return getApiClient().get<OfficeMemoListItemDto[]>(
+        `/memo?${params.toString()}`,
+      );
+    },
+    enabled: canFetch,
+  });
+}
+
+export function useOfficeMemo(memoId: string | null, enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled && Boolean(memoId));
+  return useQuery({
+    queryKey: ['memo', 'detail', memoId],
+    queryFn: () => getApiClient().get<OfficeMemoDetailDto>(`/memo/${memoId}`),
+    enabled: canFetch,
+  });
+}
+
+export function useCreateOfficeMemo() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CreateOfficeMemoInput) =>
+      getApiClient().post<OfficeMemoDetailDto>('/memo', input),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['memo'] });
+    },
+  });
+}
+
+export function useUpdateOfficeMemo(memoId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: UpdateOfficeMemoInput) =>
+      getApiClient().patch<OfficeMemoDetailDto>(`/memo/${memoId}`, input),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['memo'] });
+    },
+  });
+}
+
+export function usePublishOfficeMemo() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (memoId: string) =>
+      getApiClient().post<OfficeMemoDetailDto>(`/memo/${memoId}/publish`, {}),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['memo'] });
+    },
+  });
+}
+
+export function useAcknowledgeOfficeMemo() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (memoId: string) =>
+      getApiClient().post<OfficeMemoDetailDto>(
+        `/memo/${memoId}/acknowledge`,
+        {},
+      ),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['memo'] });
+    },
+  });
+}
+
+export function useArchiveOfficeMemo() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (memoId: string) =>
+      getApiClient().post<OfficeMemoDetailDto>(`/memo/${memoId}/archive`, {}),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['memo'] });
+    },
+  });
+}
+
+export function useUpdateChatRoom(roomId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { name: string }) =>
+      getApiClient().patch<ChatRoomDto>(`/chat/rooms/${roomId}`, input),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['chat'] });
+    },
+  });
+}
+
+export function useInAppNotifications(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['notifications', 'list'],
+    queryFn: () =>
+      getApiClient().get<InAppNotificationListDto>('/notifications?limit=40'),
+    enabled: canFetch,
+    refetchInterval: 15_000,
+  });
+}
+
+export function useInAppUnreadCount(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['notifications', 'unread-count'],
+    queryFn: () =>
+      getApiClient().get<{ unreadCount: number }>(
+        '/notifications/unread-count',
+      ),
+    enabled: canFetch,
+    refetchInterval: 15_000,
+  });
+}
+
+export function useMarkNotificationRead() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      getApiClient().post<InAppNotificationDto>(
+        `/notifications/${id}/read`,
+        {},
+      ),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['notifications'] });
+    },
+  });
+}
+
+export function useMarkAllNotificationsRead() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () =>
+      getApiClient().post<{ updated: number }>('/notifications/read-all', {}),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['notifications'] });
     },
   });
 }

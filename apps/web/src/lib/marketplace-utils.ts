@@ -5,7 +5,11 @@ import {
   isReadableAddonEntitlement,
   type AddonSlug,
 } from '@saas/constants';
-import { AddonSubscriptionDto, TenantAddonDto } from '@saas/types';
+import {
+  AddonCatalogItemDto,
+  AddonSubscriptionDto,
+  TenantAddonDto,
+} from '@saas/types';
 
 function entitlementOf(
   tenantAddon?: TenantAddonDto,
@@ -77,6 +81,17 @@ export function getAddonActiveLabel(
   }
 
   if (isReadableAddonEntitlement(entitlement)) {
+    const trialEnd = toDate(entitlement.trialEndsAt);
+    const onUnpaidTrial =
+      !hasActiveAddonSubscription(subscription) &&
+      Boolean(trialEnd) &&
+      (trialEnd?.getTime() ?? 0) > Date.now() &&
+      (entitlement.status === 'trial' || entitlement.status === 'active');
+
+    if (onUnpaidTrial) {
+      return 'Trial';
+    }
+
     switch (entitlement.status) {
       case 'active':
         return 'Active';
@@ -205,19 +220,25 @@ export function getAddonBillingPeriod(
   let endsAt: Date | null = null;
   let endKind: AddonPeriodEndKind | null = null;
 
+  const trialEndsAt = toDate(entitlement?.trialEndsAt);
+  // Activate sets status to `active` while trialEndsAt remains until payment.
+  const unpaidTrialWindow =
+    !paidSubscription &&
+    Boolean(trialEndsAt) &&
+    (status === 'trial' ||
+      status === 'active' ||
+      manuallyInactive ||
+      (readable && isPaid));
+
   if (lapsed) {
     endsAt =
       toDate(entitlement?.currentPeriodEnd) ??
       toDate(entitlement?.graceEndsAt) ??
-      toDate(entitlement?.trialEndsAt);
+      trialEndsAt;
     endKind = endsAt ? 'expired' : null;
-  } else if (
-    status === 'trial' ||
-    (readable && !paidSubscription && isPaid && status !== 'active')
-  ) {
+  } else if (unpaidTrialWindow || status === 'trial') {
     endsAt =
-      toDate(entitlement?.trialEndsAt) ??
-      fallbackTrialEndFromInstall(tenantAddon?.installedAt);
+      trialEndsAt ?? fallbackTrialEndFromInstall(tenantAddon?.installedAt);
     endKind = endsAt ? 'trial' : null;
   } else if (status === 'grace' || status === 'readonly') {
     endsAt =
@@ -225,19 +246,25 @@ export function getAddonBillingPeriod(
     endKind = endsAt ? 'due' : null;
   } else if (readable || manuallyInactive || paidSubscription) {
     endsAt = toDate(entitlement?.currentPeriodEnd);
-    if (!endsAt && tenantAddon?.activatedAt) {
+    if (!endsAt && paidSubscription && tenantAddon?.activatedAt) {
       endsAt = addCalendarMonths(new Date(tenantAddon.activatedAt), 1);
     }
     if (!endsAt) {
       endsAt = toDate(subscription?.currentPeriodEnd);
     }
-    endKind = endsAt
-      ? subscription?.cancelAtPeriodEnd
-        ? 'expires'
-        : paidSubscription
-          ? 'renews'
-          : 'expires'
-      : null;
+    // Last resort: still on catalog trial with no paid period.
+    if (!endsAt && trialEndsAt && !paidSubscription) {
+      endsAt = trialEndsAt;
+      endKind = 'trial';
+    } else {
+      endKind = endsAt
+        ? subscription?.cancelAtPeriodEnd
+          ? 'expires'
+          : paidSubscription
+            ? 'renews'
+            : 'expires'
+        : null;
+    }
   } else if (subscription?.currentPeriodEnd) {
     endsAt = toDate(subscription.currentPeriodEnd);
     endKind = subscription.cancelAtPeriodEnd ? 'expires' : 'renews';
@@ -253,11 +280,13 @@ export function getAddonBillingPeriod(
   const rangeLabel =
     startedText && endedText ? `${startedText} – ${endedText}` : null;
   const caption =
-    endedLabel && endedText
-      ? `${endedLabel} ${endedText}`
-      : startedText
-        ? `Started ${startedText}`
-        : null;
+    startedText && endedLabel && endedText
+      ? `Started ${startedText} · ${endedLabel} ${endedText}`
+      : endedLabel && endedText
+        ? `${endedLabel} ${endedText}`
+        : startedText
+          ? `Started ${startedText}`
+          : null;
 
   return {
     startedAt,
@@ -445,4 +474,34 @@ export function getAddonBillingPresentation(
     showDeactivate: lifecycle === 'active' && !isCore,
     showCheckout: !options.isFree,
   };
+}
+
+/** First unpaid parent addon that blocks install/activate of a dependent addon. */
+export function findUnmetPaidDependency(
+  addon: AddonCatalogItemDto,
+  catalogBySlug: Map<string, AddonCatalogItemDto>,
+  installedBySlug: Map<string, TenantAddonDto>,
+  subscriptionBySlug?: Map<string, AddonSubscriptionDto>,
+): { slug: string; name: string } | null {
+  for (const depSlug of addon.dependencies ?? []) {
+    const dependency = catalogBySlug.get(depSlug);
+    if (!dependency || dependency.isCore || Number(dependency.price) <= 0) {
+      continue;
+    }
+
+    const tenantAddon = installedBySlug.get(depSlug);
+    const subscription = subscriptionBySlug?.get(depSlug);
+    if (!isAddonActiveForTenant(tenantAddon, subscription)) {
+      return { slug: dependency.slug, name: dependency.name };
+    }
+  }
+
+  return null;
+}
+
+export function formatPaidDependencyRequirement(
+  addonName: string,
+  dependencyName: string,
+): string {
+  return `${addonName} requires ${dependencyName}. Activate or subscribe to ${dependencyName} before using ${addonName}.`;
 }

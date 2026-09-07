@@ -155,7 +155,9 @@ export default function CrmPipelinePage() {
             <Button
               type="button"
               variant="outline"
-              onClick={() => setColumnLimit((current) => Math.min(100, current + 20))}
+              onClick={() =>
+                setColumnLimit((current) => Math.min(100, current + 20))
+              }
             >
               Load more
             </Button>
@@ -191,14 +193,6 @@ export default function CrmPipelinePage() {
                       'ring-2 ring-brand-500/60 shadow-[0_0_0_4px_rgba(192,0,0,0.08)]',
                   )}
                 >
-                  <div
-                    className={cn(
-                      'pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b to-transparent opacity-80',
-                      accent.glow,
-                    )}
-                  />
-                  <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/30 blur-2xl dark:bg-white/5" />
-
                   <div className="relative shrink-0 border-b border-white/40 px-5 py-4 dark:border-white/5">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex min-w-0 items-center gap-2.5">

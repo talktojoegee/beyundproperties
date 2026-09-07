@@ -1,1 +1,1 @@
-export * from './lib/addon-messaging.module';
+export * from '@saas/addon-memo';

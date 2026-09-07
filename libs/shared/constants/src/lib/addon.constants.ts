@@ -1,4 +1,4 @@
-export const ADDON_TRIAL_DAYS = 14;
+export const ADDON_TRIAL_DAYS = 7;
 
 export const ADDON_BILLING_INTERVAL = {
   MONTH: 'month',
@@ -192,7 +192,7 @@ export const ADDON_SLUGS = {
   OWNERSHIP: 'ownership',
   RENT_COLLECTION: 'rent-collection',
   VISITORS: 'visitors',
-  MESSAGING: 'messaging',
+  MEMO: 'memo',
   BULK_SMS: 'bulk-sms',
   CALENDAR: 'calendar',
   TASKS: 'tasks',

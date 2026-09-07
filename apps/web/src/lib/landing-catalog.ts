@@ -14,6 +14,7 @@ import {
   GitBranch,
   Landmark,
   MessageSquare,
+  ScrollText,
   MessagesSquare,
   Package,
   PieChart,
@@ -95,7 +96,7 @@ export const LANDING_ADDON_CATEGORIES: LandingAddonCategoryMeta[] = [
   {
     id: 'communications',
     label: 'Communications',
-    description: 'Messaging, SMS, and team collaboration.',
+    description: 'Memo, SMS, chat, and team collaboration.',
   },
   {
     id: 'ai',
@@ -224,12 +225,12 @@ const CATALOG_SEEDS: Array<{
     icon: Wallet,
   },
   {
-    slug: ADDON_SLUGS.MESSAGING,
-    name: 'Messaging',
-    description: 'Announcements and targeted workspace messages',
+    slug: ADDON_SLUGS.MEMO,
+    name: 'Memo',
+    description: 'Formal office memos, circulars, and staff notices',
     price: 20,
     category: 'communications',
-    icon: MessageSquare,
+    icon: ScrollText,
   },
   {
     slug: ADDON_SLUGS.BULK_SMS,
@@ -243,7 +244,7 @@ const CATALOG_SEEDS: Array<{
     slug: ADDON_SLUGS.CALENDAR,
     name: 'Calendar',
     description: 'Shared calendars for teams and operations',
-    price: 15,
+    price: 0,
     category: 'operations',
     icon: Calendar,
   },
@@ -275,7 +276,8 @@ const CATALOG_SEEDS: Array<{
   {
     slug: ADDON_SLUGS.CHAT,
     name: 'Chat',
-    description: 'Real-time team chat inside your workspace',
+    description:
+      'Team chat with groups, emoji, Media file sharing, and notifications',
     price: 20,
     category: 'communications',
     icon: MessagesSquare,

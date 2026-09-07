@@ -7,7 +7,7 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
-import { SkipTenant } from '@saas/tenancy';
+import { SkipTenant } from '@saas/tenancy/decorators';
 import { PERMISSIONS } from '@saas/constants';
 import { RequireAdminPermissions } from '@saas/permissions';
 import {
@@ -41,7 +41,9 @@ export class PlatformEmailController {
   @Get('delivery-logs')
   @RequireAdminPermissions(PERMISSIONS.PLATFORM_EMAILS_READ)
   listDeliveryLogs(@Query() query: Record<string, string>) {
-    return this.emails.listDeliveryLogs(listEmailDeliveryLogsSchema.parse(query));
+    return this.emails.listDeliveryLogs(
+      listEmailDeliveryLogsSchema.parse(query),
+    );
   }
 
   @Get('templates/:id')

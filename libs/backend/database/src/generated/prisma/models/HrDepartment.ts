@@ -227,6 +227,7 @@ export type HrDepartmentWhereInput = {
   children?: Prisma.HrDepartmentListRelationFilter
   employees?: Prisma.HrEmployeeListRelationFilter
   workflowRequests?: Prisma.WorkflowRequestListRelationFilter
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentListRelationFilter
 }
 
 export type HrDepartmentOrderByWithRelationInput = {
@@ -245,6 +246,7 @@ export type HrDepartmentOrderByWithRelationInput = {
   children?: Prisma.HrDepartmentOrderByRelationAggregateInput
   employees?: Prisma.HrEmployeeOrderByRelationAggregateInput
   workflowRequests?: Prisma.WorkflowRequestOrderByRelationAggregateInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentOrderByRelationAggregateInput
 }
 
 export type HrDepartmentWhereUniqueInput = Prisma.AtLeast<{
@@ -267,6 +269,7 @@ export type HrDepartmentWhereUniqueInput = Prisma.AtLeast<{
   children?: Prisma.HrDepartmentListRelationFilter
   employees?: Prisma.HrEmployeeListRelationFilter
   workflowRequests?: Prisma.WorkflowRequestListRelationFilter
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentListRelationFilter
 }, "id" | "tenantId_slug">
 
 export type HrDepartmentOrderByWithAggregationInput = {
@@ -315,6 +318,7 @@ export type HrDepartmentCreateInput = {
   children?: Prisma.HrDepartmentCreateNestedManyWithoutParentInput
   employees?: Prisma.HrEmployeeCreateNestedManyWithoutDepartmentInput
   workflowRequests?: Prisma.WorkflowRequestCreateNestedManyWithoutDepartmentInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentCreateNestedManyWithoutDepartmentInput
 }
 
 export type HrDepartmentUncheckedCreateInput = {
@@ -331,6 +335,7 @@ export type HrDepartmentUncheckedCreateInput = {
   children?: Prisma.HrDepartmentUncheckedCreateNestedManyWithoutParentInput
   employees?: Prisma.HrEmployeeUncheckedCreateNestedManyWithoutDepartmentInput
   workflowRequests?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutDepartmentInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type HrDepartmentUpdateInput = {
@@ -347,6 +352,7 @@ export type HrDepartmentUpdateInput = {
   children?: Prisma.HrDepartmentUpdateManyWithoutParentNestedInput
   employees?: Prisma.HrEmployeeUpdateManyWithoutDepartmentNestedInput
   workflowRequests?: Prisma.WorkflowRequestUpdateManyWithoutDepartmentNestedInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentUpdateManyWithoutDepartmentNestedInput
 }
 
 export type HrDepartmentUncheckedUpdateInput = {
@@ -363,6 +369,7 @@ export type HrDepartmentUncheckedUpdateInput = {
   children?: Prisma.HrDepartmentUncheckedUpdateManyWithoutParentNestedInput
   employees?: Prisma.HrEmployeeUncheckedUpdateManyWithoutDepartmentNestedInput
   workflowRequests?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutDepartmentNestedInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type HrDepartmentCreateManyInput = {
@@ -459,6 +466,11 @@ export type HrDepartmentMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
+}
+
+export type HrDepartmentScalarRelationFilter = {
+  is?: Prisma.HrDepartmentWhereInput
+  isNot?: Prisma.HrDepartmentWhereInput
 }
 
 export type HrDepartmentCreateNestedManyWithoutTenantInput = {
@@ -593,6 +605,20 @@ export type HrDepartmentUpdateOneWithoutWorkflowRequestsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.HrDepartmentUpdateToOneWithWhereWithoutWorkflowRequestsInput, Prisma.HrDepartmentUpdateWithoutWorkflowRequestsInput>, Prisma.HrDepartmentUncheckedUpdateWithoutWorkflowRequestsInput>
 }
 
+export type HrDepartmentCreateNestedOneWithoutOfficeMemoDepartmentsInput = {
+  create?: Prisma.XOR<Prisma.HrDepartmentCreateWithoutOfficeMemoDepartmentsInput, Prisma.HrDepartmentUncheckedCreateWithoutOfficeMemoDepartmentsInput>
+  connectOrCreate?: Prisma.HrDepartmentCreateOrConnectWithoutOfficeMemoDepartmentsInput
+  connect?: Prisma.HrDepartmentWhereUniqueInput
+}
+
+export type HrDepartmentUpdateOneRequiredWithoutOfficeMemoDepartmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.HrDepartmentCreateWithoutOfficeMemoDepartmentsInput, Prisma.HrDepartmentUncheckedCreateWithoutOfficeMemoDepartmentsInput>
+  connectOrCreate?: Prisma.HrDepartmentCreateOrConnectWithoutOfficeMemoDepartmentsInput
+  upsert?: Prisma.HrDepartmentUpsertWithoutOfficeMemoDepartmentsInput
+  connect?: Prisma.HrDepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.HrDepartmentUpdateToOneWithWhereWithoutOfficeMemoDepartmentsInput, Prisma.HrDepartmentUpdateWithoutOfficeMemoDepartmentsInput>, Prisma.HrDepartmentUncheckedUpdateWithoutOfficeMemoDepartmentsInput>
+}
+
 export type HrDepartmentCreateWithoutTenantInput = {
   id?: string
   name: string
@@ -606,6 +632,7 @@ export type HrDepartmentCreateWithoutTenantInput = {
   children?: Prisma.HrDepartmentCreateNestedManyWithoutParentInput
   employees?: Prisma.HrEmployeeCreateNestedManyWithoutDepartmentInput
   workflowRequests?: Prisma.WorkflowRequestCreateNestedManyWithoutDepartmentInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentCreateNestedManyWithoutDepartmentInput
 }
 
 export type HrDepartmentUncheckedCreateWithoutTenantInput = {
@@ -621,6 +648,7 @@ export type HrDepartmentUncheckedCreateWithoutTenantInput = {
   children?: Prisma.HrDepartmentUncheckedCreateNestedManyWithoutParentInput
   employees?: Prisma.HrEmployeeUncheckedCreateNestedManyWithoutDepartmentInput
   workflowRequests?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutDepartmentInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type HrDepartmentCreateOrConnectWithoutTenantInput = {
@@ -678,6 +706,7 @@ export type HrDepartmentCreateWithoutChildrenInput = {
   parent?: Prisma.HrDepartmentCreateNestedOneWithoutChildrenInput
   employees?: Prisma.HrEmployeeCreateNestedManyWithoutDepartmentInput
   workflowRequests?: Prisma.WorkflowRequestCreateNestedManyWithoutDepartmentInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentCreateNestedManyWithoutDepartmentInput
 }
 
 export type HrDepartmentUncheckedCreateWithoutChildrenInput = {
@@ -693,6 +722,7 @@ export type HrDepartmentUncheckedCreateWithoutChildrenInput = {
   deletedAt?: Date | string | null
   employees?: Prisma.HrEmployeeUncheckedCreateNestedManyWithoutDepartmentInput
   workflowRequests?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutDepartmentInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type HrDepartmentCreateOrConnectWithoutChildrenInput = {
@@ -713,6 +743,7 @@ export type HrDepartmentCreateWithoutParentInput = {
   children?: Prisma.HrDepartmentCreateNestedManyWithoutParentInput
   employees?: Prisma.HrEmployeeCreateNestedManyWithoutDepartmentInput
   workflowRequests?: Prisma.WorkflowRequestCreateNestedManyWithoutDepartmentInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentCreateNestedManyWithoutDepartmentInput
 }
 
 export type HrDepartmentUncheckedCreateWithoutParentInput = {
@@ -728,6 +759,7 @@ export type HrDepartmentUncheckedCreateWithoutParentInput = {
   children?: Prisma.HrDepartmentUncheckedCreateNestedManyWithoutParentInput
   employees?: Prisma.HrEmployeeUncheckedCreateNestedManyWithoutDepartmentInput
   workflowRequests?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutDepartmentInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type HrDepartmentCreateOrConnectWithoutParentInput = {
@@ -764,6 +796,7 @@ export type HrDepartmentUpdateWithoutChildrenInput = {
   parent?: Prisma.HrDepartmentUpdateOneWithoutChildrenNestedInput
   employees?: Prisma.HrEmployeeUpdateManyWithoutDepartmentNestedInput
   workflowRequests?: Prisma.WorkflowRequestUpdateManyWithoutDepartmentNestedInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentUpdateManyWithoutDepartmentNestedInput
 }
 
 export type HrDepartmentUncheckedUpdateWithoutChildrenInput = {
@@ -779,6 +812,7 @@ export type HrDepartmentUncheckedUpdateWithoutChildrenInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   employees?: Prisma.HrEmployeeUncheckedUpdateManyWithoutDepartmentNestedInput
   workflowRequests?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutDepartmentNestedInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type HrDepartmentUpsertWithWhereUniqueWithoutParentInput = {
@@ -810,6 +844,7 @@ export type HrDepartmentCreateWithoutEmployeesInput = {
   parent?: Prisma.HrDepartmentCreateNestedOneWithoutChildrenInput
   children?: Prisma.HrDepartmentCreateNestedManyWithoutParentInput
   workflowRequests?: Prisma.WorkflowRequestCreateNestedManyWithoutDepartmentInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentCreateNestedManyWithoutDepartmentInput
 }
 
 export type HrDepartmentUncheckedCreateWithoutEmployeesInput = {
@@ -825,6 +860,7 @@ export type HrDepartmentUncheckedCreateWithoutEmployeesInput = {
   deletedAt?: Date | string | null
   children?: Prisma.HrDepartmentUncheckedCreateNestedManyWithoutParentInput
   workflowRequests?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutDepartmentInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type HrDepartmentCreateOrConnectWithoutEmployeesInput = {
@@ -856,6 +892,7 @@ export type HrDepartmentUpdateWithoutEmployeesInput = {
   parent?: Prisma.HrDepartmentUpdateOneWithoutChildrenNestedInput
   children?: Prisma.HrDepartmentUpdateManyWithoutParentNestedInput
   workflowRequests?: Prisma.WorkflowRequestUpdateManyWithoutDepartmentNestedInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentUpdateManyWithoutDepartmentNestedInput
 }
 
 export type HrDepartmentUncheckedUpdateWithoutEmployeesInput = {
@@ -871,6 +908,7 @@ export type HrDepartmentUncheckedUpdateWithoutEmployeesInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   children?: Prisma.HrDepartmentUncheckedUpdateManyWithoutParentNestedInput
   workflowRequests?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutDepartmentNestedInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type HrDepartmentCreateWithoutWorkflowRequestsInput = {
@@ -886,6 +924,7 @@ export type HrDepartmentCreateWithoutWorkflowRequestsInput = {
   parent?: Prisma.HrDepartmentCreateNestedOneWithoutChildrenInput
   children?: Prisma.HrDepartmentCreateNestedManyWithoutParentInput
   employees?: Prisma.HrEmployeeCreateNestedManyWithoutDepartmentInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentCreateNestedManyWithoutDepartmentInput
 }
 
 export type HrDepartmentUncheckedCreateWithoutWorkflowRequestsInput = {
@@ -901,6 +940,7 @@ export type HrDepartmentUncheckedCreateWithoutWorkflowRequestsInput = {
   deletedAt?: Date | string | null
   children?: Prisma.HrDepartmentUncheckedCreateNestedManyWithoutParentInput
   employees?: Prisma.HrEmployeeUncheckedCreateNestedManyWithoutDepartmentInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type HrDepartmentCreateOrConnectWithoutWorkflowRequestsInput = {
@@ -932,6 +972,7 @@ export type HrDepartmentUpdateWithoutWorkflowRequestsInput = {
   parent?: Prisma.HrDepartmentUpdateOneWithoutChildrenNestedInput
   children?: Prisma.HrDepartmentUpdateManyWithoutParentNestedInput
   employees?: Prisma.HrEmployeeUpdateManyWithoutDepartmentNestedInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentUpdateManyWithoutDepartmentNestedInput
 }
 
 export type HrDepartmentUncheckedUpdateWithoutWorkflowRequestsInput = {
@@ -947,6 +988,87 @@ export type HrDepartmentUncheckedUpdateWithoutWorkflowRequestsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   children?: Prisma.HrDepartmentUncheckedUpdateManyWithoutParentNestedInput
   employees?: Prisma.HrEmployeeUncheckedUpdateManyWithoutDepartmentNestedInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type HrDepartmentCreateWithoutOfficeMemoDepartmentsInput = {
+  id?: string
+  name: string
+  slug: string
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutHrDepartmentsInput
+  parent?: Prisma.HrDepartmentCreateNestedOneWithoutChildrenInput
+  children?: Prisma.HrDepartmentCreateNestedManyWithoutParentInput
+  employees?: Prisma.HrEmployeeCreateNestedManyWithoutDepartmentInput
+  workflowRequests?: Prisma.WorkflowRequestCreateNestedManyWithoutDepartmentInput
+}
+
+export type HrDepartmentUncheckedCreateWithoutOfficeMemoDepartmentsInput = {
+  id?: string
+  tenantId: string
+  name: string
+  slug: string
+  description?: string | null
+  parentId?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  children?: Prisma.HrDepartmentUncheckedCreateNestedManyWithoutParentInput
+  employees?: Prisma.HrEmployeeUncheckedCreateNestedManyWithoutDepartmentInput
+  workflowRequests?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type HrDepartmentCreateOrConnectWithoutOfficeMemoDepartmentsInput = {
+  where: Prisma.HrDepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.HrDepartmentCreateWithoutOfficeMemoDepartmentsInput, Prisma.HrDepartmentUncheckedCreateWithoutOfficeMemoDepartmentsInput>
+}
+
+export type HrDepartmentUpsertWithoutOfficeMemoDepartmentsInput = {
+  update: Prisma.XOR<Prisma.HrDepartmentUpdateWithoutOfficeMemoDepartmentsInput, Prisma.HrDepartmentUncheckedUpdateWithoutOfficeMemoDepartmentsInput>
+  create: Prisma.XOR<Prisma.HrDepartmentCreateWithoutOfficeMemoDepartmentsInput, Prisma.HrDepartmentUncheckedCreateWithoutOfficeMemoDepartmentsInput>
+  where?: Prisma.HrDepartmentWhereInput
+}
+
+export type HrDepartmentUpdateToOneWithWhereWithoutOfficeMemoDepartmentsInput = {
+  where?: Prisma.HrDepartmentWhereInput
+  data: Prisma.XOR<Prisma.HrDepartmentUpdateWithoutOfficeMemoDepartmentsInput, Prisma.HrDepartmentUncheckedUpdateWithoutOfficeMemoDepartmentsInput>
+}
+
+export type HrDepartmentUpdateWithoutOfficeMemoDepartmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutHrDepartmentsNestedInput
+  parent?: Prisma.HrDepartmentUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.HrDepartmentUpdateManyWithoutParentNestedInput
+  employees?: Prisma.HrEmployeeUpdateManyWithoutDepartmentNestedInput
+  workflowRequests?: Prisma.WorkflowRequestUpdateManyWithoutDepartmentNestedInput
+}
+
+export type HrDepartmentUncheckedUpdateWithoutOfficeMemoDepartmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  children?: Prisma.HrDepartmentUncheckedUpdateManyWithoutParentNestedInput
+  employees?: Prisma.HrEmployeeUncheckedUpdateManyWithoutDepartmentNestedInput
+  workflowRequests?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type HrDepartmentCreateManyTenantInput = {
@@ -974,6 +1096,7 @@ export type HrDepartmentUpdateWithoutTenantInput = {
   children?: Prisma.HrDepartmentUpdateManyWithoutParentNestedInput
   employees?: Prisma.HrEmployeeUpdateManyWithoutDepartmentNestedInput
   workflowRequests?: Prisma.WorkflowRequestUpdateManyWithoutDepartmentNestedInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentUpdateManyWithoutDepartmentNestedInput
 }
 
 export type HrDepartmentUncheckedUpdateWithoutTenantInput = {
@@ -989,6 +1112,7 @@ export type HrDepartmentUncheckedUpdateWithoutTenantInput = {
   children?: Prisma.HrDepartmentUncheckedUpdateManyWithoutParentNestedInput
   employees?: Prisma.HrEmployeeUncheckedUpdateManyWithoutDepartmentNestedInput
   workflowRequests?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutDepartmentNestedInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type HrDepartmentUncheckedUpdateManyWithoutTenantInput = {
@@ -1028,6 +1152,7 @@ export type HrDepartmentUpdateWithoutParentInput = {
   children?: Prisma.HrDepartmentUpdateManyWithoutParentNestedInput
   employees?: Prisma.HrEmployeeUpdateManyWithoutDepartmentNestedInput
   workflowRequests?: Prisma.WorkflowRequestUpdateManyWithoutDepartmentNestedInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentUpdateManyWithoutDepartmentNestedInput
 }
 
 export type HrDepartmentUncheckedUpdateWithoutParentInput = {
@@ -1043,6 +1168,7 @@ export type HrDepartmentUncheckedUpdateWithoutParentInput = {
   children?: Prisma.HrDepartmentUncheckedUpdateManyWithoutParentNestedInput
   employees?: Prisma.HrEmployeeUncheckedUpdateManyWithoutDepartmentNestedInput
   workflowRequests?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutDepartmentNestedInput
+  officeMemoDepartments?: Prisma.OfficeMemoDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type HrDepartmentUncheckedUpdateManyWithoutParentInput = {
@@ -1066,12 +1192,14 @@ export type HrDepartmentCountOutputType = {
   children: number
   employees: number
   workflowRequests: number
+  officeMemoDepartments: number
 }
 
 export type HrDepartmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   children?: boolean | HrDepartmentCountOutputTypeCountChildrenArgs
   employees?: boolean | HrDepartmentCountOutputTypeCountEmployeesArgs
   workflowRequests?: boolean | HrDepartmentCountOutputTypeCountWorkflowRequestsArgs
+  officeMemoDepartments?: boolean | HrDepartmentCountOutputTypeCountOfficeMemoDepartmentsArgs
 }
 
 /**
@@ -1105,6 +1233,13 @@ export type HrDepartmentCountOutputTypeCountWorkflowRequestsArgs<ExtArgs extends
   where?: Prisma.WorkflowRequestWhereInput
 }
 
+/**
+ * HrDepartmentCountOutputType without action
+ */
+export type HrDepartmentCountOutputTypeCountOfficeMemoDepartmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfficeMemoDepartmentWhereInput
+}
+
 
 export type HrDepartmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1122,6 +1257,7 @@ export type HrDepartmentSelect<ExtArgs extends runtime.Types.Extensions.Internal
   children?: boolean | Prisma.HrDepartment$childrenArgs<ExtArgs>
   employees?: boolean | Prisma.HrDepartment$employeesArgs<ExtArgs>
   workflowRequests?: boolean | Prisma.HrDepartment$workflowRequestsArgs<ExtArgs>
+  officeMemoDepartments?: boolean | Prisma.HrDepartment$officeMemoDepartmentsArgs<ExtArgs>
   _count?: boolean | Prisma.HrDepartmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["hrDepartment"]>
 
@@ -1175,6 +1311,7 @@ export type HrDepartmentInclude<ExtArgs extends runtime.Types.Extensions.Interna
   children?: boolean | Prisma.HrDepartment$childrenArgs<ExtArgs>
   employees?: boolean | Prisma.HrDepartment$employeesArgs<ExtArgs>
   workflowRequests?: boolean | Prisma.HrDepartment$workflowRequestsArgs<ExtArgs>
+  officeMemoDepartments?: boolean | Prisma.HrDepartment$officeMemoDepartmentsArgs<ExtArgs>
   _count?: boolean | Prisma.HrDepartmentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type HrDepartmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1194,6 +1331,7 @@ export type $HrDepartmentPayload<ExtArgs extends runtime.Types.Extensions.Intern
     children: Prisma.$HrDepartmentPayload<ExtArgs>[]
     employees: Prisma.$HrEmployeePayload<ExtArgs>[]
     workflowRequests: Prisma.$WorkflowRequestPayload<ExtArgs>[]
+    officeMemoDepartments: Prisma.$OfficeMemoDepartmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1605,6 +1743,7 @@ export interface Prisma__HrDepartmentClient<T, Null = never, ExtArgs extends run
   children<T extends Prisma.HrDepartment$childrenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HrDepartment$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HrDepartmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   employees<T extends Prisma.HrDepartment$employeesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HrDepartment$employeesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HrEmployeePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   workflowRequests<T extends Prisma.HrDepartment$workflowRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HrDepartment$workflowRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkflowRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  officeMemoDepartments<T extends Prisma.HrDepartment$officeMemoDepartmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HrDepartment$officeMemoDepartmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfficeMemoDepartmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2133,6 +2272,30 @@ export type HrDepartment$workflowRequestsArgs<ExtArgs extends runtime.Types.Exte
   take?: number
   skip?: number
   distinct?: Prisma.WorkflowRequestScalarFieldEnum | Prisma.WorkflowRequestScalarFieldEnum[]
+}
+
+/**
+ * HrDepartment.officeMemoDepartments
+ */
+export type HrDepartment$officeMemoDepartmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OfficeMemoDepartment
+   */
+  select?: Prisma.OfficeMemoDepartmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OfficeMemoDepartment
+   */
+  omit?: Prisma.OfficeMemoDepartmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfficeMemoDepartmentInclude<ExtArgs> | null
+  where?: Prisma.OfficeMemoDepartmentWhereInput
+  orderBy?: Prisma.OfficeMemoDepartmentOrderByWithRelationInput | Prisma.OfficeMemoDepartmentOrderByWithRelationInput[]
+  cursor?: Prisma.OfficeMemoDepartmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfficeMemoDepartmentScalarFieldEnum | Prisma.OfficeMemoDepartmentScalarFieldEnum[]
 }
 
 /**

@@ -4,3 +4,4 @@
 /.nx/cache
 /.nx/workspace-data
 apps/web/public/lahomes
+**/generated/**

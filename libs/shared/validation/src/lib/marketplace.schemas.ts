@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { ADDON_TRIAL_DAYS } from '@saas/constants';
 
 export const installAddonSchema = z.object({
   config: z.record(z.string(), z.unknown()).optional(),
@@ -11,7 +12,7 @@ export const updateTenantAddonSchema = z.object({
 export const updateAddonPricingSchema = z.object({
   price: z.coerce.number().min(0),
   interval: z.enum(['month', 'year']).default('month'),
-  trialDays: z.coerce.number().int().min(0).max(365).default(14),
+  trialDays: z.coerce.number().int().min(0).max(365).default(ADDON_TRIAL_DAYS),
   annualDiscountType: z.enum(['rate', 'fixed']).default('rate'),
   annualDiscount: z.coerce.number().min(0).default(0),
 });
@@ -61,10 +62,7 @@ export const listPlatformAddonCatalogSchema = z.object({
     emptyToUndefined,
     platformAddonAdoptionEnum.optional(),
   ),
-  sort: z.preprocess(
-    emptyToUndefined,
-    platformAddonCatalogSortEnum.optional(),
-  ),
+  sort: z.preprocess(emptyToUndefined, platformAddonCatalogSortEnum.optional()),
 });
 
 export type ListPlatformAddonCatalogQuery = z.infer<

@@ -9,6 +9,7 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import {
+  ADDON_TRIAL_DAYS,
   SESSION_TTL_MS,
   SYSTEM_ROLES,
   ANALYTICS_EVENTS,
@@ -36,7 +37,7 @@ import {
 import { PrismaService, Prisma } from '@saas/database';
 import { addDuration, generateSecureToken, hashToken } from '@saas/utils';
 import { RoleService } from '@saas/permissions';
-import { AddonLifecycleService } from '@saas/marketplace';
+import { AddonLifecycleService } from '@saas/marketplace/lifecycle';
 import { EmailService } from '../infrastructure/email/email.service';
 import { PasswordService } from './password.service';
 import { TokenService } from './token.service';
@@ -102,7 +103,7 @@ export class AuthService {
             name: input.tenantName,
             industryId: input.industryId,
             status: 'trial',
-            trialEndsAt: new Date(Date.now() + 14 * 86_400_000),
+            trialEndsAt: new Date(Date.now() + ADDON_TRIAL_DAYS * 86_400_000),
           },
         });
 

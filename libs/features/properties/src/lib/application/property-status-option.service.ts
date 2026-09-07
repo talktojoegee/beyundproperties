@@ -118,6 +118,8 @@ export class PropertyStatusOptionService {
     });
 
     if (count === 0) {
+      // Concurrent list/activate calls can both see an empty set; skipDuplicates
+      // makes seed idempotent under the (tenant_id, slug) unique constraint.
       await this.prisma.propertyStatusOption.createMany({
         data: DEFAULT_PROPERTY_STATUSES.map((status) => ({
           tenantId,
@@ -128,6 +130,7 @@ export class PropertyStatusOptionService {
           isDefault: status.isDefault,
           isSystem: status.isSystem,
         })),
+        skipDuplicates: true,
       });
     }
 

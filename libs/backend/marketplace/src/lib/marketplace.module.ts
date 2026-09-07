@@ -6,6 +6,7 @@ import {
   Type,
 } from '@nestjs/common';
 import { APP_INTERCEPTOR } from '@nestjs/core';
+import { NotificationsModule } from '@saas/notifications';
 import { PermissionsModule } from '@saas/permissions';
 import { AddonCatalogService } from './application/addon-catalog.service';
 import { AddonEntitlementService } from './application/addon-entitlement.service';
@@ -28,7 +29,11 @@ export class MarketplaceModule implements NestModule {
     return {
       module: MarketplaceModule,
       global: true,
-      imports: [PermissionsModule, ...(options.addonModules ?? [])],
+      imports: [
+        PermissionsModule,
+        NotificationsModule,
+        ...(options.addonModules ?? []),
+      ],
       controllers: [MarketplaceController, PlatformAddonCatalogController],
       providers: [
         AddonRegistryService,

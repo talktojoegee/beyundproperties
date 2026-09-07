@@ -21,6 +21,7 @@ export const TENANT_SCOPED_MODELS = new Set([
   'Project',
   'ProjectTask',
   'CalendarEntry',
+  'OfficeMemo',
   'WorkflowRequest',
   'WorkflowType',
   'AiConversation',

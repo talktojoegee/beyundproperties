@@ -216,6 +216,21 @@ export async function resetPassword(
   return postPublicAuth<{ message: string }>('/auth/reset-password', input);
 }
 
+export async function verifyEmail(input: {
+  token: string;
+}): Promise<{ message: string }> {
+  return postPublicAuth<{ message: string }>('/auth/verify-email', input);
+}
+
+export async function resendVerification(input: {
+  email: string;
+}): Promise<{ message: string }> {
+  return postPublicAuth<{ message: string }>(
+    '/auth/resend-verification',
+    input,
+  );
+}
+
 export async function refreshSession(): Promise<AuthSession | null> {
   if (isSessionExpired()) {
     return null;

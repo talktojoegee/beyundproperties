@@ -132,10 +132,11 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     price: 15,
   },
   {
-    slug: ADDON_SLUGS.MESSAGING,
-    name: 'Messaging',
+    slug: ADDON_SLUGS.MEMO,
+    name: 'Memo',
     version: '1.0.0',
-    description: 'Tenant-wide messaging and announcements',
+    description:
+      'Formal internal memos, circulars, and notices with acknowledgement tracking',
     price: 20,
   },
   {
@@ -151,7 +152,7 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     name: 'Calendar',
     version: '1.0.0',
     description: 'Shared calendars and scheduling',
-    price: 15,
+    price: 0,
   },
   {
     slug: ADDON_SLUGS.LOGISTICS,
@@ -179,8 +180,10 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     slug: ADDON_SLUGS.CHAT,
     name: 'Chat',
     version: '1.0.0',
-    description: 'Real-time team chat',
+    description:
+      'Real-time team chat with groups, emoji, file sharing, and notifications',
     price: 20,
+    dependencies: [ADDON_SLUGS.MEDIA],
   },
   {
     slug: ADDON_SLUGS.REPORTS,
@@ -194,7 +197,7 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     name: 'AI Assistant',
     version: '1.0.0',
     description: 'AI-powered insights and automation',
-    price: 59,
+    price: 0,
   },
   {
     slug: ADDON_SLUGS.CONTENT_CREATOR,
@@ -202,7 +205,7 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     version: '1.0.0',
     description:
       'AI-assisted content creation, multi-platform publishing, scheduling, engagement, and analytics',
-    price: 49,
+    price: 0,
     dependencies: [ADDON_SLUGS.MEDIA],
   },
 ];
