@@ -2533,6 +2533,23 @@ export type EnumOfficeMemoAudienceWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumOfficeMemoAudienceFilter<$PrismaModel>
 }
 
+export type EnumTimesheetPeriodStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.TimesheetPeriodStatus | Prisma.EnumTimesheetPeriodStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TimesheetPeriodStatus[] | Prisma.ListEnumTimesheetPeriodStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TimesheetPeriodStatus[] | Prisma.ListEnumTimesheetPeriodStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTimesheetPeriodStatusFilter<$PrismaModel> | $Enums.TimesheetPeriodStatus
+}
+
+export type EnumTimesheetPeriodStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TimesheetPeriodStatus | Prisma.EnumTimesheetPeriodStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TimesheetPeriodStatus[] | Prisma.ListEnumTimesheetPeriodStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TimesheetPeriodStatus[] | Prisma.ListEnumTimesheetPeriodStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTimesheetPeriodStatusWithAggregatesFilter<$PrismaModel> | $Enums.TimesheetPeriodStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTimesheetPeriodStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTimesheetPeriodStatusFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -5005,6 +5022,23 @@ export type NestedEnumOfficeMemoAudienceWithAggregatesFilter<$PrismaModel = neve
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumOfficeMemoAudienceFilter<$PrismaModel>
   _max?: Prisma.NestedEnumOfficeMemoAudienceFilter<$PrismaModel>
+}
+
+export type NestedEnumTimesheetPeriodStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.TimesheetPeriodStatus | Prisma.EnumTimesheetPeriodStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TimesheetPeriodStatus[] | Prisma.ListEnumTimesheetPeriodStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TimesheetPeriodStatus[] | Prisma.ListEnumTimesheetPeriodStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTimesheetPeriodStatusFilter<$PrismaModel> | $Enums.TimesheetPeriodStatus
+}
+
+export type NestedEnumTimesheetPeriodStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TimesheetPeriodStatus | Prisma.EnumTimesheetPeriodStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TimesheetPeriodStatus[] | Prisma.ListEnumTimesheetPeriodStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TimesheetPeriodStatus[] | Prisma.ListEnumTimesheetPeriodStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTimesheetPeriodStatusWithAggregatesFilter<$PrismaModel> | $Enums.TimesheetPeriodStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTimesheetPeriodStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTimesheetPeriodStatusFilter<$PrismaModel>
 }
 
 

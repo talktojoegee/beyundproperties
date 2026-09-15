@@ -10,10 +10,17 @@ import { AppModule } from './app/app.module';
 import { loadedEnvPath } from './instrument';
 
 if (process.env['NODE_ENV'] !== 'production') {
+  const emailProvider =
+    process.env['EMAIL_PROVIDER'] ||
+    (process.env['RESEND_API_KEY']
+      ? 'resend'
+      : process.env['MAILTRAP_API_TOKEN']
+        ? 'mailtrap'
+        : 'log');
   Logger.log(
-    `[env] ${loadedEnvPath ?? 'No .env file found'} (Mailtrap: ${
-      process.env['MAILTRAP_API_TOKEN'] ? 'configured' : 'missing'
-    }, OpenAI: ${process.env['OPENAI_API_KEY'] ? 'configured' : 'missing'})`,
+    `[env] ${loadedEnvPath ?? 'No .env file found'} (Email: ${emailProvider}, OpenAI: ${
+      process.env['OPENAI_API_KEY'] ? 'configured' : 'missing'
+    })`,
   );
 }
 

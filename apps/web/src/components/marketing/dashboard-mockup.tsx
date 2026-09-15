@@ -33,7 +33,7 @@ export function DashboardMockup({ className }: { className?: string }) {
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
           </div>
           <div className="mx-auto rounded-full bg-slate-100 px-4 py-1 text-[10px] font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-            workspace.saasproperties.com
+            hello.myworkspace.ng
           </div>
         </div>
 

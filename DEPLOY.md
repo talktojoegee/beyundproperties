@@ -1,8 +1,12 @@
 # Deployment Guide
 
-Production deployment for the Workspace Engine monorepo using Docker Compose.
+Production deployment for the Workspace Engine monorepo.
 
-## Architecture
+> **AWS / 5,000+ concurrent users:** use the Terraform stack under [`terraform/`](./terraform/README.md)
+> (ECS Fargate, RDS Proxy, ElastiCache, CloudFront, WAF). This document covers the
+> Docker Compose path for smaller single-host / lab environments.
+
+## Architecture (Docker Compose)
 
 ```
 ┌─────────────┐     ┌─────────────┐     ┌──────────────┐

@@ -1,11 +1,12 @@
 'use client';
 
+import { Suspense } from 'react';
 import { ContentCreatorAddonGate } from '../../../../../components/content-creator/content-creator-addon-gate';
 import { ContentCreatorStudioWorkspace } from '../../../../../components/content-creator/content-creator-studio-workspace';
 import type { CreatorStudioFeature } from '@saas/constants';
 import { useSearchParams } from 'next/navigation';
 
-export default function ImageStudioPage() {
+function ImageStudioPage() {
   const searchParams = useSearchParams();
   const returnTo = searchParams.get('returnTo') ?? undefined;
   const sourcePostId = searchParams.get('sourcePostId') ?? undefined;
@@ -28,5 +29,19 @@ export default function ImageStudioPage() {
         initialSourcePostId={sourcePostId}
       />
     </ContentCreatorAddonGate>
+  );
+}
+
+export default function ImageStudioRoute() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-[40vh] items-center justify-center">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+        </div>
+      }
+    >
+      <ImageStudioPage />
+    </Suspense>
   );
 }

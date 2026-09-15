@@ -8,6 +8,7 @@ const DEDICATED_ADDON_DASHBOARD_PATHS: Record<string, string> = {
   accounting: '/dashboard/accounting',
   hr: '/dashboard/hr',
   leave: '/dashboard/leave',
+  timesheet: '/dashboard/timesheet',
   media: '/dashboard/media',
   payroll: '/dashboard/payroll',
   projects: '/dashboard/projects',
@@ -15,7 +16,6 @@ const DEDICATED_ADDON_DASHBOARD_PATHS: Record<string, string> = {
   chat: '/dashboard/chat',
   memo: '/dashboard/memo',
   agents: '/dashboard/agents',
-  inspection: '/dashboard/inspection',
   tenancy: '/dashboard/properties/tenancy',
   ownership: '/dashboard/properties/ownership',
   workflow: '/dashboard/workflow',
@@ -23,6 +23,7 @@ const DEDICATED_ADDON_DASHBOARD_PATHS: Record<string, string> = {
   'bulk-sms': '/dashboard/bulk-sms',
   logistics: '/dashboard/logistics',
   'content-creator': '/dashboard/content-creator',
+  reports: '/dashboard/reports',
 };
 
 export function getDedicatedAddonDashboardPath(slug: string): string | null {

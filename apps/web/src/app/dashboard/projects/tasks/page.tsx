@@ -20,7 +20,7 @@ import {
 } from '@saas/ui';
 import { Search } from 'lucide-react';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { Suspense, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ProjectDateRangeFilter } from '../../../../components/projects/project-date-range-filter';
 import {
@@ -39,7 +39,7 @@ const limit = 20;
 const selectClass =
   'w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-900';
 
-export default function ProjectTasksPage() {
+function ProjectTasksPage() {
   const searchParams = useSearchParams();
   const mineFromUrl = searchParams.get('mine') === '1';
   const [page, setPage] = useState(1);
@@ -51,7 +51,8 @@ export default function ProjectTasksPage() {
   const [priority, setPriority] = useState('');
   const [dateFrom, setDateFrom] = useState(defaultYearRange.dateFrom);
   const [dateTo, setDateTo] = useState(defaultYearRange.dateTo);
-  const [yearPreset, setYearPreset] = useState<ProjectYearPreset>('current-year');
+  const [yearPreset, setYearPreset] =
+    useState<ProjectYearPreset>('current-year');
 
   const { data, isLoading } = useProjectTasks(
     {
@@ -284,5 +285,19 @@ export default function ProjectTasksPage() {
         </div>
       ) : null}
     </ProjectsAddonGate>
+  );
+}
+
+export default function ProjectTasksRoute() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-[40vh] items-center justify-center">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+        </div>
+      }
+    >
+      <ProjectTasksPage />
+    </Suspense>
   );
 }

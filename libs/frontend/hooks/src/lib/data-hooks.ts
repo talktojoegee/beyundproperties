@@ -113,7 +113,19 @@ import {
   LeaveCalendarItemDto,
   LeaveOverviewDto,
   LeaveTypeSummaryDto,
+  TimesheetEntryDto,
+  TimesheetOverviewDto,
+  ReportsOverviewDto,
+  ReportsAnalyticsDto,
+  ReportsDetailDto,
+  TimesheetPeriodDetailDto,
+  TimesheetPeriodListItemDto,
+  TimesheetReportDto,
+  TimesheetSettingsDto,
   MembershipAuthorizationDto,
+  RoleSummaryDto,
+  PermissionDefinitionDto,
+  MembershipAccessMemberDto,
   PaginatedDto,
   PayrollOverviewDto,
   PayrollRunDetailDto,
@@ -2181,6 +2193,230 @@ export function usePermissions(enabled = true) {
   });
 }
 
+export function useAssignableRoles(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['roles', 'assignable'],
+    queryFn: () => getApiClient().get<RoleSummaryDto[]>('/roles/assignable'),
+    enabled: canFetch,
+  });
+}
+
+export function useTenantMembershipAccess(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['roles', 'memberships'],
+    queryFn: () =>
+      getApiClient().get<MembershipAccessMemberDto[]>('/roles/memberships'),
+    enabled: canFetch,
+  });
+}
+
+export function useAssignMemberRole() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { membershipId: string; roleId: string }) =>
+      getApiClient().post<{ message: string }>(
+        `/roles/memberships/${input.membershipId}/assign`,
+        { roleId: input.roleId },
+      ),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['roles', 'memberships'] }),
+        queryClient.invalidateQueries({ queryKey: ['auth', 'permissions'] }),
+      ]);
+      notifyTransactionSuccess(
+        'Role assigned',
+        'The member now has the selected role.',
+      );
+    },
+    onError: (error) => {
+      notifyTransactionError(
+        'Could not assign role',
+        error instanceof ApiError ? error.message : 'Please try again.',
+      );
+    },
+  });
+}
+
+export function useUnassignMemberRole() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { membershipId: string; roleId: string }) =>
+      getApiClient().delete<{ message: string }>(
+        `/roles/memberships/${input.membershipId}/roles/${input.roleId}`,
+      ),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['roles', 'memberships'] }),
+        queryClient.invalidateQueries({ queryKey: ['auth', 'permissions'] }),
+      ]);
+      notifyTransactionSuccess(
+        'Role removed',
+        'The role was removed from this member.',
+      );
+    },
+    onError: (error) => {
+      notifyTransactionError(
+        'Could not remove role',
+        error instanceof ApiError ? error.message : 'Please try again.',
+      );
+    },
+  });
+}
+
+export function useCustomRoles(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['roles', 'custom'],
+    queryFn: () => getApiClient().get<RoleSummaryDto[]>('/roles/custom'),
+    enabled: canFetch,
+  });
+}
+
+export function useManageableRoles(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['roles', 'manageable'],
+    queryFn: () => getApiClient().get<RoleSummaryDto[]>('/roles/manageable'),
+    enabled: canFetch,
+  });
+}
+
+export function useAssignablePermissionCatalog(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['permissions', 'assignable'],
+    queryFn: () =>
+      getApiClient().get<PermissionDefinitionDto[]>('/permissions/assignable'),
+    enabled: canFetch,
+  });
+}
+
+export function useCreateCustomRole() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: {
+      name: string;
+      slug: string;
+      description?: string;
+      permissionSlugs?: string[];
+    }) => getApiClient().post<RoleSummaryDto>('/roles', input),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['roles'] }),
+        queryClient.invalidateQueries({ queryKey: ['auth', 'permissions'] }),
+      ]);
+      notifyTransactionSuccess(
+        'Role created',
+        'Your custom role is ready to assign.',
+      );
+    },
+    onError: (error) => {
+      notifyTransactionError(
+        'Could not create role',
+        error instanceof ApiError ? error.message : 'Please try again.',
+      );
+    },
+  });
+}
+
+export function useUpdateCustomRole() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: {
+      roleId: string;
+      name?: string;
+      description?: string;
+    }) => {
+      const { roleId, ...body } = input;
+      return getApiClient().patch<RoleSummaryDto>(`/roles/${roleId}`, body);
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['roles'] });
+      notifyTransactionSuccess('Role updated', 'Role details were saved.');
+    },
+    onError: (error) => {
+      notifyTransactionError(
+        'Could not update role',
+        error instanceof ApiError ? error.message : 'Please try again.',
+      );
+    },
+  });
+}
+
+export function useDeleteCustomRole() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (roleId: string) =>
+      getApiClient().delete<{ message: string }>(`/roles/${roleId}`),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['roles'] }),
+        queryClient.invalidateQueries({ queryKey: ['roles', 'memberships'] }),
+        queryClient.invalidateQueries({ queryKey: ['auth', 'permissions'] }),
+      ]);
+      notifyTransactionSuccess('Role deleted', 'The custom role was removed.');
+    },
+    onError: (error) => {
+      notifyTransactionError(
+        'Could not delete role',
+        error instanceof ApiError ? error.message : 'Please try again.',
+      );
+    },
+  });
+}
+
+export function useSetRolePermissions() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { roleId: string; permissionSlugs: string[] }) =>
+      getApiClient().put<RoleSummaryDto>(`/roles/${input.roleId}/permissions`, {
+        permissionSlugs: input.permissionSlugs,
+      }),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['roles'] }),
+        queryClient.invalidateQueries({ queryKey: ['auth', 'permissions'] }),
+      ]);
+      notifyTransactionSuccess(
+        'Permissions saved',
+        'Role permissions were updated.',
+      );
+    },
+    onError: (error) => {
+      notifyTransactionError(
+        'Could not save permissions',
+        error instanceof ApiError ? error.message : 'Please try again.',
+      );
+    },
+  });
+}
+
+export function useResetRoleToDefault() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (roleId: string) =>
+      getApiClient().post<RoleSummaryDto>(`/roles/${roleId}/reset`, {}),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['roles'] }),
+        queryClient.invalidateQueries({ queryKey: ['auth', 'permissions'] }),
+      ]);
+      notifyTransactionSuccess(
+        'Role reset',
+        'Permissions were restored to the platform default.',
+      );
+    },
+    onError: (error) => {
+      notifyTransactionError(
+        'Could not reset role',
+        error instanceof ApiError ? error.message : 'Please try again.',
+      );
+    },
+  });
+}
+
 export function useMarketplaceCatalog(enabled = true) {
   const canFetch = useAuthQueryEnabled(enabled);
   return useQuery({
@@ -3669,15 +3905,13 @@ export function useCheckout() {
         cancelUrl?: string;
       } = {
         addonSlug: input.addonSlug,
+        termMonths: input.termMonths ?? 1,
         successUrl,
         cancelUrl,
       };
 
       if (input.provider) {
         payload.provider = input.provider;
-      }
-      if (input.termMonths) {
-        payload.termMonths = input.termMonths;
       }
 
       return getApiClient().post<CheckoutSessionDto>(
@@ -5364,6 +5598,355 @@ export function useUpdateHrAttendanceSettings() {
   });
 }
 
+export function useTimesheetOverview(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['timesheet', 'overview'],
+    queryFn: () =>
+      getApiClient().get<TimesheetOverviewDto>('/timesheet/overview'),
+    enabled: canFetch,
+  });
+}
+
+export function useTimesheetPeriod(
+  params?: { periodStart?: string; employeeId?: string },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.periodStart) searchParams.set('periodStart', params.periodStart);
+  if (params?.employeeId) searchParams.set('employeeId', params.employeeId);
+  const query = searchParams.toString();
+  return useQuery({
+    queryKey: ['timesheet', 'period', params?.periodStart, params?.employeeId],
+    queryFn: () =>
+      getApiClient().get<TimesheetPeriodDetailDto>(
+        `/timesheet/period${query ? `?${query}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useTimesheetPeriods(
+  params?: {
+    scope?: 'mine' | 'team' | 'all';
+    status?: string;
+    employeeId?: string;
+    periodStart?: string;
+    page?: number;
+    pageSize?: number;
+  },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.scope) searchParams.set('scope', params.scope);
+  if (params?.status) searchParams.set('status', params.status);
+  if (params?.employeeId) searchParams.set('employeeId', params.employeeId);
+  if (params?.periodStart) searchParams.set('periodStart', params.periodStart);
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.pageSize) searchParams.set('pageSize', String(params.pageSize));
+  const query = searchParams.toString();
+  return useQuery({
+    queryKey: ['timesheet', 'periods', params],
+    queryFn: () =>
+      getApiClient().get<{
+        items: TimesheetPeriodListItemDto[];
+        total: number;
+        page: number;
+        pageSize: number;
+      }>(`/timesheet/periods${query ? `?${query}` : ''}`),
+    enabled: canFetch,
+  });
+}
+
+export function useSubmitTimesheetPeriod() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      periodId,
+      employeeNote,
+    }: {
+      periodId: string;
+      employeeNote?: string | null;
+    }) =>
+      getApiClient().post<TimesheetPeriodDetailDto>(
+        `/timesheet/periods/${periodId}/submit`,
+        { employeeNote },
+      ),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['timesheet'] });
+    },
+  });
+}
+
+export function useReviewTimesheetPeriod() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      periodId,
+      decision,
+      reviewNote,
+    }: {
+      periodId: string;
+      decision: 'approved' | 'rejected';
+      reviewNote?: string | null;
+    }) =>
+      getApiClient().post<TimesheetPeriodDetailDto>(
+        `/timesheet/periods/${periodId}/review`,
+        { decision, reviewNote },
+      ),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['timesheet'] });
+    },
+  });
+}
+
+export function useLockTimesheetPeriod() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (periodId: string) =>
+      getApiClient().post<TimesheetPeriodDetailDto>(
+        `/timesheet/periods/${periodId}/lock`,
+        {},
+      ),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['timesheet'] });
+    },
+  });
+}
+
+export function useReopenTimesheetPeriod() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (periodId: string) =>
+      getApiClient().post<TimesheetPeriodDetailDto>(
+        `/timesheet/periods/${periodId}/reopen`,
+        {},
+      ),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['timesheet'] });
+    },
+  });
+}
+
+export function useTimesheetEntries(
+  params?: {
+    employeeId?: string;
+    from?: string;
+    to?: string;
+    page?: number;
+    pageSize?: number;
+  },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  const searchParams = new URLSearchParams();
+  if (params?.employeeId) searchParams.set('employeeId', params.employeeId);
+  if (params?.from) searchParams.set('from', params.from);
+  if (params?.to) searchParams.set('to', params.to);
+  if (params?.page) searchParams.set('page', String(params.page));
+  if (params?.pageSize) searchParams.set('pageSize', String(params.pageSize));
+  const query = searchParams.toString();
+  return useQuery({
+    queryKey: ['timesheet', 'entries', params],
+    queryFn: () =>
+      getApiClient().get<{
+        items: TimesheetEntryDto[];
+        total: number;
+        page: number;
+        pageSize: number;
+      }>(`/timesheet/entries${query ? `?${query}` : ''}`),
+    enabled: canFetch,
+  });
+}
+
+export function useCreateTimesheetManualEntry() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: {
+      employeeId?: string;
+      workDate: string;
+      startAt: string;
+      endAt: string;
+      breakMinutes?: number;
+      note?: string | null;
+    }) => getApiClient().post('/timesheet/entries/manual', body),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['timesheet'] });
+      await queryClient.invalidateQueries({ queryKey: ['hr', 'attendance'] });
+    },
+  });
+}
+
+export function useTimesheetSettings(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['timesheet', 'settings'],
+    queryFn: () =>
+      getApiClient().get<TimesheetSettingsDto>('/timesheet/settings'),
+    enabled: canFetch,
+  });
+}
+
+export function useUpdateTimesheetSettings() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Partial<TimesheetSettingsDto>) =>
+      getApiClient().patch<TimesheetSettingsDto>('/timesheet/settings', body),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['timesheet'] });
+    },
+  });
+}
+
+export function useTimesheetReport(
+  params: { from: string; to: string; departmentId?: string },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(
+    enabled && Boolean(params.from && params.to),
+  );
+  const searchParams = new URLSearchParams({
+    from: params.from,
+    to: params.to,
+  });
+  if (params.departmentId)
+    searchParams.set('departmentId', params.departmentId);
+  return useQuery({
+    queryKey: ['timesheet', 'reports', params],
+    queryFn: () =>
+      getApiClient().get<TimesheetReportDto>(
+        `/timesheet/reports?${searchParams.toString()}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useReportsOverview(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['reports', 'overview'],
+    queryFn: () => getApiClient().get<ReportsOverviewDto>('/reports/overview'),
+    enabled: canFetch,
+  });
+}
+
+export function useReportsAnalytics(
+  params: { dateFrom: string; dateTo: string; modules?: string[] },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(
+    enabled && Boolean(params.dateFrom && params.dateTo),
+  );
+  const searchParams = new URLSearchParams({
+    dateFrom: params.dateFrom,
+    dateTo: params.dateTo,
+  });
+  if (params.modules?.length) {
+    searchParams.set('modules', params.modules.join(','));
+  }
+  return useQuery({
+    queryKey: ['reports', 'analytics', params],
+    queryFn: () =>
+      getApiClient().get<ReportsAnalyticsDto>(
+        `/reports/analytics?${searchParams.toString()}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useReportsDetail(
+  params: {
+    module: string;
+    dateFrom: string;
+    dateTo: string;
+    status?: string;
+    search?: string;
+    page?: number;
+    pageSize?: number;
+  },
+  enabled = true,
+) {
+  const canFetch = useAuthQueryEnabled(
+    enabled && Boolean(params.module && params.dateFrom && params.dateTo),
+  );
+  const searchParams = new URLSearchParams({
+    module: params.module,
+    dateFrom: params.dateFrom,
+    dateTo: params.dateTo,
+    page: String(params.page ?? 1),
+    pageSize: String(params.pageSize ?? 50),
+  });
+  if (params.status) searchParams.set('status', params.status);
+  if (params.search?.trim()) searchParams.set('search', params.search.trim());
+
+  return useQuery({
+    queryKey: ['reports', 'detail', params],
+    queryFn: () =>
+      getApiClient().get<ReportsDetailDto>(
+        `/reports/detail?${searchParams.toString()}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export async function downloadTenantReportExport(params: {
+  format: 'pdf' | 'xlsx';
+  mode?: 'overview' | 'detail';
+  dateFrom: string;
+  dateTo: string;
+  modules?: string[];
+  module?: string;
+  status?: string;
+  search?: string;
+}) {
+  try {
+    const data = await getApiClient().post<{
+      file: string;
+      filename: string;
+      contentType: string;
+    }>('/reports/export', {
+      format: params.format,
+      mode: params.mode ?? 'overview',
+      dateFrom: params.dateFrom,
+      dateTo: params.dateTo,
+      modules: params.modules,
+      module: params.module,
+      status: params.status,
+      search: params.search,
+    });
+
+    const binary = atob(data.file);
+    const bytes = new Uint8Array(binary.length);
+    for (let index = 0; index < binary.length; index += 1) {
+      bytes[index] = binary.charCodeAt(index);
+    }
+    const blob = new Blob([bytes], { type: data.contentType });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = data.filename;
+    anchor.click();
+    URL.revokeObjectURL(url);
+
+    notifyTransactionSuccess(
+      'Report exported',
+      params.format === 'pdf'
+        ? 'Your PDF report has been saved.'
+        : 'Your Excel report has been saved.',
+    );
+  } catch (error) {
+    notifyTransactionError(
+      'Export failed',
+      error instanceof ApiError
+        ? error.message
+        : 'Could not export the report. Please try again.',
+    );
+    throw error;
+  }
+}
+
 export function useHrDepartments(
   params?: {
     page?: number;
@@ -6847,18 +7430,6 @@ export function useCreatePropertyAgentTerritory() {
       queryClient.invalidateQueries({ queryKey: ['agents'] });
     },
   });
-}
-
-export function useHasInspectionAddon(enabled = true) {
-  const { data: installed, isLoading } = useInstalledAddons(enabled);
-  const hasInspection =
-    installed?.some(
-      (addon) =>
-        addon.addonSlug === ADDON_SLUGS.INSPECTION &&
-        isReadableAddonEntitlement(addon),
-    ) ?? false;
-
-  return { hasInspection, isLoading };
 }
 
 export function useHasCalendarAddon(enabled = true) {

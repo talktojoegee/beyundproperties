@@ -2,7 +2,11 @@
 
 import { navigateAfterAuth, useAuth } from '@saas/web-auth';
 import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
+import {
+  applyLandingAddonPrices,
+  LANDING_ADDONS,
+} from '../../lib/landing-catalog';
 import { AddonExplorer } from './addon-explorer';
 import { FaqSection } from './faq-section';
 import {
@@ -19,12 +23,28 @@ import { HowItWorks } from './how-it-works';
 import { LandingFooter } from './landing-footer';
 import { LandingNavbar } from './landing-navbar';
 import { PricingPhilosophy } from './pricing-philosophy';
+import { ScrollToTop } from './scroll-to-top';
 import { UseCasesSection } from './use-cases';
 import { ValueProposition } from './value-proposition';
 
-export function LandingPage() {
+export function LandingPage({
+  currencyCode = 'NGN',
+  priceOverrides,
+}: {
+  currencyCode?: string;
+  priceOverrides?: Array<{
+    slug: string;
+    price: number;
+    isCore?: boolean;
+    name?: string;
+  }>;
+}) {
   const router = useRouter();
   const { hydrated, isAuthenticated } = useAuth();
+  const addons = useMemo(
+    () => applyLandingAddonPrices(LANDING_ADDONS, priceOverrides ?? []),
+    [priceOverrides],
+  );
 
   useEffect(() => {
     if (hydrated && isAuthenticated) {
@@ -55,7 +75,7 @@ export function LandingPage() {
         <HeroSection />
         <ValueProposition />
         <HowItWorks />
-        <AddonExplorer />
+        <AddonExplorer currencyCode={currencyCode} addons={addons} />
         <BusinessFitSection />
         <WorkflowShowcase />
         <AIShowcase />
@@ -68,6 +88,7 @@ export function LandingPage() {
         <FinalCta />
       </main>
       <LandingFooter />
+      <ScrollToTop />
     </div>
   );
 }

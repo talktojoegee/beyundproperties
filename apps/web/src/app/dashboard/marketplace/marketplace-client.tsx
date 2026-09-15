@@ -493,7 +493,7 @@ export function MarketplaceClient() {
             onClick={() => setPricingTab(tab.id)}
             className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
               pricingTab === tab.id
-                ? 'border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40'
+                ? 'border-brand-500 bg-brand-50 text-brand-700 dark:border-brand-500/50 dark:bg-brand-950 dark:text-brand-200'
                 : 'border-slate-200 text-slate-600 hover:border-slate-300 dark:border-slate-700'
             }`}
           >

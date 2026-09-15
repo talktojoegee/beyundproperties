@@ -768,15 +768,22 @@
         else localStorage.removeItem(this.TOKEN_KEY);
       },
       async request(path, options = {}) {
+        const isFormData =
+          typeof FormData !== 'undefined' && options.body instanceof FormData;
+        const headers = {
+          ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
+          ...(this.getToken()
+            ? { Authorization: `Bearer ${this.getToken()}` }
+            : {}),
+          ...(options.headers || {}),
+        };
+        // Allow callers to drop Content-Type for multipart uploads
+        if (isFormData && headers['Content-Type']) {
+          delete headers['Content-Type'];
+        }
         const response = await fetch(`${this.getBase()}${path}`, {
           ...options,
-          headers: {
-            'Content-Type': 'application/json',
-            ...(this.getToken()
-              ? { Authorization: `Bearer ${this.getToken()}` }
-              : {}),
-            ...(options.headers || {}),
-          },
+          headers,
         });
         const body = await response.json().catch(() => ({}));
         if (!response.ok || body.success === false) {
@@ -787,6 +794,11 @@
           );
         }
         return body.data;
+      },
+      async upload(path, file, fieldName = 'file') {
+        const form = new FormData();
+        form.append(fieldName, file);
+        return this.request(path, { method: 'POST', body: form });
       },
       async login(email, password) {
         const data = await this.request('/platform/auth/login', {

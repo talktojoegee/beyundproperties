@@ -74,7 +74,7 @@ export function AppLogo({
           {displayName}
         </span>
       )}
-      {showName && usesDefaultLogo && variant === 'sidebar' && (
+      {showName && variant === 'sidebar' && (
         <span className="truncate text-sm font-semibold text-white">
           {displayName}
         </span>

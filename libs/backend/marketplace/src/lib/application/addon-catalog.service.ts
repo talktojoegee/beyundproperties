@@ -46,6 +46,39 @@ export class AddonCatalogService {
     return addons.map((addon) => this.toCatalogItem(addon));
   }
 
+  /**
+   * Public marketing catalog (landing page). Returns only non-private addons
+   * with live admin-managed pricing — no tenant/auth required.
+   */
+  async listPublicPricing(): Promise<
+    Array<{
+      slug: string;
+      name: string;
+      price: number;
+      isCore: boolean;
+    }>
+  > {
+    const addons = await this.prisma.addon.findMany({
+      where: {
+        visibility: { in: ['public', 'beta'] },
+      },
+      select: {
+        slug: true,
+        name: true,
+        price: true,
+        isCore: true,
+      },
+      orderBy: { name: 'asc' },
+    });
+
+    return addons.map((addon) => ({
+      slug: addon.slug,
+      name: addon.name,
+      price: addon.isCore ? 0 : Number(addon.price) || 0,
+      isCore: addon.isCore,
+    }));
+  }
+
   async getCatalogItem(slug: string): Promise<AddonCatalogItem> {
     const addon = await this.prisma.addon.findUnique({
       where: { slug },

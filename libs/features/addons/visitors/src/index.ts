@@ -1,1 +1,1 @@
-export * from './lib/addon-visitors.module';
+export * from '@saas/addon-timesheet';

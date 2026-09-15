@@ -753,6 +753,41 @@ export interface MembershipAuthorizationDto {
   permissions: string[];
 }
 
+export interface RoleSummaryDto {
+  id: string;
+  slug: string;
+  name: string;
+  description: string | null;
+  isSystem: boolean;
+  permissionSlugs: string[];
+  kind?: 'custom' | 'system' | 'addon';
+  addonSlug?: string | null;
+  assignable?: boolean;
+  removable?: boolean;
+  isOverride?: boolean;
+  editable?: boolean;
+  source?: 'global' | 'tenant';
+}
+
+export interface PermissionDefinitionDto {
+  id: string;
+  slug: string;
+  name: string;
+  description: string | null;
+  module: string;
+}
+
+export interface MembershipAccessMemberDto {
+  membershipId: string;
+  userId: string;
+  email: string;
+  firstName: string | null;
+  lastName: string | null;
+  isOwner: boolean;
+  status: string;
+  roles: RoleSummaryDto[];
+}
+
 export interface RegistryNavItemDto {
   id: string;
   label: string;
@@ -3355,4 +3390,188 @@ export interface AiKnowledgeDocumentDto {
   status: string;
   chunkCount: number;
   createdAt: string;
+}
+
+export type TimesheetPeriodStatus =
+  | 'open'
+  | 'submitted'
+  | 'approved'
+  | 'rejected'
+  | 'locked';
+
+export interface TimesheetSettingsDto {
+  weekStartsOn: number;
+  standardDailyMinutes: number;
+  overtimeDailyMinutes: number;
+  overtimeWeeklyMinutes: number;
+  overtimeMultiplier: number;
+  requireManagerApproval: boolean;
+  allowManualEntries: boolean;
+  timezone: string;
+}
+
+export interface TimesheetPeriodDayDto {
+  workDate: string;
+  workedMinutes: number;
+  regularMinutes: number;
+  overtimeMinutes: number;
+  sessions: Array<{
+    id: string;
+    source: 'clock' | 'manual' | string;
+    startAt: string;
+    endAt: string | null;
+    status?: string;
+    breakMinutes?: number;
+    note?: string | null;
+  }>;
+}
+
+export interface TimesheetPeriodDetailDto {
+  id: string;
+  employeeId: string;
+  employeeName: string;
+  employeeNumber: string | null;
+  departmentName: string | null;
+  periodStart: string;
+  periodEnd: string;
+  status: TimesheetPeriodStatus;
+  submittedAt: string | null;
+  reviewedAt: string | null;
+  reviewerName: string | null;
+  reviewNote: string | null;
+  employeeNote: string | null;
+  totalWorkedMinutes: number;
+  totalRegularMinutes: number;
+  totalOvertimeMinutes: number;
+  overtimePayFactor: number;
+  settings: TimesheetSettingsDto;
+  days: TimesheetPeriodDayDto[];
+  canSubmit: boolean;
+  canEdit: boolean;
+}
+
+export interface TimesheetPeriodListItemDto {
+  id: string;
+  employeeId: string;
+  employeeName: string;
+  employeeNumber: string | null;
+  departmentName: string | null;
+  periodStart: string;
+  periodEnd: string;
+  status: TimesheetPeriodStatus;
+  submittedAt: string | null;
+  reviewedAt: string | null;
+  totalWorkedMinutes: number;
+  totalRegularMinutes: number;
+  totalOvertimeMinutes: number;
+}
+
+export interface TimesheetOverviewDto {
+  settings: TimesheetSettingsDto;
+  clockedInNow: number;
+  pendingApprovals: number;
+  currentPeriod: TimesheetPeriodDetailDto | null;
+  periodWindow: { start: string; end: string };
+  linkedEmployee: { id: string; name: string } | null;
+}
+
+export interface TimesheetEntryDto {
+  id: string;
+  source: 'clock' | 'manual';
+  workDate: string;
+  startAt: string;
+  endAt: string | null;
+  breakMinutes: number;
+  status: string;
+  note: string | null;
+  workedMinutes: number;
+}
+
+export interface TimesheetReportDto {
+  from: string;
+  to: string;
+  totals: {
+    periods: number;
+    workedMinutes: number;
+    regularMinutes: number;
+    overtimeMinutes: number;
+    byStatus: Record<TimesheetPeriodStatus, number>;
+  };
+  rows: TimesheetPeriodListItemDto[];
+}
+
+export interface ReportMetricDto {
+  key: string;
+  label: string;
+  value: number;
+}
+
+export interface ReportSectionDto {
+  slug: string;
+  title: string;
+  description: string;
+  href: string;
+  metrics: ReportMetricDto[];
+}
+
+export interface ReportsOverviewDto {
+  generatedAt: string;
+  activeAddonCount: number;
+  sectionCount: number;
+  sections: ReportSectionDto[];
+}
+
+export interface ReportsAnalyticsDto {
+  generatedAt: string;
+  dateFrom: string;
+  dateTo: string;
+  windowLabel: string;
+  availableModules: Array<{ slug: string; title: string }>;
+  selectedModules: string[];
+  kpis: Array<{
+    key: string;
+    label: string;
+    value: number;
+    hint?: string;
+  }>;
+  activityByDay: Array<{
+    date: string;
+    total: number;
+    byModule: Record<string, number>;
+  }>;
+  moduleTotals: Array<{
+    slug: string;
+    title: string;
+    href: string;
+    activity: number;
+    metrics: ReportMetricDto[];
+  }>;
+  insights: string[];
+  detailRows: Array<{
+    module: string;
+    metric: string;
+    value: number;
+  }>;
+}
+
+export interface ReportsDetailColumnDto {
+  key: string;
+  label: string;
+}
+
+export interface ReportsDetailDto {
+  module: string;
+  title: string;
+  description: string;
+  href: string;
+  dateFrom: string;
+  dateTo: string;
+  windowLabel: string;
+  columns: ReportsDetailColumnDto[];
+  statusOptions: string[];
+  rows: Array<Record<string, string | number | null>>;
+  total: number;
+  page: number;
+  pageSize: number;
+  generatedAt: string;
 }

@@ -562,6 +562,8 @@ export class AuthService {
     await this.roleService.syncMembershipAccess(
       provisioned.membershipId,
       employee.tenantId,
+      false,
+      { grantActiveAddons: true },
     );
 
     return this.authRepository.findUserById(provisioned.userId);

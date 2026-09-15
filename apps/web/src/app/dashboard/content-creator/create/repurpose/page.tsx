@@ -388,7 +388,7 @@ function RepurposeContentPageInner() {
                     className={cn(
                       'inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm',
                       tab === id
-                        ? 'border-brand-500 bg-brand-50 text-brand-700'
+                        ? 'border-brand-500 bg-brand-50 text-brand-700 dark:border-brand-500/50 dark:bg-brand-950 dark:text-brand-200'
                         : 'border-slate-200 text-slate-600',
                     )}
                   >
@@ -473,7 +473,7 @@ function RepurposeContentPageInner() {
                           className={cn(
                             'w-full rounded-xl border p-3 text-left transition-colors',
                             selectedPostId === post.id
-                              ? 'border-brand-500 bg-brand-50/60'
+                              ? 'border-brand-500 bg-brand-50/60 dark:border-brand-500/40 dark:bg-brand-950/50'
                               : 'border-slate-200 hover:border-slate-300',
                           )}
                         >
@@ -617,7 +617,7 @@ function RepurposeContentPageInner() {
                       className={cn(
                         'rounded-full border px-3 py-1.5 text-sm',
                         platforms.includes(platform)
-                          ? 'border-brand-500 bg-brand-50 text-brand-700'
+                          ? 'border-brand-500 bg-brand-50 text-brand-700 dark:border-brand-500/50 dark:bg-brand-950 dark:text-brand-200'
                           : 'border-slate-200 text-slate-600',
                       )}
                     >

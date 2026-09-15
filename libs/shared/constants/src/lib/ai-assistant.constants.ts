@@ -48,7 +48,7 @@ export type AiActionClassification =
 export const AI_DEFAULT_MODELS = {
   openai: 'gpt-4o-mini',
   anthropic: 'claude-3-5-haiku-latest',
-  google: 'gemini-2.5-flash',
+  google: 'gemini-3.6-flash',
 } as const;
 
 const RETIRED_GOOGLE_MODELS = new Set([
@@ -57,6 +57,8 @@ const RETIRED_GOOGLE_MODELS = new Set([
   'gemini-2.0-flash',
   'gemini-2.0-flash-001',
   'models/gemini-2.0-flash',
+  'gemini-2.5-flash',
+  'models/gemini-2.5-flash',
 ]);
 
 export function resolveAiModel(

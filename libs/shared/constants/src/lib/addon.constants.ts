@@ -186,12 +186,10 @@ export const ADDON_SLUGS = {
   PAYROLL: 'payroll',
   LEAVE: 'leave',
   CRM: 'crm',
-  INSPECTION: 'inspection',
   AGENTS: 'agents',
   TENANCY: 'tenancy',
   OWNERSHIP: 'ownership',
-  RENT_COLLECTION: 'rent-collection',
-  VISITORS: 'visitors',
+  TIMESHEET: 'timesheet',
   MEMO: 'memo',
   BULK_SMS: 'bulk-sms',
   CALENDAR: 'calendar',
@@ -216,7 +214,10 @@ export const CORE_ADDON_SLUGS: AddonSlug[] = [ADDON_SLUGS.HR];
  * HR-dependent add-ons that appear only under HR navigation (not as top-level
  * Extensions items). Catalog fallback nav is suppressed for these slugs.
  */
-export const HR_NESTED_ADDON_SLUGS: AddonSlug[] = [ADDON_SLUGS.LEAVE];
+export const HR_NESTED_ADDON_SLUGS: AddonSlug[] = [
+  ADDON_SLUGS.LEAVE,
+  ADDON_SLUGS.TIMESHEET,
+];
 
 /**
  * Property portfolio add-ons that appear only under Properties navigation
@@ -224,7 +225,6 @@ export const HR_NESTED_ADDON_SLUGS: AddonSlug[] = [ADDON_SLUGS.LEAVE];
  */
 export const PROPERTIES_NESTED_ADDON_SLUGS: AddonSlug[] = [
   ADDON_SLUGS.AGENTS,
-  ADDON_SLUGS.INSPECTION,
   ADDON_SLUGS.TENANCY,
   ADDON_SLUGS.OWNERSHIP,
 ];
@@ -238,13 +238,13 @@ export const PROJECTS_NESTED_ADDON_SLUGS: AddonSlug[] = [ADDON_SLUGS.TASKS];
 /**
  * Installed add-ons that should not appear in the sidebar at all.
  */
-export const SUPPRESSED_ADDON_NAV_SLUGS: AddonSlug[] = [ADDON_SLUGS.VISITORS];
+export const SUPPRESSED_ADDON_NAV_SLUGS: AddonSlug[] = [];
 
 /** Where nested premium addons appear in the sidebar (marketplace + docs). */
 export const ADDON_NAV_PARENT_LABELS: Partial<Record<AddonSlug, string>> = {
   [ADDON_SLUGS.LEAVE]: 'HR → Leave management',
+  [ADDON_SLUGS.TIMESHEET]: 'HR → Timesheet',
   [ADDON_SLUGS.AGENTS]: 'Properties → Agents',
-  [ADDON_SLUGS.INSPECTION]: 'Properties → Inspections',
   [ADDON_SLUGS.TENANCY]: 'Properties → Tenancy',
   [ADDON_SLUGS.OWNERSHIP]: 'Properties → Ownership',
   [ADDON_SLUGS.TASKS]: 'Projects → Tasks',

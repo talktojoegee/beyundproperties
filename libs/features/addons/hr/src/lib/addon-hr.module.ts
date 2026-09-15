@@ -43,6 +43,6 @@ import { HrPublicHolidaysController } from './presentation/hr-public-holidays.co
     HrAttendanceService,
     HrAttendanceSettingsService,
   ],
-  exports: [hrAddonProvider],
+  exports: [hrAddonProvider, HrAttendanceService, HrAttendanceSettingsService],
 })
 export class AddonHrModule {}

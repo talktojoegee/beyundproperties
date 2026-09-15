@@ -4,13 +4,13 @@ import {
   useMarketplaceRegistry,
   useInstalledAddons,
   usePermissions,
+  useTenantSettings,
 } from '@saas/hooks';
 import { ensureSession, logout, useAuth } from '@saas/web-auth';
 import { useRouter } from 'next/navigation';
 import { ReactNode, useEffect, useMemo, useState } from 'react';
 import { AppSidebar } from './app-sidebar';
 import { AppTopbar } from './app-topbar';
-import { RequestProgressBar } from './request-progress-bar';
 import { useAddonTour } from './addon-tour';
 import { useOnboardingTour } from './onboarding-tour';
 import {
@@ -51,12 +51,14 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [platformLogoUrl, setPlatformLogoUrl] = useState<string | null>(null);
   const canFetch = authChecked && isAuthed;
   const { data: permissionsData, refetch: refetchPermissions } =
     usePermissions(canFetch);
   const { data: registry, refetch: refetchRegistry } =
     useMarketplaceRegistry(canFetch);
   const { data: installedAddons } = useInstalledAddons(canFetch);
+  const { data: tenantSettings } = useTenantSettings(canFetch);
   const { startTour, restartTour } = useOnboardingTour();
   const { startAddonTour } = useAddonTour();
 
@@ -69,6 +71,34 @@ export function DashboardShell({ children }: { children: ReactNode }) {
     } catch {
       // ignore storage access errors
     }
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function loadPlatformLogo() {
+      try {
+        const { getApiBaseUrl } = await import('@saas/api-client');
+        const response = await fetch(
+          `${getApiBaseUrl().replace(/\/$/, '')}/platform/settings`,
+          { cache: 'no-store' },
+        );
+        if (!response.ok) return;
+        const body = (await response.json()) as {
+          data?: { logoUrl?: string | null };
+          logoUrl?: string | null;
+        };
+        const url = body.data?.logoUrl ?? body.logoUrl ?? null;
+        if (!cancelled && typeof url === 'string' && url.trim()) {
+          setPlatformLogoUrl(url.trim());
+        }
+      } catch {
+        // keep default logo
+      }
+    }
+    void loadPlatformLogo();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   function toggleSidebar() {
@@ -255,7 +285,6 @@ export function DashboardShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="relative flex h-screen overflow-hidden">
-      <RequestProgressBar />
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -left-24 top-20 h-72 w-72 rounded-full bg-brand-500/10 blur-3xl" />
         <div className="absolute right-0 top-1/3 h-96 w-96 rounded-full bg-indigo-500/10 blur-3xl" />
@@ -271,6 +300,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         <AppSidebar
           sections={navSections}
           tenantName={tenant?.name}
+          logoUrl={tenantSettings?.branding?.logoUrl?.trim() || platformLogoUrl}
           collapsed={sidebarCollapsed}
         />
       </div>
@@ -285,6 +315,9 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             <AppSidebar
               sections={navSections}
               tenantName={tenant?.name}
+              logoUrl={
+                tenantSettings?.branding?.logoUrl?.trim() || platformLogoUrl
+              }
               onNavigate={() => setDrawerOpen(false)}
             />
           </div>

@@ -1,0 +1,37 @@
+# .github/workflows/deploy-prod.yml
+name: Deploy prod
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # required for OIDC
+  contents: read
+
+env:
+  AWS_REGION: us-east-1
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::135053816267:role/workspace-engine-prod-github-deploy
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login to ECR
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Push images & roll ECS
+        run: |
+          export PATH="$HOME/.docker/bin:$PATH"
+          ./terraform/scripts/push-images.sh prod ${{ github.sha }}
+
+      - name: Run migrations
+        run: ./terraform/scripts/run-migrations.sh prod

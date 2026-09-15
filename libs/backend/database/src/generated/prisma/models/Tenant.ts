@@ -280,6 +280,9 @@ export type TenantWhereInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayListRelationFilter
   hrAttendanceEntries?: Prisma.HrAttendanceEntryListRelationFilter
   hrAttendanceSettings?: Prisma.XOR<Prisma.HrAttendanceSettingsNullableScalarRelationFilter, Prisma.HrAttendanceSettingsWhereInput> | null
+  timesheetPeriods?: Prisma.TimesheetPeriodListRelationFilter
+  timesheetManualEntries?: Prisma.TimesheetManualEntryListRelationFilter
+  timesheetSettings?: Prisma.XOR<Prisma.TimesheetSettingsNullableScalarRelationFilter, Prisma.TimesheetSettingsWhereInput> | null
   payrollSettings?: Prisma.XOR<Prisma.PayrollSettingsNullableScalarRelationFilter, Prisma.PayrollSettingsWhereInput> | null
   payrollRuns?: Prisma.PayrollRunListRelationFilter
   payrollTaxBands?: Prisma.PayrollTaxBandListRelationFilter
@@ -414,6 +417,9 @@ export type TenantOrderByWithRelationInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayOrderByRelationAggregateInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryOrderByRelationAggregateInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsOrderByWithRelationInput
+  timesheetPeriods?: Prisma.TimesheetPeriodOrderByRelationAggregateInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryOrderByRelationAggregateInput
+  timesheetSettings?: Prisma.TimesheetSettingsOrderByWithRelationInput
   payrollSettings?: Prisma.PayrollSettingsOrderByWithRelationInput
   payrollRuns?: Prisma.PayrollRunOrderByRelationAggregateInput
   payrollTaxBands?: Prisma.PayrollTaxBandOrderByRelationAggregateInput
@@ -551,6 +557,9 @@ export type TenantWhereUniqueInput = Prisma.AtLeast<{
   hrPublicHolidays?: Prisma.HrPublicHolidayListRelationFilter
   hrAttendanceEntries?: Prisma.HrAttendanceEntryListRelationFilter
   hrAttendanceSettings?: Prisma.XOR<Prisma.HrAttendanceSettingsNullableScalarRelationFilter, Prisma.HrAttendanceSettingsWhereInput> | null
+  timesheetPeriods?: Prisma.TimesheetPeriodListRelationFilter
+  timesheetManualEntries?: Prisma.TimesheetManualEntryListRelationFilter
+  timesheetSettings?: Prisma.XOR<Prisma.TimesheetSettingsNullableScalarRelationFilter, Prisma.TimesheetSettingsWhereInput> | null
   payrollSettings?: Prisma.XOR<Prisma.PayrollSettingsNullableScalarRelationFilter, Prisma.PayrollSettingsWhereInput> | null
   payrollRuns?: Prisma.PayrollRunListRelationFilter
   payrollTaxBands?: Prisma.PayrollTaxBandListRelationFilter
@@ -718,6 +727,9 @@ export type TenantCreateInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -851,6 +863,9 @@ export type TenantUncheckedCreateInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -984,6 +999,9 @@ export type TenantUpdateInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -1117,6 +1135,9 @@ export type TenantUncheckedUpdateInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -3004,6 +3025,48 @@ export type TenantUpdateOneRequiredWithoutInAppNotificationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutInAppNotificationsInput, Prisma.TenantUpdateWithoutInAppNotificationsInput>, Prisma.TenantUncheckedUpdateWithoutInAppNotificationsInput>
 }
 
+export type TenantCreateNestedOneWithoutTimesheetSettingsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutTimesheetSettingsInput, Prisma.TenantUncheckedCreateWithoutTimesheetSettingsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTimesheetSettingsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutTimesheetSettingsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutTimesheetSettingsInput, Prisma.TenantUncheckedCreateWithoutTimesheetSettingsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTimesheetSettingsInput
+  upsert?: Prisma.TenantUpsertWithoutTimesheetSettingsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutTimesheetSettingsInput, Prisma.TenantUpdateWithoutTimesheetSettingsInput>, Prisma.TenantUncheckedUpdateWithoutTimesheetSettingsInput>
+}
+
+export type TenantCreateNestedOneWithoutTimesheetPeriodsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutTimesheetPeriodsInput, Prisma.TenantUncheckedCreateWithoutTimesheetPeriodsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTimesheetPeriodsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutTimesheetPeriodsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutTimesheetPeriodsInput, Prisma.TenantUncheckedCreateWithoutTimesheetPeriodsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTimesheetPeriodsInput
+  upsert?: Prisma.TenantUpsertWithoutTimesheetPeriodsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutTimesheetPeriodsInput, Prisma.TenantUpdateWithoutTimesheetPeriodsInput>, Prisma.TenantUncheckedUpdateWithoutTimesheetPeriodsInput>
+}
+
+export type TenantCreateNestedOneWithoutTimesheetManualEntriesInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutTimesheetManualEntriesInput, Prisma.TenantUncheckedCreateWithoutTimesheetManualEntriesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTimesheetManualEntriesInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutTimesheetManualEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutTimesheetManualEntriesInput, Prisma.TenantUncheckedCreateWithoutTimesheetManualEntriesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTimesheetManualEntriesInput
+  upsert?: Prisma.TenantUpsertWithoutTimesheetManualEntriesInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutTimesheetManualEntriesInput, Prisma.TenantUpdateWithoutTimesheetManualEntriesInput>, Prisma.TenantUncheckedUpdateWithoutTimesheetManualEntriesInput>
+}
+
 export type TenantCreateWithoutIndustryInput = {
   id?: string
   slug: string
@@ -3072,6 +3135,9 @@ export type TenantCreateWithoutIndustryInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -3204,6 +3270,9 @@ export type TenantUncheckedCreateWithoutIndustryInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -3379,6 +3448,9 @@ export type TenantCreateWithoutMembershipsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -3511,6 +3583,9 @@ export type TenantUncheckedCreateWithoutMembershipsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -3659,6 +3734,9 @@ export type TenantUpdateWithoutMembershipsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -3791,6 +3869,9 @@ export type TenantUncheckedUpdateWithoutMembershipsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -3923,6 +4004,9 @@ export type TenantCreateWithoutRolesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -4055,6 +4139,9 @@ export type TenantUncheckedCreateWithoutRolesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -4203,6 +4290,9 @@ export type TenantUpdateWithoutRolesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -4335,6 +4425,9 @@ export type TenantUncheckedUpdateWithoutRolesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -4467,6 +4560,9 @@ export type TenantCreateWithoutAddonsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -4599,6 +4695,9 @@ export type TenantUncheckedCreateWithoutAddonsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -4747,6 +4846,9 @@ export type TenantUpdateWithoutAddonsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -4879,6 +4981,9 @@ export type TenantUncheckedUpdateWithoutAddonsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -5011,6 +5116,9 @@ export type TenantCreateWithoutBillingCustomersInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -5143,6 +5251,9 @@ export type TenantUncheckedCreateWithoutBillingCustomersInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -5291,6 +5402,9 @@ export type TenantUpdateWithoutBillingCustomersInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -5423,6 +5537,9 @@ export type TenantUncheckedUpdateWithoutBillingCustomersInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -5555,6 +5672,9 @@ export type TenantCreateWithoutAddonSubscriptionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -5687,6 +5807,9 @@ export type TenantUncheckedCreateWithoutAddonSubscriptionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -5835,6 +5958,9 @@ export type TenantUpdateWithoutAddonSubscriptionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -5967,6 +6093,9 @@ export type TenantUncheckedUpdateWithoutAddonSubscriptionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -6099,6 +6228,9 @@ export type TenantCreateWithoutAddonSubscriptionPeriodsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -6231,6 +6363,9 @@ export type TenantUncheckedCreateWithoutAddonSubscriptionPeriodsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -6379,6 +6514,9 @@ export type TenantUpdateWithoutAddonSubscriptionPeriodsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -6511,6 +6649,9 @@ export type TenantUncheckedUpdateWithoutAddonSubscriptionPeriodsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -6643,6 +6784,9 @@ export type TenantCreateWithoutPropertyStatusOptionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -6775,6 +6919,9 @@ export type TenantUncheckedCreateWithoutPropertyStatusOptionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -6923,6 +7070,9 @@ export type TenantUpdateWithoutPropertyStatusOptionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -7055,6 +7205,9 @@ export type TenantUncheckedUpdateWithoutPropertyStatusOptionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -7187,6 +7340,9 @@ export type TenantCreateWithoutPropertyKindOptionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -7319,6 +7475,9 @@ export type TenantUncheckedCreateWithoutPropertyKindOptionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -7467,6 +7626,9 @@ export type TenantUpdateWithoutPropertyKindOptionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -7599,6 +7761,9 @@ export type TenantUncheckedUpdateWithoutPropertyKindOptionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -7731,6 +7896,9 @@ export type TenantCreateWithoutPropertyCategoryOptionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -7863,6 +8031,9 @@ export type TenantUncheckedCreateWithoutPropertyCategoryOptionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -8011,6 +8182,9 @@ export type TenantUpdateWithoutPropertyCategoryOptionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -8143,6 +8317,9 @@ export type TenantUncheckedUpdateWithoutPropertyCategoryOptionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -8275,6 +8452,9 @@ export type TenantCreateWithoutPropertyEstatesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -8407,6 +8587,9 @@ export type TenantUncheckedCreateWithoutPropertyEstatesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -8555,6 +8738,9 @@ export type TenantUpdateWithoutPropertyEstatesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -8687,6 +8873,9 @@ export type TenantUncheckedUpdateWithoutPropertyEstatesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -8819,6 +9008,9 @@ export type TenantCreateWithoutPropertiesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -8951,6 +9143,9 @@ export type TenantUncheckedCreateWithoutPropertiesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -9099,6 +9294,9 @@ export type TenantUpdateWithoutPropertiesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -9231,6 +9429,9 @@ export type TenantUncheckedUpdateWithoutPropertiesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -9363,6 +9564,9 @@ export type TenantCreateWithoutPropertyListingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -9495,6 +9699,9 @@ export type TenantUncheckedCreateWithoutPropertyListingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -9643,6 +9850,9 @@ export type TenantUpdateWithoutPropertyListingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -9775,6 +9985,9 @@ export type TenantUncheckedUpdateWithoutPropertyListingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -9907,6 +10120,9 @@ export type TenantCreateWithoutOwnersInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -10039,6 +10255,9 @@ export type TenantUncheckedCreateWithoutOwnersInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -10187,6 +10406,9 @@ export type TenantUpdateWithoutOwnersInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -10319,6 +10541,9 @@ export type TenantUncheckedUpdateWithoutOwnersInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -10451,6 +10676,9 @@ export type TenantCreateWithoutPropertyOwnershipEventsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -10583,6 +10811,9 @@ export type TenantUncheckedCreateWithoutPropertyOwnershipEventsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -10731,6 +10962,9 @@ export type TenantUpdateWithoutPropertyOwnershipEventsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -10863,6 +11097,9 @@ export type TenantUncheckedUpdateWithoutPropertyOwnershipEventsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -10995,6 +11232,9 @@ export type TenantCreateWithoutPropertyOwnershipDocumentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -11127,6 +11367,9 @@ export type TenantUncheckedCreateWithoutPropertyOwnershipDocumentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -11275,6 +11518,9 @@ export type TenantUpdateWithoutPropertyOwnershipDocumentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -11407,6 +11653,9 @@ export type TenantUncheckedUpdateWithoutPropertyOwnershipDocumentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -11539,6 +11788,9 @@ export type TenantCreateWithoutPropertyOwnershipRequestsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -11671,6 +11923,9 @@ export type TenantUncheckedCreateWithoutPropertyOwnershipRequestsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -11819,6 +12074,9 @@ export type TenantUpdateWithoutPropertyOwnershipRequestsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -11951,6 +12209,9 @@ export type TenantUncheckedUpdateWithoutPropertyOwnershipRequestsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -12083,6 +12344,9 @@ export type TenantCreateWithoutPropertyOwnershipAuditLogsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -12215,6 +12479,9 @@ export type TenantUncheckedCreateWithoutPropertyOwnershipAuditLogsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -12363,6 +12630,9 @@ export type TenantUpdateWithoutPropertyOwnershipAuditLogsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -12495,6 +12765,9 @@ export type TenantUncheckedUpdateWithoutPropertyOwnershipAuditLogsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -12627,6 +12900,9 @@ export type TenantCreateWithoutResidentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -12759,6 +13035,9 @@ export type TenantUncheckedCreateWithoutResidentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -12907,6 +13186,9 @@ export type TenantUpdateWithoutResidentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -13039,6 +13321,9 @@ export type TenantUncheckedUpdateWithoutResidentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -13171,6 +13456,9 @@ export type TenantCreateWithoutTenancyFeeTypeOptionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -13303,6 +13591,9 @@ export type TenantUncheckedCreateWithoutTenancyFeeTypeOptionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -13451,6 +13742,9 @@ export type TenantUpdateWithoutTenancyFeeTypeOptionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -13583,6 +13877,9 @@ export type TenantUncheckedUpdateWithoutTenancyFeeTypeOptionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -13715,6 +14012,9 @@ export type TenantCreateWithoutLeaseFeeLineItemsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -13847,6 +14147,9 @@ export type TenantUncheckedCreateWithoutLeaseFeeLineItemsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -13995,6 +14298,9 @@ export type TenantUpdateWithoutLeaseFeeLineItemsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -14127,6 +14433,9 @@ export type TenantUncheckedUpdateWithoutLeaseFeeLineItemsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -14259,6 +14568,9 @@ export type TenantCreateWithoutLeasePaymentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -14391,6 +14703,9 @@ export type TenantUncheckedCreateWithoutLeasePaymentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -14539,6 +14854,9 @@ export type TenantUpdateWithoutLeasePaymentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -14671,6 +14989,9 @@ export type TenantUncheckedUpdateWithoutLeasePaymentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -14803,6 +15124,9 @@ export type TenantCreateWithoutTenancySettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -14935,6 +15259,9 @@ export type TenantUncheckedCreateWithoutTenancySettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -15083,6 +15410,9 @@ export type TenantUpdateWithoutTenancySettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -15215,6 +15545,9 @@ export type TenantUncheckedUpdateWithoutTenancySettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -15347,6 +15680,9 @@ export type TenantCreateWithoutCrmPipelineStagesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -15479,6 +15815,9 @@ export type TenantUncheckedCreateWithoutCrmPipelineStagesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -15627,6 +15966,9 @@ export type TenantUpdateWithoutCrmPipelineStagesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -15759,6 +16101,9 @@ export type TenantUncheckedUpdateWithoutCrmPipelineStagesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -15891,6 +16236,9 @@ export type TenantCreateWithoutCrmContactsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -16023,6 +16371,9 @@ export type TenantUncheckedCreateWithoutCrmContactsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -16171,6 +16522,9 @@ export type TenantUpdateWithoutCrmContactsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -16303,6 +16657,9 @@ export type TenantUncheckedUpdateWithoutCrmContactsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -16435,6 +16792,9 @@ export type TenantCreateWithoutCrmContactDocumentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -16567,6 +16927,9 @@ export type TenantUncheckedCreateWithoutCrmContactDocumentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -16715,6 +17078,9 @@ export type TenantUpdateWithoutCrmContactDocumentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -16847,6 +17213,9 @@ export type TenantUncheckedUpdateWithoutCrmContactDocumentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -16979,6 +17348,9 @@ export type TenantCreateWithoutCrmLeadsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -17111,6 +17483,9 @@ export type TenantUncheckedCreateWithoutCrmLeadsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -17259,6 +17634,9 @@ export type TenantUpdateWithoutCrmLeadsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -17391,6 +17769,9 @@ export type TenantUncheckedUpdateWithoutCrmLeadsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -17523,6 +17904,9 @@ export type TenantCreateWithoutCrmActivitiesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -17655,6 +18039,9 @@ export type TenantUncheckedCreateWithoutCrmActivitiesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -17803,6 +18190,9 @@ export type TenantUpdateWithoutCrmActivitiesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -17935,6 +18325,9 @@ export type TenantUncheckedUpdateWithoutCrmActivitiesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -18067,6 +18460,9 @@ export type TenantCreateWithoutCrmInvoicesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -18199,6 +18595,9 @@ export type TenantUncheckedCreateWithoutCrmInvoicesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -18347,6 +18746,9 @@ export type TenantUpdateWithoutCrmInvoicesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -18479,6 +18881,9 @@ export type TenantUncheckedUpdateWithoutCrmInvoicesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -18611,6 +19016,9 @@ export type TenantCreateWithoutCrmPaymentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -18743,6 +19151,9 @@ export type TenantUncheckedCreateWithoutCrmPaymentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -18891,6 +19302,9 @@ export type TenantUpdateWithoutCrmPaymentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -19023,6 +19437,9 @@ export type TenantUncheckedUpdateWithoutCrmPaymentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -19155,6 +19572,9 @@ export type TenantCreateWithoutCrmProductCategoriesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -19287,6 +19707,9 @@ export type TenantUncheckedCreateWithoutCrmProductCategoriesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -19435,6 +19858,9 @@ export type TenantUpdateWithoutCrmProductCategoriesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -19567,6 +19993,9 @@ export type TenantUncheckedUpdateWithoutCrmProductCategoriesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -19699,6 +20128,9 @@ export type TenantCreateWithoutCrmLocationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -19831,6 +20263,9 @@ export type TenantUncheckedCreateWithoutCrmLocationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -19979,6 +20414,9 @@ export type TenantUpdateWithoutCrmLocationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -20111,6 +20549,9 @@ export type TenantUncheckedUpdateWithoutCrmLocationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -20243,6 +20684,9 @@ export type TenantCreateWithoutCrmProductsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -20375,6 +20819,9 @@ export type TenantUncheckedCreateWithoutCrmProductsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -20523,6 +20970,9 @@ export type TenantUpdateWithoutCrmProductsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -20655,6 +21105,9 @@ export type TenantUncheckedUpdateWithoutCrmProductsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -20787,6 +21240,9 @@ export type TenantCreateWithoutCrmProductLocationStockInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -20919,6 +21375,9 @@ export type TenantUncheckedCreateWithoutCrmProductLocationStockInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -21067,6 +21526,9 @@ export type TenantUpdateWithoutCrmProductLocationStockInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -21199,6 +21661,9 @@ export type TenantUncheckedUpdateWithoutCrmProductLocationStockInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -21331,6 +21796,9 @@ export type TenantCreateWithoutCrmStockMovementsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -21463,6 +21931,9 @@ export type TenantUncheckedCreateWithoutCrmStockMovementsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -21611,6 +22082,9 @@ export type TenantUpdateWithoutCrmStockMovementsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -21743,6 +22217,9 @@ export type TenantUncheckedUpdateWithoutCrmStockMovementsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -21875,6 +22352,9 @@ export type TenantCreateWithoutCrmInventoryAlertsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -22007,6 +22487,9 @@ export type TenantUncheckedCreateWithoutCrmInventoryAlertsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -22155,6 +22638,9 @@ export type TenantUpdateWithoutCrmInventoryAlertsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -22287,6 +22773,9 @@ export type TenantUncheckedUpdateWithoutCrmInventoryAlertsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -22419,6 +22908,9 @@ export type TenantCreateWithoutAccountingAccountsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -22551,6 +23043,9 @@ export type TenantUncheckedCreateWithoutAccountingAccountsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -22699,6 +23194,9 @@ export type TenantUpdateWithoutAccountingAccountsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -22831,6 +23329,9 @@ export type TenantUncheckedUpdateWithoutAccountingAccountsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -22963,6 +23464,9 @@ export type TenantCreateWithoutAccountingJournalEntriesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -23095,6 +23599,9 @@ export type TenantUncheckedCreateWithoutAccountingJournalEntriesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -23243,6 +23750,9 @@ export type TenantUpdateWithoutAccountingJournalEntriesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -23375,6 +23885,9 @@ export type TenantUncheckedUpdateWithoutAccountingJournalEntriesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -23507,6 +24020,9 @@ export type TenantCreateWithoutAccountingJournalEntryLinesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -23639,6 +24155,9 @@ export type TenantUncheckedCreateWithoutAccountingJournalEntryLinesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -23787,6 +24306,9 @@ export type TenantUpdateWithoutAccountingJournalEntryLinesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -23919,6 +24441,9 @@ export type TenantUncheckedUpdateWithoutAccountingJournalEntryLinesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -24051,6 +24576,9 @@ export type TenantCreateWithoutAccountingBankAccountsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -24183,6 +24711,9 @@ export type TenantUncheckedCreateWithoutAccountingBankAccountsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -24331,6 +24862,9 @@ export type TenantUpdateWithoutAccountingBankAccountsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -24463,6 +24997,9 @@ export type TenantUncheckedUpdateWithoutAccountingBankAccountsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -24595,6 +25132,9 @@ export type TenantCreateWithoutAccountingBankTransactionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -24727,6 +25267,9 @@ export type TenantUncheckedCreateWithoutAccountingBankTransactionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -24875,6 +25418,9 @@ export type TenantUpdateWithoutAccountingBankTransactionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -25007,6 +25553,9 @@ export type TenantUncheckedUpdateWithoutAccountingBankTransactionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -25139,6 +25688,9 @@ export type TenantCreateWithoutAccountingSettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -25271,6 +25823,9 @@ export type TenantUncheckedCreateWithoutAccountingSettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -25419,6 +25974,9 @@ export type TenantUpdateWithoutAccountingSettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -25551,6 +26109,9 @@ export type TenantUncheckedUpdateWithoutAccountingSettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -25683,6 +26244,9 @@ export type TenantCreateWithoutHrDepartmentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -25815,6 +26379,9 @@ export type TenantUncheckedCreateWithoutHrDepartmentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -25963,6 +26530,9 @@ export type TenantUpdateWithoutHrDepartmentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -26095,6 +26665,9 @@ export type TenantUncheckedUpdateWithoutHrDepartmentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -26227,6 +26800,9 @@ export type TenantCreateWithoutHrEmployeesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -26359,6 +26935,9 @@ export type TenantUncheckedCreateWithoutHrEmployeesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -26507,6 +27086,9 @@ export type TenantUpdateWithoutHrEmployeesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -26639,6 +27221,9 @@ export type TenantUncheckedUpdateWithoutHrEmployeesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -26771,6 +27356,9 @@ export type TenantCreateWithoutHrAttendanceEntriesInput = {
   hrLeaveTypes?: Prisma.HrLeaveTypeCreateNestedManyWithoutTenantInput
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -26903,6 +27491,9 @@ export type TenantUncheckedCreateWithoutHrAttendanceEntriesInput = {
   hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedCreateNestedManyWithoutTenantInput
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -27051,6 +27642,9 @@ export type TenantUpdateWithoutHrAttendanceEntriesInput = {
   hrLeaveTypes?: Prisma.HrLeaveTypeUpdateManyWithoutTenantNestedInput
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -27183,6 +27777,9 @@ export type TenantUncheckedUpdateWithoutHrAttendanceEntriesInput = {
   hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedUpdateManyWithoutTenantNestedInput
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -27315,6 +27912,9 @@ export type TenantCreateWithoutHrAttendanceSettingsInput = {
   hrLeaveTypes?: Prisma.HrLeaveTypeCreateNestedManyWithoutTenantInput
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -27447,6 +28047,9 @@ export type TenantUncheckedCreateWithoutHrAttendanceSettingsInput = {
   hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedCreateNestedManyWithoutTenantInput
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -27595,6 +28198,9 @@ export type TenantUpdateWithoutHrAttendanceSettingsInput = {
   hrLeaveTypes?: Prisma.HrLeaveTypeUpdateManyWithoutTenantNestedInput
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -27727,6 +28333,9 @@ export type TenantUncheckedUpdateWithoutHrAttendanceSettingsInput = {
   hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedUpdateManyWithoutTenantNestedInput
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -27859,6 +28468,9 @@ export type TenantCreateWithoutHrEmployeeDocumentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -27991,6 +28603,9 @@ export type TenantUncheckedCreateWithoutHrEmployeeDocumentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -28139,6 +28754,9 @@ export type TenantUpdateWithoutHrEmployeeDocumentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -28271,6 +28889,9 @@ export type TenantUncheckedUpdateWithoutHrEmployeeDocumentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -28403,6 +29024,9 @@ export type TenantCreateWithoutHrEmployeeAuditLogsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -28535,6 +29159,9 @@ export type TenantUncheckedCreateWithoutHrEmployeeAuditLogsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -28683,6 +29310,9 @@ export type TenantUpdateWithoutHrEmployeeAuditLogsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -28815,6 +29445,9 @@ export type TenantUncheckedUpdateWithoutHrEmployeeAuditLogsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -28947,6 +29580,9 @@ export type TenantCreateWithoutHrEmployeeMediaFoldersInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -29079,6 +29715,9 @@ export type TenantUncheckedCreateWithoutHrEmployeeMediaFoldersInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -29227,6 +29866,9 @@ export type TenantUpdateWithoutHrEmployeeMediaFoldersInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -29359,6 +30001,9 @@ export type TenantUncheckedUpdateWithoutHrEmployeeMediaFoldersInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -29491,6 +30136,9 @@ export type TenantCreateWithoutHrEmployeeMediaFilesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -29623,6 +30271,9 @@ export type TenantUncheckedCreateWithoutHrEmployeeMediaFilesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -29771,6 +30422,9 @@ export type TenantUpdateWithoutHrEmployeeMediaFilesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -29903,6 +30557,9 @@ export type TenantUncheckedUpdateWithoutHrEmployeeMediaFilesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -30035,6 +30692,9 @@ export type TenantCreateWithoutHrEmployeeMediaSharesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -30167,6 +30827,9 @@ export type TenantUncheckedCreateWithoutHrEmployeeMediaSharesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -30315,6 +30978,9 @@ export type TenantUpdateWithoutHrEmployeeMediaSharesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -30447,6 +31113,9 @@ export type TenantUncheckedUpdateWithoutHrEmployeeMediaSharesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -30579,6 +31248,9 @@ export type TenantCreateWithoutTenantMediaFoldersInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -30711,6 +31383,9 @@ export type TenantUncheckedCreateWithoutTenantMediaFoldersInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -30859,6 +31534,9 @@ export type TenantUpdateWithoutTenantMediaFoldersInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -30991,6 +31669,9 @@ export type TenantUncheckedUpdateWithoutTenantMediaFoldersInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -31123,6 +31804,9 @@ export type TenantCreateWithoutTenantMediaFilesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -31255,6 +31939,9 @@ export type TenantUncheckedCreateWithoutTenantMediaFilesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -31403,6 +32090,9 @@ export type TenantUpdateWithoutTenantMediaFilesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -31535,6 +32225,9 @@ export type TenantUncheckedUpdateWithoutTenantMediaFilesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -31667,6 +32360,9 @@ export type TenantCreateWithoutTenantMediaSharesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -31799,6 +32495,9 @@ export type TenantUncheckedCreateWithoutTenantMediaSharesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -31947,6 +32646,9 @@ export type TenantUpdateWithoutTenantMediaSharesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -32079,6 +32781,9 @@ export type TenantUncheckedUpdateWithoutTenantMediaSharesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -32211,6 +32916,9 @@ export type TenantCreateWithoutHrLeaveApplicationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -32343,6 +33051,9 @@ export type TenantUncheckedCreateWithoutHrLeaveApplicationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -32491,6 +33202,9 @@ export type TenantUpdateWithoutHrLeaveApplicationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -32623,6 +33337,9 @@ export type TenantUncheckedUpdateWithoutHrLeaveApplicationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -32755,6 +33472,9 @@ export type TenantCreateWithoutHrPayslipsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -32887,6 +33607,9 @@ export type TenantUncheckedCreateWithoutHrPayslipsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -33035,6 +33758,9 @@ export type TenantUpdateWithoutHrPayslipsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -33167,6 +33893,9 @@ export type TenantUncheckedUpdateWithoutHrPayslipsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -33300,6 +34029,9 @@ export type TenantCreateWithoutPayrollSettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
   payrollTaxReliefs?: Prisma.PayrollTaxReliefCreateNestedManyWithoutTenantInput
@@ -33432,6 +34164,9 @@ export type TenantUncheckedCreateWithoutPayrollSettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedCreateNestedManyWithoutTenantInput
@@ -33580,6 +34315,9 @@ export type TenantUpdateWithoutPayrollSettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
   payrollTaxReliefs?: Prisma.PayrollTaxReliefUpdateManyWithoutTenantNestedInput
@@ -33712,6 +34450,9 @@ export type TenantUncheckedUpdateWithoutPayrollSettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedUpdateManyWithoutTenantNestedInput
@@ -33844,6 +34585,9 @@ export type TenantCreateWithoutPayrollRunsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
   payrollTaxReliefs?: Prisma.PayrollTaxReliefCreateNestedManyWithoutTenantInput
@@ -33976,6 +34720,9 @@ export type TenantUncheckedCreateWithoutPayrollRunsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedCreateNestedManyWithoutTenantInput
@@ -34124,6 +34871,9 @@ export type TenantUpdateWithoutPayrollRunsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
   payrollTaxReliefs?: Prisma.PayrollTaxReliefUpdateManyWithoutTenantNestedInput
@@ -34256,6 +35006,9 @@ export type TenantUncheckedUpdateWithoutPayrollRunsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedUpdateManyWithoutTenantNestedInput
@@ -34388,6 +35141,9 @@ export type TenantCreateWithoutPayrollTaxBandsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxReliefs?: Prisma.PayrollTaxReliefCreateNestedManyWithoutTenantInput
@@ -34520,6 +35276,9 @@ export type TenantUncheckedCreateWithoutPayrollTaxBandsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedCreateNestedManyWithoutTenantInput
@@ -34668,6 +35427,9 @@ export type TenantUpdateWithoutPayrollTaxBandsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxReliefs?: Prisma.PayrollTaxReliefUpdateManyWithoutTenantNestedInput
@@ -34800,6 +35562,9 @@ export type TenantUncheckedUpdateWithoutPayrollTaxBandsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedUpdateManyWithoutTenantNestedInput
@@ -34932,6 +35697,9 @@ export type TenantCreateWithoutPayrollTaxReliefsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -35064,6 +35832,9 @@ export type TenantUncheckedCreateWithoutPayrollTaxReliefsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -35212,6 +35983,9 @@ export type TenantUpdateWithoutPayrollTaxReliefsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -35344,6 +36118,9 @@ export type TenantUncheckedUpdateWithoutPayrollTaxReliefsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -35476,6 +36253,9 @@ export type TenantCreateWithoutPayrollStatutoryDeductionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -35608,6 +36388,9 @@ export type TenantUncheckedCreateWithoutPayrollStatutoryDeductionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -35756,6 +36539,9 @@ export type TenantUpdateWithoutPayrollStatutoryDeductionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -35888,6 +36674,9 @@ export type TenantUncheckedUpdateWithoutPayrollStatutoryDeductionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -36020,6 +36809,9 @@ export type TenantCreateWithoutPayrollSalaryStructuresInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -36152,6 +36944,9 @@ export type TenantUncheckedCreateWithoutPayrollSalaryStructuresInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -36300,6 +37095,9 @@ export type TenantUpdateWithoutPayrollSalaryStructuresInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -36432,6 +37230,9 @@ export type TenantUncheckedUpdateWithoutPayrollSalaryStructuresInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -36563,6 +37364,9 @@ export type TenantCreateWithoutHrLeaveTypesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -36695,6 +37499,9 @@ export type TenantUncheckedCreateWithoutHrLeaveTypesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -36843,6 +37650,9 @@ export type TenantUpdateWithoutHrLeaveTypesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -36975,6 +37785,9 @@ export type TenantUncheckedUpdateWithoutHrLeaveTypesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -37107,6 +37920,9 @@ export type TenantCreateWithoutHrPublicHolidaysInput = {
   hrLeaveTypes?: Prisma.HrLeaveTypeCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -37239,6 +38055,9 @@ export type TenantUncheckedCreateWithoutHrPublicHolidaysInput = {
   hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -37387,6 +38206,9 @@ export type TenantUpdateWithoutHrPublicHolidaysInput = {
   hrLeaveTypes?: Prisma.HrLeaveTypeUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -37519,6 +38341,9 @@ export type TenantUncheckedUpdateWithoutHrPublicHolidaysInput = {
   hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -37652,6 +38477,9 @@ export type TenantCreateWithoutProjectsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -37784,6 +38612,9 @@ export type TenantUncheckedCreateWithoutProjectsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -37932,6 +38763,9 @@ export type TenantUpdateWithoutProjectsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -38064,6 +38898,9 @@ export type TenantUncheckedUpdateWithoutProjectsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -38196,6 +39033,9 @@ export type TenantCreateWithoutProjectTasksInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -38328,6 +39168,9 @@ export type TenantUncheckedCreateWithoutProjectTasksInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -38476,6 +39319,9 @@ export type TenantUpdateWithoutProjectTasksInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -38608,6 +39454,9 @@ export type TenantUncheckedUpdateWithoutProjectTasksInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -38740,6 +39589,9 @@ export type TenantCreateWithoutProjectExpensesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -38872,6 +39724,9 @@ export type TenantUncheckedCreateWithoutProjectExpensesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -39020,6 +39875,9 @@ export type TenantUpdateWithoutProjectExpensesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -39152,6 +40010,9 @@ export type TenantUncheckedUpdateWithoutProjectExpensesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -39284,6 +40145,9 @@ export type TenantCreateWithoutProjectIncomesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -39416,6 +40280,9 @@ export type TenantUncheckedCreateWithoutProjectIncomesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -39564,6 +40431,9 @@ export type TenantUpdateWithoutProjectIncomesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -39696,6 +40566,9 @@ export type TenantUncheckedUpdateWithoutProjectIncomesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -39828,6 +40701,9 @@ export type TenantCreateWithoutWorkflowTypesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -39960,6 +40836,9 @@ export type TenantUncheckedCreateWithoutWorkflowTypesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -40108,6 +40987,9 @@ export type TenantUpdateWithoutWorkflowTypesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -40240,6 +41122,9 @@ export type TenantUncheckedUpdateWithoutWorkflowTypesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -40372,6 +41257,9 @@ export type TenantCreateWithoutWorkflowRequestsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -40504,6 +41392,9 @@ export type TenantUncheckedCreateWithoutWorkflowRequestsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -40652,6 +41543,9 @@ export type TenantUpdateWithoutWorkflowRequestsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -40784,6 +41678,9 @@ export type TenantUncheckedUpdateWithoutWorkflowRequestsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -40916,6 +41813,9 @@ export type TenantCreateWithoutWorkflowDelegationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -41048,6 +41948,9 @@ export type TenantUncheckedCreateWithoutWorkflowDelegationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -41196,6 +42099,9 @@ export type TenantUpdateWithoutWorkflowDelegationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -41328,6 +42234,9 @@ export type TenantUncheckedUpdateWithoutWorkflowDelegationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -41460,6 +42369,9 @@ export type TenantCreateWithoutWorkflowAuthorizationLimitsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -41592,6 +42504,9 @@ export type TenantUncheckedCreateWithoutWorkflowAuthorizationLimitsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -41740,6 +42655,9 @@ export type TenantUpdateWithoutWorkflowAuthorizationLimitsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -41872,6 +42790,9 @@ export type TenantUncheckedUpdateWithoutWorkflowAuthorizationLimitsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -42004,6 +42925,9 @@ export type TenantCreateWithoutCalendarEntriesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -42136,6 +43060,9 @@ export type TenantUncheckedCreateWithoutCalendarEntriesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -42284,6 +43211,9 @@ export type TenantUpdateWithoutCalendarEntriesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -42416,6 +43346,9 @@ export type TenantUncheckedUpdateWithoutCalendarEntriesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -42548,6 +43481,9 @@ export type TenantCreateWithoutPropertyAgentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -42680,6 +43616,9 @@ export type TenantUncheckedCreateWithoutPropertyAgentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -42828,6 +43767,9 @@ export type TenantUpdateWithoutPropertyAgentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -42960,6 +43902,9 @@ export type TenantUncheckedUpdateWithoutPropertyAgentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -43092,6 +44037,9 @@ export type TenantCreateWithoutPropertyAgentTerritoriesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -43224,6 +44172,9 @@ export type TenantUncheckedCreateWithoutPropertyAgentTerritoriesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -43372,6 +44323,9 @@ export type TenantUpdateWithoutPropertyAgentTerritoriesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -43504,6 +44458,9 @@ export type TenantUncheckedUpdateWithoutPropertyAgentTerritoriesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -43636,6 +44593,9 @@ export type TenantCreateWithoutPropertyAgentAssignmentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -43768,6 +44728,9 @@ export type TenantUncheckedCreateWithoutPropertyAgentAssignmentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -43916,6 +44879,9 @@ export type TenantUpdateWithoutPropertyAgentAssignmentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -44048,6 +45014,9 @@ export type TenantUncheckedUpdateWithoutPropertyAgentAssignmentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -44180,6 +45149,9 @@ export type TenantCreateWithoutPropertyAgentCommissionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -44312,6 +45284,9 @@ export type TenantUncheckedCreateWithoutPropertyAgentCommissionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -44460,6 +45435,9 @@ export type TenantUpdateWithoutPropertyAgentCommissionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -44592,6 +45570,9 @@ export type TenantUncheckedUpdateWithoutPropertyAgentCommissionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -44724,6 +45705,9 @@ export type TenantCreateWithoutPropertyAgentPayoutsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -44856,6 +45840,9 @@ export type TenantUncheckedCreateWithoutPropertyAgentPayoutsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -45004,6 +45991,9 @@ export type TenantUpdateWithoutPropertyAgentPayoutsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -45136,6 +46126,9 @@ export type TenantUncheckedUpdateWithoutPropertyAgentPayoutsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -45268,6 +46261,9 @@ export type TenantCreateWithoutPropertyAgentVisitsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -45400,6 +46396,9 @@ export type TenantUncheckedCreateWithoutPropertyAgentVisitsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -45548,6 +46547,9 @@ export type TenantUpdateWithoutPropertyAgentVisitsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -45680,6 +46682,9 @@ export type TenantUncheckedUpdateWithoutPropertyAgentVisitsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -45812,6 +46817,9 @@ export type TenantCreateWithoutAiTenantSettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -45944,6 +46952,9 @@ export type TenantUncheckedCreateWithoutAiTenantSettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -46092,6 +47103,9 @@ export type TenantUpdateWithoutAiTenantSettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -46224,6 +47238,9 @@ export type TenantUncheckedUpdateWithoutAiTenantSettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -46356,6 +47373,9 @@ export type TenantCreateWithoutAiConversationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -46488,6 +47508,9 @@ export type TenantUncheckedCreateWithoutAiConversationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -46636,6 +47659,9 @@ export type TenantUpdateWithoutAiConversationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -46768,6 +47794,9 @@ export type TenantUncheckedUpdateWithoutAiConversationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -46900,6 +47929,9 @@ export type TenantCreateWithoutAiUsageRecordsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -47032,6 +48064,9 @@ export type TenantUncheckedCreateWithoutAiUsageRecordsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -47180,6 +48215,9 @@ export type TenantUpdateWithoutAiUsageRecordsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -47312,6 +48350,9 @@ export type TenantUncheckedUpdateWithoutAiUsageRecordsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -47444,6 +48485,9 @@ export type TenantCreateWithoutAiAuditLogsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -47576,6 +48620,9 @@ export type TenantUncheckedCreateWithoutAiAuditLogsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -47724,6 +48771,9 @@ export type TenantUpdateWithoutAiAuditLogsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -47856,6 +48906,9 @@ export type TenantUncheckedUpdateWithoutAiAuditLogsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -47988,6 +49041,9 @@ export type TenantCreateWithoutAiKnowledgeDocumentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -48120,6 +49176,9 @@ export type TenantUncheckedCreateWithoutAiKnowledgeDocumentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -48268,6 +49327,9 @@ export type TenantUpdateWithoutAiKnowledgeDocumentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -48400,6 +49462,9 @@ export type TenantUncheckedUpdateWithoutAiKnowledgeDocumentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -48532,6 +49597,9 @@ export type TenantCreateWithoutAiCreditBalancesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -48664,6 +49732,9 @@ export type TenantUncheckedCreateWithoutAiCreditBalancesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -48812,6 +49883,9 @@ export type TenantUpdateWithoutAiCreditBalancesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -48944,6 +50018,9 @@ export type TenantUncheckedUpdateWithoutAiCreditBalancesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -49076,6 +50153,9 @@ export type TenantCreateWithoutSmsWalletInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -49208,6 +50288,9 @@ export type TenantUncheckedCreateWithoutSmsWalletInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -49356,6 +50439,9 @@ export type TenantUpdateWithoutSmsWalletInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -49488,6 +50574,9 @@ export type TenantUncheckedUpdateWithoutSmsWalletInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -49620,6 +50709,9 @@ export type TenantCreateWithoutSmsPhoneGroupsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -49752,6 +50844,9 @@ export type TenantUncheckedCreateWithoutSmsPhoneGroupsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -49900,6 +50995,9 @@ export type TenantUpdateWithoutSmsPhoneGroupsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -50032,6 +51130,9 @@ export type TenantUncheckedUpdateWithoutSmsPhoneGroupsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -50164,6 +51265,9 @@ export type TenantCreateWithoutSmsSenderIdsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -50296,6 +51400,9 @@ export type TenantUncheckedCreateWithoutSmsSenderIdsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -50444,6 +51551,9 @@ export type TenantUpdateWithoutSmsSenderIdsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -50576,6 +51686,9 @@ export type TenantUncheckedUpdateWithoutSmsSenderIdsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -50708,6 +51821,9 @@ export type TenantCreateWithoutBulkSmsMessagesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -50840,6 +51956,9 @@ export type TenantUncheckedCreateWithoutBulkSmsMessagesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -50988,6 +52107,9 @@ export type TenantUpdateWithoutBulkSmsMessagesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -51120,6 +52242,9 @@ export type TenantUncheckedUpdateWithoutBulkSmsMessagesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -51252,6 +52377,9 @@ export type TenantCreateWithoutBulkSmsSchedulesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -51384,6 +52512,9 @@ export type TenantUncheckedCreateWithoutBulkSmsSchedulesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -51532,6 +52663,9 @@ export type TenantUpdateWithoutBulkSmsSchedulesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -51664,6 +52798,9 @@ export type TenantUncheckedUpdateWithoutBulkSmsSchedulesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -51796,6 +52933,9 @@ export type TenantCreateWithoutAiCreditTransactionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -51928,6 +53068,9 @@ export type TenantUncheckedCreateWithoutAiCreditTransactionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -52076,6 +53219,9 @@ export type TenantUpdateWithoutAiCreditTransactionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -52208,6 +53354,9 @@ export type TenantUncheckedUpdateWithoutAiCreditTransactionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -52340,6 +53489,9 @@ export type TenantCreateWithoutEmailDeliveryLogsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -52472,6 +53624,9 @@ export type TenantUncheckedCreateWithoutEmailDeliveryLogsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -52620,6 +53775,9 @@ export type TenantUpdateWithoutEmailDeliveryLogsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -52752,6 +53910,9 @@ export type TenantUncheckedUpdateWithoutEmailDeliveryLogsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -52884,6 +54045,9 @@ export type TenantCreateWithoutLogisticsSettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -53016,6 +54180,9 @@ export type TenantUncheckedCreateWithoutLogisticsSettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -53164,6 +54331,9 @@ export type TenantUpdateWithoutLogisticsSettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -53296,6 +54466,9 @@ export type TenantUncheckedUpdateWithoutLogisticsSettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -53428,6 +54601,9 @@ export type TenantCreateWithoutLogisticsShipmentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -53560,6 +54736,9 @@ export type TenantUncheckedCreateWithoutLogisticsShipmentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -53708,6 +54887,9 @@ export type TenantUpdateWithoutLogisticsShipmentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -53840,6 +55022,9 @@ export type TenantUncheckedUpdateWithoutLogisticsShipmentsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -53972,6 +55157,9 @@ export type TenantCreateWithoutLogisticsTrackingEventsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -54104,6 +55292,9 @@ export type TenantUncheckedCreateWithoutLogisticsTrackingEventsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -54252,6 +55443,9 @@ export type TenantUpdateWithoutLogisticsTrackingEventsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -54384,6 +55578,9 @@ export type TenantUncheckedUpdateWithoutLogisticsTrackingEventsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -54516,6 +55713,9 @@ export type TenantCreateWithoutLogisticsRidersInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -54648,6 +55848,9 @@ export type TenantUncheckedCreateWithoutLogisticsRidersInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -54796,6 +55999,9 @@ export type TenantUpdateWithoutLogisticsRidersInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -54928,6 +56134,9 @@ export type TenantUncheckedUpdateWithoutLogisticsRidersInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -55060,6 +56269,9 @@ export type TenantCreateWithoutLogisticsDeliveryAttemptsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -55192,6 +56404,9 @@ export type TenantUncheckedCreateWithoutLogisticsDeliveryAttemptsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -55340,6 +56555,9 @@ export type TenantUpdateWithoutLogisticsDeliveryAttemptsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -55472,6 +56690,9 @@ export type TenantUncheckedUpdateWithoutLogisticsDeliveryAttemptsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -55604,6 +56825,9 @@ export type TenantCreateWithoutLogisticsHubsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -55736,6 +56960,9 @@ export type TenantUncheckedCreateWithoutLogisticsHubsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -55884,6 +57111,9 @@ export type TenantUpdateWithoutLogisticsHubsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -56016,6 +57246,9 @@ export type TenantUncheckedUpdateWithoutLogisticsHubsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -56148,6 +57381,9 @@ export type TenantCreateWithoutLogisticsZonesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -56280,6 +57516,9 @@ export type TenantUncheckedCreateWithoutLogisticsZonesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -56428,6 +57667,9 @@ export type TenantUpdateWithoutLogisticsZonesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -56560,6 +57802,9 @@ export type TenantUncheckedUpdateWithoutLogisticsZonesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -56692,6 +57937,9 @@ export type TenantCreateWithoutLogisticsDeliveryRunsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -56824,6 +58072,9 @@ export type TenantUncheckedCreateWithoutLogisticsDeliveryRunsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -56972,6 +58223,9 @@ export type TenantUpdateWithoutLogisticsDeliveryRunsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -57104,6 +58358,9 @@ export type TenantUncheckedUpdateWithoutLogisticsDeliveryRunsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -57236,6 +58493,9 @@ export type TenantCreateWithoutLogisticsPricingRulesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -57368,6 +58628,9 @@ export type TenantUncheckedCreateWithoutLogisticsPricingRulesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -57516,6 +58779,9 @@ export type TenantUpdateWithoutLogisticsPricingRulesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -57648,6 +58914,9 @@ export type TenantUncheckedUpdateWithoutLogisticsPricingRulesInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -57780,6 +59049,9 @@ export type TenantCreateWithoutLogisticsCodTransactionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -57912,6 +59184,9 @@ export type TenantUncheckedCreateWithoutLogisticsCodTransactionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -58060,6 +59335,9 @@ export type TenantUpdateWithoutLogisticsCodTransactionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -58192,6 +59470,9 @@ export type TenantUncheckedUpdateWithoutLogisticsCodTransactionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -58324,6 +59605,9 @@ export type TenantCreateWithoutLogisticsRiderCommissionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -58456,6 +59740,9 @@ export type TenantUncheckedCreateWithoutLogisticsRiderCommissionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -58604,6 +59891,9 @@ export type TenantUpdateWithoutLogisticsRiderCommissionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -58736,6 +60026,9 @@ export type TenantUncheckedUpdateWithoutLogisticsRiderCommissionsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -58868,6 +60161,9 @@ export type TenantCreateWithoutLogisticsContactsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -59000,6 +60296,9 @@ export type TenantUncheckedCreateWithoutLogisticsContactsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -59148,6 +60447,9 @@ export type TenantUpdateWithoutLogisticsContactsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -59280,6 +60582,9 @@ export type TenantUncheckedUpdateWithoutLogisticsContactsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -59412,6 +60717,9 @@ export type TenantCreateWithoutCreatorSettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -59544,6 +60852,9 @@ export type TenantUncheckedCreateWithoutCreatorSettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -59692,6 +61003,9 @@ export type TenantUpdateWithoutCreatorSettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -59824,6 +61138,9 @@ export type TenantUncheckedUpdateWithoutCreatorSettingsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -59956,6 +61273,9 @@ export type TenantCreateWithoutCreatorBrandKitsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -60088,6 +61408,9 @@ export type TenantUncheckedCreateWithoutCreatorBrandKitsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -60236,6 +61559,9 @@ export type TenantUpdateWithoutCreatorBrandKitsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -60368,6 +61694,9 @@ export type TenantUncheckedUpdateWithoutCreatorBrandKitsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -60500,6 +61829,9 @@ export type TenantCreateWithoutCreatorSocialAccountsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -60632,6 +61964,9 @@ export type TenantUncheckedCreateWithoutCreatorSocialAccountsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -60780,6 +62115,9 @@ export type TenantUpdateWithoutCreatorSocialAccountsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -60912,6 +62250,9 @@ export type TenantUncheckedUpdateWithoutCreatorSocialAccountsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -61044,6 +62385,9 @@ export type TenantCreateWithoutCreatorSocialAccountGroupsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -61176,6 +62520,9 @@ export type TenantUncheckedCreateWithoutCreatorSocialAccountGroupsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -61324,6 +62671,9 @@ export type TenantUpdateWithoutCreatorSocialAccountGroupsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -61456,6 +62806,9 @@ export type TenantUncheckedUpdateWithoutCreatorSocialAccountGroupsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -61588,6 +62941,9 @@ export type TenantCreateWithoutCreatorPostsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -61720,6 +63076,9 @@ export type TenantUncheckedCreateWithoutCreatorPostsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -61868,6 +63227,9 @@ export type TenantUpdateWithoutCreatorPostsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -62000,6 +63362,9 @@ export type TenantUncheckedUpdateWithoutCreatorPostsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -62132,6 +63497,9 @@ export type TenantCreateWithoutCreatorPublishJobsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -62264,6 +63632,9 @@ export type TenantUncheckedCreateWithoutCreatorPublishJobsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -62412,6 +63783,9 @@ export type TenantUpdateWithoutCreatorPublishJobsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -62544,6 +63918,9 @@ export type TenantUncheckedUpdateWithoutCreatorPublishJobsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -62676,6 +64053,9 @@ export type TenantCreateWithoutCreatorAuditLogsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -62808,6 +64188,9 @@ export type TenantUncheckedCreateWithoutCreatorAuditLogsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -62956,6 +64339,9 @@ export type TenantUpdateWithoutCreatorAuditLogsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -63088,6 +64474,9 @@ export type TenantUncheckedUpdateWithoutCreatorAuditLogsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -63220,6 +64609,9 @@ export type TenantCreateWithoutCreatorScheduleSlotsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -63352,6 +64744,9 @@ export type TenantUncheckedCreateWithoutCreatorScheduleSlotsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -63500,6 +64895,9 @@ export type TenantUpdateWithoutCreatorScheduleSlotsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -63632,6 +65030,9 @@ export type TenantUncheckedUpdateWithoutCreatorScheduleSlotsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -63764,6 +65165,9 @@ export type TenantCreateWithoutCreatorEngagementItemsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -63896,6 +65300,9 @@ export type TenantUncheckedCreateWithoutCreatorEngagementItemsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -64044,6 +65451,9 @@ export type TenantUpdateWithoutCreatorEngagementItemsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -64176,6 +65586,9 @@ export type TenantUncheckedUpdateWithoutCreatorEngagementItemsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -64308,6 +65721,9 @@ export type TenantCreateWithoutCreatorCampaignsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -64440,6 +65856,9 @@ export type TenantUncheckedCreateWithoutCreatorCampaignsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -64588,6 +66007,9 @@ export type TenantUpdateWithoutCreatorCampaignsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -64720,6 +66142,9 @@ export type TenantUncheckedUpdateWithoutCreatorCampaignsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -64852,6 +66277,9 @@ export type TenantCreateWithoutCreatorAutomationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -64984,6 +66412,9 @@ export type TenantUncheckedCreateWithoutCreatorAutomationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -65132,6 +66563,9 @@ export type TenantUpdateWithoutCreatorAutomationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -65264,6 +66698,9 @@ export type TenantUncheckedUpdateWithoutCreatorAutomationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -65396,6 +66833,9 @@ export type TenantCreateWithoutCreatorGenerationJobsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -65528,6 +66968,9 @@ export type TenantUncheckedCreateWithoutCreatorGenerationJobsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -65676,6 +67119,9 @@ export type TenantUpdateWithoutCreatorGenerationJobsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -65808,6 +67254,9 @@ export type TenantUncheckedUpdateWithoutCreatorGenerationJobsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -65940,6 +67389,9 @@ export type TenantCreateWithoutSupportTicketsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -66072,6 +67524,9 @@ export type TenantUncheckedCreateWithoutSupportTicketsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -66220,6 +67675,9 @@ export type TenantUpdateWithoutSupportTicketsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -66352,6 +67810,9 @@ export type TenantUncheckedUpdateWithoutSupportTicketsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -66484,6 +67945,9 @@ export type TenantCreateWithoutChatRoomsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -66616,6 +68080,9 @@ export type TenantUncheckedCreateWithoutChatRoomsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -66764,6 +68231,9 @@ export type TenantUpdateWithoutChatRoomsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -66896,6 +68366,9 @@ export type TenantUncheckedUpdateWithoutChatRoomsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -67028,6 +68501,9 @@ export type TenantCreateWithoutOfficeMemosInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -67160,6 +68636,9 @@ export type TenantUncheckedCreateWithoutOfficeMemosInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -67308,6 +68787,9 @@ export type TenantUpdateWithoutOfficeMemosInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -67440,6 +68922,9 @@ export type TenantUncheckedUpdateWithoutOfficeMemosInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -67572,6 +69057,9 @@ export type TenantCreateWithoutInAppNotificationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
@@ -67704,6 +69192,9 @@ export type TenantUncheckedCreateWithoutInAppNotificationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
   payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
@@ -67852,6 +69343,9 @@ export type TenantUpdateWithoutInAppNotificationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -67984,6 +69478,9 @@ export type TenantUncheckedUpdateWithoutInAppNotificationsInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -68001,6 +69498,1674 @@ export type TenantUncheckedUpdateWithoutInAppNotificationsInput = {
   calendarEntries?: Prisma.CalendarEntryUncheckedUpdateManyWithoutTenantNestedInput
   chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutTenantNestedInput
   officeMemos?: Prisma.OfficeMemoUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsSettings?: Prisma.LogisticsSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  logisticsShipments?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsTrackingEvents?: Prisma.LogisticsTrackingEventUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsRiders?: Prisma.LogisticsRiderUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsDeliveryAttempts?: Prisma.LogisticsDeliveryAttemptUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsHubs?: Prisma.LogisticsHubUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsZones?: Prisma.LogisticsZoneUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsDeliveryRuns?: Prisma.LogisticsDeliveryRunUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsPricingRules?: Prisma.LogisticsPricingRuleUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsCodTransactions?: Prisma.LogisticsCodTransactionUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsRiderCommissions?: Prisma.LogisticsRiderCommissionUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsContacts?: Prisma.LogisticsContactUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUncheckedUpdateManyWithoutTenantNestedInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutTenantNestedInput
+  aiUsageRecords?: Prisma.AiUsageRecordUncheckedUpdateManyWithoutTenantNestedInput
+  aiAuditLogs?: Prisma.AiAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUncheckedUpdateManyWithoutTenantNestedInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUncheckedUpdateManyWithoutTenantNestedInput
+  smsWallet?: Prisma.SmsWalletUncheckedUpdateOneWithoutTenantNestedInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUncheckedUpdateManyWithoutTenantNestedInput
+  smsSenderIds?: Prisma.SmsSenderIdUncheckedUpdateManyWithoutTenantNestedInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUncheckedUpdateManyWithoutTenantNestedInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUncheckedUpdateManyWithoutTenantNestedInput
+  creatorSettings?: Prisma.CreatorSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  creatorBrandKits?: Prisma.CreatorBrandKitUncheckedUpdateManyWithoutTenantNestedInput
+  creatorSocialAccounts?: Prisma.CreatorSocialAccountUncheckedUpdateManyWithoutTenantNestedInput
+  creatorSocialAccountGroups?: Prisma.CreatorSocialAccountGroupUncheckedUpdateManyWithoutTenantNestedInput
+  creatorPosts?: Prisma.CreatorPostUncheckedUpdateManyWithoutTenantNestedInput
+  creatorPublishJobs?: Prisma.CreatorPublishJobUncheckedUpdateManyWithoutTenantNestedInput
+  creatorAuditLogs?: Prisma.CreatorAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  creatorScheduleSlots?: Prisma.CreatorScheduleSlotUncheckedUpdateManyWithoutTenantNestedInput
+  creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput
+  creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput
+  creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutTimesheetSettingsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  trialEndsAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  industry?: Prisma.IndustryCreateNestedOneWithoutTenantsInput
+  memberships?: Prisma.TenantMembershipCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  addons?: Prisma.TenantAddonCreateNestedManyWithoutTenantInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutTenantInput
+  addonSubscriptions?: Prisma.AddonSubscriptionCreateNestedManyWithoutTenantInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutTenantInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutTenantInput
+  propertyEstates?: Prisma.PropertyEstateCreateNestedManyWithoutTenantInput
+  propertyKindOptions?: Prisma.PropertyKindOptionCreateNestedManyWithoutTenantInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionCreateNestedManyWithoutTenantInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionCreateNestedManyWithoutTenantInput
+  propertyListings?: Prisma.PropertyListingCreateNestedManyWithoutTenantInput
+  owners?: Prisma.OwnerCreateNestedManyWithoutTenantInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutTenantInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentCreateNestedManyWithoutTenantInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
+  residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionCreateNestedManyWithoutTenantInput
+  tenancySettings?: Prisma.TenancySettingsCreateNestedOneWithoutTenantInput
+  crmPipelineStages?: Prisma.CrmPipelineStageCreateNestedManyWithoutTenantInput
+  crmContacts?: Prisma.CrmContactCreateNestedManyWithoutTenantInput
+  crmContactDocuments?: Prisma.CrmContactDocumentCreateNestedManyWithoutTenantInput
+  crmLeads?: Prisma.CrmLeadCreateNestedManyWithoutTenantInput
+  crmActivities?: Prisma.CrmActivityCreateNestedManyWithoutTenantInput
+  crmInvoices?: Prisma.CrmInvoiceCreateNestedManyWithoutTenantInput
+  crmPayments?: Prisma.CrmPaymentCreateNestedManyWithoutTenantInput
+  crmProductCategories?: Prisma.CrmProductCategoryCreateNestedManyWithoutTenantInput
+  crmProducts?: Prisma.CrmProductCreateNestedManyWithoutTenantInput
+  crmStockMovements?: Prisma.CrmStockMovementCreateNestedManyWithoutTenantInput
+  crmInventoryAlerts?: Prisma.CrmInventoryAlertCreateNestedManyWithoutTenantInput
+  crmLocations?: Prisma.CrmLocationCreateNestedManyWithoutTenantInput
+  crmProductLocationStock?: Prisma.CrmProductLocationStockCreateNestedManyWithoutTenantInput
+  accountingAccounts?: Prisma.AccountingAccountCreateNestedManyWithoutTenantInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryCreateNestedManyWithoutTenantInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineCreateNestedManyWithoutTenantInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountCreateNestedManyWithoutTenantInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionCreateNestedManyWithoutTenantInput
+  accountingSettings?: Prisma.AccountingSettingsCreateNestedOneWithoutTenantInput
+  hrDepartments?: Prisma.HrDepartmentCreateNestedManyWithoutTenantInput
+  hrEmployees?: Prisma.HrEmployeeCreateNestedManyWithoutTenantInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentCreateNestedManyWithoutTenantInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareCreateNestedManyWithoutTenantInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderCreateNestedManyWithoutTenantInput
+  tenantMediaFiles?: Prisma.TenantMediaFileCreateNestedManyWithoutTenantInput
+  tenantMediaShares?: Prisma.TenantMediaShareCreateNestedManyWithoutTenantInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationCreateNestedManyWithoutTenantInput
+  hrPayslips?: Prisma.HrPayslipCreateNestedManyWithoutTenantInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeCreateNestedManyWithoutTenantInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
+  payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefCreateNestedManyWithoutTenantInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionCreateNestedManyWithoutTenantInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureCreateNestedManyWithoutTenantInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutTenantInput
+  projectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutTenantInput
+  projectExpenses?: Prisma.ProjectExpenseCreateNestedManyWithoutTenantInput
+  projectIncomes?: Prisma.ProjectIncomeCreateNestedManyWithoutTenantInput
+  workflowTypes?: Prisma.WorkflowTypeCreateNestedManyWithoutTenantInput
+  workflowRequests?: Prisma.WorkflowRequestCreateNestedManyWithoutTenantInput
+  workflowDelegations?: Prisma.WorkflowDelegationCreateNestedManyWithoutTenantInput
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitCreateNestedManyWithoutTenantInput
+  calendarEntries?: Prisma.CalendarEntryCreateNestedManyWithoutTenantInput
+  chatRooms?: Prisma.ChatRoomCreateNestedManyWithoutTenantInput
+  officeMemos?: Prisma.OfficeMemoCreateNestedManyWithoutTenantInput
+  inAppNotifications?: Prisma.InAppNotificationCreateNestedManyWithoutTenantInput
+  logisticsSettings?: Prisma.LogisticsSettingsCreateNestedOneWithoutTenantInput
+  logisticsShipments?: Prisma.LogisticsShipmentCreateNestedManyWithoutTenantInput
+  logisticsTrackingEvents?: Prisma.LogisticsTrackingEventCreateNestedManyWithoutTenantInput
+  logisticsRiders?: Prisma.LogisticsRiderCreateNestedManyWithoutTenantInput
+  logisticsDeliveryAttempts?: Prisma.LogisticsDeliveryAttemptCreateNestedManyWithoutTenantInput
+  logisticsHubs?: Prisma.LogisticsHubCreateNestedManyWithoutTenantInput
+  logisticsZones?: Prisma.LogisticsZoneCreateNestedManyWithoutTenantInput
+  logisticsDeliveryRuns?: Prisma.LogisticsDeliveryRunCreateNestedManyWithoutTenantInput
+  logisticsPricingRules?: Prisma.LogisticsPricingRuleCreateNestedManyWithoutTenantInput
+  logisticsCodTransactions?: Prisma.LogisticsCodTransactionCreateNestedManyWithoutTenantInput
+  logisticsRiderCommissions?: Prisma.LogisticsRiderCommissionCreateNestedManyWithoutTenantInput
+  logisticsContacts?: Prisma.LogisticsContactCreateNestedManyWithoutTenantInput
+  propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutTenantInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryCreateNestedManyWithoutTenantInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentCreateNestedManyWithoutTenantInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionCreateNestedManyWithoutTenantInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutCreateNestedManyWithoutTenantInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitCreateNestedManyWithoutTenantInput
+  aiTenantSettings?: Prisma.AiTenantSettingsCreateNestedOneWithoutTenantInput
+  aiConversations?: Prisma.AiConversationCreateNestedManyWithoutTenantInput
+  aiUsageRecords?: Prisma.AiUsageRecordCreateNestedManyWithoutTenantInput
+  aiAuditLogs?: Prisma.AiAuditLogCreateNestedManyWithoutTenantInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentCreateNestedManyWithoutTenantInput
+  aiCreditBalances?: Prisma.AiCreditBalanceCreateNestedManyWithoutTenantInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionCreateNestedManyWithoutTenantInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogCreateNestedManyWithoutTenantInput
+  smsWallet?: Prisma.SmsWalletCreateNestedOneWithoutTenantInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupCreateNestedManyWithoutTenantInput
+  smsSenderIds?: Prisma.SmsSenderIdCreateNestedManyWithoutTenantInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageCreateNestedManyWithoutTenantInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleCreateNestedManyWithoutTenantInput
+  creatorSettings?: Prisma.CreatorSettingsCreateNestedOneWithoutTenantInput
+  creatorBrandKits?: Prisma.CreatorBrandKitCreateNestedManyWithoutTenantInput
+  creatorSocialAccounts?: Prisma.CreatorSocialAccountCreateNestedManyWithoutTenantInput
+  creatorSocialAccountGroups?: Prisma.CreatorSocialAccountGroupCreateNestedManyWithoutTenantInput
+  creatorPosts?: Prisma.CreatorPostCreateNestedManyWithoutTenantInput
+  creatorPublishJobs?: Prisma.CreatorPublishJobCreateNestedManyWithoutTenantInput
+  creatorAuditLogs?: Prisma.CreatorAuditLogCreateNestedManyWithoutTenantInput
+  creatorScheduleSlots?: Prisma.CreatorScheduleSlotCreateNestedManyWithoutTenantInput
+  creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput
+  creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput
+  creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutTimesheetSettingsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  industryId?: string | null
+  trialEndsAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  memberships?: Prisma.TenantMembershipUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  addons?: Prisma.TenantAddonUncheckedCreateNestedManyWithoutTenantInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutTenantInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutTenantInput
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutTenantInput
+  propertyEstates?: Prisma.PropertyEstateUncheckedCreateNestedManyWithoutTenantInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyListings?: Prisma.PropertyListingUncheckedCreateNestedManyWithoutTenantInput
+  owners?: Prisma.OwnerUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedCreateNestedManyWithoutTenantInput
+  tenancySettings?: Prisma.TenancySettingsUncheckedCreateNestedOneWithoutTenantInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUncheckedCreateNestedManyWithoutTenantInput
+  crmContacts?: Prisma.CrmContactUncheckedCreateNestedManyWithoutTenantInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUncheckedCreateNestedManyWithoutTenantInput
+  crmLeads?: Prisma.CrmLeadUncheckedCreateNestedManyWithoutTenantInput
+  crmActivities?: Prisma.CrmActivityUncheckedCreateNestedManyWithoutTenantInput
+  crmInvoices?: Prisma.CrmInvoiceUncheckedCreateNestedManyWithoutTenantInput
+  crmPayments?: Prisma.CrmPaymentUncheckedCreateNestedManyWithoutTenantInput
+  crmProductCategories?: Prisma.CrmProductCategoryUncheckedCreateNestedManyWithoutTenantInput
+  crmProducts?: Prisma.CrmProductUncheckedCreateNestedManyWithoutTenantInput
+  crmStockMovements?: Prisma.CrmStockMovementUncheckedCreateNestedManyWithoutTenantInput
+  crmInventoryAlerts?: Prisma.CrmInventoryAlertUncheckedCreateNestedManyWithoutTenantInput
+  crmLocations?: Prisma.CrmLocationUncheckedCreateNestedManyWithoutTenantInput
+  crmProductLocationStock?: Prisma.CrmProductLocationStockUncheckedCreateNestedManyWithoutTenantInput
+  accountingAccounts?: Prisma.AccountingAccountUncheckedCreateNestedManyWithoutTenantInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUncheckedCreateNestedManyWithoutTenantInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUncheckedCreateNestedManyWithoutTenantInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUncheckedCreateNestedManyWithoutTenantInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUncheckedCreateNestedManyWithoutTenantInput
+  accountingSettings?: Prisma.AccountingSettingsUncheckedCreateNestedOneWithoutTenantInput
+  hrDepartments?: Prisma.HrDepartmentUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployees?: Prisma.HrEmployeeUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaShares?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutTenantInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUncheckedCreateNestedManyWithoutTenantInput
+  hrPayslips?: Prisma.HrPayslipUncheckedCreateNestedManyWithoutTenantInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedCreateNestedManyWithoutTenantInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedCreateNestedManyWithoutTenantInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUncheckedCreateNestedManyWithoutTenantInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUncheckedCreateNestedManyWithoutTenantInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutTenantInput
+  projectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutTenantInput
+  projectExpenses?: Prisma.ProjectExpenseUncheckedCreateNestedManyWithoutTenantInput
+  projectIncomes?: Prisma.ProjectIncomeUncheckedCreateNestedManyWithoutTenantInput
+  workflowTypes?: Prisma.WorkflowTypeUncheckedCreateNestedManyWithoutTenantInput
+  workflowRequests?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutTenantInput
+  workflowDelegations?: Prisma.WorkflowDelegationUncheckedCreateNestedManyWithoutTenantInput
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitUncheckedCreateNestedManyWithoutTenantInput
+  calendarEntries?: Prisma.CalendarEntryUncheckedCreateNestedManyWithoutTenantInput
+  chatRooms?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutTenantInput
+  officeMemos?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutTenantInput
+  inAppNotifications?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutTenantInput
+  logisticsSettings?: Prisma.LogisticsSettingsUncheckedCreateNestedOneWithoutTenantInput
+  logisticsShipments?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutTenantInput
+  logisticsTrackingEvents?: Prisma.LogisticsTrackingEventUncheckedCreateNestedManyWithoutTenantInput
+  logisticsRiders?: Prisma.LogisticsRiderUncheckedCreateNestedManyWithoutTenantInput
+  logisticsDeliveryAttempts?: Prisma.LogisticsDeliveryAttemptUncheckedCreateNestedManyWithoutTenantInput
+  logisticsHubs?: Prisma.LogisticsHubUncheckedCreateNestedManyWithoutTenantInput
+  logisticsZones?: Prisma.LogisticsZoneUncheckedCreateNestedManyWithoutTenantInput
+  logisticsDeliveryRuns?: Prisma.LogisticsDeliveryRunUncheckedCreateNestedManyWithoutTenantInput
+  logisticsPricingRules?: Prisma.LogisticsPricingRuleUncheckedCreateNestedManyWithoutTenantInput
+  logisticsCodTransactions?: Prisma.LogisticsCodTransactionUncheckedCreateNestedManyWithoutTenantInput
+  logisticsRiderCommissions?: Prisma.LogisticsRiderCommissionUncheckedCreateNestedManyWithoutTenantInput
+  logisticsContacts?: Prisma.LogisticsContactUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUncheckedCreateNestedManyWithoutTenantInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUncheckedCreateNestedOneWithoutTenantInput
+  aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutTenantInput
+  aiUsageRecords?: Prisma.AiUsageRecordUncheckedCreateNestedManyWithoutTenantInput
+  aiAuditLogs?: Prisma.AiAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUncheckedCreateNestedManyWithoutTenantInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUncheckedCreateNestedManyWithoutTenantInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUncheckedCreateNestedManyWithoutTenantInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUncheckedCreateNestedManyWithoutTenantInput
+  smsWallet?: Prisma.SmsWalletUncheckedCreateNestedOneWithoutTenantInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUncheckedCreateNestedManyWithoutTenantInput
+  smsSenderIds?: Prisma.SmsSenderIdUncheckedCreateNestedManyWithoutTenantInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUncheckedCreateNestedManyWithoutTenantInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUncheckedCreateNestedManyWithoutTenantInput
+  creatorSettings?: Prisma.CreatorSettingsUncheckedCreateNestedOneWithoutTenantInput
+  creatorBrandKits?: Prisma.CreatorBrandKitUncheckedCreateNestedManyWithoutTenantInput
+  creatorSocialAccounts?: Prisma.CreatorSocialAccountUncheckedCreateNestedManyWithoutTenantInput
+  creatorSocialAccountGroups?: Prisma.CreatorSocialAccountGroupUncheckedCreateNestedManyWithoutTenantInput
+  creatorPosts?: Prisma.CreatorPostUncheckedCreateNestedManyWithoutTenantInput
+  creatorPublishJobs?: Prisma.CreatorPublishJobUncheckedCreateNestedManyWithoutTenantInput
+  creatorAuditLogs?: Prisma.CreatorAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  creatorScheduleSlots?: Prisma.CreatorScheduleSlotUncheckedCreateNestedManyWithoutTenantInput
+  creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput
+  creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput
+  creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutTimesheetSettingsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutTimesheetSettingsInput, Prisma.TenantUncheckedCreateWithoutTimesheetSettingsInput>
+}
+
+export type TenantUpsertWithoutTimesheetSettingsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutTimesheetSettingsInput, Prisma.TenantUncheckedUpdateWithoutTimesheetSettingsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutTimesheetSettingsInput, Prisma.TenantUncheckedCreateWithoutTimesheetSettingsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutTimesheetSettingsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutTimesheetSettingsInput, Prisma.TenantUncheckedUpdateWithoutTimesheetSettingsInput>
+}
+
+export type TenantUpdateWithoutTimesheetSettingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  industry?: Prisma.IndustryUpdateOneWithoutTenantsNestedInput
+  memberships?: Prisma.TenantMembershipUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  addons?: Prisma.TenantAddonUpdateManyWithoutTenantNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutTenantNestedInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUpdateManyWithoutTenantNestedInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutTenantNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutTenantNestedInput
+  propertyEstates?: Prisma.PropertyEstateUpdateManyWithoutTenantNestedInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUpdateManyWithoutTenantNestedInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUpdateManyWithoutTenantNestedInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUpdateManyWithoutTenantNestedInput
+  propertyListings?: Prisma.PropertyListingUpdateManyWithoutTenantNestedInput
+  owners?: Prisma.OwnerUpdateManyWithoutTenantNestedInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUpdateManyWithoutTenantNestedInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUpdateManyWithoutTenantNestedInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
+  residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUpdateManyWithoutTenantNestedInput
+  tenancySettings?: Prisma.TenancySettingsUpdateOneWithoutTenantNestedInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUpdateManyWithoutTenantNestedInput
+  crmContacts?: Prisma.CrmContactUpdateManyWithoutTenantNestedInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUpdateManyWithoutTenantNestedInput
+  crmLeads?: Prisma.CrmLeadUpdateManyWithoutTenantNestedInput
+  crmActivities?: Prisma.CrmActivityUpdateManyWithoutTenantNestedInput
+  crmInvoices?: Prisma.CrmInvoiceUpdateManyWithoutTenantNestedInput
+  crmPayments?: Prisma.CrmPaymentUpdateManyWithoutTenantNestedInput
+  crmProductCategories?: Prisma.CrmProductCategoryUpdateManyWithoutTenantNestedInput
+  crmProducts?: Prisma.CrmProductUpdateManyWithoutTenantNestedInput
+  crmStockMovements?: Prisma.CrmStockMovementUpdateManyWithoutTenantNestedInput
+  crmInventoryAlerts?: Prisma.CrmInventoryAlertUpdateManyWithoutTenantNestedInput
+  crmLocations?: Prisma.CrmLocationUpdateManyWithoutTenantNestedInput
+  crmProductLocationStock?: Prisma.CrmProductLocationStockUpdateManyWithoutTenantNestedInput
+  accountingAccounts?: Prisma.AccountingAccountUpdateManyWithoutTenantNestedInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUpdateManyWithoutTenantNestedInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUpdateManyWithoutTenantNestedInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUpdateManyWithoutTenantNestedInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUpdateManyWithoutTenantNestedInput
+  accountingSettings?: Prisma.AccountingSettingsUpdateOneWithoutTenantNestedInput
+  hrDepartments?: Prisma.HrDepartmentUpdateManyWithoutTenantNestedInput
+  hrEmployees?: Prisma.HrEmployeeUpdateManyWithoutTenantNestedInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUpdateManyWithoutTenantNestedInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUpdateManyWithoutTenantNestedInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUpdateManyWithoutTenantNestedInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUpdateManyWithoutTenantNestedInput
+  tenantMediaShares?: Prisma.TenantMediaShareUpdateManyWithoutTenantNestedInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUpdateManyWithoutTenantNestedInput
+  hrPayslips?: Prisma.HrPayslipUpdateManyWithoutTenantNestedInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUpdateManyWithoutTenantNestedInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUpdateManyWithoutTenantNestedInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUpdateManyWithoutTenantNestedInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUpdateManyWithoutTenantNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutTenantNestedInput
+  projectTasks?: Prisma.ProjectTaskUpdateManyWithoutTenantNestedInput
+  projectExpenses?: Prisma.ProjectExpenseUpdateManyWithoutTenantNestedInput
+  projectIncomes?: Prisma.ProjectIncomeUpdateManyWithoutTenantNestedInput
+  workflowTypes?: Prisma.WorkflowTypeUpdateManyWithoutTenantNestedInput
+  workflowRequests?: Prisma.WorkflowRequestUpdateManyWithoutTenantNestedInput
+  workflowDelegations?: Prisma.WorkflowDelegationUpdateManyWithoutTenantNestedInput
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitUpdateManyWithoutTenantNestedInput
+  calendarEntries?: Prisma.CalendarEntryUpdateManyWithoutTenantNestedInput
+  chatRooms?: Prisma.ChatRoomUpdateManyWithoutTenantNestedInput
+  officeMemos?: Prisma.OfficeMemoUpdateManyWithoutTenantNestedInput
+  inAppNotifications?: Prisma.InAppNotificationUpdateManyWithoutTenantNestedInput
+  logisticsSettings?: Prisma.LogisticsSettingsUpdateOneWithoutTenantNestedInput
+  logisticsShipments?: Prisma.LogisticsShipmentUpdateManyWithoutTenantNestedInput
+  logisticsTrackingEvents?: Prisma.LogisticsTrackingEventUpdateManyWithoutTenantNestedInput
+  logisticsRiders?: Prisma.LogisticsRiderUpdateManyWithoutTenantNestedInput
+  logisticsDeliveryAttempts?: Prisma.LogisticsDeliveryAttemptUpdateManyWithoutTenantNestedInput
+  logisticsHubs?: Prisma.LogisticsHubUpdateManyWithoutTenantNestedInput
+  logisticsZones?: Prisma.LogisticsZoneUpdateManyWithoutTenantNestedInput
+  logisticsDeliveryRuns?: Prisma.LogisticsDeliveryRunUpdateManyWithoutTenantNestedInput
+  logisticsPricingRules?: Prisma.LogisticsPricingRuleUpdateManyWithoutTenantNestedInput
+  logisticsCodTransactions?: Prisma.LogisticsCodTransactionUpdateManyWithoutTenantNestedInput
+  logisticsRiderCommissions?: Prisma.LogisticsRiderCommissionUpdateManyWithoutTenantNestedInput
+  logisticsContacts?: Prisma.LogisticsContactUpdateManyWithoutTenantNestedInput
+  propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutTenantNestedInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUpdateManyWithoutTenantNestedInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUpdateManyWithoutTenantNestedInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUpdateManyWithoutTenantNestedInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUpdateManyWithoutTenantNestedInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUpdateManyWithoutTenantNestedInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUpdateOneWithoutTenantNestedInput
+  aiConversations?: Prisma.AiConversationUpdateManyWithoutTenantNestedInput
+  aiUsageRecords?: Prisma.AiUsageRecordUpdateManyWithoutTenantNestedInput
+  aiAuditLogs?: Prisma.AiAuditLogUpdateManyWithoutTenantNestedInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUpdateManyWithoutTenantNestedInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUpdateManyWithoutTenantNestedInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUpdateManyWithoutTenantNestedInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUpdateManyWithoutTenantNestedInput
+  smsWallet?: Prisma.SmsWalletUpdateOneWithoutTenantNestedInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUpdateManyWithoutTenantNestedInput
+  smsSenderIds?: Prisma.SmsSenderIdUpdateManyWithoutTenantNestedInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUpdateManyWithoutTenantNestedInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUpdateManyWithoutTenantNestedInput
+  creatorSettings?: Prisma.CreatorSettingsUpdateOneWithoutTenantNestedInput
+  creatorBrandKits?: Prisma.CreatorBrandKitUpdateManyWithoutTenantNestedInput
+  creatorSocialAccounts?: Prisma.CreatorSocialAccountUpdateManyWithoutTenantNestedInput
+  creatorSocialAccountGroups?: Prisma.CreatorSocialAccountGroupUpdateManyWithoutTenantNestedInput
+  creatorPosts?: Prisma.CreatorPostUpdateManyWithoutTenantNestedInput
+  creatorPublishJobs?: Prisma.CreatorPublishJobUpdateManyWithoutTenantNestedInput
+  creatorAuditLogs?: Prisma.CreatorAuditLogUpdateManyWithoutTenantNestedInput
+  creatorScheduleSlots?: Prisma.CreatorScheduleSlotUpdateManyWithoutTenantNestedInput
+  creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput
+  creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput
+  creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutTimesheetSettingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  memberships?: Prisma.TenantMembershipUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  addons?: Prisma.TenantAddonUncheckedUpdateManyWithoutTenantNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutTenantNestedInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutTenantNestedInput
+  propertyEstates?: Prisma.PropertyEstateUncheckedUpdateManyWithoutTenantNestedInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyListings?: Prisma.PropertyListingUncheckedUpdateManyWithoutTenantNestedInput
+  owners?: Prisma.OwnerUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedUpdateManyWithoutTenantNestedInput
+  tenancySettings?: Prisma.TenancySettingsUncheckedUpdateOneWithoutTenantNestedInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUncheckedUpdateManyWithoutTenantNestedInput
+  crmContacts?: Prisma.CrmContactUncheckedUpdateManyWithoutTenantNestedInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  crmLeads?: Prisma.CrmLeadUncheckedUpdateManyWithoutTenantNestedInput
+  crmActivities?: Prisma.CrmActivityUncheckedUpdateManyWithoutTenantNestedInput
+  crmInvoices?: Prisma.CrmInvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  crmPayments?: Prisma.CrmPaymentUncheckedUpdateManyWithoutTenantNestedInput
+  crmProductCategories?: Prisma.CrmProductCategoryUncheckedUpdateManyWithoutTenantNestedInput
+  crmProducts?: Prisma.CrmProductUncheckedUpdateManyWithoutTenantNestedInput
+  crmStockMovements?: Prisma.CrmStockMovementUncheckedUpdateManyWithoutTenantNestedInput
+  crmInventoryAlerts?: Prisma.CrmInventoryAlertUncheckedUpdateManyWithoutTenantNestedInput
+  crmLocations?: Prisma.CrmLocationUncheckedUpdateManyWithoutTenantNestedInput
+  crmProductLocationStock?: Prisma.CrmProductLocationStockUncheckedUpdateManyWithoutTenantNestedInput
+  accountingAccounts?: Prisma.AccountingAccountUncheckedUpdateManyWithoutTenantNestedInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUncheckedUpdateManyWithoutTenantNestedInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUncheckedUpdateManyWithoutTenantNestedInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUncheckedUpdateManyWithoutTenantNestedInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUncheckedUpdateManyWithoutTenantNestedInput
+  accountingSettings?: Prisma.AccountingSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  hrDepartments?: Prisma.HrDepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployees?: Prisma.HrEmployeeUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaShares?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutTenantNestedInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUncheckedUpdateManyWithoutTenantNestedInput
+  hrPayslips?: Prisma.HrPayslipUncheckedUpdateManyWithoutTenantNestedInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedUpdateManyWithoutTenantNestedInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedUpdateManyWithoutTenantNestedInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUncheckedUpdateManyWithoutTenantNestedInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUncheckedUpdateManyWithoutTenantNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutTenantNestedInput
+  projectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutTenantNestedInput
+  projectExpenses?: Prisma.ProjectExpenseUncheckedUpdateManyWithoutTenantNestedInput
+  projectIncomes?: Prisma.ProjectIncomeUncheckedUpdateManyWithoutTenantNestedInput
+  workflowTypes?: Prisma.WorkflowTypeUncheckedUpdateManyWithoutTenantNestedInput
+  workflowRequests?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutTenantNestedInput
+  workflowDelegations?: Prisma.WorkflowDelegationUncheckedUpdateManyWithoutTenantNestedInput
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitUncheckedUpdateManyWithoutTenantNestedInput
+  calendarEntries?: Prisma.CalendarEntryUncheckedUpdateManyWithoutTenantNestedInput
+  chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutTenantNestedInput
+  officeMemos?: Prisma.OfficeMemoUncheckedUpdateManyWithoutTenantNestedInput
+  inAppNotifications?: Prisma.InAppNotificationUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsSettings?: Prisma.LogisticsSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  logisticsShipments?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsTrackingEvents?: Prisma.LogisticsTrackingEventUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsRiders?: Prisma.LogisticsRiderUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsDeliveryAttempts?: Prisma.LogisticsDeliveryAttemptUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsHubs?: Prisma.LogisticsHubUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsZones?: Prisma.LogisticsZoneUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsDeliveryRuns?: Prisma.LogisticsDeliveryRunUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsPricingRules?: Prisma.LogisticsPricingRuleUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsCodTransactions?: Prisma.LogisticsCodTransactionUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsRiderCommissions?: Prisma.LogisticsRiderCommissionUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsContacts?: Prisma.LogisticsContactUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUncheckedUpdateManyWithoutTenantNestedInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutTenantNestedInput
+  aiUsageRecords?: Prisma.AiUsageRecordUncheckedUpdateManyWithoutTenantNestedInput
+  aiAuditLogs?: Prisma.AiAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUncheckedUpdateManyWithoutTenantNestedInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUncheckedUpdateManyWithoutTenantNestedInput
+  smsWallet?: Prisma.SmsWalletUncheckedUpdateOneWithoutTenantNestedInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUncheckedUpdateManyWithoutTenantNestedInput
+  smsSenderIds?: Prisma.SmsSenderIdUncheckedUpdateManyWithoutTenantNestedInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUncheckedUpdateManyWithoutTenantNestedInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUncheckedUpdateManyWithoutTenantNestedInput
+  creatorSettings?: Prisma.CreatorSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  creatorBrandKits?: Prisma.CreatorBrandKitUncheckedUpdateManyWithoutTenantNestedInput
+  creatorSocialAccounts?: Prisma.CreatorSocialAccountUncheckedUpdateManyWithoutTenantNestedInput
+  creatorSocialAccountGroups?: Prisma.CreatorSocialAccountGroupUncheckedUpdateManyWithoutTenantNestedInput
+  creatorPosts?: Prisma.CreatorPostUncheckedUpdateManyWithoutTenantNestedInput
+  creatorPublishJobs?: Prisma.CreatorPublishJobUncheckedUpdateManyWithoutTenantNestedInput
+  creatorAuditLogs?: Prisma.CreatorAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  creatorScheduleSlots?: Prisma.CreatorScheduleSlotUncheckedUpdateManyWithoutTenantNestedInput
+  creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput
+  creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput
+  creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutTimesheetPeriodsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  trialEndsAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  industry?: Prisma.IndustryCreateNestedOneWithoutTenantsInput
+  memberships?: Prisma.TenantMembershipCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  addons?: Prisma.TenantAddonCreateNestedManyWithoutTenantInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutTenantInput
+  addonSubscriptions?: Prisma.AddonSubscriptionCreateNestedManyWithoutTenantInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutTenantInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutTenantInput
+  propertyEstates?: Prisma.PropertyEstateCreateNestedManyWithoutTenantInput
+  propertyKindOptions?: Prisma.PropertyKindOptionCreateNestedManyWithoutTenantInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionCreateNestedManyWithoutTenantInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionCreateNestedManyWithoutTenantInput
+  propertyListings?: Prisma.PropertyListingCreateNestedManyWithoutTenantInput
+  owners?: Prisma.OwnerCreateNestedManyWithoutTenantInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutTenantInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentCreateNestedManyWithoutTenantInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
+  residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionCreateNestedManyWithoutTenantInput
+  tenancySettings?: Prisma.TenancySettingsCreateNestedOneWithoutTenantInput
+  crmPipelineStages?: Prisma.CrmPipelineStageCreateNestedManyWithoutTenantInput
+  crmContacts?: Prisma.CrmContactCreateNestedManyWithoutTenantInput
+  crmContactDocuments?: Prisma.CrmContactDocumentCreateNestedManyWithoutTenantInput
+  crmLeads?: Prisma.CrmLeadCreateNestedManyWithoutTenantInput
+  crmActivities?: Prisma.CrmActivityCreateNestedManyWithoutTenantInput
+  crmInvoices?: Prisma.CrmInvoiceCreateNestedManyWithoutTenantInput
+  crmPayments?: Prisma.CrmPaymentCreateNestedManyWithoutTenantInput
+  crmProductCategories?: Prisma.CrmProductCategoryCreateNestedManyWithoutTenantInput
+  crmProducts?: Prisma.CrmProductCreateNestedManyWithoutTenantInput
+  crmStockMovements?: Prisma.CrmStockMovementCreateNestedManyWithoutTenantInput
+  crmInventoryAlerts?: Prisma.CrmInventoryAlertCreateNestedManyWithoutTenantInput
+  crmLocations?: Prisma.CrmLocationCreateNestedManyWithoutTenantInput
+  crmProductLocationStock?: Prisma.CrmProductLocationStockCreateNestedManyWithoutTenantInput
+  accountingAccounts?: Prisma.AccountingAccountCreateNestedManyWithoutTenantInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryCreateNestedManyWithoutTenantInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineCreateNestedManyWithoutTenantInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountCreateNestedManyWithoutTenantInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionCreateNestedManyWithoutTenantInput
+  accountingSettings?: Prisma.AccountingSettingsCreateNestedOneWithoutTenantInput
+  hrDepartments?: Prisma.HrDepartmentCreateNestedManyWithoutTenantInput
+  hrEmployees?: Prisma.HrEmployeeCreateNestedManyWithoutTenantInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentCreateNestedManyWithoutTenantInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareCreateNestedManyWithoutTenantInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderCreateNestedManyWithoutTenantInput
+  tenantMediaFiles?: Prisma.TenantMediaFileCreateNestedManyWithoutTenantInput
+  tenantMediaShares?: Prisma.TenantMediaShareCreateNestedManyWithoutTenantInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationCreateNestedManyWithoutTenantInput
+  hrPayslips?: Prisma.HrPayslipCreateNestedManyWithoutTenantInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeCreateNestedManyWithoutTenantInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
+  payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
+  payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefCreateNestedManyWithoutTenantInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionCreateNestedManyWithoutTenantInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureCreateNestedManyWithoutTenantInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutTenantInput
+  projectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutTenantInput
+  projectExpenses?: Prisma.ProjectExpenseCreateNestedManyWithoutTenantInput
+  projectIncomes?: Prisma.ProjectIncomeCreateNestedManyWithoutTenantInput
+  workflowTypes?: Prisma.WorkflowTypeCreateNestedManyWithoutTenantInput
+  workflowRequests?: Prisma.WorkflowRequestCreateNestedManyWithoutTenantInput
+  workflowDelegations?: Prisma.WorkflowDelegationCreateNestedManyWithoutTenantInput
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitCreateNestedManyWithoutTenantInput
+  calendarEntries?: Prisma.CalendarEntryCreateNestedManyWithoutTenantInput
+  chatRooms?: Prisma.ChatRoomCreateNestedManyWithoutTenantInput
+  officeMemos?: Prisma.OfficeMemoCreateNestedManyWithoutTenantInput
+  inAppNotifications?: Prisma.InAppNotificationCreateNestedManyWithoutTenantInput
+  logisticsSettings?: Prisma.LogisticsSettingsCreateNestedOneWithoutTenantInput
+  logisticsShipments?: Prisma.LogisticsShipmentCreateNestedManyWithoutTenantInput
+  logisticsTrackingEvents?: Prisma.LogisticsTrackingEventCreateNestedManyWithoutTenantInput
+  logisticsRiders?: Prisma.LogisticsRiderCreateNestedManyWithoutTenantInput
+  logisticsDeliveryAttempts?: Prisma.LogisticsDeliveryAttemptCreateNestedManyWithoutTenantInput
+  logisticsHubs?: Prisma.LogisticsHubCreateNestedManyWithoutTenantInput
+  logisticsZones?: Prisma.LogisticsZoneCreateNestedManyWithoutTenantInput
+  logisticsDeliveryRuns?: Prisma.LogisticsDeliveryRunCreateNestedManyWithoutTenantInput
+  logisticsPricingRules?: Prisma.LogisticsPricingRuleCreateNestedManyWithoutTenantInput
+  logisticsCodTransactions?: Prisma.LogisticsCodTransactionCreateNestedManyWithoutTenantInput
+  logisticsRiderCommissions?: Prisma.LogisticsRiderCommissionCreateNestedManyWithoutTenantInput
+  logisticsContacts?: Prisma.LogisticsContactCreateNestedManyWithoutTenantInput
+  propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutTenantInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryCreateNestedManyWithoutTenantInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentCreateNestedManyWithoutTenantInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionCreateNestedManyWithoutTenantInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutCreateNestedManyWithoutTenantInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitCreateNestedManyWithoutTenantInput
+  aiTenantSettings?: Prisma.AiTenantSettingsCreateNestedOneWithoutTenantInput
+  aiConversations?: Prisma.AiConversationCreateNestedManyWithoutTenantInput
+  aiUsageRecords?: Prisma.AiUsageRecordCreateNestedManyWithoutTenantInput
+  aiAuditLogs?: Prisma.AiAuditLogCreateNestedManyWithoutTenantInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentCreateNestedManyWithoutTenantInput
+  aiCreditBalances?: Prisma.AiCreditBalanceCreateNestedManyWithoutTenantInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionCreateNestedManyWithoutTenantInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogCreateNestedManyWithoutTenantInput
+  smsWallet?: Prisma.SmsWalletCreateNestedOneWithoutTenantInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupCreateNestedManyWithoutTenantInput
+  smsSenderIds?: Prisma.SmsSenderIdCreateNestedManyWithoutTenantInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageCreateNestedManyWithoutTenantInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleCreateNestedManyWithoutTenantInput
+  creatorSettings?: Prisma.CreatorSettingsCreateNestedOneWithoutTenantInput
+  creatorBrandKits?: Prisma.CreatorBrandKitCreateNestedManyWithoutTenantInput
+  creatorSocialAccounts?: Prisma.CreatorSocialAccountCreateNestedManyWithoutTenantInput
+  creatorSocialAccountGroups?: Prisma.CreatorSocialAccountGroupCreateNestedManyWithoutTenantInput
+  creatorPosts?: Prisma.CreatorPostCreateNestedManyWithoutTenantInput
+  creatorPublishJobs?: Prisma.CreatorPublishJobCreateNestedManyWithoutTenantInput
+  creatorAuditLogs?: Prisma.CreatorAuditLogCreateNestedManyWithoutTenantInput
+  creatorScheduleSlots?: Prisma.CreatorScheduleSlotCreateNestedManyWithoutTenantInput
+  creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput
+  creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput
+  creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutTimesheetPeriodsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  industryId?: string | null
+  trialEndsAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  memberships?: Prisma.TenantMembershipUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  addons?: Prisma.TenantAddonUncheckedCreateNestedManyWithoutTenantInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutTenantInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutTenantInput
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutTenantInput
+  propertyEstates?: Prisma.PropertyEstateUncheckedCreateNestedManyWithoutTenantInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyListings?: Prisma.PropertyListingUncheckedCreateNestedManyWithoutTenantInput
+  owners?: Prisma.OwnerUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedCreateNestedManyWithoutTenantInput
+  tenancySettings?: Prisma.TenancySettingsUncheckedCreateNestedOneWithoutTenantInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUncheckedCreateNestedManyWithoutTenantInput
+  crmContacts?: Prisma.CrmContactUncheckedCreateNestedManyWithoutTenantInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUncheckedCreateNestedManyWithoutTenantInput
+  crmLeads?: Prisma.CrmLeadUncheckedCreateNestedManyWithoutTenantInput
+  crmActivities?: Prisma.CrmActivityUncheckedCreateNestedManyWithoutTenantInput
+  crmInvoices?: Prisma.CrmInvoiceUncheckedCreateNestedManyWithoutTenantInput
+  crmPayments?: Prisma.CrmPaymentUncheckedCreateNestedManyWithoutTenantInput
+  crmProductCategories?: Prisma.CrmProductCategoryUncheckedCreateNestedManyWithoutTenantInput
+  crmProducts?: Prisma.CrmProductUncheckedCreateNestedManyWithoutTenantInput
+  crmStockMovements?: Prisma.CrmStockMovementUncheckedCreateNestedManyWithoutTenantInput
+  crmInventoryAlerts?: Prisma.CrmInventoryAlertUncheckedCreateNestedManyWithoutTenantInput
+  crmLocations?: Prisma.CrmLocationUncheckedCreateNestedManyWithoutTenantInput
+  crmProductLocationStock?: Prisma.CrmProductLocationStockUncheckedCreateNestedManyWithoutTenantInput
+  accountingAccounts?: Prisma.AccountingAccountUncheckedCreateNestedManyWithoutTenantInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUncheckedCreateNestedManyWithoutTenantInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUncheckedCreateNestedManyWithoutTenantInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUncheckedCreateNestedManyWithoutTenantInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUncheckedCreateNestedManyWithoutTenantInput
+  accountingSettings?: Prisma.AccountingSettingsUncheckedCreateNestedOneWithoutTenantInput
+  hrDepartments?: Prisma.HrDepartmentUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployees?: Prisma.HrEmployeeUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaShares?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutTenantInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUncheckedCreateNestedManyWithoutTenantInput
+  hrPayslips?: Prisma.HrPayslipUncheckedCreateNestedManyWithoutTenantInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedCreateNestedManyWithoutTenantInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
+  payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedCreateNestedManyWithoutTenantInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUncheckedCreateNestedManyWithoutTenantInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUncheckedCreateNestedManyWithoutTenantInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutTenantInput
+  projectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutTenantInput
+  projectExpenses?: Prisma.ProjectExpenseUncheckedCreateNestedManyWithoutTenantInput
+  projectIncomes?: Prisma.ProjectIncomeUncheckedCreateNestedManyWithoutTenantInput
+  workflowTypes?: Prisma.WorkflowTypeUncheckedCreateNestedManyWithoutTenantInput
+  workflowRequests?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutTenantInput
+  workflowDelegations?: Prisma.WorkflowDelegationUncheckedCreateNestedManyWithoutTenantInput
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitUncheckedCreateNestedManyWithoutTenantInput
+  calendarEntries?: Prisma.CalendarEntryUncheckedCreateNestedManyWithoutTenantInput
+  chatRooms?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutTenantInput
+  officeMemos?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutTenantInput
+  inAppNotifications?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutTenantInput
+  logisticsSettings?: Prisma.LogisticsSettingsUncheckedCreateNestedOneWithoutTenantInput
+  logisticsShipments?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutTenantInput
+  logisticsTrackingEvents?: Prisma.LogisticsTrackingEventUncheckedCreateNestedManyWithoutTenantInput
+  logisticsRiders?: Prisma.LogisticsRiderUncheckedCreateNestedManyWithoutTenantInput
+  logisticsDeliveryAttempts?: Prisma.LogisticsDeliveryAttemptUncheckedCreateNestedManyWithoutTenantInput
+  logisticsHubs?: Prisma.LogisticsHubUncheckedCreateNestedManyWithoutTenantInput
+  logisticsZones?: Prisma.LogisticsZoneUncheckedCreateNestedManyWithoutTenantInput
+  logisticsDeliveryRuns?: Prisma.LogisticsDeliveryRunUncheckedCreateNestedManyWithoutTenantInput
+  logisticsPricingRules?: Prisma.LogisticsPricingRuleUncheckedCreateNestedManyWithoutTenantInput
+  logisticsCodTransactions?: Prisma.LogisticsCodTransactionUncheckedCreateNestedManyWithoutTenantInput
+  logisticsRiderCommissions?: Prisma.LogisticsRiderCommissionUncheckedCreateNestedManyWithoutTenantInput
+  logisticsContacts?: Prisma.LogisticsContactUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUncheckedCreateNestedManyWithoutTenantInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUncheckedCreateNestedOneWithoutTenantInput
+  aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutTenantInput
+  aiUsageRecords?: Prisma.AiUsageRecordUncheckedCreateNestedManyWithoutTenantInput
+  aiAuditLogs?: Prisma.AiAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUncheckedCreateNestedManyWithoutTenantInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUncheckedCreateNestedManyWithoutTenantInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUncheckedCreateNestedManyWithoutTenantInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUncheckedCreateNestedManyWithoutTenantInput
+  smsWallet?: Prisma.SmsWalletUncheckedCreateNestedOneWithoutTenantInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUncheckedCreateNestedManyWithoutTenantInput
+  smsSenderIds?: Prisma.SmsSenderIdUncheckedCreateNestedManyWithoutTenantInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUncheckedCreateNestedManyWithoutTenantInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUncheckedCreateNestedManyWithoutTenantInput
+  creatorSettings?: Prisma.CreatorSettingsUncheckedCreateNestedOneWithoutTenantInput
+  creatorBrandKits?: Prisma.CreatorBrandKitUncheckedCreateNestedManyWithoutTenantInput
+  creatorSocialAccounts?: Prisma.CreatorSocialAccountUncheckedCreateNestedManyWithoutTenantInput
+  creatorSocialAccountGroups?: Prisma.CreatorSocialAccountGroupUncheckedCreateNestedManyWithoutTenantInput
+  creatorPosts?: Prisma.CreatorPostUncheckedCreateNestedManyWithoutTenantInput
+  creatorPublishJobs?: Prisma.CreatorPublishJobUncheckedCreateNestedManyWithoutTenantInput
+  creatorAuditLogs?: Prisma.CreatorAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  creatorScheduleSlots?: Prisma.CreatorScheduleSlotUncheckedCreateNestedManyWithoutTenantInput
+  creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput
+  creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput
+  creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutTimesheetPeriodsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutTimesheetPeriodsInput, Prisma.TenantUncheckedCreateWithoutTimesheetPeriodsInput>
+}
+
+export type TenantUpsertWithoutTimesheetPeriodsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutTimesheetPeriodsInput, Prisma.TenantUncheckedUpdateWithoutTimesheetPeriodsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutTimesheetPeriodsInput, Prisma.TenantUncheckedCreateWithoutTimesheetPeriodsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutTimesheetPeriodsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutTimesheetPeriodsInput, Prisma.TenantUncheckedUpdateWithoutTimesheetPeriodsInput>
+}
+
+export type TenantUpdateWithoutTimesheetPeriodsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  industry?: Prisma.IndustryUpdateOneWithoutTenantsNestedInput
+  memberships?: Prisma.TenantMembershipUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  addons?: Prisma.TenantAddonUpdateManyWithoutTenantNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutTenantNestedInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUpdateManyWithoutTenantNestedInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutTenantNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutTenantNestedInput
+  propertyEstates?: Prisma.PropertyEstateUpdateManyWithoutTenantNestedInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUpdateManyWithoutTenantNestedInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUpdateManyWithoutTenantNestedInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUpdateManyWithoutTenantNestedInput
+  propertyListings?: Prisma.PropertyListingUpdateManyWithoutTenantNestedInput
+  owners?: Prisma.OwnerUpdateManyWithoutTenantNestedInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUpdateManyWithoutTenantNestedInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUpdateManyWithoutTenantNestedInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
+  residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUpdateManyWithoutTenantNestedInput
+  tenancySettings?: Prisma.TenancySettingsUpdateOneWithoutTenantNestedInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUpdateManyWithoutTenantNestedInput
+  crmContacts?: Prisma.CrmContactUpdateManyWithoutTenantNestedInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUpdateManyWithoutTenantNestedInput
+  crmLeads?: Prisma.CrmLeadUpdateManyWithoutTenantNestedInput
+  crmActivities?: Prisma.CrmActivityUpdateManyWithoutTenantNestedInput
+  crmInvoices?: Prisma.CrmInvoiceUpdateManyWithoutTenantNestedInput
+  crmPayments?: Prisma.CrmPaymentUpdateManyWithoutTenantNestedInput
+  crmProductCategories?: Prisma.CrmProductCategoryUpdateManyWithoutTenantNestedInput
+  crmProducts?: Prisma.CrmProductUpdateManyWithoutTenantNestedInput
+  crmStockMovements?: Prisma.CrmStockMovementUpdateManyWithoutTenantNestedInput
+  crmInventoryAlerts?: Prisma.CrmInventoryAlertUpdateManyWithoutTenantNestedInput
+  crmLocations?: Prisma.CrmLocationUpdateManyWithoutTenantNestedInput
+  crmProductLocationStock?: Prisma.CrmProductLocationStockUpdateManyWithoutTenantNestedInput
+  accountingAccounts?: Prisma.AccountingAccountUpdateManyWithoutTenantNestedInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUpdateManyWithoutTenantNestedInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUpdateManyWithoutTenantNestedInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUpdateManyWithoutTenantNestedInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUpdateManyWithoutTenantNestedInput
+  accountingSettings?: Prisma.AccountingSettingsUpdateOneWithoutTenantNestedInput
+  hrDepartments?: Prisma.HrDepartmentUpdateManyWithoutTenantNestedInput
+  hrEmployees?: Prisma.HrEmployeeUpdateManyWithoutTenantNestedInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUpdateManyWithoutTenantNestedInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUpdateManyWithoutTenantNestedInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUpdateManyWithoutTenantNestedInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUpdateManyWithoutTenantNestedInput
+  tenantMediaShares?: Prisma.TenantMediaShareUpdateManyWithoutTenantNestedInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUpdateManyWithoutTenantNestedInput
+  hrPayslips?: Prisma.HrPayslipUpdateManyWithoutTenantNestedInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUpdateManyWithoutTenantNestedInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
+  payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUpdateManyWithoutTenantNestedInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUpdateManyWithoutTenantNestedInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUpdateManyWithoutTenantNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutTenantNestedInput
+  projectTasks?: Prisma.ProjectTaskUpdateManyWithoutTenantNestedInput
+  projectExpenses?: Prisma.ProjectExpenseUpdateManyWithoutTenantNestedInput
+  projectIncomes?: Prisma.ProjectIncomeUpdateManyWithoutTenantNestedInput
+  workflowTypes?: Prisma.WorkflowTypeUpdateManyWithoutTenantNestedInput
+  workflowRequests?: Prisma.WorkflowRequestUpdateManyWithoutTenantNestedInput
+  workflowDelegations?: Prisma.WorkflowDelegationUpdateManyWithoutTenantNestedInput
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitUpdateManyWithoutTenantNestedInput
+  calendarEntries?: Prisma.CalendarEntryUpdateManyWithoutTenantNestedInput
+  chatRooms?: Prisma.ChatRoomUpdateManyWithoutTenantNestedInput
+  officeMemos?: Prisma.OfficeMemoUpdateManyWithoutTenantNestedInput
+  inAppNotifications?: Prisma.InAppNotificationUpdateManyWithoutTenantNestedInput
+  logisticsSettings?: Prisma.LogisticsSettingsUpdateOneWithoutTenantNestedInput
+  logisticsShipments?: Prisma.LogisticsShipmentUpdateManyWithoutTenantNestedInput
+  logisticsTrackingEvents?: Prisma.LogisticsTrackingEventUpdateManyWithoutTenantNestedInput
+  logisticsRiders?: Prisma.LogisticsRiderUpdateManyWithoutTenantNestedInput
+  logisticsDeliveryAttempts?: Prisma.LogisticsDeliveryAttemptUpdateManyWithoutTenantNestedInput
+  logisticsHubs?: Prisma.LogisticsHubUpdateManyWithoutTenantNestedInput
+  logisticsZones?: Prisma.LogisticsZoneUpdateManyWithoutTenantNestedInput
+  logisticsDeliveryRuns?: Prisma.LogisticsDeliveryRunUpdateManyWithoutTenantNestedInput
+  logisticsPricingRules?: Prisma.LogisticsPricingRuleUpdateManyWithoutTenantNestedInput
+  logisticsCodTransactions?: Prisma.LogisticsCodTransactionUpdateManyWithoutTenantNestedInput
+  logisticsRiderCommissions?: Prisma.LogisticsRiderCommissionUpdateManyWithoutTenantNestedInput
+  logisticsContacts?: Prisma.LogisticsContactUpdateManyWithoutTenantNestedInput
+  propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutTenantNestedInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUpdateManyWithoutTenantNestedInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUpdateManyWithoutTenantNestedInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUpdateManyWithoutTenantNestedInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUpdateManyWithoutTenantNestedInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUpdateManyWithoutTenantNestedInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUpdateOneWithoutTenantNestedInput
+  aiConversations?: Prisma.AiConversationUpdateManyWithoutTenantNestedInput
+  aiUsageRecords?: Prisma.AiUsageRecordUpdateManyWithoutTenantNestedInput
+  aiAuditLogs?: Prisma.AiAuditLogUpdateManyWithoutTenantNestedInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUpdateManyWithoutTenantNestedInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUpdateManyWithoutTenantNestedInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUpdateManyWithoutTenantNestedInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUpdateManyWithoutTenantNestedInput
+  smsWallet?: Prisma.SmsWalletUpdateOneWithoutTenantNestedInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUpdateManyWithoutTenantNestedInput
+  smsSenderIds?: Prisma.SmsSenderIdUpdateManyWithoutTenantNestedInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUpdateManyWithoutTenantNestedInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUpdateManyWithoutTenantNestedInput
+  creatorSettings?: Prisma.CreatorSettingsUpdateOneWithoutTenantNestedInput
+  creatorBrandKits?: Prisma.CreatorBrandKitUpdateManyWithoutTenantNestedInput
+  creatorSocialAccounts?: Prisma.CreatorSocialAccountUpdateManyWithoutTenantNestedInput
+  creatorSocialAccountGroups?: Prisma.CreatorSocialAccountGroupUpdateManyWithoutTenantNestedInput
+  creatorPosts?: Prisma.CreatorPostUpdateManyWithoutTenantNestedInput
+  creatorPublishJobs?: Prisma.CreatorPublishJobUpdateManyWithoutTenantNestedInput
+  creatorAuditLogs?: Prisma.CreatorAuditLogUpdateManyWithoutTenantNestedInput
+  creatorScheduleSlots?: Prisma.CreatorScheduleSlotUpdateManyWithoutTenantNestedInput
+  creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput
+  creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput
+  creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutTimesheetPeriodsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  memberships?: Prisma.TenantMembershipUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  addons?: Prisma.TenantAddonUncheckedUpdateManyWithoutTenantNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutTenantNestedInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutTenantNestedInput
+  propertyEstates?: Prisma.PropertyEstateUncheckedUpdateManyWithoutTenantNestedInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyListings?: Prisma.PropertyListingUncheckedUpdateManyWithoutTenantNestedInput
+  owners?: Prisma.OwnerUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedUpdateManyWithoutTenantNestedInput
+  tenancySettings?: Prisma.TenancySettingsUncheckedUpdateOneWithoutTenantNestedInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUncheckedUpdateManyWithoutTenantNestedInput
+  crmContacts?: Prisma.CrmContactUncheckedUpdateManyWithoutTenantNestedInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  crmLeads?: Prisma.CrmLeadUncheckedUpdateManyWithoutTenantNestedInput
+  crmActivities?: Prisma.CrmActivityUncheckedUpdateManyWithoutTenantNestedInput
+  crmInvoices?: Prisma.CrmInvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  crmPayments?: Prisma.CrmPaymentUncheckedUpdateManyWithoutTenantNestedInput
+  crmProductCategories?: Prisma.CrmProductCategoryUncheckedUpdateManyWithoutTenantNestedInput
+  crmProducts?: Prisma.CrmProductUncheckedUpdateManyWithoutTenantNestedInput
+  crmStockMovements?: Prisma.CrmStockMovementUncheckedUpdateManyWithoutTenantNestedInput
+  crmInventoryAlerts?: Prisma.CrmInventoryAlertUncheckedUpdateManyWithoutTenantNestedInput
+  crmLocations?: Prisma.CrmLocationUncheckedUpdateManyWithoutTenantNestedInput
+  crmProductLocationStock?: Prisma.CrmProductLocationStockUncheckedUpdateManyWithoutTenantNestedInput
+  accountingAccounts?: Prisma.AccountingAccountUncheckedUpdateManyWithoutTenantNestedInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUncheckedUpdateManyWithoutTenantNestedInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUncheckedUpdateManyWithoutTenantNestedInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUncheckedUpdateManyWithoutTenantNestedInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUncheckedUpdateManyWithoutTenantNestedInput
+  accountingSettings?: Prisma.AccountingSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  hrDepartments?: Prisma.HrDepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployees?: Prisma.HrEmployeeUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaShares?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutTenantNestedInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUncheckedUpdateManyWithoutTenantNestedInput
+  hrPayslips?: Prisma.HrPayslipUncheckedUpdateManyWithoutTenantNestedInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedUpdateManyWithoutTenantNestedInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedUpdateManyWithoutTenantNestedInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUncheckedUpdateManyWithoutTenantNestedInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUncheckedUpdateManyWithoutTenantNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutTenantNestedInput
+  projectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutTenantNestedInput
+  projectExpenses?: Prisma.ProjectExpenseUncheckedUpdateManyWithoutTenantNestedInput
+  projectIncomes?: Prisma.ProjectIncomeUncheckedUpdateManyWithoutTenantNestedInput
+  workflowTypes?: Prisma.WorkflowTypeUncheckedUpdateManyWithoutTenantNestedInput
+  workflowRequests?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutTenantNestedInput
+  workflowDelegations?: Prisma.WorkflowDelegationUncheckedUpdateManyWithoutTenantNestedInput
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitUncheckedUpdateManyWithoutTenantNestedInput
+  calendarEntries?: Prisma.CalendarEntryUncheckedUpdateManyWithoutTenantNestedInput
+  chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutTenantNestedInput
+  officeMemos?: Prisma.OfficeMemoUncheckedUpdateManyWithoutTenantNestedInput
+  inAppNotifications?: Prisma.InAppNotificationUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsSettings?: Prisma.LogisticsSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  logisticsShipments?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsTrackingEvents?: Prisma.LogisticsTrackingEventUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsRiders?: Prisma.LogisticsRiderUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsDeliveryAttempts?: Prisma.LogisticsDeliveryAttemptUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsHubs?: Prisma.LogisticsHubUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsZones?: Prisma.LogisticsZoneUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsDeliveryRuns?: Prisma.LogisticsDeliveryRunUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsPricingRules?: Prisma.LogisticsPricingRuleUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsCodTransactions?: Prisma.LogisticsCodTransactionUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsRiderCommissions?: Prisma.LogisticsRiderCommissionUncheckedUpdateManyWithoutTenantNestedInput
+  logisticsContacts?: Prisma.LogisticsContactUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUncheckedUpdateManyWithoutTenantNestedInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutTenantNestedInput
+  aiUsageRecords?: Prisma.AiUsageRecordUncheckedUpdateManyWithoutTenantNestedInput
+  aiAuditLogs?: Prisma.AiAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUncheckedUpdateManyWithoutTenantNestedInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUncheckedUpdateManyWithoutTenantNestedInput
+  smsWallet?: Prisma.SmsWalletUncheckedUpdateOneWithoutTenantNestedInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUncheckedUpdateManyWithoutTenantNestedInput
+  smsSenderIds?: Prisma.SmsSenderIdUncheckedUpdateManyWithoutTenantNestedInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUncheckedUpdateManyWithoutTenantNestedInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUncheckedUpdateManyWithoutTenantNestedInput
+  creatorSettings?: Prisma.CreatorSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  creatorBrandKits?: Prisma.CreatorBrandKitUncheckedUpdateManyWithoutTenantNestedInput
+  creatorSocialAccounts?: Prisma.CreatorSocialAccountUncheckedUpdateManyWithoutTenantNestedInput
+  creatorSocialAccountGroups?: Prisma.CreatorSocialAccountGroupUncheckedUpdateManyWithoutTenantNestedInput
+  creatorPosts?: Prisma.CreatorPostUncheckedUpdateManyWithoutTenantNestedInput
+  creatorPublishJobs?: Prisma.CreatorPublishJobUncheckedUpdateManyWithoutTenantNestedInput
+  creatorAuditLogs?: Prisma.CreatorAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  creatorScheduleSlots?: Prisma.CreatorScheduleSlotUncheckedUpdateManyWithoutTenantNestedInput
+  creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedUpdateManyWithoutTenantNestedInput
+  creatorCampaigns?: Prisma.CreatorCampaignUncheckedUpdateManyWithoutTenantNestedInput
+  creatorAutomations?: Prisma.CreatorAutomationUncheckedUpdateManyWithoutTenantNestedInput
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutTenantNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutTimesheetManualEntriesInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  trialEndsAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  industry?: Prisma.IndustryCreateNestedOneWithoutTenantsInput
+  memberships?: Prisma.TenantMembershipCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  addons?: Prisma.TenantAddonCreateNestedManyWithoutTenantInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutTenantInput
+  addonSubscriptions?: Prisma.AddonSubscriptionCreateNestedManyWithoutTenantInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutTenantInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutTenantInput
+  propertyEstates?: Prisma.PropertyEstateCreateNestedManyWithoutTenantInput
+  propertyKindOptions?: Prisma.PropertyKindOptionCreateNestedManyWithoutTenantInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionCreateNestedManyWithoutTenantInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionCreateNestedManyWithoutTenantInput
+  propertyListings?: Prisma.PropertyListingCreateNestedManyWithoutTenantInput
+  owners?: Prisma.OwnerCreateNestedManyWithoutTenantInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutTenantInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentCreateNestedManyWithoutTenantInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
+  residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionCreateNestedManyWithoutTenantInput
+  tenancySettings?: Prisma.TenancySettingsCreateNestedOneWithoutTenantInput
+  crmPipelineStages?: Prisma.CrmPipelineStageCreateNestedManyWithoutTenantInput
+  crmContacts?: Prisma.CrmContactCreateNestedManyWithoutTenantInput
+  crmContactDocuments?: Prisma.CrmContactDocumentCreateNestedManyWithoutTenantInput
+  crmLeads?: Prisma.CrmLeadCreateNestedManyWithoutTenantInput
+  crmActivities?: Prisma.CrmActivityCreateNestedManyWithoutTenantInput
+  crmInvoices?: Prisma.CrmInvoiceCreateNestedManyWithoutTenantInput
+  crmPayments?: Prisma.CrmPaymentCreateNestedManyWithoutTenantInput
+  crmProductCategories?: Prisma.CrmProductCategoryCreateNestedManyWithoutTenantInput
+  crmProducts?: Prisma.CrmProductCreateNestedManyWithoutTenantInput
+  crmStockMovements?: Prisma.CrmStockMovementCreateNestedManyWithoutTenantInput
+  crmInventoryAlerts?: Prisma.CrmInventoryAlertCreateNestedManyWithoutTenantInput
+  crmLocations?: Prisma.CrmLocationCreateNestedManyWithoutTenantInput
+  crmProductLocationStock?: Prisma.CrmProductLocationStockCreateNestedManyWithoutTenantInput
+  accountingAccounts?: Prisma.AccountingAccountCreateNestedManyWithoutTenantInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryCreateNestedManyWithoutTenantInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineCreateNestedManyWithoutTenantInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountCreateNestedManyWithoutTenantInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionCreateNestedManyWithoutTenantInput
+  accountingSettings?: Prisma.AccountingSettingsCreateNestedOneWithoutTenantInput
+  hrDepartments?: Prisma.HrDepartmentCreateNestedManyWithoutTenantInput
+  hrEmployees?: Prisma.HrEmployeeCreateNestedManyWithoutTenantInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentCreateNestedManyWithoutTenantInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareCreateNestedManyWithoutTenantInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderCreateNestedManyWithoutTenantInput
+  tenantMediaFiles?: Prisma.TenantMediaFileCreateNestedManyWithoutTenantInput
+  tenantMediaShares?: Prisma.TenantMediaShareCreateNestedManyWithoutTenantInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationCreateNestedManyWithoutTenantInput
+  hrPayslips?: Prisma.HrPayslipCreateNestedManyWithoutTenantInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeCreateNestedManyWithoutTenantInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsCreateNestedOneWithoutTenantInput
+  payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
+  payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefCreateNestedManyWithoutTenantInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionCreateNestedManyWithoutTenantInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureCreateNestedManyWithoutTenantInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutTenantInput
+  projectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutTenantInput
+  projectExpenses?: Prisma.ProjectExpenseCreateNestedManyWithoutTenantInput
+  projectIncomes?: Prisma.ProjectIncomeCreateNestedManyWithoutTenantInput
+  workflowTypes?: Prisma.WorkflowTypeCreateNestedManyWithoutTenantInput
+  workflowRequests?: Prisma.WorkflowRequestCreateNestedManyWithoutTenantInput
+  workflowDelegations?: Prisma.WorkflowDelegationCreateNestedManyWithoutTenantInput
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitCreateNestedManyWithoutTenantInput
+  calendarEntries?: Prisma.CalendarEntryCreateNestedManyWithoutTenantInput
+  chatRooms?: Prisma.ChatRoomCreateNestedManyWithoutTenantInput
+  officeMemos?: Prisma.OfficeMemoCreateNestedManyWithoutTenantInput
+  inAppNotifications?: Prisma.InAppNotificationCreateNestedManyWithoutTenantInput
+  logisticsSettings?: Prisma.LogisticsSettingsCreateNestedOneWithoutTenantInput
+  logisticsShipments?: Prisma.LogisticsShipmentCreateNestedManyWithoutTenantInput
+  logisticsTrackingEvents?: Prisma.LogisticsTrackingEventCreateNestedManyWithoutTenantInput
+  logisticsRiders?: Prisma.LogisticsRiderCreateNestedManyWithoutTenantInput
+  logisticsDeliveryAttempts?: Prisma.LogisticsDeliveryAttemptCreateNestedManyWithoutTenantInput
+  logisticsHubs?: Prisma.LogisticsHubCreateNestedManyWithoutTenantInput
+  logisticsZones?: Prisma.LogisticsZoneCreateNestedManyWithoutTenantInput
+  logisticsDeliveryRuns?: Prisma.LogisticsDeliveryRunCreateNestedManyWithoutTenantInput
+  logisticsPricingRules?: Prisma.LogisticsPricingRuleCreateNestedManyWithoutTenantInput
+  logisticsCodTransactions?: Prisma.LogisticsCodTransactionCreateNestedManyWithoutTenantInput
+  logisticsRiderCommissions?: Prisma.LogisticsRiderCommissionCreateNestedManyWithoutTenantInput
+  logisticsContacts?: Prisma.LogisticsContactCreateNestedManyWithoutTenantInput
+  propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutTenantInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryCreateNestedManyWithoutTenantInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentCreateNestedManyWithoutTenantInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionCreateNestedManyWithoutTenantInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutCreateNestedManyWithoutTenantInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitCreateNestedManyWithoutTenantInput
+  aiTenantSettings?: Prisma.AiTenantSettingsCreateNestedOneWithoutTenantInput
+  aiConversations?: Prisma.AiConversationCreateNestedManyWithoutTenantInput
+  aiUsageRecords?: Prisma.AiUsageRecordCreateNestedManyWithoutTenantInput
+  aiAuditLogs?: Prisma.AiAuditLogCreateNestedManyWithoutTenantInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentCreateNestedManyWithoutTenantInput
+  aiCreditBalances?: Prisma.AiCreditBalanceCreateNestedManyWithoutTenantInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionCreateNestedManyWithoutTenantInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogCreateNestedManyWithoutTenantInput
+  smsWallet?: Prisma.SmsWalletCreateNestedOneWithoutTenantInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupCreateNestedManyWithoutTenantInput
+  smsSenderIds?: Prisma.SmsSenderIdCreateNestedManyWithoutTenantInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageCreateNestedManyWithoutTenantInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleCreateNestedManyWithoutTenantInput
+  creatorSettings?: Prisma.CreatorSettingsCreateNestedOneWithoutTenantInput
+  creatorBrandKits?: Prisma.CreatorBrandKitCreateNestedManyWithoutTenantInput
+  creatorSocialAccounts?: Prisma.CreatorSocialAccountCreateNestedManyWithoutTenantInput
+  creatorSocialAccountGroups?: Prisma.CreatorSocialAccountGroupCreateNestedManyWithoutTenantInput
+  creatorPosts?: Prisma.CreatorPostCreateNestedManyWithoutTenantInput
+  creatorPublishJobs?: Prisma.CreatorPublishJobCreateNestedManyWithoutTenantInput
+  creatorAuditLogs?: Prisma.CreatorAuditLogCreateNestedManyWithoutTenantInput
+  creatorScheduleSlots?: Prisma.CreatorScheduleSlotCreateNestedManyWithoutTenantInput
+  creatorEngagementItems?: Prisma.CreatorEngagementItemCreateNestedManyWithoutTenantInput
+  creatorCampaigns?: Prisma.CreatorCampaignCreateNestedManyWithoutTenantInput
+  creatorAutomations?: Prisma.CreatorAutomationCreateNestedManyWithoutTenantInput
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutTenantInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutTimesheetManualEntriesInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  industryId?: string | null
+  trialEndsAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  memberships?: Prisma.TenantMembershipUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  addons?: Prisma.TenantAddonUncheckedCreateNestedManyWithoutTenantInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutTenantInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutTenantInput
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutTenantInput
+  propertyEstates?: Prisma.PropertyEstateUncheckedCreateNestedManyWithoutTenantInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyListings?: Prisma.PropertyListingUncheckedCreateNestedManyWithoutTenantInput
+  owners?: Prisma.OwnerUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedCreateNestedManyWithoutTenantInput
+  tenancySettings?: Prisma.TenancySettingsUncheckedCreateNestedOneWithoutTenantInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUncheckedCreateNestedManyWithoutTenantInput
+  crmContacts?: Prisma.CrmContactUncheckedCreateNestedManyWithoutTenantInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUncheckedCreateNestedManyWithoutTenantInput
+  crmLeads?: Prisma.CrmLeadUncheckedCreateNestedManyWithoutTenantInput
+  crmActivities?: Prisma.CrmActivityUncheckedCreateNestedManyWithoutTenantInput
+  crmInvoices?: Prisma.CrmInvoiceUncheckedCreateNestedManyWithoutTenantInput
+  crmPayments?: Prisma.CrmPaymentUncheckedCreateNestedManyWithoutTenantInput
+  crmProductCategories?: Prisma.CrmProductCategoryUncheckedCreateNestedManyWithoutTenantInput
+  crmProducts?: Prisma.CrmProductUncheckedCreateNestedManyWithoutTenantInput
+  crmStockMovements?: Prisma.CrmStockMovementUncheckedCreateNestedManyWithoutTenantInput
+  crmInventoryAlerts?: Prisma.CrmInventoryAlertUncheckedCreateNestedManyWithoutTenantInput
+  crmLocations?: Prisma.CrmLocationUncheckedCreateNestedManyWithoutTenantInput
+  crmProductLocationStock?: Prisma.CrmProductLocationStockUncheckedCreateNestedManyWithoutTenantInput
+  accountingAccounts?: Prisma.AccountingAccountUncheckedCreateNestedManyWithoutTenantInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUncheckedCreateNestedManyWithoutTenantInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUncheckedCreateNestedManyWithoutTenantInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUncheckedCreateNestedManyWithoutTenantInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUncheckedCreateNestedManyWithoutTenantInput
+  accountingSettings?: Prisma.AccountingSettingsUncheckedCreateNestedOneWithoutTenantInput
+  hrDepartments?: Prisma.HrDepartmentUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployees?: Prisma.HrEmployeeUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaShares?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutTenantInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUncheckedCreateNestedManyWithoutTenantInput
+  hrPayslips?: Prisma.HrPayslipUncheckedCreateNestedManyWithoutTenantInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedCreateNestedManyWithoutTenantInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutTenantInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedCreateNestedOneWithoutTenantInput
+  payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedCreateNestedManyWithoutTenantInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUncheckedCreateNestedManyWithoutTenantInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUncheckedCreateNestedManyWithoutTenantInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutTenantInput
+  projectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutTenantInput
+  projectExpenses?: Prisma.ProjectExpenseUncheckedCreateNestedManyWithoutTenantInput
+  projectIncomes?: Prisma.ProjectIncomeUncheckedCreateNestedManyWithoutTenantInput
+  workflowTypes?: Prisma.WorkflowTypeUncheckedCreateNestedManyWithoutTenantInput
+  workflowRequests?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutTenantInput
+  workflowDelegations?: Prisma.WorkflowDelegationUncheckedCreateNestedManyWithoutTenantInput
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitUncheckedCreateNestedManyWithoutTenantInput
+  calendarEntries?: Prisma.CalendarEntryUncheckedCreateNestedManyWithoutTenantInput
+  chatRooms?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutTenantInput
+  officeMemos?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutTenantInput
+  inAppNotifications?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutTenantInput
+  logisticsSettings?: Prisma.LogisticsSettingsUncheckedCreateNestedOneWithoutTenantInput
+  logisticsShipments?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutTenantInput
+  logisticsTrackingEvents?: Prisma.LogisticsTrackingEventUncheckedCreateNestedManyWithoutTenantInput
+  logisticsRiders?: Prisma.LogisticsRiderUncheckedCreateNestedManyWithoutTenantInput
+  logisticsDeliveryAttempts?: Prisma.LogisticsDeliveryAttemptUncheckedCreateNestedManyWithoutTenantInput
+  logisticsHubs?: Prisma.LogisticsHubUncheckedCreateNestedManyWithoutTenantInput
+  logisticsZones?: Prisma.LogisticsZoneUncheckedCreateNestedManyWithoutTenantInput
+  logisticsDeliveryRuns?: Prisma.LogisticsDeliveryRunUncheckedCreateNestedManyWithoutTenantInput
+  logisticsPricingRules?: Prisma.LogisticsPricingRuleUncheckedCreateNestedManyWithoutTenantInput
+  logisticsCodTransactions?: Prisma.LogisticsCodTransactionUncheckedCreateNestedManyWithoutTenantInput
+  logisticsRiderCommissions?: Prisma.LogisticsRiderCommissionUncheckedCreateNestedManyWithoutTenantInput
+  logisticsContacts?: Prisma.LogisticsContactUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUncheckedCreateNestedManyWithoutTenantInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUncheckedCreateNestedOneWithoutTenantInput
+  aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutTenantInput
+  aiUsageRecords?: Prisma.AiUsageRecordUncheckedCreateNestedManyWithoutTenantInput
+  aiAuditLogs?: Prisma.AiAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUncheckedCreateNestedManyWithoutTenantInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUncheckedCreateNestedManyWithoutTenantInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUncheckedCreateNestedManyWithoutTenantInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUncheckedCreateNestedManyWithoutTenantInput
+  smsWallet?: Prisma.SmsWalletUncheckedCreateNestedOneWithoutTenantInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUncheckedCreateNestedManyWithoutTenantInput
+  smsSenderIds?: Prisma.SmsSenderIdUncheckedCreateNestedManyWithoutTenantInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUncheckedCreateNestedManyWithoutTenantInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUncheckedCreateNestedManyWithoutTenantInput
+  creatorSettings?: Prisma.CreatorSettingsUncheckedCreateNestedOneWithoutTenantInput
+  creatorBrandKits?: Prisma.CreatorBrandKitUncheckedCreateNestedManyWithoutTenantInput
+  creatorSocialAccounts?: Prisma.CreatorSocialAccountUncheckedCreateNestedManyWithoutTenantInput
+  creatorSocialAccountGroups?: Prisma.CreatorSocialAccountGroupUncheckedCreateNestedManyWithoutTenantInput
+  creatorPosts?: Prisma.CreatorPostUncheckedCreateNestedManyWithoutTenantInput
+  creatorPublishJobs?: Prisma.CreatorPublishJobUncheckedCreateNestedManyWithoutTenantInput
+  creatorAuditLogs?: Prisma.CreatorAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  creatorScheduleSlots?: Prisma.CreatorScheduleSlotUncheckedCreateNestedManyWithoutTenantInput
+  creatorEngagementItems?: Prisma.CreatorEngagementItemUncheckedCreateNestedManyWithoutTenantInput
+  creatorCampaigns?: Prisma.CreatorCampaignUncheckedCreateNestedManyWithoutTenantInput
+  creatorAutomations?: Prisma.CreatorAutomationUncheckedCreateNestedManyWithoutTenantInput
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutTenantInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutTimesheetManualEntriesInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutTimesheetManualEntriesInput, Prisma.TenantUncheckedCreateWithoutTimesheetManualEntriesInput>
+}
+
+export type TenantUpsertWithoutTimesheetManualEntriesInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutTimesheetManualEntriesInput, Prisma.TenantUncheckedUpdateWithoutTimesheetManualEntriesInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutTimesheetManualEntriesInput, Prisma.TenantUncheckedCreateWithoutTimesheetManualEntriesInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutTimesheetManualEntriesInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutTimesheetManualEntriesInput, Prisma.TenantUncheckedUpdateWithoutTimesheetManualEntriesInput>
+}
+
+export type TenantUpdateWithoutTimesheetManualEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  industry?: Prisma.IndustryUpdateOneWithoutTenantsNestedInput
+  memberships?: Prisma.TenantMembershipUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  addons?: Prisma.TenantAddonUpdateManyWithoutTenantNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutTenantNestedInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUpdateManyWithoutTenantNestedInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutTenantNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutTenantNestedInput
+  propertyEstates?: Prisma.PropertyEstateUpdateManyWithoutTenantNestedInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUpdateManyWithoutTenantNestedInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUpdateManyWithoutTenantNestedInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUpdateManyWithoutTenantNestedInput
+  propertyListings?: Prisma.PropertyListingUpdateManyWithoutTenantNestedInput
+  owners?: Prisma.OwnerUpdateManyWithoutTenantNestedInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUpdateManyWithoutTenantNestedInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUpdateManyWithoutTenantNestedInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
+  residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUpdateManyWithoutTenantNestedInput
+  tenancySettings?: Prisma.TenancySettingsUpdateOneWithoutTenantNestedInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUpdateManyWithoutTenantNestedInput
+  crmContacts?: Prisma.CrmContactUpdateManyWithoutTenantNestedInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUpdateManyWithoutTenantNestedInput
+  crmLeads?: Prisma.CrmLeadUpdateManyWithoutTenantNestedInput
+  crmActivities?: Prisma.CrmActivityUpdateManyWithoutTenantNestedInput
+  crmInvoices?: Prisma.CrmInvoiceUpdateManyWithoutTenantNestedInput
+  crmPayments?: Prisma.CrmPaymentUpdateManyWithoutTenantNestedInput
+  crmProductCategories?: Prisma.CrmProductCategoryUpdateManyWithoutTenantNestedInput
+  crmProducts?: Prisma.CrmProductUpdateManyWithoutTenantNestedInput
+  crmStockMovements?: Prisma.CrmStockMovementUpdateManyWithoutTenantNestedInput
+  crmInventoryAlerts?: Prisma.CrmInventoryAlertUpdateManyWithoutTenantNestedInput
+  crmLocations?: Prisma.CrmLocationUpdateManyWithoutTenantNestedInput
+  crmProductLocationStock?: Prisma.CrmProductLocationStockUpdateManyWithoutTenantNestedInput
+  accountingAccounts?: Prisma.AccountingAccountUpdateManyWithoutTenantNestedInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUpdateManyWithoutTenantNestedInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUpdateManyWithoutTenantNestedInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUpdateManyWithoutTenantNestedInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUpdateManyWithoutTenantNestedInput
+  accountingSettings?: Prisma.AccountingSettingsUpdateOneWithoutTenantNestedInput
+  hrDepartments?: Prisma.HrDepartmentUpdateManyWithoutTenantNestedInput
+  hrEmployees?: Prisma.HrEmployeeUpdateManyWithoutTenantNestedInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUpdateManyWithoutTenantNestedInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUpdateManyWithoutTenantNestedInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUpdateManyWithoutTenantNestedInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUpdateManyWithoutTenantNestedInput
+  tenantMediaShares?: Prisma.TenantMediaShareUpdateManyWithoutTenantNestedInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUpdateManyWithoutTenantNestedInput
+  hrPayslips?: Prisma.HrPayslipUpdateManyWithoutTenantNestedInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUpdateManyWithoutTenantNestedInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
+  payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUpdateManyWithoutTenantNestedInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUpdateManyWithoutTenantNestedInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUpdateManyWithoutTenantNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutTenantNestedInput
+  projectTasks?: Prisma.ProjectTaskUpdateManyWithoutTenantNestedInput
+  projectExpenses?: Prisma.ProjectExpenseUpdateManyWithoutTenantNestedInput
+  projectIncomes?: Prisma.ProjectIncomeUpdateManyWithoutTenantNestedInput
+  workflowTypes?: Prisma.WorkflowTypeUpdateManyWithoutTenantNestedInput
+  workflowRequests?: Prisma.WorkflowRequestUpdateManyWithoutTenantNestedInput
+  workflowDelegations?: Prisma.WorkflowDelegationUpdateManyWithoutTenantNestedInput
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitUpdateManyWithoutTenantNestedInput
+  calendarEntries?: Prisma.CalendarEntryUpdateManyWithoutTenantNestedInput
+  chatRooms?: Prisma.ChatRoomUpdateManyWithoutTenantNestedInput
+  officeMemos?: Prisma.OfficeMemoUpdateManyWithoutTenantNestedInput
+  inAppNotifications?: Prisma.InAppNotificationUpdateManyWithoutTenantNestedInput
+  logisticsSettings?: Prisma.LogisticsSettingsUpdateOneWithoutTenantNestedInput
+  logisticsShipments?: Prisma.LogisticsShipmentUpdateManyWithoutTenantNestedInput
+  logisticsTrackingEvents?: Prisma.LogisticsTrackingEventUpdateManyWithoutTenantNestedInput
+  logisticsRiders?: Prisma.LogisticsRiderUpdateManyWithoutTenantNestedInput
+  logisticsDeliveryAttempts?: Prisma.LogisticsDeliveryAttemptUpdateManyWithoutTenantNestedInput
+  logisticsHubs?: Prisma.LogisticsHubUpdateManyWithoutTenantNestedInput
+  logisticsZones?: Prisma.LogisticsZoneUpdateManyWithoutTenantNestedInput
+  logisticsDeliveryRuns?: Prisma.LogisticsDeliveryRunUpdateManyWithoutTenantNestedInput
+  logisticsPricingRules?: Prisma.LogisticsPricingRuleUpdateManyWithoutTenantNestedInput
+  logisticsCodTransactions?: Prisma.LogisticsCodTransactionUpdateManyWithoutTenantNestedInput
+  logisticsRiderCommissions?: Prisma.LogisticsRiderCommissionUpdateManyWithoutTenantNestedInput
+  logisticsContacts?: Prisma.LogisticsContactUpdateManyWithoutTenantNestedInput
+  propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutTenantNestedInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUpdateManyWithoutTenantNestedInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUpdateManyWithoutTenantNestedInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUpdateManyWithoutTenantNestedInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUpdateManyWithoutTenantNestedInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUpdateManyWithoutTenantNestedInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUpdateOneWithoutTenantNestedInput
+  aiConversations?: Prisma.AiConversationUpdateManyWithoutTenantNestedInput
+  aiUsageRecords?: Prisma.AiUsageRecordUpdateManyWithoutTenantNestedInput
+  aiAuditLogs?: Prisma.AiAuditLogUpdateManyWithoutTenantNestedInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUpdateManyWithoutTenantNestedInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUpdateManyWithoutTenantNestedInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUpdateManyWithoutTenantNestedInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUpdateManyWithoutTenantNestedInput
+  smsWallet?: Prisma.SmsWalletUpdateOneWithoutTenantNestedInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUpdateManyWithoutTenantNestedInput
+  smsSenderIds?: Prisma.SmsSenderIdUpdateManyWithoutTenantNestedInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUpdateManyWithoutTenantNestedInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUpdateManyWithoutTenantNestedInput
+  creatorSettings?: Prisma.CreatorSettingsUpdateOneWithoutTenantNestedInput
+  creatorBrandKits?: Prisma.CreatorBrandKitUpdateManyWithoutTenantNestedInput
+  creatorSocialAccounts?: Prisma.CreatorSocialAccountUpdateManyWithoutTenantNestedInput
+  creatorSocialAccountGroups?: Prisma.CreatorSocialAccountGroupUpdateManyWithoutTenantNestedInput
+  creatorPosts?: Prisma.CreatorPostUpdateManyWithoutTenantNestedInput
+  creatorPublishJobs?: Prisma.CreatorPublishJobUpdateManyWithoutTenantNestedInput
+  creatorAuditLogs?: Prisma.CreatorAuditLogUpdateManyWithoutTenantNestedInput
+  creatorScheduleSlots?: Prisma.CreatorScheduleSlotUpdateManyWithoutTenantNestedInput
+  creatorEngagementItems?: Prisma.CreatorEngagementItemUpdateManyWithoutTenantNestedInput
+  creatorCampaigns?: Prisma.CreatorCampaignUpdateManyWithoutTenantNestedInput
+  creatorAutomations?: Prisma.CreatorAutomationUpdateManyWithoutTenantNestedInput
+  creatorGenerationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutTenantNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutTimesheetManualEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  memberships?: Prisma.TenantMembershipUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  addons?: Prisma.TenantAddonUncheckedUpdateManyWithoutTenantNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutTenantNestedInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutTenantNestedInput
+  propertyEstates?: Prisma.PropertyEstateUncheckedUpdateManyWithoutTenantNestedInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyListings?: Prisma.PropertyListingUncheckedUpdateManyWithoutTenantNestedInput
+  owners?: Prisma.OwnerUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedUpdateManyWithoutTenantNestedInput
+  tenancySettings?: Prisma.TenancySettingsUncheckedUpdateOneWithoutTenantNestedInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUncheckedUpdateManyWithoutTenantNestedInput
+  crmContacts?: Prisma.CrmContactUncheckedUpdateManyWithoutTenantNestedInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  crmLeads?: Prisma.CrmLeadUncheckedUpdateManyWithoutTenantNestedInput
+  crmActivities?: Prisma.CrmActivityUncheckedUpdateManyWithoutTenantNestedInput
+  crmInvoices?: Prisma.CrmInvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  crmPayments?: Prisma.CrmPaymentUncheckedUpdateManyWithoutTenantNestedInput
+  crmProductCategories?: Prisma.CrmProductCategoryUncheckedUpdateManyWithoutTenantNestedInput
+  crmProducts?: Prisma.CrmProductUncheckedUpdateManyWithoutTenantNestedInput
+  crmStockMovements?: Prisma.CrmStockMovementUncheckedUpdateManyWithoutTenantNestedInput
+  crmInventoryAlerts?: Prisma.CrmInventoryAlertUncheckedUpdateManyWithoutTenantNestedInput
+  crmLocations?: Prisma.CrmLocationUncheckedUpdateManyWithoutTenantNestedInput
+  crmProductLocationStock?: Prisma.CrmProductLocationStockUncheckedUpdateManyWithoutTenantNestedInput
+  accountingAccounts?: Prisma.AccountingAccountUncheckedUpdateManyWithoutTenantNestedInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUncheckedUpdateManyWithoutTenantNestedInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUncheckedUpdateManyWithoutTenantNestedInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUncheckedUpdateManyWithoutTenantNestedInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUncheckedUpdateManyWithoutTenantNestedInput
+  accountingSettings?: Prisma.AccountingSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  hrDepartments?: Prisma.HrDepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployees?: Prisma.HrEmployeeUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaShares?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutTenantNestedInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUncheckedUpdateManyWithoutTenantNestedInput
+  hrPayslips?: Prisma.HrPayslipUncheckedUpdateManyWithoutTenantNestedInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedUpdateManyWithoutTenantNestedInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedUpdateManyWithoutTenantNestedInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUncheckedUpdateManyWithoutTenantNestedInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUncheckedUpdateManyWithoutTenantNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutTenantNestedInput
+  projectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutTenantNestedInput
+  projectExpenses?: Prisma.ProjectExpenseUncheckedUpdateManyWithoutTenantNestedInput
+  projectIncomes?: Prisma.ProjectIncomeUncheckedUpdateManyWithoutTenantNestedInput
+  workflowTypes?: Prisma.WorkflowTypeUncheckedUpdateManyWithoutTenantNestedInput
+  workflowRequests?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutTenantNestedInput
+  workflowDelegations?: Prisma.WorkflowDelegationUncheckedUpdateManyWithoutTenantNestedInput
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitUncheckedUpdateManyWithoutTenantNestedInput
+  calendarEntries?: Prisma.CalendarEntryUncheckedUpdateManyWithoutTenantNestedInput
+  chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutTenantNestedInput
+  officeMemos?: Prisma.OfficeMemoUncheckedUpdateManyWithoutTenantNestedInput
+  inAppNotifications?: Prisma.InAppNotificationUncheckedUpdateManyWithoutTenantNestedInput
   logisticsSettings?: Prisma.LogisticsSettingsUncheckedUpdateOneWithoutTenantNestedInput
   logisticsShipments?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutTenantNestedInput
   logisticsTrackingEvents?: Prisma.LogisticsTrackingEventUncheckedUpdateManyWithoutTenantNestedInput
@@ -68128,6 +71293,9 @@ export type TenantUpdateWithoutIndustryInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
@@ -68260,6 +71428,9 @@ export type TenantUncheckedUpdateWithoutIndustryInput = {
   hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
   hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutTenantNestedInput
+  timesheetSettings?: Prisma.TimesheetSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
   payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
   payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
@@ -68397,6 +71568,8 @@ export type TenantCountOutputType = {
   hrLeaveTypes: number
   hrPublicHolidays: number
   hrAttendanceEntries: number
+  timesheetPeriods: number
+  timesheetManualEntries: number
   payrollRuns: number
   payrollTaxBands: number
   payrollTaxReliefs: number
@@ -68511,6 +71684,8 @@ export type TenantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   hrLeaveTypes?: boolean | TenantCountOutputTypeCountHrLeaveTypesArgs
   hrPublicHolidays?: boolean | TenantCountOutputTypeCountHrPublicHolidaysArgs
   hrAttendanceEntries?: boolean | TenantCountOutputTypeCountHrAttendanceEntriesArgs
+  timesheetPeriods?: boolean | TenantCountOutputTypeCountTimesheetPeriodsArgs
+  timesheetManualEntries?: boolean | TenantCountOutputTypeCountTimesheetManualEntriesArgs
   payrollRuns?: boolean | TenantCountOutputTypeCountPayrollRunsArgs
   payrollTaxBands?: boolean | TenantCountOutputTypeCountPayrollTaxBandsArgs
   payrollTaxReliefs?: boolean | TenantCountOutputTypeCountPayrollTaxReliefsArgs
@@ -68956,6 +72131,20 @@ export type TenantCountOutputTypeCountHrPublicHolidaysArgs<ExtArgs extends runti
  */
 export type TenantCountOutputTypeCountHrAttendanceEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.HrAttendanceEntryWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountTimesheetPeriodsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TimesheetPeriodWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountTimesheetManualEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TimesheetManualEntryWhereInput
 }
 
 /**
@@ -69428,6 +72617,9 @@ export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   hrPublicHolidays?: boolean | Prisma.Tenant$hrPublicHolidaysArgs<ExtArgs>
   hrAttendanceEntries?: boolean | Prisma.Tenant$hrAttendanceEntriesArgs<ExtArgs>
   hrAttendanceSettings?: boolean | Prisma.Tenant$hrAttendanceSettingsArgs<ExtArgs>
+  timesheetPeriods?: boolean | Prisma.Tenant$timesheetPeriodsArgs<ExtArgs>
+  timesheetManualEntries?: boolean | Prisma.Tenant$timesheetManualEntriesArgs<ExtArgs>
+  timesheetSettings?: boolean | Prisma.Tenant$timesheetSettingsArgs<ExtArgs>
   payrollSettings?: boolean | Prisma.Tenant$payrollSettingsArgs<ExtArgs>
   payrollRuns?: boolean | Prisma.Tenant$payrollRunsArgs<ExtArgs>
   payrollTaxBands?: boolean | Prisma.Tenant$payrollTaxBandsArgs<ExtArgs>
@@ -69597,6 +72789,9 @@ export type TenantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   hrPublicHolidays?: boolean | Prisma.Tenant$hrPublicHolidaysArgs<ExtArgs>
   hrAttendanceEntries?: boolean | Prisma.Tenant$hrAttendanceEntriesArgs<ExtArgs>
   hrAttendanceSettings?: boolean | Prisma.Tenant$hrAttendanceSettingsArgs<ExtArgs>
+  timesheetPeriods?: boolean | Prisma.Tenant$timesheetPeriodsArgs<ExtArgs>
+  timesheetManualEntries?: boolean | Prisma.Tenant$timesheetManualEntriesArgs<ExtArgs>
+  timesheetSettings?: boolean | Prisma.Tenant$timesheetSettingsArgs<ExtArgs>
   payrollSettings?: boolean | Prisma.Tenant$payrollSettingsArgs<ExtArgs>
   payrollRuns?: boolean | Prisma.Tenant$payrollRunsArgs<ExtArgs>
   payrollTaxBands?: boolean | Prisma.Tenant$payrollTaxBandsArgs<ExtArgs>
@@ -69729,6 +72924,9 @@ export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     hrPublicHolidays: Prisma.$HrPublicHolidayPayload<ExtArgs>[]
     hrAttendanceEntries: Prisma.$HrAttendanceEntryPayload<ExtArgs>[]
     hrAttendanceSettings: Prisma.$HrAttendanceSettingsPayload<ExtArgs> | null
+    timesheetPeriods: Prisma.$TimesheetPeriodPayload<ExtArgs>[]
+    timesheetManualEntries: Prisma.$TimesheetManualEntryPayload<ExtArgs>[]
+    timesheetSettings: Prisma.$TimesheetSettingsPayload<ExtArgs> | null
     payrollSettings: Prisma.$PayrollSettingsPayload<ExtArgs> | null
     payrollRuns: Prisma.$PayrollRunPayload<ExtArgs>[]
     payrollTaxBands: Prisma.$PayrollTaxBandPayload<ExtArgs>[]
@@ -70256,6 +73454,9 @@ export interface Prisma__TenantClient<T, Null = never, ExtArgs extends runtime.T
   hrPublicHolidays<T extends Prisma.Tenant$hrPublicHolidaysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$hrPublicHolidaysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HrPublicHolidayPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   hrAttendanceEntries<T extends Prisma.Tenant$hrAttendanceEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$hrAttendanceEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HrAttendanceEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   hrAttendanceSettings<T extends Prisma.Tenant$hrAttendanceSettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$hrAttendanceSettingsArgs<ExtArgs>>): Prisma.Prisma__HrAttendanceSettingsClient<runtime.Types.Result.GetResult<Prisma.$HrAttendanceSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  timesheetPeriods<T extends Prisma.Tenant$timesheetPeriodsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$timesheetPeriodsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimesheetPeriodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  timesheetManualEntries<T extends Prisma.Tenant$timesheetManualEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$timesheetManualEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimesheetManualEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  timesheetSettings<T extends Prisma.Tenant$timesheetSettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$timesheetSettingsArgs<ExtArgs>>): Prisma.Prisma__TimesheetSettingsClient<runtime.Types.Result.GetResult<Prisma.$TimesheetSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   payrollSettings<T extends Prisma.Tenant$payrollSettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$payrollSettingsArgs<ExtArgs>>): Prisma.Prisma__PayrollSettingsClient<runtime.Types.Result.GetResult<Prisma.$PayrollSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   payrollRuns<T extends Prisma.Tenant$payrollRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$payrollRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayrollRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payrollTaxBands<T extends Prisma.Tenant$payrollTaxBandsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$payrollTaxBandsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayrollTaxBandPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -72128,6 +75329,73 @@ export type Tenant$hrAttendanceSettingsArgs<ExtArgs extends runtime.Types.Extens
    */
   include?: Prisma.HrAttendanceSettingsInclude<ExtArgs> | null
   where?: Prisma.HrAttendanceSettingsWhereInput
+}
+
+/**
+ * Tenant.timesheetPeriods
+ */
+export type Tenant$timesheetPeriodsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TimesheetPeriod
+   */
+  select?: Prisma.TimesheetPeriodSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TimesheetPeriod
+   */
+  omit?: Prisma.TimesheetPeriodOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TimesheetPeriodInclude<ExtArgs> | null
+  where?: Prisma.TimesheetPeriodWhereInput
+  orderBy?: Prisma.TimesheetPeriodOrderByWithRelationInput | Prisma.TimesheetPeriodOrderByWithRelationInput[]
+  cursor?: Prisma.TimesheetPeriodWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TimesheetPeriodScalarFieldEnum | Prisma.TimesheetPeriodScalarFieldEnum[]
+}
+
+/**
+ * Tenant.timesheetManualEntries
+ */
+export type Tenant$timesheetManualEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TimesheetManualEntry
+   */
+  select?: Prisma.TimesheetManualEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TimesheetManualEntry
+   */
+  omit?: Prisma.TimesheetManualEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TimesheetManualEntryInclude<ExtArgs> | null
+  where?: Prisma.TimesheetManualEntryWhereInput
+  orderBy?: Prisma.TimesheetManualEntryOrderByWithRelationInput | Prisma.TimesheetManualEntryOrderByWithRelationInput[]
+  cursor?: Prisma.TimesheetManualEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TimesheetManualEntryScalarFieldEnum | Prisma.TimesheetManualEntryScalarFieldEnum[]
+}
+
+/**
+ * Tenant.timesheetSettings
+ */
+export type Tenant$timesheetSettingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TimesheetSettings
+   */
+  select?: Prisma.TimesheetSettingsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TimesheetSettings
+   */
+  omit?: Prisma.TimesheetSettingsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TimesheetSettingsInclude<ExtArgs> | null
+  where?: Prisma.TimesheetSettingsWhereInput
 }
 
 /**

@@ -15,18 +15,26 @@ export type AlertType = 'success' | 'error' | 'info';
 
 export interface AlertInput {
   type: AlertType;
-  title: string;
+  /** Optional; defaults from alert type when omitted. */
+  title?: string;
   message?: string;
   durationMs?: number;
 }
 
-interface AlertItem extends AlertInput {
+interface AlertItem extends Omit<AlertInput, 'title'> {
   id: string;
+  title: string;
 }
 
 type AlertListener = (alert: AlertItem) => void;
 
 let alertListener: AlertListener | null = null;
+
+const DEFAULT_TITLES: Record<AlertType, string> = {
+  success: 'Success',
+  error: 'Error',
+  info: 'Info',
+};
 
 /** Imperative API — works outside React (e.g. mutation callbacks). */
 export function showAlert(input: AlertInput) {
@@ -36,6 +44,7 @@ export function showAlert(input: AlertInput) {
 
   alertListener({
     ...input,
+    title: input.title?.trim() || DEFAULT_TITLES[input.type],
     id: crypto.randomUUID(),
   });
 }
@@ -126,7 +135,11 @@ export function AlertProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const show = useCallback((input: AlertInput) => {
-    const item: AlertItem = { ...input, id: crypto.randomUUID() };
+    const item: AlertItem = {
+      ...input,
+      title: input.title?.trim() || DEFAULT_TITLES[input.type],
+      id: crypto.randomUUID(),
+    };
     setAlerts((current) => [...current, item]);
   }, []);
 

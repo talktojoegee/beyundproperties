@@ -1,0 +1,19 @@
+# Remote state config (copy to backend.hcl and edit — backend.hcl is gitignored).
+#
+# Option A — reuse an existing bucket (prefix keeps state separate from app uploads):
+#   bucket       = "workspace-engine-jag"
+#   key          = "terraform/prod/terraform.tfstate"
+#   region       = "us-east-1"
+#   encrypt      = true
+#   use_lockfile = true
+#
+# Option B — dedicated state bucket (create once with an admin IAM user):
+#   aws s3api create-bucket --bucket myworkspace-ng-tfstate --region us-east-1
+#   aws s3api put-bucket-versioning --bucket myworkspace-ng-tfstate \
+#     --versioning-configuration Status=Enabled
+
+bucket         = "workspace-engine-jag"
+key            = "terraform/prod/terraform.tfstate"
+region         = "us-east-1"
+encrypt        = true
+use_lockfile   = true

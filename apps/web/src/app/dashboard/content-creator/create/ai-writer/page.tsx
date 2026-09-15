@@ -138,7 +138,7 @@ function AiWriterPageInner() {
                     className={cn(
                       'rounded-full border px-3 py-1.5 text-sm',
                       platforms.includes(platform)
-                        ? 'border-brand-500 bg-brand-50 text-brand-700'
+                        ? 'border-brand-500 bg-brand-50 text-brand-700 dark:border-brand-500/50 dark:bg-brand-950 dark:text-brand-200'
                         : 'border-slate-200 text-slate-600',
                     )}
                   >

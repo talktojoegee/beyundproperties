@@ -44,7 +44,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { useMemo, useState } from 'react';
+import { Suspense, useMemo, useState } from 'react';
 import { AccountingAddonGate } from '../../../../components/accounting/accounting-addon-gate';
 
 const TYPE_OPTIONS = [
@@ -424,7 +424,7 @@ function PendingPostingReviewModal({
   );
 }
 
-export default function AccountingPendingPostingsPage() {
+function AccountingPendingPostingsPage() {
   const searchParams = useSearchParams();
   const initialSourceType = searchParams.get('sourceType') ?? '';
   const [page, setPage] = useState(1);
@@ -727,5 +727,19 @@ export default function AccountingPendingPostingsPage() {
         }}
       />
     </AccountingAddonGate>
+  );
+}
+
+export default function AccountingPendingPostingsRoute() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-[40vh] items-center justify-center">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+        </div>
+      }
+    >
+      <AccountingPendingPostingsPage />
+    </Suspense>
   );
 }

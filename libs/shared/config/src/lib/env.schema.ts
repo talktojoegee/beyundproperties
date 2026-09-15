@@ -39,6 +39,23 @@ export const envSchema = z.object({
   SMTP_HOST: z.string().default('localhost'),
   SMTP_PORT: z.coerce.number().default(1025),
   SMTP_FROM: z.string().email().default('noreply@workspace-engine.local'),
+  EMAIL_PROVIDER: z.preprocess(
+    (val) => {
+      if (val === undefined || val === null || val === '') {
+        return undefined;
+      }
+      if (typeof val !== 'string') {
+        return val;
+      }
+      const normalized = val.trim().toLowerCase();
+      // Accept legacy "ses" and map at runtime in EmailService
+      return normalized;
+    },
+    z.enum(['resend', 'mailtrap', 'log', 'ses']).optional(),
+  ),
+  RESEND_API_KEY: optionalNonEmptyString,
+  RESEND_FROM_EMAIL: optionalEmail,
+  RESEND_FROM_NAME: optionalNonEmptyString,
   MAILTRAP_API_TOKEN: optionalNonEmptyString,
   MAILTRAP_INBOX_ID: optionalNonEmptyString,
   MAILTRAP_USE_SANDBOX: z.preprocess((val) => {

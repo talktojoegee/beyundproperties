@@ -6,6 +6,7 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
 } from 'react';
@@ -110,14 +111,6 @@ function isChildNavActive(child: AppNavChild, pathname: string): boolean {
 
   if (child.id === 'agents-territories') {
     return pathname.startsWith('/dashboard/agents/territories');
-  }
-
-  if (child.id === 'properties-inspections') {
-    return pathname.startsWith('/dashboard/inspection');
-  }
-
-  if (child.id === 'inspection-overview') {
-    return pathname === '/dashboard/inspection';
   }
 
   if (child.id === 'crm-overview') {
@@ -317,6 +310,38 @@ function isChildNavActive(child: AppNavChild, pathname: string): boolean {
     return pathname.startsWith('/dashboard/leave/calendar');
   }
 
+  if (child.id === 'hr-timesheet') {
+    return pathname.startsWith('/dashboard/timesheet');
+  }
+
+  if (child.id === 'timesheet-overview') {
+    return pathname === '/dashboard/timesheet';
+  }
+
+  if (child.id === 'timesheet-my-time') {
+    return pathname.startsWith('/dashboard/timesheet/my');
+  }
+
+  if (child.id === 'timesheet-entries') {
+    return pathname.startsWith('/dashboard/timesheet/entries');
+  }
+
+  if (child.id === 'timesheet-approvals') {
+    return pathname.startsWith('/dashboard/timesheet/approvals');
+  }
+
+  if (child.id === 'timesheet-team') {
+    return pathname.startsWith('/dashboard/timesheet/team');
+  }
+
+  if (child.id === 'timesheet-reports') {
+    return pathname.startsWith('/dashboard/timesheet/reports');
+  }
+
+  if (child.id === 'timesheet-settings') {
+    return pathname.startsWith('/dashboard/timesheet/settings');
+  }
+
   if (child.id === 'payroll-overview' || child.id === 'payroll') {
     return (
       pathname === '/dashboard/payroll' || pathname === '/dashboard/payroll/'
@@ -482,6 +507,18 @@ function isChildNavActive(child: AppNavChild, pathname: string): boolean {
     return pathname.startsWith('/dashboard/hr');
   }
 
+  if (child.id === 'settings-workspace') {
+    return pathname === '/dashboard/settings';
+  }
+
+  if (child.id === 'settings-team-access') {
+    return pathname.startsWith('/dashboard/settings/team-access');
+  }
+
+  if (child.id === 'settings-roles') {
+    return pathname.startsWith('/dashboard/settings/roles');
+  }
+
   return pathname === child.href || pathname.startsWith(`${child.href}/`);
 }
 
@@ -496,7 +533,21 @@ function NavChildList({
   onNavigate?: () => void;
   depth?: number;
 }) {
-  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
+  /** Keep HR premium addon groups expanded by default (Leave, Timesheet). */
+  const defaultOpenIds = useMemo(
+    () => new Set(['hr-leave', 'hr-timesheet']),
+    [],
+  );
+
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => {
+    const initial: Record<string, boolean> = {};
+    for (const child of items) {
+      if (child.children?.length && defaultOpenIds.has(child.id)) {
+        initial[child.id] = true;
+      }
+    }
+    return initial;
+  });
 
   useEffect(() => {
     const next: Record<string, boolean> = {};
@@ -520,7 +571,8 @@ function NavChildList({
       {items.map((child) => {
         const hasNested = Boolean(child.children?.length);
         const childActive = isChildNavActive(child, pathname);
-        const isOpen = openGroups[child.id] ?? childActive;
+        const isOpen =
+          openGroups[child.id] ?? (childActive || defaultOpenIds.has(child.id));
 
         if (hasNested) {
           return (
@@ -783,11 +835,13 @@ function CollapsedNavItem({
 export function AppSidebar({
   sections,
   tenantName,
+  logoUrl,
   collapsed = false,
   onNavigate,
 }: {
   sections: AppNavSection[];
   tenantName?: string;
+  logoUrl?: string | null;
   collapsed?: boolean;
   onNavigate?: () => void;
 }) {
@@ -803,7 +857,6 @@ export function AppSidebar({
     'properties-tenancy': pathname.startsWith('/dashboard/properties/tenancy'),
     'properties-reports': pathname.startsWith('/dashboard/properties/reports'),
     'properties-agents': pathname.startsWith('/dashboard/agents'),
-    'properties-inspections': pathname.startsWith('/dashboard/inspection'),
     crm: pathname.startsWith('/dashboard/crm'),
     accounting: pathname.startsWith('/dashboard/accounting'),
     hr: pathname.startsWith('/dashboard/hr'),
@@ -826,6 +879,7 @@ export function AppSidebar({
       >
         <AppLogo
           name={tenantName}
+          logoUrl={logoUrl}
           showName={!collapsed}
           onNavigate={onNavigate}
           className={collapsed ? 'justify-center' : undefined}

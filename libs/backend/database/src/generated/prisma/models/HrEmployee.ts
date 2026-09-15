@@ -535,6 +535,8 @@ export type HrEmployeeWhereInput = {
   managedProjects?: Prisma.ProjectListRelationFilter
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeListRelationFilter
   attendanceEntries?: Prisma.HrAttendanceEntryListRelationFilter
+  timesheetPeriods?: Prisma.TimesheetPeriodListRelationFilter
+  timesheetManualEntries?: Prisma.TimesheetManualEntryListRelationFilter
   propertyAgents?: Prisma.PropertyAgentListRelationFilter
   workflowStepsAssigned?: Prisma.WorkflowStepListRelationFilter
   workflowRequestsSubmitted?: Prisma.WorkflowRequestListRelationFilter
@@ -605,6 +607,8 @@ export type HrEmployeeOrderByWithRelationInput = {
   managedProjects?: Prisma.ProjectOrderByRelationAggregateInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeOrderByRelationAggregateInput
   attendanceEntries?: Prisma.HrAttendanceEntryOrderByRelationAggregateInput
+  timesheetPeriods?: Prisma.TimesheetPeriodOrderByRelationAggregateInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryOrderByRelationAggregateInput
   propertyAgents?: Prisma.PropertyAgentOrderByRelationAggregateInput
   workflowStepsAssigned?: Prisma.WorkflowStepOrderByRelationAggregateInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestOrderByRelationAggregateInput
@@ -678,6 +682,8 @@ export type HrEmployeeWhereUniqueInput = Prisma.AtLeast<{
   managedProjects?: Prisma.ProjectListRelationFilter
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeListRelationFilter
   attendanceEntries?: Prisma.HrAttendanceEntryListRelationFilter
+  timesheetPeriods?: Prisma.TimesheetPeriodListRelationFilter
+  timesheetManualEntries?: Prisma.TimesheetManualEntryListRelationFilter
   propertyAgents?: Prisma.PropertyAgentListRelationFilter
   workflowStepsAssigned?: Prisma.WorkflowStepListRelationFilter
   workflowRequestsSubmitted?: Prisma.WorkflowRequestListRelationFilter
@@ -840,6 +846,8 @@ export type HrEmployeeCreateInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -906,6 +914,8 @@ export type HrEmployeeUncheckedCreateInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -972,6 +982,8 @@ export type HrEmployeeUpdateInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -1038,6 +1050,8 @@ export type HrEmployeeUncheckedUpdateInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -1837,6 +1851,34 @@ export type HrEmployeeUpdateOneWithoutPropertyAgentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.HrEmployeeUpdateToOneWithWhereWithoutPropertyAgentsInput, Prisma.HrEmployeeUpdateWithoutPropertyAgentsInput>, Prisma.HrEmployeeUncheckedUpdateWithoutPropertyAgentsInput>
 }
 
+export type HrEmployeeCreateNestedOneWithoutTimesheetPeriodsInput = {
+  create?: Prisma.XOR<Prisma.HrEmployeeCreateWithoutTimesheetPeriodsInput, Prisma.HrEmployeeUncheckedCreateWithoutTimesheetPeriodsInput>
+  connectOrCreate?: Prisma.HrEmployeeCreateOrConnectWithoutTimesheetPeriodsInput
+  connect?: Prisma.HrEmployeeWhereUniqueInput
+}
+
+export type HrEmployeeUpdateOneRequiredWithoutTimesheetPeriodsNestedInput = {
+  create?: Prisma.XOR<Prisma.HrEmployeeCreateWithoutTimesheetPeriodsInput, Prisma.HrEmployeeUncheckedCreateWithoutTimesheetPeriodsInput>
+  connectOrCreate?: Prisma.HrEmployeeCreateOrConnectWithoutTimesheetPeriodsInput
+  upsert?: Prisma.HrEmployeeUpsertWithoutTimesheetPeriodsInput
+  connect?: Prisma.HrEmployeeWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.HrEmployeeUpdateToOneWithWhereWithoutTimesheetPeriodsInput, Prisma.HrEmployeeUpdateWithoutTimesheetPeriodsInput>, Prisma.HrEmployeeUncheckedUpdateWithoutTimesheetPeriodsInput>
+}
+
+export type HrEmployeeCreateNestedOneWithoutTimesheetManualEntriesInput = {
+  create?: Prisma.XOR<Prisma.HrEmployeeCreateWithoutTimesheetManualEntriesInput, Prisma.HrEmployeeUncheckedCreateWithoutTimesheetManualEntriesInput>
+  connectOrCreate?: Prisma.HrEmployeeCreateOrConnectWithoutTimesheetManualEntriesInput
+  connect?: Prisma.HrEmployeeWhereUniqueInput
+}
+
+export type HrEmployeeUpdateOneRequiredWithoutTimesheetManualEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.HrEmployeeCreateWithoutTimesheetManualEntriesInput, Prisma.HrEmployeeUncheckedCreateWithoutTimesheetManualEntriesInput>
+  connectOrCreate?: Prisma.HrEmployeeCreateOrConnectWithoutTimesheetManualEntriesInput
+  upsert?: Prisma.HrEmployeeUpsertWithoutTimesheetManualEntriesInput
+  connect?: Prisma.HrEmployeeWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.HrEmployeeUpdateToOneWithWhereWithoutTimesheetManualEntriesInput, Prisma.HrEmployeeUpdateWithoutTimesheetManualEntriesInput>, Prisma.HrEmployeeUncheckedUpdateWithoutTimesheetManualEntriesInput>
+}
+
 export type HrEmployeeCreateWithoutTenantInput = {
   id?: string
   employeeNumber?: string | null
@@ -1893,6 +1935,8 @@ export type HrEmployeeCreateWithoutTenantInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -1958,6 +2002,8 @@ export type HrEmployeeUncheckedCreateWithoutTenantInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -2096,6 +2142,8 @@ export type HrEmployeeCreateWithoutUserInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -2161,6 +2209,8 @@ export type HrEmployeeUncheckedCreateWithoutUserInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -2252,6 +2302,8 @@ export type HrEmployeeCreateWithoutDepartmentInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -2317,6 +2369,8 @@ export type HrEmployeeUncheckedCreateWithoutDepartmentInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -2408,6 +2462,8 @@ export type HrEmployeeCreateWithoutDirectReportsInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -2473,6 +2529,8 @@ export type HrEmployeeUncheckedCreateWithoutDirectReportsInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -2543,6 +2601,8 @@ export type HrEmployeeCreateWithoutSupervisorInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -2608,6 +2668,8 @@ export type HrEmployeeUncheckedCreateWithoutSupervisorInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -2694,6 +2756,8 @@ export type HrEmployeeUpdateWithoutDirectReportsInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -2759,6 +2823,8 @@ export type HrEmployeeUncheckedUpdateWithoutDirectReportsInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -2840,6 +2906,8 @@ export type HrEmployeeCreateWithoutAttendanceEntriesInput = {
   projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutEmployeeInput
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -2905,6 +2973,8 @@ export type HrEmployeeUncheckedCreateWithoutAttendanceEntriesInput = {
   projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutEmployeeInput
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -2986,6 +3056,8 @@ export type HrEmployeeUpdateWithoutAttendanceEntriesInput = {
   projectMembers?: Prisma.ProjectMemberUpdateManyWithoutEmployeeNestedInput
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -3051,6 +3123,8 @@ export type HrEmployeeUncheckedUpdateWithoutAttendanceEntriesInput = {
   projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutEmployeeNestedInput
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -3116,6 +3190,8 @@ export type HrEmployeeCreateWithoutDocumentsInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -3181,6 +3257,8 @@ export type HrEmployeeUncheckedCreateWithoutDocumentsInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -3262,6 +3340,8 @@ export type HrEmployeeUpdateWithoutDocumentsInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -3327,6 +3407,8 @@ export type HrEmployeeUncheckedUpdateWithoutDocumentsInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -3392,6 +3474,8 @@ export type HrEmployeeCreateWithoutAuditLogsInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -3457,6 +3541,8 @@ export type HrEmployeeUncheckedCreateWithoutAuditLogsInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -3538,6 +3624,8 @@ export type HrEmployeeUpdateWithoutAuditLogsInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -3603,6 +3691,8 @@ export type HrEmployeeUncheckedUpdateWithoutAuditLogsInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -3668,6 +3758,8 @@ export type HrEmployeeCreateWithoutMediaFoldersInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -3733,6 +3825,8 @@ export type HrEmployeeUncheckedCreateWithoutMediaFoldersInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -3814,6 +3908,8 @@ export type HrEmployeeUpdateWithoutMediaFoldersInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -3879,6 +3975,8 @@ export type HrEmployeeUncheckedUpdateWithoutMediaFoldersInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -3944,6 +4042,8 @@ export type HrEmployeeCreateWithoutMediaFilesInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -4009,6 +4109,8 @@ export type HrEmployeeUncheckedCreateWithoutMediaFilesInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -4090,6 +4192,8 @@ export type HrEmployeeUpdateWithoutMediaFilesInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -4155,6 +4259,8 @@ export type HrEmployeeUncheckedUpdateWithoutMediaFilesInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -4220,6 +4326,8 @@ export type HrEmployeeCreateWithoutMediaSharesOwnedInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -4285,6 +4393,8 @@ export type HrEmployeeUncheckedCreateWithoutMediaSharesOwnedInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -4355,6 +4465,8 @@ export type HrEmployeeCreateWithoutMediaSharesReceivedInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -4420,6 +4532,8 @@ export type HrEmployeeUncheckedCreateWithoutMediaSharesReceivedInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -4501,6 +4615,8 @@ export type HrEmployeeUpdateWithoutMediaSharesOwnedInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -4566,6 +4682,8 @@ export type HrEmployeeUncheckedUpdateWithoutMediaSharesOwnedInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -4642,6 +4760,8 @@ export type HrEmployeeUpdateWithoutMediaSharesReceivedInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -4707,6 +4827,8 @@ export type HrEmployeeUncheckedUpdateWithoutMediaSharesReceivedInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -4772,6 +4894,8 @@ export type HrEmployeeCreateWithoutTenantMediaSharesReceivedInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -4837,6 +4961,8 @@ export type HrEmployeeUncheckedCreateWithoutTenantMediaSharesReceivedInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -4918,6 +5044,8 @@ export type HrEmployeeUpdateWithoutTenantMediaSharesReceivedInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -4983,6 +5111,8 @@ export type HrEmployeeUncheckedUpdateWithoutTenantMediaSharesReceivedInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -5048,6 +5178,8 @@ export type HrEmployeeCreateWithoutLeaveApplicationsInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -5113,6 +5245,8 @@ export type HrEmployeeUncheckedCreateWithoutLeaveApplicationsInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -5194,6 +5328,8 @@ export type HrEmployeeUpdateWithoutLeaveApplicationsInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -5259,6 +5395,8 @@ export type HrEmployeeUncheckedUpdateWithoutLeaveApplicationsInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -5324,6 +5462,8 @@ export type HrEmployeeCreateWithoutPayslipsInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -5389,6 +5529,8 @@ export type HrEmployeeUncheckedCreateWithoutPayslipsInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -5470,6 +5612,8 @@ export type HrEmployeeUpdateWithoutPayslipsInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -5535,6 +5679,8 @@ export type HrEmployeeUncheckedUpdateWithoutPayslipsInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -5600,6 +5746,8 @@ export type HrEmployeeCreateWithoutSalaryStructuresInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -5665,6 +5813,8 @@ export type HrEmployeeUncheckedCreateWithoutSalaryStructuresInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -5746,6 +5896,8 @@ export type HrEmployeeUpdateWithoutSalaryStructuresInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -5811,6 +5963,8 @@ export type HrEmployeeUncheckedUpdateWithoutSalaryStructuresInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -5876,6 +6030,8 @@ export type HrEmployeeCreateWithoutManagedProjectsInput = {
   projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutEmployeeInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -5941,6 +6097,8 @@ export type HrEmployeeUncheckedCreateWithoutManagedProjectsInput = {
   projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutEmployeeInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -6022,6 +6180,8 @@ export type HrEmployeeUpdateWithoutManagedProjectsInput = {
   projectMembers?: Prisma.ProjectMemberUpdateManyWithoutEmployeeNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -6087,6 +6247,8 @@ export type HrEmployeeUncheckedUpdateWithoutManagedProjectsInput = {
   projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutEmployeeNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -6152,6 +6314,8 @@ export type HrEmployeeCreateWithoutProjectMembersInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -6217,6 +6381,8 @@ export type HrEmployeeUncheckedCreateWithoutProjectMembersInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -6298,6 +6464,8 @@ export type HrEmployeeUpdateWithoutProjectMembersInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -6363,6 +6531,8 @@ export type HrEmployeeUncheckedUpdateWithoutProjectMembersInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -6428,6 +6598,8 @@ export type HrEmployeeCreateWithoutProjectTaskAssignmentsInput = {
   projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutEmployeeInput
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -6493,6 +6665,8 @@ export type HrEmployeeUncheckedCreateWithoutProjectTaskAssignmentsInput = {
   projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutEmployeeInput
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -6574,6 +6748,8 @@ export type HrEmployeeUpdateWithoutProjectTaskAssignmentsInput = {
   projectMembers?: Prisma.ProjectMemberUpdateManyWithoutEmployeeNestedInput
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -6639,6 +6815,8 @@ export type HrEmployeeUncheckedUpdateWithoutProjectTaskAssignmentsInput = {
   projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutEmployeeNestedInput
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -6705,6 +6883,8 @@ export type HrEmployeeCreateWithoutWorkflowRequestsSubmittedInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsAssigned?: Prisma.WorkflowRequestCreateNestedManyWithoutCurrentAssigneeInput
@@ -6770,6 +6950,8 @@ export type HrEmployeeUncheckedCreateWithoutWorkflowRequestsSubmittedInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsAssigned?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutCurrentAssigneeInput
@@ -6840,6 +7022,8 @@ export type HrEmployeeCreateWithoutWorkflowRequestsAssignedInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -6905,6 +7089,8 @@ export type HrEmployeeUncheckedCreateWithoutWorkflowRequestsAssignedInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -6986,6 +7172,8 @@ export type HrEmployeeUpdateWithoutWorkflowRequestsSubmittedInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsAssigned?: Prisma.WorkflowRequestUpdateManyWithoutCurrentAssigneeNestedInput
@@ -7051,6 +7239,8 @@ export type HrEmployeeUncheckedUpdateWithoutWorkflowRequestsSubmittedInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsAssigned?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutCurrentAssigneeNestedInput
@@ -7127,6 +7317,8 @@ export type HrEmployeeUpdateWithoutWorkflowRequestsAssignedInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -7192,6 +7384,8 @@ export type HrEmployeeUncheckedUpdateWithoutWorkflowRequestsAssignedInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -7257,6 +7451,8 @@ export type HrEmployeeCreateWithoutWorkflowStepsAssignedInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
   workflowRequestsAssigned?: Prisma.WorkflowRequestCreateNestedManyWithoutCurrentAssigneeInput
@@ -7322,6 +7518,8 @@ export type HrEmployeeUncheckedCreateWithoutWorkflowStepsAssignedInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
   workflowRequestsAssigned?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutCurrentAssigneeInput
@@ -7403,6 +7601,8 @@ export type HrEmployeeUpdateWithoutWorkflowStepsAssignedInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
   workflowRequestsAssigned?: Prisma.WorkflowRequestUpdateManyWithoutCurrentAssigneeNestedInput
@@ -7468,6 +7668,8 @@ export type HrEmployeeUncheckedUpdateWithoutWorkflowStepsAssignedInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
   workflowRequestsAssigned?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutCurrentAssigneeNestedInput
@@ -7533,6 +7735,8 @@ export type HrEmployeeCreateWithoutWorkflowDelegationsFromInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -7598,6 +7802,8 @@ export type HrEmployeeUncheckedCreateWithoutWorkflowDelegationsFromInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -7668,6 +7874,8 @@ export type HrEmployeeCreateWithoutWorkflowDelegationsToInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -7733,6 +7941,8 @@ export type HrEmployeeUncheckedCreateWithoutWorkflowDelegationsToInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -7814,6 +8024,8 @@ export type HrEmployeeUpdateWithoutWorkflowDelegationsFromInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -7879,6 +8091,8 @@ export type HrEmployeeUncheckedUpdateWithoutWorkflowDelegationsFromInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -7955,6 +8169,8 @@ export type HrEmployeeUpdateWithoutWorkflowDelegationsToInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -8020,6 +8236,8 @@ export type HrEmployeeUncheckedUpdateWithoutWorkflowDelegationsToInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -8085,6 +8303,8 @@ export type HrEmployeeCreateWithoutWorkflowAuthorizationLimitsInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
@@ -8150,6 +8370,8 @@ export type HrEmployeeUncheckedCreateWithoutWorkflowAuthorizationLimitsInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
@@ -8231,6 +8453,8 @@ export type HrEmployeeUpdateWithoutWorkflowAuthorizationLimitsInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -8296,6 +8520,8 @@ export type HrEmployeeUncheckedUpdateWithoutWorkflowAuthorizationLimitsInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -8361,6 +8587,8 @@ export type HrEmployeeCreateWithoutPropertyAgentsInput = {
   managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
   workflowRequestsAssigned?: Prisma.WorkflowRequestCreateNestedManyWithoutCurrentAssigneeInput
@@ -8426,6 +8654,8 @@ export type HrEmployeeUncheckedCreateWithoutPropertyAgentsInput = {
   managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
   workflowRequestsAssigned?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutCurrentAssigneeInput
@@ -8507,6 +8737,8 @@ export type HrEmployeeUpdateWithoutPropertyAgentsInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
   workflowRequestsAssigned?: Prisma.WorkflowRequestUpdateManyWithoutCurrentAssigneeNestedInput
@@ -8572,6 +8804,576 @@ export type HrEmployeeUncheckedUpdateWithoutPropertyAgentsInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
+  workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
+  workflowRequestsAssigned?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutCurrentAssigneeNestedInput
+  workflowDelegationsFrom?: Prisma.WorkflowDelegationUncheckedUpdateManyWithoutDelegatorNestedInput
+  workflowDelegationsTo?: Prisma.WorkflowDelegationUncheckedUpdateManyWithoutDelegateNestedInput
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitUncheckedUpdateManyWithoutEmployeeNestedInput
+}
+
+export type HrEmployeeCreateWithoutTimesheetPeriodsInput = {
+  id?: string
+  employeeNumber?: string | null
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  jobTitle?: string | null
+  status?: $Enums.HrEmployeeStatus
+  hireDate?: Date | string | null
+  notes?: string | null
+  gender?: string | null
+  nationality?: string | null
+  employmentType?: string | null
+  educationLevel?: string | null
+  degree?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  postalCode?: string | null
+  taxNumber?: string | null
+  taxOffice?: string | null
+  taxStatus?: string | null
+  baseSalary?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  housingAllowance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  transportAllowance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  annualRentPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nhfEnabled?: boolean
+  nhisEnabled?: boolean
+  payFrequency?: string | null
+  salaryCurrency?: string | null
+  accountName?: string | null
+  bankName?: string | null
+  accountNumber?: string | null
+  sortCode?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutHrEmployeesInput
+  user?: Prisma.UserCreateNestedOneWithoutHrEmployeesInput
+  department?: Prisma.HrDepartmentCreateNestedOneWithoutEmployeesInput
+  supervisor?: Prisma.HrEmployeeCreateNestedOneWithoutDirectReportsInput
+  directReports?: Prisma.HrEmployeeCreateNestedManyWithoutSupervisorInput
+  documents?: Prisma.HrEmployeeDocumentCreateNestedManyWithoutEmployeeInput
+  auditLogs?: Prisma.HrEmployeeAuditLogCreateNestedManyWithoutEmployeeInput
+  mediaFolders?: Prisma.HrEmployeeMediaFolderCreateNestedManyWithoutEmployeeInput
+  mediaFiles?: Prisma.HrEmployeeMediaFileCreateNestedManyWithoutEmployeeInput
+  mediaSharesOwned?: Prisma.HrEmployeeMediaShareCreateNestedManyWithoutOwnerInput
+  mediaSharesReceived?: Prisma.HrEmployeeMediaShareCreateNestedManyWithoutSharedWithInput
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareCreateNestedManyWithoutSharedWithEmployeeInput
+  leaveApplications?: Prisma.HrLeaveApplicationCreateNestedManyWithoutEmployeeInput
+  payslips?: Prisma.HrPayslipCreateNestedManyWithoutEmployeeInput
+  salaryStructures?: Prisma.PayrollSalaryStructureCreateNestedManyWithoutEmployeeInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutEmployeeInput
+  managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
+  projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
+  attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryCreateNestedManyWithoutEmployeeInput
+  propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
+  workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
+  workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
+  workflowRequestsAssigned?: Prisma.WorkflowRequestCreateNestedManyWithoutCurrentAssigneeInput
+  workflowDelegationsFrom?: Prisma.WorkflowDelegationCreateNestedManyWithoutDelegatorInput
+  workflowDelegationsTo?: Prisma.WorkflowDelegationCreateNestedManyWithoutDelegateInput
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitCreateNestedManyWithoutEmployeeInput
+}
+
+export type HrEmployeeUncheckedCreateWithoutTimesheetPeriodsInput = {
+  id?: string
+  tenantId: string
+  userId?: string | null
+  departmentId?: string | null
+  supervisorEmployeeId?: string | null
+  employeeNumber?: string | null
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  jobTitle?: string | null
+  status?: $Enums.HrEmployeeStatus
+  hireDate?: Date | string | null
+  notes?: string | null
+  gender?: string | null
+  nationality?: string | null
+  employmentType?: string | null
+  educationLevel?: string | null
+  degree?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  postalCode?: string | null
+  taxNumber?: string | null
+  taxOffice?: string | null
+  taxStatus?: string | null
+  baseSalary?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  housingAllowance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  transportAllowance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  annualRentPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nhfEnabled?: boolean
+  nhisEnabled?: boolean
+  payFrequency?: string | null
+  salaryCurrency?: string | null
+  accountName?: string | null
+  bankName?: string | null
+  accountNumber?: string | null
+  sortCode?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  directReports?: Prisma.HrEmployeeUncheckedCreateNestedManyWithoutSupervisorInput
+  documents?: Prisma.HrEmployeeDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+  auditLogs?: Prisma.HrEmployeeAuditLogUncheckedCreateNestedManyWithoutEmployeeInput
+  mediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedCreateNestedManyWithoutEmployeeInput
+  mediaFiles?: Prisma.HrEmployeeMediaFileUncheckedCreateNestedManyWithoutEmployeeInput
+  mediaSharesOwned?: Prisma.HrEmployeeMediaShareUncheckedCreateNestedManyWithoutOwnerInput
+  mediaSharesReceived?: Prisma.HrEmployeeMediaShareUncheckedCreateNestedManyWithoutSharedWithInput
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutSharedWithEmployeeInput
+  leaveApplications?: Prisma.HrLeaveApplicationUncheckedCreateNestedManyWithoutEmployeeInput
+  payslips?: Prisma.HrPayslipUncheckedCreateNestedManyWithoutEmployeeInput
+  salaryStructures?: Prisma.PayrollSalaryStructureUncheckedCreateNestedManyWithoutEmployeeInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutEmployeeInput
+  managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
+  projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
+  attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
+  workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
+  workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
+  workflowRequestsAssigned?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutCurrentAssigneeInput
+  workflowDelegationsFrom?: Prisma.WorkflowDelegationUncheckedCreateNestedManyWithoutDelegatorInput
+  workflowDelegationsTo?: Prisma.WorkflowDelegationUncheckedCreateNestedManyWithoutDelegateInput
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitUncheckedCreateNestedManyWithoutEmployeeInput
+}
+
+export type HrEmployeeCreateOrConnectWithoutTimesheetPeriodsInput = {
+  where: Prisma.HrEmployeeWhereUniqueInput
+  create: Prisma.XOR<Prisma.HrEmployeeCreateWithoutTimesheetPeriodsInput, Prisma.HrEmployeeUncheckedCreateWithoutTimesheetPeriodsInput>
+}
+
+export type HrEmployeeUpsertWithoutTimesheetPeriodsInput = {
+  update: Prisma.XOR<Prisma.HrEmployeeUpdateWithoutTimesheetPeriodsInput, Prisma.HrEmployeeUncheckedUpdateWithoutTimesheetPeriodsInput>
+  create: Prisma.XOR<Prisma.HrEmployeeCreateWithoutTimesheetPeriodsInput, Prisma.HrEmployeeUncheckedCreateWithoutTimesheetPeriodsInput>
+  where?: Prisma.HrEmployeeWhereInput
+}
+
+export type HrEmployeeUpdateToOneWithWhereWithoutTimesheetPeriodsInput = {
+  where?: Prisma.HrEmployeeWhereInput
+  data: Prisma.XOR<Prisma.HrEmployeeUpdateWithoutTimesheetPeriodsInput, Prisma.HrEmployeeUncheckedUpdateWithoutTimesheetPeriodsInput>
+}
+
+export type HrEmployeeUpdateWithoutTimesheetPeriodsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumHrEmployeeStatusFieldUpdateOperationsInput | $Enums.HrEmployeeStatus
+  hireDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationLevel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  degree?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxOffice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseSalary?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  housingAllowance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  transportAllowance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  annualRentPaid?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nhfEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nhisEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  payFrequency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salaryCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutHrEmployeesNestedInput
+  user?: Prisma.UserUpdateOneWithoutHrEmployeesNestedInput
+  department?: Prisma.HrDepartmentUpdateOneWithoutEmployeesNestedInput
+  supervisor?: Prisma.HrEmployeeUpdateOneWithoutDirectReportsNestedInput
+  directReports?: Prisma.HrEmployeeUpdateManyWithoutSupervisorNestedInput
+  documents?: Prisma.HrEmployeeDocumentUpdateManyWithoutEmployeeNestedInput
+  auditLogs?: Prisma.HrEmployeeAuditLogUpdateManyWithoutEmployeeNestedInput
+  mediaFolders?: Prisma.HrEmployeeMediaFolderUpdateManyWithoutEmployeeNestedInput
+  mediaFiles?: Prisma.HrEmployeeMediaFileUpdateManyWithoutEmployeeNestedInput
+  mediaSharesOwned?: Prisma.HrEmployeeMediaShareUpdateManyWithoutOwnerNestedInput
+  mediaSharesReceived?: Prisma.HrEmployeeMediaShareUpdateManyWithoutSharedWithNestedInput
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareUpdateManyWithoutSharedWithEmployeeNestedInput
+  leaveApplications?: Prisma.HrLeaveApplicationUpdateManyWithoutEmployeeNestedInput
+  payslips?: Prisma.HrPayslipUpdateManyWithoutEmployeeNestedInput
+  salaryStructures?: Prisma.PayrollSalaryStructureUpdateManyWithoutEmployeeNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutEmployeeNestedInput
+  managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
+  projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
+  attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
+  propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
+  workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
+  workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
+  workflowRequestsAssigned?: Prisma.WorkflowRequestUpdateManyWithoutCurrentAssigneeNestedInput
+  workflowDelegationsFrom?: Prisma.WorkflowDelegationUpdateManyWithoutDelegatorNestedInput
+  workflowDelegationsTo?: Prisma.WorkflowDelegationUpdateManyWithoutDelegateNestedInput
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitUpdateManyWithoutEmployeeNestedInput
+}
+
+export type HrEmployeeUncheckedUpdateWithoutTimesheetPeriodsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supervisorEmployeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employeeNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumHrEmployeeStatusFieldUpdateOperationsInput | $Enums.HrEmployeeStatus
+  hireDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationLevel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  degree?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxOffice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseSalary?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  housingAllowance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  transportAllowance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  annualRentPaid?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nhfEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nhisEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  payFrequency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salaryCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  directReports?: Prisma.HrEmployeeUncheckedUpdateManyWithoutSupervisorNestedInput
+  documents?: Prisma.HrEmployeeDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+  auditLogs?: Prisma.HrEmployeeAuditLogUncheckedUpdateManyWithoutEmployeeNestedInput
+  mediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedUpdateManyWithoutEmployeeNestedInput
+  mediaFiles?: Prisma.HrEmployeeMediaFileUncheckedUpdateManyWithoutEmployeeNestedInput
+  mediaSharesOwned?: Prisma.HrEmployeeMediaShareUncheckedUpdateManyWithoutOwnerNestedInput
+  mediaSharesReceived?: Prisma.HrEmployeeMediaShareUncheckedUpdateManyWithoutSharedWithNestedInput
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutSharedWithEmployeeNestedInput
+  leaveApplications?: Prisma.HrLeaveApplicationUncheckedUpdateManyWithoutEmployeeNestedInput
+  payslips?: Prisma.HrPayslipUncheckedUpdateManyWithoutEmployeeNestedInput
+  salaryStructures?: Prisma.PayrollSalaryStructureUncheckedUpdateManyWithoutEmployeeNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutEmployeeNestedInput
+  managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
+  projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
+  attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
+  workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
+  workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
+  workflowRequestsAssigned?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutCurrentAssigneeNestedInput
+  workflowDelegationsFrom?: Prisma.WorkflowDelegationUncheckedUpdateManyWithoutDelegatorNestedInput
+  workflowDelegationsTo?: Prisma.WorkflowDelegationUncheckedUpdateManyWithoutDelegateNestedInput
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitUncheckedUpdateManyWithoutEmployeeNestedInput
+}
+
+export type HrEmployeeCreateWithoutTimesheetManualEntriesInput = {
+  id?: string
+  employeeNumber?: string | null
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  jobTitle?: string | null
+  status?: $Enums.HrEmployeeStatus
+  hireDate?: Date | string | null
+  notes?: string | null
+  gender?: string | null
+  nationality?: string | null
+  employmentType?: string | null
+  educationLevel?: string | null
+  degree?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  postalCode?: string | null
+  taxNumber?: string | null
+  taxOffice?: string | null
+  taxStatus?: string | null
+  baseSalary?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  housingAllowance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  transportAllowance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  annualRentPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nhfEnabled?: boolean
+  nhisEnabled?: boolean
+  payFrequency?: string | null
+  salaryCurrency?: string | null
+  accountName?: string | null
+  bankName?: string | null
+  accountNumber?: string | null
+  sortCode?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutHrEmployeesInput
+  user?: Prisma.UserCreateNestedOneWithoutHrEmployeesInput
+  department?: Prisma.HrDepartmentCreateNestedOneWithoutEmployeesInput
+  supervisor?: Prisma.HrEmployeeCreateNestedOneWithoutDirectReportsInput
+  directReports?: Prisma.HrEmployeeCreateNestedManyWithoutSupervisorInput
+  documents?: Prisma.HrEmployeeDocumentCreateNestedManyWithoutEmployeeInput
+  auditLogs?: Prisma.HrEmployeeAuditLogCreateNestedManyWithoutEmployeeInput
+  mediaFolders?: Prisma.HrEmployeeMediaFolderCreateNestedManyWithoutEmployeeInput
+  mediaFiles?: Prisma.HrEmployeeMediaFileCreateNestedManyWithoutEmployeeInput
+  mediaSharesOwned?: Prisma.HrEmployeeMediaShareCreateNestedManyWithoutOwnerInput
+  mediaSharesReceived?: Prisma.HrEmployeeMediaShareCreateNestedManyWithoutSharedWithInput
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareCreateNestedManyWithoutSharedWithEmployeeInput
+  leaveApplications?: Prisma.HrLeaveApplicationCreateNestedManyWithoutEmployeeInput
+  payslips?: Prisma.HrPayslipCreateNestedManyWithoutEmployeeInput
+  salaryStructures?: Prisma.PayrollSalaryStructureCreateNestedManyWithoutEmployeeInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutEmployeeInput
+  managedProjects?: Prisma.ProjectCreateNestedManyWithoutManagerInput
+  projectTaskAssignments?: Prisma.ProjectTaskAssigneeCreateNestedManyWithoutEmployeeInput
+  attendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodCreateNestedManyWithoutEmployeeInput
+  propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutEmployeeInput
+  workflowStepsAssigned?: Prisma.WorkflowStepCreateNestedManyWithoutAssigneeInput
+  workflowRequestsSubmitted?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterEmployeeInput
+  workflowRequestsAssigned?: Prisma.WorkflowRequestCreateNestedManyWithoutCurrentAssigneeInput
+  workflowDelegationsFrom?: Prisma.WorkflowDelegationCreateNestedManyWithoutDelegatorInput
+  workflowDelegationsTo?: Prisma.WorkflowDelegationCreateNestedManyWithoutDelegateInput
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitCreateNestedManyWithoutEmployeeInput
+}
+
+export type HrEmployeeUncheckedCreateWithoutTimesheetManualEntriesInput = {
+  id?: string
+  tenantId: string
+  userId?: string | null
+  departmentId?: string | null
+  supervisorEmployeeId?: string | null
+  employeeNumber?: string | null
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  jobTitle?: string | null
+  status?: $Enums.HrEmployeeStatus
+  hireDate?: Date | string | null
+  notes?: string | null
+  gender?: string | null
+  nationality?: string | null
+  employmentType?: string | null
+  educationLevel?: string | null
+  degree?: string | null
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  postalCode?: string | null
+  taxNumber?: string | null
+  taxOffice?: string | null
+  taxStatus?: string | null
+  baseSalary?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  housingAllowance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  transportAllowance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  annualRentPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nhfEnabled?: boolean
+  nhisEnabled?: boolean
+  payFrequency?: string | null
+  salaryCurrency?: string | null
+  accountName?: string | null
+  bankName?: string | null
+  accountNumber?: string | null
+  sortCode?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  directReports?: Prisma.HrEmployeeUncheckedCreateNestedManyWithoutSupervisorInput
+  documents?: Prisma.HrEmployeeDocumentUncheckedCreateNestedManyWithoutEmployeeInput
+  auditLogs?: Prisma.HrEmployeeAuditLogUncheckedCreateNestedManyWithoutEmployeeInput
+  mediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedCreateNestedManyWithoutEmployeeInput
+  mediaFiles?: Prisma.HrEmployeeMediaFileUncheckedCreateNestedManyWithoutEmployeeInput
+  mediaSharesOwned?: Prisma.HrEmployeeMediaShareUncheckedCreateNestedManyWithoutOwnerInput
+  mediaSharesReceived?: Prisma.HrEmployeeMediaShareUncheckedCreateNestedManyWithoutSharedWithInput
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutSharedWithEmployeeInput
+  leaveApplications?: Prisma.HrLeaveApplicationUncheckedCreateNestedManyWithoutEmployeeInput
+  payslips?: Prisma.HrPayslipUncheckedCreateNestedManyWithoutEmployeeInput
+  salaryStructures?: Prisma.PayrollSalaryStructureUncheckedCreateNestedManyWithoutEmployeeInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutEmployeeInput
+  managedProjects?: Prisma.ProjectUncheckedCreateNestedManyWithoutManagerInput
+  projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedCreateNestedManyWithoutEmployeeInput
+  attendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutEmployeeInput
+  propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutEmployeeInput
+  workflowStepsAssigned?: Prisma.WorkflowStepUncheckedCreateNestedManyWithoutAssigneeInput
+  workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterEmployeeInput
+  workflowRequestsAssigned?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutCurrentAssigneeInput
+  workflowDelegationsFrom?: Prisma.WorkflowDelegationUncheckedCreateNestedManyWithoutDelegatorInput
+  workflowDelegationsTo?: Prisma.WorkflowDelegationUncheckedCreateNestedManyWithoutDelegateInput
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitUncheckedCreateNestedManyWithoutEmployeeInput
+}
+
+export type HrEmployeeCreateOrConnectWithoutTimesheetManualEntriesInput = {
+  where: Prisma.HrEmployeeWhereUniqueInput
+  create: Prisma.XOR<Prisma.HrEmployeeCreateWithoutTimesheetManualEntriesInput, Prisma.HrEmployeeUncheckedCreateWithoutTimesheetManualEntriesInput>
+}
+
+export type HrEmployeeUpsertWithoutTimesheetManualEntriesInput = {
+  update: Prisma.XOR<Prisma.HrEmployeeUpdateWithoutTimesheetManualEntriesInput, Prisma.HrEmployeeUncheckedUpdateWithoutTimesheetManualEntriesInput>
+  create: Prisma.XOR<Prisma.HrEmployeeCreateWithoutTimesheetManualEntriesInput, Prisma.HrEmployeeUncheckedCreateWithoutTimesheetManualEntriesInput>
+  where?: Prisma.HrEmployeeWhereInput
+}
+
+export type HrEmployeeUpdateToOneWithWhereWithoutTimesheetManualEntriesInput = {
+  where?: Prisma.HrEmployeeWhereInput
+  data: Prisma.XOR<Prisma.HrEmployeeUpdateWithoutTimesheetManualEntriesInput, Prisma.HrEmployeeUncheckedUpdateWithoutTimesheetManualEntriesInput>
+}
+
+export type HrEmployeeUpdateWithoutTimesheetManualEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumHrEmployeeStatusFieldUpdateOperationsInput | $Enums.HrEmployeeStatus
+  hireDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationLevel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  degree?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxOffice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseSalary?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  housingAllowance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  transportAllowance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  annualRentPaid?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nhfEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nhisEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  payFrequency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salaryCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutHrEmployeesNestedInput
+  user?: Prisma.UserUpdateOneWithoutHrEmployeesNestedInput
+  department?: Prisma.HrDepartmentUpdateOneWithoutEmployeesNestedInput
+  supervisor?: Prisma.HrEmployeeUpdateOneWithoutDirectReportsNestedInput
+  directReports?: Prisma.HrEmployeeUpdateManyWithoutSupervisorNestedInput
+  documents?: Prisma.HrEmployeeDocumentUpdateManyWithoutEmployeeNestedInput
+  auditLogs?: Prisma.HrEmployeeAuditLogUpdateManyWithoutEmployeeNestedInput
+  mediaFolders?: Prisma.HrEmployeeMediaFolderUpdateManyWithoutEmployeeNestedInput
+  mediaFiles?: Prisma.HrEmployeeMediaFileUpdateManyWithoutEmployeeNestedInput
+  mediaSharesOwned?: Prisma.HrEmployeeMediaShareUpdateManyWithoutOwnerNestedInput
+  mediaSharesReceived?: Prisma.HrEmployeeMediaShareUpdateManyWithoutSharedWithNestedInput
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareUpdateManyWithoutSharedWithEmployeeNestedInput
+  leaveApplications?: Prisma.HrLeaveApplicationUpdateManyWithoutEmployeeNestedInput
+  payslips?: Prisma.HrPayslipUpdateManyWithoutEmployeeNestedInput
+  salaryStructures?: Prisma.PayrollSalaryStructureUpdateManyWithoutEmployeeNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutEmployeeNestedInput
+  managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
+  projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
+  attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
+  workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
+  workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
+  workflowRequestsAssigned?: Prisma.WorkflowRequestUpdateManyWithoutCurrentAssigneeNestedInput
+  workflowDelegationsFrom?: Prisma.WorkflowDelegationUpdateManyWithoutDelegatorNestedInput
+  workflowDelegationsTo?: Prisma.WorkflowDelegationUpdateManyWithoutDelegateNestedInput
+  workflowAuthorizationLimits?: Prisma.WorkflowAuthorizationLimitUpdateManyWithoutEmployeeNestedInput
+}
+
+export type HrEmployeeUncheckedUpdateWithoutTimesheetManualEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supervisorEmployeeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employeeNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumHrEmployeeStatusFieldUpdateOperationsInput | $Enums.HrEmployeeStatus
+  hireDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nationality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employmentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  educationLevel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  degree?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxOffice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseSalary?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  housingAllowance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  transportAllowance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  annualRentPaid?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  nhfEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nhisEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  payFrequency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salaryCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sortCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  directReports?: Prisma.HrEmployeeUncheckedUpdateManyWithoutSupervisorNestedInput
+  documents?: Prisma.HrEmployeeDocumentUncheckedUpdateManyWithoutEmployeeNestedInput
+  auditLogs?: Prisma.HrEmployeeAuditLogUncheckedUpdateManyWithoutEmployeeNestedInput
+  mediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedUpdateManyWithoutEmployeeNestedInput
+  mediaFiles?: Prisma.HrEmployeeMediaFileUncheckedUpdateManyWithoutEmployeeNestedInput
+  mediaSharesOwned?: Prisma.HrEmployeeMediaShareUncheckedUpdateManyWithoutOwnerNestedInput
+  mediaSharesReceived?: Prisma.HrEmployeeMediaShareUncheckedUpdateManyWithoutSharedWithNestedInput
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutSharedWithEmployeeNestedInput
+  leaveApplications?: Prisma.HrLeaveApplicationUncheckedUpdateManyWithoutEmployeeNestedInput
+  payslips?: Prisma.HrPayslipUncheckedUpdateManyWithoutEmployeeNestedInput
+  salaryStructures?: Prisma.PayrollSalaryStructureUncheckedUpdateManyWithoutEmployeeNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutEmployeeNestedInput
+  managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
+  projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
+  attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
   workflowRequestsAssigned?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutCurrentAssigneeNestedInput
@@ -8679,6 +9481,8 @@ export type HrEmployeeUpdateWithoutTenantInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -8744,6 +9548,8 @@ export type HrEmployeeUncheckedUpdateWithoutTenantInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -8895,6 +9701,8 @@ export type HrEmployeeUpdateWithoutUserInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -8960,6 +9768,8 @@ export type HrEmployeeUncheckedUpdateWithoutUserInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -9111,6 +9921,8 @@ export type HrEmployeeUpdateWithoutDepartmentInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -9176,6 +9988,8 @@ export type HrEmployeeUncheckedUpdateWithoutDepartmentInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -9327,6 +10141,8 @@ export type HrEmployeeUpdateWithoutSupervisorInput = {
   managedProjects?: Prisma.ProjectUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUpdateManyWithoutRequesterEmployeeNestedInput
@@ -9392,6 +10208,8 @@ export type HrEmployeeUncheckedUpdateWithoutSupervisorInput = {
   managedProjects?: Prisma.ProjectUncheckedUpdateManyWithoutManagerNestedInput
   projectTaskAssignments?: Prisma.ProjectTaskAssigneeUncheckedUpdateManyWithoutEmployeeNestedInput
   attendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetPeriods?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutEmployeeNestedInput
+  timesheetManualEntries?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutEmployeeNestedInput
   workflowStepsAssigned?: Prisma.WorkflowStepUncheckedUpdateManyWithoutAssigneeNestedInput
   workflowRequestsSubmitted?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterEmployeeNestedInput
@@ -9465,6 +10283,8 @@ export type HrEmployeeCountOutputType = {
   managedProjects: number
   projectTaskAssignments: number
   attendanceEntries: number
+  timesheetPeriods: number
+  timesheetManualEntries: number
   propertyAgents: number
   workflowStepsAssigned: number
   workflowRequestsSubmitted: number
@@ -9490,6 +10310,8 @@ export type HrEmployeeCountOutputTypeSelect<ExtArgs extends runtime.Types.Extens
   managedProjects?: boolean | HrEmployeeCountOutputTypeCountManagedProjectsArgs
   projectTaskAssignments?: boolean | HrEmployeeCountOutputTypeCountProjectTaskAssignmentsArgs
   attendanceEntries?: boolean | HrEmployeeCountOutputTypeCountAttendanceEntriesArgs
+  timesheetPeriods?: boolean | HrEmployeeCountOutputTypeCountTimesheetPeriodsArgs
+  timesheetManualEntries?: boolean | HrEmployeeCountOutputTypeCountTimesheetManualEntriesArgs
   propertyAgents?: boolean | HrEmployeeCountOutputTypeCountPropertyAgentsArgs
   workflowStepsAssigned?: boolean | HrEmployeeCountOutputTypeCountWorkflowStepsAssignedArgs
   workflowRequestsSubmitted?: boolean | HrEmployeeCountOutputTypeCountWorkflowRequestsSubmittedArgs
@@ -9617,6 +10439,20 @@ export type HrEmployeeCountOutputTypeCountAttendanceEntriesArgs<ExtArgs extends 
 /**
  * HrEmployeeCountOutputType without action
  */
+export type HrEmployeeCountOutputTypeCountTimesheetPeriodsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TimesheetPeriodWhereInput
+}
+
+/**
+ * HrEmployeeCountOutputType without action
+ */
+export type HrEmployeeCountOutputTypeCountTimesheetManualEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TimesheetManualEntryWhereInput
+}
+
+/**
+ * HrEmployeeCountOutputType without action
+ */
 export type HrEmployeeCountOutputTypeCountPropertyAgentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PropertyAgentWhereInput
 }
@@ -9725,6 +10561,8 @@ export type HrEmployeeSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   managedProjects?: boolean | Prisma.HrEmployee$managedProjectsArgs<ExtArgs>
   projectTaskAssignments?: boolean | Prisma.HrEmployee$projectTaskAssignmentsArgs<ExtArgs>
   attendanceEntries?: boolean | Prisma.HrEmployee$attendanceEntriesArgs<ExtArgs>
+  timesheetPeriods?: boolean | Prisma.HrEmployee$timesheetPeriodsArgs<ExtArgs>
+  timesheetManualEntries?: boolean | Prisma.HrEmployee$timesheetManualEntriesArgs<ExtArgs>
   propertyAgents?: boolean | Prisma.HrEmployee$propertyAgentsArgs<ExtArgs>
   workflowStepsAssigned?: boolean | Prisma.HrEmployee$workflowStepsAssignedArgs<ExtArgs>
   workflowRequestsSubmitted?: boolean | Prisma.HrEmployee$workflowRequestsSubmittedArgs<ExtArgs>
@@ -9896,6 +10734,8 @@ export type HrEmployeeInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   managedProjects?: boolean | Prisma.HrEmployee$managedProjectsArgs<ExtArgs>
   projectTaskAssignments?: boolean | Prisma.HrEmployee$projectTaskAssignmentsArgs<ExtArgs>
   attendanceEntries?: boolean | Prisma.HrEmployee$attendanceEntriesArgs<ExtArgs>
+  timesheetPeriods?: boolean | Prisma.HrEmployee$timesheetPeriodsArgs<ExtArgs>
+  timesheetManualEntries?: boolean | Prisma.HrEmployee$timesheetManualEntriesArgs<ExtArgs>
   propertyAgents?: boolean | Prisma.HrEmployee$propertyAgentsArgs<ExtArgs>
   workflowStepsAssigned?: boolean | Prisma.HrEmployee$workflowStepsAssignedArgs<ExtArgs>
   workflowRequestsSubmitted?: boolean | Prisma.HrEmployee$workflowRequestsSubmittedArgs<ExtArgs>
@@ -9940,6 +10780,8 @@ export type $HrEmployeePayload<ExtArgs extends runtime.Types.Extensions.Internal
     managedProjects: Prisma.$ProjectPayload<ExtArgs>[]
     projectTaskAssignments: Prisma.$ProjectTaskAssigneePayload<ExtArgs>[]
     attendanceEntries: Prisma.$HrAttendanceEntryPayload<ExtArgs>[]
+    timesheetPeriods: Prisma.$TimesheetPeriodPayload<ExtArgs>[]
+    timesheetManualEntries: Prisma.$TimesheetManualEntryPayload<ExtArgs>[]
     propertyAgents: Prisma.$PropertyAgentPayload<ExtArgs>[]
     workflowStepsAssigned: Prisma.$WorkflowStepPayload<ExtArgs>[]
     workflowRequestsSubmitted: Prisma.$WorkflowRequestPayload<ExtArgs>[]
@@ -10403,6 +11245,8 @@ export interface Prisma__HrEmployeeClient<T, Null = never, ExtArgs extends runti
   managedProjects<T extends Prisma.HrEmployee$managedProjectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HrEmployee$managedProjectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   projectTaskAssignments<T extends Prisma.HrEmployee$projectTaskAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HrEmployee$projectTaskAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectTaskAssigneePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attendanceEntries<T extends Prisma.HrEmployee$attendanceEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HrEmployee$attendanceEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HrAttendanceEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  timesheetPeriods<T extends Prisma.HrEmployee$timesheetPeriodsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HrEmployee$timesheetPeriodsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimesheetPeriodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  timesheetManualEntries<T extends Prisma.HrEmployee$timesheetManualEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HrEmployee$timesheetManualEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimesheetManualEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   propertyAgents<T extends Prisma.HrEmployee$propertyAgentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HrEmployee$propertyAgentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PropertyAgentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   workflowStepsAssigned<T extends Prisma.HrEmployee$workflowStepsAssignedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HrEmployee$workflowStepsAssignedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkflowStepPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   workflowRequestsSubmitted<T extends Prisma.HrEmployee$workflowRequestsSubmittedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HrEmployee$workflowRequestsSubmittedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkflowRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -11295,6 +12139,54 @@ export type HrEmployee$attendanceEntriesArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.HrAttendanceEntryScalarFieldEnum | Prisma.HrAttendanceEntryScalarFieldEnum[]
+}
+
+/**
+ * HrEmployee.timesheetPeriods
+ */
+export type HrEmployee$timesheetPeriodsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TimesheetPeriod
+   */
+  select?: Prisma.TimesheetPeriodSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TimesheetPeriod
+   */
+  omit?: Prisma.TimesheetPeriodOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TimesheetPeriodInclude<ExtArgs> | null
+  where?: Prisma.TimesheetPeriodWhereInput
+  orderBy?: Prisma.TimesheetPeriodOrderByWithRelationInput | Prisma.TimesheetPeriodOrderByWithRelationInput[]
+  cursor?: Prisma.TimesheetPeriodWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TimesheetPeriodScalarFieldEnum | Prisma.TimesheetPeriodScalarFieldEnum[]
+}
+
+/**
+ * HrEmployee.timesheetManualEntries
+ */
+export type HrEmployee$timesheetManualEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TimesheetManualEntry
+   */
+  select?: Prisma.TimesheetManualEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TimesheetManualEntry
+   */
+  omit?: Prisma.TimesheetManualEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TimesheetManualEntryInclude<ExtArgs> | null
+  where?: Prisma.TimesheetManualEntryWhereInput
+  orderBy?: Prisma.TimesheetManualEntryOrderByWithRelationInput | Prisma.TimesheetManualEntryOrderByWithRelationInput[]
+  cursor?: Prisma.TimesheetManualEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TimesheetManualEntryScalarFieldEnum | Prisma.TimesheetManualEntryScalarFieldEnum[]
 }
 
 /**

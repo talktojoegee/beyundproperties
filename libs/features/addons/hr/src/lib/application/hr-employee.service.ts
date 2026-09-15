@@ -326,6 +326,8 @@ export class HrEmployeeService {
       await this.roles.syncMembershipAccess(
         result.linkedMembershipId,
         tenantId,
+        false,
+        { grantActiveAddons: true },
       );
     }
 

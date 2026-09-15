@@ -356,7 +356,9 @@ export class ContentCreatorStudioService {
     let job = await this.requireJob(tenantId, jobId);
 
     if (
-      (job.status === 'submitted' || job.status === 'processing') &&
+      (job.status === 'submitted' ||
+        job.status === 'processing' ||
+        job.status === 'completing') &&
       job.externalTaskId
     ) {
       const refreshed = await this.refreshJobFromProvider(job);
@@ -490,7 +492,7 @@ export class ContentCreatorStudioService {
   }
 
   async processExternalTask(task: PoyoTaskStatus, fromWebhook = false) {
-    const job = await this.prisma.creatorGenerationJob.findFirst({
+    let job = await this.prisma.creatorGenerationJob.findFirst({
       where: { externalTaskId: task.task_id },
       include: {
         registryEntry: { include: { provider: true } },
@@ -504,6 +506,20 @@ export class ContentCreatorStudioService {
 
     if (job.status === 'completed' || job.status === 'failed') {
       return job;
+    }
+
+    // Stale "completing" rows (crash / unhandled error mid-finalize) block forever
+    // and the UI maps them back to "processing". Re-open for completion.
+    if (job.status === 'completing') {
+      const staleMs = Date.now() - job.updatedAt.getTime();
+      if (staleMs < 60_000 && task.status === 'finished') {
+        return job;
+      }
+      await this.prisma.creatorGenerationJob.update({
+        where: { id: job.id },
+        data: { status: 'processing' },
+      });
+      job = { ...job, status: 'processing' };
     }
 
     if (task.status === 'not_started') {
@@ -569,13 +585,48 @@ export class ContentCreatorStudioService {
       return job;
     }
 
-    return this.completeSuccessfulJob(job, task, fromWebhook);
+    try {
+      return await this.completeSuccessfulJob(job, task, fromWebhook);
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : 'Failed to finalize generated asset.';
+      this.logger.error(
+        `Failed to complete studio job ${job.id} after provider finished`,
+        error instanceof Error ? error.stack : String(error),
+      );
+      const failed = await this.prisma.creatorGenerationJob.update({
+        where: { id: job.id },
+        data: {
+          status: 'failed',
+          errorMessage: sanitizeUserErrorMessage(message, {
+            fallback:
+              'Generation finished but could not be saved. Please try again.',
+          }),
+          completedAt: new Date(),
+          ...(fromWebhook ? { webhookReceivedAt: new Date() } : {}),
+        },
+      });
+      await this.autoRefundJobCredits(failed, true);
+      return failed;
+    }
   }
 
   async pollPendingJobs(limit = 20) {
+    // Recover jobs stuck in "completing" (e.g. process crashed mid-finalize).
+    const stuckCutoff = new Date(Date.now() - 90_000);
+    await this.prisma.creatorGenerationJob.updateMany({
+      where: {
+        status: 'completing',
+        updatedAt: { lt: stuckCutoff },
+      },
+      data: { status: 'processing' },
+    });
+
     const jobs = await this.prisma.creatorGenerationJob.findMany({
       where: {
-        status: { in: ['submitted', 'processing'] },
+        status: { in: ['submitted', 'processing', 'completing'] },
         externalTaskId: { not: null },
       },
       include: {
@@ -880,7 +931,10 @@ export class ContentCreatorStudioService {
         downloaded.buffer,
         downloaded.contentType,
       );
-      const outputUrl = await this.s3.resolveFileUrl(stored.filePath);
+      // Prefer a short stable CDN/s3: URL for DB columns; resolve fresh for display.
+      const outputUrl =
+        this.s3.buildStableMediaUrl(s3Key) ||
+        (await this.s3.resolveFileUrl(stored.filePath));
       if (!outputUrl) {
         throw new Error('S3 upload succeeded but no public URL was returned.');
       }
@@ -1491,9 +1545,11 @@ export class ContentCreatorStudioService {
       const post = await this.posts.getById(tenantId, job.outputPostId);
       const media = post.variants.flatMap((variant) => variant.media)[0];
       if (media?.url) {
+        const resolvedUrl =
+          (await this.s3.resolveFileUrl(media.url)) ?? media.url;
         output = {
           postId: post.id,
-          url: media.url,
+          url: resolvedUrl,
           mimeType: media.mimeType,
           fileName: post.title ?? 'Generated asset',
         };

@@ -18,8 +18,7 @@ const USE_CASES = [
   },
   {
     title: 'Property Businesses',
-    description:
-      'Manage properties, tenancy, ownership, inspections, and field agents.',
+    description: 'Manage properties, tenancy, ownership, and field agents.',
   },
   {
     title: 'Logistics Businesses',

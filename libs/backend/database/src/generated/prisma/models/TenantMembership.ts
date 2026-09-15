@@ -238,6 +238,8 @@ export type TenantMembershipWhereInput = {
   chatMessagesSent?: Prisma.ChatMessageListRelationFilter
   officeMemosAuthored?: Prisma.OfficeMemoListRelationFilter
   officeMemoRecipients?: Prisma.OfficeMemoRecipientListRelationFilter
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodListRelationFilter
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryListRelationFilter
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentListRelationFilter
   aiConversations?: Prisma.AiConversationListRelationFilter
   aiCreditBalance?: Prisma.XOR<Prisma.AiCreditBalanceNullableScalarRelationFilter, Prisma.AiCreditBalanceWhereInput> | null
@@ -279,6 +281,8 @@ export type TenantMembershipOrderByWithRelationInput = {
   chatMessagesSent?: Prisma.ChatMessageOrderByRelationAggregateInput
   officeMemosAuthored?: Prisma.OfficeMemoOrderByRelationAggregateInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientOrderByRelationAggregateInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodOrderByRelationAggregateInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryOrderByRelationAggregateInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentOrderByRelationAggregateInput
   aiConversations?: Prisma.AiConversationOrderByRelationAggregateInput
   aiCreditBalance?: Prisma.AiCreditBalanceOrderByWithRelationInput
@@ -324,6 +328,8 @@ export type TenantMembershipWhereUniqueInput = Prisma.AtLeast<{
   chatMessagesSent?: Prisma.ChatMessageListRelationFilter
   officeMemosAuthored?: Prisma.OfficeMemoListRelationFilter
   officeMemoRecipients?: Prisma.OfficeMemoRecipientListRelationFilter
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodListRelationFilter
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryListRelationFilter
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentListRelationFilter
   aiConversations?: Prisma.AiConversationListRelationFilter
   aiCreditBalance?: Prisma.XOR<Prisma.AiCreditBalanceNullableScalarRelationFilter, Prisma.AiCreditBalanceWhereInput> | null
@@ -393,6 +399,8 @@ export type TenantMembershipCreateInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -432,6 +440,8 @@ export type TenantMembershipUncheckedCreateInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -471,6 +481,8 @@ export type TenantMembershipUpdateInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -510,6 +522,8 @@ export type TenantMembershipUncheckedUpdateInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -1112,6 +1126,36 @@ export type TenantMembershipUpdateOneRequiredWithoutOfficeMemoRecipientsNestedIn
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantMembershipUpdateToOneWithWhereWithoutOfficeMemoRecipientsInput, Prisma.TenantMembershipUpdateWithoutOfficeMemoRecipientsInput>, Prisma.TenantMembershipUncheckedUpdateWithoutOfficeMemoRecipientsInput>
 }
 
+export type TenantMembershipCreateNestedOneWithoutTimesheetPeriodsReviewedInput = {
+  create?: Prisma.XOR<Prisma.TenantMembershipCreateWithoutTimesheetPeriodsReviewedInput, Prisma.TenantMembershipUncheckedCreateWithoutTimesheetPeriodsReviewedInput>
+  connectOrCreate?: Prisma.TenantMembershipCreateOrConnectWithoutTimesheetPeriodsReviewedInput
+  connect?: Prisma.TenantMembershipWhereUniqueInput
+}
+
+export type TenantMembershipUpdateOneWithoutTimesheetPeriodsReviewedNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantMembershipCreateWithoutTimesheetPeriodsReviewedInput, Prisma.TenantMembershipUncheckedCreateWithoutTimesheetPeriodsReviewedInput>
+  connectOrCreate?: Prisma.TenantMembershipCreateOrConnectWithoutTimesheetPeriodsReviewedInput
+  upsert?: Prisma.TenantMembershipUpsertWithoutTimesheetPeriodsReviewedInput
+  disconnect?: Prisma.TenantMembershipWhereInput | boolean
+  delete?: Prisma.TenantMembershipWhereInput | boolean
+  connect?: Prisma.TenantMembershipWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantMembershipUpdateToOneWithWhereWithoutTimesheetPeriodsReviewedInput, Prisma.TenantMembershipUpdateWithoutTimesheetPeriodsReviewedInput>, Prisma.TenantMembershipUncheckedUpdateWithoutTimesheetPeriodsReviewedInput>
+}
+
+export type TenantMembershipCreateNestedOneWithoutTimesheetManualEntriesCreatedInput = {
+  create?: Prisma.XOR<Prisma.TenantMembershipCreateWithoutTimesheetManualEntriesCreatedInput, Prisma.TenantMembershipUncheckedCreateWithoutTimesheetManualEntriesCreatedInput>
+  connectOrCreate?: Prisma.TenantMembershipCreateOrConnectWithoutTimesheetManualEntriesCreatedInput
+  connect?: Prisma.TenantMembershipWhereUniqueInput
+}
+
+export type TenantMembershipUpdateOneRequiredWithoutTimesheetManualEntriesCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantMembershipCreateWithoutTimesheetManualEntriesCreatedInput, Prisma.TenantMembershipUncheckedCreateWithoutTimesheetManualEntriesCreatedInput>
+  connectOrCreate?: Prisma.TenantMembershipCreateOrConnectWithoutTimesheetManualEntriesCreatedInput
+  upsert?: Prisma.TenantMembershipUpsertWithoutTimesheetManualEntriesCreatedInput
+  connect?: Prisma.TenantMembershipWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantMembershipUpdateToOneWithWhereWithoutTimesheetManualEntriesCreatedInput, Prisma.TenantMembershipUpdateWithoutTimesheetManualEntriesCreatedInput>, Prisma.TenantMembershipUncheckedUpdateWithoutTimesheetManualEntriesCreatedInput>
+}
+
 export type TenantMembershipCreateWithoutTenantInput = {
   id?: string
   status?: $Enums.MembershipStatus
@@ -1143,6 +1187,8 @@ export type TenantMembershipCreateWithoutTenantInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -1181,6 +1227,8 @@ export type TenantMembershipUncheckedCreateWithoutTenantInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -1260,6 +1308,8 @@ export type TenantMembershipCreateWithoutUserInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -1298,6 +1348,8 @@ export type TenantMembershipUncheckedCreateWithoutUserInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -1362,6 +1414,8 @@ export type TenantMembershipCreateWithoutRolesInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -1400,6 +1454,8 @@ export type TenantMembershipUncheckedCreateWithoutRolesInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -1454,6 +1510,8 @@ export type TenantMembershipUpdateWithoutRolesInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -1492,6 +1550,8 @@ export type TenantMembershipUncheckedUpdateWithoutRolesInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -1530,6 +1590,8 @@ export type TenantMembershipCreateWithoutCrmActivitiesInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -1568,6 +1630,8 @@ export type TenantMembershipUncheckedCreateWithoutCrmActivitiesInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -1622,6 +1686,8 @@ export type TenantMembershipUpdateWithoutCrmActivitiesInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -1660,6 +1726,8 @@ export type TenantMembershipUncheckedUpdateWithoutCrmActivitiesInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -1698,6 +1766,8 @@ export type TenantMembershipCreateWithoutCrmInvoicesCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -1736,6 +1806,8 @@ export type TenantMembershipUncheckedCreateWithoutCrmInvoicesCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -1790,6 +1862,8 @@ export type TenantMembershipUpdateWithoutCrmInvoicesCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -1828,6 +1902,8 @@ export type TenantMembershipUncheckedUpdateWithoutCrmInvoicesCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -1866,6 +1942,8 @@ export type TenantMembershipCreateWithoutCrmStockMovementsInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -1904,6 +1982,8 @@ export type TenantMembershipUncheckedCreateWithoutCrmStockMovementsInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -1958,6 +2038,8 @@ export type TenantMembershipUpdateWithoutCrmStockMovementsInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -1996,6 +2078,8 @@ export type TenantMembershipUncheckedUpdateWithoutCrmStockMovementsInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -2034,6 +2118,8 @@ export type TenantMembershipCreateWithoutAccountingJournalEntriesCreatedInput = 
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -2072,6 +2158,8 @@ export type TenantMembershipUncheckedCreateWithoutAccountingJournalEntriesCreate
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -2126,6 +2214,8 @@ export type TenantMembershipUpdateWithoutAccountingJournalEntriesCreatedInput = 
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -2164,6 +2254,8 @@ export type TenantMembershipUncheckedUpdateWithoutAccountingJournalEntriesCreate
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -2202,6 +2294,8 @@ export type TenantMembershipCreateWithoutTenantMediaSharesReceivedInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -2240,6 +2334,8 @@ export type TenantMembershipUncheckedCreateWithoutTenantMediaSharesReceivedInput
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -2294,6 +2390,8 @@ export type TenantMembershipUpdateWithoutTenantMediaSharesReceivedInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -2332,6 +2430,8 @@ export type TenantMembershipUncheckedUpdateWithoutTenantMediaSharesReceivedInput
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -2370,6 +2470,8 @@ export type TenantMembershipCreateWithoutProjectsCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -2408,6 +2510,8 @@ export type TenantMembershipUncheckedCreateWithoutProjectsCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -2451,6 +2555,8 @@ export type TenantMembershipCreateWithoutProjectsCompletedInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -2489,6 +2595,8 @@ export type TenantMembershipUncheckedCreateWithoutProjectsCompletedInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -2543,6 +2651,8 @@ export type TenantMembershipUpdateWithoutProjectsCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -2581,6 +2691,8 @@ export type TenantMembershipUncheckedUpdateWithoutProjectsCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -2630,6 +2742,8 @@ export type TenantMembershipUpdateWithoutProjectsCompletedInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -2668,6 +2782,8 @@ export type TenantMembershipUncheckedUpdateWithoutProjectsCompletedInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -2706,6 +2822,8 @@ export type TenantMembershipCreateWithoutProjectMembersInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -2744,6 +2862,8 @@ export type TenantMembershipUncheckedCreateWithoutProjectMembersInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -2798,6 +2918,8 @@ export type TenantMembershipUpdateWithoutProjectMembersInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -2836,6 +2958,8 @@ export type TenantMembershipUncheckedUpdateWithoutProjectMembersInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -2874,6 +2998,8 @@ export type TenantMembershipCreateWithoutProjectTasksCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -2912,6 +3038,8 @@ export type TenantMembershipUncheckedCreateWithoutProjectTasksCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -2955,6 +3083,8 @@ export type TenantMembershipCreateWithoutProjectTasksCompletedInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -2993,6 +3123,8 @@ export type TenantMembershipUncheckedCreateWithoutProjectTasksCompletedInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -3047,6 +3179,8 @@ export type TenantMembershipUpdateWithoutProjectTasksCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -3085,6 +3219,8 @@ export type TenantMembershipUncheckedUpdateWithoutProjectTasksCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -3134,6 +3270,8 @@ export type TenantMembershipUpdateWithoutProjectTasksCompletedInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -3172,6 +3310,8 @@ export type TenantMembershipUncheckedUpdateWithoutProjectTasksCompletedInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -3210,6 +3350,8 @@ export type TenantMembershipCreateWithoutProjectTaskCommentsInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -3248,6 +3390,8 @@ export type TenantMembershipUncheckedCreateWithoutProjectTaskCommentsInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -3302,6 +3446,8 @@ export type TenantMembershipUpdateWithoutProjectTaskCommentsInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -3340,6 +3486,8 @@ export type TenantMembershipUncheckedUpdateWithoutProjectTaskCommentsInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -3378,6 +3526,8 @@ export type TenantMembershipCreateWithoutProjectExpensesCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -3416,6 +3566,8 @@ export type TenantMembershipUncheckedCreateWithoutProjectExpensesCreatedInput = 
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -3470,6 +3622,8 @@ export type TenantMembershipUpdateWithoutProjectExpensesCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -3508,6 +3662,8 @@ export type TenantMembershipUncheckedUpdateWithoutProjectExpensesCreatedInput = 
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -3546,6 +3702,8 @@ export type TenantMembershipCreateWithoutProjectIncomesCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -3584,6 +3742,8 @@ export type TenantMembershipUncheckedCreateWithoutProjectIncomesCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -3638,6 +3798,8 @@ export type TenantMembershipUpdateWithoutProjectIncomesCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -3676,6 +3838,8 @@ export type TenantMembershipUncheckedUpdateWithoutProjectIncomesCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -3714,6 +3878,8 @@ export type TenantMembershipCreateWithoutWorkflowRequestsCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -3752,6 +3918,8 @@ export type TenantMembershipUncheckedCreateWithoutWorkflowRequestsCreatedInput =
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -3806,6 +3974,8 @@ export type TenantMembershipUpdateWithoutWorkflowRequestsCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -3844,6 +4014,8 @@ export type TenantMembershipUncheckedUpdateWithoutWorkflowRequestsCreatedInput =
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -3882,6 +4054,8 @@ export type TenantMembershipCreateWithoutWorkflowActionsPerformedInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -3920,6 +4094,8 @@ export type TenantMembershipUncheckedCreateWithoutWorkflowActionsPerformedInput 
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -3974,6 +4150,8 @@ export type TenantMembershipUpdateWithoutWorkflowActionsPerformedInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -4012,6 +4190,8 @@ export type TenantMembershipUncheckedUpdateWithoutWorkflowActionsPerformedInput 
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -4050,6 +4230,8 @@ export type TenantMembershipCreateWithoutCalendarEntriesCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -4088,6 +4270,8 @@ export type TenantMembershipUncheckedCreateWithoutCalendarEntriesCreatedInput = 
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -4142,6 +4326,8 @@ export type TenantMembershipUpdateWithoutCalendarEntriesCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -4180,6 +4366,8 @@ export type TenantMembershipUncheckedUpdateWithoutCalendarEntriesCreatedInput = 
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -4219,6 +4407,8 @@ export type TenantMembershipCreateWithoutAiConversationsInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
   supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput
@@ -4257,6 +4447,8 @@ export type TenantMembershipUncheckedCreateWithoutAiConversationsInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
   supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput
@@ -4311,6 +4503,8 @@ export type TenantMembershipUpdateWithoutAiConversationsInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
   supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput
@@ -4349,6 +4543,8 @@ export type TenantMembershipUncheckedUpdateWithoutAiConversationsInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
   supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -4387,6 +4583,8 @@ export type TenantMembershipCreateWithoutAiCreditBalanceInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput
@@ -4425,6 +4623,8 @@ export type TenantMembershipUncheckedCreateWithoutAiCreditBalanceInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput
@@ -4479,6 +4679,8 @@ export type TenantMembershipUpdateWithoutAiCreditBalanceInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput
@@ -4517,6 +4719,8 @@ export type TenantMembershipUncheckedUpdateWithoutAiCreditBalanceInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -4555,6 +4759,8 @@ export type TenantMembershipCreateWithoutLogisticsShipmentsCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
   supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput
@@ -4593,6 +4799,8 @@ export type TenantMembershipUncheckedCreateWithoutLogisticsShipmentsCreatedInput
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
   supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput
@@ -4647,6 +4855,8 @@ export type TenantMembershipUpdateWithoutLogisticsShipmentsCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
   supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput
@@ -4685,6 +4895,8 @@ export type TenantMembershipUncheckedUpdateWithoutLogisticsShipmentsCreatedInput
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
   supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -4723,6 +4935,8 @@ export type TenantMembershipCreateWithoutSupportTicketsCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -4761,6 +4975,8 @@ export type TenantMembershipUncheckedCreateWithoutSupportTicketsCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -4815,6 +5031,8 @@ export type TenantMembershipUpdateWithoutSupportTicketsCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -4853,6 +5071,8 @@ export type TenantMembershipUncheckedUpdateWithoutSupportTicketsCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -4891,6 +5111,8 @@ export type TenantMembershipCreateWithoutSupportTicketMessagesInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -4929,6 +5151,8 @@ export type TenantMembershipUncheckedCreateWithoutSupportTicketMessagesInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -4983,6 +5207,8 @@ export type TenantMembershipUpdateWithoutSupportTicketMessagesInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -5021,6 +5247,8 @@ export type TenantMembershipUncheckedUpdateWithoutSupportTicketMessagesInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -5058,6 +5286,8 @@ export type TenantMembershipCreateWithoutChatRoomsCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -5096,6 +5326,8 @@ export type TenantMembershipUncheckedCreateWithoutChatRoomsCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -5150,6 +5382,8 @@ export type TenantMembershipUpdateWithoutChatRoomsCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -5188,6 +5422,8 @@ export type TenantMembershipUncheckedUpdateWithoutChatRoomsCreatedInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -5226,6 +5462,8 @@ export type TenantMembershipCreateWithoutChatRoomMembershipsInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -5264,6 +5502,8 @@ export type TenantMembershipUncheckedCreateWithoutChatRoomMembershipsInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -5318,6 +5558,8 @@ export type TenantMembershipUpdateWithoutChatRoomMembershipsInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -5356,6 +5598,8 @@ export type TenantMembershipUncheckedUpdateWithoutChatRoomMembershipsInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -5394,6 +5638,8 @@ export type TenantMembershipCreateWithoutChatMessagesSentInput = {
   chatRoomMemberships?: Prisma.ChatRoomMemberCreateNestedManyWithoutMembershipInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -5432,6 +5678,8 @@ export type TenantMembershipUncheckedCreateWithoutChatMessagesSentInput = {
   chatRoomMemberships?: Prisma.ChatRoomMemberUncheckedCreateNestedManyWithoutMembershipInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -5486,6 +5734,8 @@ export type TenantMembershipUpdateWithoutChatMessagesSentInput = {
   chatRoomMemberships?: Prisma.ChatRoomMemberUpdateManyWithoutMembershipNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -5524,6 +5774,8 @@ export type TenantMembershipUncheckedUpdateWithoutChatMessagesSentInput = {
   chatRoomMemberships?: Prisma.ChatRoomMemberUncheckedUpdateManyWithoutMembershipNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -5562,6 +5814,8 @@ export type TenantMembershipCreateWithoutOfficeMemosAuthoredInput = {
   chatRoomMemberships?: Prisma.ChatRoomMemberCreateNestedManyWithoutMembershipInput
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -5600,6 +5854,8 @@ export type TenantMembershipUncheckedCreateWithoutOfficeMemosAuthoredInput = {
   chatRoomMemberships?: Prisma.ChatRoomMemberUncheckedCreateNestedManyWithoutMembershipInput
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -5654,6 +5910,8 @@ export type TenantMembershipUpdateWithoutOfficeMemosAuthoredInput = {
   chatRoomMemberships?: Prisma.ChatRoomMemberUpdateManyWithoutMembershipNestedInput
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -5692,6 +5950,8 @@ export type TenantMembershipUncheckedUpdateWithoutOfficeMemosAuthoredInput = {
   chatRoomMemberships?: Prisma.ChatRoomMemberUncheckedUpdateManyWithoutMembershipNestedInput
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -5730,6 +5990,8 @@ export type TenantMembershipCreateWithoutOfficeMemoRecipientsInput = {
   chatRoomMemberships?: Prisma.ChatRoomMemberCreateNestedManyWithoutMembershipInput
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
@@ -5768,6 +6030,8 @@ export type TenantMembershipUncheckedCreateWithoutOfficeMemoRecipientsInput = {
   chatRoomMemberships?: Prisma.ChatRoomMemberUncheckedCreateNestedManyWithoutMembershipInput
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
   aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
@@ -5822,6 +6086,8 @@ export type TenantMembershipUpdateWithoutOfficeMemoRecipientsInput = {
   chatRoomMemberships?: Prisma.ChatRoomMemberUpdateManyWithoutMembershipNestedInput
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -5860,6 +6126,360 @@ export type TenantMembershipUncheckedUpdateWithoutOfficeMemoRecipientsInput = {
   chatRoomMemberships?: Prisma.ChatRoomMemberUncheckedUpdateManyWithoutMembershipNestedInput
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
+  aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput
+}
+
+export type TenantMembershipCreateWithoutTimesheetPeriodsReviewedInput = {
+  id?: string
+  status?: $Enums.MembershipStatus
+  isOwner?: boolean
+  joinedAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
+  user: Prisma.UserCreateNestedOneWithoutMembershipsInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutMembershipInput
+  crmActivities?: Prisma.CrmActivityCreateNestedManyWithoutCreatedByInput
+  crmStockMovements?: Prisma.CrmStockMovementCreateNestedManyWithoutCreatedByInput
+  crmInvoicesCreated?: Prisma.CrmInvoiceCreateNestedManyWithoutCreatedByInput
+  accountingJournalEntriesCreated?: Prisma.AccountingJournalEntryCreateNestedManyWithoutCreatedByInput
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareCreateNestedManyWithoutSharedWithInput
+  projectsCreated?: Prisma.ProjectCreateNestedManyWithoutCreatedByInput
+  projectsCompleted?: Prisma.ProjectCreateNestedManyWithoutCompletedByInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutMembershipInput
+  projectTasksCreated?: Prisma.ProjectTaskCreateNestedManyWithoutCreatedByInput
+  projectTasksCompleted?: Prisma.ProjectTaskCreateNestedManyWithoutCompletedByInput
+  projectTaskComments?: Prisma.ProjectTaskCommentCreateNestedManyWithoutAuthorInput
+  projectExpensesCreated?: Prisma.ProjectExpenseCreateNestedManyWithoutCreatedByInput
+  projectIncomesCreated?: Prisma.ProjectIncomeCreateNestedManyWithoutCreatedByInput
+  workflowRequestsCreated?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterInput
+  workflowActionsPerformed?: Prisma.WorkflowActionCreateNestedManyWithoutActorInput
+  calendarEntriesCreated?: Prisma.CalendarEntryCreateNestedManyWithoutCreatedByInput
+  chatRoomsCreated?: Prisma.ChatRoomCreateNestedManyWithoutCreatedByInput
+  chatRoomMemberships?: Prisma.ChatRoomMemberCreateNestedManyWithoutMembershipInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
+  officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryCreateNestedManyWithoutCreatedByInput
+  logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
+  aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
+  aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput
+}
+
+export type TenantMembershipUncheckedCreateWithoutTimesheetPeriodsReviewedInput = {
+  id?: string
+  tenantId: string
+  userId: string
+  status?: $Enums.MembershipStatus
+  isOwner?: boolean
+  joinedAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutMembershipInput
+  crmActivities?: Prisma.CrmActivityUncheckedCreateNestedManyWithoutCreatedByInput
+  crmStockMovements?: Prisma.CrmStockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  crmInvoicesCreated?: Prisma.CrmInvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  accountingJournalEntriesCreated?: Prisma.AccountingJournalEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutSharedWithInput
+  projectsCreated?: Prisma.ProjectUncheckedCreateNestedManyWithoutCreatedByInput
+  projectsCompleted?: Prisma.ProjectUncheckedCreateNestedManyWithoutCompletedByInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutMembershipInput
+  projectTasksCreated?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutCreatedByInput
+  projectTasksCompleted?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutCompletedByInput
+  projectTaskComments?: Prisma.ProjectTaskCommentUncheckedCreateNestedManyWithoutAuthorInput
+  projectExpensesCreated?: Prisma.ProjectExpenseUncheckedCreateNestedManyWithoutCreatedByInput
+  projectIncomesCreated?: Prisma.ProjectIncomeUncheckedCreateNestedManyWithoutCreatedByInput
+  workflowRequestsCreated?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workflowActionsPerformed?: Prisma.WorkflowActionUncheckedCreateNestedManyWithoutActorInput
+  calendarEntriesCreated?: Prisma.CalendarEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  chatRoomsCreated?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutCreatedByInput
+  chatRoomMemberships?: Prisma.ChatRoomMemberUncheckedCreateNestedManyWithoutMembershipInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
+  officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
+  aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
+  aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput
+}
+
+export type TenantMembershipCreateOrConnectWithoutTimesheetPeriodsReviewedInput = {
+  where: Prisma.TenantMembershipWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantMembershipCreateWithoutTimesheetPeriodsReviewedInput, Prisma.TenantMembershipUncheckedCreateWithoutTimesheetPeriodsReviewedInput>
+}
+
+export type TenantMembershipUpsertWithoutTimesheetPeriodsReviewedInput = {
+  update: Prisma.XOR<Prisma.TenantMembershipUpdateWithoutTimesheetPeriodsReviewedInput, Prisma.TenantMembershipUncheckedUpdateWithoutTimesheetPeriodsReviewedInput>
+  create: Prisma.XOR<Prisma.TenantMembershipCreateWithoutTimesheetPeriodsReviewedInput, Prisma.TenantMembershipUncheckedCreateWithoutTimesheetPeriodsReviewedInput>
+  where?: Prisma.TenantMembershipWhereInput
+}
+
+export type TenantMembershipUpdateToOneWithWhereWithoutTimesheetPeriodsReviewedInput = {
+  where?: Prisma.TenantMembershipWhereInput
+  data: Prisma.XOR<Prisma.TenantMembershipUpdateWithoutTimesheetPeriodsReviewedInput, Prisma.TenantMembershipUncheckedUpdateWithoutTimesheetPeriodsReviewedInput>
+}
+
+export type TenantMembershipUpdateWithoutTimesheetPeriodsReviewedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  isOwner?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutMembershipNestedInput
+  crmActivities?: Prisma.CrmActivityUpdateManyWithoutCreatedByNestedInput
+  crmStockMovements?: Prisma.CrmStockMovementUpdateManyWithoutCreatedByNestedInput
+  crmInvoicesCreated?: Prisma.CrmInvoiceUpdateManyWithoutCreatedByNestedInput
+  accountingJournalEntriesCreated?: Prisma.AccountingJournalEntryUpdateManyWithoutCreatedByNestedInput
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareUpdateManyWithoutSharedWithNestedInput
+  projectsCreated?: Prisma.ProjectUpdateManyWithoutCreatedByNestedInput
+  projectsCompleted?: Prisma.ProjectUpdateManyWithoutCompletedByNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutMembershipNestedInput
+  projectTasksCreated?: Prisma.ProjectTaskUpdateManyWithoutCreatedByNestedInput
+  projectTasksCompleted?: Prisma.ProjectTaskUpdateManyWithoutCompletedByNestedInput
+  projectTaskComments?: Prisma.ProjectTaskCommentUpdateManyWithoutAuthorNestedInput
+  projectExpensesCreated?: Prisma.ProjectExpenseUpdateManyWithoutCreatedByNestedInput
+  projectIncomesCreated?: Prisma.ProjectIncomeUpdateManyWithoutCreatedByNestedInput
+  workflowRequestsCreated?: Prisma.WorkflowRequestUpdateManyWithoutRequesterNestedInput
+  workflowActionsPerformed?: Prisma.WorkflowActionUpdateManyWithoutActorNestedInput
+  calendarEntriesCreated?: Prisma.CalendarEntryUpdateManyWithoutCreatedByNestedInput
+  chatRoomsCreated?: Prisma.ChatRoomUpdateManyWithoutCreatedByNestedInput
+  chatRoomMemberships?: Prisma.ChatRoomMemberUpdateManyWithoutMembershipNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
+  officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
+  logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
+  aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
+  aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput
+}
+
+export type TenantMembershipUncheckedUpdateWithoutTimesheetPeriodsReviewedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  isOwner?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutMembershipNestedInput
+  crmActivities?: Prisma.CrmActivityUncheckedUpdateManyWithoutCreatedByNestedInput
+  crmStockMovements?: Prisma.CrmStockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  crmInvoicesCreated?: Prisma.CrmInvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountingJournalEntriesCreated?: Prisma.AccountingJournalEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutSharedWithNestedInput
+  projectsCreated?: Prisma.ProjectUncheckedUpdateManyWithoutCreatedByNestedInput
+  projectsCompleted?: Prisma.ProjectUncheckedUpdateManyWithoutCompletedByNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutMembershipNestedInput
+  projectTasksCreated?: Prisma.ProjectTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  projectTasksCompleted?: Prisma.ProjectTaskUncheckedUpdateManyWithoutCompletedByNestedInput
+  projectTaskComments?: Prisma.ProjectTaskCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  projectExpensesCreated?: Prisma.ProjectExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
+  projectIncomesCreated?: Prisma.ProjectIncomeUncheckedUpdateManyWithoutCreatedByNestedInput
+  workflowRequestsCreated?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workflowActionsPerformed?: Prisma.WorkflowActionUncheckedUpdateManyWithoutActorNestedInput
+  calendarEntriesCreated?: Prisma.CalendarEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatRoomsCreated?: Prisma.ChatRoomUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatRoomMemberships?: Prisma.ChatRoomMemberUncheckedUpdateManyWithoutMembershipNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
+  officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
+  aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedUpdateManyWithoutCreatedByNestedInput
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedUpdateManyWithoutAuthorMembershipNestedInput
+}
+
+export type TenantMembershipCreateWithoutTimesheetManualEntriesCreatedInput = {
+  id?: string
+  status?: $Enums.MembershipStatus
+  isOwner?: boolean
+  joinedAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutMembershipsInput
+  user: Prisma.UserCreateNestedOneWithoutMembershipsInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutMembershipInput
+  crmActivities?: Prisma.CrmActivityCreateNestedManyWithoutCreatedByInput
+  crmStockMovements?: Prisma.CrmStockMovementCreateNestedManyWithoutCreatedByInput
+  crmInvoicesCreated?: Prisma.CrmInvoiceCreateNestedManyWithoutCreatedByInput
+  accountingJournalEntriesCreated?: Prisma.AccountingJournalEntryCreateNestedManyWithoutCreatedByInput
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareCreateNestedManyWithoutSharedWithInput
+  projectsCreated?: Prisma.ProjectCreateNestedManyWithoutCreatedByInput
+  projectsCompleted?: Prisma.ProjectCreateNestedManyWithoutCompletedByInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutMembershipInput
+  projectTasksCreated?: Prisma.ProjectTaskCreateNestedManyWithoutCreatedByInput
+  projectTasksCompleted?: Prisma.ProjectTaskCreateNestedManyWithoutCompletedByInput
+  projectTaskComments?: Prisma.ProjectTaskCommentCreateNestedManyWithoutAuthorInput
+  projectExpensesCreated?: Prisma.ProjectExpenseCreateNestedManyWithoutCreatedByInput
+  projectIncomesCreated?: Prisma.ProjectIncomeCreateNestedManyWithoutCreatedByInput
+  workflowRequestsCreated?: Prisma.WorkflowRequestCreateNestedManyWithoutRequesterInput
+  workflowActionsPerformed?: Prisma.WorkflowActionCreateNestedManyWithoutActorInput
+  calendarEntriesCreated?: Prisma.CalendarEntryCreateNestedManyWithoutCreatedByInput
+  chatRoomsCreated?: Prisma.ChatRoomCreateNestedManyWithoutCreatedByInput
+  chatRoomMemberships?: Prisma.ChatRoomMemberCreateNestedManyWithoutMembershipInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  officeMemosAuthored?: Prisma.OfficeMemoCreateNestedManyWithoutAuthorInput
+  officeMemoRecipients?: Prisma.OfficeMemoRecipientCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodCreateNestedManyWithoutReviewedByInput
+  logisticsShipmentsCreated?: Prisma.LogisticsShipmentCreateNestedManyWithoutCreatedByInput
+  aiConversations?: Prisma.AiConversationCreateNestedManyWithoutMembershipInput
+  aiCreditBalance?: Prisma.AiCreditBalanceCreateNestedOneWithoutMembershipInput
+  supportTicketsCreated?: Prisma.SupportTicketCreateNestedManyWithoutCreatedByInput
+  supportTicketMessages?: Prisma.SupportTicketMessageCreateNestedManyWithoutAuthorMembershipInput
+}
+
+export type TenantMembershipUncheckedCreateWithoutTimesheetManualEntriesCreatedInput = {
+  id?: string
+  tenantId: string
+  userId: string
+  status?: $Enums.MembershipStatus
+  isOwner?: boolean
+  joinedAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutMembershipInput
+  crmActivities?: Prisma.CrmActivityUncheckedCreateNestedManyWithoutCreatedByInput
+  crmStockMovements?: Prisma.CrmStockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  crmInvoicesCreated?: Prisma.CrmInvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  accountingJournalEntriesCreated?: Prisma.AccountingJournalEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutSharedWithInput
+  projectsCreated?: Prisma.ProjectUncheckedCreateNestedManyWithoutCreatedByInput
+  projectsCompleted?: Prisma.ProjectUncheckedCreateNestedManyWithoutCompletedByInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutMembershipInput
+  projectTasksCreated?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutCreatedByInput
+  projectTasksCompleted?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutCompletedByInput
+  projectTaskComments?: Prisma.ProjectTaskCommentUncheckedCreateNestedManyWithoutAuthorInput
+  projectExpensesCreated?: Prisma.ProjectExpenseUncheckedCreateNestedManyWithoutCreatedByInput
+  projectIncomesCreated?: Prisma.ProjectIncomeUncheckedCreateNestedManyWithoutCreatedByInput
+  workflowRequestsCreated?: Prisma.WorkflowRequestUncheckedCreateNestedManyWithoutRequesterInput
+  workflowActionsPerformed?: Prisma.WorkflowActionUncheckedCreateNestedManyWithoutActorInput
+  calendarEntriesCreated?: Prisma.CalendarEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  chatRoomsCreated?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutCreatedByInput
+  chatRoomMemberships?: Prisma.ChatRoomMemberUncheckedCreateNestedManyWithoutMembershipInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  officeMemosAuthored?: Prisma.OfficeMemoUncheckedCreateNestedManyWithoutAuthorInput
+  officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedCreateNestedManyWithoutMembershipInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedCreateNestedManyWithoutReviewedByInput
+  logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedCreateNestedManyWithoutCreatedByInput
+  aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutMembershipInput
+  aiCreditBalance?: Prisma.AiCreditBalanceUncheckedCreateNestedOneWithoutMembershipInput
+  supportTicketsCreated?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutCreatedByInput
+  supportTicketMessages?: Prisma.SupportTicketMessageUncheckedCreateNestedManyWithoutAuthorMembershipInput
+}
+
+export type TenantMembershipCreateOrConnectWithoutTimesheetManualEntriesCreatedInput = {
+  where: Prisma.TenantMembershipWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantMembershipCreateWithoutTimesheetManualEntriesCreatedInput, Prisma.TenantMembershipUncheckedCreateWithoutTimesheetManualEntriesCreatedInput>
+}
+
+export type TenantMembershipUpsertWithoutTimesheetManualEntriesCreatedInput = {
+  update: Prisma.XOR<Prisma.TenantMembershipUpdateWithoutTimesheetManualEntriesCreatedInput, Prisma.TenantMembershipUncheckedUpdateWithoutTimesheetManualEntriesCreatedInput>
+  create: Prisma.XOR<Prisma.TenantMembershipCreateWithoutTimesheetManualEntriesCreatedInput, Prisma.TenantMembershipUncheckedCreateWithoutTimesheetManualEntriesCreatedInput>
+  where?: Prisma.TenantMembershipWhereInput
+}
+
+export type TenantMembershipUpdateToOneWithWhereWithoutTimesheetManualEntriesCreatedInput = {
+  where?: Prisma.TenantMembershipWhereInput
+  data: Prisma.XOR<Prisma.TenantMembershipUpdateWithoutTimesheetManualEntriesCreatedInput, Prisma.TenantMembershipUncheckedUpdateWithoutTimesheetManualEntriesCreatedInput>
+}
+
+export type TenantMembershipUpdateWithoutTimesheetManualEntriesCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  isOwner?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipsNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutMembershipsNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutMembershipNestedInput
+  crmActivities?: Prisma.CrmActivityUpdateManyWithoutCreatedByNestedInput
+  crmStockMovements?: Prisma.CrmStockMovementUpdateManyWithoutCreatedByNestedInput
+  crmInvoicesCreated?: Prisma.CrmInvoiceUpdateManyWithoutCreatedByNestedInput
+  accountingJournalEntriesCreated?: Prisma.AccountingJournalEntryUpdateManyWithoutCreatedByNestedInput
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareUpdateManyWithoutSharedWithNestedInput
+  projectsCreated?: Prisma.ProjectUpdateManyWithoutCreatedByNestedInput
+  projectsCompleted?: Prisma.ProjectUpdateManyWithoutCompletedByNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutMembershipNestedInput
+  projectTasksCreated?: Prisma.ProjectTaskUpdateManyWithoutCreatedByNestedInput
+  projectTasksCompleted?: Prisma.ProjectTaskUpdateManyWithoutCompletedByNestedInput
+  projectTaskComments?: Prisma.ProjectTaskCommentUpdateManyWithoutAuthorNestedInput
+  projectExpensesCreated?: Prisma.ProjectExpenseUpdateManyWithoutCreatedByNestedInput
+  projectIncomesCreated?: Prisma.ProjectIncomeUpdateManyWithoutCreatedByNestedInput
+  workflowRequestsCreated?: Prisma.WorkflowRequestUpdateManyWithoutRequesterNestedInput
+  workflowActionsPerformed?: Prisma.WorkflowActionUpdateManyWithoutActorNestedInput
+  calendarEntriesCreated?: Prisma.CalendarEntryUpdateManyWithoutCreatedByNestedInput
+  chatRoomsCreated?: Prisma.ChatRoomUpdateManyWithoutCreatedByNestedInput
+  chatRoomMemberships?: Prisma.ChatRoomMemberUpdateManyWithoutMembershipNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
+  officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
+  aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
+  aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
+  supportTicketsCreated?: Prisma.SupportTicketUpdateManyWithoutCreatedByNestedInput
+  supportTicketMessages?: Prisma.SupportTicketMessageUpdateManyWithoutAuthorMembershipNestedInput
+}
+
+export type TenantMembershipUncheckedUpdateWithoutTimesheetManualEntriesCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMembershipStatusFieldUpdateOperationsInput | $Enums.MembershipStatus
+  isOwner?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutMembershipNestedInput
+  crmActivities?: Prisma.CrmActivityUncheckedUpdateManyWithoutCreatedByNestedInput
+  crmStockMovements?: Prisma.CrmStockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  crmInvoicesCreated?: Prisma.CrmInvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountingJournalEntriesCreated?: Prisma.AccountingJournalEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  tenantMediaSharesReceived?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutSharedWithNestedInput
+  projectsCreated?: Prisma.ProjectUncheckedUpdateManyWithoutCreatedByNestedInput
+  projectsCompleted?: Prisma.ProjectUncheckedUpdateManyWithoutCompletedByNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutMembershipNestedInput
+  projectTasksCreated?: Prisma.ProjectTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  projectTasksCompleted?: Prisma.ProjectTaskUncheckedUpdateManyWithoutCompletedByNestedInput
+  projectTaskComments?: Prisma.ProjectTaskCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  projectExpensesCreated?: Prisma.ProjectExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
+  projectIncomesCreated?: Prisma.ProjectIncomeUncheckedUpdateManyWithoutCreatedByNestedInput
+  workflowRequestsCreated?: Prisma.WorkflowRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  workflowActionsPerformed?: Prisma.WorkflowActionUncheckedUpdateManyWithoutActorNestedInput
+  calendarEntriesCreated?: Prisma.CalendarEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatRoomsCreated?: Prisma.ChatRoomUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatRoomMemberships?: Prisma.ChatRoomMemberUncheckedUpdateManyWithoutMembershipNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
+  officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -5909,6 +6529,8 @@ export type TenantMembershipUpdateWithoutTenantInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -5947,6 +6569,8 @@ export type TenantMembershipUncheckedUpdateWithoutTenantInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -6007,6 +6631,8 @@ export type TenantMembershipUpdateWithoutUserInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUpdateOneWithoutMembershipNestedInput
@@ -6045,6 +6671,8 @@ export type TenantMembershipUncheckedUpdateWithoutUserInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   officeMemosAuthored?: Prisma.OfficeMemoUncheckedUpdateManyWithoutAuthorNestedInput
   officeMemoRecipients?: Prisma.OfficeMemoRecipientUncheckedUpdateManyWithoutMembershipNestedInput
+  timesheetPeriodsReviewed?: Prisma.TimesheetPeriodUncheckedUpdateManyWithoutReviewedByNestedInput
+  timesheetManualEntriesCreated?: Prisma.TimesheetManualEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   logisticsShipmentsCreated?: Prisma.LogisticsShipmentUncheckedUpdateManyWithoutCreatedByNestedInput
   aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutMembershipNestedInput
   aiCreditBalance?: Prisma.AiCreditBalanceUncheckedUpdateOneWithoutMembershipNestedInput
@@ -6091,6 +6719,8 @@ export type TenantMembershipCountOutputType = {
   chatMessagesSent: number
   officeMemosAuthored: number
   officeMemoRecipients: number
+  timesheetPeriodsReviewed: number
+  timesheetManualEntriesCreated: number
   logisticsShipmentsCreated: number
   aiConversations: number
   supportTicketsCreated: number
@@ -6120,6 +6750,8 @@ export type TenantMembershipCountOutputTypeSelect<ExtArgs extends runtime.Types.
   chatMessagesSent?: boolean | TenantMembershipCountOutputTypeCountChatMessagesSentArgs
   officeMemosAuthored?: boolean | TenantMembershipCountOutputTypeCountOfficeMemosAuthoredArgs
   officeMemoRecipients?: boolean | TenantMembershipCountOutputTypeCountOfficeMemoRecipientsArgs
+  timesheetPeriodsReviewed?: boolean | TenantMembershipCountOutputTypeCountTimesheetPeriodsReviewedArgs
+  timesheetManualEntriesCreated?: boolean | TenantMembershipCountOutputTypeCountTimesheetManualEntriesCreatedArgs
   logisticsShipmentsCreated?: boolean | TenantMembershipCountOutputTypeCountLogisticsShipmentsCreatedArgs
   aiConversations?: boolean | TenantMembershipCountOutputTypeCountAiConversationsArgs
   supportTicketsCreated?: boolean | TenantMembershipCountOutputTypeCountSupportTicketsCreatedArgs
@@ -6293,6 +6925,20 @@ export type TenantMembershipCountOutputTypeCountOfficeMemoRecipientsArgs<ExtArgs
 /**
  * TenantMembershipCountOutputType without action
  */
+export type TenantMembershipCountOutputTypeCountTimesheetPeriodsReviewedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TimesheetPeriodWhereInput
+}
+
+/**
+ * TenantMembershipCountOutputType without action
+ */
+export type TenantMembershipCountOutputTypeCountTimesheetManualEntriesCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TimesheetManualEntryWhereInput
+}
+
+/**
+ * TenantMembershipCountOutputType without action
+ */
 export type TenantMembershipCountOutputTypeCountLogisticsShipmentsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.LogisticsShipmentWhereInput
 }
@@ -6353,6 +6999,8 @@ export type TenantMembershipSelect<ExtArgs extends runtime.Types.Extensions.Inte
   chatMessagesSent?: boolean | Prisma.TenantMembership$chatMessagesSentArgs<ExtArgs>
   officeMemosAuthored?: boolean | Prisma.TenantMembership$officeMemosAuthoredArgs<ExtArgs>
   officeMemoRecipients?: boolean | Prisma.TenantMembership$officeMemoRecipientsArgs<ExtArgs>
+  timesheetPeriodsReviewed?: boolean | Prisma.TenantMembership$timesheetPeriodsReviewedArgs<ExtArgs>
+  timesheetManualEntriesCreated?: boolean | Prisma.TenantMembership$timesheetManualEntriesCreatedArgs<ExtArgs>
   logisticsShipmentsCreated?: boolean | Prisma.TenantMembership$logisticsShipmentsCreatedArgs<ExtArgs>
   aiConversations?: boolean | Prisma.TenantMembership$aiConversationsArgs<ExtArgs>
   aiCreditBalance?: boolean | Prisma.TenantMembership$aiCreditBalanceArgs<ExtArgs>
@@ -6427,6 +7075,8 @@ export type TenantMembershipInclude<ExtArgs extends runtime.Types.Extensions.Int
   chatMessagesSent?: boolean | Prisma.TenantMembership$chatMessagesSentArgs<ExtArgs>
   officeMemosAuthored?: boolean | Prisma.TenantMembership$officeMemosAuthoredArgs<ExtArgs>
   officeMemoRecipients?: boolean | Prisma.TenantMembership$officeMemoRecipientsArgs<ExtArgs>
+  timesheetPeriodsReviewed?: boolean | Prisma.TenantMembership$timesheetPeriodsReviewedArgs<ExtArgs>
+  timesheetManualEntriesCreated?: boolean | Prisma.TenantMembership$timesheetManualEntriesCreatedArgs<ExtArgs>
   logisticsShipmentsCreated?: boolean | Prisma.TenantMembership$logisticsShipmentsCreatedArgs<ExtArgs>
   aiConversations?: boolean | Prisma.TenantMembership$aiConversationsArgs<ExtArgs>
   aiCreditBalance?: boolean | Prisma.TenantMembership$aiCreditBalanceArgs<ExtArgs>
@@ -6470,6 +7120,8 @@ export type $TenantMembershipPayload<ExtArgs extends runtime.Types.Extensions.In
     chatMessagesSent: Prisma.$ChatMessagePayload<ExtArgs>[]
     officeMemosAuthored: Prisma.$OfficeMemoPayload<ExtArgs>[]
     officeMemoRecipients: Prisma.$OfficeMemoRecipientPayload<ExtArgs>[]
+    timesheetPeriodsReviewed: Prisma.$TimesheetPeriodPayload<ExtArgs>[]
+    timesheetManualEntriesCreated: Prisma.$TimesheetManualEntryPayload<ExtArgs>[]
     logisticsShipmentsCreated: Prisma.$LogisticsShipmentPayload<ExtArgs>[]
     aiConversations: Prisma.$AiConversationPayload<ExtArgs>[]
     aiCreditBalance: Prisma.$AiCreditBalancePayload<ExtArgs> | null
@@ -6904,6 +7556,8 @@ export interface Prisma__TenantMembershipClient<T, Null = never, ExtArgs extends
   chatMessagesSent<T extends Prisma.TenantMembership$chatMessagesSentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantMembership$chatMessagesSentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   officeMemosAuthored<T extends Prisma.TenantMembership$officeMemosAuthoredArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantMembership$officeMemosAuthoredArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfficeMemoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   officeMemoRecipients<T extends Prisma.TenantMembership$officeMemoRecipientsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantMembership$officeMemoRecipientsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfficeMemoRecipientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  timesheetPeriodsReviewed<T extends Prisma.TenantMembership$timesheetPeriodsReviewedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantMembership$timesheetPeriodsReviewedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimesheetPeriodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  timesheetManualEntriesCreated<T extends Prisma.TenantMembership$timesheetManualEntriesCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantMembership$timesheetManualEntriesCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimesheetManualEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   logisticsShipmentsCreated<T extends Prisma.TenantMembership$logisticsShipmentsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantMembership$logisticsShipmentsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LogisticsShipmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   aiConversations<T extends Prisma.TenantMembership$aiConversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantMembership$aiConversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AiConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   aiCreditBalance<T extends Prisma.TenantMembership$aiCreditBalanceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantMembership$aiCreditBalanceArgs<ExtArgs>>): Prisma.Prisma__AiCreditBalanceClient<runtime.Types.Result.GetResult<Prisma.$AiCreditBalancePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -7873,6 +8527,54 @@ export type TenantMembership$officeMemoRecipientsArgs<ExtArgs extends runtime.Ty
   take?: number
   skip?: number
   distinct?: Prisma.OfficeMemoRecipientScalarFieldEnum | Prisma.OfficeMemoRecipientScalarFieldEnum[]
+}
+
+/**
+ * TenantMembership.timesheetPeriodsReviewed
+ */
+export type TenantMembership$timesheetPeriodsReviewedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TimesheetPeriod
+   */
+  select?: Prisma.TimesheetPeriodSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TimesheetPeriod
+   */
+  omit?: Prisma.TimesheetPeriodOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TimesheetPeriodInclude<ExtArgs> | null
+  where?: Prisma.TimesheetPeriodWhereInput
+  orderBy?: Prisma.TimesheetPeriodOrderByWithRelationInput | Prisma.TimesheetPeriodOrderByWithRelationInput[]
+  cursor?: Prisma.TimesheetPeriodWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TimesheetPeriodScalarFieldEnum | Prisma.TimesheetPeriodScalarFieldEnum[]
+}
+
+/**
+ * TenantMembership.timesheetManualEntriesCreated
+ */
+export type TenantMembership$timesheetManualEntriesCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TimesheetManualEntry
+   */
+  select?: Prisma.TimesheetManualEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TimesheetManualEntry
+   */
+  omit?: Prisma.TimesheetManualEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TimesheetManualEntryInclude<ExtArgs> | null
+  where?: Prisma.TimesheetManualEntryWhereInput
+  orderBy?: Prisma.TimesheetManualEntryOrderByWithRelationInput | Prisma.TimesheetManualEntryOrderByWithRelationInput[]
+  cursor?: Prisma.TimesheetManualEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TimesheetManualEntryScalarFieldEnum | Prisma.TimesheetManualEntryScalarFieldEnum[]
 }
 
 /**

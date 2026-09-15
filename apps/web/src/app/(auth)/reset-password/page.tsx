@@ -7,7 +7,7 @@ import {
   resetPasswordFormSchema,
   type ResetPasswordFormInput,
 } from '@saas/validation';
-import { Button, Input } from '@saas/ui';
+import { Button, Input, ThemeToggle } from '@saas/ui';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Eye, EyeOff } from 'lucide-react';
 import Link from 'next/link';
@@ -89,8 +89,8 @@ function ResetPasswordForm() {
         title="Reset link missing"
         description="This page needs a valid reset link from your email."
       >
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <p className="text-sm text-slate-600">
+        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+          <p className="text-sm text-slate-600 dark:text-slate-300">
             Request a new password reset and use the link we send you. Links
             expire after 1 hour.
           </p>
@@ -112,8 +112,8 @@ function ResetPasswordForm() {
         title="Password updated"
         description="You can now sign in with your new password."
       >
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <p className="rounded-xl bg-emerald-50 px-3 py-3 text-sm text-emerald-800">
+        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+          <p className="rounded-xl bg-emerald-50 px-3 py-3 text-sm text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
             Your password was reset successfully. Any other signed-in sessions
             have been signed out.
           </p>
@@ -136,16 +136,16 @@ function ResetPasswordForm() {
     >
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+        className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900"
       >
         {error ? (
           <div className="space-y-3">
-            <div className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">
+            <div className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:bg-rose-950/50 dark:text-rose-300">
               {error}
             </div>
             <Link
               href="/forgot-password"
-              className="block text-center text-sm font-semibold text-brand-600 hover:text-brand-700"
+              className="block text-center text-sm font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400"
             >
               Request a new reset link
             </Link>
@@ -184,7 +184,7 @@ function ResetPasswordForm() {
           {...register('confirmPassword')}
         />
 
-        <p className="text-xs leading-relaxed text-slate-500">
+        <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
           Use at least 8 characters, including an uppercase letter, a lowercase
           letter, and a number.
         </p>
@@ -211,25 +211,32 @@ function AuthPage({
   children: ReactNode;
 }) {
   return (
-    <main className="auth-page flex min-h-screen items-center justify-center bg-gradient-to-br from-brand-50 via-white to-orange-50 px-4">
+    <main className="auth-page relative flex min-h-screen items-center justify-center bg-gradient-to-br from-brand-50 via-white to-orange-50 px-4 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+      <div className="absolute top-4 right-4 z-10 sm:top-6 sm:right-6">
+        <ThemeToggle />
+      </div>
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
           <div className="mx-auto mb-4 flex justify-center">
             <AppLogo href="/" variant="login" showName />
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">{title}</h1>
-          <p className="mt-1 text-sm text-slate-500">{description}</p>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+            {title}
+          </h1>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            {description}
+          </p>
         </div>
         {children}
-        <p className="mt-6 text-center text-sm text-slate-500">
+        <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
           <Link
             href="/login"
-            className="font-semibold text-brand-600 hover:text-brand-700"
+            className="font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400"
           >
             Back to sign in
           </Link>
         </p>
-        <p className="mt-4 text-center text-xs text-slate-400">
+        <p className="mt-4 text-center text-xs text-slate-400 dark:text-slate-500">
           Workspace Engine
         </p>
       </div>
@@ -241,7 +248,7 @@ export default function ResetPasswordPage() {
   return (
     <Suspense
       fallback={
-        <main className="auth-page flex min-h-screen items-center justify-center bg-gradient-to-br from-brand-50 via-white to-orange-50 px-4">
+        <main className="auth-page flex min-h-screen items-center justify-center bg-gradient-to-br from-brand-50 via-white to-orange-50 px-4 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
         </main>
       }

@@ -44,7 +44,7 @@ export function ValueProposition() {
               key={card.title}
               className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
             >
-              <div className="mb-4 inline-flex rounded-2xl bg-brand-50 p-3 text-brand-600 dark:bg-brand-950/40 dark:text-brand-300">
+              <div className="mb-4 inline-flex rounded-2xl bg-brand-50 p-3 text-brand-600 dark:bg-brand-950 dark:text-brand-300">
                 <card.icon className="h-5 w-5" />
               </div>
               <h3 className="text-lg font-semibold text-slate-900 dark:text-white">

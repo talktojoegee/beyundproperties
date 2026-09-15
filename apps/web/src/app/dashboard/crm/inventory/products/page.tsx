@@ -21,7 +21,7 @@ import {
 } from '@saas/ui';
 import { Eye, Plus } from 'lucide-react';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { Suspense, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 
 const STOCK_TONES: Record<string, 'green' | 'amber' | 'red' | 'gray'> = {
@@ -35,7 +35,7 @@ const TYPE_LABELS = Object.fromEntries(
   CRM_PRODUCT_TYPES.map((item) => [item.value, item.label]),
 );
 
-export default function CrmProductsPage() {
+function CrmProductsPage() {
   const searchParams = useSearchParams();
   const [searchInput, setSearchInput] = useState('');
   const [search, setSearch] = useState('');
@@ -219,5 +219,19 @@ export default function CrmProductsPage() {
         </div>
       ) : null}
     </>
+  );
+}
+
+export default function CrmProductsRoute() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-[40vh] items-center justify-center">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+        </div>
+      }
+    >
+      <CrmProductsPage />
+    </Suspense>
   );
 }

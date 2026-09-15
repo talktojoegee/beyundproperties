@@ -1239,3 +1239,14 @@ export const OfficeMemoAudience = {
 } as const
 
 export type OfficeMemoAudience = (typeof OfficeMemoAudience)[keyof typeof OfficeMemoAudience]
+
+
+export const TimesheetPeriodStatus = {
+  open: 'open',
+  submitted: 'submitted',
+  approved: 'approved',
+  rejected: 'rejected',
+  locked: 'locked'
+} as const
+
+export type TimesheetPeriodStatus = (typeof TimesheetPeriodStatus)[keyof typeof TimesheetPeriodStatus]

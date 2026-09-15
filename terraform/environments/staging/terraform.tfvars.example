@@ -1,0 +1,32 @@
+aws_region   = "eu-west-1"
+project_name = "workspace-engine"
+environment  = "staging"
+
+root_domain         = "staging.example.com"
+create_route53_zone = true
+app_subdomain       = "app"
+api_subdomain       = "api"
+admin_subdomain     = "admin"
+
+# Cheaper staging footprint
+vpc_cidr             = "10.50.0.0/16"
+az_count             = 2
+nat_gateway_strategy = "single"
+
+api_desired_count = 2
+api_min_count     = 1
+api_max_count     = 8
+web_desired_count = 2
+web_min_count     = 1
+web_max_count     = 6
+
+db_instance_class        = "db.t4g.medium"
+db_multi_az              = false
+db_allocated_storage     = 50
+db_max_allocated_storage = 200
+redis_node_type          = "cache.t4g.micro"
+redis_num_cache_clusters = 1
+
+enable_waf = true
+github_org  = "YOUR_GITHUB_ORG"
+github_repo = "workspace-engine"

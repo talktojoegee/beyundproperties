@@ -979,3 +979,18 @@ export type OfficeMemoRecipient = Prisma.OfficeMemoRecipientModel
  * 
  */
 export type InAppNotification = Prisma.InAppNotificationModel
+/**
+ * Model TimesheetSettings
+ * 
+ */
+export type TimesheetSettings = Prisma.TimesheetSettingsModel
+/**
+ * Model TimesheetPeriod
+ * 
+ */
+export type TimesheetPeriod = Prisma.TimesheetPeriodModel
+/**
+ * Model TimesheetManualEntry
+ * 
+ */
+export type TimesheetManualEntry = Prisma.TimesheetManualEntryModel

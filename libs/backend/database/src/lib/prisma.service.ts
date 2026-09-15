@@ -1,18 +1,44 @@
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { Pool } from 'pg';
+import { existsSync, readFileSync } from 'fs';
+import { Pool, type PoolConfig } from 'pg';
 import { PrismaClient, Prisma } from '../generated/prisma/client';
 import { createTenantScopingExtension } from './extensions/tenant-scoping.extension';
 
+function buildPoolConfig(connectionString: string): PoolConfig {
+  const wantsSsl = /([?&])sslmode=(require|verify-ca|verify-full)/i.test(
+    connectionString,
+  );
+  if (!wantsSsl) {
+    return { connectionString };
+  }
+
+  // Amazon RDS presents a cert chain that Node/Alpine does not trust by default.
+  // Prefer the RDS global CA bundle (baked into the API image); allow opt-out via env.
+  const rejectUnauthorized =
+    process.env.DATABASE_SSL_REJECT_UNAUTHORIZED !== 'false';
+  const caPath =
+    process.env.RDS_CA_BUNDLE_PATH ?? '/etc/ssl/certs/rds-global-bundle.pem';
+  const ca = existsSync(caPath) ? readFileSync(caPath, 'utf8') : undefined;
+
+  return {
+    connectionString,
+    ssl: {
+      rejectUnauthorized: ca ? rejectUnauthorized : false,
+      ...(ca ? { ca } : {}),
+    },
+  };
+}
+
 @Injectable()
-export class PrismaService implements OnModuleInit, OnModuleDestroy {
+export class PrismaService implements OnModuleDestroy, OnModuleInit {
   private readonly pool: Pool;
   private readonly db: PrismaClient;
 
   constructor(configService: ConfigService) {
     const connectionString = configService.getOrThrow<string>('DATABASE_URL');
-    this.pool = new Pool({ connectionString });
+    this.pool = new Pool(buildPoolConfig(connectionString));
     const adapter = new PrismaPg(this.pool);
     const base = new PrismaClient({ adapter });
     this.db = base.$extends(
@@ -348,6 +374,18 @@ export class PrismaService implements OnModuleInit, OnModuleDestroy {
 
   get hrAttendanceSettings() {
     return this.db.hrAttendanceSettings;
+  }
+
+  get timesheetSettings() {
+    return this.db.timesheetSettings;
+  }
+
+  get timesheetPeriod() {
+    return this.db.timesheetPeriod;
+  }
+
+  get timesheetManualEntry() {
+    return this.db.timesheetManualEntry;
   }
 
   get hrPayslip() {

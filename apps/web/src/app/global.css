@@ -20,7 +20,8 @@
   --color-brand-600: #c00000;
   --color-brand-700: #990000;
   --color-brand-800: #4a0a0a;
-  --color-brand-900: #0a0a0a;
+  --color-brand-900: #1a0606;
+  --color-brand-950: #0c0303;
 
   --color-flame: #c00000;
   --color-flame-orange: #f99d1c;
@@ -225,9 +226,13 @@ label[for] {
   cursor: pointer;
 }
 
-/* Auth pages are always light (matches church/web login) */
+/* Auth pages follow the shared theme (html.dark / chms-theme) */
 .auth-page {
   color-scheme: light;
+}
+
+.dark .auth-page {
+  color-scheme: dark;
 }
 
 .auth-page
@@ -243,18 +248,46 @@ label[for] {
   border-color: #cbd5e1 !important;
 }
 
+.dark
+  .auth-page
+  input:not([type='checkbox']):not([type='radio']):not([type='submit']):not(
+    [type='button']
+  ):not([type='hidden']):not([type='file']),
+.dark .auth-page textarea,
+.dark .auth-page select {
+  background-color: #020617 !important;
+  color: #f1f5f9 !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
+  caret-color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+
 .auth-page input:not([type='checkbox']):not([type='radio'])::placeholder,
 .auth-page textarea::placeholder {
   color: #94a3b8 !important;
   -webkit-text-fill-color: #94a3b8 !important;
 }
 
+.dark .auth-page input:not([type='checkbox']):not([type='radio'])::placeholder,
+.dark .auth-page textarea::placeholder {
+  color: #64748b !important;
+  -webkit-text-fill-color: #64748b !important;
+}
+
 .auth-page label {
   color: #334155 !important;
 }
 
+.dark .auth-page label {
+  color: #cbd5e1 !important;
+}
+
 .auth-page .auth-brand-name {
   color: #0a0a0a !important;
+}
+
+.dark .auth-page .auth-brand-name {
+  color: #f8fafc !important;
 }
 
 .auth-page .auth-submit {

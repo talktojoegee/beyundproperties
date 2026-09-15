@@ -33,6 +33,61 @@ export class RolesController {
     return this.roleService.listRoles(tenant.tenantId!);
   }
 
+  @Get('custom')
+  @RequirePermissions(PERMISSIONS.ROLE_READ)
+  listCustom(@CurrentTenant() tenant: TenantContextData) {
+    return this.roleService.listCustomRoles(tenant.tenantId!);
+  }
+
+  @Get('manageable')
+  @RequirePermissions(PERMISSIONS.ROLE_READ)
+  listManageable(@CurrentTenant() tenant: TenantContextData) {
+    return this.roleService.listManageableRoles(tenant.tenantId!);
+  }
+
+  @Get('assignable')
+  @RequirePermissions(PERMISSIONS.USER_UPDATE)
+  listAssignable(@CurrentTenant() tenant: TenantContextData) {
+    return this.roleService.listAssignableRoles(tenant.tenantId!);
+  }
+
+  @Get('memberships')
+  @RequirePermissions(PERMISSIONS.USER_UPDATE)
+  listMemberships(@CurrentTenant() tenant: TenantContextData) {
+    return this.roleService.listMembershipsWithRoles(tenant.tenantId!);
+  }
+
+  @Post('memberships/:membershipId/assign')
+  @RequirePermissions(PERMISSIONS.USER_UPDATE)
+  async assignToMember(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('membershipId') membershipId: string,
+    @Body(ZodBody(assignMemberRoleSchema))
+    body: ReturnType<typeof assignMemberRoleSchema.parse>,
+  ) {
+    await this.roleService.assignRoleToMembership(
+      tenant.tenantId!,
+      membershipId,
+      body.roleId,
+    );
+    return { message: 'Role assigned' };
+  }
+
+  @Delete('memberships/:membershipId/roles/:roleId')
+  @RequirePermissions(PERMISSIONS.USER_UPDATE)
+  async unassignFromMember(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('membershipId') membershipId: string,
+    @Param('roleId') roleId: string,
+  ) {
+    await this.roleService.unassignRoleFromMembership(
+      tenant.tenantId!,
+      membershipId,
+      roleId,
+    );
+    return { message: 'Role removed' };
+  }
+
   @Post()
   @RequirePermissions(PERMISSIONS.ROLE_CREATE)
   create(
@@ -75,19 +130,12 @@ export class RolesController {
     return this.roleService.setRolePermissions(tenant.tenantId!, id, body);
   }
 
-  @Post('memberships/:membershipId/assign')
-  @RequirePermissions(PERMISSIONS.USER_UPDATE)
-  async assignToMember(
+  @Post(':id/reset')
+  @RequirePermissions(PERMISSIONS.ROLE_UPDATE)
+  resetToDefault(
     @CurrentTenant() tenant: TenantContextData,
-    @Param('membershipId') membershipId: string,
-    @Body(ZodBody(assignMemberRoleSchema))
-    body: ReturnType<typeof assignMemberRoleSchema.parse>,
+    @Param('id') id: string,
   ) {
-    await this.roleService.assignRoleToMembership(
-      tenant.tenantId!,
-      membershipId,
-      body.roleId,
-    );
-    return { message: 'Role assigned' };
+    return this.roleService.resetRoleToDefault(tenant.tenantId!, id);
   }
 }

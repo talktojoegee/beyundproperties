@@ -34,6 +34,7 @@ import {
   Calendar,
   ClipboardCheck,
   ClipboardList,
+  Clock,
   GitBranch,
   CreditCard,
   FolderKanban,
@@ -42,7 +43,6 @@ import {
   Mail,
   MessageSquare,
   Package,
-  Search,
   Settings,
   ScrollText,
   Store,
@@ -61,12 +61,12 @@ const iconMap: Record<string, LucideIcon> = {
   package: Package,
   payroll: CreditCard,
   leave: Calendar,
-  inspection: Search,
+  clock: Clock,
   agents: UserCheck,
   tenancy: Building2,
   ownership: Users,
-  'rent-collection': CreditCard,
-  visitors: UserCheck,
+  visitors: Clock,
+  timesheet: Clock,
   messaging: Mail,
   memo: ScrollText,
   'bulk-sms': MessageSquare,
@@ -517,6 +517,14 @@ const DEDICATED_ADDON_NAV_OVERRIDES: Record<string, RegistryNavItemDto> = {
     permission: 'bulk-sms:read',
     addonSlug: ADDON_SLUGS.BULK_SMS,
   },
+  [ADDON_SLUGS.REPORTS]: {
+    id: ADDON_SLUGS.REPORTS,
+    label: 'Reports',
+    href: '/reports',
+    icon: 'dashboard',
+    permission: 'reports:read',
+    addonSlug: ADDON_SLUGS.REPORTS,
+  },
 };
 
 /** Ensures installed addons with dedicated dashboard routes still appear in the sidebar. */
@@ -594,6 +602,23 @@ export const coreNavItems: AppNavItem[] = [
     href: '/dashboard/settings',
     label: 'Settings',
     icon: Settings,
+    children: [
+      {
+        id: 'settings-workspace',
+        href: '/dashboard/settings',
+        label: 'Workspace',
+      },
+      {
+        id: 'settings-team-access',
+        href: '/dashboard/settings/team-access',
+        label: 'Team access',
+      },
+      {
+        id: 'settings-roles',
+        href: '/dashboard/settings/roles',
+        label: 'Roles & permissions',
+      },
+    ],
   },
 ];
 

@@ -1,7 +1,9 @@
 import {
   ADDON_SLUGS,
   ADDON_TRIAL_DAYS,
+  DEFAULT_PLATFORM_CURRENCY,
   getAddonMarketing,
+  getPlatformCurrency,
 } from '@saas/constants';
 import type { LucideIcon } from 'lucide-react';
 import {
@@ -9,7 +11,7 @@ import {
   Building2,
   Calculator,
   Calendar,
-  ClipboardCheck,
+  Clock,
   FolderKanban,
   GitBranch,
   Landmark,
@@ -76,7 +78,8 @@ export const LANDING_ADDON_CATEGORIES: LandingAddonCategoryMeta[] = [
   {
     id: 'hr',
     label: 'People & HR',
-    description: 'Employees, payroll, leave, and workforce management.',
+    description:
+      'Employees, payroll, leave, timesheets, and workforce management.',
   },
   {
     id: 'sales',
@@ -177,20 +180,20 @@ const CATALOG_SEEDS: Array<{
     icon: Calendar,
   },
   {
+    slug: ADDON_SLUGS.TIMESHEET,
+    name: 'Timesheet',
+    description: 'Clock in/out, weekly timesheets, overtime, and approvals',
+    price: 15,
+    category: 'hr',
+    icon: Clock,
+  },
+  {
     slug: ADDON_SLUGS.MEDIA,
     name: 'Media',
     description: 'File storage, folders, uploads, and sharing',
     price: 15,
     category: 'operations',
     icon: FolderKanban,
-  },
-  {
-    slug: ADDON_SLUGS.INSPECTION,
-    name: 'Inspections',
-    description: 'Inspection checklists, photos, and reports',
-    price: 25,
-    category: 'property',
-    icon: ClipboardCheck,
   },
   {
     slug: ADDON_SLUGS.AGENTS,
@@ -215,14 +218,6 @@ const CATALOG_SEEDS: Array<{
     price: 29,
     category: 'property',
     icon: Landmark,
-  },
-  {
-    slug: ADDON_SLUGS.RENT_COLLECTION,
-    name: 'Rent Collection',
-    description: 'Invoicing, payments, and arrears follow-up',
-    price: 39,
-    category: 'finance',
-    icon: Wallet,
   },
   {
     slug: ADDON_SLUGS.MEMO,
@@ -285,9 +280,9 @@ const CATALOG_SEEDS: Array<{
   {
     slug: ADDON_SLUGS.REPORTS,
     name: 'Reports',
-    description: 'Dashboards and operational KPI exports',
-    price: 25,
-    category: 'finance',
+    description: 'Free KPIs and insights from your active addons',
+    price: 0,
+    category: 'operations',
     icon: PieChart,
   },
   {
@@ -378,11 +373,12 @@ export const LANDING_FAQ = [
 ] as const;
 
 export function filterLandingAddons(
+  addons: LandingAddon[],
   category: LandingAddonCategory,
   query: string,
 ): LandingAddon[] {
   const q = query.trim().toLowerCase();
-  return LANDING_ADDONS.filter((addon) => {
+  return addons.filter((addon) => {
     const matchesCategory = category === 'all' || addon.category === category;
     const matchesQuery =
       !q ||
@@ -393,7 +389,44 @@ export function filterLandingAddons(
   });
 }
 
-export function formatLandingPrice(price: number): string {
+export function applyLandingAddonPrices(
+  addons: LandingAddon[],
+  prices: Array<{
+    slug: string;
+    price: number;
+    isCore?: boolean;
+    name?: string;
+  }>,
+): LandingAddon[] {
+  if (!prices.length) {
+    return addons;
+  }
+
+  const bySlug = new Map(prices.map((item) => [item.slug, item]));
+  return addons.map((addon) => {
+    const live = bySlug.get(addon.slug);
+    if (!live) {
+      return addon;
+    }
+    return {
+      ...addon,
+      name: live.name?.trim() || addon.name,
+      priceMonthly: live.isCore ? 0 : Number(live.price) || 0,
+      isCore: live.isCore ?? addon.isCore,
+    };
+  });
+}
+
+export function formatLandingPrice(
+  price: number,
+  currencyCode: string = DEFAULT_PLATFORM_CURRENCY,
+): string {
   if (price <= 0) return 'Free';
-  return `From $${price}/mo`;
+  const currency = getPlatformCurrency(currencyCode);
+  const formatted = new Intl.NumberFormat(currency.locale, {
+    style: 'currency',
+    currency: currency.code,
+    maximumFractionDigits: 0,
+  }).format(price);
+  return `From ${formatted}/mo`;
 }

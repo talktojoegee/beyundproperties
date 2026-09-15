@@ -1,5 +1,15 @@
 export { DashboardShell } from './lib/dashboard-shell';
+export {
+  AppProgress,
+  markNavigationStart,
+  markNavigationEnd,
+} from './lib/app-progress';
 export { RequestProgressBar } from './lib/request-progress-bar';
+export {
+  beginNavigation,
+  endNavigation,
+  resetNavigation,
+} from './lib/navigation-progress';
 export { useOnboardingTour } from './lib/onboarding-tour';
 export { useAddonTour, buildAddonTourSteps } from './lib/addon-tour';
 export { PageHeader } from './lib/page-header';

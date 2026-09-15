@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Param, Patch, Query } from '@nestjs/common';
-import { ZodBody } from '@saas/backend-core';
+import { Public, ZodBody } from '@saas/backend-core';
 import { PERMISSIONS } from '@saas/constants';
 import { RequireAdminPermissions } from '@saas/permissions';
 import { SkipTenant } from '@saas/tenancy/decorators';
@@ -13,6 +13,12 @@ import { AddonCatalogService } from '../application/addon-catalog.service';
 @SkipTenant()
 export class PlatformAddonCatalogController {
   constructor(private readonly catalog: AddonCatalogService) {}
+
+  @Get('public')
+  @Public()
+  listPublicPricing() {
+    return this.catalog.listPublicPricing();
+  }
 
   @Get('overview')
   @RequireAdminPermissions(PERMISSIONS.PLATFORM_ADDON_CATALOG_READ)

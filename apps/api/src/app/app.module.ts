@@ -14,12 +14,14 @@ import { AddonPropertiesModule } from '@saas/addon-properties';
 import { AddonCalendarModule } from '@saas/addon-calendar';
 import { AddonChatModule } from '@saas/addon-chat';
 import { AddonMemoModule } from '@saas/addon-memo';
+import { AddonTimesheetModule } from '@saas/addon-timesheet';
 import { AddonAgentsModule } from '@saas/addon-agents';
 import { AddonBulkSmsModule } from '@saas/addon-bulk-sms';
 import { AddonLogisticsModule } from '@saas/addon-logistics';
 import { AddonWorkflowModule } from '@saas/addon-workflow';
 import { AddonAiAssistantModule } from '@saas/addon-ai-assistant';
 import { AddonContentCreatorModule } from '@saas/addon-content-creator';
+import { AddonReportsModule } from '@saas/addon-reports';
 import { AuthModule, JwtAuthGuard } from '@saas/auth';
 import { AnalyticsModule } from '@saas/analytics';
 import { BillingModule } from '@saas/billing';
@@ -84,12 +86,14 @@ function resolveEnvPath(relativeFromApiDist: string): string {
         AddonCalendarModule,
         AddonChatModule,
         AddonMemoModule,
+        AddonTimesheetModule,
         AddonAgentsModule,
         AddonBulkSmsModule,
         AddonLogisticsModule,
         AddonWorkflowModule,
         AddonAiAssistantModule,
         AddonContentCreatorModule,
+        AddonReportsModule,
       ],
     }),
     BillingModule,

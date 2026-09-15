@@ -571,7 +571,10 @@ export const ModelName = {
   OfficeMemo: 'OfficeMemo',
   OfficeMemoDepartment: 'OfficeMemoDepartment',
   OfficeMemoRecipient: 'OfficeMemoRecipient',
-  InAppNotification: 'InAppNotification'
+  InAppNotification: 'InAppNotification',
+  TimesheetSettings: 'TimesheetSettings',
+  TimesheetPeriod: 'TimesheetPeriod',
+  TimesheetManualEntry: 'TimesheetManualEntry'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -587,7 +590,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "industry" | "tenant" | "user" | "userOAuthAccount" | "adminUser" | "adminUserRole" | "adminSession" | "platformAdminActivityLog" | "platformConfig" | "platformEnvVariable" | "tenantMembership" | "refreshToken" | "userSession" | "authAttempt" | "apiRequestLog" | "passwordResetToken" | "emailVerificationToken" | "permission" | "role" | "rolePermission" | "userRole" | "addon" | "addonDependency" | "tenantAddon" | "billingCustomer" | "addonSubscription" | "addonSubscriptionPeriod" | "propertyStatusOption" | "propertyKindOption" | "propertyCategoryOption" | "propertyEstate" | "property" | "propertyImage" | "propertyListing" | "building" | "unit" | "owner" | "propertyOwner" | "propertyOwnershipEvent" | "propertyOwnershipDocument" | "propertyOwnershipRequest" | "propertyOwnershipAuditLog" | "geoState" | "geoLga" | "resident" | "lease" | "tenancyFeeTypeOption" | "leaseFeeLineItem" | "leasePayment" | "tenancySettings" | "crmPipelineStage" | "crmContact" | "crmContactDocument" | "crmLead" | "crmActivity" | "crmInvoice" | "crmInvoiceLineItem" | "crmPayment" | "crmProductCategory" | "crmLocation" | "crmProduct" | "crmProductImage" | "crmProductLocationStock" | "crmStockMovement" | "crmInventoryAlert" | "accountingAccount" | "accountingJournalEntry" | "accountingJournalEntryLine" | "accountingBankAccount" | "accountingBankTransaction" | "accountingSettings" | "hrDepartment" | "hrEmployee" | "hrAttendanceEntry" | "hrAttendanceSettings" | "hrEmployeeDocument" | "hrEmployeeAuditLog" | "hrEmployeeMediaFolder" | "hrEmployeeMediaFile" | "hrEmployeeMediaShare" | "tenantMediaFolder" | "tenantMediaFile" | "tenantMediaShare" | "hrLeaveApplication" | "hrPayslip" | "payrollSettings" | "payrollRun" | "payrollTaxBand" | "payrollTaxRelief" | "payrollStatutoryDeduction" | "payrollSalaryStructure" | "payrollSalaryStructureComponent" | "hrLeaveType" | "hrPublicHoliday" | "project" | "projectMember" | "projectMilestone" | "projectTask" | "projectTaskAssignee" | "projectTaskComment" | "projectExpense" | "projectIncome" | "workflowType" | "workflowRequest" | "workflowStep" | "workflowAction" | "workflowAttachment" | "workflowDelegation" | "workflowAuthorizationLimit" | "workflowFinancialLink" | "workflowSequence" | "calendarEntry" | "propertyAgent" | "propertyAgentTerritory" | "propertyAgentAssignment" | "propertyAgentCommission" | "propertyAgentPayout" | "propertyAgentVisit" | "modelProvider" | "adminAuditTrailLog" | "modelResolution" | "modelAspectRatio" | "modelFeature" | "modelFamily" | "modelRegistryEntry" | "aiTenantSettings" | "aiConversation" | "aiMessage" | "aiToolCall" | "aiActionConfirmation" | "aiUsageRecord" | "aiAuditLog" | "aiKnowledgeDocument" | "aiKnowledgeChunk" | "aiCreditBalance" | "smsWallet" | "smsWalletTransaction" | "smsPhoneGroup" | "smsSenderId" | "bulkSmsMessage" | "bulkSmsSchedule" | "aiCreditTransaction" | "aiCreditPack" | "aiCreditSettings" | "emailTemplate" | "emailAutomation" | "emailDeliveryLog" | "logisticsSettings" | "logisticsShipment" | "logisticsShipmentItem" | "logisticsTrackingEvent" | "logisticsRider" | "logisticsDeliveryAttempt" | "logisticsHub" | "logisticsZone" | "logisticsDeliveryRun" | "logisticsDeliveryRunShipment" | "logisticsPricingRule" | "logisticsCodTransaction" | "logisticsRiderCommission" | "logisticsContact" | "creatorSettings" | "creatorBrandKit" | "creatorSocialAccount" | "creatorSocialAccountGroup" | "creatorSocialAccountGroupMember" | "creatorPost" | "creatorPostVariant" | "creatorPostMedia" | "creatorPostTarget" | "creatorPublishJob" | "creatorOAuthState" | "creatorAuditLog" | "creatorScheduleSlot" | "creatorEngagementItem" | "creatorCampaign" | "creatorAutomation" | "creatorGenerationJob" | "supportTicket" | "supportTicketMessage" | "chatRoom" | "chatRoomMember" | "chatMessage" | "chatMessageAttachment" | "officeMemo" | "officeMemoDepartment" | "officeMemoRecipient" | "inAppNotification"
+    modelProps: "industry" | "tenant" | "user" | "userOAuthAccount" | "adminUser" | "adminUserRole" | "adminSession" | "platformAdminActivityLog" | "platformConfig" | "platformEnvVariable" | "tenantMembership" | "refreshToken" | "userSession" | "authAttempt" | "apiRequestLog" | "passwordResetToken" | "emailVerificationToken" | "permission" | "role" | "rolePermission" | "userRole" | "addon" | "addonDependency" | "tenantAddon" | "billingCustomer" | "addonSubscription" | "addonSubscriptionPeriod" | "propertyStatusOption" | "propertyKindOption" | "propertyCategoryOption" | "propertyEstate" | "property" | "propertyImage" | "propertyListing" | "building" | "unit" | "owner" | "propertyOwner" | "propertyOwnershipEvent" | "propertyOwnershipDocument" | "propertyOwnershipRequest" | "propertyOwnershipAuditLog" | "geoState" | "geoLga" | "resident" | "lease" | "tenancyFeeTypeOption" | "leaseFeeLineItem" | "leasePayment" | "tenancySettings" | "crmPipelineStage" | "crmContact" | "crmContactDocument" | "crmLead" | "crmActivity" | "crmInvoice" | "crmInvoiceLineItem" | "crmPayment" | "crmProductCategory" | "crmLocation" | "crmProduct" | "crmProductImage" | "crmProductLocationStock" | "crmStockMovement" | "crmInventoryAlert" | "accountingAccount" | "accountingJournalEntry" | "accountingJournalEntryLine" | "accountingBankAccount" | "accountingBankTransaction" | "accountingSettings" | "hrDepartment" | "hrEmployee" | "hrAttendanceEntry" | "hrAttendanceSettings" | "hrEmployeeDocument" | "hrEmployeeAuditLog" | "hrEmployeeMediaFolder" | "hrEmployeeMediaFile" | "hrEmployeeMediaShare" | "tenantMediaFolder" | "tenantMediaFile" | "tenantMediaShare" | "hrLeaveApplication" | "hrPayslip" | "payrollSettings" | "payrollRun" | "payrollTaxBand" | "payrollTaxRelief" | "payrollStatutoryDeduction" | "payrollSalaryStructure" | "payrollSalaryStructureComponent" | "hrLeaveType" | "hrPublicHoliday" | "project" | "projectMember" | "projectMilestone" | "projectTask" | "projectTaskAssignee" | "projectTaskComment" | "projectExpense" | "projectIncome" | "workflowType" | "workflowRequest" | "workflowStep" | "workflowAction" | "workflowAttachment" | "workflowDelegation" | "workflowAuthorizationLimit" | "workflowFinancialLink" | "workflowSequence" | "calendarEntry" | "propertyAgent" | "propertyAgentTerritory" | "propertyAgentAssignment" | "propertyAgentCommission" | "propertyAgentPayout" | "propertyAgentVisit" | "modelProvider" | "adminAuditTrailLog" | "modelResolution" | "modelAspectRatio" | "modelFeature" | "modelFamily" | "modelRegistryEntry" | "aiTenantSettings" | "aiConversation" | "aiMessage" | "aiToolCall" | "aiActionConfirmation" | "aiUsageRecord" | "aiAuditLog" | "aiKnowledgeDocument" | "aiKnowledgeChunk" | "aiCreditBalance" | "smsWallet" | "smsWalletTransaction" | "smsPhoneGroup" | "smsSenderId" | "bulkSmsMessage" | "bulkSmsSchedule" | "aiCreditTransaction" | "aiCreditPack" | "aiCreditSettings" | "emailTemplate" | "emailAutomation" | "emailDeliveryLog" | "logisticsSettings" | "logisticsShipment" | "logisticsShipmentItem" | "logisticsTrackingEvent" | "logisticsRider" | "logisticsDeliveryAttempt" | "logisticsHub" | "logisticsZone" | "logisticsDeliveryRun" | "logisticsDeliveryRunShipment" | "logisticsPricingRule" | "logisticsCodTransaction" | "logisticsRiderCommission" | "logisticsContact" | "creatorSettings" | "creatorBrandKit" | "creatorSocialAccount" | "creatorSocialAccountGroup" | "creatorSocialAccountGroupMember" | "creatorPost" | "creatorPostVariant" | "creatorPostMedia" | "creatorPostTarget" | "creatorPublishJob" | "creatorOAuthState" | "creatorAuditLog" | "creatorScheduleSlot" | "creatorEngagementItem" | "creatorCampaign" | "creatorAutomation" | "creatorGenerationJob" | "supportTicket" | "supportTicketMessage" | "chatRoom" | "chatRoomMember" | "chatMessage" | "chatMessageAttachment" | "officeMemo" | "officeMemoDepartment" | "officeMemoRecipient" | "inAppNotification" | "timesheetSettings" | "timesheetPeriod" | "timesheetManualEntry"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -14503,6 +14506,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    TimesheetSettings: {
+      payload: Prisma.$TimesheetSettingsPayload<ExtArgs>
+      fields: Prisma.TimesheetSettingsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TimesheetSettingsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetSettingsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TimesheetSettingsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetSettingsPayload>
+        }
+        findFirst: {
+          args: Prisma.TimesheetSettingsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetSettingsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TimesheetSettingsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetSettingsPayload>
+        }
+        findMany: {
+          args: Prisma.TimesheetSettingsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetSettingsPayload>[]
+        }
+        create: {
+          args: Prisma.TimesheetSettingsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetSettingsPayload>
+        }
+        createMany: {
+          args: Prisma.TimesheetSettingsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TimesheetSettingsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetSettingsPayload>[]
+        }
+        delete: {
+          args: Prisma.TimesheetSettingsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetSettingsPayload>
+        }
+        update: {
+          args: Prisma.TimesheetSettingsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetSettingsPayload>
+        }
+        deleteMany: {
+          args: Prisma.TimesheetSettingsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TimesheetSettingsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TimesheetSettingsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetSettingsPayload>[]
+        }
+        upsert: {
+          args: Prisma.TimesheetSettingsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetSettingsPayload>
+        }
+        aggregate: {
+          args: Prisma.TimesheetSettingsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTimesheetSettings>
+        }
+        groupBy: {
+          args: Prisma.TimesheetSettingsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TimesheetSettingsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TimesheetSettingsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TimesheetSettingsCountAggregateOutputType> | number
+        }
+      }
+    }
+    TimesheetPeriod: {
+      payload: Prisma.$TimesheetPeriodPayload<ExtArgs>
+      fields: Prisma.TimesheetPeriodFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TimesheetPeriodFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPeriodPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TimesheetPeriodFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPeriodPayload>
+        }
+        findFirst: {
+          args: Prisma.TimesheetPeriodFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPeriodPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TimesheetPeriodFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPeriodPayload>
+        }
+        findMany: {
+          args: Prisma.TimesheetPeriodFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPeriodPayload>[]
+        }
+        create: {
+          args: Prisma.TimesheetPeriodCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPeriodPayload>
+        }
+        createMany: {
+          args: Prisma.TimesheetPeriodCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TimesheetPeriodCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPeriodPayload>[]
+        }
+        delete: {
+          args: Prisma.TimesheetPeriodDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPeriodPayload>
+        }
+        update: {
+          args: Prisma.TimesheetPeriodUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPeriodPayload>
+        }
+        deleteMany: {
+          args: Prisma.TimesheetPeriodDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TimesheetPeriodUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TimesheetPeriodUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPeriodPayload>[]
+        }
+        upsert: {
+          args: Prisma.TimesheetPeriodUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetPeriodPayload>
+        }
+        aggregate: {
+          args: Prisma.TimesheetPeriodAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTimesheetPeriod>
+        }
+        groupBy: {
+          args: Prisma.TimesheetPeriodGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TimesheetPeriodGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TimesheetPeriodCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TimesheetPeriodCountAggregateOutputType> | number
+        }
+      }
+    }
+    TimesheetManualEntry: {
+      payload: Prisma.$TimesheetManualEntryPayload<ExtArgs>
+      fields: Prisma.TimesheetManualEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TimesheetManualEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetManualEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TimesheetManualEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetManualEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.TimesheetManualEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetManualEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TimesheetManualEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetManualEntryPayload>
+        }
+        findMany: {
+          args: Prisma.TimesheetManualEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetManualEntryPayload>[]
+        }
+        create: {
+          args: Prisma.TimesheetManualEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetManualEntryPayload>
+        }
+        createMany: {
+          args: Prisma.TimesheetManualEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TimesheetManualEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetManualEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.TimesheetManualEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetManualEntryPayload>
+        }
+        update: {
+          args: Prisma.TimesheetManualEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetManualEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.TimesheetManualEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TimesheetManualEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TimesheetManualEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetManualEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.TimesheetManualEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TimesheetManualEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.TimesheetManualEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTimesheetManualEntry>
+        }
+        groupBy: {
+          args: Prisma.TimesheetManualEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TimesheetManualEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TimesheetManualEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TimesheetManualEntryCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -14658,6 +14883,22 @@ export const PlatformConfigScalarFieldEnum = {
   name: 'name',
   defaultCurrency: 'defaultCurrency',
   defaultTimezone: 'defaultTimezone',
+  logoUrl: 'logoUrl',
+  faviconUrl: 'faviconUrl',
+  ogImageUrl: 'ogImageUrl',
+  metaTitle: 'metaTitle',
+  metaDescription: 'metaDescription',
+  keywords: 'keywords',
+  allowIndexing: 'allowIndexing',
+  contactPhone: 'contactPhone',
+  contactEmail: 'contactEmail',
+  contactAddress: 'contactAddress',
+  socialTwitter: 'socialTwitter',
+  socialFacebook: 'socialFacebook',
+  socialInstagram: 'socialInstagram',
+  socialLinkedIn: 'socialLinkedIn',
+  socialYoutube: 'socialYoutube',
+  socialWhatsapp: 'socialWhatsapp',
   updatedAt: 'updatedAt'
 } as const
 
@@ -17913,6 +18154,63 @@ export const InAppNotificationScalarFieldEnum = {
 export type InAppNotificationScalarFieldEnum = (typeof InAppNotificationScalarFieldEnum)[keyof typeof InAppNotificationScalarFieldEnum]
 
 
+export const TimesheetSettingsScalarFieldEnum = {
+  tenantId: 'tenantId',
+  weekStartsOn: 'weekStartsOn',
+  standardDailyMinutes: 'standardDailyMinutes',
+  overtimeDailyMinutes: 'overtimeDailyMinutes',
+  overtimeWeeklyMinutes: 'overtimeWeeklyMinutes',
+  overtimeMultiplier: 'overtimeMultiplier',
+  requireManagerApproval: 'requireManagerApproval',
+  allowManualEntries: 'allowManualEntries',
+  timezone: 'timezone',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TimesheetSettingsScalarFieldEnum = (typeof TimesheetSettingsScalarFieldEnum)[keyof typeof TimesheetSettingsScalarFieldEnum]
+
+
+export const TimesheetPeriodScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  employeeId: 'employeeId',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  status: 'status',
+  submittedAt: 'submittedAt',
+  reviewedAt: 'reviewedAt',
+  reviewedByMembershipId: 'reviewedByMembershipId',
+  reviewNote: 'reviewNote',
+  employeeNote: 'employeeNote',
+  totalWorkedMinutes: 'totalWorkedMinutes',
+  totalRegularMinutes: 'totalRegularMinutes',
+  totalOvertimeMinutes: 'totalOvertimeMinutes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TimesheetPeriodScalarFieldEnum = (typeof TimesheetPeriodScalarFieldEnum)[keyof typeof TimesheetPeriodScalarFieldEnum]
+
+
+export const TimesheetManualEntryScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  employeeId: 'employeeId',
+  periodId: 'periodId',
+  workDate: 'workDate',
+  startAt: 'startAt',
+  endAt: 'endAt',
+  breakMinutes: 'breakMinutes',
+  note: 'note',
+  createdByMembershipId: 'createdByMembershipId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TimesheetManualEntryScalarFieldEnum = (typeof TimesheetManualEntryScalarFieldEnum)[keyof typeof TimesheetManualEntryScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -19683,6 +19981,20 @@ export type ListEnumOfficeMemoAudienceFieldRefInput<$PrismaModel> = FieldRefInpu
 
 
 /**
+ * Reference to a field of type 'TimesheetPeriodStatus'
+ */
+export type EnumTimesheetPeriodStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TimesheetPeriodStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'TimesheetPeriodStatus[]'
+ */
+export type ListEnumTimesheetPeriodStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TimesheetPeriodStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -19993,6 +20305,9 @@ export type GlobalOmitConfig = {
   officeMemoDepartment?: Prisma.OfficeMemoDepartmentOmit
   officeMemoRecipient?: Prisma.OfficeMemoRecipientOmit
   inAppNotification?: Prisma.InAppNotificationOmit
+  timesheetSettings?: Prisma.TimesheetSettingsOmit
+  timesheetPeriod?: Prisma.TimesheetPeriodOmit
+  timesheetManualEntry?: Prisma.TimesheetManualEntryOmit
 }
 
 /* Types for Logging */

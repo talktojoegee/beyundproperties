@@ -375,26 +375,89 @@
       // ============================================================
       function generalPanel() {
         return `
+        <div class="card mb-3">
+          <div class="card-header"><h3>Live platform settings</h3><span class="meta">Landing brand, SEO, and tenant logo defaults</span></div>
+          <div class="card-body form-grid" style="grid-template-columns:1fr 1fr auto">
+            <div class="form-field"><label>API</label><input id="general-api" type="text" value="${Admin.api.getBase()}" /></div>
+            <div class="form-field"><label>Admin email</label><input id="general-email" type="email" placeholder="admin@saasproperties.com" /></div>
+            <div class="form-field"><label>Password</label><input id="general-password" type="password" placeholder="••••••••" /></div>
+            <div style="grid-column:1/-1;display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap">
+              <button class="btn btn-primary" type="button" id="general-connect">Connect & load</button>
+              <button class="btn btn-ghost" type="button" id="general-reload">Reload</button>
+              <span class="meta" id="general-status">${Admin.api.getToken() ? 'Token saved — load settings to edit.' : 'Sign in with the platform admin account.'}</span>
+            </div>
+          </div>
+        </div>
         <div class="grid grid-2">
-          <div class="card"><div class="card-header"><h3>Environment</h3><span class="status healthy"><span class="dot"></span> Production</span></div><div class="card-body form-grid">
-            <div class="form-field"><label>API URL</label><input type="text" value="http://localhost:3002/api/v1" readonly /></div>
-            <div class="form-field"><label>Web URL</label><input type="text" value="http://localhost:4300" readonly /></div>
-            <div class="form-field"><label>Root domain</label><input type="text" value="localhost" readonly /></div>
-            <div class="form-field"><label>Database</label><input type="text" value="postgresql://***@localhost:5432/workspace_engine" readonly /></div>
-          </div></div>
           <div class="card"><div class="card-header"><h3>Brand &amp; localization</h3></div><div class="card-body form-grid">
-            <div class="form-field"><label>Platform name</label><input type="text" value="Workspace Engine" /></div>
-            <div class="form-field"><label>Default currency</label><select><option>USD ($)</option><option>NGN (₦)</option><option>GBP (£)</option><option>EUR (€)</option></select></div>
-            <div class="form-field"><label>Default timezone</label><select><option>UTC</option><option>Africa/Lagos</option><option>Europe/London</option><option>America/New_York</option></select></div>
-            <div class="form-field"><label>Date format</label><select><option>YYYY-MM-DD</option><option>DD/MM/YYYY</option><option>MM/DD/YYYY</option></select></div>
+            <div class="form-field"><label>Platform name</label><input id="general-name" type="text" placeholder="Workspace Engine" /></div>
+            <div class="form-field"><label>Default currency</label><select id="general-currency"><option value="NGN">NGN (₦)</option><option value="USD">USD ($)</option><option value="GBP">GBP (£)</option><option value="EUR">EUR (€)</option></select></div>
+            <div class="form-field"><label>Default timezone</label><select id="general-timezone"><option value="Africa/Lagos">Africa/Lagos</option><option value="UTC">UTC</option><option value="Europe/London">Europe/London</option><option value="America/New_York">America/New_York</option></select></div>
+            <p class="meta" style="grid-column:1/-1;margin:0">Platform name and logo appear on the public landing page and are the default brand for tenants until they upload their own.</p>
           </div></div>
+          <div class="card"><div class="card-header"><h3>Platform assets</h3><span class="meta">PNG, JPG, WebP · logo/OG ≤5MB · favicon ≤1MB</span></div><div class="card-body form-grid">
+            <div class="form-field"><label>App logo</label>
+              <div style="display:flex;gap:0.75rem;align-items:center">
+                <div id="general-logo-preview" style="width:48px;height:48px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0"><span class="meta">—</span></div>
+                <div style="flex:1;display:flex;flex-direction:column;gap:0.4rem">
+                  <input id="general-logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+                  <button class="btn btn-ghost btn-sm" type="button" id="general-logo-clear">Clear logo</button>
+                </div>
+              </div>
+            </div>
+            <div class="form-field"><label>Favicon</label>
+              <div style="display:flex;gap:0.75rem;align-items:center">
+                <div id="general-favicon-preview" style="width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0"><span class="meta">—</span></div>
+                <div style="flex:1;display:flex;flex-direction:column;gap:0.4rem">
+                  <input id="general-favicon-file" type="file" accept="image/png,image/jpeg,image/webp,image/x-icon,.ico" />
+                  <button class="btn btn-ghost btn-sm" type="button" id="general-favicon-clear">Clear favicon</button>
+                </div>
+              </div>
+            </div>
+            <div class="form-field"><label>Open Graph image</label>
+              <div style="display:flex;gap:0.75rem;align-items:center">
+                <div id="general-og-preview" style="width:72px;height:40px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0"><span class="meta">—</span></div>
+                <div style="flex:1;display:flex;flex-direction:column;gap:0.4rem">
+                  <input id="general-og-file" type="file" accept="image/png,image/jpeg,image/webp" />
+                  <button class="btn btn-ghost btn-sm" type="button" id="general-og-clear">Clear OG image</button>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+        <div class="section-title">SEO (landing &amp; marketing)</div>
+        <div class="card mb-3"><div class="card-body form-grid">
+          <div class="form-field"><label>Meta title</label><input id="general-meta-title" type="text" maxlength="120" placeholder="Your Business. Your Way. | Workspace Engine" /></div>
+          <div class="form-field"><label>Keywords</label><input id="general-keywords" type="text" maxlength="500" placeholder="business management, SaaS, property, HR, CRM" /></div>
+          <div class="form-field" style="grid-column:1/-1"><label>Meta description</label><textarea id="general-meta-description" maxlength="320" style="min-height:80px;width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:0.82rem;padding:0.6rem 0.75rem" placeholder="Manage your business from one powerful platform…"></textarea></div>
+          <div class="split-item" style="grid-column:1/-1;border:none;padding:0.2rem 0"><div><h4>Allow search indexing</h4><p>When off, landing pages request noindex</p></div><label class="switch"><input id="general-allow-indexing" type="checkbox" checked /><span class="track"></span></label></div>
+        </div></div>
+        <div class="section-title">Public contact &amp; social</div>
+        <div class="grid grid-2 mb-3">
+          <div class="card"><div class="card-header"><h3>Contact</h3></div><div class="card-body form-grid">
+            <div class="form-field"><label>Support phone</label><input id="general-contact-phone" type="text" placeholder="+234…" /></div>
+            <div class="form-field"><label>Support email</label><input id="general-contact-email" type="email" placeholder="hello@example.com" /></div>
+            <div class="form-field" style="grid-column:1/-1"><label>Address</label><input id="general-contact-address" type="text" placeholder="City, Country" /></div>
+          </div></div>
+          <div class="card"><div class="card-header"><h3>Social links</h3><span class="meta">Handles or full URLs</span></div><div class="card-body form-grid">
+            <div class="form-field"><label>X / Twitter</label><input id="general-social-twitter" type="text" placeholder="@handle or URL" /></div>
+            <div class="form-field"><label>Facebook</label><input id="general-social-facebook" type="text" /></div>
+            <div class="form-field"><label>Instagram</label><input id="general-social-instagram" type="text" /></div>
+            <div class="form-field"><label>LinkedIn</label><input id="general-social-linkedin" type="text" /></div>
+            <div class="form-field"><label>YouTube</label><input id="general-social-youtube" type="text" /></div>
+            <div class="form-field"><label>WhatsApp</label><input id="general-social-whatsapp" type="text" placeholder="2348012345678" /></div>
+          </div></div>
+        </div>
+        <div style="display:flex;gap:0.5rem;align-items:center;margin-bottom:1.5rem">
+          <button class="btn btn-primary" type="button" id="general-save">Save platform settings</button>
+          <span class="meta" id="general-save-status"></span>
         </div>
         <div class="section-title">Maintenance &amp; onboarding</div>
         <div class="card"><div class="card-body split-list">
-          <div class="split-item"><div><h4>Maintenance mode</h4><p>Take the platform offline for all tenants</p></div><label class="switch"><input type="checkbox" /><span class="track"></span></label></div>
-          <div class="split-item"><div><h4>Allow new tenant self-signup</h4><p>Public registration without invite</p></div><label class="switch"><input type="checkbox" checked /><span class="track"></span></label></div>
+          <div class="split-item"><div><h4>Maintenance mode</h4><p>Take the platform offline for all tenants</p></div><label class="switch"><input type="checkbox" disabled /><span class="track"></span></label></div>
+          <div class="split-item"><div><h4>Allow new tenant self-signup</h4><p>Public registration without invite</p></div><label class="switch"><input type="checkbox" checked disabled /><span class="track"></span></label></div>
           <div class="split-item"><div><h4>Default trial length</h4><p>Applied to new tenants &amp; addons when catalog trial is unset. Per-addon overrides live in Addon Pricing.</p></div><span class="mono muted">7 days</span></div>
-          <div class="split-item" style="align-items:flex-start"><div style="flex:1"><h4>Maintenance message</h4><p>Shown to tenants during downtime</p><textarea style="margin-top:0.5rem;width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:0.82rem;padding:0.6rem 0.75rem;min-height:70px" placeholder="We'll be back shortly…"></textarea></div></div>
+          <div class="split-item" style="align-items:flex-start"><div style="flex:1"><h4>Maintenance message</h4><p>Shown to tenants during downtime (coming soon)</p><textarea disabled style="margin-top:0.5rem;width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:0.82rem;padding:0.6rem 0.75rem;min-height:70px" placeholder="We'll be back shortly…"></textarea></div></div>
         </div></div>`;
       }
 
@@ -807,9 +870,269 @@
         document
           .querySelectorAll('.tab-panel')
           .forEach((p) => p.classList.toggle('active', p.dataset.panel === id));
+        if (id === 'general') wireGeneral();
         if (id === 'pricing') wirePricing();
         if (id === 'tickets') wireTickets();
         if (id === 'chat') wireChats();
+      }
+
+      const generalState = {
+        settings: null,
+        wired: false,
+        pendingClears: { logo: false, favicon: false, og: false },
+      };
+
+      function setGeneralStatus(message, isError = false) {
+        const el = document.getElementById('general-status');
+        if (!el) return;
+        el.textContent = message;
+        el.style.color = isError ? 'var(--danger, #f87171)' : '';
+      }
+
+      function setGeneralSaveStatus(message, isError = false) {
+        const el = document.getElementById('general-save-status');
+        if (!el) return;
+        el.textContent = message;
+        el.style.color = isError ? 'var(--danger, #f87171)' : '';
+      }
+
+      function renderAssetPreview(previewId, url) {
+        const el = document.getElementById(previewId);
+        if (!el) return;
+        if (url) {
+          el.innerHTML = `<img src="${url}" alt="" style="width:100%;height:100%;object-fit:contain" />`;
+        } else {
+          el.innerHTML = '<span class="meta">—</span>';
+        }
+      }
+
+      function fillGeneralForm(data) {
+        generalState.settings = data;
+        generalState.pendingClears = { logo: false, favicon: false, og: false };
+        const setVal = (id, value) => {
+          const el = document.getElementById(id);
+          if (el) el.value = value ?? '';
+        };
+        setVal('general-name', data.name);
+        setVal('general-currency', data.defaultCurrency || 'NGN');
+        const tz = document.getElementById('general-timezone');
+        if (tz && data.defaultTimezone) {
+          if (![...tz.options].some((o) => o.value === data.defaultTimezone)) {
+            const opt = document.createElement('option');
+            opt.value = data.defaultTimezone;
+            opt.textContent = data.defaultTimezone;
+            tz.appendChild(opt);
+          }
+          tz.value = data.defaultTimezone;
+        }
+        setVal('general-meta-title', data.metaTitle);
+        setVal('general-meta-description', data.metaDescription);
+        setVal('general-keywords', data.keywords);
+        const indexing = document.getElementById('general-allow-indexing');
+        if (indexing) indexing.checked = data.allowIndexing !== false;
+        setVal('general-contact-phone', data.contactPhone);
+        setVal('general-contact-email', data.contactEmail);
+        setVal('general-contact-address', data.contactAddress);
+        setVal('general-social-twitter', data.socialTwitter);
+        setVal('general-social-facebook', data.socialFacebook);
+        setVal('general-social-instagram', data.socialInstagram);
+        setVal('general-social-linkedin', data.socialLinkedIn);
+        setVal('general-social-youtube', data.socialYoutube);
+        setVal('general-social-whatsapp', data.socialWhatsapp);
+        renderAssetPreview('general-logo-preview', data.logoUrl);
+        renderAssetPreview('general-favicon-preview', data.faviconUrl);
+        renderAssetPreview('general-og-preview', data.ogImageUrl);
+        [
+          'general-logo-file',
+          'general-favicon-file',
+          'general-og-file',
+        ].forEach((id) => {
+          const input = document.getElementById(id);
+          if (input) input.value = '';
+        });
+      }
+
+      async function loadGeneralSettings() {
+        setGeneralStatus('Loading platform settings…');
+        try {
+          const data = await Admin.api.request('/platform/settings');
+          fillGeneralForm(data);
+          setGeneralStatus(
+            `Loaded · updated ${data.updatedAt ? new Date(data.updatedAt).toLocaleString() : 'just now'}`,
+          );
+        } catch (error) {
+          setGeneralStatus(error.message || 'Failed to load settings', true);
+        }
+      }
+
+      async function ensureGeneralAuth() {
+        const apiInput = document.getElementById('general-api');
+        if (apiInput?.value) Admin.api.setBase(apiInput.value.trim());
+        if (Admin.api.getToken()) return true;
+        const email = document.getElementById('general-email')?.value?.trim();
+        const password = document.getElementById('general-password')?.value;
+        if (!email || !password) {
+          throw new Error(
+            'Enter admin email and password, or save a token first.',
+          );
+        }
+        await Admin.api.login(email, password);
+        return true;
+      }
+
+      async function uploadGeneralAsset(assetType, fileInputId, previewId) {
+        const input = document.getElementById(fileInputId);
+        const file = input?.files?.[0];
+        if (!file) return null;
+        setGeneralSaveStatus(`Uploading ${assetType}…`);
+        const result = await Admin.api.upload(
+          `/platform/settings/assets/${assetType}`,
+          file,
+        );
+        renderAssetPreview(previewId, result.url);
+        input.value = '';
+        return result.url;
+      }
+
+      async function saveGeneralSettings() {
+        setGeneralSaveStatus('Saving…');
+        try {
+          await ensureGeneralAuth();
+          const payload = {
+            name: document.getElementById('general-name')?.value?.trim(),
+            defaultCurrency: document.getElementById('general-currency')?.value,
+            defaultTimezone: document.getElementById('general-timezone')?.value,
+            metaTitle:
+              document.getElementById('general-meta-title')?.value?.trim() ||
+              null,
+            metaDescription:
+              document
+                .getElementById('general-meta-description')
+                ?.value?.trim() || null,
+            keywords:
+              document.getElementById('general-keywords')?.value?.trim() ||
+              null,
+            allowIndexing: Boolean(
+              document.getElementById('general-allow-indexing')?.checked,
+            ),
+            contactPhone:
+              document.getElementById('general-contact-phone')?.value?.trim() ||
+              null,
+            contactEmail:
+              document.getElementById('general-contact-email')?.value?.trim() ||
+              null,
+            contactAddress:
+              document
+                .getElementById('general-contact-address')
+                ?.value?.trim() || null,
+            socialTwitter:
+              document
+                .getElementById('general-social-twitter')
+                ?.value?.trim() || null,
+            socialFacebook:
+              document
+                .getElementById('general-social-facebook')
+                ?.value?.trim() || null,
+            socialInstagram:
+              document
+                .getElementById('general-social-instagram')
+                ?.value?.trim() || null,
+            socialLinkedIn:
+              document
+                .getElementById('general-social-linkedin')
+                ?.value?.trim() || null,
+            socialYoutube:
+              document
+                .getElementById('general-social-youtube')
+                ?.value?.trim() || null,
+            socialWhatsapp:
+              document
+                .getElementById('general-social-whatsapp')
+                ?.value?.trim() || null,
+          };
+
+          if (generalState.pendingClears.logo) payload.logoUrl = null;
+          if (generalState.pendingClears.favicon) payload.faviconUrl = null;
+          if (generalState.pendingClears.og) payload.ogImageUrl = null;
+
+          const updated = await Admin.api.request('/platform/settings', {
+            method: 'PATCH',
+            body: JSON.stringify(payload),
+          });
+
+          await uploadGeneralAsset(
+            'logo',
+            'general-logo-file',
+            'general-logo-preview',
+          );
+          await uploadGeneralAsset(
+            'favicon',
+            'general-favicon-file',
+            'general-favicon-preview',
+          );
+          await uploadGeneralAsset(
+            'og-image',
+            'general-og-file',
+            'general-og-preview',
+          );
+
+          const refreshed = await Admin.api.request('/platform/settings');
+          fillGeneralForm(refreshed || updated);
+          setGeneralSaveStatus('Saved successfully.');
+          setGeneralStatus('Settings saved to live platform config.');
+        } catch (error) {
+          setGeneralSaveStatus(error.message || 'Save failed', true);
+        }
+      }
+
+      function wireGeneral() {
+        if (generalState.wired) {
+          if (!generalState.settings) void loadGeneralSettings();
+          return;
+        }
+        generalState.wired = true;
+        const connect = document.getElementById('general-connect');
+        const reload = document.getElementById('general-reload');
+        const save = document.getElementById('general-save');
+        if (connect) {
+          connect.onclick = async () => {
+            try {
+              await ensureGeneralAuth();
+              await loadGeneralSettings();
+            } catch (error) {
+              setGeneralStatus(error.message || 'Connect failed', true);
+            }
+          };
+        }
+        if (reload) reload.onclick = () => void loadGeneralSettings();
+        if (save) save.onclick = () => void saveGeneralSettings();
+
+        const bindClear = (btnId, previewId, key) => {
+          const btn = document.getElementById(btnId);
+          if (!btn) return;
+          btn.onclick = () => {
+            generalState.pendingClears[key] = true;
+            renderAssetPreview(previewId, null);
+            const fileId =
+              key === 'logo'
+                ? 'general-logo-file'
+                : key === 'favicon'
+                  ? 'general-favicon-file'
+                  : 'general-og-file';
+            const input = document.getElementById(fileId);
+            if (input) input.value = '';
+            setGeneralSaveStatus('Asset marked for removal — click Save.');
+          };
+        };
+        bindClear('general-logo-clear', 'general-logo-preview', 'logo');
+        bindClear(
+          'general-favicon-clear',
+          'general-favicon-preview',
+          'favicon',
+        );
+        bindClear('general-og-clear', 'general-og-preview', 'og');
+
+        void loadGeneralSettings();
       }
 
       function renderPriceBook() {
@@ -1035,11 +1358,22 @@
           'Platform Settings',
           'Environment, feature flags, model registry, addon pricing, tenant operations, and support.',
           Admin.defaultActions() +
-            '<button class="btn btn-primary" type="button">Save changes</button>',
+            '<button class="btn btn-primary" type="button" id="settings-top-save">Save changes</button>',
         ) +
           tabBar +
           panels,
       );
+
+      document
+        .getElementById('settings-top-save')
+        ?.addEventListener('click', () => {
+          const active = document.querySelector('.tab.active')?.dataset?.tab;
+          if (active === 'general') {
+            document.getElementById('general-save')?.click();
+          }
+        });
+
+      wireGeneral();
     </script>
   </body>
 </html>

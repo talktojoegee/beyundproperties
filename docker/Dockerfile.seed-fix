@@ -1,0 +1,5 @@
+# Patch layer: fixed platform seed bootstrap on top of current API image.
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+COPY libs/backend/database/prisma/seed/bootstrap-prod.mjs /app/libs/backend/database/prisma/seed/bootstrap-prod.mjs
+COPY libs/backend/database/prisma/seed/data/platform-seed.json /app/libs/backend/database/prisma/seed/data/platform-seed.json

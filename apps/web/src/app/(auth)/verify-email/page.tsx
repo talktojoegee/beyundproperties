@@ -51,14 +51,14 @@ function VerifyEmailContent() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
           {state === 'success'
             ? 'Email verified'
             : state === 'loading'
               ? 'Verifying email'
               : 'Verification needed'}
         </h1>
-        <p className="mt-2 text-sm text-slate-500">
+        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
           {state === 'loading'
             ? 'Please wait while we confirm your email address.'
             : state === 'success'
@@ -73,8 +73,8 @@ function VerifyEmailContent() {
         <div
           className={
             state === 'success'
-              ? 'rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800'
-              : 'rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700'
+              ? 'rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300'
+              : 'rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:bg-rose-950/50 dark:text-rose-300'
           }
         >
           {message}
@@ -103,11 +103,11 @@ function VerifyEmailContent() {
       )}
 
       {state !== 'loading' && state !== 'success' ? (
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-slate-500 dark:text-slate-400">
           Already registered?{' '}
           <Link
             href="/login"
-            className="font-medium text-brand-700 hover:underline"
+            className="font-medium text-brand-700 hover:underline dark:text-brand-400"
           >
             Sign in without verifying
           </Link>

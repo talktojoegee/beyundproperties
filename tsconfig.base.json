@@ -82,15 +82,12 @@
         "./libs/features/addons/accounting/src/index.ts"
       ],
       "@saas/addon-hr": ["./libs/features/addons/hr/src/index.ts"],
-      "@saas/addon-inspection": [
-        "./libs/features/addons/inspection/src/index.ts"
-      ],
       "@saas/addon-agents": ["./libs/features/addons/agents/src/index.ts"],
       "@saas/addon-bulk-sms": ["./libs/features/addons/bulk-sms/src/index.ts"],
-      "@saas/addon-rent-collection": [
-        "./libs/features/addons/rent-collection/src/index.ts"
+      "@saas/addon-visitors": ["./libs/features/addons/timesheet/src/index.ts"],
+      "@saas/addon-timesheet": [
+        "./libs/features/addons/timesheet/src/index.ts"
       ],
-      "@saas/addon-visitors": ["./libs/features/addons/visitors/src/index.ts"],
       "@saas/addon-memo": ["./libs/features/addons/memo/src/index.ts"],
       "@saas/addon-messaging": ["./libs/features/addons/memo/src/index.ts"],
       "@saas/addon-calendar": ["./libs/features/addons/calendar/src/index.ts"],

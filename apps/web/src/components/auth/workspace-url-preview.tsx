@@ -37,8 +37,10 @@ export function WorkspaceUrlPreview({
   const host = getWorkspaceHost(previewSlug);
 
   return (
-    <p className="font-mono text-xs text-slate-500">
-      <span className="font-semibold text-brand-600">{host}</span>
+    <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
+      <span className="font-semibold text-brand-600 dark:text-brand-400">
+        {host}
+      </span>
     </p>
   );
 }

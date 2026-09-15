@@ -238,7 +238,10 @@ export const ModelName = {
   OfficeMemo: 'OfficeMemo',
   OfficeMemoDepartment: 'OfficeMemoDepartment',
   OfficeMemoRecipient: 'OfficeMemoRecipient',
-  InAppNotification: 'InAppNotification'
+  InAppNotification: 'InAppNotification',
+  TimesheetSettings: 'TimesheetSettings',
+  TimesheetPeriod: 'TimesheetPeriod',
+  TimesheetManualEntry: 'TimesheetManualEntry'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -373,6 +376,22 @@ export const PlatformConfigScalarFieldEnum = {
   name: 'name',
   defaultCurrency: 'defaultCurrency',
   defaultTimezone: 'defaultTimezone',
+  logoUrl: 'logoUrl',
+  faviconUrl: 'faviconUrl',
+  ogImageUrl: 'ogImageUrl',
+  metaTitle: 'metaTitle',
+  metaDescription: 'metaDescription',
+  keywords: 'keywords',
+  allowIndexing: 'allowIndexing',
+  contactPhone: 'contactPhone',
+  contactEmail: 'contactEmail',
+  contactAddress: 'contactAddress',
+  socialTwitter: 'socialTwitter',
+  socialFacebook: 'socialFacebook',
+  socialInstagram: 'socialInstagram',
+  socialLinkedIn: 'socialLinkedIn',
+  socialYoutube: 'socialYoutube',
+  socialWhatsapp: 'socialWhatsapp',
   updatedAt: 'updatedAt'
 } as const
 
@@ -3626,6 +3645,63 @@ export const InAppNotificationScalarFieldEnum = {
 } as const
 
 export type InAppNotificationScalarFieldEnum = (typeof InAppNotificationScalarFieldEnum)[keyof typeof InAppNotificationScalarFieldEnum]
+
+
+export const TimesheetSettingsScalarFieldEnum = {
+  tenantId: 'tenantId',
+  weekStartsOn: 'weekStartsOn',
+  standardDailyMinutes: 'standardDailyMinutes',
+  overtimeDailyMinutes: 'overtimeDailyMinutes',
+  overtimeWeeklyMinutes: 'overtimeWeeklyMinutes',
+  overtimeMultiplier: 'overtimeMultiplier',
+  requireManagerApproval: 'requireManagerApproval',
+  allowManualEntries: 'allowManualEntries',
+  timezone: 'timezone',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TimesheetSettingsScalarFieldEnum = (typeof TimesheetSettingsScalarFieldEnum)[keyof typeof TimesheetSettingsScalarFieldEnum]
+
+
+export const TimesheetPeriodScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  employeeId: 'employeeId',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  status: 'status',
+  submittedAt: 'submittedAt',
+  reviewedAt: 'reviewedAt',
+  reviewedByMembershipId: 'reviewedByMembershipId',
+  reviewNote: 'reviewNote',
+  employeeNote: 'employeeNote',
+  totalWorkedMinutes: 'totalWorkedMinutes',
+  totalRegularMinutes: 'totalRegularMinutes',
+  totalOvertimeMinutes: 'totalOvertimeMinutes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TimesheetPeriodScalarFieldEnum = (typeof TimesheetPeriodScalarFieldEnum)[keyof typeof TimesheetPeriodScalarFieldEnum]
+
+
+export const TimesheetManualEntryScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  employeeId: 'employeeId',
+  periodId: 'periodId',
+  workDate: 'workDate',
+  startAt: 'startAt',
+  endAt: 'endAt',
+  breakMinutes: 'breakMinutes',
+  note: 'note',
+  createdByMembershipId: 'createdByMembershipId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TimesheetManualEntryScalarFieldEnum = (typeof TimesheetManualEntryScalarFieldEnum)[keyof typeof TimesheetManualEntryScalarFieldEnum]
 
 
 export const SortOrder = {

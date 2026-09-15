@@ -1,6 +1,5 @@
 import { ADDON_SLUGS } from './addon.constants';
 import { AGENTS_NAV_OPERATIONS } from './agents.constants';
-import { INSPECTION_NAV_OPERATIONS } from './inspection.constants';
 import {
   LISTING_NAV_OPERATIONS,
   OWNERSHIP_NAV_OPERATIONS,
@@ -67,13 +66,6 @@ export const PROPERTIES_NAV_OPERATIONS: PropertiesNavItem[] = [
     href: '/agents',
     premiumAddonSlug: ADDON_SLUGS.AGENTS,
     children: AGENTS_NAV_OPERATIONS,
-  },
-  {
-    id: 'properties-inspections',
-    label: 'Inspections',
-    href: '/inspection',
-    premiumAddonSlug: ADDON_SLUGS.INSPECTION,
-    children: INSPECTION_NAV_OPERATIONS,
   },
   {
     id: 'properties-settings',

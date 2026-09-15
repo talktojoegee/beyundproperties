@@ -39,11 +39,9 @@ function toIsoDate(date: Date) {
 }
 
 function formatDisplay(value: string) {
-  return parseIsoDate(value).toLocaleDateString(undefined, {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
+  const [year, month, day] = value.slice(0, 10).split('-');
+  if (!year || !month || !day) return value;
+  return `${day}/${month}/${year}`;
 }
 
 function startOfMonth(date: Date) {

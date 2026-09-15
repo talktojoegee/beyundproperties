@@ -4,19 +4,25 @@ import { cn, ThemeToggle } from '@saas/ui';
 import { Building2, Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import {
+  fetchPlatformPublicSettings,
+  type PlatformPublicSettings,
+} from '../../lib/platform-public-settings';
 import { MarketingCtaLink } from './marketing-cta-link';
 
 const NAV_LINKS = [
-  { href: '#features', label: 'Features' },
-  { href: '#addons', label: 'Addons' },
-  { href: '#solutions', label: 'Solutions' },
-  { href: '#pricing', label: 'Pricing' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '/#features', label: 'Features' },
+  { href: '/#addons', label: 'Addons' },
+  { href: '/#solutions', label: 'Solutions' },
+  { href: '/#pricing', label: 'Pricing' },
+  { href: '/#faq', label: 'FAQ' },
+  { href: '/contact', label: 'Contact' },
 ] as const;
 
 export function LandingNavbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [settings, setSettings] = useState<PlatformPublicSettings | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -31,6 +37,13 @@ export function LandingNavbar() {
       document.body.style.overflow = '';
     };
   }, [open]);
+
+  useEffect(() => {
+    void fetchPlatformPublicSettings().then(setSettings);
+  }, []);
+
+  const brandName = settings?.name || 'Workspace Engine';
+  const logoUrl = settings?.logoUrl;
 
   return (
     <header
@@ -47,23 +60,31 @@ export function LandingNavbar() {
           className="flex min-w-0 items-center gap-2.5"
           onClick={() => setOpen(false)}
         >
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-600 text-white shadow-sm">
-            <Building2 className="h-5 w-5" />
-          </div>
+          {logoUrl ? (
+            <img
+              src={logoUrl}
+              alt={`${brandName} logo`}
+              className="h-9 w-auto max-w-[140px] shrink-0 object-contain object-left"
+            />
+          ) : (
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-600 text-white shadow-sm">
+              <Building2 className="h-5 w-5" />
+            </div>
+          )}
           <span className="truncate text-sm font-semibold text-slate-900 dark:text-white">
-            Workspace Engine
+            {brandName}
           </span>
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
           {NAV_LINKS.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -90,14 +111,14 @@ export function LandingNavbar() {
         <div className="border-t border-slate-200 bg-white px-4 py-4 lg:hidden dark:border-slate-800 dark:bg-slate-950">
           <nav className="flex flex-col gap-1" aria-label="Mobile">
             {NAV_LINKS.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 className="rounded-xl px-3 py-3 text-sm font-medium text-slate-700 dark:text-slate-200"
                 onClick={() => setOpen(false)}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
             <div className="mt-3 flex items-center justify-between border-t border-slate-200 pt-3 dark:border-slate-800">
               <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
