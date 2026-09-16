@@ -61,13 +61,50 @@ WEB_SVC="$(tf_out ecs_web_service_name)"
 
 API_REPO="${API_REPO:-${ECR_BASE}/${PREFIX}/api}"
 WEB_REPO="${WEB_REPO:-${ECR_BASE}/${PREFIX}/web}"
-ROOT_DOMAIN="$(grep -E '^root_domain' "$TF_DIR/terraform.tfvars" | cut -d'"' -f2 || true)"
+
+# Prefer explicit env (CI), then terraform output, then tfvars, then known prod default.
+# NOTE: terraform.tfvars is gitignored — CI often has no file and no terraform state access.
+ROOT_DOMAIN="${NEXT_PUBLIC_ROOT_DOMAIN:-}"
+if [[ -z "${ROOT_DOMAIN}" ]]; then
+  ROOT_DOMAIN="$(grep -E '^root_domain' "$TF_DIR/terraform.tfvars" 2>/dev/null | cut -d'"' -f2 || true)"
+fi
+if [[ -z "${ROOT_DOMAIN}" ]]; then
+  ROOT_DOMAIN="$(grep -E '^root_domain' "$TF_DIR/terraform.tfvars.example" 2>/dev/null | cut -d'"' -f2 || true)"
+fi
+if [[ -z "${ROOT_DOMAIN}" && "${ENV}" == "prod" ]]; then
+  ROOT_DOMAIN="myworkspace.ng"
+fi
 ROOT_DOMAIN="${ROOT_DOMAIN:-localhost}"
-API_URL="${API_URL:-https://api.${ROOT_DOMAIN}}"
+
+if [[ -z "${API_URL}" ]]; then
+  API_URL="https://api.${ROOT_DOMAIN}"
+fi
+
+# Allow CI/ops to force the public API URL baked into the Next.js image.
+if [[ -n "${NEXT_PUBLIC_API_URL:-}" ]]; then
+  :
+elif [[ -n "${PUBLIC_API_URL:-}" ]]; then
+  NEXT_PUBLIC_API_URL="${PUBLIC_API_URL}"
+else
+  NEXT_PUBLIC_API_URL="${API_URL}/api/v1"
+fi
+
 CLUSTER="${CLUSTER:-${PREFIX}}"
 API_SVC="${API_SVC:-${PREFIX}-api}"
 WEB_SVC="${WEB_SVC:-${PREFIX}-web}"
-NEXT_PUBLIC_API_URL="${API_URL}/api/v1"
+
+echo "==> Web build env: NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}"
+echo "==> Web build env: NEXT_PUBLIC_ROOT_DOMAIN=${ROOT_DOMAIN}"
+
+if [[ "${ENV}" == "prod" ]] && echo "${NEXT_PUBLIC_API_URL}" | grep -Eqi 'localhost|127\.0\.0\.1'; then
+  echo "ERROR: refusing to bake a localhost API URL into the prod web image: ${NEXT_PUBLIC_API_URL}" >&2
+  echo "       Set NEXT_PUBLIC_API_URL=https://api.myworkspace.ng/api/v1 (tfvars is gitignored in CI)." >&2
+  exit 1
+fi
+if [[ "${ENV}" == "prod" ]] && [[ "${ROOT_DOMAIN}" == "localhost" ]]; then
+  echo "ERROR: refusing to bake NEXT_PUBLIC_ROOT_DOMAIN=localhost into the prod web image." >&2
+  exit 1
+fi
 
 ecr_login() {
   aws ecr get-login-password --region "$REGION" \

@@ -12,6 +12,9 @@ permissions:
 
 env:
   AWS_REGION: us-east-1
+  # Baked into the Next.js web image at build time (terraform.tfvars is gitignored).
+  NEXT_PUBLIC_API_URL: https://api.myworkspace.ng/api/v1
+  NEXT_PUBLIC_ROOT_DOMAIN: myworkspace.ng
 
 jobs:
   deploy:
@@ -29,8 +32,12 @@ jobs:
         uses: aws-actions/amazon-ecr-login@v2
 
       - name: Push images & roll ECS
+        env:
+          NEXT_PUBLIC_API_URL: ${{ env.NEXT_PUBLIC_API_URL }}
+          NEXT_PUBLIC_ROOT_DOMAIN: ${{ env.NEXT_PUBLIC_ROOT_DOMAIN }}
         run: |
           export PATH="$HOME/.docker/bin:$PATH"
+          echo "Baking NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}"
           ./terraform/scripts/push-images.sh prod ${{ github.sha }}
 
       - name: Run migrations
