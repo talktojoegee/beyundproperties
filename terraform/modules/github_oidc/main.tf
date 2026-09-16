@@ -95,8 +95,20 @@ resource "aws_iam_role_policy" "github_deploy" {
             "ecs:DescribeTaskDefinition",
             "ecs:DescribeTasks",
             "ecs:ListTasks",
+            "ecs:ListTaskDefinitions",
             "ecs:RegisterTaskDefinition",
-            "ecs:UpdateService"
+            "ecs:RunTask",
+            "ecs:UpdateService",
+            "ecs:TagResource"
+          ]
+          Resource = "*"
+        },
+        {
+          Effect = "Allow"
+          Action = [
+            "ec2:DescribeSecurityGroups",
+            "ec2:DescribeSubnets",
+            "ec2:DescribeVpcs"
           ]
           Resource = "*"
         },
