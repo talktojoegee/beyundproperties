@@ -12,7 +12,10 @@ ENV HUSKY=0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 COPY prisma.config.ts ./
 COPY libs/backend/database/prisma ./libs/backend/database/prisma
-RUN pnpm install --frozen-lockfile
+# Cache pnpm store across builds (requires DOCKER_BUILDKIT=1)
+RUN --mount=type=cache,id=workspace-engine-pnpm,target=/pnpm/store \
+    pnpm config set store-dir /pnpm/store \
+    && pnpm install --frozen-lockfile
 
 FROM base AS builder
 ENV DATABASE_URL="postgresql://build:build@127.0.0.1:5432/build?schema=public"

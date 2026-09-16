@@ -9,6 +9,8 @@ set -euo pipefail
 
 # Docker Desktop (macOS) often installs the CLI here without linking into /usr/local/bin
 export PATH="${HOME}/.docker/bin:/usr/local/bin:/opt/homebrew/bin:${PATH}"
+export DOCKER_BUILDKIT=1
+export BUILDKIT_PROGRESS="${BUILDKIT_PROGRESS:-plain}"
 # Large ECR layers often need a longer client timeout on slow links
 export DOCKER_CLIENT_TIMEOUT="${DOCKER_CLIENT_TIMEOUT:-1800}"
 if ! command -v docker >/dev/null 2>&1; then

@@ -8,6 +8,10 @@ export const studioFeatureNameEnum = z.enum([
   'textToVideo',
   'imageToVideo',
   'textToMusic',
+  'generateLyrics',
+  'generatePersona',
+  'createMusicVideo',
+  'generateMusicCover',
 ]);
 
 export const studioGenerationStatusEnum = z.enum([
@@ -44,22 +48,36 @@ const studioImageToVideoInputSchema = studioImageToInputSchema.extend({
   durationSec: z.coerce.number().int().min(1).max(600).optional(),
 });
 
+const weightSchema = z.coerce.number().min(0).max(1).optional();
+
 const studioMusicInputSchema = z
   .object({
-    /** Song idea / style description. Always required. */
+    /** Song idea / style description. Always required (style in custom mode). */
     prompt: z.string().min(1).max(8000),
-    /** Optional display title (custom-lyrics mode). */
+    /** Optional display title (custom mode). */
     title: z.string().max(80).optional(),
     /** Optional style override; defaults to prompt. */
     style: z.string().max(1000).optional(),
     /** User-provided lyrics (required when musicMode is customLyrics). */
     lyrics: z.string().max(16000).optional(),
     /**
-     * aiLyrics — PoYo writes lyrics from the prompt.
-     * customLyrics — user supplies lyrics to sing.
+     * aiLyrics — AI writes lyrics from the prompt (simple mode).
+     * customLyrics — user supplies lyrics (custom mode, vocal).
+     * instrumental — custom mode without vocals.
      */
-    musicMode: z.enum(['aiLyrics', 'customLyrics']).optional(),
-    durationSec: z.coerce.number().int().min(10).max(600).optional(),
+    musicMode: z.enum(['aiLyrics', 'customLyrics', 'instrumental']).optional(),
+    durationSec: z.coerce.number().int().min(10).max(360).optional(),
+    /** Model version (mv). Defaults to V5_5. */
+    musicVersion: z
+      .enum(['V4', 'V4_5', 'V4_5ALL', 'V4_5PLUS', 'V5', 'V5_5'])
+      .optional(),
+    negativeTags: z.string().max(500).optional(),
+    vocalGender: z.enum(['m', 'f']).optional(),
+    styleWeight: weightSchema,
+    weirdnessConstraint: weightSchema,
+    audioWeight: weightSchema,
+    personaId: z.string().max(255).optional(),
+    personaModel: z.enum(['style_persona', 'voice_persona']).optional(),
   })
   .superRefine((data, ctx) => {
     const mode =
@@ -71,7 +89,59 @@ const studioMusicInputSchema = z
         path: ['lyrics'],
       });
     }
+    if (
+      (mode === 'customLyrics' || mode === 'instrumental') &&
+      !(data.title?.trim() || data.prompt?.trim())
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'A track title is required in custom mode.',
+        path: ['title'],
+      });
+    }
+    if (data.personaModel && !data.personaId?.trim()) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'personaId is required when personaModel is set.',
+        path: ['personaId'],
+      });
+    }
   });
+
+const studioLyricsInputSchema = z.object({
+  prompt: z.string().min(1).max(1500),
+});
+
+const studioPersonaInputSchema = z.object({
+  /** Theme / description of the persona characteristics. */
+  prompt: z.string().min(1).max(2000),
+  name: z.string().min(1).max(120),
+  description: z.string().min(1).max(2000),
+  style: z.string().max(500).optional(),
+  sourceJobId: z.string().uuid().optional(),
+  sourcePostId: z.string().uuid().optional(),
+  externalTaskId: z.string().max(255).optional(),
+  audioId: z.string().max(255).optional(),
+  vocalStart: z.coerce.number().min(0).optional(),
+  vocalEnd: z.coerce.number().min(0).optional(),
+});
+
+const studioMusicVideoInputSchema = z.object({
+  prompt: z.string().max(500).optional().default('Music video'),
+  sourceJobId: z.string().uuid().optional(),
+  sourcePostId: z.string().uuid().optional(),
+  externalTaskId: z.string().max(255).optional(),
+  audioId: z.string().max(255).optional(),
+  author: z.string().max(50).optional(),
+  domainName: z.string().max(50).optional(),
+});
+
+const studioMusicCoverInputSchema = z.object({
+  prompt: z.string().max(500).optional().default('Music cover'),
+  sourceJobId: z.string().uuid().optional(),
+  sourcePostId: z.string().uuid().optional(),
+  externalTaskId: z.string().max(255).optional(),
+});
 
 function studioInputSchemaForFeature(featureName: StudioFeatureName) {
   switch (featureName) {
@@ -83,6 +153,14 @@ function studioInputSchemaForFeature(featureName: StudioFeatureName) {
       return studioVideoInputSchema;
     case 'textToMusic':
       return studioMusicInputSchema;
+    case 'generateLyrics':
+      return studioLyricsInputSchema;
+    case 'generatePersona':
+      return studioPersonaInputSchema;
+    case 'createMusicVideo':
+      return studioMusicVideoInputSchema;
+    case 'generateMusicCover':
+      return studioMusicCoverInputSchema;
     default:
       return studioBaseInputSchema;
   }
@@ -93,6 +171,10 @@ export const studioGenerationInputSchema = z.union([
   studioImageToVideoInputSchema,
   studioImageToInputSchema,
   studioMusicInputSchema,
+  studioLyricsInputSchema,
+  studioPersonaInputSchema,
+  studioMusicVideoInputSchema,
+  studioMusicCoverInputSchema,
   studioVideoInputSchema,
   studioBaseInputSchema,
 ]);
@@ -168,6 +250,8 @@ export const enhanceStudioPromptSchema = z.object({
   domain: featureDomainEnum.optional(),
   aspectRatio: z.string().max(16).optional(),
   modelDisplayName: z.string().max(255).optional(),
+  /** When 'lyrics', enhance/write lyrics instead of a style prompt. */
+  target: z.enum(['prompt', 'lyrics']).optional(),
 });
 
 export type StudioFeatureName = z.infer<typeof studioFeatureNameEnum>;

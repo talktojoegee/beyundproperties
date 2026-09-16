@@ -50,7 +50,8 @@ export class ContentCreatorPostService {
 
   async list(tenantId: string, query: ListCreatorPostsInput) {
     await this.defaults.ensureTenantDefaults(tenantId);
-    const { page, limit, search, status, platform, contentType } = query;
+    const { page, limit, search, status, platform, contentType, origin } =
+      query;
     const skip = (page - 1) * limit;
 
     const where: Prisma.CreatorPostWhereInput = {
@@ -60,6 +61,43 @@ export class ContentCreatorPostService {
       ...(contentType ? { contentType } : {}),
       ...(search ? { title: { contains: search, mode: 'insensitive' } } : {}),
       ...(platform ? { variants: { some: { platform } } } : {}),
+      ...(origin === 'studio'
+        ? {
+            OR: [
+              { metadata: { path: ['source'], equals: 'studio' } },
+              {
+                AND: [
+                  { contentType: { in: ['image', 'video', 'audio'] } },
+                  {
+                    metadata: {
+                      path: ['generationJobId'],
+                      string_contains: '-',
+                    },
+                  },
+                ],
+              },
+            ],
+          }
+        : origin === 'library'
+          ? {
+              NOT: {
+                OR: [
+                  { metadata: { path: ['source'], equals: 'studio' } },
+                  {
+                    AND: [
+                      { contentType: { in: ['image', 'video', 'audio'] } },
+                      {
+                        metadata: {
+                          path: ['generationJobId'],
+                          string_contains: '-',
+                        },
+                      },
+                    ],
+                  },
+                ],
+              },
+            }
+          : {}),
     };
 
     const [items, total] = await Promise.all([

@@ -365,6 +365,15 @@ export class ContentCreatorController {
     return this.posts.getById(tenant.tenantId!, id);
   }
 
+  @Get('posts/:id/media/download')
+  @RequirePermissions(CONTENT_CREATOR_PERMISSIONS.READ)
+  downloadPostMedia(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id') id: string,
+  ) {
+    return this.mediaStudio.getPostMediaDownloadPayload(tenant.tenantId!, id);
+  }
+
   @Post('posts')
   @RequirePermissions(CONTENT_CREATOR_PERMISSIONS.CREATE)
   createPost(
@@ -621,6 +630,15 @@ export class ContentCreatorController {
       tenant.tenantId!,
       listCreatorMediaAssetsSchema.parse(query),
     );
+  }
+
+  @Get('media/assets/:id/download')
+  @RequirePermissions(CONTENT_CREATOR_PERMISSIONS.READ)
+  downloadMediaAsset(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id') id: string,
+  ) {
+    return this.mediaStudio.getAssetDownloadPayload(tenant.tenantId!, id);
   }
 
   @Get('media/templates')

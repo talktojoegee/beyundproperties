@@ -140,6 +140,30 @@ export class CreatorS3StorageService {
     );
   }
 
+  async getObjectBuffer(filePathOrKey: string): Promise<Buffer> {
+    this.assertConfigured();
+    const key =
+      this.parseStoredFilePath(filePathOrKey) ??
+      filePathOrKey.replace(/^\//, '');
+    if (!key) {
+      throw new ServiceUnavailableException('Invalid storage path');
+    }
+
+    const response = await this.client!.send(
+      new GetObjectCommand({
+        Bucket: this.bucket!,
+        Key: key,
+      }),
+    );
+    const bytes = await response.Body?.transformToByteArray();
+    if (!bytes) {
+      throw new ServiceUnavailableException(
+        'Stored file is empty or unavailable',
+      );
+    }
+    return Buffer.from(bytes);
+  }
+
   async resolveFileUrl(filePath: string): Promise<string | null> {
     if (!filePath) {
       return null;

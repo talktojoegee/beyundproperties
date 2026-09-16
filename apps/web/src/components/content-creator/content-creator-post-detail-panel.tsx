@@ -47,6 +47,27 @@ import {
   isCreatorPlatform,
   SOCIAL_PLATFORM_ACCENTS,
 } from './social-platform-ui';
+import { parseStudioMetadata } from './creator-asset-utils';
+
+function studioLibraryHref(post: {
+  contentType: string;
+  metadata: unknown;
+}): string {
+  const studio = parseStudioMetadata(post.metadata);
+  const domain = studio?.domain ?? post.contentType;
+  if (domain === 'Image' || domain === 'image') {
+    return '/dashboard/content-creator/studios/image';
+  }
+  if (domain === 'Video' || domain === 'video') {
+    return '/dashboard/content-creator/studios/video';
+  }
+  if (domain === 'Audio' || domain === 'audio') {
+    return '/dashboard/content-creator/studios/audio';
+  }
+  return studio
+    ? '/dashboard/content-creator/studios'
+    : '/dashboard/content-creator/library';
+}
 
 const ranges = [
   { value: '7d', label: '7 days' },
@@ -196,7 +217,7 @@ export function ContentCreatorPostDetailPanel({ postId }: { postId: string }) {
           </p>
           <Button asChild className="mt-4" variant="outline">
             <Link href="/dashboard/content-creator/library">
-              Back to library
+              Back to content library
             </Link>
           </Button>
         </CardBody>
@@ -206,12 +227,13 @@ export function ContentCreatorPostDetailPanel({ postId }: { postId: string }) {
 
   const engagementCount =
     postAnalytics?.engagementCount ?? postEngagement.length;
+  const returnHref = studioLibraryHref(post);
 
   const handleDelete = () => {
     if (window.confirm('Delete this content permanently?')) {
       remove.mutate(post.id, {
         onSuccess: () => {
-          window.location.href = '/dashboard/content-creator/library';
+          window.location.href = returnHref;
         },
       });
     }

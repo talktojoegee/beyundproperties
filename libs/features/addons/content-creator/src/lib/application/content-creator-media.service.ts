@@ -289,6 +289,11 @@ export class ContentCreatorMediaService {
       'image/gif': '.gif',
       'video/mp4': '.mp4',
       'video/webm': '.webm',
+      'audio/mpeg': '.mp3',
+      'audio/mp3': '.mp3',
+      'audio/wav': '.wav',
+      'audio/x-wav': '.wav',
+      'audio/ogg': '.ogg',
     };
     return map[mimeType] ?? '.bin';
   }
@@ -339,6 +344,133 @@ export class ContentCreatorMediaService {
         totalPages: Math.max(1, Math.ceil(total / limit)),
       },
     };
+  }
+
+  /**
+   * Authenticated download payload for a tenant media asset.
+   * Used so the browser never navigates to a raw S3 URL (CORS / new-tab issues).
+   */
+  async getAssetDownloadPayload(tenantId: string, mediaAssetId: string) {
+    const file = await this.prisma.tenantMediaFile.findFirst({
+      where: { id: mediaAssetId, tenantId },
+    });
+    if (!file) {
+      throw new NotFoundException('Media asset not found.');
+    }
+
+    const buffer = await this.readMediaFileBuffer(file.filePath);
+    const contentType = file.mimeType || 'application/octet-stream';
+    const fileName =
+      file.fileName || `creative-asset${this.extensionForMime(contentType)}`;
+
+    return {
+      file: buffer.toString('base64'),
+      fileName,
+      contentType,
+    };
+  }
+
+  /**
+   * Download the primary media attached to a creator post (image / video / audio).
+   */
+  async getPostMediaDownloadPayload(tenantId: string, postId: string) {
+    const post = await this.prisma.creatorPost.findFirst({
+      where: { id: postId, tenantId, deletedAt: null },
+      include: {
+        variants: {
+          include: {
+            media: { orderBy: { sortOrder: 'asc' } },
+          },
+        },
+      },
+    });
+    if (!post) {
+      throw new NotFoundException('Content not found.');
+    }
+
+    const media = post.variants
+      .flatMap((variant) => variant.media)
+      .sort((a, b) => a.sortOrder - b.sortOrder)
+      .find((item) => item.mediaAssetId || item.url);
+
+    if (!media) {
+      throw new NotFoundException('No downloadable media on this content.');
+    }
+
+    if (media.mediaAssetId) {
+      return this.getAssetDownloadPayload(tenantId, media.mediaAssetId);
+    }
+
+    if (!media.url) {
+      throw new NotFoundException('No downloadable media on this content.');
+    }
+
+    const buffer = await this.readRemoteOrStoredBuffer(media.url);
+    const contentType = media.mimeType || 'application/octet-stream';
+    const fileName = `creative-asset${this.extensionForMime(contentType)}`;
+
+    return {
+      file: buffer.toString('base64'),
+      fileName,
+      contentType,
+    };
+  }
+
+  private async readMediaFileBuffer(filePath: string): Promise<Buffer> {
+    if (/^https?:\/\//i.test(filePath)) {
+      return this.readRemoteOrStoredBuffer(filePath);
+    }
+
+    if (this.s3.isS3FilePath(filePath)) {
+      return this.s3.getObjectBuffer(filePath);
+    }
+
+    if (this.s3.isConfigured()) {
+      try {
+        return await this.s3.getObjectBuffer(filePath);
+      } catch (error) {
+        this.logger.warn(
+          `S3 read failed for ${filePath}; trying URL resolve. ${
+            error instanceof Error ? error.message : String(error)
+          }`,
+        );
+      }
+    }
+
+    const url = await this.resolveAssetUrl(filePath);
+    if (/^https?:\/\//i.test(url)) {
+      return this.readRemoteOrStoredBuffer(url);
+    }
+
+    throw new NotFoundException('Media file is unavailable.');
+  }
+
+  private async readRemoteOrStoredBuffer(url: string): Promise<Buffer> {
+    // Public S3 / CDN URL — fetch server-side (avoids browser CORS).
+    if (/^https?:\/\//i.test(url)) {
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new NotFoundException(
+          `Media download failed (HTTP ${response.status}).`,
+        );
+      }
+      return Buffer.from(await response.arrayBuffer());
+    }
+
+    if (this.s3.isS3FilePath(url) || url.startsWith('s3:')) {
+      return this.s3.getObjectBuffer(url);
+    }
+
+    // Absolute path key without scheme
+    if (this.s3.isConfigured() && url.includes('/')) {
+      try {
+        return await this.s3.getObjectBuffer(url);
+      } catch {
+        // fall through
+      }
+    }
+
+    throw new NotFoundException('Media file is unavailable.');
   }
 
   async listTemplates(tenantId: string) {

@@ -15,6 +15,7 @@ export interface CreatorAssetPreview {
   mimeType: string | null;
   kind: CreatorAssetKind;
   fileName?: string | null;
+  mediaAssetId?: string | null;
 }
 
 export function assetKindFromMime(mimeType?: string | null): CreatorAssetKind {
@@ -47,18 +48,20 @@ export function getPostPrimaryAsset(
   for (const variant of post.variants) {
     const sorted = [...variant.media].sort((a, b) => a.sortOrder - b.sortOrder);
     for (const media of sorted) {
-      if (!media.url) {
+      if (!media.url && !media.mediaAssetId) {
         continue;
       }
       const kind = assetKindFromMime(media.mimeType);
-      if (kind !== 'other') {
-        return {
-          url: media.url,
-          mimeType: media.mimeType,
-          kind,
-          fileName: post.title,
-        };
+      if (kind === 'other' && !media.url) {
+        continue;
       }
+      return {
+        url: media.url ?? '',
+        mimeType: media.mimeType,
+        kind: kind === 'other' ? 'image' : kind,
+        fileName: post.title,
+        mediaAssetId: media.mediaAssetId,
+      };
     }
   }
   return null;
@@ -157,6 +160,14 @@ export function parseStudioMetadata(metadata: unknown) {
         ? record.generationPrompt
         : undefined,
     storage: typeof record.storage === 'string' ? record.storage : undefined,
+    externalTaskId:
+      typeof record.externalTaskId === 'string'
+        ? record.externalTaskId
+        : undefined,
+    audioId: typeof record.audioId === 'string' ? record.audioId : undefined,
+    lyrics: typeof record.lyrics === 'string' ? record.lyrics : undefined,
+    trackTitle:
+      typeof record.trackTitle === 'string' ? record.trackTitle : undefined,
   };
 }
 
@@ -191,7 +202,18 @@ export function buildStudioReuseUrl(
   if (contentType === 'video') {
     return `/dashboard/content-creator/studios/video?feature=imageToVideo&sourcePostId=${postId}`;
   }
+  if (contentType === 'audio') {
+    return `/dashboard/content-creator/studios/audio?feature=generatePersona&sourcePostId=${postId}`;
+  }
   return null;
+}
+
+export function buildSaveAsPersonaUrl(postId: string): string {
+  return `/dashboard/content-creator/studios/audio?feature=generatePersona&sourcePostId=${postId}`;
+}
+
+export function buildMusicVideoUrl(postId: string): string {
+  return `/dashboard/content-creator/studios/audio?feature=createMusicVideo&sourcePostId=${postId}`;
 }
 
 export function defaultAssetFileName(
@@ -217,25 +239,80 @@ export function defaultAssetFileName(
   return `${base}${ext}`;
 }
 
-export async function downloadCreatorAsset(url: string, fileName: string) {
-  try {
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error('Download failed');
-    }
-    const blob = await response.blob();
+export async function downloadCreatorAsset(
+  input:
+    | string
+    | {
+        url?: string | null;
+        fileName: string;
+        mediaAssetId?: string | null;
+        postId?: string | null;
+      },
+  fileNameArg?: string,
+): Promise<void> {
+  // Backward-compatible: downloadCreatorAsset(url, fileName)
+  const options =
+    typeof input === 'string'
+      ? { url: input, fileName: fileNameArg ?? 'creative-asset' }
+      : input;
+
+  const { url, fileName, mediaAssetId, postId } = options;
+
+  const triggerBlobDownload = (blob: Blob, name: string) => {
     const objectUrl = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = objectUrl;
-    anchor.download = fileName;
+    anchor.download = name;
+    anchor.style.display = 'none';
+    document.body.appendChild(anchor);
     anchor.click();
-    URL.revokeObjectURL(objectUrl);
-  } catch {
-    const anchor = document.createElement('a');
-    anchor.href = url;
-    anchor.download = fileName;
-    anchor.target = '_blank';
-    anchor.rel = 'noopener noreferrer';
-    anchor.click();
+    anchor.remove();
+    // Delay revoke so Safari finishes the download handoff.
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1_000);
+  };
+
+  const downloadFromApiPayload = (data: {
+    file: string;
+    fileName: string;
+    contentType: string;
+  }) => {
+    const binary = atob(data.file);
+    const bytes = new Uint8Array(binary.length);
+    for (let index = 0; index < binary.length; index += 1) {
+      bytes[index] = binary.charCodeAt(index);
+    }
+    const blob = new Blob([bytes], {
+      type: data.contentType || 'application/octet-stream',
+    });
+    triggerBlobDownload(blob, data.fileName || fileName);
+  };
+
+  // Prefer authenticated API — avoids S3 CORS and never opens a new tab.
+  if (mediaAssetId || postId) {
+    const { getApiClient } = await import('@saas/web-auth');
+    const path = mediaAssetId
+      ? `/content-creator/media/assets/${mediaAssetId}/download`
+      : `/content-creator/posts/${postId}/media/download`;
+    const data = await getApiClient().get<{
+      file: string;
+      fileName: string;
+      contentType: string;
+    }>(path);
+    downloadFromApiPayload(data);
+    return;
   }
+
+  if (!url) {
+    throw new Error('Nothing to download.');
+  }
+
+  // Same-origin / relative upload URLs only — never fall back to target=_blank.
+  const response = await fetch(url, {
+    credentials: url.startsWith('/') ? 'include' : 'omit',
+  });
+  if (!response.ok) {
+    throw new Error(`Download failed (${response.status}).`);
+  }
+  const blob = await response.blob();
+  triggerBlobDownload(blob, fileName);
 }

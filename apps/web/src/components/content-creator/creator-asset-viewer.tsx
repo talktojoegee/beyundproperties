@@ -27,6 +27,7 @@ export interface CreatorAssetViewerProps {
   fileName?: string | null;
   title?: string | null;
   postId?: string | null;
+  mediaAssetId?: string | null;
   contentType?: string;
   compact?: boolean;
   className?: string;
@@ -120,6 +121,7 @@ export function CreatorAssetViewer({
   fileName,
   title,
   postId,
+  mediaAssetId,
   contentType,
   compact = false,
   className,
@@ -132,7 +134,14 @@ export function CreatorAssetViewer({
     postId && contentType ? buildStudioReuseUrl(contentType, postId) : null;
 
   const handleDownload = () => {
-    void downloadCreatorAsset(url, downloadName);
+    void downloadCreatorAsset({
+      url,
+      fileName: downloadName,
+      mediaAssetId,
+      postId,
+    }).catch(() => {
+      // Never open raw S3 URLs in a new tab.
+    });
   };
 
   return (

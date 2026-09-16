@@ -67,6 +67,11 @@ export const listCreatorPostsSchema = paginationSchema.extend({
   status: creatorPostStatusSchema.optional(),
   platform: creatorSocialPlatformSchema.optional(),
   contentType: z.string().max(32).optional(),
+  /**
+   * studio — Image / Video / Audio Studio generations
+   * library — Create Content, AI Writer, Ideas, Repurpose, etc.
+   */
+  origin: z.enum(['studio', 'library']).optional(),
 });
 
 export const generateCreatorContentSchema = z

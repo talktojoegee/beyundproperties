@@ -6,7 +6,7 @@ export interface SanitizeUserErrorOptions {
 const DEFAULT_FALLBACK = 'Something went wrong. Please try again.';
 
 const VENDOR_PATTERN =
-  /\b(openai|poyo|anthropic|claude|gemini|chatgpt|gpt-\d|paystack|stripe|facebook|instagram|linkedin|whatsapp|tiktok|youtube|threads|pinterest|bluesky|meta graph|graph api|aws s3|amazon s3|arn:aws|doculator|mailtrap|kudisms)\b/i;
+  /\b(openai|poyo|suno|wavespeed|fal\.ai|fal ai|replicate|elevenlabs|runway|anthropic|claude|gemini|chatgpt|gpt-\d|paystack|stripe|facebook|instagram|linkedin|whatsapp|tiktok|youtube|threads|pinterest|bluesky|meta graph|graph api|aws s3|amazon s3|arn:aws|doculator|mailtrap|kudisms)\b/i;
 
 const RAW_API_PATTERN =
   /(\{\s*"error"|\(\d{3}\):|insufficient_quota|credit_balance_exhausted|rate limit exceeded|api error|failed \(\d{3}\)|bearer token|api_key|not authenticated|token exchange failed)/i;

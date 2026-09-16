@@ -35,6 +35,14 @@ export interface PoyoTaskFile {
   file_name?: string;
   /** Music-series detail/webhook field — normalized into file_url. */
   audio_url?: string;
+  video_url?: string;
+  image_url?: string;
+  audio_id?: string;
+  id?: string;
+  text?: string;
+  lyrics?: string;
+  content?: string;
+  persona_id?: string;
 }
 
 export interface PoyoTaskStatus {
@@ -101,13 +109,47 @@ export function normalizePoyoFiles(files: unknown): PoyoTaskFile[] | undefined {
       typeof file['video_url'] === 'string' ? file['video_url'] : undefined;
     const wavUrl =
       typeof file['wav_url'] === 'string' ? file['wav_url'] : undefined;
+    const imageUrl =
+      typeof file['image_url'] === 'string'
+        ? file['image_url']
+        : typeof file['cover_url'] === 'string'
+          ? file['cover_url']
+          : typeof file['cover_image_url'] === 'string'
+            ? file['cover_image_url']
+            : Array.isArray(file['image_urls']) &&
+                typeof file['image_urls'][0] === 'string'
+              ? file['image_urls'][0]
+              : undefined;
+    const audioId =
+      typeof file['audio_id'] === 'string'
+        ? file['audio_id']
+        : typeof file['id'] === 'string'
+          ? file['id']
+          : undefined;
+    const text =
+      typeof file['text'] === 'string'
+        ? file['text']
+        : typeof file['lyrics'] === 'string'
+          ? file['lyrics']
+          : typeof file['content'] === 'string'
+            ? file['content']
+            : // Music detail often returns lyrics in `prompt`.
+              typeof file['prompt'] === 'string' &&
+                (Boolean(audioUrl) || Boolean(wavUrl))
+              ? file['prompt']
+              : undefined;
+    const personaId =
+      typeof file['persona_id'] === 'string' ? file['persona_id'] : undefined;
     const fileUrl =
       (typeof file['file_url'] === 'string' && file['file_url']) ||
       audioUrl ||
       wavUrl ||
       videoUrl ||
+      imageUrl ||
       undefined;
-    if (!fileUrl) {
+
+    // Lyrics / persona results may have no downloadable URL.
+    if (!fileUrl && !text && !personaId) {
       continue;
     }
 
@@ -115,7 +157,17 @@ export function normalizePoyoFiles(files: unknown): PoyoTaskFile[] | undefined {
       typeof file['file_type'] === 'string' ? file['file_type'] : undefined;
     const fileType =
       explicitType ??
-      (audioUrl || wavUrl ? 'audio' : videoUrl ? 'video' : undefined);
+      (imageUrl
+        ? 'image'
+        : audioUrl || wavUrl
+          ? 'audio'
+          : videoUrl
+            ? 'video'
+            : text
+              ? 'text'
+              : personaId
+                ? 'persona'
+                : undefined);
 
     normalized.push({
       file_url: fileUrl,
@@ -131,6 +183,11 @@ export function normalizePoyoFiles(files: unknown): PoyoTaskFile[] | undefined {
             ? file['file_name']
             : undefined,
       audio_url: audioUrl,
+      video_url: videoUrl,
+      image_url: imageUrl,
+      audio_id: audioId,
+      text,
+      persona_id: personaId,
     });
   }
 
@@ -197,7 +254,7 @@ export class PoyoClient {
     );
 
     if (!response.data?.task_id) {
-      throw new Error('PoYo submit response did not include task_id');
+      throw new Error('Generation submit response did not include task_id');
     }
 
     return response.data;
@@ -217,7 +274,9 @@ export class PoyoClient {
       return status;
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : 'PoYo status request failed';
+        error instanceof Error
+          ? error.message
+          : 'Generation status request failed';
       if (!isPoyoRateLimitMessage(message)) {
         throw error;
       }
@@ -225,7 +284,7 @@ export class PoyoClient {
       const waitMs =
         parsePoyoRateLimitWaitMs(message) ?? STATUS_MIN_INTERVAL_MS;
       this.logger.debug(
-        `PoYo rate limit for task ${taskId}; retrying in ${waitMs}ms`,
+        `Provider rate limit for task ${taskId}; retrying in ${waitMs}ms`,
       );
       await sleep(waitMs);
       await this.waitForStatusSlot(taskId);
@@ -263,9 +322,7 @@ export class PoyoClient {
     const fileUrl = json.data?.file_url ?? json.data?.download_url;
     if (!response.ok || !fileUrl) {
       const message =
-        json.detail ??
-        json.msg ??
-        `PoYo image upload failed (${response.status})`;
+        json.detail ?? json.msg ?? `Image upload failed (${response.status})`;
       this.logger.error(message);
       throw new Error(message);
     }
@@ -359,7 +416,7 @@ export class PoyoClient {
     });
 
     if (!response.data?.task_id) {
-      throw new Error('PoYo status response did not include task data');
+      throw new Error('Generation status response did not include task data');
     }
 
     return {
@@ -396,7 +453,7 @@ export class PoyoClient {
     if (!response.ok || json.code !== 200) {
       const message =
         json.error?.message ??
-        `PoYo API error (${response.status}) for ${path}`;
+        `Generation provider error (${response.status}) for ${path}`;
       if (isPoyoRateLimitMessage(message)) {
         this.logger.debug(message);
       } else {

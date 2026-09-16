@@ -10,7 +10,9 @@ ENV HUSKY=0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 COPY prisma.config.ts ./
 COPY libs/backend/database/prisma ./libs/backend/database/prisma
-RUN pnpm install --frozen-lockfile
+RUN --mount=type=cache,id=workspace-engine-pnpm,target=/pnpm/store \
+    pnpm config set store-dir /pnpm/store \
+    && pnpm install --frozen-lockfile
 
 FROM base AS builder
 ARG NEXT_PUBLIC_API_URL=http://localhost:3000/api/v1

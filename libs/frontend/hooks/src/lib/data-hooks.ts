@@ -10970,6 +10970,14 @@ export interface CreatorBrandKitDto {
   templates: unknown;
 }
 
+export interface CreatorPostsListDto {
+  items: CreatorPostDto[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
 export function useCreatorPosts(
   params?: {
     page?: number;
@@ -10977,6 +10985,9 @@ export function useCreatorPosts(
     search?: string;
     status?: string;
     platform?: string;
+    contentType?: string;
+    /** studio = Image/Video/Audio Studio; library = Create Content / AI Writer */
+    origin?: 'studio' | 'library';
   },
   enabled = true,
 ) {
@@ -10987,12 +10998,14 @@ export function useCreatorPosts(
   if (params?.search) searchParams.set('search', params.search);
   if (params?.status) searchParams.set('status', params.status);
   if (params?.platform) searchParams.set('platform', params.platform);
+  if (params?.contentType) searchParams.set('contentType', params.contentType);
+  if (params?.origin) searchParams.set('origin', params.origin);
   const query = searchParams.toString();
 
   return useQuery({
     queryKey: ['content-creator', 'posts', params],
     queryFn: () =>
-      getApiClient().get<PaginatedDto<CreatorPostDto>>(
+      getApiClient().get<CreatorPostsListDto>(
         `/content-creator/posts${query ? `?${query}` : ''}`,
       ),
     enabled: canFetch,
@@ -12334,6 +12347,10 @@ export interface CreatorStudioJobDto {
   completedAt: string | null;
   estimatedSeconds: number | null;
   outputPostId: string | null;
+  outputText?: string | null;
+  outputPersonaId?: string | null;
+  personaName?: string | null;
+  providerAudioId?: string | null;
   output?: {
     postId?: string;
     mediaAssetId?: string;
@@ -12374,6 +12391,7 @@ export function useEnhanceCreatorStudioPrompt() {
       domain?: string;
       aspectRatio?: string;
       modelDisplayName?: string;
+      target?: 'prompt' | 'lyrics';
     }) =>
       getApiClient().post<{ prompt: string }>(
         '/content-creator/studios/enhance-prompt',
@@ -12401,6 +12419,9 @@ export function useSubmitCreatorStudioGeneration() {
     onSuccess: async () => {
       await queryClient.invalidateQueries({
         queryKey: ['content-creator', 'studio-jobs'],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ['content-creator', 'posts'],
       });
       await queryClient.invalidateQueries({ queryKey: ['ai', 'credits'] });
     },
@@ -12458,6 +12479,8 @@ export function useCreatorStudioJobs(
         };
       }>(`/content-creator/studios/jobs${query ? `?${query}` : ''}`),
     enabled: canFetch,
+    staleTime: 0,
+    refetchOnMount: 'always',
   });
 }
 
