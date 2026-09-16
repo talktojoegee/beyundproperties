@@ -18,6 +18,12 @@ if ! command -v docker >/dev/null 2>&1; then
   exit 1
 fi
 
+# `docker login` / `docker build` hang forever if the daemon is down.
+if ! docker info >/dev/null 2>&1; then
+  echo "ERROR: Docker daemon is not running. Open Docker Desktop and wait until it is healthy, then retry." >&2
+  exit 1
+fi
+
 ENV="${1:-prod}"
 TAG="${2:-$(git rev-parse --short HEAD)}"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -28,8 +34,18 @@ PREFIX="${PROJECT}-${ENV}"
 
 REGION="${AWS_REGION:-$(aws configure get region 2>/dev/null || true)}"
 REGION="${REGION:-us-east-1}"
-ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)"
+ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text 2>/dev/null || true)"
+if [[ -z "${ACCOUNT_ID}" || "${ACCOUNT_ID}" == "None" ]]; then
+  echo "ERROR: AWS credentials not working. Run: aws sts get-caller-identity" >&2
+  echo "       Use the prod account profile (ECR lives in 135053816267), e.g. AWS_PROFILE=prod" >&2
+  exit 1
+fi
 ECR_BASE="${ACCOUNT_ID}.dkr.ecr.${REGION}.amazonaws.com"
+echo "==> AWS account ${ACCOUNT_ID} (${REGION})"
+if [[ "${ACCOUNT_ID}" != "135053816267" ]]; then
+  echo "WARNING: prod ECR is in account 135053816267, but current credentials are ${ACCOUNT_ID}." >&2
+  echo "         Switch profile before deploy, e.g. export AWS_PROFILE=<prod-profile>" >&2
+fi
 
 tf_out() {
   local key="$1"
@@ -79,7 +95,11 @@ push_with_retry() {
 }
 
 echo "==> Logging into ECR ${ECR_BASE}"
-ecr_login
+if ! ecr_login; then
+  echo "ERROR: ECR login failed. Check AWS profile/account and that Docker is running." >&2
+  exit 1
+fi
+echo "==> ECR login succeeded"
 
 SKIP_API="${SKIP_API:-0}"
 SKIP_WEB="${SKIP_WEB:-0}"

@@ -46,7 +46,11 @@ resource "aws_iam_role" "github_deploy" {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
         }
         StringLike = {
-          "token.actions.githubusercontent.com:sub" = "repo:${var.github_org}/${var.github_repo}:*"
+          "token.actions.githubusercontent.com:sub" = [
+            "repo:${var.github_org}/${var.github_repo}:*",
+            # GitHub may emit numeric org/repo IDs in the subject claim.
+            "repo:${var.github_org}@*/${var.github_repo}@*:*",
+          ]
         }
       }
     }]
