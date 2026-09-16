@@ -39,9 +39,8 @@ COPY --from=builder /app/dist/apps/api/package.json ./package.json
 COPY --from=builder /app/dist/apps/api/main.js ./main.js
 COPY --from=builder /app/prisma.config.ts ./prisma.config.ts
 COPY --from=builder /app/libs/backend/database/prisma ./libs/backend/database/prisma
-# Platform bootstrap seed (admin users, model registry, addons, …)
-COPY --from=builder /app/libs/backend/database/prisma/seed/bootstrap-prod.mjs ./libs/backend/database/prisma/seed/bootstrap-prod.mjs
-COPY --from=builder /app/libs/backend/database/prisma/seed/data ./libs/backend/database/prisma/seed/data
+# platform-seed.json is gitignored; keep the directory so bootstrap can no-op safely
+RUN mkdir -p ./libs/backend/database/prisma/seed/data
 
 RUN npm install --omit=dev --no-audit --no-fund \
   && npm install prisma@7.8.0 @prisma/adapter-pg@7.8.0 pg bcrypt --no-save --no-audit --no-fund \
