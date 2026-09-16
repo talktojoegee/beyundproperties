@@ -1,0 +1,70 @@
+aws_region   = "us-east-1"
+project_name = "workspace-engine"
+environment  = "prod"
+
+# DNS
+root_domain         = "myworkspace.ng"
+create_route53_zone = true
+app_subdomain       = "app"    # → https://app.myworkspace.ng
+api_subdomain       = "api"    # → https://api.myworkspace.ng
+admin_subdomain     = "admin"  # → https://admin.myworkspace.ng
+# CDN becomes https://cdn.myworkspace.ng
+
+# Network — 3 AZs for subnet placement; NAT strategy:
+#   "single"     → ~1× NAT cost (recommended while on credits / early traffic)
+#   "one_per_az" → HA egress (restore when budget allows)
+vpc_cidr             = "10.40.0.0/16"
+az_count             = 3
+nat_gateway_strategy = "single"
+
+# ECS — sized for 5,000+ concurrent users
+api_cpu           = 1024
+api_memory        = 2048
+api_desired_count = 8
+api_min_count     = 6
+api_max_count     = 40
+
+web_cpu           = 512
+web_memory        = 1024
+web_desired_count = 6
+web_min_count     = 4
+web_max_count     = 30
+
+api_image_tag = "latest"
+web_image_tag = "latest"
+
+# Data plane
+db_instance_class         = "db.r6g.xlarge"
+db_engine_version         = "16.15"
+db_name                   = "workspace_engine"
+db_username               = "we_admin"
+db_allocated_storage      = 200
+db_max_allocated_storage  = 1000
+db_multi_az               = true
+db_backup_retention_days  = 14
+
+redis_node_type          = "cache.r6g.large"
+redis_num_cache_clusters = 2
+
+enable_waf             = true
+enable_execute_command = true
+
+# Optional: GitHub Actions OIDC deploy role
+github_org  = "YOUR_GITHUB_ORG"
+github_repo = "workspace-engine"
+
+# Optional: CloudWatch alarm email
+alarm_email = "ops@example.com"
+
+# Merge billing / SaaS keys into the API runtime secret after first apply if preferred:
+# additional_api_secrets = {
+#   STRIPE_SECRET_KEY      = "sk_live_..."
+#   PAYSTACK_SECRET_KEY    = "sk_..."
+#   TURNSTILE_SECRET_KEY   = "..."
+# SMTP / email keys are managed via SES in AWS (see docs/aws-ses.md).
+# Prefer merging EMAIL_PROVIDER / RESEND_* with terraform/scripts/merge-api-secrets.sh
+#   EMAIL_PROVIDER         = "resend"
+#   RESEND_API_KEY         = "re_..."
+#   RESEND_FROM_EMAIL      = "noreply@example.com"
+#   RESEND_FROM_NAME       = "MyWorkspace"
+# }

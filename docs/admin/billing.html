@@ -1,10 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Billing & Subscriptions — SaaS Properties Admin</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <title>Billing & Subscriptions — Workspace Engine Admin</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <script src="assets/admin-theme.js"></script>
     <link rel="stylesheet" href="assets/admin.css" />
   </head>
@@ -16,8 +19,12 @@
     <script src="assets/admin.js"></script>
     <script>
       Admin.mountPage(
-        Admin.topbar('Billing & Subscriptions', 'Revenue, payment providers, subscriptions, and failed charges.', Admin.defaultActions()) +
-        `<div class="grid grid-kpi mb-3">
+        Admin.topbar(
+          'Billing & Subscriptions',
+          'Revenue, payment providers, subscriptions, and failed charges.',
+          Admin.defaultActions(),
+        ) +
+          `<div class="grid grid-kpi mb-3">
           <div class="card kpi violet"><div class="kpi-label">Platform MRR</div><div class="kpi-value">$18.4k</div><div class="kpi-trend up">+3.2% MoM</div></div>
           <div class="card kpi green"><div class="kpi-label">Paid subscriptions</div><div class="kpi-value">114</div><div class="kpi-trend neutral">89% conversion</div></div>
           <div class="card kpi blue"><div class="kpi-label">Paystack (active)</div><div class="kpi-value">98</div><div class="kpi-trend up">Primary provider</div></div>
@@ -36,8 +43,13 @@
           <tr><td>Greenfield PM</td><td>CRM + Accounting bundle</td><td class="mono">$74.00</td><td>Paystack</td><td><span class="status healthy"><span class="dot"></span> paid</span></td><td class="mono">2026-07-01</td></tr>
           <tr><td>Northgate Homes</td><td>Platform renewal</td><td class="mono">$89.00</td><td>Paystack</td><td><span class="status down"><span class="dot"></span> failed</span></td><td class="mono">2026-06-28</td></tr>
           <tr><td>Urban Living Co</td><td>Media storage upgrade</td><td class="mono">$15.00</td><td>Paystack</td><td><span class="status healthy"><span class="dot"></span> paid</span></td><td class="mono">2026-06-27</td></tr>
-        </tbody></table></div></div>`);
-      Admin.renderChart('revenue-chart', [49, 45, 29, 29, 19, 15, 59], ['Payroll', 'Acct', 'CRM', 'Projects', 'Leave', 'Media', 'AI']);
+        </tbody></table></div></div>`,
+      );
+      Admin.renderChart(
+        'revenue-chart',
+        [49, 45, 29, 29, 19, 15, 59],
+        ['Payroll', 'Acct', 'CRM', 'Projects', 'Leave', 'Media', 'AI'],
+      );
     </script>
   </body>
 </html>

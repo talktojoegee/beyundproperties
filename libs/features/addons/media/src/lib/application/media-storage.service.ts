@@ -4,6 +4,8 @@ import { unlink } from 'fs/promises';
 import * as path from 'path';
 import {
   MEDIA_ALLOWED_MIME_TYPES,
+  MEDIA_AUDIO_MAX_FILE_SIZE,
+  MEDIA_AUDIO_MIME_TYPES,
   MEDIA_MAX_FILE_SIZE,
   MEDIA_MIME_EXTENSION_MAP,
 } from '../media.constants';
@@ -41,7 +43,11 @@ export class MediaStorageService {
       throw new BadRequestException(`Unsupported file type: ${mimeType}`);
     }
 
-    if (file.size > MEDIA_MAX_FILE_SIZE) {
+    if (MEDIA_AUDIO_MIME_TYPES.has(mimeType)) {
+      if (file.size > MEDIA_AUDIO_MAX_FILE_SIZE) {
+        throw new BadRequestException('Audio files must be 10MB or smaller');
+      }
+    } else if (file.size > MEDIA_MAX_FILE_SIZE) {
       throw new BadRequestException('File must be 25MB or smaller');
     }
 

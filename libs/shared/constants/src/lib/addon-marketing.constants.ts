@@ -58,15 +58,6 @@ export const ADDON_MARKETING: Record<string, AddonMarketingContent> = {
       'Keep compliance files with each employee profile',
     ],
   },
-  inspection: {
-    longDescription:
-      'Standardize property inspections with checklists, photos, and shareable reports for owners and tenants.',
-    businessBenefits: [
-      'Document condition before and after tenancies',
-      'Reduce disputes with timestamped evidence',
-      'Speed up handover and maintenance decisions',
-    ],
-  },
   agents: {
     longDescription:
       'Coordinate field agents, assign properties, and track visit outcomes across your portfolio.',
@@ -94,31 +85,22 @@ export const ADDON_MARKETING: Record<string, AddonMarketingContent> = {
       'Reduce disputes with ownership records and document history',
     ],
   },
-  'rent-collection': {
+  timesheet: {
     longDescription:
-      'Invoice tenants, track payments, and follow up on arrears — integrated with your CRM contacts.',
+      'Capture employee time with clock in/out, weekly timesheet periods, overtime rules, manager approvals, and payroll-ready summaries.',
     businessBenefits: [
-      'Improve collection rates with automated reminders',
-      'See who owes what at a glance',
-      'Link payments to the right lease and unit',
+      'Replace informal WhatsApp time logs with an auditable weekly timesheet',
+      'Calculate regular and overtime hours against your policy automatically',
+      'Give managers a clear approval queue before hours reach payroll',
     ],
   },
-  visitors: {
+  memo: {
     longDescription:
-      'Register visitors, issue passes, and maintain a searchable access log for every property.',
+      'Issue formal internal memos, circulars, notices, and directives  — with reference numbers, distribution lists, and acknowledgement tracking.',
     businessBenefits: [
-      'Strengthen security and audit trails',
-      'Speed up front-desk check-in',
-      'Meet compliance requirements for site access',
-    ],
-  },
-  messaging: {
-    longDescription:
-      'Send announcements and targeted messages to tenants, owners, and internal teams from one hub.',
-    businessBenefits: [
-      'Reach the right audience without group-chat chaos',
-      'Keep a record of important communications',
-      'Reduce missed updates on policy or maintenance',
+      'Replace scattered WhatsApp announcements with an auditable memo trail',
+      'Target all staff, departments, or named recipients with one publish action',
+      'Track who has read and acknowledged policy or operational directives',
     ],
   },
   'bulk-sms': {
@@ -168,20 +150,21 @@ export const ADDON_MARKETING: Record<string, AddonMarketingContent> = {
   },
   chat: {
     longDescription:
-      'Real-time chat for your property team — discuss units, tenants, and deals without leaving the platform.',
+      'Real-time team chat with direct messages, group rooms, emoji, Media file sharing, and unread notifications — built for property and operations teams.',
     businessBenefits: [
-      'Faster decisions on active issues',
-      'Context stays with the property record',
-      'Replace scattered WhatsApp threads',
+      'Faster decisions with teammates in one place',
+      'Share documents and photos via the Media library',
+      'Groups and DMs keep conversations organized',
+      'Unread badges keep you on top of active threads',
     ],
   },
   reports: {
     longDescription:
-      'Dashboards and exports for occupancy, revenue, arrears, and operational KPIs across your portfolio.',
+      'A free reporting hub that surfaces KPIs from your active workspace addons — HR, CRM, payroll, properties, and more — in one place.',
     businessBenefits: [
-      'Spot trends before they hurt cash flow',
-      'Share board-ready numbers in minutes',
-      'Compare performance across properties',
+      'See performance across every addon you use',
+      'Jump from a KPI into the right operational screen',
+      'Share a clear snapshot of how the business is running',
     ],
   },
   accounting: {

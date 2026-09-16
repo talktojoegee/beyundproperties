@@ -11,7 +11,11 @@ import { PostHogService } from '@saas/analytics';
 import type { EnvConfig } from '@saas/config';
 import { API_PREFIX, ANALYTICS_EVENTS } from '@saas/constants';
 import { Prisma, PrismaService } from '@saas/database';
-import { sanitizeUserErrorMessage } from '@saas/types';
+import {
+  sanitizeUserErrorMessage,
+  toCustomerFacingModelDisplayName,
+  containsThirdPartyBrand,
+} from '@saas/types';
 import type {
   AttachStudioJobToPostInput,
   EnhanceStudioPromptInput,
@@ -29,14 +33,84 @@ import { ContentCreatorSettingsService } from './content-creator-settings.servic
 import { CreatorS3StorageService } from './creator-s3-storage.service';
 import {
   domainForFeature,
+  extractAudioIdFromPoyoFiles,
+  extractPersonaIdFromPoyoFiles,
+  extractTextFromPoyoFiles,
+  libraryContentTypeForFeature,
   mapStudioInputToPoyo,
   pickPrimaryOutputFile,
+  usesMusicStatusEndpoint,
 } from './poyo-input.mapper';
 import {
   PoyoClient,
   isPoyoRateLimitMessage,
   type PoyoTaskStatus,
 } from './poyo.client';
+
+const AUDIO_STUDIO_MODEL_SEEDS = [
+  {
+    displayName: 'Studio Music',
+    providerModelId: 'generate-music',
+    featureName: 'textToMusic',
+    maxDurationSec: 360,
+    creditsPerGen: 0.1,
+    providerCostUsd: 0.1,
+    avgGenTimeSec: 90,
+    reference: 'https://poyo.ai/models/generate-music',
+  },
+  {
+    displayName: 'Music Persona',
+    providerModelId: 'generate-persona',
+    featureName: 'generatePersona',
+    maxDurationSec: 0,
+    creditsPerGen: 0.005,
+    providerCostUsd: 0.005,
+    avgGenTimeSec: 30,
+    reference: 'https://poyo.ai/models/generate-persona',
+  },
+  {
+    displayName: 'Music Video',
+    providerModelId: 'create-music-video',
+    featureName: 'createMusicVideo',
+    maxDurationSec: 0,
+    creditsPerGen: 0.02,
+    providerCostUsd: 0.02,
+    avgGenTimeSec: 120,
+    reference: 'https://poyo.ai/models/create-music-video',
+  },
+  {
+    displayName: 'Music Cover',
+    providerModelId: 'generate-music-cover',
+    featureName: 'generateMusicCover',
+    maxDurationSec: 360,
+    creditsPerGen: 0.005,
+    providerCostUsd: 0.005,
+    avgGenTimeSec: 90,
+    reference: 'https://poyo.ai/models/generate-music-cover',
+  },
+] as const;
+
+function resolveStoredTrackLyrics(input: {
+  customLyrics?: string;
+  providerLyrics?: string | null;
+  generationPrompt?: string;
+}): string | undefined {
+  if (input.customLyrics?.trim()) {
+    return input.customLyrics.trim();
+  }
+  const provider = input.providerLyrics?.trim();
+  if (!provider) {
+    return undefined;
+  }
+  const prompt = input.generationPrompt?.trim() ?? '';
+  const looksStructured =
+    provider.includes('\n') || /\[[^\]]+\]/.test(provider);
+  // Avoid storing a short style description as "lyrics" in AI-lyrics mode.
+  if (!looksStructured && prompt && provider === prompt) {
+    return undefined;
+  }
+  return provider;
+}
 
 @Injectable()
 export class ContentCreatorStudioService {
@@ -57,6 +131,16 @@ export class ContentCreatorStudioService {
 
   async listModels(tenantId: string, query: ListStudioModelsInput) {
     await this.assertStudioEnabled(tenantId);
+
+    if (
+      query.domain === 'Audio' ||
+      query.featureName === 'generatePersona' ||
+      query.featureName === 'createMusicVideo' ||
+      query.featureName === 'generateMusicCover' ||
+      query.featureName === 'textToMusic'
+    ) {
+      await this.ensureAudioStudioModels();
+    }
 
     const [rows, aspectRatios] = await Promise.all([
       this.prisma.modelRegistryEntry.findMany({
@@ -83,7 +167,10 @@ export class ContentCreatorStudioService {
       items: rows.map((row) => ({
         id: row.id,
         modelKey: row.modelKey,
-        displayName: row.displayName,
+        displayName: toCustomerFacingModelDisplayName(
+          row.displayName,
+          row.featureName,
+        ),
         domain: row.domain,
         featureName: row.featureName,
         creditsPerGen: Number(row.creditsPerGen),
@@ -118,7 +205,20 @@ export class ContentCreatorStudioService {
     input: SubmitStudioGenerationInput,
   ) {
     await this.assertStudioEnabled(tenantId);
-    this.s3.assertConfigured();
+    if (
+      input.featureName === 'textToMusic' ||
+      input.featureName === 'generatePersona' ||
+      input.featureName === 'createMusicVideo' ||
+      input.featureName === 'generateMusicCover'
+    ) {
+      await this.ensureAudioStudioModels();
+    }
+    const needsStorage =
+      input.featureName !== 'generateLyrics' &&
+      input.featureName !== 'generatePersona';
+    if (needsStorage) {
+      this.s3.assertConfigured();
+    }
 
     const entry = await this.prisma.modelRegistryEntry.findFirst({
       where: {
@@ -142,6 +242,12 @@ export class ContentCreatorStudioService {
 
     this.validateGenerationInput(entry, input);
 
+    const enrichedInput = await this.enrichMusicSourceRefs(
+      tenantId,
+      input.featureName,
+      input.input as Record<string, unknown>,
+    );
+
     const creditsNeeded = Number(entry.creditsPerGen);
     if (membershipId && creditsNeeded > 0) {
       await this.credits.assertCreditsForAmount(membershipId, creditsNeeded);
@@ -150,7 +256,7 @@ export class ContentCreatorStudioService {
     const sourceImageUrl = await this.resolveSourceImageUrl(
       tenantId,
       input.featureName,
-      input.input,
+      enrichedInput,
     );
 
     const job = await this.prisma.creatorGenerationJob.create({
@@ -162,7 +268,7 @@ export class ContentCreatorStudioService {
         domain: entry.domain,
         featureName: entry.featureName,
         status: 'pending',
-        input: input.input as Prisma.InputJsonValue,
+        input: enrichedInput as Prisma.InputJsonValue,
       },
     });
 
@@ -176,7 +282,7 @@ export class ContentCreatorStudioService {
       const poyoInput = mapStudioInputToPoyo({
         featureName: input.featureName,
         providerModelId,
-        input: input.input as Record<string, unknown>,
+        input: enrichedInput,
         sourceImageUrl,
       });
 
@@ -309,6 +415,7 @@ export class ContentCreatorStudioService {
     const systemPrompt = this.buildEnhancePromptSystemMessage(
       input.featureName,
       domain,
+      input.target,
     );
     const userPrompt = this.buildEnhancePromptUserMessage(input);
 
@@ -356,7 +463,9 @@ export class ContentCreatorStudioService {
     let job = await this.requireJob(tenantId, jobId);
 
     if (
-      (job.status === 'submitted' || job.status === 'processing') &&
+      (job.status === 'submitted' ||
+        job.status === 'processing' ||
+        job.status === 'completing') &&
       job.externalTaskId
     ) {
       const refreshed = await this.refreshJobFromProvider(job);
@@ -403,19 +512,32 @@ export class ContentCreatorStudioService {
     });
     const entryMap = new Map(entries.map((entry) => [entry.id, entry]));
 
+    const items = (
+      await Promise.all(
+        rows.map(async (row) => {
+          try {
+            return await this.toJobDto(
+              tenantId,
+              row,
+              entryMap.get(row.registryEntryId)?.displayName ?? row.modelKey,
+              entryMap.get(row.registryEntryId)
+                ? Number(entryMap.get(row.registryEntryId)!.creditsPerGen)
+                : undefined,
+            );
+          } catch (error) {
+            this.logger.warn(
+              `Skipping generation job ${row.id} in listJobs: ${
+                error instanceof Error ? error.message : String(error)
+              }`,
+            );
+            return null;
+          }
+        }),
+      )
+    ).filter((item): item is NonNullable<typeof item> => item != null);
+
     return {
-      items: await Promise.all(
-        rows.map((row) =>
-          this.toJobDto(
-            tenantId,
-            row,
-            entryMap.get(row.registryEntryId)?.displayName ?? row.modelKey,
-            entryMap.get(row.registryEntryId)
-              ? Number(entryMap.get(row.registryEntryId)!.creditsPerGen)
-              : undefined,
-          ),
-        ),
-      ),
+      items,
       meta: {
         page: query.page,
         limit: query.limit,
@@ -490,7 +612,7 @@ export class ContentCreatorStudioService {
   }
 
   async processExternalTask(task: PoyoTaskStatus, fromWebhook = false) {
-    const job = await this.prisma.creatorGenerationJob.findFirst({
+    let job = await this.prisma.creatorGenerationJob.findFirst({
       where: { externalTaskId: task.task_id },
       include: {
         registryEntry: { include: { provider: true } },
@@ -504,6 +626,20 @@ export class ContentCreatorStudioService {
 
     if (job.status === 'completed' || job.status === 'failed') {
       return job;
+    }
+
+    // Stale "completing" rows (crash / unhandled error mid-finalize) block forever
+    // and the UI maps them back to "processing". Re-open after a short grace period.
+    if (job.status === 'completing') {
+      const staleMs = Date.now() - job.updatedAt.getTime();
+      if (staleMs < 45_000) {
+        return job;
+      }
+      await this.prisma.creatorGenerationJob.update({
+        where: { id: job.id },
+        data: { status: 'processing' },
+      });
+      job = { ...job, status: 'processing' };
     }
 
     if (task.status === 'not_started') {
@@ -569,13 +705,48 @@ export class ContentCreatorStudioService {
       return job;
     }
 
-    return this.completeSuccessfulJob(job, task, fromWebhook);
+    try {
+      return await this.completeSuccessfulJob(job, task, fromWebhook);
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : 'Failed to finalize generated asset.';
+      this.logger.error(
+        `Failed to complete studio job ${job.id} after provider finished`,
+        error instanceof Error ? error.stack : String(error),
+      );
+      const failed = await this.prisma.creatorGenerationJob.update({
+        where: { id: job.id },
+        data: {
+          status: 'failed',
+          errorMessage: sanitizeUserErrorMessage(message, {
+            fallback:
+              'Generation finished but could not be saved. Please try again.',
+          }),
+          completedAt: new Date(),
+          ...(fromWebhook ? { webhookReceivedAt: new Date() } : {}),
+        },
+      });
+      await this.autoRefundJobCredits(failed, true);
+      return failed;
+    }
   }
 
   async pollPendingJobs(limit = 20) {
+    // Recover jobs stuck in "completing" (e.g. process crashed mid-finalize).
+    const stuckCutoff = new Date(Date.now() - 90_000);
+    await this.prisma.creatorGenerationJob.updateMany({
+      where: {
+        status: 'completing',
+        updatedAt: { lt: stuckCutoff },
+      },
+      data: { status: 'processing' },
+    });
+
     const jobs = await this.prisma.creatorGenerationJob.findMany({
       where: {
-        status: { in: ['submitted', 'processing'] },
+        status: { in: ['submitted', 'processing', 'completing'] },
         externalTaskId: { not: null },
       },
       include: {
@@ -615,7 +786,12 @@ export class ContentCreatorStudioService {
           provider.apiKey,
           provider.baseUrl,
           job.externalTaskId,
-          job.domain === 'Audio' ? 'music' : 'default',
+          job.domain === 'Audio' ||
+            usesMusicStatusEndpoint(
+              job.featureName as Parameters<typeof usesMusicStatusEndpoint>[0],
+            )
+            ? 'music'
+            : 'default',
         );
         await this.processExternalTask(status, false);
         processed += 1;
@@ -645,11 +821,21 @@ export class ContentCreatorStudioService {
     fromWebhook: boolean,
   ) {
     let resolvedTask = task;
-    let outputFile = pickPrimaryOutputFile(resolvedTask.files, job.domain);
+    let outputFile = pickPrimaryOutputFile(
+      resolvedTask.files,
+      job.domain,
+      job.featureName as Parameters<typeof pickPrimaryOutputFile>[2],
+    );
 
     // Music series often finishes on the generic status endpoint without
-    // file_url — re-query the music detail endpoint for audio_url results.
-    if (!outputFile?.file_url && job.domain === 'Audio' && job.externalTaskId) {
+    // file_url — re-query the music detail endpoint for audio_url / image_url.
+    if (
+      !outputFile?.file_url &&
+      usesMusicStatusEndpoint(
+        job.featureName as Parameters<typeof usesMusicStatusEndpoint>[0],
+      ) &&
+      job.externalTaskId
+    ) {
       try {
         const provider = await this.resolveProvider(job.registryEntry.provider);
         resolvedTask = await this.poyo.getStatus(
@@ -658,7 +844,11 @@ export class ContentCreatorStudioService {
           job.externalTaskId,
           'music',
         );
-        outputFile = pickPrimaryOutputFile(resolvedTask.files, job.domain);
+        outputFile = pickPrimaryOutputFile(
+          resolvedTask.files,
+          job.domain,
+          job.featureName as Parameters<typeof pickPrimaryOutputFile>[2],
+        );
       } catch (error) {
         this.logger.warn(
           `Music detail refresh failed for job ${job.id}: ${
@@ -668,7 +858,58 @@ export class ContentCreatorStudioService {
       }
     }
 
+    // Music-cover art may land on the default status payload instead of music detail.
+    if (
+      !outputFile?.file_url &&
+      job.featureName === 'generateMusicCover' &&
+      job.externalTaskId
+    ) {
+      try {
+        const provider = await this.resolveProvider(job.registryEntry.provider);
+        const fallbackTask = await this.poyo.getStatus(
+          provider.apiKey,
+          provider.baseUrl,
+          job.externalTaskId,
+          'default',
+        );
+        const fallbackFile = pickPrimaryOutputFile(
+          fallbackTask.files,
+          job.domain,
+          'generateMusicCover',
+        );
+        if (fallbackFile?.file_url) {
+          resolvedTask = fallbackTask;
+          outputFile = fallbackFile;
+        }
+      } catch (error) {
+        this.logger.warn(
+          `Default status refresh failed for music cover job ${job.id}: ${
+            error instanceof Error ? error.message : String(error)
+          }`,
+        );
+      }
+    }
+
+    // Lyrics / persona: text results without a downloadable file.
+    if (
+      job.featureName === 'generateLyrics' ||
+      job.featureName === 'generatePersona'
+    ) {
+      return this.completeTextOrPersonaJob(job, resolvedTask, fromWebhook);
+    }
+
     if (!outputFile?.file_url) {
+      this.logger.warn(
+        `No output file for finished job ${job.id} (${job.featureName}). files=${JSON.stringify(
+          (resolvedTask.files ?? []).map((file) => ({
+            file_type: file.file_type,
+            has_file_url: Boolean(file.file_url),
+            has_audio_url: Boolean(file.audio_url),
+            has_video_url: Boolean(file.video_url),
+            has_image_url: Boolean(file.image_url),
+          })),
+        )}`,
+      );
       const failed = await this.prisma.creatorGenerationJob.update({
         where: { id: job.id },
         data: {
@@ -716,16 +957,33 @@ export class ContentCreatorStudioService {
     const fileName = persisted.fileName;
     const outputUrl = persisted.outputUrl;
 
+    const jobInput =
+      job.input && typeof job.input === 'object' && !Array.isArray(job.input)
+        ? (job.input as Record<string, unknown>)
+        : {};
     const prompt =
-      typeof (job.input as { prompt?: string }).prompt === 'string'
-        ? (job.input as { prompt: string }).prompt
-        : '';
-    const contentType =
-      job.domain === 'Image'
-        ? 'image'
-        : job.domain === 'Video'
-          ? 'video'
-          : 'audio';
+      typeof jobInput['prompt'] === 'string' ? jobInput['prompt'] : '';
+    const customLyrics =
+      typeof jobInput['lyrics'] === 'string' ? jobInput['lyrics'].trim() : '';
+    const trackTitle =
+      typeof jobInput['title'] === 'string' ? jobInput['title'].trim() : '';
+    const musicMode =
+      typeof jobInput['musicMode'] === 'string' ? jobInput['musicMode'] : '';
+    const providerLyrics = extractTextFromPoyoFiles(resolvedTask.files);
+    const lyrics =
+      musicMode === 'instrumental'
+        ? undefined
+        : resolveStoredTrackLyrics({
+            customLyrics,
+            providerLyrics,
+            generationPrompt: prompt,
+          });
+    const contentType = libraryContentTypeForFeature(
+      job.featureName as Parameters<typeof libraryContentTypeForFeature>[0],
+    );
+    const providerAudioId = extractAudioIdFromPoyoFiles(resolvedTask.files);
+    const displayTitle =
+      trackTitle || prompt.trim().slice(0, 120) || `Studio ${job.featureName}`;
 
     const libraryPost = await this.posts.create(
       job.tenantId,
@@ -733,7 +991,7 @@ export class ContentCreatorStudioService {
       {
         // Keep a short library label — never put the generation prompt in caption.
         // Caption is social copy only; prompt lives in metadata + title excerpt.
-        title: prompt.trim().slice(0, 120) || `Studio ${job.featureName}`,
+        title: displayTitle,
         contentType,
         status: 'draft',
         variants: [
@@ -762,9 +1020,13 @@ export class ContentCreatorStudioService {
           modelKey: job.modelKey,
           domain: job.domain,
           generationPrompt: prompt || undefined,
+          ...(lyrics ? { lyrics } : {}),
+          ...(trackTitle ? { trackTitle } : {}),
           s3FilePath: persisted.s3FilePath,
           storage: persisted.storage,
           mediaAssetId: persisted.mediaAssetId,
+          externalTaskId: job.externalTaskId ?? undefined,
+          audioId: providerAudioId ?? undefined,
         },
       },
     );
@@ -792,6 +1054,18 @@ export class ContentCreatorStudioService {
         outputMediaAssetId: persisted.mediaAssetId,
         creditsCharged,
         completedAt: new Date(),
+        ...(providerAudioId
+          ? {
+              input: {
+                ...((job.input &&
+                typeof job.input === 'object' &&
+                !Array.isArray(job.input)
+                  ? job.input
+                  : {}) as Record<string, unknown>),
+                providerAudioId,
+              } as Prisma.InputJsonValue,
+            }
+          : {}),
         ...(fromWebhook ? { webhookReceivedAt: new Date() } : {}),
       },
     });
@@ -880,7 +1154,10 @@ export class ContentCreatorStudioService {
         downloaded.buffer,
         downloaded.contentType,
       );
-      const outputUrl = await this.s3.resolveFileUrl(stored.filePath);
+      // Prefer a short stable CDN/s3: URL for DB columns; resolve fresh for display.
+      const outputUrl =
+        this.s3.buildStableMediaUrl(s3Key) ||
+        (await this.s3.resolveFileUrl(stored.filePath));
       if (!outputUrl) {
         throw new Error('S3 upload succeeded but no public URL was returned.');
       }
@@ -910,6 +1187,116 @@ export class ContentCreatorStudioService {
       throw new ServiceUnavailableException(
         'Could not store the generated file in cloud storage. Check S3 permissions and try again.',
       );
+    }
+  }
+
+  private async ensureAudioStudioModels() {
+    const provider = await this.prisma.modelProvider.findFirst({
+      where: { providerName: 'PoYo', status: 'Active' },
+    });
+    if (!provider) {
+      return;
+    }
+
+    let family = await this.prisma.modelFamily.findFirst({
+      where: { domain: 'Audio', name: 'Music' },
+    });
+    if (!family) {
+      // Migrate legacy "Suno" family label if present.
+      const legacy = await this.prisma.modelFamily.findFirst({
+        where: { domain: 'Audio', name: 'Suno' },
+      });
+      if (legacy) {
+        family = await this.prisma.modelFamily.update({
+          where: { id: legacy.id },
+          data: { name: 'Music', status: 'Active' },
+        });
+      } else {
+        family = await this.prisma.modelFamily.create({
+          data: { domain: 'Audio', name: 'Music', status: 'Active' },
+        });
+      }
+    }
+
+    for (const seed of AUDIO_STUDIO_MODEL_SEEDS) {
+      await this.prisma.modelFeature.upsert({
+        where: {
+          domain_featureName: {
+            domain: 'Audio',
+            featureName: seed.featureName,
+          },
+        },
+        create: {
+          domain: 'Audio',
+          featureName: seed.featureName,
+          status: 'Active',
+        },
+        update: { status: 'Active' },
+      });
+
+      const existing = await this.prisma.modelRegistryEntry.findFirst({
+        where: {
+          providerModelId: seed.providerModelId,
+          featureName: seed.featureName,
+          domain: 'Audio',
+        },
+      });
+
+      const data = {
+        displayName: seed.displayName,
+        providerModelId: seed.providerModelId,
+        domain: 'Audio' as const,
+        featureName: seed.featureName,
+        providerId: provider.id,
+        familyId: family.id,
+        resolutionIds: [] as string[],
+        maxResolution: null as string | null,
+        maxDurationSec: seed.maxDurationSec,
+        creditsPerGen: new Prisma.Decimal(seed.creditsPerGen),
+        providerCostUsd: new Prisma.Decimal(seed.providerCostUsd),
+        avgGenTimeSec: seed.avgGenTimeSec,
+        reference: seed.reference,
+        status: 'Active' as const,
+      };
+
+      if (existing) {
+        const safeDisplayName = toCustomerFacingModelDisplayName(
+          seed.displayName,
+          seed.featureName,
+        );
+        const needsRename =
+          existing.displayName !== safeDisplayName ||
+          containsThirdPartyBrand(existing.displayName) ||
+          existing.status !== 'Active' ||
+          existing.familyId !== family.id;
+        if (needsRename) {
+          await this.prisma.modelRegistryEntry.update({
+            where: { id: existing.id },
+            data: {
+              status: 'Active',
+              displayName: safeDisplayName,
+              familyId: family.id,
+              // Keep admin-tuned credits; only refresh catalog metadata.
+              maxDurationSec: seed.maxDurationSec,
+              avgGenTimeSec: seed.avgGenTimeSec,
+              reference: seed.reference,
+            },
+          });
+        }
+      } else {
+        await this.prisma.modelRegistryEntry.create({
+          data: {
+            ...data,
+            displayName: toCustomerFacingModelDisplayName(
+              seed.displayName,
+              seed.featureName,
+            ),
+          },
+        });
+        this.logger.log(
+          `Ensured Audio studio model ${seed.providerModelId} (${seed.featureName}).`,
+        );
+      }
     }
   }
 
@@ -1201,22 +1588,80 @@ export class ContentCreatorStudioService {
       const musicInput = input.input as {
         prompt?: string;
         lyrics?: string;
-        musicMode?: 'aiLyrics' | 'customLyrics';
+        musicMode?: 'aiLyrics' | 'customLyrics' | 'instrumental';
+        title?: string;
       };
       const mode =
         musicInput.musicMode ??
         (musicInput.lyrics?.trim() ? 'customLyrics' : 'aiLyrics');
       if (!musicInput.prompt?.trim()) {
         throw new BadRequestException(
-          mode === 'customLyrics'
+          mode === 'customLyrics' || mode === 'instrumental'
             ? 'Add a style or description for the track.'
             : 'Add a title or description for the song.',
         );
       }
       if (mode === 'customLyrics' && !musicInput.lyrics?.trim()) {
         throw new BadRequestException(
-          'Paste your lyrics, or switch to AI lyrics mode.',
+          'Paste your lyrics, or switch to AI lyrics / instrumental mode.',
         );
+      }
+      if (
+        (mode === 'customLyrics' || mode === 'instrumental') &&
+        !musicInput.title?.trim() &&
+        !musicInput.prompt?.trim()
+      ) {
+        throw new BadRequestException('Add a track title for custom mode.');
+      }
+    }
+
+    if (input.featureName === 'generateLyrics') {
+      const lyricsInput = input.input as { prompt?: string };
+      if (!lyricsInput.prompt?.trim()) {
+        throw new BadRequestException(
+          'Describe the theme, mood, or story for the lyrics.',
+        );
+      }
+    }
+
+    if (
+      input.featureName === 'generatePersona' ||
+      input.featureName === 'createMusicVideo' ||
+      input.featureName === 'generateMusicCover'
+    ) {
+      const source = input.input as {
+        externalTaskId?: string;
+        audioId?: string;
+        sourceJobId?: string;
+        sourcePostId?: string;
+        name?: string;
+        description?: string;
+      };
+      if (
+        !source.externalTaskId?.trim() &&
+        !source.sourceJobId &&
+        !source.sourcePostId
+      ) {
+        throw new BadRequestException(
+          'Select a previously generated track (or provide task/audio IDs).',
+        );
+      }
+      if (
+        input.featureName === 'generatePersona' &&
+        (!source.name?.trim() || !source.description?.trim())
+      ) {
+        throw new BadRequestException(
+          'Persona name and description are required.',
+        );
+      }
+      if (
+        (input.featureName === 'generatePersona' ||
+          input.featureName === 'createMusicVideo') &&
+        !source.audioId?.trim() &&
+        !source.sourceJobId &&
+        !source.sourcePostId
+      ) {
+        // audio_id can be resolved from source post/job metadata
       }
     }
 
@@ -1231,6 +1676,201 @@ export class ContentCreatorStudioService {
         'sourcePostId or sourceMediaAssetId is required.',
       );
     }
+  }
+
+  private async enrichMusicSourceRefs(
+    tenantId: string,
+    featureName: SubmitStudioGenerationInput['featureName'],
+    input: Record<string, unknown>,
+  ): Promise<SubmitStudioGenerationInput['input']> {
+    if (
+      featureName !== 'generatePersona' &&
+      featureName !== 'createMusicVideo' &&
+      featureName !== 'generateMusicCover'
+    ) {
+      return input as SubmitStudioGenerationInput['input'];
+    }
+
+    let externalTaskId =
+      typeof input['externalTaskId'] === 'string'
+        ? input['externalTaskId'].trim()
+        : '';
+    let audioId =
+      typeof input['audioId'] === 'string' ? input['audioId'].trim() : '';
+
+    const sourceJobId =
+      typeof input['sourceJobId'] === 'string' ? input['sourceJobId'] : null;
+    const sourcePostId =
+      typeof input['sourcePostId'] === 'string' ? input['sourcePostId'] : null;
+
+    if (sourceJobId && (!externalTaskId || !audioId)) {
+      const sourceJob = await this.prisma.creatorGenerationJob.findFirst({
+        where: { id: sourceJobId, tenantId },
+      });
+      if (!sourceJob) {
+        throw new BadRequestException('Source generation job not found.');
+      }
+      if (!externalTaskId && sourceJob.externalTaskId) {
+        externalTaskId = sourceJob.externalTaskId;
+      }
+      const jobInput =
+        sourceJob.input &&
+        typeof sourceJob.input === 'object' &&
+        !Array.isArray(sourceJob.input)
+          ? (sourceJob.input as Record<string, unknown>)
+          : {};
+      if (!audioId && typeof jobInput['providerAudioId'] === 'string') {
+        audioId = jobInput['providerAudioId'];
+      }
+      if (!audioId && typeof jobInput['audioId'] === 'string') {
+        audioId = jobInput['audioId'];
+      }
+    }
+
+    if (sourcePostId && (!externalTaskId || !audioId)) {
+      const post = await this.prisma.creatorPost.findFirst({
+        where: { id: sourcePostId, tenantId, deletedAt: null },
+        select: { metadata: true },
+      });
+      const meta =
+        post?.metadata &&
+        typeof post.metadata === 'object' &&
+        !Array.isArray(post.metadata)
+          ? (post.metadata as Record<string, unknown>)
+          : {};
+      if (!externalTaskId && typeof meta['externalTaskId'] === 'string') {
+        externalTaskId = meta['externalTaskId'];
+      }
+      if (!audioId && typeof meta['audioId'] === 'string') {
+        audioId = meta['audioId'];
+      }
+      // Fall back to the linked generation job when post metadata is incomplete.
+      if (
+        (!externalTaskId || !audioId) &&
+        typeof meta['generationJobId'] === 'string'
+      ) {
+        const sourceJob = await this.prisma.creatorGenerationJob.findFirst({
+          where: { id: meta['generationJobId'], tenantId },
+        });
+        if (sourceJob) {
+          if (!externalTaskId && sourceJob.externalTaskId) {
+            externalTaskId = sourceJob.externalTaskId;
+          }
+          const jobInput =
+            sourceJob.input &&
+            typeof sourceJob.input === 'object' &&
+            !Array.isArray(sourceJob.input)
+              ? (sourceJob.input as Record<string, unknown>)
+              : {};
+          if (!audioId && typeof jobInput['providerAudioId'] === 'string') {
+            audioId = jobInput['providerAudioId'];
+          }
+          if (!audioId && typeof jobInput['audioId'] === 'string') {
+            audioId = jobInput['audioId'];
+          }
+        }
+      }
+    }
+
+    if (!externalTaskId) {
+      throw new BadRequestException(
+        'Could not resolve the source track task ID. Generate music first, then retry.',
+      );
+    }
+
+    if (
+      (featureName === 'generatePersona' ||
+        featureName === 'createMusicVideo') &&
+      !audioId
+    ) {
+      throw new BadRequestException(
+        'Could not resolve the source audio ID. Use a track generated in this studio.',
+      );
+    }
+
+    return {
+      ...input,
+      externalTaskId,
+      ...(audioId ? { audioId } : {}),
+      prompt:
+        typeof input['prompt'] === 'string' && input['prompt'].trim()
+          ? input['prompt']
+          : featureName === 'generatePersona'
+            ? String(input['name'] ?? 'Persona')
+            : featureName === 'createMusicVideo'
+              ? 'Music video'
+              : 'Music cover',
+    } as SubmitStudioGenerationInput['input'];
+  }
+
+  private async completeTextOrPersonaJob(
+    job: Prisma.CreatorGenerationJobGetPayload<{
+      include: {
+        registryEntry: { include: { provider: true } };
+      };
+    }>,
+    task: PoyoTaskStatus,
+    fromWebhook: boolean,
+  ) {
+    const outputText = extractTextFromPoyoFiles(task.files);
+    const personaId = extractPersonaIdFromPoyoFiles(task.files);
+    const providerAudioId = extractAudioIdFromPoyoFiles(task.files);
+
+    if (job.featureName === 'generateLyrics' && !outputText) {
+      const failed = await this.prisma.creatorGenerationJob.update({
+        where: { id: job.id },
+        data: {
+          status: 'failed',
+          errorMessage: 'Lyrics generation finished without text output.',
+          completedAt: new Date(),
+          ...(fromWebhook ? { webhookReceivedAt: new Date() } : {}),
+        },
+      });
+      await this.autoRefundJobCredits(failed, true);
+      return failed;
+    }
+
+    if (job.featureName === 'generatePersona' && !personaId) {
+      const failed = await this.prisma.creatorGenerationJob.update({
+        where: { id: job.id },
+        data: {
+          status: 'failed',
+          errorMessage: 'Persona generation finished without a persona ID.',
+          completedAt: new Date(),
+          ...(fromWebhook ? { webhookReceivedAt: new Date() } : {}),
+        },
+      });
+      await this.autoRefundJobCredits(failed, true);
+      return failed;
+    }
+
+    const previousInput =
+      job.input && typeof job.input === 'object' && !Array.isArray(job.input)
+        ? (job.input as Record<string, unknown>)
+        : {};
+
+    return this.prisma.creatorGenerationJob.update({
+      where: { id: job.id },
+      data: {
+        status: 'completed',
+        completedAt: new Date(),
+        input: {
+          ...previousInput,
+          ...(outputText ? { outputText } : {}),
+          ...(personaId
+            ? {
+                outputPersonaId: personaId,
+                personaName:
+                  typeof previousInput['name'] === 'string'
+                    ? previousInput['name']
+                    : previousInput['personaName'],
+              }
+            : {}),
+          ...(providerAudioId ? { providerAudioId } : {}),
+        } as Prisma.InputJsonValue,
+        ...(fromWebhook ? { webhookReceivedAt: new Date() } : {}),
+      },
+    });
   }
 
   private async assertStudioEnabled(tenantId: string) {
@@ -1278,7 +1918,12 @@ export class ContentCreatorStudioService {
         provider.apiKey,
         provider.baseUrl,
         full.externalTaskId,
-        full.domain === 'Audio' ? 'music' : 'default',
+        full.domain === 'Audio' ||
+          usesMusicStatusEndpoint(
+            full.featureName as Parameters<typeof usesMusicStatusEndpoint>[0],
+          )
+          ? 'music'
+          : 'default',
       );
       await this.processExternalTask(status, false);
     } catch (error) {
@@ -1320,6 +1965,7 @@ export class ContentCreatorStudioService {
   private buildEnhancePromptSystemMessage(
     featureName: EnhanceStudioPromptInput['featureName'],
     domain: string,
+    target?: EnhanceStudioPromptInput['target'],
   ) {
     const modality =
       domain === 'Video'
@@ -1339,7 +1985,25 @@ export class ContentCreatorStudioService {
         'Optimize for image-to-video animation. Describe motion, camera behavior, and temporal changes while respecting the source frame.',
       textToMusic:
         'Optimize for AI music generation. Specify genre, mood, tempo, instrumentation, energy, and production style.',
+      generateLyrics:
+        'Write vivid song lyrics from the theme. Include verses and a chorus with clear structure, rhyme, and emotional tone. Return only the lyrics.',
+      generatePersona:
+        'Clarify musical persona characteristics: vocal tone, genre leanings, energy, and signature style traits.',
+      createMusicVideo:
+        'Describe visual mood for a music video visualization synced to audio.',
+      generateMusicCover:
+        'Describe stylistic direction for a cover reinterpretation of an existing track.',
     };
+
+    if (target === 'lyrics' || featureName === 'generateLyrics') {
+      return [
+        'You are an expert songwriter.',
+        'Write complete song lyrics from the user theme.',
+        'Include verse and chorus sections with line breaks.',
+        'Do not add markdown headings, quotes, or commentary.',
+        'Return only the lyrics text.',
+      ].join('\n');
+    }
 
     return [
       `You are an expert prompt engineer for ${modality} AI generation.`,
@@ -1472,6 +2136,7 @@ export class ContentCreatorStudioService {
       createdAt: Date;
       completedAt: Date | null;
       registryEntryId: string;
+      input?: unknown;
     },
     displayName: string,
     creditsEstimate?: number,
@@ -1486,17 +2151,29 @@ export class ContentCreatorStudioService {
           fileName: string;
         }
       | undefined;
+    /** Soft-deleted / missing library posts must not break job list endpoints. */
+    let resolvedOutputPostId: string | null = job.outputPostId;
 
     if (job.outputPostId) {
-      const post = await this.posts.getById(tenantId, job.outputPostId);
-      const media = post.variants.flatMap((variant) => variant.media)[0];
-      if (media?.url) {
-        output = {
-          postId: post.id,
-          url: media.url,
-          mimeType: media.mimeType,
-          fileName: post.title ?? 'Generated asset',
-        };
+      try {
+        const post = await this.posts.getById(tenantId, job.outputPostId);
+        const media = post.variants.flatMap((variant) => variant.media)[0];
+        if (media?.url) {
+          const resolvedUrl =
+            (await this.s3.resolveFileUrl(media.url)) ?? media.url;
+          output = {
+            postId: post.id,
+            url: resolvedUrl,
+            mimeType: media.mimeType,
+            fileName: post.title ?? 'Generated asset',
+          };
+        }
+      } catch (error) {
+        if (error instanceof NotFoundException) {
+          resolvedOutputPostId = null;
+        } else {
+          throw error;
+        }
       }
     } else if (job.outputMediaAssetId) {
       const file = await this.prisma.tenantMediaFile.findFirst({
@@ -1513,13 +2190,33 @@ export class ContentCreatorStudioService {
       }
     }
 
+    let inputRecord =
+      job.input && typeof job.input === 'object' && !Array.isArray(job.input)
+        ? (job.input as Record<string, unknown>)
+        : null;
+    if (!inputRecord) {
+      const fresh = await this.prisma.creatorGenerationJob.findUnique({
+        where: { id: job.id },
+        select: { input: true },
+      });
+      inputRecord =
+        fresh?.input &&
+        typeof fresh.input === 'object' &&
+        !Array.isArray(fresh.input)
+          ? (fresh.input as Record<string, unknown>)
+          : {};
+    }
+
     return {
       id: job.id,
       status: job.status === 'completing' ? 'processing' : job.status,
       domain: job.domain,
       featureName: job.featureName,
       modelKey: job.modelKey,
-      displayName,
+      displayName: toCustomerFacingModelDisplayName(
+        displayName,
+        job.featureName,
+      ),
       externalTaskId: job.externalTaskId,
       creditsEstimate: creditsEstimate ?? null,
       creditsCharged: job.creditsCharged ? Number(job.creditsCharged) : null,
@@ -1531,8 +2228,26 @@ export class ContentCreatorStudioService {
       createdAt: job.createdAt.toISOString(),
       completedAt: job.completedAt?.toISOString() ?? null,
       output,
-      outputPostId: job.outputPostId,
+      outputPostId: resolvedOutputPostId,
       estimatedSeconds: estimatedSeconds ?? null,
+      outputText:
+        typeof inputRecord['outputText'] === 'string'
+          ? inputRecord['outputText']
+          : null,
+      outputPersonaId:
+        typeof inputRecord['outputPersonaId'] === 'string'
+          ? inputRecord['outputPersonaId']
+          : null,
+      personaName:
+        typeof inputRecord['name'] === 'string'
+          ? inputRecord['name']
+          : typeof inputRecord['personaName'] === 'string'
+            ? inputRecord['personaName']
+            : null,
+      providerAudioId:
+        typeof inputRecord['providerAudioId'] === 'string'
+          ? inputRecord['providerAudioId']
+          : null,
     };
   }
 }

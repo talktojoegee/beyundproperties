@@ -63,10 +63,14 @@ export class ObjectStorageService {
       { infer: true },
     );
 
-    if (region && accessKeyId && secretAccessKey && this.bucket) {
+    // Prefer explicit keys for local/dev. In ECS, omit credentials so the
+    // default provider chain uses the task IAM role.
+    if (region && this.bucket) {
       this.client = new S3Client({
         region,
-        credentials: { accessKeyId, secretAccessKey },
+        ...(accessKeyId && secretAccessKey
+          ? { credentials: { accessKeyId, secretAccessKey } }
+          : {}),
       });
     } else {
       this.client = null;
@@ -80,7 +84,7 @@ export class ObjectStorageService {
   assertConfigured(): void {
     if (!this.isConfigured()) {
       throw new ServiceUnavailableException(
-        'Cloud storage is not configured. Set AWS S3 credentials (AWS_REGION, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_S3_BUCKET) before uploading files.',
+        'Cloud storage is not configured. Set AWS_REGION and AWS_S3_BUCKET (and either IAM role credentials or AWS_ACCESS_KEY_ID/AWS_SECRET_ACCESS_KEY) before uploading files.',
       );
     }
   }

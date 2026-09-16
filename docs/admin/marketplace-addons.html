@@ -1,10 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Marketplace & Addons — SaaS Properties Admin</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <title>Marketplace & Addons — Workspace Engine Admin</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <script src="assets/admin-theme.js"></script>
     <link rel="stylesheet" href="assets/admin.css" />
   </head>
@@ -23,14 +26,27 @@
         ['Accounting', 'accounting', '1.0.0', 'Public', 38, '$45', 'healthy'],
         ['Media', 'media', '1.0.0', 'Public', 64, '$15', 'degraded'],
         ['Projects', 'projects', '1.0.0', 'Public', 29, '$29', 'healthy'],
-        ['Workflow & Approvals', 'workflow', '1.0.0', 'Public', 18, '$29', 'healthy'],
+        [
+          'Workflow & Approvals',
+          'workflow',
+          '1.0.0',
+          'Public',
+          18,
+          '$29',
+          'healthy',
+        ],
         ['Property Core', 'property', '1.0.0', 'Core', 128, '$0', 'healthy'],
         ['AI Assistant', 'ai-assistant', '1.0.0', 'Beta', 12, '$59', 'healthy'],
         ['Creative Studio', 'creative', '0.1.0', 'Beta', 0, 'TBD', 'planned'],
       ];
       Admin.mountPage(
-        Admin.topbar('Marketplace & Addons', 'Addon catalog, install counts, versions, and dependency graph.', Admin.defaultActions() + '<button class="btn btn-primary" type="button">Publish addon</button>') +
-        `<div class="grid grid-kpi mb-3">
+        Admin.topbar(
+          'Marketplace & Addons',
+          'Addon catalog, install counts, versions, and dependency graph.',
+          Admin.defaultActions() +
+            '<button class="btn btn-primary" type="button">Publish addon</button>',
+        ) +
+          `<div class="grid grid-kpi mb-3">
           <div class="card kpi blue"><div class="kpi-label">Catalog addons</div><div class="kpi-value">18</div><div class="kpi-trend neutral">2 core</div></div>
           <div class="card kpi green"><div class="kpi-label">Active installs</div><div class="kpi-value">612</div><div class="kpi-trend up">+22 this week</div></div>
           <div class="card kpi violet"><div class="kpi-label">Trial installs</div><div class="kpi-value">47</div><div class="kpi-trend neutral">14 expiring soon</div></div>
@@ -39,7 +55,8 @@
         <div class="card"><div class="card-header"><h3>Addon catalog</h3><span class="meta">Install counts — edit prices in Settings</span></div><div class="card-body table-wrap"><table><thead><tr><th>Name</th><th>Slug</th><th>Version</th><th>Visibility</th><th>Tenants</th><th>Price</th><th>Health</th></tr></thead><tbody>
           ${ADDONS.map((a) => `<tr><td><strong>${a[0]}</strong></td><td class="mono">${a[1]}</td><td class="mono">${a[2]}</td><td>${a[3]}</td><td>${a[4]}</td><td class="mono">${a[5]}</td><td><span class="status ${a[6]}"><span class="dot"></span> ${a[6]}</span></td></tr>`).join('')}
         </tbody></table></div></div>
-        <div class="empty-note">Catalog amount, billing interval, trial length, and annual discount are managed in <a href="settings.html" style="color:var(--brand)">Settings → Addon Pricing</a>.</div>`);
+        <div class="empty-note">Catalog amount, billing interval, trial length, and annual discount are managed in <a href="settings.html" style="color:var(--brand)">Settings → Addon Pricing</a>.</div>`,
+      );
     </script>
   </body>
 </html>

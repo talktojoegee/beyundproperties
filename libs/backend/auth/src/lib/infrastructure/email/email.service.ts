@@ -1,6 +1,7 @@
 import { BadGatewayException, Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { request as httpsRequest } from 'node:https';
+import { Resend } from 'resend';
 import { PrismaService } from '@saas/database';
 import {
   buildInvoiceEmailHtml,
@@ -15,6 +16,16 @@ import {
   buildPasswordResetEmailHtml,
   buildPasswordResetEmailText,
 } from './password-reset-email.template';
+import {
+  buildAuthLifecycleEmailHtml,
+  buildAuthLifecycleEmailText,
+  defaultAuthEmailSubject,
+} from './auth-lifecycle-email.template';
+import {
+  buildEmployeeWelcomeEmailHtml,
+  buildEmployeeWelcomeEmailText,
+  type EmployeeWelcomeEmailTemplateParams,
+} from './employee-welcome-email.template';
 
 export interface EmailMessage {
   to: string;
@@ -32,6 +43,8 @@ export interface AuthLifecycleEmailContext {
   industryName?: string | null;
   token?: string;
 }
+
+export type EmailProvider = 'resend' | 'mailtrap' | 'log';
 
 const MERGE_TAG_PATTERN = /\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g;
 
@@ -58,55 +71,184 @@ function renderMergeTags(
 @Injectable()
 export class EmailService {
   private readonly logger = new Logger(EmailService.name);
+  private resendClient: Resend | null | undefined;
 
   constructor(
     private readonly configService: ConfigService,
     private readonly prisma: PrismaService,
   ) {}
 
+  /**
+   * Provider selection:
+   * - Explicit EMAIL_PROVIDER wins (resend | mailtrap | log)
+   * - Else Resend when RESEND_API_KEY is set (production default)
+   * - Else Mailtrap when MAILTRAP_API_TOKEN is set (local/dev)
+   * - Else stdout log fallback
+   */
+  resolveProvider(): EmailProvider {
+    const explicit = this.configService
+      .get<string>('EMAIL_PROVIDER')
+      ?.trim()
+      .toLowerCase();
+
+    if (
+      explicit === 'resend' ||
+      explicit === 'mailtrap' ||
+      explicit === 'log'
+    ) {
+      return explicit;
+    }
+
+    // Legacy alias from earlier SES rollout
+    if (explicit === 'ses') {
+      return 'resend';
+    }
+
+    if (this.configService.get<string>('RESEND_API_KEY')) {
+      return 'resend';
+    }
+
+    if (this.configService.get<string>('MAILTRAP_API_TOKEN')) {
+      return 'mailtrap';
+    }
+
+    return 'log';
+  }
+
   hasDeliveryConfigured(): boolean {
-    return Boolean(this.configService.get<string>('MAILTRAP_API_TOKEN'));
+    const provider = this.resolveProvider();
+    if (provider === 'resend') {
+      return Boolean(this.configService.get<string>('RESEND_API_KEY'));
+    }
+    if (provider === 'mailtrap') {
+      return Boolean(this.configService.get<string>('MAILTRAP_API_TOKEN'));
+    }
+    return false;
   }
 
   isSandboxMode(): boolean {
+    if (this.resolveProvider() !== 'mailtrap') {
+      return false;
+    }
     const inboxId = this.configService.get<string>('MAILTRAP_INBOX_ID');
     return this.isMailtrapSandboxEnabled() || Boolean(inboxId);
   }
 
-  async send(message: EmailMessage): Promise<void> {
-    const apiToken = this.configService.get<string>('MAILTRAP_API_TOKEN');
+  getFromName(): string {
+    return (
+      this.configService.get<string>('RESEND_FROM_NAME') ||
+      this.configService.get<string>('MAILTRAP_FROM_NAME') ||
+      'MyWorkspace'
+    );
+  }
 
-    if (apiToken) {
+  getFromEmail(): string {
+    return (
+      this.configService.get<string>('RESEND_FROM_EMAIL') ||
+      this.configService.get<string>('MAILTRAP_FROM_EMAIL') ||
+      this.configService.get<string>(
+        'SMTP_FROM',
+        'noreply@workspace-engine.local',
+      ) ||
+      'noreply@workspace-engine.local'
+    );
+  }
+
+  async send(message: EmailMessage): Promise<void> {
+    const provider = this.resolveProvider();
+
+    if (provider === 'resend') {
+      await this.sendViaResend(message);
+      return;
+    }
+
+    if (provider === 'mailtrap') {
+      const apiToken = this.configService.get<string>('MAILTRAP_API_TOKEN');
+      if (!apiToken) {
+        throw new BadGatewayException(
+          'EMAIL_PROVIDER=mailtrap but MAILTRAP_API_TOKEN is missing.',
+        );
+      }
       await this.sendViaMailtrap(apiToken, message);
       return;
     }
 
-    const from = this.configService.get<string>(
-      'SMTP_FROM',
-      'noreply@saas-properties.local',
-    );
-
     this.logger.warn(
-      `[DEV EMAIL — not sent] MAILTRAP_API_TOKEN is missing. Configure Mailtrap in .env or use the development reset link from the API response.`,
+      `[DEV EMAIL — not sent] No email provider configured. Set EMAIL_PROVIDER=resend + RESEND_API_KEY, or MAILTRAP_API_TOKEN for local delivery.`,
     );
     this.logger.log(
-      `[DEV EMAIL] from=${from} to=${message.to} subject="${message.subject}"`,
+      `[DEV EMAIL] from=${this.getFromEmail()} to=${message.to} subject="${message.subject}"`,
     );
     this.logger.log(message.text ?? message.html.replace(/<[^>]+>/g, ' '));
+  }
+
+  private getResendClient(): Resend {
+    if (this.resendClient) {
+      return this.resendClient;
+    }
+
+    const apiKey = this.configService.get<string>('RESEND_API_KEY');
+    if (!apiKey) {
+      throw new BadGatewayException(
+        'EMAIL_PROVIDER=resend requires RESEND_API_KEY.',
+      );
+    }
+
+    this.resendClient = new Resend(apiKey);
+    return this.resendClient;
+  }
+
+  private async sendViaResend(message: EmailMessage): Promise<void> {
+    const fromEmail = this.getFromEmail();
+    const fromName = this.getFromName();
+    const text =
+      message.text?.trim() ||
+      message.html
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    try {
+      const { data, error } = await this.getResendClient().emails.send({
+        from: `${fromName} <${fromEmail}>`,
+        to: [message.to],
+        subject: message.subject,
+        html: message.html,
+        text,
+      });
+
+      if (error) {
+        const detail =
+          typeof error === 'object' && error && 'message' in error
+            ? String((error as { message: string }).message)
+            : JSON.stringify(error);
+        this.logger.error(`Resend send failed to=${message.to}: ${detail}`);
+        throw new BadGatewayException(`Email delivery failed: ${detail}`);
+      }
+
+      this.logger.log(
+        `Email sent via Resend to=${message.to} subject="${message.subject}" messageId=${data?.id ?? 'n/a'}`,
+      );
+    } catch (error) {
+      if (error instanceof BadGatewayException) {
+        throw error;
+      }
+      const detail =
+        error instanceof Error ? error.message : 'Unknown Resend error';
+      this.logger.error(
+        `Resend send failed to=${message.to}: ${detail}`,
+        error instanceof Error ? error.stack : undefined,
+      );
+      throw new BadGatewayException(`Email delivery failed: ${detail}`);
+    }
   }
 
   private async sendViaMailtrap(
     apiToken: string,
     message: EmailMessage,
   ): Promise<void> {
-    const fromEmail = this.configService.get<string>(
-      'MAILTRAP_FROM_EMAIL',
-      this.configService.get<string>('SMTP_FROM', 'noreply@example.com'),
-    );
-    const fromName = this.configService.get<string>(
-      'MAILTRAP_FROM_NAME',
-      'SaaS Properties',
-    );
+    const fromEmail = this.getFromEmail();
+    const fromName = this.getFromName();
     const inboxId = this.configService.get<string>('MAILTRAP_INBOX_ID');
     const useSandbox = this.isMailtrapSandboxEnabled() || Boolean(inboxId);
 
@@ -334,9 +476,18 @@ export class EmailService {
     // Fallback if templates are not seeded yet
     await this.send({
       to: context.email,
-      subject: `Verify your email for ${context.tenantName}`,
-      html: `<p>Hi ${variables.firstName},</p><p>Click <a href="${verifyUrl}">here</a> to verify your email for <strong>${context.tenantName}</strong>.</p>`,
-      text: `Verify your email: ${verifyUrl}`,
+      subject: this.applyMergeTags(
+        defaultAuthEmailSubject('auth_verify_email'),
+        variables,
+      ),
+      html: this.applyMergeTags(
+        buildAuthLifecycleEmailHtml('auth_verify_email'),
+        variables,
+      ),
+      text: this.applyMergeTags(
+        buildAuthLifecycleEmailText('auth_verify_email'),
+        variables,
+      ),
     });
   }
 
@@ -354,12 +505,32 @@ export class EmailService {
       return;
     }
 
-    const dashboardUrl = variables.dashboardUrl;
     await this.send({
       to: context.email,
-      subject: `Welcome to ${context.tenantName}`,
-      html: `<p>Hi ${variables.firstName},</p><p>Your workspace <strong>${context.tenantName}</strong> is ready. <a href="${dashboardUrl}">Open dashboard</a></p>`,
-      text: `Welcome to ${context.tenantName}. Open dashboard: ${dashboardUrl}`,
+      subject: this.applyMergeTags(
+        defaultAuthEmailSubject('auth_welcome'),
+        variables,
+      ),
+      html: this.applyMergeTags(
+        buildAuthLifecycleEmailHtml('auth_welcome'),
+        variables,
+      ),
+      text: this.applyMergeTags(
+        buildAuthLifecycleEmailText('auth_welcome'),
+        variables,
+      ),
+    });
+  }
+
+  async sendEmployeeWelcomeEmail(
+    to: string,
+    params: EmployeeWelcomeEmailTemplateParams,
+  ): Promise<void> {
+    await this.send({
+      to,
+      subject: `Your ${params.tenantName} login details`,
+      html: buildEmployeeWelcomeEmailHtml(params),
+      text: buildEmployeeWelcomeEmailText(params),
     });
   }
 
@@ -371,14 +542,8 @@ export class EmailService {
       'APP_URL',
       'http://localhost:4300',
     );
-    const appName = this.configService.get<string>(
-      'MAILTRAP_FROM_NAME',
-      'SaaS Properties',
-    );
-    const supportEmail = this.configService.get<string>(
-      'MAILTRAP_FROM_EMAIL',
-      'support@example.com',
-    );
+    const appName = this.getFromName();
+    const supportEmail = this.getFromEmail();
     const firstName = context.firstName?.trim() || 'there';
     const lastName = context.lastName?.trim() || '';
     const customerName =
@@ -394,11 +559,22 @@ export class EmailService {
       verifyUrl: extra.verifyUrl ?? '',
       loginUrl: `${appUrl}/login`,
       dashboardUrl: `${appUrl}/dashboard`,
-      trialDays: '14',
+      marketplaceUrl: `${appUrl}/dashboard/marketplace`,
+      billingUrl: `${appUrl}/dashboard/billing`,
+      trialDays: '7',
       appName,
       supportEmail,
       ...extra,
     };
+  }
+
+  private applyMergeTags(
+    template: string,
+    variables: Record<string, string>,
+  ): string {
+    return template.replace(MERGE_TAG_PATTERN, (_, key: string) => {
+      return variables[key] ?? '';
+    });
   }
 
   private async renderAuthTemplate(
@@ -437,7 +613,7 @@ export class EmailService {
   ): Promise<boolean> {
     if (!this.hasDeliveryConfigured()) {
       this.logger.warn(
-        `[DEV EMAIL — not sent] MAILTRAP_API_TOKEN is missing for password reset to ${email}`,
+        `[DEV EMAIL — not sent] Email delivery is not configured for password reset to ${email}`,
       );
       return false;
     }
@@ -446,10 +622,7 @@ export class EmailService {
       'APP_URL',
       'http://localhost:4300',
     );
-    const appName = this.configService.get<string>(
-      'MAILTRAP_FROM_NAME',
-      'SaaS Properties',
-    );
+    const appName = this.getFromName();
     const link = `${appUrl}/reset-password?token=${encodeURIComponent(token)}`;
     const params = { resetUrl: link, tenantName, appName };
 

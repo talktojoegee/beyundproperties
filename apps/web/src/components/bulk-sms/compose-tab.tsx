@@ -207,7 +207,7 @@ export function ComposeTab({ onGoWallet }: { onGoWallet: () => void }) {
                 className={cn(
                   'inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition',
                   form.deliveryMode === 'instant'
-                    ? 'border-brand-600 bg-brand-50 text-brand-700 dark:bg-brand-950/40'
+                    ? 'border-brand-600 bg-brand-50 text-brand-700 dark:border-brand-500/50 dark:bg-brand-950 dark:text-brand-200'
                     : 'border-slate-200 bg-white text-slate-600 dark:border-slate-700 dark:bg-slate-900',
                 )}
               >
@@ -219,7 +219,7 @@ export function ComposeTab({ onGoWallet }: { onGoWallet: () => void }) {
                 className={cn(
                   'inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition',
                   form.deliveryMode === 'schedule'
-                    ? 'border-brand-600 bg-brand-50 text-brand-700 dark:bg-brand-950/40'
+                    ? 'border-brand-600 bg-brand-50 text-brand-700 dark:border-brand-500/50 dark:bg-brand-950 dark:text-brand-200'
                     : 'border-slate-200 bg-white text-slate-600 dark:border-slate-700 dark:bg-slate-900',
                 )}
               >
@@ -256,7 +256,7 @@ export function ComposeTab({ onGoWallet }: { onGoWallet: () => void }) {
                     className={cn(
                       'rounded-lg border px-3 py-1.5 text-sm transition',
                       form.recurrenceMode === 'once'
-                        ? 'border-brand-600 bg-brand-50 text-brand-700'
+                        ? 'border-brand-600 bg-brand-50 text-brand-700 dark:border-brand-500/50 dark:bg-brand-950 dark:text-brand-200'
                         : 'border-slate-200 bg-white text-slate-600 dark:border-slate-700',
                     )}
                   >
@@ -270,7 +270,7 @@ export function ComposeTab({ onGoWallet }: { onGoWallet: () => void }) {
                     className={cn(
                       'rounded-lg border px-3 py-1.5 text-sm transition',
                       form.recurrenceMode === 'weekly'
-                        ? 'border-brand-600 bg-brand-50 text-brand-700'
+                        ? 'border-brand-600 bg-brand-50 text-brand-700 dark:border-brand-500/50 dark:bg-brand-950 dark:text-brand-200'
                         : 'border-slate-200 bg-white text-slate-600 dark:border-slate-700',
                     )}
                   >

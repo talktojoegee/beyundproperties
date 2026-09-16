@@ -88,7 +88,7 @@ export function TenancyEmailHtmlPreviewButton({
   const [open, setOpen] = useState(false);
   const { tenant } = useAuth();
   const workspaceName = tenant?.name?.trim() || 'Property Management';
-  const appName = 'SaaS Properties';
+  const appName = 'Workspace Engine';
   const copy = KIND_COPY[kind];
 
   const previewHtml = useMemo(() => {

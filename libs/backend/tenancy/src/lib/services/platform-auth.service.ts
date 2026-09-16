@@ -1,5 +1,10 @@
-import { ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common';
-import { PasswordService, TokenService } from '@saas/auth';
+import {
+  ForbiddenException,
+  Injectable,
+  UnauthorizedException,
+} from '@nestjs/common';
+import { PasswordService } from '@saas/auth/password';
+import { TokenService } from '@saas/auth/token';
 import { PrismaService } from '@saas/database';
 import { Request } from 'express';
 import { PlatformAdminActivityService } from './platform-admin-activity.service';
@@ -72,7 +77,9 @@ export class PlatformAuthService {
 
     const session = await this.prisma.adminSession.findUnique({
       where: { id: payload.sessionId },
-      include: { adminUser: { select: { id: true, email: true, status: true } } },
+      include: {
+        adminUser: { select: { id: true, email: true, status: true } },
+      },
     });
 
     if (!session || session.adminUserId !== payload.sub) {
@@ -147,7 +154,8 @@ export class PlatformAuthService {
     const lastName = admin.lastName?.trim() ?? '';
     const name = [firstName, lastName].filter(Boolean).join(' ') || admin.email;
     const initials = (
-      `${firstName.charAt(0)}${lastName.charAt(0)}`.trim() || admin.email.slice(0, 2)
+      `${firstName.charAt(0)}${lastName.charAt(0)}`.trim() ||
+      admin.email.slice(0, 2)
     ).toUpperCase();
 
     const roles = admin.roles
@@ -182,4 +190,3 @@ export class PlatformAuthService {
     };
   }
 }
-

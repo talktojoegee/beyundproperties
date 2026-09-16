@@ -106,7 +106,9 @@ export class HrEmployeeDocumentService {
           fileSize: file.size,
         },
       });
-      return this.toDto(updated);
+      const dto = this.toDto(updated);
+      await this.syncLinkedUserAvatar(employeeId, type, dto.url);
+      return dto;
     }
 
     const created = await this.prisma.hrEmployeeDocument.create({
@@ -121,7 +123,33 @@ export class HrEmployeeDocumentService {
       },
     });
 
-    return this.toDto(created);
+    const dto = this.toDto(created);
+    await this.syncLinkedUserAvatar(employeeId, type, dto.url);
+    return dto;
+  }
+
+  private async syncLinkedUserAvatar(
+    employeeId: string,
+    type: HrEmployeeDocumentType,
+    avatarUrl: string,
+  ) {
+    if (type !== 'profile_picture') {
+      return;
+    }
+
+    const employee = await this.prisma.hrEmployee.findFirst({
+      where: { id: employeeId, deletedAt: null },
+      select: { userId: true },
+    });
+
+    if (!employee?.userId) {
+      return;
+    }
+
+    await this.prisma.user.update({
+      where: { id: employee.userId },
+      data: { avatarUrl },
+    });
   }
 
   private validateFile(

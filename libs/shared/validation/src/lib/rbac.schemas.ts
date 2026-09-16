@@ -19,7 +19,7 @@ export const updateRoleSchema = z.object({
 });
 
 export const setRolePermissionsSchema = z.object({
-  permissionSlugs: z.array(z.string()).min(1),
+  permissionSlugs: z.array(z.string()).default([]),
 });
 
 export const assignMemberRoleSchema = z.object({

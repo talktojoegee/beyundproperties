@@ -1,0 +1,20 @@
+# Terraform local artefacts
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Secrets / local config
+backend.hcl
+terraform.tfvars
+*.auto.tfvars
+!*.tfvars.example
+!backend.hcl.example

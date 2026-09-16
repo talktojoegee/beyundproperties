@@ -66,7 +66,7 @@ export default function LoginPage() {
 
   if (isRedirecting) {
     return (
-      <main className="auth-page flex min-h-screen items-center justify-center bg-slate-50">
+      <main className="auth-page flex min-h-screen items-center justify-center bg-slate-50 dark:bg-slate-950">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
       </main>
     );
@@ -75,17 +75,17 @@ export default function LoginPage() {
   return (
     <AuthSplitLayout promoVariant="login">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
           Sign In
         </h1>
-        <p className="mt-2 text-sm text-slate-500">
+        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
           Welcome back! Please enter your details
         </p>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         {error ? (
-          <div className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">
+          <div className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:bg-rose-950/50 dark:text-rose-300">
             {error}
           </div>
         ) : null}
@@ -115,7 +115,7 @@ export default function LoginPage() {
               tabIndex={-1}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
               onClick={() => setShowPassword((value) => !value)}
-              className="rounded p-0.5 text-slate-400 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="rounded p-0.5 text-slate-400 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:hover:text-slate-200"
             >
               {showPassword ? (
                 <AuthEyeOffIcon className="h-[18px] w-[18px]" />
@@ -134,13 +134,16 @@ export default function LoginPage() {
               disabled={busy}
               {...register('rememberMe')}
             />
-            <label htmlFor="rememberMe" className="text-sm text-slate-600">
+            <label
+              htmlFor="rememberMe"
+              className="text-sm text-slate-600 dark:text-slate-300"
+            >
               Remember for 30 days
             </label>
           </div>
           <Link
             href="/forgot-password"
-            className="text-sm font-medium text-brand-600 hover:text-brand-700"
+            className="text-sm font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300"
           >
             Forgot password
           </Link>
@@ -156,21 +159,23 @@ export default function LoginPage() {
 
         <div className="relative py-1">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-slate-200" />
+            <div className="w-full border-t border-slate-200 dark:border-slate-700" />
           </div>
           <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-white px-3 text-slate-400">or</span>
+            <span className="bg-white px-3 text-slate-400 dark:bg-slate-900 dark:text-slate-500">
+              or
+            </span>
           </div>
         </div>
 
         <AuthSocialButtons mode="signin" />
       </form>
 
-      <p className="mt-8 text-center text-sm text-slate-500">
+      <p className="mt-8 text-center text-sm text-slate-500 dark:text-slate-400">
         Don&apos;t have an account?{' '}
         <Link
           href="/register"
-          className="font-semibold text-slate-900 hover:text-brand-600"
+          className="font-semibold text-slate-900 hover:text-brand-600 dark:text-white dark:hover:text-brand-400"
         >
           Sign up
         </Link>

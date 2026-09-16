@@ -37,7 +37,7 @@ class NominatimGeocodingProvider implements GeocodingProviderInterface {
     try {
       const response = await fetch(url.toString(), {
         headers: {
-          'User-Agent': 'saas-properties-logistics/1.0 (local-dev)',
+          'User-Agent': 'workspace-engine-logistics/1.0 (local-dev)',
           Accept: 'application/json',
         },
       });

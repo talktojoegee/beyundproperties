@@ -94,7 +94,7 @@ export function ContentCreatorStudioSourcePicker({
                   : 'bg-brand-600 text-white',
               )}
             >
-              {preview.origin === 'upload' ? 'Uploaded' : 'Library'}
+              {preview.origin === 'upload' ? 'Uploaded' : 'Studio'}
             </span>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 bg-white px-4 py-3 dark:border-white/10 dark:bg-slate-900">
@@ -123,7 +123,7 @@ export function ContentCreatorStudioSourcePicker({
                 onClick={openLibrary}
               >
                 <FolderOpen className="mr-1.5 h-3.5 w-3.5" />
-                Library
+                Studio
               </Button>
               <Button type="button" variant="ghost" size="sm" onClick={onClear}>
                 <X className="h-4 w-4" />
@@ -194,12 +194,12 @@ export function ContentCreatorStudioSourcePicker({
           </span>
           <div>
             <p className="font-semibold text-slate-900 dark:text-white">
-              Content library
+              Studio library
             </p>
             <p className="mt-1 text-xs leading-relaxed text-slate-500">
               {libraryPosts.length > 0
                 ? `${libraryPosts.length} image${libraryPosts.length === 1 ? '' : 's'} available`
-                : 'No library images yet'}
+                : 'No studio images yet'}
             </p>
           </div>
         </button>
@@ -249,8 +249,8 @@ function LibraryPickerDialog({
     <Dialog
       open={open}
       onClose={onClose}
-      title="Content library"
-      description="Select an image to use as the source for this generation."
+      title="Image studio library"
+      description="Select a previously generated image to use as the source for this generation."
       size="2xl"
     >
       <div className="space-y-4">
@@ -268,10 +268,11 @@ function LibraryPickerDialog({
           <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 py-16 text-center dark:border-white/10">
             <ImageIcon className="h-10 w-10 text-slate-300" />
             <p className="mt-3 text-sm font-medium text-slate-700 dark:text-slate-300">
-              No images in your library
+              No images in this studio yet
             </p>
             <p className="mt-1 max-w-xs text-xs text-slate-500">
-              Generate assets in the studio or upload media to use them here.
+              Generate images in Image Studio or upload a file to use as a
+              source.
             </p>
           </div>
         ) : posts.length === 0 ? (

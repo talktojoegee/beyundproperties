@@ -87,20 +87,24 @@ export function SerialTh({ className }: { className?: string }) {
 
 export function SerialTd({
   page = 1,
-  pageSize = 20,
+  pageSize,
+  limit,
   index,
   className,
 }: {
   page?: number;
   pageSize?: number;
+  /** @deprecated Prefer `pageSize`. Kept for call-site compatibility. */
+  limit?: number;
   index: number;
   className?: string;
 }) {
+  const size = pageSize ?? limit ?? 20;
   return (
     <Td
       className={cn('w-12 text-center tabular-nums text-slate-400', className)}
     >
-      {rowNumber(page, pageSize, index)}
+      {rowNumber(page, size, index)}
     </Td>
   );
 }

@@ -20,7 +20,7 @@ import { resolveClientIp } from '../application/hr-attendance.utils';
 
 @Controller('hr/attendance')
 @RequireTenant()
-@RequireAddon(ADDON_SLUGS.HR)
+@RequireAddon(ADDON_SLUGS.TIMESHEET)
 export class HrAttendanceController {
   constructor(
     private readonly attendance: HrAttendanceService,

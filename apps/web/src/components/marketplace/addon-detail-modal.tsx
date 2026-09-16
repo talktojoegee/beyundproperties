@@ -16,6 +16,8 @@ import { AddonBillingTermDialog } from '../billing/addon-billing-term-dialog';
 import { normalizeAddonCatalogItem } from '../../lib/addon-catalog-utils';
 import {
   formatAddonDate,
+  findUnmetPaidDependency,
+  formatPaidDependencyRequirement,
   getAddonActiveLabel,
   getAddonBillingPeriod,
   getAddonCheckoutAction,
@@ -80,6 +82,8 @@ export function AddonDetailModal({
   catalog,
   tenantAddon,
   subscription,
+  installedBySlug,
+  subscriptionBySlug,
   open,
   onClose,
   onSelectAddon,
@@ -92,6 +96,8 @@ export function AddonDetailModal({
   catalog: AddonCatalogItemDto[];
   tenantAddon?: TenantAddonDto;
   subscription?: AddonSubscriptionDto;
+  installedBySlug: Map<string, TenantAddonDto>;
+  subscriptionBySlug: Map<string, AddonSubscriptionDto>;
   open: boolean;
   onClose: () => void;
   onSelectAddon: (slug: string) => void;
@@ -126,8 +132,21 @@ export function AddonDetailModal({
   const relatedAddons = catalog.filter((item) =>
     (normalizedAddon.relatedAddons ?? []).includes(item.slug),
   );
+  const catalogBySlug = new Map(catalog.map((item) => [item.slug, item]));
+  const unmetPaidDependency = findUnmetPaidDependency(
+    addon,
+    catalogBySlug,
+    installedBySlug,
+    subscriptionBySlug,
+  );
 
   async function handleSubscribeNow(termMonths: AddonBillingTermMonths) {
+    if (unmetPaidDependency) {
+      onError(
+        formatPaidDependencyRequirement(addon.name, unmetPaidDependency.name),
+      );
+      return;
+    }
     setSubscribing(true);
     setTermOpen(false);
     try {
@@ -240,11 +259,12 @@ export function AddonDetailModal({
                 Requires
               </h3>
               <p className="text-sm text-slate-600 dark:text-slate-300">
-                {normalizedAddon.dependencies.join(', ')}
-                {!isInstalled &&
-                  (offersTrial
-                    ? ' — installed automatically when you start a trial.'
-                    : ' — installed automatically when you subscribe.')}
+                {normalizedAddon.dependencies
+                  .map((slug) => catalogBySlug.get(slug)?.name ?? slug)
+                  .join(', ')}
+                {unmetPaidDependency
+                  ? ` — activate or subscribe to ${unmetPaidDependency.name} before using ${addon.name}.`
+                  : ' — paid requirements must be active first; free requirements are resolved automatically.'}
               </p>
             </section>
           )}
@@ -282,6 +302,7 @@ export function AddonDetailModal({
             offersTrial={offersTrial}
             enabledProvidersCount={enabledProvidersCount}
             isCheckingOut={subscribing}
+            unmetPaidDependency={unmetPaidDependency}
             onCheckout={() => setTermOpen(true)}
             onError={onError}
             onBanner={onBanner}

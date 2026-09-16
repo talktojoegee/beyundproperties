@@ -27,7 +27,7 @@ export class ContentCreatorSourceExtractorService {
         headers: {
           Accept: 'text/html,application/xhtml+xml',
           'User-Agent':
-            'SaaS-ContentCreator/1.0 (+https://saas-properties.local/content-creator)',
+            'SaaS-ContentCreator/1.0 (+https://workspace-engine.local/content-creator)',
         },
         redirect: 'follow',
       });

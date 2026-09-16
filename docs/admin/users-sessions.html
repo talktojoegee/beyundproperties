@@ -1,10 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Users & Sessions — SaaS Properties Admin</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <title>Users & Sessions — Workspace Engine Admin</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <script src="assets/admin-theme.js"></script>
     <link rel="stylesheet" href="assets/admin.css" />
   </head>
@@ -16,8 +19,12 @@
     <script src="assets/admin.js"></script>
     <script>
       Admin.mountPage(
-        Admin.topbar('Users & Sessions', 'Platform-wide user accounts, active sessions, and auth activity.', Admin.defaultActions()) +
-        `<div class="grid grid-kpi mb-3">
+        Admin.topbar(
+          'Users & Sessions',
+          'Platform-wide user accounts, active sessions, and auth activity.',
+          Admin.defaultActions(),
+        ) +
+          `<div class="grid grid-kpi mb-3">
           <div class="card kpi blue"><div class="kpi-label">Total users</div><div class="kpi-value">2,841</div><div class="kpi-trend up">+48 this week</div></div>
           <div class="card kpi green"><div class="kpi-label">Online now</div><div class="kpi-value">342</div><div class="kpi-trend neutral">Across 89 tenants</div></div>
           <div class="card kpi violet"><div class="kpi-label">Active sessions</div><div class="kpi-value">518</div><div class="kpi-trend neutral">Avg 1.5 / user</div></div>
@@ -31,13 +38,34 @@
             <tr><td>Sarah Kim</td><td class="mono">harbor-props</td><td>Chrome / Android</td><td class="mono">102.64.*.*</td><td class="mono">8m ago</td></tr>
           </tbody></table></div></div>
           <div class="card"><div class="card-header"><h3>Auth events</h3></div><div class="card-body"><div class="feed" id="auth-feed"></div></div></div>
-        </div>`);
+        </div>`,
+      );
       Admin.renderFeed('auth-feed', [
-        { time: '22:40:44', msg: '<strong>login</strong> helene@acme.com — success', tag: 'info' },
-        { time: '22:38:12', msg: '<strong>login</strong> unknown@test.com — failed (invalid credentials)', tag: 'warn' },
-        { time: '22:35:01', msg: '<strong>refresh</strong> session renewed — james@urban.com', tag: 'info' },
-        { time: '22:31:55', msg: '<strong>logout</strong> admin@greenfield.com — session revoked', tag: 'info' },
-        { time: '22:28:33', msg: '<strong>register</strong> new tenant signup — skyline-rentals', tag: 'info' },
+        {
+          time: '22:40:44',
+          msg: '<strong>login</strong> helene@acme.com — success',
+          tag: 'info',
+        },
+        {
+          time: '22:38:12',
+          msg: '<strong>login</strong> unknown@test.com — failed (invalid credentials)',
+          tag: 'warn',
+        },
+        {
+          time: '22:35:01',
+          msg: '<strong>refresh</strong> session renewed — james@urban.com',
+          tag: 'info',
+        },
+        {
+          time: '22:31:55',
+          msg: '<strong>logout</strong> admin@greenfield.com — session revoked',
+          tag: 'info',
+        },
+        {
+          time: '22:28:33',
+          msg: '<strong>register</strong> new tenant signup — skyline-rentals',
+          tag: 'info',
+        },
       ]);
     </script>
   </body>

@@ -32,7 +32,7 @@ import { CreateCrmInvoiceLineItemInput } from '@saas/validation';
 import { Check, Plus, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 
 interface DraftLineItem extends CreateCrmInvoiceLineItemInput {
   key: string;
@@ -56,7 +56,7 @@ const TYPE_LABELS = Object.fromEntries(
   CRM_PRODUCT_TYPES.map((item) => [item.value, item.label]),
 );
 
-export default function NewCrmInvoicePage() {
+function NewCrmInvoicePage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const preselectedContactId = searchParams.get('contactId') ?? '';
@@ -76,16 +76,22 @@ export default function NewCrmInvoicePage() {
   const createInvoice = useCreateCrmInvoice();
   const { data: nextNumber } = useNextCrmInvoiceNumber();
   const { data: locations } = useCrmLocations({ page: 1, limit: 100 });
-  const { data: contacts, isLoading: contactsLoading, isError: contactsError } =
-    useCrmContacts({
-      page: 1,
-      limit: 100,
-    });
-  const { data: leads, isLoading: leadsLoading, isError: leadsError } =
-    useCrmLeads({
-      page: 1,
-      limit: 100,
-    });
+  const {
+    data: contacts,
+    isLoading: contactsLoading,
+    isError: contactsError,
+  } = useCrmContacts({
+    page: 1,
+    limit: 100,
+  });
+  const {
+    data: leads,
+    isLoading: leadsLoading,
+    isError: leadsError,
+  } = useCrmLeads({
+    page: 1,
+    limit: 100,
+  });
   const { data: products, isLoading: productsLoading } = useCrmProducts({
     page: 1,
     limit: 100,
@@ -349,7 +355,9 @@ export default function NewCrmInvoicePage() {
                 }
                 disabled={busy || contactsLoading}
               />
-              {!contactsLoading && !contactsError && contactOptions.length <= 1 ? (
+              {!contactsLoading &&
+              !contactsError &&
+              contactOptions.length <= 1 ? (
                 <p className="mt-1 text-xs text-slate-500">
                   No contacts yet.{' '}
                   <Link
@@ -372,9 +380,7 @@ export default function NewCrmInvoicePage() {
                   }
                 }}
                 options={leadOptions}
-                placeholder={
-                  leadsLoading ? 'Loading leads…' : 'Search leads…'
-                }
+                placeholder={leadsLoading ? 'Loading leads…' : 'Search leads…'}
                 emptyMessage={
                   leadsError
                     ? 'Failed to load leads'
@@ -654,5 +660,19 @@ export default function NewCrmInvoicePage() {
         />
       </Dialog>
     </>
+  );
+}
+
+export default function NewCrmInvoiceRoute() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-[40vh] items-center justify-center">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+        </div>
+      }
+    >
+      <NewCrmInvoicePage />
+    </Suspense>
   );
 }

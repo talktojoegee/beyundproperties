@@ -1,9 +1,10 @@
 'use client';
 
 import { initAuthLifecycle } from '@saas/web-auth';
+import { AppProgress } from '@saas/navigation';
 import { AlertProvider, CurrencyProvider, ThemeProvider } from '@saas/ui';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ReactNode, useEffect, useState } from 'react';
+import { ReactNode, Suspense, useEffect, useState } from 'react';
 import { PostHogProvider } from './posthog-provider';
 
 async function loadPlatformCurrency(): Promise<string> {
@@ -52,7 +53,12 @@ export function Providers({ children }: { children: ReactNode }) {
       <ThemeProvider>
         <CurrencyProvider currency={currency}>
           <AlertProvider>
-            <PostHogProvider>{children}</PostHogProvider>
+            <PostHogProvider>
+              <Suspense fallback={null}>
+                <AppProgress />
+              </Suspense>
+              {children}
+            </PostHogProvider>
           </AlertProvider>
         </CurrencyProvider>
       </ThemeProvider>

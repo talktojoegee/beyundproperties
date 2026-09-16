@@ -78,6 +78,7 @@ export function getHrTaxStatusLabel(value: string | null | undefined) {
 }
 
 import { LEAVE_NAV_OPERATIONS } from './leave.constants';
+import { TIMESHEET_NAV_OPERATIONS } from './timesheet.constants';
 
 export type HrNavItem = {
   id: string;
@@ -99,16 +100,26 @@ export const HR_NAV_OPERATIONS: HrNavItem[] = [
     href: '/hr/public-holidays',
   },
   {
-    id: 'hr-attendance',
-    label: 'Attendance',
-    href: '/hr/attendance',
+    id: 'hr-timesheet',
+    label: 'Timesheet',
+    href: '/timesheet',
+    premiumAddonSlug: 'timesheet',
+    children: TIMESHEET_NAV_OPERATIONS.map((item) => ({
+      id: item.id,
+      label: item.label,
+      href: item.href,
+    })),
   },
   {
     id: 'hr-leave',
     label: 'Leave management',
     href: '/leave',
     premiumAddonSlug: 'leave',
-    children: LEAVE_NAV_OPERATIONS,
+    children: LEAVE_NAV_OPERATIONS.map((item) => ({
+      id: item.id,
+      label: item.label,
+      href: item.href,
+    })),
   },
 ];
 

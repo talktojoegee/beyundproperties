@@ -1,17 +1,26 @@
 # Dependencies
 node_modules
+**/node_modules
 .pnpm-store
 
-# Build outputs
+# Build outputs / caches (apps/web/.next alone can be 10GB+)
 dist
+**/dist
 .next
+**/.next
 out
 out-tsc
 tmp
+.nx
+coverage
+test-results
+playwright-report
 
-# Nx
-.nx/cache
-.nx/workspace-data
+# Terraform local state / providers (not needed in app images)
+terraform/**/.terraform
+terraform/**/*.tfstate*
+terraform/**/*.tfplan
+terraform/environments/**/.terraform.lock.hcl.bak
 
 # Git / IDE
 .git
@@ -28,11 +37,13 @@ tmp
 !.env.example
 !.env.production.example
 
-# Tests & reports
-coverage
-test-results
-playwright-report
+# Tests
 apps/web-e2e
+
+# Large local artifacts
+uploads
+*.dmg
+*.iso
 
 # OS
 .DS_Store

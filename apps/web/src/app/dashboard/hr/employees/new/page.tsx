@@ -2,7 +2,7 @@
 
 import { useCreateHrEmployee, useHrDepartmentsAll } from '@saas/hooks';
 import { ApiError } from '@saas/api-client';
-import { Button, Card, CardBody } from '@saas/ui';
+import { Button, Card, CardBody, showAlert } from '@saas/ui';
 import {
   CreateHrEmployeeInput,
   createHrEmployeeSchema,
@@ -51,16 +51,29 @@ export default function NewHrEmployeePage() {
       salaryCurrency: 'NGN',
       nhfEnabled: true,
       nhisEnabled: false,
+      sendInviteEmail: true,
     },
   });
 
   async function onSubmit(values: CreateHrEmployeeInput) {
     setError(null);
     try {
-      const employee = await createEmployee.mutateAsync(
-        normalizeEmployeeFormInput(values),
-      );
+      const payload = normalizeEmployeeFormInput(values);
+      const employee = await createEmployee.mutateAsync(payload);
       setCreatedEmployeeId(employee.id);
+      if (payload.sendInviteEmail !== false && payload.email) {
+        showAlert({
+          type: 'success',
+          title: 'Employee created',
+          message: `Login details were emailed to ${payload.email}.`,
+        });
+      } else {
+        showAlert({
+          type: 'success',
+          title: 'Employee created',
+          message: 'Profile saved successfully.',
+        });
+      }
     } catch (submitError) {
       setError(
         submitError instanceof ApiError
@@ -113,8 +126,12 @@ export default function NewHrEmployeePage() {
           {createdEmployeeId ? (
             <div className="mt-6 space-y-4 border-t border-slate-200 pt-6 dark:border-slate-800">
               <p className="text-sm text-emerald-700">
-                Employee created. You can upload a profile photo and documents
-                below, then open the profile.
+                Employee created
+                {watch('sendInviteEmail') !== false && watch('email')
+                  ? `. Login details were sent to ${watch('email')}.`
+                  : '.'}{' '}
+                You can upload a profile photo and documents below, then open
+                the profile.
               </p>
               <EmployeeDocumentUpload employeeId={createdEmployeeId} />
               <Button

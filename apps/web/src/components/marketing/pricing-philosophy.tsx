@@ -39,18 +39,18 @@ export function PricingPhilosophy() {
             </p>
           </article>
 
-          <article className="rounded-2xl border border-brand-200 bg-brand-50 p-6 dark:border-brand-900 dark:bg-brand-950/30">
+          <article className="rounded-2xl border border-brand-200 bg-brand-50 p-6 dark:border-brand-700/50 dark:bg-slate-900 dark:shadow-[inset_0_0_0_1px_rgba(192,0,0,0.18)]">
             <p className="text-sm font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-300">
               This platform
             </p>
             <h3 className="mt-2 text-xl font-bold text-slate-900 dark:text-white">
               Choose what you activate
             </h3>
-            <ul className="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-200">
+            <ul className="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-300">
               <li>✓ Feature A</li>
               <li>✓ Feature D</li>
             </ul>
-            <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">
+            <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
               Then add Finance, HR, Logistics, CRM, AI, and more as your
               organization grows.
             </p>

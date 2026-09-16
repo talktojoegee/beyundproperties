@@ -7,11 +7,15 @@ import {
   Inject,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { DEFAULT_TENANT_INDUSTRY_ID, SYSTEM_ROLES } from '@saas/constants';
+import {
+  ADDON_TRIAL_DAYS,
+  DEFAULT_TENANT_INDUSTRY_ID,
+  SYSTEM_ROLES,
+} from '@saas/constants';
 import { AuthContext } from '@saas/domain-identity';
 import { PrismaService, Prisma } from '@saas/database';
 import { formatTenantSlug } from '@saas/validation';
-import { AddonLifecycleService } from '@saas/marketplace';
+import { AddonLifecycleService } from '@saas/marketplace/lifecycle';
 import { RoleService } from '@saas/permissions';
 import { AuthResult, AuthService } from './auth.service';
 import {
@@ -164,7 +168,7 @@ export class OAuthService {
             name: tenantName,
             industryId: DEFAULT_TENANT_INDUSTRY_ID,
             status: 'trial',
-            trialEndsAt: new Date(Date.now() + 14 * 86_400_000),
+            trialEndsAt: new Date(Date.now() + ADDON_TRIAL_DAYS * 86_400_000),
           },
         });
 

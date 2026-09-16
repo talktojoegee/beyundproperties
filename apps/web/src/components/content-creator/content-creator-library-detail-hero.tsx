@@ -8,18 +8,22 @@ import {
   Copy,
   Download,
   Expand,
-  HardDrive,
   Layers,
+  Mic2,
+  Music,
   Pencil,
   Send,
   Sparkles,
+  UserRound,
+  Video,
   Wand2,
-  Zap,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 import {
   assetKindFromMime,
+  buildMusicVideoUrl,
+  buildSaveAsPersonaUrl,
   buildStudioReuseUrl,
   defaultAssetFileName,
   downloadCreatorAsset,
@@ -77,20 +81,55 @@ export function ContentCreatorLibraryDetailHero({
 }: ContentCreatorLibraryDetailHeroProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [copiedLyrics, setCopiedLyrics] = useState(false);
 
   const primaryAsset = getPostPrimaryAsset(post);
   const fullPrompt = getPostFullPrompt(post);
   const studioMeta = parseStudioMetadata(post.metadata);
+  const lyrics = studioMeta?.lyrics?.trim() ?? '';
+  const canSaveAsPersona =
+    post.contentType === 'audio' &&
+    Boolean(studioMeta?.externalTaskId || studioMeta?.generationJobId);
   const contentLabel = CONTENT_LABELS[post.contentType] ?? CONTENT_LABELS.post;
   const kind = primaryAsset ? assetKindFromMime(primaryAsset.mimeType) : null;
   const reuseUrl = buildStudioReuseUrl(post.contentType, post.id);
+  const saveAsPersonaUrl = canSaveAsPersona
+    ? buildSaveAsPersonaUrl(post.id)
+    : null;
+  const musicVideoUrl = canSaveAsPersona ? buildMusicVideoUrl(post.id) : null;
+
+  const studioBackHref =
+    studioMeta?.domain === 'Image'
+      ? '/dashboard/content-creator/studios/image'
+      : studioMeta?.domain === 'Video'
+        ? '/dashboard/content-creator/studios/video'
+        : studioMeta?.domain === 'Audio'
+          ? '/dashboard/content-creator/studios/audio'
+          : post.contentType === 'image'
+            ? '/dashboard/content-creator/studios/image'
+            : post.contentType === 'video'
+              ? '/dashboard/content-creator/studios/video'
+              : post.contentType === 'audio'
+                ? '/dashboard/content-creator/studios/audio'
+                : null;
+
+  const backHref = studioMeta
+    ? (studioBackHref ?? '/dashboard/content-creator/studios')
+    : '/dashboard/content-creator/library';
+  const backLabel = studioMeta
+    ? `${studioMeta.domain ?? contentLabel.label} Studio`
+    : 'Content library';
 
   const handleDownload = () => {
-    if (!primaryAsset) return;
-    void downloadCreatorAsset(
-      primaryAsset.url,
-      defaultAssetFileName(kind ?? 'other', post.title),
-    );
+    if (!primaryAsset && !post.id) return;
+    void downloadCreatorAsset({
+      url: primaryAsset?.url,
+      fileName: defaultAssetFileName(kind ?? 'other', post.title),
+      mediaAssetId: primaryAsset?.mediaAssetId,
+      postId: post.id,
+    }).catch(() => {
+      // Swallow — button stays enabled; avoid opening a new tab on failure.
+    });
   };
 
   const handleCopyPrompt = async () => {
@@ -100,16 +139,23 @@ export function ContentCreatorLibraryDetailHero({
     window.setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleCopyLyrics = async () => {
+    if (!lyrics) return;
+    await navigator.clipboard.writeText(lyrics);
+    setCopiedLyrics(true);
+    window.setTimeout(() => setCopiedLyrics(false), 2000);
+  };
+
   return (
     <section className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white dark:border-white/10 dark:bg-slate-950">
       <div className="p-5 sm:p-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <Link
-            href="/dashboard/content-creator/library"
+            href={backHref}
             className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:border-brand-300 hover:text-brand-700 dark:border-white/10 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-white"
           >
             <ArrowLeft className="h-4 w-4" />
-            Library
+            {backLabel}
           </Link>
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone={statusTone(post.status)} className="capitalize">
@@ -143,18 +189,6 @@ export function ContentCreatorLibraryDetailHero({
                   year: 'numeric',
                 })}
               </span>
-              {studioMeta?.modelKey ? (
-                <span className="inline-flex items-center gap-1">
-                  <Zap className="h-3.5 w-3.5" />
-                  {studioMeta.modelKey}
-                </span>
-              ) : null}
-              {studioMeta?.storage ? (
-                <span className="inline-flex items-center gap-1 capitalize">
-                  <HardDrive className="h-3.5 w-3.5" />
-                  {studioMeta.storage} storage
-                </span>
-              ) : null}
             </p>
 
             {primaryAsset ? (
@@ -224,12 +258,19 @@ export function ContentCreatorLibraryDetailHero({
                 description="Publish to social"
                 primary
               />
-              {reuseUrl ? (
+              {saveAsPersonaUrl ? (
+                <ActionTile
+                  href={saveAsPersonaUrl}
+                  icon={<UserRound className="h-5 w-5" />}
+                  label="Save persona"
+                  description="Reuse this voice"
+                />
+              ) : reuseUrl ? (
                 <ActionTile
                   href={reuseUrl}
                   icon={<Wand2 className="h-5 w-5" />}
                   label="Remix"
-                  description="Image-to-image"
+                  description="Continue creating"
                 />
               ) : (
                 <ActionTile
@@ -254,6 +295,44 @@ export function ContentCreatorLibraryDetailHero({
                 disabled={duplicatePending}
               />
             </div>
+
+            {lyrics ? (
+              <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/60 p-5 dark:border-emerald-900/40 dark:bg-emerald-950/20">
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Mic2 className="h-4 w-4 text-emerald-600 dark:text-emerald-300" />
+                    <h2 className="text-sm font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
+                      Lyrics
+                    </h2>
+                  </div>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    className="h-8 text-xs"
+                    onClick={() => void handleCopyLyrics()}
+                  >
+                    {copiedLyrics ? 'Copied' : 'Copy'}
+                  </Button>
+                </div>
+                <pre className="max-h-72 overflow-y-auto whitespace-pre-wrap font-sans text-sm leading-relaxed text-slate-800 dark:text-slate-200">
+                  {lyrics}
+                </pre>
+              </div>
+            ) : post.contentType === 'audio' && studioMeta ? (
+              <div className="rounded-2xl border border-dashed border-slate-200/80 bg-slate-50 p-5 dark:border-white/10 dark:bg-slate-900/50">
+                <div className="mb-1 flex items-center gap-2">
+                  <Music className="h-4 w-4 text-slate-400" />
+                  <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+                    Lyrics
+                  </h2>
+                </div>
+                <p className="text-sm text-slate-500">
+                  No lyrics were saved with this track. Use Custom lyrics next
+                  time, or Generate lyrics before creating the song.
+                </p>
+              </div>
+            ) : null}
 
             <div className="rounded-2xl border border-slate-200/80 bg-slate-50 p-5 dark:border-white/10 dark:bg-slate-900/50">
               <div className="mb-3 flex items-center justify-between gap-2">
@@ -296,6 +375,22 @@ export function ContentCreatorLibraryDetailHero({
             </div>
 
             <div className="mt-auto flex flex-wrap gap-2">
+              {saveAsPersonaUrl ? (
+                <Button asChild size="sm">
+                  <Link href={saveAsPersonaUrl}>
+                    <UserRound className="mr-2 h-4 w-4" />
+                    Save as persona
+                  </Link>
+                </Button>
+              ) : null}
+              {musicVideoUrl ? (
+                <Button asChild variant="outline" size="sm">
+                  <Link href={musicVideoUrl}>
+                    <Video className="mr-2 h-4 w-4" />
+                    Create music video
+                  </Link>
+                </Button>
+              ) : null}
               <Button asChild variant="outline" size="sm">
                 <Link href={`/dashboard/content-creator/create?id=${post.id}`}>
                   <Pencil className="mr-2 h-4 w-4" />

@@ -1,10 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Job Queue — SaaS Properties Admin</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <title>Job Queue — Workspace Engine Admin</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <script src="assets/admin-theme.js"></script>
     <link rel="stylesheet" href="assets/admin.css" />
   </head>
@@ -16,8 +19,12 @@
     <script src="assets/admin.js"></script>
     <script>
       Admin.mountPage(
-        Admin.topbar('Job Queue', 'Background workers — email, payroll, media sync, webhooks, and future AI renders.', Admin.defaultActions()) +
-        `<div class="grid grid-kpi mb-3">
+        Admin.topbar(
+          'Job Queue',
+          'Background workers — email, payroll, media sync, webhooks, and future AI renders.',
+          Admin.defaultActions(),
+        ) +
+          `<div class="grid grid-kpi mb-3">
           <div class="card kpi blue"><div class="kpi-label">Pending jobs</div><div class="kpi-value">47</div><div class="kpi-trend neutral">Normal load</div></div>
           <div class="card kpi green"><div class="kpi-label">Processing</div><div class="kpi-value">8</div><div class="kpi-trend neutral">4 workers active</div></div>
           <div class="card kpi violet"><div class="kpi-label">Completed (24h)</div><div class="kpi-value">12,408</div><div class="kpi-trend up">99.2% success</div></div>
@@ -35,8 +42,13 @@
           <tr><td class="mono">job_4d3f…</td><td>email</td><td>verification_reminder</td><td class="mono">skyline-rentals</td><td><span class="status healthy"><span class="dot"></span> pending</span></td><td>0</td><td class="mono">22:41:15</td></tr>
         </tbody></table></div></div>
         <div class="section-title">Queue throughput</div>
-        <div class="card"><div class="card-body"><div class="chart-wrap" id="queue-chart"></div></div></div>`);
-      Admin.renderChart('queue-chart', [840, 920, 1100, 980, 1240, 1180, 1040], ['00', '04', '08', '12', '16', '20', 'now']);
+        <div class="card"><div class="card-body"><div class="chart-wrap" id="queue-chart"></div></div></div>`,
+      );
+      Admin.renderChart(
+        'queue-chart',
+        [840, 920, 1100, 980, 1240, 1180, 1040],
+        ['00', '04', '08', '12', '16', '20', 'now'],
+      );
     </script>
   </body>
 </html>

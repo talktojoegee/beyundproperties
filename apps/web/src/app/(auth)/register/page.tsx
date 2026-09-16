@@ -91,7 +91,7 @@ export default function RegisterPage() {
 
   if (isRedirecting) {
     return (
-      <main className="auth-page flex min-h-screen items-center justify-center bg-slate-50">
+      <main className="auth-page flex min-h-screen items-center justify-center bg-slate-50 dark:bg-slate-950">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
       </main>
     );
@@ -100,10 +100,10 @@ export default function RegisterPage() {
   return (
     <AuthSplitLayout promoVariant="register">
       <div className="mb-6">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
           Sign Up
         </h1>
-        <p className="mt-2 text-sm text-slate-500">
+        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
           Create your workspace and start with the modules you need
         </p>
       </div>
@@ -155,7 +155,7 @@ export default function RegisterPage() {
               tabIndex={-1}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
               onClick={() => setShowPassword((value) => !value)}
-              className="rounded p-0.5 text-slate-400 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="rounded p-0.5 text-slate-400 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:hover:text-slate-200"
             >
               {showPassword ? (
                 <AuthEyeOffIcon className="h-[18px] w-[18px]" />
@@ -197,9 +197,11 @@ export default function RegisterPage() {
             )}
           />
           {errors.industryId?.message ? (
-            <p className="text-xs text-rose-600">{errors.industryId.message}</p>
+            <p className="text-xs text-rose-600 dark:text-rose-400">
+              {errors.industryId.message}
+            </p>
           ) : (
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-400 dark:text-slate-500">
               Choose the sector that best describes your organization.
             </p>
           )}
@@ -219,18 +221,18 @@ export default function RegisterPage() {
             slug={tenantSlug ?? ''}
             organizationName={tenantName ?? ''}
           />
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-400 dark:text-slate-500">
             Optional. Leave blank to generate from your organization name.
           </p>
         </div>
 
         {error ? (
-          <div className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">
+          <div className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:bg-rose-950/50 dark:text-rose-300">
             <p>{error}</p>
             {error.toLowerCase().includes('already registered') ? (
               <Link
                 href="/login"
-                className="mt-2 inline-block font-medium text-brand-600 hover:text-brand-700"
+                className="mt-2 inline-block font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400"
               >
                 Go to sign in →
               </Link>
@@ -248,21 +250,23 @@ export default function RegisterPage() {
 
         <div className="relative py-1">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-slate-200" />
+            <div className="w-full border-t border-slate-200 dark:border-slate-700" />
           </div>
           <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-white px-3 text-slate-400">or</span>
+            <span className="bg-white px-3 text-slate-400 dark:bg-slate-900 dark:text-slate-500">
+              or
+            </span>
           </div>
         </div>
 
         <AuthSocialButtons mode="signup" />
       </form>
 
-      <p className="mt-8 text-center text-sm text-slate-500">
+      <p className="mt-8 text-center text-sm text-slate-500 dark:text-slate-400">
         Already have an account?{' '}
         <Link
           href="/login"
-          className="font-semibold text-slate-900 hover:text-brand-600"
+          className="font-semibold text-slate-900 hover:text-brand-600 dark:text-white dark:hover:text-brand-400"
         >
           Sign in
         </Link>

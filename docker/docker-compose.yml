@@ -1,14 +1,14 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: saas-properties-postgres
+    container_name: workspace-engine-postgres
     restart: unless-stopped
     ports:
       - '5433:5432'
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: saas_properties
+      POSTGRES_DB: workspace_engine
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -19,7 +19,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: saas-properties-redis
+    container_name: workspace-engine-redis
     restart: unless-stopped
     ports:
       - '6379:6379'
@@ -33,7 +33,7 @@ services:
 
   mailhog:
     image: mailhog/mailhog:latest
-    container_name: saas-properties-mailhog
+    container_name: workspace-engine-mailhog
     restart: unless-stopped
     ports:
       - '1025:1025'

@@ -29,6 +29,22 @@ export type PlatformConfigMinAggregateOutputType = {
   name: string | null
   defaultCurrency: string | null
   defaultTimezone: string | null
+  logoUrl: string | null
+  faviconUrl: string | null
+  ogImageUrl: string | null
+  metaTitle: string | null
+  metaDescription: string | null
+  keywords: string | null
+  allowIndexing: boolean | null
+  contactPhone: string | null
+  contactEmail: string | null
+  contactAddress: string | null
+  socialTwitter: string | null
+  socialFacebook: string | null
+  socialInstagram: string | null
+  socialLinkedIn: string | null
+  socialYoutube: string | null
+  socialWhatsapp: string | null
   updatedAt: Date | null
 }
 
@@ -37,6 +53,22 @@ export type PlatformConfigMaxAggregateOutputType = {
   name: string | null
   defaultCurrency: string | null
   defaultTimezone: string | null
+  logoUrl: string | null
+  faviconUrl: string | null
+  ogImageUrl: string | null
+  metaTitle: string | null
+  metaDescription: string | null
+  keywords: string | null
+  allowIndexing: boolean | null
+  contactPhone: string | null
+  contactEmail: string | null
+  contactAddress: string | null
+  socialTwitter: string | null
+  socialFacebook: string | null
+  socialInstagram: string | null
+  socialLinkedIn: string | null
+  socialYoutube: string | null
+  socialWhatsapp: string | null
   updatedAt: Date | null
 }
 
@@ -45,6 +77,22 @@ export type PlatformConfigCountAggregateOutputType = {
   name: number
   defaultCurrency: number
   defaultTimezone: number
+  logoUrl: number
+  faviconUrl: number
+  ogImageUrl: number
+  metaTitle: number
+  metaDescription: number
+  keywords: number
+  allowIndexing: number
+  contactPhone: number
+  contactEmail: number
+  contactAddress: number
+  socialTwitter: number
+  socialFacebook: number
+  socialInstagram: number
+  socialLinkedIn: number
+  socialYoutube: number
+  socialWhatsapp: number
   updatedAt: number
   _all: number
 }
@@ -55,6 +103,22 @@ export type PlatformConfigMinAggregateInputType = {
   name?: true
   defaultCurrency?: true
   defaultTimezone?: true
+  logoUrl?: true
+  faviconUrl?: true
+  ogImageUrl?: true
+  metaTitle?: true
+  metaDescription?: true
+  keywords?: true
+  allowIndexing?: true
+  contactPhone?: true
+  contactEmail?: true
+  contactAddress?: true
+  socialTwitter?: true
+  socialFacebook?: true
+  socialInstagram?: true
+  socialLinkedIn?: true
+  socialYoutube?: true
+  socialWhatsapp?: true
   updatedAt?: true
 }
 
@@ -63,6 +127,22 @@ export type PlatformConfigMaxAggregateInputType = {
   name?: true
   defaultCurrency?: true
   defaultTimezone?: true
+  logoUrl?: true
+  faviconUrl?: true
+  ogImageUrl?: true
+  metaTitle?: true
+  metaDescription?: true
+  keywords?: true
+  allowIndexing?: true
+  contactPhone?: true
+  contactEmail?: true
+  contactAddress?: true
+  socialTwitter?: true
+  socialFacebook?: true
+  socialInstagram?: true
+  socialLinkedIn?: true
+  socialYoutube?: true
+  socialWhatsapp?: true
   updatedAt?: true
 }
 
@@ -71,6 +151,22 @@ export type PlatformConfigCountAggregateInputType = {
   name?: true
   defaultCurrency?: true
   defaultTimezone?: true
+  logoUrl?: true
+  faviconUrl?: true
+  ogImageUrl?: true
+  metaTitle?: true
+  metaDescription?: true
+  keywords?: true
+  allowIndexing?: true
+  contactPhone?: true
+  contactEmail?: true
+  contactAddress?: true
+  socialTwitter?: true
+  socialFacebook?: true
+  socialInstagram?: true
+  socialLinkedIn?: true
+  socialYoutube?: true
+  socialWhatsapp?: true
   updatedAt?: true
   _all?: true
 }
@@ -152,6 +248,22 @@ export type PlatformConfigGroupByOutputType = {
   name: string
   defaultCurrency: string
   defaultTimezone: string
+  logoUrl: string | null
+  faviconUrl: string | null
+  ogImageUrl: string | null
+  metaTitle: string | null
+  metaDescription: string | null
+  keywords: string | null
+  allowIndexing: boolean
+  contactPhone: string | null
+  contactEmail: string | null
+  contactAddress: string | null
+  socialTwitter: string | null
+  socialFacebook: string | null
+  socialInstagram: string | null
+  socialLinkedIn: string | null
+  socialYoutube: string | null
+  socialWhatsapp: string | null
   updatedAt: Date
   _count: PlatformConfigCountAggregateOutputType | null
   _min: PlatformConfigMinAggregateOutputType | null
@@ -181,6 +293,22 @@ export type PlatformConfigWhereInput = {
   name?: Prisma.StringFilter<"PlatformConfig"> | string
   defaultCurrency?: Prisma.StringFilter<"PlatformConfig"> | string
   defaultTimezone?: Prisma.StringFilter<"PlatformConfig"> | string
+  logoUrl?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  faviconUrl?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  ogImageUrl?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  metaTitle?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  metaDescription?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  keywords?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  allowIndexing?: Prisma.BoolFilter<"PlatformConfig"> | boolean
+  contactPhone?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  contactEmail?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  contactAddress?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  socialTwitter?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  socialFacebook?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  socialInstagram?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  socialLinkedIn?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  socialYoutube?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  socialWhatsapp?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
   updatedAt?: Prisma.DateTimeFilter<"PlatformConfig"> | Date | string
 }
 
@@ -189,6 +317,22 @@ export type PlatformConfigOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   defaultCurrency?: Prisma.SortOrder
   defaultTimezone?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  faviconUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  ogImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  metaTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  metaDescription?: Prisma.SortOrderInput | Prisma.SortOrder
+  keywords?: Prisma.SortOrderInput | Prisma.SortOrder
+  allowIndexing?: Prisma.SortOrder
+  contactPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  contactEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  contactAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  socialTwitter?: Prisma.SortOrderInput | Prisma.SortOrder
+  socialFacebook?: Prisma.SortOrderInput | Prisma.SortOrder
+  socialInstagram?: Prisma.SortOrderInput | Prisma.SortOrder
+  socialLinkedIn?: Prisma.SortOrderInput | Prisma.SortOrder
+  socialYoutube?: Prisma.SortOrderInput | Prisma.SortOrder
+  socialWhatsapp?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -200,6 +344,22 @@ export type PlatformConfigWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"PlatformConfig"> | string
   defaultCurrency?: Prisma.StringFilter<"PlatformConfig"> | string
   defaultTimezone?: Prisma.StringFilter<"PlatformConfig"> | string
+  logoUrl?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  faviconUrl?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  ogImageUrl?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  metaTitle?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  metaDescription?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  keywords?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  allowIndexing?: Prisma.BoolFilter<"PlatformConfig"> | boolean
+  contactPhone?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  contactEmail?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  contactAddress?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  socialTwitter?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  socialFacebook?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  socialInstagram?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  socialLinkedIn?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  socialYoutube?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
+  socialWhatsapp?: Prisma.StringNullableFilter<"PlatformConfig"> | string | null
   updatedAt?: Prisma.DateTimeFilter<"PlatformConfig"> | Date | string
 }, "id">
 
@@ -208,6 +368,22 @@ export type PlatformConfigOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   defaultCurrency?: Prisma.SortOrder
   defaultTimezone?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  faviconUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  ogImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  metaTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  metaDescription?: Prisma.SortOrderInput | Prisma.SortOrder
+  keywords?: Prisma.SortOrderInput | Prisma.SortOrder
+  allowIndexing?: Prisma.SortOrder
+  contactPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  contactEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  contactAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  socialTwitter?: Prisma.SortOrderInput | Prisma.SortOrder
+  socialFacebook?: Prisma.SortOrderInput | Prisma.SortOrder
+  socialInstagram?: Prisma.SortOrderInput | Prisma.SortOrder
+  socialLinkedIn?: Prisma.SortOrderInput | Prisma.SortOrder
+  socialYoutube?: Prisma.SortOrderInput | Prisma.SortOrder
+  socialWhatsapp?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.PlatformConfigCountOrderByAggregateInput
   _max?: Prisma.PlatformConfigMaxOrderByAggregateInput
@@ -222,6 +398,22 @@ export type PlatformConfigScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"PlatformConfig"> | string
   defaultCurrency?: Prisma.StringWithAggregatesFilter<"PlatformConfig"> | string
   defaultTimezone?: Prisma.StringWithAggregatesFilter<"PlatformConfig"> | string
+  logoUrl?: Prisma.StringNullableWithAggregatesFilter<"PlatformConfig"> | string | null
+  faviconUrl?: Prisma.StringNullableWithAggregatesFilter<"PlatformConfig"> | string | null
+  ogImageUrl?: Prisma.StringNullableWithAggregatesFilter<"PlatformConfig"> | string | null
+  metaTitle?: Prisma.StringNullableWithAggregatesFilter<"PlatformConfig"> | string | null
+  metaDescription?: Prisma.StringNullableWithAggregatesFilter<"PlatformConfig"> | string | null
+  keywords?: Prisma.StringNullableWithAggregatesFilter<"PlatformConfig"> | string | null
+  allowIndexing?: Prisma.BoolWithAggregatesFilter<"PlatformConfig"> | boolean
+  contactPhone?: Prisma.StringNullableWithAggregatesFilter<"PlatformConfig"> | string | null
+  contactEmail?: Prisma.StringNullableWithAggregatesFilter<"PlatformConfig"> | string | null
+  contactAddress?: Prisma.StringNullableWithAggregatesFilter<"PlatformConfig"> | string | null
+  socialTwitter?: Prisma.StringNullableWithAggregatesFilter<"PlatformConfig"> | string | null
+  socialFacebook?: Prisma.StringNullableWithAggregatesFilter<"PlatformConfig"> | string | null
+  socialInstagram?: Prisma.StringNullableWithAggregatesFilter<"PlatformConfig"> | string | null
+  socialLinkedIn?: Prisma.StringNullableWithAggregatesFilter<"PlatformConfig"> | string | null
+  socialYoutube?: Prisma.StringNullableWithAggregatesFilter<"PlatformConfig"> | string | null
+  socialWhatsapp?: Prisma.StringNullableWithAggregatesFilter<"PlatformConfig"> | string | null
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PlatformConfig"> | Date | string
 }
 
@@ -230,6 +422,22 @@ export type PlatformConfigCreateInput = {
   name?: string
   defaultCurrency?: string
   defaultTimezone?: string
+  logoUrl?: string | null
+  faviconUrl?: string | null
+  ogImageUrl?: string | null
+  metaTitle?: string | null
+  metaDescription?: string | null
+  keywords?: string | null
+  allowIndexing?: boolean
+  contactPhone?: string | null
+  contactEmail?: string | null
+  contactAddress?: string | null
+  socialTwitter?: string | null
+  socialFacebook?: string | null
+  socialInstagram?: string | null
+  socialLinkedIn?: string | null
+  socialYoutube?: string | null
+  socialWhatsapp?: string | null
   updatedAt?: Date | string
 }
 
@@ -238,6 +446,22 @@ export type PlatformConfigUncheckedCreateInput = {
   name?: string
   defaultCurrency?: string
   defaultTimezone?: string
+  logoUrl?: string | null
+  faviconUrl?: string | null
+  ogImageUrl?: string | null
+  metaTitle?: string | null
+  metaDescription?: string | null
+  keywords?: string | null
+  allowIndexing?: boolean
+  contactPhone?: string | null
+  contactEmail?: string | null
+  contactAddress?: string | null
+  socialTwitter?: string | null
+  socialFacebook?: string | null
+  socialInstagram?: string | null
+  socialLinkedIn?: string | null
+  socialYoutube?: string | null
+  socialWhatsapp?: string | null
   updatedAt?: Date | string
 }
 
@@ -246,6 +470,22 @@ export type PlatformConfigUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ogImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keywords?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  allowIndexing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialTwitter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialFacebook?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialInstagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialLinkedIn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialYoutube?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialWhatsapp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -254,6 +494,22 @@ export type PlatformConfigUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ogImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keywords?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  allowIndexing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialTwitter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialFacebook?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialInstagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialLinkedIn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialYoutube?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialWhatsapp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -262,6 +518,22 @@ export type PlatformConfigCreateManyInput = {
   name?: string
   defaultCurrency?: string
   defaultTimezone?: string
+  logoUrl?: string | null
+  faviconUrl?: string | null
+  ogImageUrl?: string | null
+  metaTitle?: string | null
+  metaDescription?: string | null
+  keywords?: string | null
+  allowIndexing?: boolean
+  contactPhone?: string | null
+  contactEmail?: string | null
+  contactAddress?: string | null
+  socialTwitter?: string | null
+  socialFacebook?: string | null
+  socialInstagram?: string | null
+  socialLinkedIn?: string | null
+  socialYoutube?: string | null
+  socialWhatsapp?: string | null
   updatedAt?: Date | string
 }
 
@@ -270,6 +542,22 @@ export type PlatformConfigUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ogImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keywords?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  allowIndexing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialTwitter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialFacebook?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialInstagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialLinkedIn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialYoutube?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialWhatsapp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -278,6 +566,22 @@ export type PlatformConfigUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   defaultTimezone?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faviconUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ogImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keywords?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  allowIndexing?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialTwitter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialFacebook?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialInstagram?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialLinkedIn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialYoutube?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialWhatsapp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -286,6 +590,22 @@ export type PlatformConfigCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   defaultCurrency?: Prisma.SortOrder
   defaultTimezone?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrder
+  faviconUrl?: Prisma.SortOrder
+  ogImageUrl?: Prisma.SortOrder
+  metaTitle?: Prisma.SortOrder
+  metaDescription?: Prisma.SortOrder
+  keywords?: Prisma.SortOrder
+  allowIndexing?: Prisma.SortOrder
+  contactPhone?: Prisma.SortOrder
+  contactEmail?: Prisma.SortOrder
+  contactAddress?: Prisma.SortOrder
+  socialTwitter?: Prisma.SortOrder
+  socialFacebook?: Prisma.SortOrder
+  socialInstagram?: Prisma.SortOrder
+  socialLinkedIn?: Prisma.SortOrder
+  socialYoutube?: Prisma.SortOrder
+  socialWhatsapp?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -294,6 +614,22 @@ export type PlatformConfigMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   defaultCurrency?: Prisma.SortOrder
   defaultTimezone?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrder
+  faviconUrl?: Prisma.SortOrder
+  ogImageUrl?: Prisma.SortOrder
+  metaTitle?: Prisma.SortOrder
+  metaDescription?: Prisma.SortOrder
+  keywords?: Prisma.SortOrder
+  allowIndexing?: Prisma.SortOrder
+  contactPhone?: Prisma.SortOrder
+  contactEmail?: Prisma.SortOrder
+  contactAddress?: Prisma.SortOrder
+  socialTwitter?: Prisma.SortOrder
+  socialFacebook?: Prisma.SortOrder
+  socialInstagram?: Prisma.SortOrder
+  socialLinkedIn?: Prisma.SortOrder
+  socialYoutube?: Prisma.SortOrder
+  socialWhatsapp?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -302,6 +638,22 @@ export type PlatformConfigMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   defaultCurrency?: Prisma.SortOrder
   defaultTimezone?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrder
+  faviconUrl?: Prisma.SortOrder
+  ogImageUrl?: Prisma.SortOrder
+  metaTitle?: Prisma.SortOrder
+  metaDescription?: Prisma.SortOrder
+  keywords?: Prisma.SortOrder
+  allowIndexing?: Prisma.SortOrder
+  contactPhone?: Prisma.SortOrder
+  contactEmail?: Prisma.SortOrder
+  contactAddress?: Prisma.SortOrder
+  socialTwitter?: Prisma.SortOrder
+  socialFacebook?: Prisma.SortOrder
+  socialInstagram?: Prisma.SortOrder
+  socialLinkedIn?: Prisma.SortOrder
+  socialYoutube?: Prisma.SortOrder
+  socialWhatsapp?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -312,6 +664,22 @@ export type PlatformConfigSelect<ExtArgs extends runtime.Types.Extensions.Intern
   name?: boolean
   defaultCurrency?: boolean
   defaultTimezone?: boolean
+  logoUrl?: boolean
+  faviconUrl?: boolean
+  ogImageUrl?: boolean
+  metaTitle?: boolean
+  metaDescription?: boolean
+  keywords?: boolean
+  allowIndexing?: boolean
+  contactPhone?: boolean
+  contactEmail?: boolean
+  contactAddress?: boolean
+  socialTwitter?: boolean
+  socialFacebook?: boolean
+  socialInstagram?: boolean
+  socialLinkedIn?: boolean
+  socialYoutube?: boolean
+  socialWhatsapp?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["platformConfig"]>
 
@@ -320,6 +688,22 @@ export type PlatformConfigSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   name?: boolean
   defaultCurrency?: boolean
   defaultTimezone?: boolean
+  logoUrl?: boolean
+  faviconUrl?: boolean
+  ogImageUrl?: boolean
+  metaTitle?: boolean
+  metaDescription?: boolean
+  keywords?: boolean
+  allowIndexing?: boolean
+  contactPhone?: boolean
+  contactEmail?: boolean
+  contactAddress?: boolean
+  socialTwitter?: boolean
+  socialFacebook?: boolean
+  socialInstagram?: boolean
+  socialLinkedIn?: boolean
+  socialYoutube?: boolean
+  socialWhatsapp?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["platformConfig"]>
 
@@ -328,6 +712,22 @@ export type PlatformConfigSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   name?: boolean
   defaultCurrency?: boolean
   defaultTimezone?: boolean
+  logoUrl?: boolean
+  faviconUrl?: boolean
+  ogImageUrl?: boolean
+  metaTitle?: boolean
+  metaDescription?: boolean
+  keywords?: boolean
+  allowIndexing?: boolean
+  contactPhone?: boolean
+  contactEmail?: boolean
+  contactAddress?: boolean
+  socialTwitter?: boolean
+  socialFacebook?: boolean
+  socialInstagram?: boolean
+  socialLinkedIn?: boolean
+  socialYoutube?: boolean
+  socialWhatsapp?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["platformConfig"]>
 
@@ -336,10 +736,26 @@ export type PlatformConfigSelectScalar = {
   name?: boolean
   defaultCurrency?: boolean
   defaultTimezone?: boolean
+  logoUrl?: boolean
+  faviconUrl?: boolean
+  ogImageUrl?: boolean
+  metaTitle?: boolean
+  metaDescription?: boolean
+  keywords?: boolean
+  allowIndexing?: boolean
+  contactPhone?: boolean
+  contactEmail?: boolean
+  contactAddress?: boolean
+  socialTwitter?: boolean
+  socialFacebook?: boolean
+  socialInstagram?: boolean
+  socialLinkedIn?: boolean
+  socialYoutube?: boolean
+  socialWhatsapp?: boolean
   updatedAt?: boolean
 }
 
-export type PlatformConfigOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "defaultCurrency" | "defaultTimezone" | "updatedAt", ExtArgs["result"]["platformConfig"]>
+export type PlatformConfigOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "defaultCurrency" | "defaultTimezone" | "logoUrl" | "faviconUrl" | "ogImageUrl" | "metaTitle" | "metaDescription" | "keywords" | "allowIndexing" | "contactPhone" | "contactEmail" | "contactAddress" | "socialTwitter" | "socialFacebook" | "socialInstagram" | "socialLinkedIn" | "socialYoutube" | "socialWhatsapp" | "updatedAt", ExtArgs["result"]["platformConfig"]>
 
 export type $PlatformConfigPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "PlatformConfig"
@@ -349,6 +765,22 @@ export type $PlatformConfigPayload<ExtArgs extends runtime.Types.Extensions.Inte
     name: string
     defaultCurrency: string
     defaultTimezone: string
+    logoUrl: string | null
+    faviconUrl: string | null
+    ogImageUrl: string | null
+    metaTitle: string | null
+    metaDescription: string | null
+    keywords: string | null
+    allowIndexing: boolean
+    contactPhone: string | null
+    contactEmail: string | null
+    contactAddress: string | null
+    socialTwitter: string | null
+    socialFacebook: string | null
+    socialInstagram: string | null
+    socialLinkedIn: string | null
+    socialYoutube: string | null
+    socialWhatsapp: string | null
     updatedAt: Date
   }, ExtArgs["result"]["platformConfig"]>
   composites: {}
@@ -777,6 +1209,22 @@ export interface PlatformConfigFieldRefs {
   readonly name: Prisma.FieldRef<"PlatformConfig", 'String'>
   readonly defaultCurrency: Prisma.FieldRef<"PlatformConfig", 'String'>
   readonly defaultTimezone: Prisma.FieldRef<"PlatformConfig", 'String'>
+  readonly logoUrl: Prisma.FieldRef<"PlatformConfig", 'String'>
+  readonly faviconUrl: Prisma.FieldRef<"PlatformConfig", 'String'>
+  readonly ogImageUrl: Prisma.FieldRef<"PlatformConfig", 'String'>
+  readonly metaTitle: Prisma.FieldRef<"PlatformConfig", 'String'>
+  readonly metaDescription: Prisma.FieldRef<"PlatformConfig", 'String'>
+  readonly keywords: Prisma.FieldRef<"PlatformConfig", 'String'>
+  readonly allowIndexing: Prisma.FieldRef<"PlatformConfig", 'Boolean'>
+  readonly contactPhone: Prisma.FieldRef<"PlatformConfig", 'String'>
+  readonly contactEmail: Prisma.FieldRef<"PlatformConfig", 'String'>
+  readonly contactAddress: Prisma.FieldRef<"PlatformConfig", 'String'>
+  readonly socialTwitter: Prisma.FieldRef<"PlatformConfig", 'String'>
+  readonly socialFacebook: Prisma.FieldRef<"PlatformConfig", 'String'>
+  readonly socialInstagram: Prisma.FieldRef<"PlatformConfig", 'String'>
+  readonly socialLinkedIn: Prisma.FieldRef<"PlatformConfig", 'String'>
+  readonly socialYoutube: Prisma.FieldRef<"PlatformConfig", 'String'>
+  readonly socialWhatsapp: Prisma.FieldRef<"PlatformConfig", 'String'>
   readonly updatedAt: Prisma.FieldRef<"PlatformConfig", 'DateTime'>
 }
     

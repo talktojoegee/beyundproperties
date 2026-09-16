@@ -16,6 +16,7 @@ import {
   CardBody,
   EmptyRow,
   Input,
+  Pagination,
   Table,
   Td,
   Th,
@@ -30,7 +31,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ContentCreatorAddonGate } from '../../../../components/content-creator/content-creator-addon-gate';
 import {
   CreatorAssetThumbnail,
@@ -39,7 +40,10 @@ import {
 import {
   getPostPrimaryAsset,
   getPostPromptExcerpt,
+  parseStudioMetadata,
 } from '../../../../components/content-creator/creator-asset-utils';
+
+const PAGE_SIZE = 20;
 
 const statuses = [
   { value: '', label: 'All statuses' },
@@ -68,18 +72,42 @@ function statusTone(
 
 export default function ContentLibraryPage() {
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [status, setStatus] = useState('');
+  const [page, setPage] = useState(1);
   const { data, isLoading } = useCreatorPosts({
-    search,
+    page,
+    limit: PAGE_SIZE,
+    search: debouncedSearch || undefined,
     status: status || undefined,
+    origin: 'library',
   });
   const duplicate = useDuplicateCreatorPost();
   const remove = useDeleteCreatorPost();
 
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setDebouncedSearch(search.trim());
+      setPage(1);
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [search]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [status]);
+
+  const total = data?.total ?? 0;
+  const totalPages = data?.totalPages ?? 1;
+  // Client-side safety net: never surface studio generations in Content Library.
+  const items = (data?.items ?? []).filter(
+    (post) => !parseStudioMetadata(post.metadata),
+  );
+
   return (
     <ContentCreatorAddonGate
       title="Content library"
-      description="Search, edit, duplicate, and manage your content."
+      description="Posts and copy from Create Content, AI Writer, Ideas, and Repurpose. Studio generations live in their own studio libraries."
       action={
         <Button asChild>
           <Link href="/dashboard/content-creator/create">
@@ -128,20 +156,21 @@ export default function ContentLibraryPage() {
             <tbody>
               {isLoading ? (
                 <EmptyRow colSpan={7} message="Loading content…" />
-              ) : (data?.items.length ?? 0) === 0 ? (
+              ) : items.length === 0 ? (
                 <EmptyRow
                   colSpan={7}
-                  message="No content yet. Create your first post with AI or start from scratch."
+                  message="No content yet. Create your first post with AI Writer or start from scratch."
                 />
               ) : (
-                data?.items.map((post, index) => {
+                items.map((post, index) => {
                   const asset = getPostPrimaryAsset(post);
                   const excerpt = getPostPromptExcerpt(post);
+                  const serial = (page - 1) * PAGE_SIZE + index + 1;
 
                   return (
                     <tr key={post.id} className="group">
                       <Td className="text-sm tabular-nums text-slate-500">
-                        {index + 1}
+                        {serial}
                       </Td>
                       <Td>
                         <Link
@@ -241,6 +270,15 @@ export default function ContentLibraryPage() {
               )}
             </tbody>
           </Table>
+          {total > 0 ? (
+            <Pagination
+              page={page}
+              totalPages={totalPages}
+              total={total}
+              pageSize={PAGE_SIZE}
+              onPageChange={setPage}
+            />
+          ) : null}
         </CardBody>
       </Card>
     </ContentCreatorAddonGate>

@@ -211,14 +211,14 @@ export class EmailTemplateService {
       'APP_URL',
       'http://localhost:4300',
     );
-    const appName = this.configService.get<string>(
-      'MAILTRAP_FROM_NAME',
-      'SaaS Properties',
-    );
-    const supportEmail = this.configService.get<string>(
-      'MAILTRAP_FROM_EMAIL',
-      'support@example.com',
-    );
+    const appName =
+      this.configService.get<string>('RESEND_FROM_NAME') ||
+      this.configService.get<string>('MAILTRAP_FROM_NAME') ||
+      'MyWorkspace';
+    const supportEmail =
+      this.configService.get<string>('RESEND_FROM_EMAIL') ||
+      this.configService.get<string>('MAILTRAP_FROM_EMAIL') ||
+      'support@example.com';
 
     return {
       customerName: 'Alex Johnson',
@@ -241,7 +241,7 @@ export class EmailTemplateService {
       actionLabel: 'Subscription confirmed',
       dashboardUrl: `${appUrl}/dashboard`,
       marketplaceUrl: `${appUrl}/dashboard/marketplace`,
-      trialDays: '14',
+      trialDays: '7',
       appName,
       supportEmail,
     };

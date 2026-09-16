@@ -15,11 +15,11 @@ export interface ButtonProps
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-600/25 hover:shadow-brand-600/40 hover:from-brand-500 hover:to-brand-600',
+    'bg-brand-600 text-white shadow-sm hover:bg-brand-700 focus-visible:outline-brand-600',
   secondary:
     'border border-white/50 bg-white/60 text-slate-900 shadow-sm backdrop-blur-sm hover:bg-white/80 dark:border-white/10 dark:bg-slate-800/60 dark:text-slate-100 dark:hover:bg-slate-800/80',
   danger:
-    'bg-gradient-to-br from-rose-500 to-rose-700 text-white shadow-lg shadow-rose-600/25 hover:shadow-rose-600/40',
+    'bg-rose-600 text-white shadow-sm hover:bg-rose-700 focus-visible:outline-rose-600',
   ghost:
     'bg-transparent text-slate-700 hover:bg-white/50 dark:text-slate-200 dark:hover:bg-white/5',
   outline:

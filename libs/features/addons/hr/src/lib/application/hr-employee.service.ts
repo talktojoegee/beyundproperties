@@ -1,6 +1,7 @@
 import {
   ConflictException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
 import { EmailService, PasswordService } from '@saas/auth';
@@ -8,15 +9,18 @@ import { ADDON_SLUGS } from '@saas/constants';
 import { PrismaService } from '@saas/database';
 import { PaginatedResult } from '@saas/domain-property';
 import { AddonCatalogService } from '@saas/marketplace';
+import { InAppNotificationService } from '@saas/notifications';
 import { RoleService } from '@saas/permissions';
 import { CreateHrEmployeeInput, UpdateHrEmployeeInput } from '@saas/validation';
-import { buildEmployeeWelcomeEmailHtml, buildEmployeeWelcomeEmailText } from '@saas/auth';
+import { randomInt } from 'crypto';
 import { HrDepartmentService } from './hr-department.service';
 import { HrEmployeeAuditService } from './hr-employee-audit.service';
 import { HrEmployeeDocumentService } from './hr-employee-document.service';
 
 @Injectable()
 export class HrEmployeeService {
+  private readonly logger = new Logger(HrEmployeeService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly passwords: PasswordService,
@@ -26,6 +30,7 @@ export class HrEmployeeService {
     private readonly documents: HrEmployeeDocumentService,
     private readonly addons: AddonCatalogService,
     private readonly audit: HrEmployeeAuditService,
+    private readonly notifications: InAppNotificationService,
   ) {}
 
   async list(
@@ -164,7 +169,8 @@ export class HrEmployeeService {
         : null,
       payrollSummary: entitlements.payroll
         ? {
-            lastPayDate: lastPayslip?.payDate.toISOString().slice(0, 10) ?? null,
+            lastPayDate:
+              lastPayslip?.payDate.toISOString().slice(0, 10) ?? null,
             payFrequency: employee.payFrequency,
             currency: employee.salaryCurrency,
             baseSalary: employee.baseSalary,
@@ -200,127 +206,128 @@ export class HrEmployeeService {
       await this.assertUniqueEmail(tenantId, email);
     }
 
-    const result = (await this.prisma.$transaction(
-      async (tx): Promise<{
+    const result = await this.prisma.$transaction(
+      async (
+        tx,
+      ): Promise<{
         created: Awaited<ReturnType<typeof tx.hrEmployee.create>>;
         departmentName: string | null;
         tenant: { slug: string; name: string } | null;
         generatedPassword: string | null;
+        linkedUserId: string | null;
         linkedUserEmail: string | null;
         linkedMembershipId: string | null;
       }> => {
-      let created = await tx.hrEmployee.create({
-        data: {
-          tenantId,
-          departmentId: input.departmentId ?? null,
-          employeeNumber: input.employeeNumber?.trim() || null,
-          firstName: input.firstName.trim(),
-          lastName: input.lastName.trim(),
-          email,
-          phone: input.phone?.trim() || null,
-          jobTitle: input.jobTitle?.trim() || null,
-          status: input.status ?? 'active',
-          hireDate: input.hireDate ? new Date(input.hireDate) : null,
-          notes: input.notes?.trim() || null,
-          ...this.profileFieldsForCreate(input),
-        },
-      });
-
-      let generatedPassword: string | null = null;
-      let linkedUserId: string | null = null;
-      let linkedUserEmail: string | null = null;
-      let linkedMembershipId: string | null = null;
-
-      if (email && input.sendInviteEmail !== false) {
-        const existingUser = await tx.user.findFirst({
-          where: { email: email.toLowerCase(), deletedAt: null },
-          select: { id: true, email: true },
+        let created = await tx.hrEmployee.create({
+          data: {
+            tenantId,
+            departmentId: input.departmentId ?? null,
+            employeeNumber: input.employeeNumber?.trim() || null,
+            firstName: input.firstName.trim(),
+            lastName: input.lastName.trim(),
+            email,
+            phone: input.phone?.trim() || null,
+            jobTitle: input.jobTitle?.trim() || null,
+            status: input.status ?? 'active',
+            hireDate: input.hireDate ? new Date(input.hireDate) : null,
+            notes: input.notes?.trim() || null,
+            ...this.profileFieldsForCreate(input),
+          },
         });
 
-        if (existingUser) {
-          linkedUserId = existingUser.id;
-          linkedUserEmail = existingUser.email;
-        } else {
-          generatedPassword = this.generateTemporaryPassword();
-          const passwordHash = await this.passwords.hash(generatedPassword);
-          const createdUser = await tx.user.create({
-            data: {
-              email: email.toLowerCase(),
-              passwordHash,
-              firstName: input.firstName.trim(),
-              lastName: input.lastName.trim(),
-            },
+        let generatedPassword: string | null = null;
+        let linkedUserId: string | null = null;
+        let linkedUserEmail: string | null = null;
+        let linkedMembershipId: string | null = null;
+
+        if (email && input.sendInviteEmail !== false) {
+          const existingUser = await tx.user.findFirst({
+            where: { email: email.toLowerCase(), deletedAt: null },
+            select: { id: true, email: true },
           });
-          linkedUserId = createdUser.id;
-          linkedUserEmail = createdUser.email;
+
+          if (existingUser) {
+            linkedUserId = existingUser.id;
+            linkedUserEmail = existingUser.email;
+          } else {
+            generatedPassword = this.generateTemporaryPassword();
+            const passwordHash = await this.passwords.hash(generatedPassword);
+            const createdUser = await tx.user.create({
+              data: {
+                email: email.toLowerCase(),
+                passwordHash,
+                firstName: input.firstName.trim(),
+                lastName: input.lastName.trim(),
+                emailVerified: true,
+                emailVerifiedAt: new Date(),
+              },
+            });
+            linkedUserId = createdUser.id;
+            linkedUserEmail = createdUser.email;
+          }
+
+          if (linkedUserId) {
+            const existingMembership = await tx.tenantMembership.findFirst({
+              where: {
+                tenantId,
+                userId: linkedUserId,
+                deletedAt: null,
+                status: 'active',
+              },
+              select: { id: true },
+            });
+
+            const membership = existingMembership
+              ? existingMembership
+              : await tx.tenantMembership.create({
+                  data: {
+                    tenantId,
+                    userId: linkedUserId,
+                    isOwner: false,
+                    status: 'active',
+                  },
+                  select: { id: true },
+                });
+
+            linkedMembershipId = membership.id;
+
+            created = await tx.hrEmployee.update({
+              where: { id: created.id },
+              data: { userId: linkedUserId },
+            });
+          }
         }
 
-        if (linkedUserId) {
-          const existingMembership = await tx.tenantMembership.findFirst({
-            where: {
-              tenantId,
-              userId: linkedUserId,
-              deletedAt: null,
-              status: 'active',
-            },
-            select: { id: true },
-          });
+        const department = created.departmentId
+          ? await tx.hrDepartment.findFirst({
+              where: { id: created.departmentId, tenantId, deletedAt: null },
+              select: { name: true },
+            })
+          : null;
 
-          const membership = existingMembership
-            ? existingMembership
-            : await tx.tenantMembership.create({
-                data: {
-                  tenantId,
-                  userId: linkedUserId,
-                  isOwner: false,
-                  status: 'active',
-                },
-                select: { id: true },
-              });
+        const tenant = await tx.tenant.findFirst({
+          where: { id: tenantId, deletedAt: null },
+          select: { slug: true, name: true },
+        });
 
-          linkedMembershipId = membership.id;
-
-          created = await tx.hrEmployee.update({
-            where: { id: created.id },
-            data: { userId: linkedUserId },
-          });
-        }
-      }
-
-      const department = created.departmentId
-        ? await tx.hrDepartment.findFirst({
-            where: { id: created.departmentId, tenantId, deletedAt: null },
-            select: { name: true },
-          })
-        : null;
-
-      const tenant = await tx.tenant.findFirst({
-        where: { id: tenantId, deletedAt: null },
-        select: { slug: true, name: true },
-      });
-
-      return {
-        created,
-        departmentName: department?.name ?? null,
-        tenant,
-        generatedPassword,
-        linkedUserEmail,
-        linkedMembershipId,
-      };
+        return {
+          created,
+          departmentName: department?.name ?? null,
+          tenant,
+          generatedPassword,
+          linkedUserId,
+          linkedUserEmail,
+          linkedMembershipId,
+        };
       },
-    )) as {
-      created: Awaited<ReturnType<typeof this.prisma.hrEmployee.create>>;
-      departmentName: string | null;
-      tenant: { slug: string; name: string } | null;
-      generatedPassword: string | null;
-      linkedUserEmail: string | null;
-      linkedMembershipId: string | null;
-    };
+    );
 
     if (result.linkedMembershipId) {
       await this.roles.syncMembershipAccess(
         result.linkedMembershipId,
         tenantId,
+        false,
+        { grantActiveAddons: true },
       );
     }
 
@@ -337,36 +344,42 @@ export class HrEmployeeService {
       const loginUrl = tenantSlug
         ? `${appUrl}/login?tenant=${encodeURIComponent(tenantSlug)}`
         : `${appUrl}/login`;
+      const forgotPasswordUrl = `${appUrl}/forgot-password`;
+      const employeeName =
+        `${input.firstName.trim()} ${input.lastName.trim()}`.trim();
 
-      // Fire-and-forget: send in background.
-      setImmediate(() => {
-        void this.email
-          .send({
-            to: result.linkedUserEmail!,
-            subject: `Welcome to ${result.tenant?.name ?? 'your workspace'}`,
-            html: buildEmployeeWelcomeEmailHtml({
-              tenantName: result.tenant?.name ?? 'Workspace',
-              employeeName: `${input.firstName.trim()} ${input.lastName.trim()}`.trim(),
-              employeeNumber: result.created.employeeNumber ?? null,
-              departmentName: result.departmentName,
-              jobTitle: result.created.jobTitle ?? null,
-              loginUrl,
-              loginEmail: result.linkedUserEmail!,
-              temporaryPassword: result.generatedPassword,
-            }),
-            text: buildEmployeeWelcomeEmailText({
-              tenantName: result.tenant?.name ?? 'Workspace',
-              employeeName: `${input.firstName.trim()} ${input.lastName.trim()}`.trim(),
-              employeeNumber: result.created.employeeNumber ?? null,
-              departmentName: result.departmentName,
-              jobTitle: result.created.jobTitle ?? null,
-              loginUrl,
-              loginEmail: result.linkedUserEmail!,
-              temporaryPassword: result.generatedPassword,
-            }),
-          })
-          .catch(() => undefined);
-      });
+      try {
+        await this.email.sendEmployeeWelcomeEmail(result.linkedUserEmail, {
+          tenantName: result.tenant?.name ?? 'Workspace',
+          employeeName,
+          employeeNumber: result.created.employeeNumber ?? null,
+          departmentName: result.departmentName,
+          jobTitle: result.created.jobTitle ?? null,
+          loginUrl,
+          loginEmail: result.linkedUserEmail,
+          temporaryPassword: result.generatedPassword,
+          forgotPasswordUrl,
+        });
+      } catch (error) {
+        this.logger.error(
+          `Failed to send employee login email to ${result.linkedUserEmail}`,
+          error instanceof Error ? error.stack : undefined,
+        );
+      }
+
+      if (result.linkedUserId) {
+        await this.notifications.notify({
+          tenantId,
+          userId: result.linkedUserId,
+          membershipId: result.linkedMembershipId,
+          category: 'hr',
+          type: 'hr.employee_invite',
+          title: 'Your workspace account is ready',
+          body: `Sign in to ${result.tenant?.name ?? 'your workspace'} with the credentials sent to your email.`,
+          href: '/dashboard',
+          addonSlug: ADDON_SLUGS.HR,
+        });
+      }
     }
 
     return this.toDto(
@@ -377,11 +390,11 @@ export class HrEmployeeService {
   }
 
   private generateTemporaryPassword(): string {
-    const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
-    const bytes = 14;
+    const alphabet =
+      'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%';
     let result = '';
-    for (let i = 0; i < bytes; i += 1) {
-      result += alphabet[Math.floor(Math.random() * alphabet.length)];
+    for (let i = 0; i < 14; i += 1) {
+      result += alphabet[randomInt(alphabet.length)];
     }
     return result;
   }
@@ -569,8 +582,7 @@ export class HrEmployeeService {
         input.annualRentPaid === undefined
           ? undefined
           : (input.annualRentPaid ?? null),
-      nhfEnabled:
-        input.nhfEnabled === undefined ? undefined : input.nhfEnabled,
+      nhfEnabled: input.nhfEnabled === undefined ? undefined : input.nhfEnabled,
       nhisEnabled:
         input.nhisEnabled === undefined ? undefined : input.nhisEnabled,
       payFrequency:
@@ -586,13 +598,17 @@ export class HrEmployeeService {
           ? undefined
           : input.accountName?.trim() || null,
       bankName:
-        input.bankName === undefined ? undefined : input.bankName?.trim() || null,
+        input.bankName === undefined
+          ? undefined
+          : input.bankName?.trim() || null,
       accountNumber:
         input.accountNumber === undefined
           ? undefined
           : input.accountNumber?.trim() || null,
       sortCode:
-        input.sortCode === undefined ? undefined : input.sortCode?.trim() || null,
+        input.sortCode === undefined
+          ? undefined
+          : input.sortCode?.trim() || null,
     };
   }
 

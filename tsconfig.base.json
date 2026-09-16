@@ -30,19 +30,34 @@
       "@saas/events": ["./libs/backend/events/src/index.ts"],
       "@saas/tenancy": ["./libs/backend/tenancy/src/index.ts"],
       "@saas/tenancy/decorators": [
-        "./libs/backend/tenancy/src/lib/decorators/tenant.decorators.ts"
+        "./libs/backend/tenancy/src/lib/decorators/index.ts"
       ],
       "@saas/tenancy/current-tenant": [
         "./libs/backend/tenancy/src/lib/decorators/current-tenant.decorator.ts"
       ],
       "@saas/auth": ["./libs/backend/auth/src/index.ts"],
+      "@saas/auth/password": [
+        "./libs/backend/auth/src/lib/application/password.service.ts"
+      ],
+      "@saas/auth/token": [
+        "./libs/backend/auth/src/lib/application/token.service.ts"
+      ],
       "@saas/permissions": ["./libs/backend/permissions/src/index.ts"],
       "@saas/permissions/decorators": [
         "./libs/backend/permissions/src/lib/decorators/permissions.decorator.ts"
       ],
       "@saas/notifications": ["./libs/backend/notifications/src/index.ts"],
+      "@saas/notifications/in-app": [
+        "./libs/backend/notifications/src/lib/application/in-app-notification.service.ts"
+      ],
+      "@saas/notifications/http": [
+        "./libs/backend/notifications/src/lib/in-app-notifications-http.module.ts"
+      ],
       "@saas/billing": ["./libs/backend/billing/src/index.ts"],
       "@saas/marketplace": ["./libs/backend/marketplace/src/index.ts"],
+      "@saas/marketplace/lifecycle": [
+        "./libs/backend/marketplace/src/lib/application/addon-lifecycle.service.ts"
+      ],
       "@saas/audit": ["./libs/backend/audit/src/index.ts"],
       "@saas/analytics": ["./libs/backend/analytics/src/index.ts"],
       "@saas/feature-users": ["./libs/features/users/src/index.ts"],
@@ -67,18 +82,14 @@
         "./libs/features/addons/accounting/src/index.ts"
       ],
       "@saas/addon-hr": ["./libs/features/addons/hr/src/index.ts"],
-      "@saas/addon-inspection": [
-        "./libs/features/addons/inspection/src/index.ts"
-      ],
       "@saas/addon-agents": ["./libs/features/addons/agents/src/index.ts"],
       "@saas/addon-bulk-sms": ["./libs/features/addons/bulk-sms/src/index.ts"],
-      "@saas/addon-rent-collection": [
-        "./libs/features/addons/rent-collection/src/index.ts"
+      "@saas/addon-visitors": ["./libs/features/addons/timesheet/src/index.ts"],
+      "@saas/addon-timesheet": [
+        "./libs/features/addons/timesheet/src/index.ts"
       ],
-      "@saas/addon-visitors": ["./libs/features/addons/visitors/src/index.ts"],
-      "@saas/addon-messaging": [
-        "./libs/features/addons/messaging/src/index.ts"
-      ],
+      "@saas/addon-memo": ["./libs/features/addons/memo/src/index.ts"],
+      "@saas/addon-messaging": ["./libs/features/addons/memo/src/index.ts"],
       "@saas/addon-calendar": ["./libs/features/addons/calendar/src/index.ts"],
       "@saas/addon-logistics": [
         "./libs/features/addons/logistics/src/index.ts"

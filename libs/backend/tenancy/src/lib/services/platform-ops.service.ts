@@ -241,38 +241,36 @@ export class PlatformOpsService {
   async metrics() {
     const since = new Date(Date.now() - DAY_MS);
     const fiveMinAgo = new Date(Date.now() - 5 * 60 * 1000);
-    const [
-      requests24h,
-      status4xx,
-      status5xx,
-      lastFiveMin,
-      sample,
-    ] = await Promise.all([
-      this.prisma.apiRequestLog.count({
-        where: { createdAt: { gte: since } },
-      }),
-      this.prisma.apiRequestLog.count({
-        where: { createdAt: { gte: since }, statusCode: { gte: 400, lt: 500 } },
-      }),
-      this.prisma.apiRequestLog.count({
-        where: { createdAt: { gte: since }, statusCode: { gte: 500 } },
-      }),
-      this.prisma.apiRequestLog.count({
-        where: { createdAt: { gte: fiveMinAgo } },
-      }),
-      this.prisma.apiRequestLog.findMany({
-        where: { createdAt: { gte: since } },
-        orderBy: { createdAt: 'desc' },
-        take: SAMPLE_CAP,
-        select: {
-          method: true,
-          path: true,
-          statusCode: true,
-          durationMs: true,
-          createdAt: true,
-        },
-      }),
-    ]);
+    const [requests24h, status4xx, status5xx, lastFiveMin, sample] =
+      await Promise.all([
+        this.prisma.apiRequestLog.count({
+          where: { createdAt: { gte: since } },
+        }),
+        this.prisma.apiRequestLog.count({
+          where: {
+            createdAt: { gte: since },
+            statusCode: { gte: 400, lt: 500 },
+          },
+        }),
+        this.prisma.apiRequestLog.count({
+          where: { createdAt: { gte: since }, statusCode: { gte: 500 } },
+        }),
+        this.prisma.apiRequestLog.count({
+          where: { createdAt: { gte: fiveMinAgo } },
+        }),
+        this.prisma.apiRequestLog.findMany({
+          where: { createdAt: { gte: since } },
+          orderBy: { createdAt: 'desc' },
+          take: SAMPLE_CAP,
+          select: {
+            method: true,
+            path: true,
+            statusCode: true,
+            durationMs: true,
+            createdAt: true,
+          },
+        }),
+      ]);
 
     const durations = sample.map((row) => row.durationMs);
     const success = Math.max(0, requests24h - status4xx - status5xx);
@@ -306,9 +304,7 @@ export class PlatformOpsService {
       createdAt: { gte: since },
       ...(query.method ? { method: query.method } : {}),
       ...(query.level === 'error' ? { statusCode: { gte: 500 } } : {}),
-      ...(query.level === 'warn'
-        ? { statusCode: { gte: 400, lt: 500 } }
-        : {}),
+      ...(query.level === 'warn' ? { statusCode: { gte: 400, lt: 500 } } : {}),
       ...(query.level === 'info' ? { statusCode: { lt: 400 } } : {}),
       ...(search
         ? {
@@ -446,9 +442,44 @@ export class PlatformOpsService {
   }
 
   private probeMail() {
+    const explicit = this.config
+      .get<string>('EMAIL_PROVIDER')
+      ?.trim()
+      .toLowerCase();
+    const resendKey = this.config.get<string>('RESEND_API_KEY');
     const token = this.config.get<string>('MAILTRAP_API_TOKEN');
     const host = this.config.get<string>('SMTP_HOST', 'localhost');
-    if (token) {
+    const provider =
+      explicit === 'resend' ||
+      explicit === 'mailtrap' ||
+      explicit === 'log' ||
+      explicit === 'ses'
+        ? explicit === 'ses'
+          ? 'resend'
+          : explicit
+        : resendKey
+          ? 'resend'
+          : token
+            ? 'mailtrap'
+            : 'log';
+
+    if (provider === 'resend') {
+      const from =
+        this.config.get<string>('RESEND_FROM_EMAIL') ||
+        this.config.get<string>('SMTP_FROM') ||
+        'unset';
+      return {
+        key: 'mail' as const,
+        name: 'Mail (Resend)',
+        detail: `From ${from}`,
+        role: 'Verification, invites, invoices',
+        status: (resendKey ? 'healthy' : 'degraded') as ProbeStatus,
+        metric: resendKey ? 'API key present' : 'Missing RESEND_API_KEY',
+        latencyMs: null as number | null,
+      };
+    }
+
+    if (provider === 'mailtrap' && token) {
       return {
         key: 'mail' as const,
         name: 'Mail (Mailtrap)',
@@ -459,10 +490,11 @@ export class PlatformOpsService {
         latencyMs: null as number | null,
       };
     }
+
     return {
       key: 'mail' as const,
       name: 'Mail',
-      detail: `No Mailtrap token · SMTP ${host}`,
+      detail: `Provider ${provider} · SMTP ${host}`,
       role: 'Verification, invites, invoices',
       status: 'planned' as ProbeStatus,
       metric: 'Dev fallback (stdout)',
@@ -479,7 +511,11 @@ export class PlatformOpsService {
       name: 'Paystack',
       detail: 'NGN cards and transfers',
       role: isPrimary ? 'Primary checkout rail' : 'Configured checkout rail',
-      status: (enabled ? 'healthy' : isPrimary ? 'degraded' : 'planned') as ProbeStatus,
+      status: (enabled
+        ? 'healthy'
+        : isPrimary
+          ? 'degraded'
+          : 'planned') as ProbeStatus,
       metric: enabled ? 'Keys present' : 'Missing secret key',
       latencyMs: null as number | null,
     };
@@ -494,7 +530,11 @@ export class PlatformOpsService {
       name: 'Stripe',
       detail: 'International cards',
       role: isPrimary ? 'Primary checkout rail' : 'Alternate checkout rail',
-      status: (enabled ? 'healthy' : isPrimary ? 'degraded' : 'planned') as ProbeStatus,
+      status: (enabled
+        ? 'healthy'
+        : isPrimary
+          ? 'degraded'
+          : 'planned') as ProbeStatus,
       metric: enabled ? 'Keys present' : 'Missing secret key',
       latencyMs: null as number | null,
     };
@@ -507,7 +547,9 @@ export class PlatformOpsService {
       (row) => row.key === 'api' || row.key === 'postgres',
     );
     if (critical.some((row) => row.status === 'down')) return 'down';
-    if (services.some((row) => row.status === 'down' || row.status === 'degraded')) {
+    if (
+      services.some((row) => row.status === 'down' || row.status === 'degraded')
+    ) {
       return 'degraded';
     }
     return 'healthy';
@@ -596,7 +638,9 @@ export class PlatformOpsService {
       }),
       requests: bucket.requests,
       errors: bucket.errors,
-      avgMs: bucket.requests ? Math.round(bucket.duration / bucket.requests) : 0,
+      avgMs: bucket.requests
+        ? Math.round(bucket.duration / bucket.requests)
+        : 0,
     }));
   }
 
@@ -648,7 +692,13 @@ export class PlatformOpsService {
   ) {
     const grouped = new Map<
       string,
-      { method: string; path: string; count: number; errors: number; durations: number[] }
+      {
+        method: string;
+        path: string;
+        count: number;
+        errors: number;
+        durations: number[];
+      }
     >();
     for (const row of sample) {
       const key = `${row.method} ${row.path}`;
@@ -686,7 +736,13 @@ export class PlatformOpsService {
         where: { deletedAt: null },
         orderBy: { createdAt: 'desc' },
         take: 6,
-        select: { id: true, name: true, slug: true, createdAt: true, status: true },
+        select: {
+          id: true,
+          name: true,
+          slug: true,
+          createdAt: true,
+          status: true,
+        },
       }),
       this.prisma.tenantAddon.findMany({
         orderBy: { installedAt: 'desc' },

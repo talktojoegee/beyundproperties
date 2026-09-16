@@ -81,14 +81,6 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     price: 15,
   },
   {
-    slug: ADDON_SLUGS.INSPECTION,
-    name: 'Inspections',
-    version: '1.0.0',
-    description: 'Property inspection workflows and reports',
-    price: 25,
-    dependencies: [ADDON_SLUGS.PROPERTIES],
-  },
-  {
     slug: ADDON_SLUGS.AGENTS,
     name: 'Agents',
     version: '1.0.0',
@@ -117,25 +109,20 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     dependencies: [ADDON_SLUGS.PROPERTIES],
   },
   {
-    slug: ADDON_SLUGS.RENT_COLLECTION,
-    name: 'Rent Collection',
+    slug: ADDON_SLUGS.TIMESHEET,
+    name: 'Timesheet',
     version: '1.0.0',
-    description: 'Rent invoicing and payment tracking',
-    price: 39,
-    dependencies: [ADDON_SLUGS.CRM],
-  },
-  {
-    slug: ADDON_SLUGS.VISITORS,
-    name: 'Visitors',
-    version: '1.0.0',
-    description: 'Visitor check-in and access logs',
+    description:
+      'Clock in/out, weekly timesheets, overtime, and manager approvals',
     price: 15,
+    dependencies: [ADDON_SLUGS.HR],
   },
   {
-    slug: ADDON_SLUGS.MESSAGING,
-    name: 'Messaging',
+    slug: ADDON_SLUGS.MEMO,
+    name: 'Memo',
     version: '1.0.0',
-    description: 'Tenant-wide messaging and announcements',
+    description:
+      'Formal internal memos, circulars, and notices with acknowledgement tracking',
     price: 20,
   },
   {
@@ -151,7 +138,7 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     name: 'Calendar',
     version: '1.0.0',
     description: 'Shared calendars and scheduling',
-    price: 15,
+    price: 0,
   },
   {
     slug: ADDON_SLUGS.LOGISTICS,
@@ -179,22 +166,25 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     slug: ADDON_SLUGS.CHAT,
     name: 'Chat',
     version: '1.0.0',
-    description: 'Real-time team chat',
+    description:
+      'Real-time team chat with groups, emoji, file sharing, and notifications',
     price: 20,
+    dependencies: [ADDON_SLUGS.MEDIA],
   },
   {
     slug: ADDON_SLUGS.REPORTS,
     name: 'Reports',
     version: '1.0.0',
-    description: 'Analytics and reporting dashboards',
-    price: 25,
+    description:
+      'Free reporting hub with KPIs drawn from your active workspace addons',
+    price: 0,
   },
   {
     slug: ADDON_SLUGS.AI_ASSISTANT,
     name: 'AI Assistant',
     version: '1.0.0',
     description: 'AI-powered insights and automation',
-    price: 59,
+    price: 0,
   },
   {
     slug: ADDON_SLUGS.CONTENT_CREATOR,
@@ -202,7 +192,7 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     version: '1.0.0',
     description:
       'AI-assisted content creation, multi-platform publishing, scheduling, engagement, and analytics',
-    price: 49,
+    price: 0,
     dependencies: [ADDON_SLUGS.MEDIA],
   },
 ];

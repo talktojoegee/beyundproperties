@@ -1,4 +1,9 @@
-import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import {
+  MiddlewareConsumer,
+  Module,
+  NestModule,
+  forwardRef,
+} from '@nestjs/common';
 import { AuthModule } from '@saas/auth';
 import { NotificationsModule } from '@saas/notifications';
 import { TenantGuard } from './guards/tenant.guard';
@@ -17,6 +22,7 @@ import { PlatformController } from './presentation/platform.controller';
 import { PlatformTenantsController } from './presentation/platform-tenants.controller';
 import { PlatformEnvConfigController } from './presentation/platform-env-config.controller';
 import { PlatformSettingsController } from './presentation/platform-settings.controller';
+import { PlatformContactController } from './presentation/platform-contact.controller';
 import { PlatformBillingController } from './presentation/platform-billing.controller';
 import { PlatformUsersController } from './presentation/platform-users.controller';
 import { PlatformOpsController } from './presentation/platform-ops.controller';
@@ -29,6 +35,7 @@ import { PlatformCreativeService } from './services/platform-creative.service';
 import { PlatformAuthService } from './services/platform-auth.service';
 import { PlatformTenantsService } from './services/platform-tenants.service';
 import { PlatformSettingsService } from './services/platform-settings.service';
+import { PlatformContactService } from './services/platform-contact.service';
 import { PlatformEnvConfigService } from './services/platform-env-config.service';
 import { PlatformBillingService } from './services/platform-billing.service';
 import { PlatformUsersService } from './services/platform-users.service';
@@ -39,15 +46,20 @@ import { PlatformReportsService } from './services/platform-reports.service';
 import { SupportTicketService } from './services/support-ticket.service';
 import { TenantService } from './services/tenant.service';
 import { TenantAssetService } from './services/tenant-asset.service';
+import { PlatformAssetService } from './services/platform-asset.service';
 
 @Module({
-  imports: [AuthModule, NotificationsModule],
+  imports: [
+    forwardRef(() => AuthModule),
+    forwardRef(() => NotificationsModule),
+  ],
   controllers: [
     TenantController,
     TenantSupportController,
     PlatformController,
     PlatformTenantsController,
     PlatformSettingsController,
+    PlatformContactController,
     PlatformEnvConfigController,
     PlatformBillingController,
     PlatformUsersController,
@@ -67,10 +79,12 @@ import { TenantAssetService } from './services/tenant-asset.service';
   providers: [
     TenantService,
     TenantAssetService,
+    PlatformAssetService,
     PlatformCreativeService,
     PlatformAuthService,
     PlatformTenantsService,
     PlatformSettingsService,
+    PlatformContactService,
     PlatformEnvConfigService,
     PlatformBillingService,
     PlatformUsersService,

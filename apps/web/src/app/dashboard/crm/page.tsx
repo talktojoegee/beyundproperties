@@ -1,9 +1,6 @@
 'use client';
 
-import {
-  useCrmActivities,
-  useCrmStats,
-} from '@saas/hooks';
+import { useCrmActivities, useCrmStats } from '@saas/hooks';
 import { PageHeader } from '@saas/navigation';
 import {
   Badge,
@@ -157,7 +154,8 @@ export default function CrmOverviewPage() {
 
   const chartPipelineByStage = pipelineByStage;
   const chartLeadsBySource = leadsBySource;
-  const chartsLoading = isLoading && !pipelineStatsHaveCounts(chartPipelineByStage);
+  const chartsLoading =
+    isLoading && !pipelineStatsHaveCounts(chartPipelineByStage);
 
   return (
     <>
@@ -180,8 +178,6 @@ export default function CrmOverviewPage() {
       />
 
       <GlassCard className="relative mb-6 overflow-hidden p-6 sm:p-8">
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand-500/10 via-transparent to-violet-500/10" />
-        <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand-400/20 blur-3xl" />
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-sm font-medium uppercase tracking-wider text-brand-600 dark:text-brand-400">

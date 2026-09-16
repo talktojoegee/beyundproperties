@@ -34,7 +34,6 @@ export const ADDON_SLUG_TO_AUDIT_SOURCES: Partial<
   [ADDON_SLUGS.PROPERTIES]: ['property_ownership'],
   [ADDON_SLUGS.OWNERSHIP]: ['property_ownership'],
   [ADDON_SLUGS.AGENTS]: ['property_ownership'],
-  [ADDON_SLUGS.INSPECTION]: ['property_ownership'],
   [ADDON_SLUGS.TENANCY]: ['property_ownership'],
   [ADDON_SLUGS.HR]: ['hr_employee'],
   [ADDON_SLUGS.LEAVE]: ['hr_employee'],

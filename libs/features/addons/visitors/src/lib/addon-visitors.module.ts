@@ -1,8 +1,1 @@
-import { Module } from '@nestjs/common';
-
-@Module({
-  controllers: [],
-  providers: [],
-  exports: [],
-})
-export class AddonVisitorsModule {}
+export { AddonTimesheetModule as AddonVisitorsModule } from '@saas/addon-timesheet';

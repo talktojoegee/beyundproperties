@@ -41,10 +41,14 @@ export class CreatorS3StorageService {
       infer: true,
     });
 
-    if (region && accessKeyId && secretAccessKey && this.bucket) {
+    // Prefer explicit keys for local/dev. In ECS, omit credentials so the
+    // default provider chain uses the task IAM role.
+    if (region && this.bucket) {
       this.client = new S3Client({
         region,
-        credentials: { accessKeyId, secretAccessKey },
+        ...(accessKeyId && secretAccessKey
+          ? { credentials: { accessKeyId, secretAccessKey } }
+          : {}),
       });
     } else {
       this.client = null;
@@ -58,7 +62,7 @@ export class CreatorS3StorageService {
   assertConfigured(): void {
     if (!this.isConfigured()) {
       throw new ServiceUnavailableException(
-        'Creative storage (AWS S3) is not configured for this environment.',
+        'Creative storage (AWS S3) is not configured. Set AWS_REGION and AWS_S3_BUCKET (and either IAM role credentials or AWS_ACCESS_KEY_ID/AWS_SECRET_ACCESS_KEY).',
       );
     }
   }
@@ -110,6 +114,18 @@ export class CreatorS3StorageService {
     };
   }
 
+  /**
+   * Short, stable URL for DB persistence (never a long-lived-expiring
+   * presigned URL). Prefer CDN base when configured; otherwise store `s3:key`.
+   */
+  buildStableMediaUrl(key: string): string {
+    const normalized = key.replace(/^\//, '');
+    if (this.publicBaseUrl) {
+      return `${this.publicBaseUrl.replace(/\/$/, '')}/${normalized}`;
+    }
+    return this.toStoredFilePath(normalized);
+  }
+
   async getPresignedUrl(key: string, expiresIn = this.presignExpiresSeconds) {
     this.assertConfigured();
 
@@ -124,11 +140,41 @@ export class CreatorS3StorageService {
     );
   }
 
-  async resolveFileUrl(filePath: string): Promise<string | null> {
-    const key = this.parseStoredFilePath(filePath);
+  async getObjectBuffer(filePathOrKey: string): Promise<Buffer> {
+    this.assertConfigured();
+    const key =
+      this.parseStoredFilePath(filePathOrKey) ??
+      filePathOrKey.replace(/^\//, '');
     if (!key) {
+      throw new ServiceUnavailableException('Invalid storage path');
+    }
+
+    const response = await this.client!.send(
+      new GetObjectCommand({
+        Bucket: this.bucket!,
+        Key: key,
+      }),
+    );
+    const bytes = await response.Body?.transformToByteArray();
+    if (!bytes) {
+      throw new ServiceUnavailableException(
+        'Stored file is empty or unavailable',
+      );
+    }
+    return Buffer.from(bytes);
+  }
+
+  async resolveFileUrl(filePath: string): Promise<string | null> {
+    if (!filePath) {
       return null;
     }
+
+    // Already an absolute http(s) URL (CDN or external)
+    if (/^https?:\/\//i.test(filePath)) {
+      return filePath;
+    }
+
+    const key = this.parseStoredFilePath(filePath) ?? filePath;
     if (!this.isConfigured()) {
       this.logger.warn('S3 not configured; cannot resolve creative asset URL');
       return null;

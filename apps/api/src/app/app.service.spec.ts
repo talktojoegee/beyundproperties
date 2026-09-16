@@ -16,7 +16,7 @@ describe('AppService', () => {
     it('should return health status', () => {
       expect(service.getHealth()).toEqual({
         status: 'ok',
-        service: 'saas-properties-api',
+        service: 'workspace-engine-api',
       });
     });
   });

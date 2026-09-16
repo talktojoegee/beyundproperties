@@ -120,15 +120,18 @@ export function PropertyListingPublicView({
 
     setSubmitting(true);
     try {
-      await publicApiRequest(`/public/property-listings/${listingId}/inquiries`, {
-        method: 'POST',
-        body: JSON.stringify({
-          name: inquiryName.trim(),
-          email: inquiryEmail.trim() || undefined,
-          phone: inquiryPhone.trim() || undefined,
-          message: message || undefined,
-        }),
-      });
+      await publicApiRequest(
+        `/public/property-listings/${listingId}/inquiries`,
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            name: inquiryName.trim(),
+            email: inquiryEmail.trim() || undefined,
+            phone: inquiryPhone.trim() || undefined,
+            message: message || undefined,
+          }),
+        },
+      );
       showAlert({
         type: 'success',
         title: 'Inquiry sent',
@@ -168,7 +171,8 @@ export function PropertyListingPublicView({
               Listing unavailable
             </h1>
             <p className="text-sm text-slate-500">
-              {error ?? 'This property listing may have expired or been removed.'}
+              {error ??
+                'This property listing may have expired or been removed.'}
             </p>
           </CardBody>
         </Card>
@@ -180,7 +184,7 @@ export function PropertyListingPublicView({
     .filter(Boolean)
     .join(', ');
   const tourEmbed = metadata.virtualTourUrl
-    ? getVideoEmbedUrl(metadata.virtualTourUrl) ?? metadata.virtualTourUrl
+    ? (getVideoEmbedUrl(metadata.virtualTourUrl) ?? metadata.virtualTourUrl)
     : null;
 
   return (
@@ -191,7 +195,9 @@ export function PropertyListingPublicView({
             <p className="text-xs font-semibold uppercase tracking-wider text-brand-600">
               {listing.tenantName ?? 'Property Listing'}
             </p>
-            <p className="text-sm text-slate-500">Browse available properties</p>
+            <p className="text-sm text-slate-500">
+              Browse available properties
+            </p>
           </div>
           <Badge tone="brand">{getListingTypeLabel(listing.listingType)}</Badge>
         </div>
@@ -319,7 +325,9 @@ export function PropertyListingPublicView({
                           )
                         ) : null}
                         {video.title ? (
-                          <p className="p-3 text-sm font-medium">{video.title}</p>
+                          <p className="p-3 text-sm font-medium">
+                            {video.title}
+                          </p>
                         ) : null}
                       </div>
                     );
@@ -458,7 +466,7 @@ export function PropertyListingPublicView({
       </main>
 
       <footer className="border-t border-slate-200 py-6 text-center text-xs text-slate-400 dark:border-slate-800">
-        Powered by {listing.tenantName ?? 'SaaS Properties'}
+        Powered by {listing.tenantName ?? 'Workspace Engine'}
       </footer>
     </div>
   );

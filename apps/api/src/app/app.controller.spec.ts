@@ -17,7 +17,7 @@ describe('AppController', () => {
       const appController = app.get<AppController>(AppController);
       expect(appController.getHealth()).toEqual({
         status: 'ok',
-        service: 'saas-properties-api',
+        service: 'workspace-engine-api',
       });
     });
   });

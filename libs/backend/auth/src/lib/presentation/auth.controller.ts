@@ -12,7 +12,7 @@ import {
 } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import { Public, ZodBody } from '@saas/backend-core';
-import { SkipTenant } from '@saas/tenancy';
+import { SkipTenant } from '@saas/tenancy/decorators';
 import {
   forgotPasswordSchema,
   loginSchema,

@@ -120,10 +120,125 @@ export class ApiClient {
     return this.request<T>(path, { method: 'DELETE' });
   }
 
-  postForm<T>(path: string, formData: FormData) {
-    return this.request<T>(path, {
-      method: 'POST',
-      body: formData,
+  postForm<T>(
+    path: string,
+    formData: FormData,
+    options?: { onUploadProgress?: (percent: number) => void },
+  ) {
+    if (!options?.onUploadProgress) {
+      return this.request<T>(path, {
+        method: 'POST',
+        body: formData,
+      });
+    }
+
+    return this.requestFormWithProgress<T>(
+      path,
+      formData,
+      options.onUploadProgress,
+    );
+  }
+
+  private requestFormWithProgress<T>(
+    path: string,
+    formData: FormData,
+    onUploadProgress: (percent: number) => void,
+    retry = true,
+  ): Promise<T> {
+    beginRequest();
+
+    return new Promise<T>((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', `${this.config.baseUrl}${path}`);
+      xhr.withCredentials = true;
+
+      const token = this.config.getAccessToken?.();
+      if (token) {
+        xhr.setRequestHeader('Authorization', `Bearer ${token}`);
+      }
+      const tenantSlug = this.config.getTenantSlug?.();
+      if (tenantSlug) {
+        xhr.setRequestHeader('x-tenant-slug', tenantSlug);
+      }
+
+      xhr.upload.onprogress = (event) => {
+        if (!event.lengthComputable || event.total <= 0) return;
+        const percent = Math.max(
+          0,
+          Math.min(100, Math.round((event.loaded / event.total) * 100)),
+        );
+        onUploadProgress(percent);
+      };
+
+      xhr.onload = async () => {
+        try {
+          if (xhr.status === 401 && retry && this.config.onUnauthorized) {
+            const refreshed = await this.config.onUnauthorized();
+            if (refreshed) {
+              resolve(
+                await this.requestFormWithProgress(
+                  path,
+                  formData,
+                  onUploadProgress,
+                  false,
+                ),
+              );
+              return;
+            }
+          }
+
+          let body: ApiSuccessResponse<T> | ApiErrorResponse;
+          try {
+            body = JSON.parse(xhr.responseText) as
+              | ApiSuccessResponse<T>
+              | ApiErrorResponse;
+          } catch {
+            throw new ApiError(
+              'REQUEST_FAILED',
+              'Request failed. Please try again.',
+              xhr.status || 500,
+            );
+          }
+
+          if (xhr.status < 200 || xhr.status >= 300 || !body.success) {
+            const errorBody = body as ApiErrorResponse;
+            throw new ApiError(
+              errorBody.error?.code ?? 'REQUEST_FAILED',
+              sanitizeUserErrorMessage(errorBody.error?.message, {
+                fallback: 'Request failed. Please try again.',
+                httpStatus: xhr.status,
+              }),
+              xhr.status,
+              errorBody.error?.details,
+            );
+          }
+
+          onUploadProgress(100);
+          resolve(body.data);
+        } catch (error) {
+          reject(error);
+        } finally {
+          endRequest();
+        }
+      };
+
+      xhr.onerror = () => {
+        endRequest();
+        reject(
+          new ApiError(
+            'NETWORK_ERROR',
+            'Network error. Please check your connection and try again.',
+            0,
+          ),
+        );
+      };
+
+      xhr.onabort = () => {
+        endRequest();
+        reject(new ApiError('ABORTED', 'Upload cancelled.', 0));
+      };
+
+      xhr.send(formData);
     });
   }
 }

@@ -32,7 +32,11 @@ import {
   startCheckoutQueue,
 } from '../../../lib/checkout-queue';
 import { completeBillingCheckout } from '../../../lib/billing-checkout';
-import { getAddonCheckoutAction } from '../../../lib/marketplace-utils';
+import {
+  getAddonCheckoutAction,
+  findUnmetPaidDependency,
+  formatPaidDependencyRequirement,
+} from '../../../lib/marketplace-utils';
 import {
   filterMarketplaceCatalog,
   filterMarketplaceByPricingTab,
@@ -97,6 +101,10 @@ export function MarketplaceClient() {
   const subscriptionBySlug = useMemo(
     () => new Map((subscriptions ?? []).map((item) => [item.addonSlug, item])),
     [subscriptions],
+  );
+  const catalogBySlug = useMemo(
+    () => new Map((catalog ?? []).map((item) => [item.slug, item])),
+    [catalog],
   );
 
   const filteredCatalog = useMemo(
@@ -248,6 +256,20 @@ export function MarketplaceClient() {
       return;
     }
 
+    const catalogItem = catalogBySlug.get(slug);
+    if (catalogItem) {
+      const unmet = findUnmetPaidDependency(
+        catalogItem,
+        catalogBySlug,
+        installedBySlug,
+        subscriptionBySlug,
+      );
+      if (unmet) {
+        setError(formatPaidDependencyRequirement(catalogItem.name, unmet.name));
+        return;
+      }
+    }
+
     setError(null);
     setCheckoutSlug(slug);
     if (queueRemaining.length > 0) {
@@ -346,6 +368,9 @@ export function MarketplaceClient() {
             addon={addon}
             tenantAddon={installedBySlug.get(addon.slug)}
             subscription={subscriptionBySlug.get(addon.slug)}
+            catalogBySlug={catalogBySlug}
+            installedBySlug={installedBySlug}
+            subscriptionBySlug={subscriptionBySlug}
             isSelected={selectedSlugs.has(addon.slug)}
             isCheckingOut={checkoutSlug === addon.slug}
             enabledProvidersCount={enabledProviders.length}
@@ -468,7 +493,7 @@ export function MarketplaceClient() {
             onClick={() => setPricingTab(tab.id)}
             className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
               pricingTab === tab.id
-                ? 'border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950/40'
+                ? 'border-brand-500 bg-brand-50 text-brand-700 dark:border-brand-500/50 dark:bg-brand-950 dark:text-brand-200'
                 : 'border-slate-200 text-slate-600 hover:border-slate-300 dark:border-slate-700'
             }`}
           >
@@ -549,6 +574,8 @@ export function MarketplaceClient() {
         subscription={
           selectedAddon ? subscriptionBySlug.get(selectedAddon.slug) : undefined
         }
+        installedBySlug={installedBySlug}
+        subscriptionBySlug={subscriptionBySlug}
         open={Boolean(selectedAddon)}
         onClose={() => setSelectedAddonSlug(null)}
         onSelectAddon={setSelectedAddonSlug}

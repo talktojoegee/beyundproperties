@@ -21,7 +21,7 @@ export function AppLogo({
   className?: string;
   onNavigate?: () => void;
 }) {
-  const displayName = name ?? 'SaaS Properties';
+  const displayName = name ?? 'Workspace Engine';
   const usesDefaultLogo = !logoUrl;
 
   const logoDims =
@@ -74,7 +74,7 @@ export function AppLogo({
           {displayName}
         </span>
       )}
-      {showName && usesDefaultLogo && variant === 'sidebar' && (
+      {showName && variant === 'sidebar' && (
         <span className="truncate text-sm font-semibold text-white">
           {displayName}
         </span>

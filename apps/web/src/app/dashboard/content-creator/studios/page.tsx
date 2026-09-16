@@ -77,7 +77,12 @@ function formatRelative(iso: string): string {
 }
 
 export default function StudiosOverviewPage() {
-  const { data: recentJobs, isLoading: loadingJobs } = useCreatorStudioJobs({
+  const {
+    data: recentJobs,
+    isLoading: loadingJobs,
+    isError: jobsError,
+    refetch: refetchJobs,
+  } = useCreatorStudioJobs({
     limit: 10,
   });
   const jobs = recentJobs?.items ?? [];
@@ -99,8 +104,8 @@ export default function StudiosOverviewPage() {
               Create with AI
             </h1>
             <p className="max-w-xl text-sm leading-relaxed text-slate-500">
-              Pick a studio to generate assets with your registered models.
-              Everything saves to your Content Library as drafts.
+              Pick a studio to generate assets with your registered models. Each
+              studio keeps its own library of generations.
             </p>
           </div>
           <AiCreditWalletBadge />
@@ -169,6 +174,22 @@ export default function StudiosOverviewPage() {
               <Loader2 className="h-4 w-4 animate-spin text-brand-500" />
               Loading generations…
             </div>
+          ) : jobsError ? (
+            <div className="flex flex-col items-center justify-center py-14 text-center">
+              <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                Couldn’t load recent generations
+              </p>
+              <p className="mt-1 max-w-xs text-xs text-slate-500">
+                Something went wrong fetching your jobs. Try again.
+              </p>
+              <button
+                type="button"
+                onClick={() => void refetchJobs()}
+                className="mt-4 text-sm font-medium text-brand-600 hover:text-brand-700 dark:text-brand-300"
+              >
+                Retry
+              </button>
+            </div>
           ) : jobs.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-14 text-center">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-400 dark:bg-white/5">
@@ -187,8 +208,10 @@ export default function StudiosOverviewPage() {
               <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="border-b border-slate-100 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:border-white/10">
-                    <th className="whitespace-nowrap px-6 py-3">Asset</th>
-                    <th className="whitespace-nowrap px-4 py-3">Model</th>
+                    <th className="whitespace-nowrap px-6 py-3 text-right">
+                      #
+                    </th>
+                    <th className="whitespace-nowrap px-4 py-3">Asset</th>
                     <th className="whitespace-nowrap px-4 py-3">Feature</th>
                     <th className="whitespace-nowrap px-4 py-3">Studio</th>
                     <th className="whitespace-nowrap px-4 py-3 text-right">
@@ -202,7 +225,7 @@ export default function StudiosOverviewPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-white/5">
-                  {jobs.map((job) => {
+                  {jobs.map((job, index) => {
                     const DomainIcon = DOMAIN_ICON_MAP[job.domain] ?? Sparkles;
                     const hasOutput =
                       job.status === 'completed' &&
@@ -218,8 +241,11 @@ export default function StudiosOverviewPage() {
                         key={job.id}
                         className="group transition hover:bg-slate-50/60 dark:hover:bg-white/[0.02]"
                       >
+                        <td className="whitespace-nowrap px-6 py-3 text-right tabular-nums text-slate-400">
+                          {index + 1}
+                        </td>
                         {/* Thumbnail / icon */}
-                        <td className="whitespace-nowrap px-6 py-3">
+                        <td className="whitespace-nowrap px-4 py-3">
                           <div className="flex items-center gap-3">
                             {previewUrl ? (
                               <img
@@ -236,10 +262,6 @@ export default function StudiosOverviewPage() {
                               {job.displayName}
                             </span>
                           </div>
-                        </td>
-                        {/* Model */}
-                        <td className="whitespace-nowrap px-4 py-3 text-slate-600 dark:text-slate-400">
-                          {job.modelKey}
                         </td>
                         {/* Feature */}
                         <td className="whitespace-nowrap px-4 py-3 text-slate-600 dark:text-slate-400">

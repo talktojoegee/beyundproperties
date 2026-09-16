@@ -43,6 +43,8 @@ export class ContentCreatorAgentToolsService {
         typeof input['status'] === 'string'
           ? (input['status'] as ListCreatorPostsInput['status'])
           : undefined,
+      // Assistant "content library" should exclude studio media generations.
+      origin: 'library',
     });
     return {
       items: result.items.map((post) => ({

@@ -37,6 +37,9 @@ testem.log
 
 uploads/
 
+# Local platform seed export (contains password hashes — bake into images locally, do not commit)
+libs/backend/database/prisma/seed/data/platform-seed.json
+
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs

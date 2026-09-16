@@ -29,11 +29,14 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowLeft, Megaphone, Save, Upload } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { PropertyListingPropertyPreview } from '../../../../../components/properties/property-listing-property-preview';
 import { PropertiesAddonGate } from '../../../../../components/properties/properties-addon-gate';
-import { getListingTypeLabel, getListingPriceFieldLabels } from '../../../../../lib/property-listing-utils';
+import {
+  getListingTypeLabel,
+  getListingPriceFieldLabels,
+} from '../../../../../lib/property-listing-utils';
 
 function listingTitleSuggestion(
   propertyName: string,
@@ -47,7 +50,7 @@ function expiresAtToIso(dateOnly: string): string {
   return date.toISOString();
 }
 
-export default function CreatePropertyListingPage() {
+function CreatePropertyListingPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const preselectedPropertyId = searchParams.get('propertyId') ?? '';
@@ -301,7 +304,8 @@ export default function CreatePropertyListingPage() {
 
               <div
                 className={
-                  priceFieldLabels.showSaleField && priceFieldLabels.showRentalField
+                  priceFieldLabels.showSaleField &&
+                  priceFieldLabels.showRentalField
                     ? 'grid gap-4 sm:grid-cols-2'
                     : 'max-w-sm'
                 }
@@ -325,7 +329,8 @@ export default function CreatePropertyListingPage() {
                         />
                       )}
                     />
-                    {priceFieldLabels.saleHint && selectedProperty?.listingPrice ? (
+                    {priceFieldLabels.saleHint &&
+                    selectedProperty?.listingPrice ? (
                       <p className="mt-1 text-xs text-slate-500">
                         {priceFieldLabels.saleHint}
                       </p>
@@ -353,7 +358,8 @@ export default function CreatePropertyListingPage() {
                         />
                       )}
                     />
-                    {priceFieldLabels.rentalHint && selectedProperty?.rentalPrice ? (
+                    {priceFieldLabels.rentalHint &&
+                    selectedProperty?.rentalPrice ? (
                       <p className="mt-1 text-xs text-slate-500">
                         {priceFieldLabels.rentalHint}
                       </p>
@@ -374,7 +380,9 @@ export default function CreatePropertyListingPage() {
                           : expiresAtDate
                         : ''
                     }
-                    onChange={(value) => setValue('expiresAt', value || undefined)}
+                    onChange={(value) =>
+                      setValue('expiresAt', value || undefined)
+                    }
                     placeholder="Select expiry date"
                     min={new Date().toISOString().slice(0, 10)}
                     disabled={busy}
@@ -445,5 +453,19 @@ export default function CreatePropertyListingPage() {
         />
       </form>
     </PropertiesAddonGate>
+  );
+}
+
+export default function CreatePropertyListingRoute() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-[40vh] items-center justify-center">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+        </div>
+      }
+    >
+      <CreatePropertyListingPage />
+    </Suspense>
   );
 }

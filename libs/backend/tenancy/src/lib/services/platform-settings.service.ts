@@ -21,6 +21,22 @@ export class PlatformSettingsService {
       name: row.name,
       defaultCurrency: currency.code,
       defaultTimezone: row.defaultTimezone,
+      logoUrl: row.logoUrl,
+      faviconUrl: row.faviconUrl,
+      ogImageUrl: row.ogImageUrl,
+      metaTitle: row.metaTitle,
+      metaDescription: row.metaDescription,
+      keywords: row.keywords,
+      allowIndexing: row.allowIndexing,
+      contactPhone: row.contactPhone,
+      contactEmail: row.contactEmail,
+      contactAddress: row.contactAddress,
+      socialTwitter: row.socialTwitter,
+      socialFacebook: row.socialFacebook,
+      socialInstagram: row.socialInstagram,
+      socialLinkedIn: row.socialLinkedIn,
+      socialYoutube: row.socialYoutube,
+      socialWhatsapp: row.socialWhatsapp,
       currency,
       currencies: Object.values(PLATFORM_CURRENCIES),
       updatedAt: row.updatedAt.toISOString(),
@@ -39,6 +55,50 @@ export class PlatformSettingsService {
         ...(input.defaultTimezone
           ? { defaultTimezone: input.defaultTimezone }
           : {}),
+        ...(input.logoUrl !== undefined ? { logoUrl: input.logoUrl } : {}),
+        ...(input.faviconUrl !== undefined
+          ? { faviconUrl: input.faviconUrl }
+          : {}),
+        ...(input.ogImageUrl !== undefined
+          ? { ogImageUrl: input.ogImageUrl }
+          : {}),
+        ...(input.metaTitle !== undefined
+          ? { metaTitle: input.metaTitle }
+          : {}),
+        ...(input.metaDescription !== undefined
+          ? { metaDescription: input.metaDescription }
+          : {}),
+        ...(input.keywords !== undefined ? { keywords: input.keywords } : {}),
+        ...(input.allowIndexing !== undefined
+          ? { allowIndexing: input.allowIndexing }
+          : {}),
+        ...(input.contactPhone !== undefined
+          ? { contactPhone: input.contactPhone }
+          : {}),
+        ...(input.contactEmail !== undefined
+          ? { contactEmail: input.contactEmail }
+          : {}),
+        ...(input.contactAddress !== undefined
+          ? { contactAddress: input.contactAddress }
+          : {}),
+        ...(input.socialTwitter !== undefined
+          ? { socialTwitter: input.socialTwitter }
+          : {}),
+        ...(input.socialFacebook !== undefined
+          ? { socialFacebook: input.socialFacebook }
+          : {}),
+        ...(input.socialInstagram !== undefined
+          ? { socialInstagram: input.socialInstagram }
+          : {}),
+        ...(input.socialLinkedIn !== undefined
+          ? { socialLinkedIn: input.socialLinkedIn }
+          : {}),
+        ...(input.socialYoutube !== undefined
+          ? { socialYoutube: input.socialYoutube }
+          : {}),
+        ...(input.socialWhatsapp !== undefined
+          ? { socialWhatsapp: input.socialWhatsapp }
+          : {}),
       },
     });
     return this.get();
@@ -54,7 +114,7 @@ export class PlatformSettingsService {
     return this.prisma.platformConfig.create({
       data: {
         id: PLATFORM_CONFIG_ID,
-        name: 'SaaS Properties',
+        name: 'Workspace Engine',
         defaultCurrency: DEFAULT_PLATFORM_CURRENCY,
         defaultTimezone: 'Africa/Lagos',
       },

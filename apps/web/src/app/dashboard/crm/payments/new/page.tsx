@@ -19,10 +19,10 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Check } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useMemo } from 'react';
+import { Suspense, useEffect, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 
-export default function NewCrmPaymentPage() {
+function NewCrmPaymentPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const preselectedInvoiceId = searchParams.get('invoiceId') ?? '';
@@ -203,5 +203,19 @@ export default function NewCrmPaymentPage() {
         </CardBody>
       </Card>
     </>
+  );
+}
+
+export default function NewCrmPaymentRoute() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-[40vh] items-center justify-center">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+        </div>
+      }
+    >
+      <NewCrmPaymentPage />
+    </Suspense>
   );
 }

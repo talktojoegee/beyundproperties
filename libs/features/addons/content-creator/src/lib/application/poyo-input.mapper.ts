@@ -44,6 +44,21 @@ function readString(
   return typeof value === 'string' && value.trim() ? value.trim() : undefined;
 }
 
+function readNumber(
+  input: Record<string, unknown>,
+  key: string,
+): number | undefined {
+  const value = input[key];
+  return typeof value === 'number' && Number.isFinite(value)
+    ? value
+    : undefined;
+}
+
+function clampWeight(value: number | undefined): number | undefined {
+  if (value == null) return undefined;
+  return Math.min(1, Math.max(0, Math.round(value * 100) / 100));
+}
+
 function mapImagePayload(
   context: StudioGenerationContext,
 ): Record<string, unknown> {
@@ -90,19 +105,94 @@ function mapImagePayload(
   return payload;
 }
 
+function mapTextToMusicPayload(
+  context: StudioGenerationContext,
+): Record<string, unknown> {
+  const prompt = String(context.input['prompt'] ?? '').trim();
+  const lyrics = readString(context.input, 'lyrics');
+  const hasLyrics = Boolean(lyrics);
+  const musicModeRaw = readString(context.input, 'musicMode');
+  const musicMode =
+    musicModeRaw === 'instrumental'
+      ? 'instrumental'
+      : musicModeRaw === 'customLyrics' || hasLyrics
+        ? 'customLyrics'
+        : 'aiLyrics';
+  const title = (
+    readString(context.input, 'title') ??
+    prompt.slice(0, 80) ??
+    'Studio track'
+  ).slice(0, 80);
+  const style = (readString(context.input, 'style') ?? prompt).slice(0, 1000);
+  const mv = readString(context.input, 'musicVersion') ?? 'V5_5';
+  const durationSec = readNumber(context.input, 'durationSec');
+  const duration =
+    typeof durationSec === 'number'
+      ? Math.min(360, Math.max(10, Math.round(durationSec)))
+      : undefined;
+  const negativeTags = readString(context.input, 'negativeTags');
+  const vocalGender = readString(context.input, 'vocalGender');
+  const styleWeight = clampWeight(readNumber(context.input, 'styleWeight'));
+  const weirdnessConstraint = clampWeight(
+    readNumber(context.input, 'weirdnessConstraint'),
+  );
+  const audioWeight = clampWeight(readNumber(context.input, 'audioWeight'));
+  const personaId = readString(context.input, 'personaId');
+  const personaModel = readString(context.input, 'personaModel');
+
+  const customExtras: Record<string, unknown> = {
+    ...(negativeTags ? { negative_tags: negativeTags } : {}),
+    ...(styleWeight != null ? { style_weight: styleWeight } : {}),
+    ...(weirdnessConstraint != null
+      ? { weirdness_constraint: weirdnessConstraint }
+      : {}),
+    ...(audioWeight != null ? { audio_weight: audioWeight } : {}),
+    ...(personaId ? { persona_id: personaId } : {}),
+    ...(personaId && personaModel ? { persona_model: personaModel } : {}),
+    ...(duration != null && mv === 'V5_5' ? { duration } : {}),
+  };
+
+  if (musicMode === 'instrumental') {
+    return {
+      custom_mode: true,
+      instrumental: true,
+      mv,
+      style,
+      title: title || 'Studio instrumental',
+      ...customExtras,
+    };
+  }
+
+  if (musicMode === 'customLyrics') {
+    return {
+      custom_mode: true,
+      instrumental: false,
+      mv,
+      prompt: (lyrics ?? '').trim().slice(0, 5000),
+      style,
+      title: title || 'Studio track',
+      ...(vocalGender === 'm' || vocalGender === 'f'
+        ? { vocal_gender: vocalGender }
+        : {}),
+      ...customExtras,
+    };
+  }
+
+  // Simple mode — AI writes lyrics from the prompt.
+  return {
+    prompt: prompt.slice(0, 3000),
+    custom_mode: false,
+    instrumental: false,
+    mv,
+  };
+}
+
 export function mapStudioInputToPoyo(
   context: StudioGenerationContext,
 ): Record<string, unknown> {
   const prompt = String(context.input['prompt'] ?? '').trim();
   const aspectRatio = readString(context.input, 'aspectRatio');
-  const durationSec =
-    typeof context.input['durationSec'] === 'number'
-      ? context.input['durationSec']
-      : undefined;
-  const lyrics =
-    typeof context.input['lyrics'] === 'string'
-      ? context.input['lyrics']
-      : undefined;
+  const durationSec = readNumber(context.input, 'durationSec');
 
   switch (context.featureName) {
     case 'textToImage':
@@ -124,46 +214,48 @@ export function mapStudioInputToPoyo(
         ...(aspectRatio ? { aspect_ratio: aspectRatio } : {}),
         ...(durationSec != null ? { duration: durationSec } : {}),
       };
-    case 'textToMusic': {
-      const hasLyrics = Boolean(lyrics?.trim());
-      const musicMode =
-        readString(context.input, 'musicMode') === 'customLyrics' || hasLyrics
-          ? 'customLyrics'
-          : 'aiLyrics';
-      const title = (
-        readString(context.input, 'title') ??
-        prompt.slice(0, 80) ??
-        'Studio track'
-      ).slice(0, 80);
-      const style = (readString(context.input, 'style') ?? prompt).slice(
-        0,
-        1000,
-      );
-      const duration =
-        typeof durationSec === 'number' && Number.isFinite(durationSec)
-          ? Math.min(360, Math.max(10, Math.round(durationSec)))
-          : undefined;
-
-      // User-provided lyrics → custom mode (prompt field is the sung lyrics).
-      if (musicMode === 'customLyrics') {
-        return {
-          custom_mode: true,
-          mv: 'V5_5',
-          prompt: (lyrics ?? '').trim().slice(0, 5000),
-          style,
-          title: title || 'Studio track',
-          instrumental: false,
-          ...(duration != null ? { duration } : {}),
-        };
-      }
-
-      // AI lyrics from title/description → simple mode (PoYo writes the lyrics).
-      // Do not send duration — PoYo rejects it unless custom_mode=true.
+    case 'textToMusic':
+      return mapTextToMusicPayload(context);
+    case 'generateLyrics':
       return {
-        prompt: prompt.slice(0, 3000),
-        custom_mode: false,
-        instrumental: false,
-        mv: 'V5_5',
+        prompt: prompt.slice(0, 1500),
+      };
+    case 'generatePersona': {
+      const taskId = readString(context.input, 'externalTaskId');
+      const audioId = readString(context.input, 'audioId');
+      const name = readString(context.input, 'name') ?? 'Studio persona';
+      const description =
+        readString(context.input, 'description') ?? prompt.slice(0, 500);
+      const style = readString(context.input, 'style');
+      const vocalStart = readNumber(context.input, 'vocalStart');
+      const vocalEnd = readNumber(context.input, 'vocalEnd');
+      return {
+        task_id: taskId,
+        audio_id: audioId,
+        name,
+        description,
+        ...(style ? { style } : {}),
+        ...(vocalStart != null && vocalEnd != null
+          ? { vocal_start: vocalStart, vocal_end: vocalEnd }
+          : {}),
+      };
+    }
+    case 'createMusicVideo': {
+      const taskId = readString(context.input, 'externalTaskId');
+      const audioId = readString(context.input, 'audioId');
+      const author = readString(context.input, 'author');
+      const domainName = readString(context.input, 'domainName');
+      return {
+        task_id: taskId,
+        audio_id: audioId,
+        ...(author ? { author } : {}),
+        ...(domainName ? { domain_name: domainName } : {}),
+      };
+    }
+    case 'generateMusicCover': {
+      const taskId = readString(context.input, 'externalTaskId');
+      return {
+        task_id: taskId,
       };
     }
     default:
@@ -180,10 +272,50 @@ export function domainForFeature(featureName: StudioFeatureName): string {
     case 'imageToVideo':
       return 'Video';
     case 'textToMusic':
+    case 'generateLyrics':
+    case 'generatePersona':
+    case 'createMusicVideo':
+    case 'generateMusicCover':
       return 'Audio';
     default:
       return 'Image';
   }
+}
+
+/** Content type for the library post created from a completed job. */
+export function libraryContentTypeForFeature(
+  featureName: StudioFeatureName,
+): 'post' | 'image' | 'video' | 'audio' {
+  switch (featureName) {
+    case 'textToImage':
+    case 'imageToImage':
+      return 'image';
+    case 'textToVideo':
+    case 'imageToVideo':
+      return 'video';
+    case 'textToMusic':
+    case 'generateMusicCover':
+    case 'createMusicVideo':
+      // Music-studio outputs live in the Audio library (mime drives preview).
+      return 'audio';
+    case 'generateLyrics':
+    case 'generatePersona':
+      return 'post';
+    default:
+      return 'image';
+  }
+}
+
+export function usesMusicStatusEndpoint(
+  featureName: StudioFeatureName,
+): boolean {
+  return (
+    featureName === 'textToMusic' ||
+    featureName === 'generateLyrics' ||
+    featureName === 'generatePersona' ||
+    featureName === 'createMusicVideo' ||
+    featureName === 'generateMusicCover'
+  );
 }
 
 export function mimePrefixForDomain(domain: string): string {
@@ -200,9 +332,18 @@ export function mimePrefixForDomain(domain: string): string {
 
 export function pickPrimaryOutputFile(
   files:
-    | Array<{ file_url?: string; audio_url?: string; file_type?: string }>
+    | Array<{
+        file_url?: string;
+        audio_url?: string;
+        video_url?: string;
+        file_type?: string;
+        text?: string;
+        persona_id?: string;
+        audio_id?: string;
+      }>
     | undefined,
   domain: string,
+  featureName?: StudioFeatureName,
 ) {
   if (!files?.length) {
     return null;
@@ -210,8 +351,38 @@ export function pickPrimaryOutputFile(
 
   const normalized = files.map((file) => ({
     ...file,
-    file_url: file.file_url ?? file.audio_url,
+    file_url:
+      file.file_url ??
+      file.audio_url ??
+      file.video_url ??
+      (file as { image_url?: string }).image_url,
   }));
+
+  if (featureName === 'createMusicVideo') {
+    return (
+      normalized.find(
+        (file) =>
+          (file.file_type === 'video' || Boolean(file.video_url)) &&
+          file.file_url,
+      ) ??
+      normalized.find((file) => file.file_url) ??
+      null
+    );
+  }
+
+  // Cover art is an image result from the music series API.
+  if (featureName === 'generateMusicCover') {
+    return (
+      normalized.find(
+        (file) =>
+          (file.file_type === 'image' ||
+            Boolean((file as { image_url?: string }).image_url)) &&
+          file.file_url,
+      ) ??
+      normalized.find((file) => file.file_url) ??
+      null
+    );
+  }
 
   const preferredType =
     domain === 'Video' ? 'video' : domain === 'Audio' ? 'audio' : 'image';
@@ -223,4 +394,56 @@ export function pickPrimaryOutputFile(
     normalized.find((file) => file.file_url) ??
     null
   );
+}
+
+export function extractTextFromPoyoFiles(
+  files:
+    | Array<{ text?: string; lyrics?: string; content?: string }>
+    | undefined,
+): string | null {
+  if (!files?.length) return null;
+  for (const file of files) {
+    const text =
+      (typeof file.text === 'string' && file.text.trim()) ||
+      (typeof file.lyrics === 'string' && file.lyrics.trim()) ||
+      (typeof file.content === 'string' && file.content.trim()) ||
+      null;
+    if (text) return text;
+  }
+  return null;
+}
+
+export function extractPersonaIdFromPoyoFiles(
+  files: Array<{ persona_id?: string }> | undefined,
+  rawData?: Record<string, unknown>,
+): string | null {
+  if (files?.length) {
+    for (const file of files) {
+      if (typeof file.persona_id === 'string' && file.persona_id.trim()) {
+        return file.persona_id.trim();
+      }
+    }
+  }
+  if (rawData) {
+    const direct = rawData['persona_id'];
+    if (typeof direct === 'string' && direct.trim()) {
+      return direct.trim();
+    }
+  }
+  return null;
+}
+
+export function extractAudioIdFromPoyoFiles(
+  files: Array<{ audio_id?: string; id?: string }> | undefined,
+): string | null {
+  if (!files?.length) return null;
+  for (const file of files) {
+    if (typeof file.audio_id === 'string' && file.audio_id.trim()) {
+      return file.audio_id.trim();
+    }
+    if (typeof file.id === 'string' && file.id.trim()) {
+      return file.id.trim();
+    }
+  }
+  return null;
 }

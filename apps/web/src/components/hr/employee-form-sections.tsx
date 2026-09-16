@@ -9,6 +9,7 @@ import {
 } from '@saas/constants';
 import {
   CurrencyInput,
+  DatePicker,
   Dialog,
   Input,
   Label,
@@ -18,7 +19,7 @@ import {
 } from '@saas/ui';
 import { useCreateHrDepartment } from '@saas/hooks';
 import { ApiError } from '@saas/api-client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type {
   CreateHrEmployeeInput,
   UpdateHrEmployeeInput,
@@ -57,6 +58,76 @@ function FormSection({
   );
 }
 
+function OptionalFormSection({
+  title,
+  description,
+  addLabel,
+  expanded,
+  onExpand,
+  onCollapse,
+  children,
+}: {
+  title: string;
+  description: string;
+  addLabel: string;
+  expanded: boolean;
+  onExpand: () => void;
+  onCollapse: () => void;
+  children: ReactNode;
+}) {
+  if (!expanded) {
+    return (
+      <section className="rounded-xl border border-dashed border-slate-300/90 bg-white/60 p-5 dark:border-slate-700 dark:bg-slate-900/20">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <h3 className="font-semibold text-slate-900 dark:text-slate-100">
+              {title}
+            </h3>
+            <p className="mt-1 text-sm text-slate-500">{description}</p>
+          </div>
+          <Button
+            type="button"
+            variant="outline"
+            className="shrink-0"
+            onClick={onExpand}
+          >
+            {addLabel}
+          </Button>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-5 dark:border-slate-800 dark:bg-slate-900/40">
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <h3 className="font-semibold text-slate-900 dark:text-slate-100">
+            {title}
+          </h3>
+          <p className="mt-1 text-sm text-slate-500">{description}</p>
+        </div>
+        <button
+          type="button"
+          onClick={onCollapse}
+          className="shrink-0 text-sm font-medium text-slate-500 transition hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+        >
+          Hide section
+        </button>
+      </div>
+      <div className="grid gap-4 md:grid-cols-2">{children}</div>
+    </section>
+  );
+}
+
+function hasText(value: unknown): boolean {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+function hasNumber(value: unknown): boolean {
+  return typeof value === 'number' && Number.isFinite(value);
+}
+
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
   return <p className="mt-1 text-sm text-red-600">{message}</p>;
@@ -83,7 +154,84 @@ export function EmployeeFormSections({
   const [departmentError, setDepartmentError] = useState<string | null>(null);
   const createDepartment = useCreateHrDepartment();
 
-  const createDepartmentDisabled = !departmentName.trim() || createDepartment.isPending;
+  const watchedProfessional = {
+    jobTitle: watch('jobTitle'),
+    departmentId: watch('departmentId'),
+    educationLevel: watch('educationLevel'),
+    degree: watch('degree'),
+    notes: watch('notes'),
+  };
+  const watchedSalary = {
+    baseSalary: watch('baseSalary'),
+    housingAllowance: watch('housingAllowance'),
+    transportAllowance: watch('transportAllowance'),
+    payFrequency: watch('payFrequency'),
+    salaryCurrency: watch('salaryCurrency'),
+    accountName: watch('accountName'),
+    bankName: watch('bankName'),
+    accountNumber: watch('accountNumber'),
+    sortCode: watch('sortCode'),
+  };
+  const watchedTax = {
+    annualRentPaid: watch('annualRentPaid'),
+    nhfEnabled: watch('nhfEnabled'),
+    nhisEnabled: watch('nhisEnabled'),
+    taxNumber: watch('taxNumber'),
+    taxOffice: watch('taxOffice'),
+    taxStatus: watch('taxStatus'),
+  };
+
+  const hasProfessionalDetails = useMemo(
+    () =>
+      hasText(watchedProfessional.jobTitle) ||
+      hasText(watchedProfessional.departmentId) ||
+      hasText(watchedProfessional.educationLevel) ||
+      hasText(watchedProfessional.degree) ||
+      hasText(watchedProfessional.notes),
+    [watchedProfessional],
+  );
+  const hasSalaryDetails = useMemo(
+    () =>
+      hasNumber(watchedSalary.baseSalary) ||
+      hasNumber(watchedSalary.housingAllowance) ||
+      hasNumber(watchedSalary.transportAllowance) ||
+      hasText(watchedSalary.payFrequency) ||
+      (hasText(watchedSalary.salaryCurrency) &&
+        String(watchedSalary.salaryCurrency).trim().toUpperCase() !== 'NGN') ||
+      hasText(watchedSalary.accountName) ||
+      hasText(watchedSalary.bankName) ||
+      hasText(watchedSalary.accountNumber) ||
+      hasText(watchedSalary.sortCode),
+    [watchedSalary],
+  );
+  const hasTaxDetails = useMemo(
+    () =>
+      hasNumber(watchedTax.annualRentPaid) ||
+      watchedTax.nhfEnabled === true ||
+      watchedTax.nhisEnabled === true ||
+      hasText(watchedTax.taxNumber) ||
+      hasText(watchedTax.taxOffice) ||
+      hasText(watchedTax.taxStatus),
+    [watchedTax],
+  );
+
+  const [showProfessional, setShowProfessional] = useState(
+    () => isEdit && hasProfessionalDetails,
+  );
+  const [showSalary, setShowSalary] = useState(
+    () => isEdit && hasSalaryDetails,
+  );
+  const [showTax, setShowTax] = useState(() => isEdit && hasTaxDetails);
+
+  useEffect(() => {
+    if (!isEdit) return;
+    if (hasProfessionalDetails) setShowProfessional(true);
+    if (hasSalaryDetails) setShowSalary(true);
+    if (hasTaxDetails) setShowTax(true);
+  }, [isEdit, hasProfessionalDetails, hasSalaryDetails, hasTaxDetails]);
+
+  const createDepartmentDisabled =
+    !departmentName.trim() || createDepartment.isPending;
   const normalizedDepartmentName = useMemo(
     () => departmentName.trim(),
     [departmentName],
@@ -200,7 +348,14 @@ export function EmployeeFormSections({
         </div>
         <div>
           <Label htmlFor="hireDate">Hire date</Label>
-          <Input id="hireDate" type="date" {...register('hireDate')} />
+          <DatePicker
+            id="hireDate"
+            value={watch('hireDate') ?? ''}
+            onChange={(value) =>
+              setValue('hireDate', value || null, { shouldValidate: true })
+            }
+            placeholder="Select hire date"
+          />
         </div>
         <div>
           <Label>Employment type</Label>
@@ -224,11 +379,36 @@ export function EmployeeFormSections({
             placeholder="Select employment type"
           />
         </div>
+        {!isEdit ? (
+          <div className="md:col-span-2">
+            <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-white/70 p-3 text-sm text-slate-700 shadow-sm transition hover:bg-white dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-200 dark:hover:bg-slate-900/70">
+              <input
+                type="checkbox"
+                className="mt-1 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500/20 dark:border-slate-700"
+                defaultChecked
+                {...register('sendInviteEmail')}
+              />
+              <span>
+                <span className="block font-medium text-slate-900 dark:text-slate-100">
+                  Send invite email
+                </span>
+                <span className="mt-0.5 block text-xs text-slate-500">
+                  Sends the employee their profile details and login
+                  credentials.
+                </span>
+              </span>
+            </label>
+          </div>
+        ) : null}
       </FormSection>
 
-      <FormSection
+      <OptionalFormSection
         title="Professional information"
-        description="Role, education, and work-related notes."
+        description="Optional — role, education, and work-related notes."
+        addLabel="Add professional information"
+        expanded={showProfessional}
+        onExpand={() => setShowProfessional(true)}
+        onCollapse={() => setShowProfessional(false)}
       >
         <div>
           <Label htmlFor="jobTitle">Job title</Label>
@@ -287,32 +467,16 @@ export function EmployeeFormSections({
             {...register('notes')}
           />
         </div>
-      </FormSection>
+      </OptionalFormSection>
 
-      <FormSection
+      <OptionalFormSection
         title="Salary information"
-        description="Compensation details used for payroll and employee profiles."
+        description="Optional — compensation and bank details for payroll."
+        addLabel="Add salary information"
+        expanded={showSalary}
+        onExpand={() => setShowSalary(true)}
+        onCollapse={() => setShowSalary(false)}
       >
-        {!isEdit ? (
-          <div className="md:col-span-2">
-            <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-white/70 p-3 text-sm text-slate-700 shadow-sm transition hover:bg-white dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-200 dark:hover:bg-slate-900/70">
-              <input
-                type="checkbox"
-                className="mt-1 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500/20 dark:border-slate-700"
-                defaultChecked
-                {...register('sendInviteEmail')}
-              />
-              <span>
-                <span className="block font-medium text-slate-900 dark:text-slate-100">
-                  Send invite email
-                </span>
-                <span className="mt-0.5 block text-xs text-slate-500">
-                  Sends the employee their profile details and login credentials.
-                </span>
-              </span>
-            </label>
-          </div>
-        ) : null}
         <div>
           <Label htmlFor="baseSalary">Base salary</Label>
           <CurrencyInput
@@ -433,7 +597,7 @@ export function EmployeeFormSections({
             {...register('sortCode')}
           />
         </div>
-      </FormSection>
+      </OptionalFormSection>
 
       <FormSection
         title="Home address"
@@ -469,9 +633,13 @@ export function EmployeeFormSections({
         </div>
       </FormSection>
 
-      <FormSection
+      <OptionalFormSection
         title="Tax information"
-        description="Nigeria Tax Act 2025 (NTA 2026) — PAYE, rent relief, and statutory deductions."
+        description="Optional — Nigeria Tax Act 2025 (NTA 2026) PAYE and statutory deductions."
+        addLabel="Add tax information"
+        expanded={showTax}
+        onExpand={() => setShowTax(true)}
+        onCollapse={() => setShowTax(false)}
       >
         <div>
           <Label htmlFor="annualRentPaid">Annual rent paid (NGN)</Label>
@@ -540,7 +708,7 @@ export function EmployeeFormSections({
             placeholder="Select tax status"
           />
         </div>
-      </FormSection>
+      </OptionalFormSection>
 
       <Dialog
         open={departmentDialogOpen}
@@ -579,7 +747,9 @@ export function EmployeeFormSections({
                   const created = await createDepartment.mutateAsync({
                     name: normalizedDepartmentName,
                   });
-                  setValue('departmentId', created.id, { shouldValidate: true });
+                  setValue('departmentId', created.id, {
+                    shouldValidate: true,
+                  });
                   setDepartmentDialogOpen(false);
                 } catch (error) {
                   setDepartmentError(

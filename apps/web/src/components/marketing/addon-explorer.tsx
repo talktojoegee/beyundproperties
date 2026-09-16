@@ -8,6 +8,7 @@ import {
   filterLandingAddons,
   formatLandingPrice,
   LANDING_ADDON_CATEGORIES,
+  LANDING_ADDONS,
   type LandingAddon,
   type LandingAddonCategory,
 } from '../../lib/landing-catalog';
@@ -18,10 +19,12 @@ function AddonCard({
   addon,
   selected,
   onSelect,
+  currencyCode,
 }: {
   addon: LandingAddon;
   selected: boolean;
   onSelect: () => void;
+  currencyCode: string;
 }) {
   const Icon = addon.icon;
 
@@ -32,7 +35,7 @@ function AddonCard({
       className={cn(
         'flex h-full w-full flex-col rounded-2xl border p-5 text-left transition',
         selected
-          ? 'border-brand-400 bg-brand-50/70 shadow-md ring-1 ring-brand-300/50 dark:border-brand-700 dark:bg-brand-950/30 dark:ring-brand-800'
+          ? 'border-brand-400 bg-brand-50/80 shadow-md ring-1 ring-brand-300/50 dark:border-brand-500/50 dark:bg-brand-950 dark:ring-brand-500/30 dark:shadow-none'
           : 'border-slate-200 bg-white hover:border-slate-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700',
       )}
     >
@@ -52,18 +55,25 @@ function AddonCard({
         {addon.shortDescription}
       </p>
       <p className="mt-4 text-sm font-semibold text-brand-700 dark:text-brand-300">
-        {formatLandingPrice(addon.priceMonthly)}
+        {formatLandingPrice(addon.priceMonthly, currencyCode)}
       </p>
     </button>
   );
 }
 
-export function AddonExplorer() {
+export function AddonExplorer({
+  currencyCode = 'NGN',
+  addons: addonsProp,
+}: {
+  currencyCode?: string;
+  addons?: LandingAddon[];
+}) {
+  const catalog = addonsProp?.length ? addonsProp : LANDING_ADDONS;
   const [category, setCategory] = useState<LandingAddonCategory>('all');
   const [query, setQuery] = useState('');
   const addons = useMemo(
-    () => filterLandingAddons(category, query),
-    [category, query],
+    () => filterLandingAddons(catalog, category, query),
+    [catalog, category, query],
   );
   const [selectedSlug, setSelectedSlug] = useState<string>(
     addons[0]?.slug ?? '',
@@ -124,6 +134,7 @@ export function AddonExplorer() {
                 addon={addon}
                 selected={selected?.slug === addon.slug}
                 onSelect={() => setSelectedSlug(addon.slug)}
+                currencyCode={currencyCode}
               />
             ))}
             {addons.length === 0 ? (

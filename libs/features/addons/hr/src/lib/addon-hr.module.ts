@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { AuthModule } from '@saas/auth';
+import { NotificationsModule } from '@saas/notifications';
 import { PermissionsModule } from '@saas/permissions';
 import { TenancyModule } from '@saas/tenancy';
 import { HrAttendanceSettingsService } from './application/hr-attendance-settings.service';
@@ -20,7 +21,7 @@ import { HrEmployeesController } from './presentation/hr-employees.controller';
 import { HrPublicHolidaysController } from './presentation/hr-public-holidays.controller';
 
 @Module({
-  imports: [AuthModule, PermissionsModule, TenancyModule],
+  imports: [AuthModule, PermissionsModule, TenancyModule, NotificationsModule],
   controllers: [
     HrController,
     HrAttendanceController,
@@ -42,6 +43,6 @@ import { HrPublicHolidaysController } from './presentation/hr-public-holidays.co
     HrAttendanceService,
     HrAttendanceSettingsService,
   ],
-  exports: [hrAddonProvider],
+  exports: [hrAddonProvider, HrAttendanceService, HrAttendanceSettingsService],
 })
 export class AddonHrModule {}

@@ -54,7 +54,7 @@ export const PLATFORM_ENV_SECTIONS: PlatformEnvSectionDefinition[] = [
         key: 'DATABASE_URL',
         label: 'Database URL',
         secret: true,
-        placeholder: 'postgresql://user@localhost:5432/saas_properties',
+        placeholder: 'postgresql://user@localhost:5432/workspace_engine',
       },
     ],
   },
@@ -128,8 +128,26 @@ export const PLATFORM_ENV_SECTIONS: PlatformEnvSectionDefinition[] = [
   {
     id: 'email',
     label: 'Email',
-    description: 'Transactional email via Mailtrap or SMTP.',
+    description:
+      'Transactional email. Production uses Resend. Local/dev typically uses Mailtrap.',
     fields: [
+      {
+        key: 'EMAIL_PROVIDER',
+        label: 'Provider',
+        placeholder: 'resend | mailtrap | log',
+      },
+      { key: 'RESEND_API_KEY', label: 'Resend API key', secret: true },
+      {
+        key: 'RESEND_FROM_EMAIL',
+        label: 'Resend from email',
+        type: 'email',
+        placeholder: 'noreply@myworkspace.ng',
+      },
+      {
+        key: 'RESEND_FROM_NAME',
+        label: 'Resend from name',
+        placeholder: 'MyWorkspace',
+      },
       { key: 'MAILTRAP_API_TOKEN', label: 'Mailtrap API token', secret: true },
       { key: 'MAILTRAP_INBOX_ID', label: 'Mailtrap inbox ID' },
       {
@@ -137,8 +155,12 @@ export const PLATFORM_ENV_SECTIONS: PlatformEnvSectionDefinition[] = [
         label: 'Use Mailtrap sandbox',
         type: 'boolean',
       },
-      { key: 'MAILTRAP_FROM_EMAIL', label: 'From email', type: 'email' },
-      { key: 'MAILTRAP_FROM_NAME', label: 'From name' },
+      {
+        key: 'MAILTRAP_FROM_EMAIL',
+        label: 'Mailtrap from email',
+        type: 'email',
+      },
+      { key: 'MAILTRAP_FROM_NAME', label: 'Mailtrap from name' },
       { key: 'SMTP_HOST', label: 'SMTP host', placeholder: 'localhost' },
       {
         key: 'SMTP_PORT',

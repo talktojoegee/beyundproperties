@@ -1,12 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard — SaaS Properties Admin</title>
+    <title>Dashboard — Workspace Engine Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <script src="assets/admin-theme.js"></script>
     <link rel="stylesheet" href="assets/admin.css" />
   </head>
@@ -16,23 +19,95 @@
       <main class="main">
         <header class="topbar">
           <div class="topbar-left">
-            <button class="nav-toggle mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" onclick="Admin.toggleSidebar()">
-              <svg class="nav-toggle-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-              <svg class="nav-toggle-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <button
+              class="nav-toggle mobile-nav-toggle"
+              type="button"
+              aria-label="Open navigation"
+              aria-expanded="false"
+              onclick="Admin.toggleSidebar()"
+            >
+              <svg
+                class="nav-toggle-icon-open"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+              <svg
+                class="nav-toggle-icon-close"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
             </button>
             <div>
               <h2>Platform Control Centre</h2>
-              <p class="subtitle">Real-time monitoring for tenants, addons, infrastructure, and AI workloads.</p>
+              <p class="subtitle">
+                Real-time monitoring for tenants, addons, infrastructure, and AI
+                workloads.
+              </p>
             </div>
           </div>
           <div class="topbar-actions">
-            <button class="btn btn-ghost btn-icon theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme" onclick="Admin.toggleTheme()">
-              <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-              <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <button
+              class="btn btn-ghost btn-icon theme-toggle"
+              type="button"
+              aria-label="Toggle color theme"
+              title="Toggle theme"
+              onclick="Admin.toggleTheme()"
+            >
+              <svg
+                class="theme-icon theme-icon-light"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+              </svg>
+              <svg
+                class="theme-icon theme-icon-dark"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
             </button>
             <span class="pill live"><span class="dot"></span> Live</span>
             <span class="pill" id="last-refresh">Updated —</span>
-            <button class="btn btn-ghost" type="button" onclick="refreshDashboard()">Refresh</button>
+            <button
+              class="btn btn-ghost"
+              type="button"
+              onclick="refreshDashboard()"
+            >
+              Refresh
+            </button>
             <button class="btn btn-primary" type="button">Export report</button>
           </div>
         </header>
@@ -40,8 +115,17 @@
         <div class="main-inner">
           <div class="creative-banner mb-3">
             <div>
-              <h3>Creative Studio <span class="status planned"><span class="dot"></span> Planned</span></h3>
-              <p>Upcoming addon for avatar, image, and video AI generation — tenant quotas, model routing, and render pipeline monitoring will appear here.</p>
+              <h3>
+                Creative Studio
+                <span class="status planned"
+                  ><span class="dot"></span> Planned</span
+                >
+              </h3>
+              <p>
+                Upcoming addon for avatar, image, and video AI generation —
+                tenant quotas, model routing, and render pipeline monitoring
+                will appear here.
+              </p>
               <div class="creative-chips">
                 <span class="chip">Avatar generation</span>
                 <span class="chip">Image generation</span>
@@ -50,7 +134,9 @@
               </div>
             </div>
             <div>
-              <a class="btn btn-ghost" href="creative-studio.html">View module →</a>
+              <a class="btn btn-ghost" href="creative-studio.html"
+                >View module →</a
+              >
             </div>
           </div>
 
@@ -90,7 +176,9 @@
             <div class="card">
               <div class="card-header">
                 <h3>Infrastructure health</h3>
-                <span class="status healthy"><span class="dot"></span> Operational</span>
+                <span class="status healthy"
+                  ><span class="dot"></span> Operational</span
+                >
               </div>
               <div class="card-body">
                 <div class="service-list" id="service-list"></div>
@@ -102,12 +190,18 @@
             <div class="card">
               <div class="card-header">
                 <h3>Recent tenant activity</h3>
-                <span class="meta"><a class="link" href="tenants.html">View all →</a></span>
+                <span class="meta"
+                  ><a class="link" href="tenants.html">View all →</a></span
+                >
               </div>
               <div class="card-body table-wrap">
                 <table>
                   <thead>
-                    <tr><th>Tenant</th><th>Event</th><th>When</th></tr>
+                    <tr>
+                      <th>Tenant</th>
+                      <th>Event</th>
+                      <th>When</th>
+                    </tr>
                   </thead>
                   <tbody id="tenant-activity"></tbody>
                 </table>
@@ -116,7 +210,11 @@
             <div class="card">
               <div class="card-header">
                 <h3>Platform event feed</h3>
-                <span class="meta"><a class="link" href="metrics-logs.html">View logs →</a></span>
+                <span class="meta"
+                  ><a class="link" href="metrics-logs.html"
+                    >View logs →</a
+                  ></span
+                >
               </div>
               <div class="card-body">
                 <div class="feed" id="event-feed"></div>
@@ -135,20 +233,51 @@
         ['Skyline Rentals', 'Addon installed: Projects', '31m ago'],
       ];
       const EVENTS = [
-        { time: '22:34:12', msg: '<strong>api</strong> POST /auth/login — 200 (84ms)', tag: 'info' },
-        { time: '22:33:41', msg: '<strong>media</strong> Upload latency spike (>2s p95)', tag: 'warn' },
-        { time: '22:31:02', msg: '<strong>tenant</strong> skylinerentals — subscription renewed', tag: 'info' },
-        { time: '22:22:03', msg: '<strong>creative</strong> Module placeholder registered', tag: 'info' },
+        {
+          time: '22:34:12',
+          msg: '<strong>api</strong> POST /auth/login — 200 (84ms)',
+          tag: 'info',
+        },
+        {
+          time: '22:33:41',
+          msg: '<strong>media</strong> Upload latency spike (>2s p95)',
+          tag: 'warn',
+        },
+        {
+          time: '22:31:02',
+          msg: '<strong>tenant</strong> skylinerentals — subscription renewed',
+          tag: 'info',
+        },
+        {
+          time: '22:22:03',
+          msg: '<strong>creative</strong> Module placeholder registered',
+          tag: 'info',
+        },
       ];
-      document.getElementById('tenant-activity').innerHTML = ACTIVITY.map((r) => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td class="mono">${r[2]}</td></tr>`).join('');
+      document.getElementById('tenant-activity').innerHTML = ACTIVITY.map(
+        (r) =>
+          `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td class="mono">${r[2]}</td></tr>`,
+      ).join('');
       Admin.renderServices('service-list');
       Admin.renderFeed('event-feed', EVENTS);
-      Admin.renderChart('api-chart', [32, 18, 45, 78, 92, 68, 55], ['00', '04', '08', '12', '16', '20', 'now']);
+      Admin.renderChart(
+        'api-chart',
+        [32, 18, 45, 78, 92, 68, 55],
+        ['00', '04', '08', '12', '16', '20', 'now'],
+      );
       function refreshDashboard() {
-        document.getElementById('kpi-users').textContent = 342 + Math.floor(Math.random() * 40) - 20;
-        document.getElementById('kpi-latency').textContent = 70 + Math.floor(Math.random() * 30) + 'ms';
+        document.getElementById('kpi-users').textContent =
+          342 + Math.floor(Math.random() * 40) - 20;
+        document.getElementById('kpi-latency').textContent =
+          70 + Math.floor(Math.random() * 30) + 'ms';
         Admin.touchRefresh();
-        Admin.renderChart('api-chart', [32, 18, 45, 78, 92, 68, 55].map((v) => v + Math.floor(Math.random() * 10)), ['00', '04', '08', '12', '16', '20', 'now']);
+        Admin.renderChart(
+          'api-chart',
+          [32, 18, 45, 78, 92, 68, 55].map(
+            (v) => v + Math.floor(Math.random() * 10),
+          ),
+          ['00', '04', '08', '12', '16', '20', 'now'],
+        );
       }
     </script>
   </body>

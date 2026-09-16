@@ -53,6 +53,10 @@ export const CREATOR_STUDIO_FEATURES = [
   'textToVideo',
   'imageToVideo',
   'textToMusic',
+  'generateLyrics',
+  'generatePersona',
+  'createMusicVideo',
+  'generateMusicCover',
 ] as const;
 
 export type CreatorStudioFeature = (typeof CREATOR_STUDIO_FEATURES)[number];
@@ -66,6 +70,10 @@ export const CREATOR_STUDIO_FEATURE_LABELS: Record<
   textToVideo: 'Text to Video',
   imageToVideo: 'Image to Video',
   textToMusic: 'Text to Music',
+  generateLyrics: 'Generate Lyrics',
+  generatePersona: 'Generate Persona',
+  createMusicVideo: 'Music Video',
+  generateMusicCover: 'Music Cover',
 };
 
 export type CreatorFeatureFlag =

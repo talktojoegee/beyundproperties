@@ -6,7 +6,7 @@ export function LahomesFooter() {
       <div className="container-fluid">
         <div className="row">
           <div className="col-12 text-center">
-            © {year} SaaS Properties. Property management platform.
+            © {year} Workspace Engine. Property management platform.
           </div>
         </div>
       </div>

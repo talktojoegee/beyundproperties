@@ -19,6 +19,7 @@ import {
   Textarea,
 } from '@saas/ui';
 import { CreditCard, Globe, Palette, Search, UserCircle } from 'lucide-react';
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { resolveApiAssetUrl } from '../../../lib/property-utils';
 
@@ -55,6 +56,12 @@ const TABS: Array<{
     icon: CreditCard,
   },
 ];
+
+const SETTINGS_LINKS = [
+  { href: '/dashboard/settings', label: 'Workspace' },
+  { href: '/dashboard/settings/team-access', label: 'Team access' },
+  { href: '/dashboard/settings/roles', label: 'Roles & permissions' },
+] as const;
 
 export default function SettingsPage() {
   const { data, isLoading } = useTenantSettings();
@@ -248,6 +255,25 @@ export default function SettingsPage() {
         description="Configure your organization profile, branding, payments, and discovery settings."
       />
 
+      <div className="mb-6 flex flex-wrap gap-2">
+        {SETTINGS_LINKS.map((link) => {
+          const active = link.href === '/dashboard/settings';
+          return (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                active
+                  ? 'bg-brand-600 text-white'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
+              }`}
+            >
+              {link.label}
+            </Link>
+          );
+        })}
+      </div>
+
       <div className="grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
         <Card>
           <CardBody className="space-y-1 p-2">
@@ -354,7 +380,7 @@ export default function SettingsPage() {
                     </div>
                     <ImageUploadField
                       label="Logo"
-                      description="Shown in the sidebar and login screens."
+                      description="Shown in the sidebar and login screens. Leave empty to use the platform default logo."
                       value={branding.logoUrl}
                       previewUrl={
                         branding.logoUrl
