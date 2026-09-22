@@ -52,6 +52,7 @@ import {
 import { ContentCreatorController } from './presentation/content-creator.controller';
 import { ContentCreatorStudioController } from './presentation/content-creator-studio.controller';
 import { PoyoWebhookController } from './presentation/poyo-webhook.controller';
+import { YoutubeThumbnailModule } from './youtube-thumbnail/youtube-thumbnail.module';
 
 @Module({
   imports: [
@@ -59,6 +60,7 @@ import { PoyoWebhookController } from './presentation/poyo-webhook.controller';
     TenancyModule,
     PermissionsModule,
     AddonAiAssistantModule,
+    YoutubeThumbnailModule,
   ],
   controllers: [
     ContentCreatorController,
@@ -109,6 +111,6 @@ import { PoyoWebhookController } from './presentation/poyo-webhook.controller';
     LinkedInSocialProvider,
     SocialProviderRegistry,
   ],
-  exports: [contentCreatorAddonProvider],
+  exports: [contentCreatorAddonProvider, YoutubeThumbnailModule],
 })
 export class AddonContentCreatorModule {}

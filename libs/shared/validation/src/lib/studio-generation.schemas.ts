@@ -5,6 +5,7 @@ import { paginationSchema } from './property.schemas';
 export const studioFeatureNameEnum = z.enum([
   'textToImage',
   'imageToImage',
+  'youtubeThumbnail',
   'textToVideo',
   'imageToVideo',
   'textToMusic',

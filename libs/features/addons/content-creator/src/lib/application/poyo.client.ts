@@ -2,9 +2,14 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { EnvConfig } from '@saas/config';
 
+export type PoyoChatContentPart =
+  | { type: 'text'; text: string }
+  | { type: 'image_url'; image_url: { url: string } };
+
 export interface PoyoChatMessage {
   role: 'system' | 'user' | 'assistant';
-  content: string;
+  /** Content parts enable vision requests; plain strings stay valid for text-only calls. */
+  content: string | PoyoChatContentPart[];
 }
 
 export interface PoyoChatCompletionRequest {

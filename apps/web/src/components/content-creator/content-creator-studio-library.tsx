@@ -234,6 +234,8 @@ function domainFallbackTitle(featureName?: string): string | null {
       return 'Music video';
     case 'generatePersona':
       return 'Music persona';
+    case 'youtubeThumbnail':
+      return 'YouTube thumbnail';
     default:
       return null;
   }

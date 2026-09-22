@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://daistudio.ai/schemas/thumbnail-director-request-v2.2.json",
+  "title": "DAI Thumbnail Director Request v2.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "operationMode",
+    "sourceMode",
+    "topic",
+    "outputStyle",
+    "emotion",
+    "aspectRatio",
+    "textMode",
+    "assets",
+    "compositorCapabilities",
+    "rendererCapabilities"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "operationMode": {
+      "enum": ["explore", "plan", "revise"]
+    },
+    "sourceMode": {
+      "enum": ["create_from_idea", "start_with_image"]
+    },
+    "topic": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 2000
+    },
+    "videoTitle": {
+      "type": ["string", "null"],
+      "maxLength": 500
+    },
+    "audience": {
+      "type": ["string", "null"],
+      "maxLength": 500
+    },
+    "outputStyle": {
+      "enum": ["bold_viral", "clean_premium", "cinematic", "educational"]
+    },
+    "emotion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "aspectRatio": {
+      "enum": ["16:9", "9:16"]
+    },
+    "textMode": {
+      "enum": ["ai_suggested", "custom", "none"]
+    },
+    "selectedHeadline": {
+      "type": ["string", "null"],
+      "maxLength": 160
+    },
+    "variations": {
+      "enum": [1, 2, 4],
+      "default": 1
+    },
+    "brandVaultId": {
+      "type": ["string", "null"],
+      "maxLength": 128
+    },
+    "priorPlanId": {
+      "type": ["string", "null"],
+      "maxLength": 128
+    },
+    "assets": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["assetId", "role"],
+        "properties": {
+          "assetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "role": {
+            "enum": [
+              "main_visual",
+              "person",
+              "product",
+              "object",
+              "logo",
+              "reference_thumbnail"
+            ]
+          },
+          "mustAppear": {
+            "type": "boolean"
+          },
+          "mustPreserveIdentity": {
+            "type": "boolean"
+          },
+          "mustPreserveGeometry": {
+            "type": "boolean"
+          },
+          "allowedTransformations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "maxItems": 20
+          },
+          "forbiddenTransformations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "maxItems": 20
+          }
+        }
+      }
+    },
+    "compositorCapabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "supportedFontKeys",
+        "supportsStroke",
+        "supportsShadow",
+        "supportsHighlightWords",
+        "supportsGradientPanel",
+        "supportsLogoPlacement",
+        "supportsGraphicShapes",
+        "allowedGraphicShapes",
+        "maxTextLines",
+        "maxLayers"
+      ],
+      "properties": {
+        "supportedFontKeys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "supportsStroke": {
+          "type": "boolean"
+        },
+        "supportsShadow": {
+          "type": "boolean"
+        },
+        "supportsHighlightWords": {
+          "type": "boolean"
+        },
+        "supportsGradientPanel": {
+          "type": "boolean"
+        },
+        "supportsLogoPlacement": {
+          "type": "boolean"
+        },
+        "supportsGraphicShapes": {
+          "type": "boolean"
+        },
+        "allowedGraphicShapes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "maxTextLines": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "maxLayers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      }
+    },
+    "rendererCapabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rendererKey",
+        "supportsTextToImage",
+        "supportsEdit",
+        "maxInputImages",
+        "supportedAspectRatios"
+      ],
+      "properties": {
+        "rendererKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supportsTextToImage": {
+          "type": "boolean"
+        },
+        "supportsEdit": {
+          "type": "boolean"
+        },
+        "maxInputImages": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        },
+        "supportedAspectRatios": {
+          "type": "array",
+          "items": {
+            "enum": ["16:9", "9:16"]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "sourceMode": {
+            "const": "start_with_image"
+          }
+        },
+        "required": ["sourceMode"]
+      },
+      "then": {
+        "properties": {
+          "assets": {
+            "contains": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "const": "main_visual"
+                }
+              },
+              "required": ["role"]
+            },
+            "minContains": 1,
+            "maxContains": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "textMode": {
+            "const": "custom"
+          }
+        },
+        "required": ["textMode"]
+      },
+      "then": {
+        "required": ["selectedHeadline"],
+        "properties": {
+          "selectedHeadline": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operationMode": {
+            "const": "revise"
+          }
+        },
+        "required": ["operationMode"]
+      },
+      "then": {
+        "required": ["priorPlanId"]
+      }
+    }
+  ]
+}
