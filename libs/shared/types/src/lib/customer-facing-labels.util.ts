@@ -28,6 +28,7 @@ const FEATURE_FALLBACK_LABELS: Record<string, string> = {
   generateMusicCover: 'Music Cover',
   textToImage: 'Image Model',
   imageToImage: 'Image Edit Model',
+  youtubeThumbnail: 'YouTube Thumbnail',
   textToVideo: 'Video Model',
   imageToVideo: 'Video Edit Model',
   textToSpeech: 'Voice Model',

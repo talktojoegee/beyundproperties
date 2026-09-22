@@ -15,14 +15,16 @@ function ImageStudioPage() {
   return (
     <ContentCreatorAddonGate
       title="Image Studio"
-      description="Generate images from prompts or transform existing visuals."
+      description="Generate images from prompts, transform existing visuals, or create high-CTR YouTube thumbnails."
       hideHeader
     >
       <ContentCreatorStudioWorkspace
         domain="Image"
         returnTo={returnTo}
         initialFeature={
-          feature === 'imageToImage' || feature === 'textToImage'
+          feature === 'imageToImage' ||
+          feature === 'textToImage' ||
+          feature === 'youtubeThumbnail'
             ? feature
             : undefined
         }

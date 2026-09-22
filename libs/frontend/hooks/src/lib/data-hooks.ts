@@ -12506,3 +12506,163 @@ export function useAttachCreatorStudioJobToPost() {
     },
   });
 }
+
+/** —— YouTube Thumbnail Studio (dedicated PoYo image + Claude pipeline) —— */
+
+export type YoutubeThumbnailAspectRatioOption = {
+  ratio: string;
+  label: string;
+  description?: string;
+  imageSize?: { width: number; height: number };
+};
+
+export type YoutubeThumbnailCatalogDto = {
+  aspectRatios: Array<string | YoutubeThumbnailAspectRatioOption>;
+  emotions: string[];
+  styles: string[];
+  variationCounts: number[];
+  creditsPerVariationEstimate: number;
+  suggestTitleCredits?: number;
+  textRenderingDefault: string;
+  headlineModes: string[];
+  modelTiers: string[];
+  referenceMatchModes: string[];
+  productVersion?: string;
+};
+
+export type YoutubeThumbnailHeadlineOption = {
+  text: string;
+  role: 'primary' | 'alternative' | 'experimental';
+  reason: string;
+};
+
+export type YoutubeThumbnailSuggestHeadlinesDto = {
+  headlines: string[];
+  options: YoutubeThumbnailHeadlineOption[];
+  source: 'headline_assistant' | 'legacy_fallback';
+  creditsCharged?: number;
+};
+
+export type YoutubeThumbnailSubmitInput = {
+  mode: 'idea' | 'image';
+  topic: string;
+  emotion: string;
+  style: string;
+  aspectRatio: string;
+  variations?: 1 | 2 | 4;
+  includeTextOverlay: boolean;
+  headline?: string;
+  headlineMode?: string;
+  videoTitle?: string;
+  audience?: string;
+  userNotes?: string;
+  imageUrl?: string;
+  logoUrl?: string;
+  referenceImageUrl?: string;
+  referenceType?: string;
+  referenceThumbnailUrl?: string;
+  textRendering?: 'model' | 'dai-compositor';
+  preservePerson: boolean;
+  requestKey?: string;
+};
+
+export type YoutubeThumbnailSubmitResponseDto = {
+  jobId: string;
+  status: 'queued';
+  creditEstimate: number;
+  planId?: string;
+  requestKey?: string;
+};
+
+export type YoutubeThumbnailVariationDto = {
+  variationId: string;
+  status: string;
+  outputAssetId?: string | null;
+  publicMessage?: string | null;
+  qualityGate?: unknown;
+};
+
+export type YoutubeThumbnailJobDto = {
+  jobId: string;
+  status: 'queued' | 'processing' | 'completed' | 'failed';
+  jobStatus?: string;
+  outputUrls: string[];
+  variations?: YoutubeThumbnailVariationDto[];
+  progress?: {
+    currentVariation?: number;
+    totalVariations?: number;
+    message?: string;
+  } | null;
+  creditEstimate?: number;
+  error?: string;
+  createdAt?: string;
+  updatedAt?: string;
+};
+
+export function useYoutubeThumbnailCatalog(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['youtube-thumbnail', 'catalog'],
+    queryFn: () =>
+      getApiClient().get<YoutubeThumbnailCatalogDto>(
+        '/youtube-thumbnail/catalog',
+      ),
+    enabled: canFetch,
+    staleTime: 5 * 60_000,
+  });
+}
+
+export function useSuggestYoutubeThumbnailHeadlines() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: {
+      topic: string;
+      style?: string;
+      emotion?: string;
+      videoTitle?: string;
+      intent?: 'suggest' | 'refine';
+      existingHeadline?: string;
+    }) =>
+      getApiClient().post<YoutubeThumbnailSuggestHeadlinesDto>(
+        '/youtube-thumbnail/suggest-headlines',
+        input,
+      ),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['ai', 'credits'] });
+    },
+  });
+}
+
+export function useSubmitYoutubeThumbnail() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: YoutubeThumbnailSubmitInput) =>
+      getApiClient().post<YoutubeThumbnailSubmitResponseDto>(
+        '/youtube-thumbnail',
+        input,
+      ),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['ai', 'credits'] });
+      await queryClient.invalidateQueries({
+        queryKey: ['youtube-thumbnail', 'jobs'],
+      });
+    },
+  });
+}
+
+export function useYoutubeThumbnailJob(jobId: string | null, enabled = true) {
+  const canFetch = useAuthQueryEnabled(Boolean(jobId) && enabled);
+  return useQuery({
+    queryKey: ['youtube-thumbnail', 'job', jobId],
+    queryFn: () =>
+      getApiClient().get<YoutubeThumbnailJobDto>(
+        `/youtube-thumbnail/jobs/${jobId}`,
+      ),
+    enabled: canFetch,
+    refetchInterval: (query) => {
+      const status = query.state.data?.status;
+      if (!status) return false;
+      return status === 'queued' || status === 'processing' ? 4000 : false;
+    },
+  });
+}

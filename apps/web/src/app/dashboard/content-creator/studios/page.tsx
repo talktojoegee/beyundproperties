@@ -23,7 +23,7 @@ const studios = [
   {
     title: 'Image Studio',
     description:
-      'Text-to-image and image-to-image — product shots, social visuals, and creative remixes.',
+      'Text-to-image, image-to-image, and YouTube thumbnails — product shots, social visuals, and high-CTR covers.',
     href: '/dashboard/content-creator/studios/image',
     icon: ImageIcon,
     accent: 'from-brand-500/15 to-rose-500/10',

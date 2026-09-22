@@ -50,6 +50,7 @@ export const CREATOR_FEATURE_FLAGS = {
 export const CREATOR_STUDIO_FEATURES = [
   'textToImage',
   'imageToImage',
+  'youtubeThumbnail',
   'textToVideo',
   'imageToVideo',
   'textToMusic',
@@ -67,6 +68,7 @@ export const CREATOR_STUDIO_FEATURE_LABELS: Record<
 > = {
   textToImage: 'Text to Image',
   imageToImage: 'Image to Image',
+  youtubeThumbnail: 'YouTube Thumbnail',
   textToVideo: 'Text to Video',
   imageToVideo: 'Image to Video',
   textToMusic: 'Text to Music',
