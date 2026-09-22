@@ -203,9 +203,7 @@ function readJobPayload(
   return value as unknown as StoredThumbnailJob;
 }
 
-function legacyRequestId(
-  value: Prisma.JsonValue | null,
-): {
+function legacyRequestId(value: Prisma.JsonValue | null): {
   requestId: string;
   endpoint: string;
   input: ThumbnailInput;
@@ -252,7 +250,9 @@ export class YoutubeThumbnailService {
     private readonly library: ThumbnailLibraryService,
   ) {}
 
-  getCatalog() {
+  async getCatalog() {
+    const creditsPerVariation =
+      await this.credits.getYoutubeThumbnailUnitCredits();
     return {
       ...getThumbnailCatalog(),
       productVersion: '1.3',
@@ -262,6 +262,7 @@ export class YoutubeThumbnailService {
         'Claude Creative Director (integrated brief) → GPT Image simultaneous artwork+typography → QA/squint → ExactTextFallback only on text-free canvas',
       modelNotice:
         'Artwork and typography are generated together in one image-model pass. Deterministic compositor is ExactTextFallback only — never the primary design path.',
+      creditsPerVariationEstimate: creditsPerVariation,
       suggestTitleCredits: 0.1,
     };
   }

@@ -5,6 +5,7 @@ const POYO_PROVIDER_NAME = 'PoYo';
 const FEATURE_SEEDS = [
   { domain: 'Image' as const, featureName: 'textToImage' },
   { domain: 'Image' as const, featureName: 'imageToImage' },
+  { domain: 'Image' as const, featureName: 'youtubeThumbnail' },
   { domain: 'Video' as const, featureName: 'textToVideo' },
   { domain: 'Video' as const, featureName: 'imageToVideo' },
   { domain: 'Audio' as const, featureName: 'textToMusic' },
@@ -98,6 +99,18 @@ const REGISTRY_SEEDS: RegistrySeed[] = [
     creditsPerGen: 0.01,
     providerCostUsd: 0.01,
     avgGenTimeSec: 30,
+    reference: 'https://poyo.ai/models/gpt-image-2',
+  },
+  {
+    displayName: 'YouTube Thumbnail',
+    providerModelId: 'gpt-image-2',
+    domain: 'Image',
+    featureName: 'youtubeThumbnail',
+    familyName: 'GPT Image',
+    maxResolution: '1080p',
+    creditsPerGen: 1,
+    providerCostUsd: 0.04,
+    avgGenTimeSec: 180,
     reference: 'https://poyo.ai/models/gpt-image-2',
   },
 
@@ -683,7 +696,13 @@ export async function seedModelRegistry(tx: Prisma.TransactionClient) {
     if (existing) {
       await tx.modelRegistryEntry.update({
         where: { id: existing.id },
-        data,
+        data: {
+          ...data,
+          // Admin-tuned YouTube Thumbnail rates must survive re-seed.
+          ...(entry.featureName === 'youtubeThumbnail'
+            ? { creditsPerGen: existing.creditsPerGen }
+            : {}),
+        },
       });
     } else {
       await tx.modelRegistryEntry.create({ data });
