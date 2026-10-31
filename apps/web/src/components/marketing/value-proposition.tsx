@@ -10,15 +10,15 @@ const CARDS = [
   },
   {
     icon: Layers,
-    title: 'Add As You Grow',
+    title: 'Operate From One Workspace',
     description:
-      'Activate additional addons whenever your operations, teams, or departments need them.',
+      'Properties, people, finance, projects, and AI are included — use the modules that match how you work.',
   },
   {
     icon: Wallet,
-    title: 'Pay for What You Use',
+    title: 'One Connected Product',
     description:
-      'Avoid paying for an entire software package when you only need specific capabilities.',
+      'Stop stitching together separate tools. Every module shares the same people, data, and permissions.',
   },
   {
     icon: Scale,
@@ -35,7 +35,7 @@ export function ValueProposition() {
         <SectionHeading
           eyebrow="Why it is different"
           title="Everything Your Business Needs. Nothing You Don't."
-          description="A modular business platform where your workspace grows with you — one account, one organization, and addons you control."
+          description="A connected business platform where properties, people, finance, and operations live in one workspace."
         />
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">

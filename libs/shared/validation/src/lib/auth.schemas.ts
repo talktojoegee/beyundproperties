@@ -128,6 +128,16 @@ export const changePasswordSchema = z.object({
   newPassword: passwordSchema,
 });
 
+export const wallpaperPreferenceSchema = z.object({
+  source: z.enum(['none', 'preset', 'custom']),
+  presetId: z.string().max(64).nullable().optional(),
+  customUrl: z.string().max(2048).nullable().optional(),
+});
+
+export const updateUiPreferencesSchema = z.object({
+  wallpaper: wallpaperPreferenceSchema,
+});
+
 export type RegisterFormInput = z.infer<typeof registerFormSchema>;
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
@@ -138,3 +148,9 @@ export type ResetPasswordFormInput = z.infer<typeof resetPasswordFormSchema>;
 export type VerifyEmailInput = z.infer<typeof verifyEmailSchema>;
 export type ResendVerificationInput = z.infer<typeof resendVerificationSchema>;
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
+export type WallpaperPreferenceInput = z.infer<
+  typeof wallpaperPreferenceSchema
+>;
+export type UpdateUiPreferencesInput = z.infer<
+  typeof updateUiPreferencesSchema
+>;

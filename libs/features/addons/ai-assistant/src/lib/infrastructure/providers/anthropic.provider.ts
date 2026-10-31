@@ -24,16 +24,40 @@ export class AnthropicProvider implements AiProviderInterface {
     }
 
     const systemMessages = options.messages.filter((m) => m.role === 'system');
-    const nonSystemMessages = options.messages.filter((m) => m.role !== 'system');
+    const nonSystemMessages = options.messages.filter(
+      (m) => m.role !== 'system',
+    );
 
     const body: Record<string, unknown> = {
       model: options.model,
       max_tokens: options.maxTokens ?? 4096,
       system: systemMessages.map((m) => m.content).join('\n\n') || undefined,
-      messages: nonSystemMessages.map((message) => ({
-        role: message.role === 'assistant' ? 'assistant' : 'user',
-        content: message.content,
-      })),
+      messages: nonSystemMessages.map((message) => {
+        if (message.role !== 'assistant' && message.images?.length) {
+          return {
+            role: 'user' as const,
+            content: [
+              ...message.images.map((image) => ({
+                type: 'image',
+                source: {
+                  type: 'base64',
+                  media_type: image.mimeType,
+                  data: image.dataBase64,
+                },
+              })),
+              {
+                type: 'text',
+                text: message.content || 'Describe this property.',
+              },
+            ],
+          };
+        }
+
+        return {
+          role: message.role === 'assistant' ? 'assistant' : 'user',
+          content: message.content,
+        };
+      }),
       temperature: options.temperature ?? 0.2,
     };
 
@@ -65,14 +89,21 @@ export class AnthropicProvider implements AiProviderInterface {
     const payload = (await response.json()) as {
       content: Array<
         | { type: 'text'; text: string }
-        | { type: 'tool_use'; id: string; name: string; input: Record<string, unknown> }
+        | {
+            type: 'tool_use';
+            id: string;
+            name: string;
+            input: Record<string, unknown>;
+          }
       >;
       usage?: { input_tokens?: number; output_tokens?: number };
       stop_reason?: string | null;
     };
 
     const textParts = payload.content
-      .filter((part): part is { type: 'text'; text: string } => part.type === 'text')
+      .filter(
+        (part): part is { type: 'text'; text: string } => part.type === 'text',
+      )
       .map((part) => part.text)
       .join('\n');
 

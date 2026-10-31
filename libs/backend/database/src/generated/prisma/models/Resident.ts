@@ -236,6 +236,8 @@ export type ResidentWhereInput = {
   deletedAt?: Prisma.DateTimeNullableFilter<"Resident"> | Date | string | null
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   leases?: Prisma.LeaseListRelationFilter
+  portalAccess?: Prisma.XOR<Prisma.ResidentPortalAccessNullableScalarRelationFilter, Prisma.ResidentPortalAccessWhereInput> | null
+  renewalRequests?: Prisma.LeaseRenewalRequestListRelationFilter
 }
 
 export type ResidentOrderByWithRelationInput = {
@@ -253,6 +255,8 @@ export type ResidentOrderByWithRelationInput = {
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   tenant?: Prisma.TenantOrderByWithRelationInput
   leases?: Prisma.LeaseOrderByRelationAggregateInput
+  portalAccess?: Prisma.ResidentPortalAccessOrderByWithRelationInput
+  renewalRequests?: Prisma.LeaseRenewalRequestOrderByRelationAggregateInput
 }
 
 export type ResidentWhereUniqueInput = Prisma.AtLeast<{
@@ -273,6 +277,8 @@ export type ResidentWhereUniqueInput = Prisma.AtLeast<{
   deletedAt?: Prisma.DateTimeNullableFilter<"Resident"> | Date | string | null
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   leases?: Prisma.LeaseListRelationFilter
+  portalAccess?: Prisma.XOR<Prisma.ResidentPortalAccessNullableScalarRelationFilter, Prisma.ResidentPortalAccessWhereInput> | null
+  renewalRequests?: Prisma.LeaseRenewalRequestListRelationFilter
 }, "id">
 
 export type ResidentOrderByWithAggregationInput = {
@@ -325,6 +331,8 @@ export type ResidentCreateInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutResidentsInput
   leases?: Prisma.LeaseCreateNestedManyWithoutResidentInput
+  portalAccess?: Prisma.ResidentPortalAccessCreateNestedOneWithoutResidentInput
+  renewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutResidentInput
 }
 
 export type ResidentUncheckedCreateInput = {
@@ -341,6 +349,8 @@ export type ResidentUncheckedCreateInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   leases?: Prisma.LeaseUncheckedCreateNestedManyWithoutResidentInput
+  portalAccess?: Prisma.ResidentPortalAccessUncheckedCreateNestedOneWithoutResidentInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutResidentInput
 }
 
 export type ResidentUpdateInput = {
@@ -357,6 +367,8 @@ export type ResidentUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutResidentsNestedInput
   leases?: Prisma.LeaseUpdateManyWithoutResidentNestedInput
+  portalAccess?: Prisma.ResidentPortalAccessUpdateOneWithoutResidentNestedInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutResidentNestedInput
 }
 
 export type ResidentUncheckedUpdateInput = {
@@ -373,6 +385,8 @@ export type ResidentUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   leases?: Prisma.LeaseUncheckedUpdateManyWithoutResidentNestedInput
+  portalAccess?: Prisma.ResidentPortalAccessUncheckedUpdateOneWithoutResidentNestedInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutResidentNestedInput
 }
 
 export type ResidentCreateManyInput = {
@@ -533,6 +547,34 @@ export type ResidentUpdateOneRequiredWithoutLeasesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ResidentUpdateToOneWithWhereWithoutLeasesInput, Prisma.ResidentUpdateWithoutLeasesInput>, Prisma.ResidentUncheckedUpdateWithoutLeasesInput>
 }
 
+export type ResidentCreateNestedOneWithoutPortalAccessInput = {
+  create?: Prisma.XOR<Prisma.ResidentCreateWithoutPortalAccessInput, Prisma.ResidentUncheckedCreateWithoutPortalAccessInput>
+  connectOrCreate?: Prisma.ResidentCreateOrConnectWithoutPortalAccessInput
+  connect?: Prisma.ResidentWhereUniqueInput
+}
+
+export type ResidentUpdateOneRequiredWithoutPortalAccessNestedInput = {
+  create?: Prisma.XOR<Prisma.ResidentCreateWithoutPortalAccessInput, Prisma.ResidentUncheckedCreateWithoutPortalAccessInput>
+  connectOrCreate?: Prisma.ResidentCreateOrConnectWithoutPortalAccessInput
+  upsert?: Prisma.ResidentUpsertWithoutPortalAccessInput
+  connect?: Prisma.ResidentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ResidentUpdateToOneWithWhereWithoutPortalAccessInput, Prisma.ResidentUpdateWithoutPortalAccessInput>, Prisma.ResidentUncheckedUpdateWithoutPortalAccessInput>
+}
+
+export type ResidentCreateNestedOneWithoutRenewalRequestsInput = {
+  create?: Prisma.XOR<Prisma.ResidentCreateWithoutRenewalRequestsInput, Prisma.ResidentUncheckedCreateWithoutRenewalRequestsInput>
+  connectOrCreate?: Prisma.ResidentCreateOrConnectWithoutRenewalRequestsInput
+  connect?: Prisma.ResidentWhereUniqueInput
+}
+
+export type ResidentUpdateOneRequiredWithoutRenewalRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.ResidentCreateWithoutRenewalRequestsInput, Prisma.ResidentUncheckedCreateWithoutRenewalRequestsInput>
+  connectOrCreate?: Prisma.ResidentCreateOrConnectWithoutRenewalRequestsInput
+  upsert?: Prisma.ResidentUpsertWithoutRenewalRequestsInput
+  connect?: Prisma.ResidentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ResidentUpdateToOneWithWhereWithoutRenewalRequestsInput, Prisma.ResidentUpdateWithoutRenewalRequestsInput>, Prisma.ResidentUncheckedUpdateWithoutRenewalRequestsInput>
+}
+
 export type ResidentCreateWithoutTenantInput = {
   id?: string
   firstName: string
@@ -546,6 +588,8 @@ export type ResidentCreateWithoutTenantInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   leases?: Prisma.LeaseCreateNestedManyWithoutResidentInput
+  portalAccess?: Prisma.ResidentPortalAccessCreateNestedOneWithoutResidentInput
+  renewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutResidentInput
 }
 
 export type ResidentUncheckedCreateWithoutTenantInput = {
@@ -561,6 +605,8 @@ export type ResidentUncheckedCreateWithoutTenantInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   leases?: Prisma.LeaseUncheckedCreateNestedManyWithoutResidentInput
+  portalAccess?: Prisma.ResidentPortalAccessUncheckedCreateNestedOneWithoutResidentInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutResidentInput
 }
 
 export type ResidentCreateOrConnectWithoutTenantInput = {
@@ -620,6 +666,8 @@ export type ResidentCreateWithoutLeasesInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutResidentsInput
+  portalAccess?: Prisma.ResidentPortalAccessCreateNestedOneWithoutResidentInput
+  renewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutResidentInput
 }
 
 export type ResidentUncheckedCreateWithoutLeasesInput = {
@@ -635,6 +683,8 @@ export type ResidentUncheckedCreateWithoutLeasesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  portalAccess?: Prisma.ResidentPortalAccessUncheckedCreateNestedOneWithoutResidentInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutResidentInput
 }
 
 export type ResidentCreateOrConnectWithoutLeasesInput = {
@@ -666,6 +716,8 @@ export type ResidentUpdateWithoutLeasesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutResidentsNestedInput
+  portalAccess?: Prisma.ResidentPortalAccessUpdateOneWithoutResidentNestedInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutResidentNestedInput
 }
 
 export type ResidentUncheckedUpdateWithoutLeasesInput = {
@@ -681,6 +733,176 @@ export type ResidentUncheckedUpdateWithoutLeasesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  portalAccess?: Prisma.ResidentPortalAccessUncheckedUpdateOneWithoutResidentNestedInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutResidentNestedInput
+}
+
+export type ResidentCreateWithoutPortalAccessInput = {
+  id?: string
+  firstName: string
+  middleName?: string | null
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  alternatePhone?: string | null
+  profile?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutResidentsInput
+  leases?: Prisma.LeaseCreateNestedManyWithoutResidentInput
+  renewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutResidentInput
+}
+
+export type ResidentUncheckedCreateWithoutPortalAccessInput = {
+  id?: string
+  tenantId: string
+  firstName: string
+  middleName?: string | null
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  alternatePhone?: string | null
+  profile?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  leases?: Prisma.LeaseUncheckedCreateNestedManyWithoutResidentInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutResidentInput
+}
+
+export type ResidentCreateOrConnectWithoutPortalAccessInput = {
+  where: Prisma.ResidentWhereUniqueInput
+  create: Prisma.XOR<Prisma.ResidentCreateWithoutPortalAccessInput, Prisma.ResidentUncheckedCreateWithoutPortalAccessInput>
+}
+
+export type ResidentUpsertWithoutPortalAccessInput = {
+  update: Prisma.XOR<Prisma.ResidentUpdateWithoutPortalAccessInput, Prisma.ResidentUncheckedUpdateWithoutPortalAccessInput>
+  create: Prisma.XOR<Prisma.ResidentCreateWithoutPortalAccessInput, Prisma.ResidentUncheckedCreateWithoutPortalAccessInput>
+  where?: Prisma.ResidentWhereInput
+}
+
+export type ResidentUpdateToOneWithWhereWithoutPortalAccessInput = {
+  where?: Prisma.ResidentWhereInput
+  data: Prisma.XOR<Prisma.ResidentUpdateWithoutPortalAccessInput, Prisma.ResidentUncheckedUpdateWithoutPortalAccessInput>
+}
+
+export type ResidentUpdateWithoutPortalAccessInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutResidentsNestedInput
+  leases?: Prisma.LeaseUpdateManyWithoutResidentNestedInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutResidentNestedInput
+}
+
+export type ResidentUncheckedUpdateWithoutPortalAccessInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  leases?: Prisma.LeaseUncheckedUpdateManyWithoutResidentNestedInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutResidentNestedInput
+}
+
+export type ResidentCreateWithoutRenewalRequestsInput = {
+  id?: string
+  firstName: string
+  middleName?: string | null
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  alternatePhone?: string | null
+  profile?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant: Prisma.TenantCreateNestedOneWithoutResidentsInput
+  leases?: Prisma.LeaseCreateNestedManyWithoutResidentInput
+  portalAccess?: Prisma.ResidentPortalAccessCreateNestedOneWithoutResidentInput
+}
+
+export type ResidentUncheckedCreateWithoutRenewalRequestsInput = {
+  id?: string
+  tenantId: string
+  firstName: string
+  middleName?: string | null
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  alternatePhone?: string | null
+  profile?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  leases?: Prisma.LeaseUncheckedCreateNestedManyWithoutResidentInput
+  portalAccess?: Prisma.ResidentPortalAccessUncheckedCreateNestedOneWithoutResidentInput
+}
+
+export type ResidentCreateOrConnectWithoutRenewalRequestsInput = {
+  where: Prisma.ResidentWhereUniqueInput
+  create: Prisma.XOR<Prisma.ResidentCreateWithoutRenewalRequestsInput, Prisma.ResidentUncheckedCreateWithoutRenewalRequestsInput>
+}
+
+export type ResidentUpsertWithoutRenewalRequestsInput = {
+  update: Prisma.XOR<Prisma.ResidentUpdateWithoutRenewalRequestsInput, Prisma.ResidentUncheckedUpdateWithoutRenewalRequestsInput>
+  create: Prisma.XOR<Prisma.ResidentCreateWithoutRenewalRequestsInput, Prisma.ResidentUncheckedCreateWithoutRenewalRequestsInput>
+  where?: Prisma.ResidentWhereInput
+}
+
+export type ResidentUpdateToOneWithWhereWithoutRenewalRequestsInput = {
+  where?: Prisma.ResidentWhereInput
+  data: Prisma.XOR<Prisma.ResidentUpdateWithoutRenewalRequestsInput, Prisma.ResidentUncheckedUpdateWithoutRenewalRequestsInput>
+}
+
+export type ResidentUpdateWithoutRenewalRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutResidentsNestedInput
+  leases?: Prisma.LeaseUpdateManyWithoutResidentNestedInput
+  portalAccess?: Prisma.ResidentPortalAccessUpdateOneWithoutResidentNestedInput
+}
+
+export type ResidentUncheckedUpdateWithoutRenewalRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  leases?: Prisma.LeaseUncheckedUpdateManyWithoutResidentNestedInput
+  portalAccess?: Prisma.ResidentPortalAccessUncheckedUpdateOneWithoutResidentNestedInput
 }
 
 export type ResidentCreateManyTenantInput = {
@@ -710,6 +932,8 @@ export type ResidentUpdateWithoutTenantInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   leases?: Prisma.LeaseUpdateManyWithoutResidentNestedInput
+  portalAccess?: Prisma.ResidentPortalAccessUpdateOneWithoutResidentNestedInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutResidentNestedInput
 }
 
 export type ResidentUncheckedUpdateWithoutTenantInput = {
@@ -725,6 +949,8 @@ export type ResidentUncheckedUpdateWithoutTenantInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   leases?: Prisma.LeaseUncheckedUpdateManyWithoutResidentNestedInput
+  portalAccess?: Prisma.ResidentPortalAccessUncheckedUpdateOneWithoutResidentNestedInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutResidentNestedInput
 }
 
 export type ResidentUncheckedUpdateManyWithoutTenantInput = {
@@ -748,10 +974,12 @@ export type ResidentUncheckedUpdateManyWithoutTenantInput = {
 
 export type ResidentCountOutputType = {
   leases: number
+  renewalRequests: number
 }
 
 export type ResidentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   leases?: boolean | ResidentCountOutputTypeCountLeasesArgs
+  renewalRequests?: boolean | ResidentCountOutputTypeCountRenewalRequestsArgs
 }
 
 /**
@@ -771,6 +999,13 @@ export type ResidentCountOutputTypeCountLeasesArgs<ExtArgs extends runtime.Types
   where?: Prisma.LeaseWhereInput
 }
 
+/**
+ * ResidentCountOutputType without action
+ */
+export type ResidentCountOutputTypeCountRenewalRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LeaseRenewalRequestWhereInput
+}
+
 
 export type ResidentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -787,6 +1022,8 @@ export type ResidentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   deletedAt?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   leases?: boolean | Prisma.Resident$leasesArgs<ExtArgs>
+  portalAccess?: boolean | Prisma.Resident$portalAccessArgs<ExtArgs>
+  renewalRequests?: boolean | Prisma.Resident$renewalRequestsArgs<ExtArgs>
   _count?: boolean | Prisma.ResidentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["resident"]>
 
@@ -841,6 +1078,8 @@ export type ResidentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type ResidentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   leases?: boolean | Prisma.Resident$leasesArgs<ExtArgs>
+  portalAccess?: boolean | Prisma.Resident$portalAccessArgs<ExtArgs>
+  renewalRequests?: boolean | Prisma.Resident$renewalRequestsArgs<ExtArgs>
   _count?: boolean | Prisma.ResidentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ResidentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -855,6 +1094,8 @@ export type $ResidentPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     tenant: Prisma.$TenantPayload<ExtArgs>
     leases: Prisma.$LeasePayload<ExtArgs>[]
+    portalAccess: Prisma.$ResidentPortalAccessPayload<ExtArgs> | null
+    renewalRequests: Prisma.$LeaseRenewalRequestPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1265,6 +1506,8 @@ export interface Prisma__ResidentClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   leases<T extends Prisma.Resident$leasesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Resident$leasesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeasePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  portalAccess<T extends Prisma.Resident$portalAccessArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Resident$portalAccessArgs<ExtArgs>>): Prisma.Prisma__ResidentPortalAccessClient<runtime.Types.Result.GetResult<Prisma.$ResidentPortalAccessPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  renewalRequests<T extends Prisma.Resident$renewalRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Resident$renewalRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeaseRenewalRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1728,6 +1971,49 @@ export type Resident$leasesArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.LeaseScalarFieldEnum | Prisma.LeaseScalarFieldEnum[]
+}
+
+/**
+ * Resident.portalAccess
+ */
+export type Resident$portalAccessArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ResidentPortalAccess
+   */
+  select?: Prisma.ResidentPortalAccessSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ResidentPortalAccess
+   */
+  omit?: Prisma.ResidentPortalAccessOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ResidentPortalAccessInclude<ExtArgs> | null
+  where?: Prisma.ResidentPortalAccessWhereInput
+}
+
+/**
+ * Resident.renewalRequests
+ */
+export type Resident$renewalRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LeaseRenewalRequest
+   */
+  select?: Prisma.LeaseRenewalRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LeaseRenewalRequest
+   */
+  omit?: Prisma.LeaseRenewalRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LeaseRenewalRequestInclude<ExtArgs> | null
+  where?: Prisma.LeaseRenewalRequestWhereInput
+  orderBy?: Prisma.LeaseRenewalRequestOrderByWithRelationInput | Prisma.LeaseRenewalRequestOrderByWithRelationInput[]
+  cursor?: Prisma.LeaseRenewalRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LeaseRenewalRequestScalarFieldEnum | Prisma.LeaseRenewalRequestScalarFieldEnum[]
 }
 
 /**

@@ -111,13 +111,7 @@ export function OwnershipSubNav({
   const isActive =
     variant === 'records' ? isRecordsNavActive : isAllocationNavActive;
 
-  return (
-    <SectionNav
-      tabs={tabs}
-      isActive={isActive}
-      className="mb-4 border-brand-200/60 bg-brand-50/30 dark:border-brand-500/20 dark:bg-brand-950/20"
-    />
-  );
+  return <SectionNav tabs={tabs} isActive={isActive} className="mb-4" />;
 }
 
 export function PropertiesOwnershipShell({

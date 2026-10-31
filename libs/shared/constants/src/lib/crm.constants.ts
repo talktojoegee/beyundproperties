@@ -20,6 +20,14 @@ export const CRM_ACTIVITY_TYPES = [
   { value: 'email', label: 'Email' },
   { value: 'meeting', label: 'Meeting' },
   { value: 'task', label: 'Task' },
+  { value: 'sms', label: 'SMS' },
+] as const;
+
+export const CRM_LOG_ACTIVITY_TYPES = [
+  { value: 'note', label: 'Note' },
+  { value: 'call', label: 'Call' },
+  { value: 'meeting', label: 'Meeting' },
+  { value: 'task', label: 'Task' },
 ] as const;
 
 export const CRM_PIPELINE_COLORS = [
@@ -41,14 +49,6 @@ export const CRM_INVOICE_STATUSES = [
   { value: 'cancelled', label: 'Cancelled' },
 ] as const;
 
-export const MAX_CRM_PRODUCT_IMAGES = 5;
-
-export const CRM_DEFAULT_CATEGORY_NAME = 'Unknown category';
-export const CRM_DEFAULT_CATEGORY_SLUG = 'unknown-category';
-
-export const CRM_DEFAULT_LOCATION_NAME = 'Main location';
-export const CRM_DEFAULT_LOCATION_SLUG = 'main-location';
-
 export const CRM_PAYMENT_STATUSES = [
   { value: 'pending', label: 'Pending' },
   { value: 'completed', label: 'Completed' },
@@ -64,28 +64,6 @@ export const CRM_PAYMENT_METHODS = [
   { value: 'other', label: 'Other' },
 ] as const;
 
-export const CRM_PRODUCT_TYPES = [
-  { value: 'physical', label: 'Physical product' },
-  { value: 'service', label: 'Service' },
-  { value: 'virtual', label: 'Virtual product' },
-] as const;
-
-export const CRM_STOCK_MOVEMENT_TYPES = [
-  { value: 'purchase', label: 'Purchase / stock in' },
-  { value: 'sale', label: 'Sale / stock out' },
-  { value: 'adjustment', label: 'Adjustment' },
-  { value: 'return_in', label: 'Return in' },
-  { value: 'return_out', label: 'Return out' },
-  { value: 'transfer_in', label: 'Transfer in' },
-  { value: 'transfer_out', label: 'Transfer out' },
-] as const;
-
-export const CRM_INVENTORY_ALERT_TYPES = [
-  { value: 'low_stock', label: 'Low stock' },
-  { value: 'out_of_stock', label: 'Out of stock' },
-  { value: 'reorder_point', label: 'Reorder point' },
-] as const;
-
 export type CrmNavItem = {
   id: string;
   label: string;
@@ -96,10 +74,17 @@ export type CrmNavItem = {
 /** CRM sidebar operations — supports nested sub-menus */
 export const CRM_NAV_OPERATIONS: CrmNavItem[] = [
   { id: 'crm-overview', label: 'Dashboard', href: '/crm' },
-  { id: 'crm-add-lead', label: 'Add Lead', href: '/crm/leads/new' },
-  { id: 'crm-manage-leads', label: 'Manage Leads', href: '/crm/leads' },
+  {
+    id: 'crm-contacts-menu',
+    label: 'Contacts',
+    href: '/crm/contacts',
+    children: [
+      { id: 'crm-add-lead', label: 'Add Lead', href: '/crm/leads/new' },
+      { id: 'crm-manage-leads', label: 'Manage Leads', href: '/crm/leads' },
+      { id: 'crm-contacts', label: 'Contacts', href: '/crm/contacts' },
+    ],
+  },
   { id: 'crm-pipeline', label: 'Sales Pipeline', href: '/crm/pipeline' },
-  { id: 'crm-contacts', label: 'Contacts', href: '/crm/contacts' },
   { id: 'crm-activities', label: 'Activities', href: '/crm/activities' },
   {
     id: 'crm-invoicing',
@@ -120,60 +105,6 @@ export const CRM_NAV_OPERATIONS: CrmNavItem[] = [
     ],
   },
   { id: 'crm-payments', label: 'Payments', href: '/crm/payments' },
-  {
-    id: 'crm-locations',
-    label: 'Locations',
-    href: '/crm/locations',
-    children: [
-      {
-        id: 'crm-locations-new',
-        label: 'Add location',
-        href: '/crm/locations/new',
-      },
-      {
-        id: 'crm-locations-manage',
-        label: 'Manage locations',
-        href: '/crm/locations/manage',
-      },
-    ],
-  },
-  {
-    id: 'crm-inventory',
-    label: 'Inventory',
-    href: '/crm/inventory',
-    children: [
-      {
-        id: 'crm-inventory-overview',
-        label: 'Overview',
-        href: '/crm/inventory',
-      },
-      {
-        id: 'crm-inventory-products',
-        label: 'Products',
-        href: '/crm/inventory/products',
-      },
-      {
-        id: 'crm-inventory-products-new',
-        label: 'Add product',
-        href: '/crm/inventory/products/new',
-      },
-      {
-        id: 'crm-inventory-movements',
-        label: 'Stock movements',
-        href: '/crm/inventory/movements',
-      },
-      {
-        id: 'crm-inventory-alerts',
-        label: 'Alerts',
-        href: '/crm/inventory/alerts',
-      },
-      {
-        id: 'crm-inventory-categories',
-        label: 'Categories',
-        href: '/crm/inventory/categories',
-      },
-    ],
-  },
   { id: 'crm-settings', label: 'Pipeline Settings', href: '/crm/settings' },
 ];
 

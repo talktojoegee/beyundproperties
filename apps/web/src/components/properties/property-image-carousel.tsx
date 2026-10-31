@@ -6,15 +6,20 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import { useCallback, useEffect, useState } from 'react';
 import { resolveApiAssetUrl } from '../../lib/property-utils';
+import { PropertyImageWatermark } from './property-image-watermark';
 
 const AUTO_PLAY_MS = 4500;
 
 export function PropertyImageCarousel({
   images,
   className,
+  logoUrl,
+  name,
 }: {
   images: PropertyImageDto[];
   className?: string;
+  logoUrl?: string | null;
+  name?: string | null;
 }) {
   const [index, setIndex] = useState(0);
   const count = images.length;
@@ -78,6 +83,8 @@ export function PropertyImageCarousel({
             />
           </div>
         ))}
+
+        <PropertyImageWatermark logoUrl={logoUrl} name={name} />
 
         {count > 1 && (
           <>

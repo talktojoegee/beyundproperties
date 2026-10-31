@@ -292,6 +292,7 @@ export type LeaseWhereInput = {
   resident?: Prisma.XOR<Prisma.ResidentScalarRelationFilter, Prisma.ResidentWhereInput>
   payments?: Prisma.LeasePaymentListRelationFilter
   feeLineItems?: Prisma.LeaseFeeLineItemListRelationFilter
+  renewalRequests?: Prisma.LeaseRenewalRequestListRelationFilter
 }
 
 export type LeaseOrderByWithRelationInput = {
@@ -313,6 +314,7 @@ export type LeaseOrderByWithRelationInput = {
   resident?: Prisma.ResidentOrderByWithRelationInput
   payments?: Prisma.LeasePaymentOrderByRelationAggregateInput
   feeLineItems?: Prisma.LeaseFeeLineItemOrderByRelationAggregateInput
+  renewalRequests?: Prisma.LeaseRenewalRequestOrderByRelationAggregateInput
 }
 
 export type LeaseWhereUniqueInput = Prisma.AtLeast<{
@@ -337,6 +339,7 @@ export type LeaseWhereUniqueInput = Prisma.AtLeast<{
   resident?: Prisma.XOR<Prisma.ResidentScalarRelationFilter, Prisma.ResidentWhereInput>
   payments?: Prisma.LeasePaymentListRelationFilter
   feeLineItems?: Prisma.LeaseFeeLineItemListRelationFilter
+  renewalRequests?: Prisma.LeaseRenewalRequestListRelationFilter
 }, "id">
 
 export type LeaseOrderByWithAggregationInput = {
@@ -398,6 +401,7 @@ export type LeaseCreateInput = {
   resident: Prisma.ResidentCreateNestedOneWithoutLeasesInput
   payments?: Prisma.LeasePaymentCreateNestedManyWithoutLeaseInput
   feeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutLeaseInput
+  renewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutLeaseInput
 }
 
 export type LeaseUncheckedCreateInput = {
@@ -417,6 +421,7 @@ export type LeaseUncheckedCreateInput = {
   deletedAt?: Date | string | null
   payments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutLeaseInput
   feeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutLeaseInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutLeaseInput
 }
 
 export type LeaseUpdateInput = {
@@ -436,6 +441,7 @@ export type LeaseUpdateInput = {
   resident?: Prisma.ResidentUpdateOneRequiredWithoutLeasesNestedInput
   payments?: Prisma.LeasePaymentUpdateManyWithoutLeaseNestedInput
   feeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutLeaseNestedInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutLeaseNestedInput
 }
 
 export type LeaseUncheckedUpdateInput = {
@@ -455,6 +461,7 @@ export type LeaseUncheckedUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   payments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutLeaseNestedInput
   feeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutLeaseNestedInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutLeaseNestedInput
 }
 
 export type LeaseCreateManyInput = {
@@ -696,6 +703,20 @@ export type LeaseUpdateOneRequiredWithoutPaymentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LeaseUpdateToOneWithWhereWithoutPaymentsInput, Prisma.LeaseUpdateWithoutPaymentsInput>, Prisma.LeaseUncheckedUpdateWithoutPaymentsInput>
 }
 
+export type LeaseCreateNestedOneWithoutRenewalRequestsInput = {
+  create?: Prisma.XOR<Prisma.LeaseCreateWithoutRenewalRequestsInput, Prisma.LeaseUncheckedCreateWithoutRenewalRequestsInput>
+  connectOrCreate?: Prisma.LeaseCreateOrConnectWithoutRenewalRequestsInput
+  connect?: Prisma.LeaseWhereUniqueInput
+}
+
+export type LeaseUpdateOneRequiredWithoutRenewalRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.LeaseCreateWithoutRenewalRequestsInput, Prisma.LeaseUncheckedCreateWithoutRenewalRequestsInput>
+  connectOrCreate?: Prisma.LeaseCreateOrConnectWithoutRenewalRequestsInput
+  upsert?: Prisma.LeaseUpsertWithoutRenewalRequestsInput
+  connect?: Prisma.LeaseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LeaseUpdateToOneWithWhereWithoutRenewalRequestsInput, Prisma.LeaseUpdateWithoutRenewalRequestsInput>, Prisma.LeaseUncheckedUpdateWithoutRenewalRequestsInput>
+}
+
 export type LeaseCreateWithoutUnitInput = {
   id?: string
   tenantId: string
@@ -712,6 +733,7 @@ export type LeaseCreateWithoutUnitInput = {
   resident: Prisma.ResidentCreateNestedOneWithoutLeasesInput
   payments?: Prisma.LeasePaymentCreateNestedManyWithoutLeaseInput
   feeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutLeaseInput
+  renewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutLeaseInput
 }
 
 export type LeaseUncheckedCreateWithoutUnitInput = {
@@ -730,6 +752,7 @@ export type LeaseUncheckedCreateWithoutUnitInput = {
   deletedAt?: Date | string | null
   payments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutLeaseInput
   feeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutLeaseInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutLeaseInput
 }
 
 export type LeaseCreateOrConnectWithoutUnitInput = {
@@ -794,6 +817,7 @@ export type LeaseCreateWithoutResidentInput = {
   unit: Prisma.UnitCreateNestedOneWithoutLeasesInput
   payments?: Prisma.LeasePaymentCreateNestedManyWithoutLeaseInput
   feeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutLeaseInput
+  renewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutLeaseInput
 }
 
 export type LeaseUncheckedCreateWithoutResidentInput = {
@@ -812,6 +836,7 @@ export type LeaseUncheckedCreateWithoutResidentInput = {
   deletedAt?: Date | string | null
   payments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutLeaseInput
   feeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutLeaseInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutLeaseInput
 }
 
 export type LeaseCreateOrConnectWithoutResidentInput = {
@@ -856,6 +881,7 @@ export type LeaseCreateWithoutFeeLineItemsInput = {
   unit: Prisma.UnitCreateNestedOneWithoutLeasesInput
   resident: Prisma.ResidentCreateNestedOneWithoutLeasesInput
   payments?: Prisma.LeasePaymentCreateNestedManyWithoutLeaseInput
+  renewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutLeaseInput
 }
 
 export type LeaseUncheckedCreateWithoutFeeLineItemsInput = {
@@ -874,6 +900,7 @@ export type LeaseUncheckedCreateWithoutFeeLineItemsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   payments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutLeaseInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutLeaseInput
 }
 
 export type LeaseCreateOrConnectWithoutFeeLineItemsInput = {
@@ -908,6 +935,7 @@ export type LeaseUpdateWithoutFeeLineItemsInput = {
   unit?: Prisma.UnitUpdateOneRequiredWithoutLeasesNestedInput
   resident?: Prisma.ResidentUpdateOneRequiredWithoutLeasesNestedInput
   payments?: Prisma.LeasePaymentUpdateManyWithoutLeaseNestedInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutLeaseNestedInput
 }
 
 export type LeaseUncheckedUpdateWithoutFeeLineItemsInput = {
@@ -926,6 +954,7 @@ export type LeaseUncheckedUpdateWithoutFeeLineItemsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   payments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutLeaseNestedInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutLeaseNestedInput
 }
 
 export type LeaseCreateWithoutPaymentsInput = {
@@ -944,6 +973,7 @@ export type LeaseCreateWithoutPaymentsInput = {
   unit: Prisma.UnitCreateNestedOneWithoutLeasesInput
   resident: Prisma.ResidentCreateNestedOneWithoutLeasesInput
   feeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutLeaseInput
+  renewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutLeaseInput
 }
 
 export type LeaseUncheckedCreateWithoutPaymentsInput = {
@@ -962,6 +992,7 @@ export type LeaseUncheckedCreateWithoutPaymentsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   feeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutLeaseInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutLeaseInput
 }
 
 export type LeaseCreateOrConnectWithoutPaymentsInput = {
@@ -996,6 +1027,7 @@ export type LeaseUpdateWithoutPaymentsInput = {
   unit?: Prisma.UnitUpdateOneRequiredWithoutLeasesNestedInput
   resident?: Prisma.ResidentUpdateOneRequiredWithoutLeasesNestedInput
   feeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutLeaseNestedInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutLeaseNestedInput
 }
 
 export type LeaseUncheckedUpdateWithoutPaymentsInput = {
@@ -1013,6 +1045,99 @@ export type LeaseUncheckedUpdateWithoutPaymentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  feeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutLeaseNestedInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutLeaseNestedInput
+}
+
+export type LeaseCreateWithoutRenewalRequestsInput = {
+  id?: string
+  tenantId: string
+  startDate: Date | string
+  endDate?: Date | string | null
+  rentAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.LeaseStatus
+  terms?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  signedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  unit: Prisma.UnitCreateNestedOneWithoutLeasesInput
+  resident: Prisma.ResidentCreateNestedOneWithoutLeasesInput
+  payments?: Prisma.LeasePaymentCreateNestedManyWithoutLeaseInput
+  feeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutLeaseInput
+}
+
+export type LeaseUncheckedCreateWithoutRenewalRequestsInput = {
+  id?: string
+  tenantId: string
+  unitId: string
+  residentId: string
+  startDate: Date | string
+  endDate?: Date | string | null
+  rentAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: $Enums.LeaseStatus
+  terms?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  signedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  payments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutLeaseInput
+  feeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutLeaseInput
+}
+
+export type LeaseCreateOrConnectWithoutRenewalRequestsInput = {
+  where: Prisma.LeaseWhereUniqueInput
+  create: Prisma.XOR<Prisma.LeaseCreateWithoutRenewalRequestsInput, Prisma.LeaseUncheckedCreateWithoutRenewalRequestsInput>
+}
+
+export type LeaseUpsertWithoutRenewalRequestsInput = {
+  update: Prisma.XOR<Prisma.LeaseUpdateWithoutRenewalRequestsInput, Prisma.LeaseUncheckedUpdateWithoutRenewalRequestsInput>
+  create: Prisma.XOR<Prisma.LeaseCreateWithoutRenewalRequestsInput, Prisma.LeaseUncheckedCreateWithoutRenewalRequestsInput>
+  where?: Prisma.LeaseWhereInput
+}
+
+export type LeaseUpdateToOneWithWhereWithoutRenewalRequestsInput = {
+  where?: Prisma.LeaseWhereInput
+  data: Prisma.XOR<Prisma.LeaseUpdateWithoutRenewalRequestsInput, Prisma.LeaseUncheckedUpdateWithoutRenewalRequestsInput>
+}
+
+export type LeaseUpdateWithoutRenewalRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rentAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumLeaseStatusFieldUpdateOperationsInput | $Enums.LeaseStatus
+  terms?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unit?: Prisma.UnitUpdateOneRequiredWithoutLeasesNestedInput
+  resident?: Prisma.ResidentUpdateOneRequiredWithoutLeasesNestedInput
+  payments?: Prisma.LeasePaymentUpdateManyWithoutLeaseNestedInput
+  feeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutLeaseNestedInput
+}
+
+export type LeaseUncheckedUpdateWithoutRenewalRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  unitId?: Prisma.StringFieldUpdateOperationsInput | string
+  residentId?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rentAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  depositAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  status?: Prisma.EnumLeaseStatusFieldUpdateOperationsInput | $Enums.LeaseStatus
+  terms?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutLeaseNestedInput
   feeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutLeaseNestedInput
 }
 
@@ -1048,6 +1173,7 @@ export type LeaseUpdateWithoutUnitInput = {
   resident?: Prisma.ResidentUpdateOneRequiredWithoutLeasesNestedInput
   payments?: Prisma.LeasePaymentUpdateManyWithoutLeaseNestedInput
   feeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutLeaseNestedInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutLeaseNestedInput
 }
 
 export type LeaseUncheckedUpdateWithoutUnitInput = {
@@ -1066,6 +1192,7 @@ export type LeaseUncheckedUpdateWithoutUnitInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   payments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutLeaseNestedInput
   feeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutLeaseNestedInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutLeaseNestedInput
 }
 
 export type LeaseUncheckedUpdateManyWithoutUnitInput = {
@@ -1116,6 +1243,7 @@ export type LeaseUpdateWithoutResidentInput = {
   unit?: Prisma.UnitUpdateOneRequiredWithoutLeasesNestedInput
   payments?: Prisma.LeasePaymentUpdateManyWithoutLeaseNestedInput
   feeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutLeaseNestedInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutLeaseNestedInput
 }
 
 export type LeaseUncheckedUpdateWithoutResidentInput = {
@@ -1134,6 +1262,7 @@ export type LeaseUncheckedUpdateWithoutResidentInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   payments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutLeaseNestedInput
   feeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutLeaseNestedInput
+  renewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutLeaseNestedInput
 }
 
 export type LeaseUncheckedUpdateManyWithoutResidentInput = {
@@ -1160,11 +1289,13 @@ export type LeaseUncheckedUpdateManyWithoutResidentInput = {
 export type LeaseCountOutputType = {
   payments: number
   feeLineItems: number
+  renewalRequests: number
 }
 
 export type LeaseCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   payments?: boolean | LeaseCountOutputTypeCountPaymentsArgs
   feeLineItems?: boolean | LeaseCountOutputTypeCountFeeLineItemsArgs
+  renewalRequests?: boolean | LeaseCountOutputTypeCountRenewalRequestsArgs
 }
 
 /**
@@ -1191,6 +1322,13 @@ export type LeaseCountOutputTypeCountFeeLineItemsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.LeaseFeeLineItemWhereInput
 }
 
+/**
+ * LeaseCountOutputType without action
+ */
+export type LeaseCountOutputTypeCountRenewalRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LeaseRenewalRequestWhereInput
+}
+
 
 export type LeaseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1211,6 +1349,7 @@ export type LeaseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   resident?: boolean | Prisma.ResidentDefaultArgs<ExtArgs>
   payments?: boolean | Prisma.Lease$paymentsArgs<ExtArgs>
   feeLineItems?: boolean | Prisma.Lease$feeLineItemsArgs<ExtArgs>
+  renewalRequests?: boolean | Prisma.Lease$renewalRequestsArgs<ExtArgs>
   _count?: boolean | Prisma.LeaseCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["lease"]>
 
@@ -1275,6 +1414,7 @@ export type LeaseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   resident?: boolean | Prisma.ResidentDefaultArgs<ExtArgs>
   payments?: boolean | Prisma.Lease$paymentsArgs<ExtArgs>
   feeLineItems?: boolean | Prisma.Lease$feeLineItemsArgs<ExtArgs>
+  renewalRequests?: boolean | Prisma.Lease$renewalRequestsArgs<ExtArgs>
   _count?: boolean | Prisma.LeaseCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LeaseIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1293,6 +1433,7 @@ export type $LeasePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     resident: Prisma.$ResidentPayload<ExtArgs>
     payments: Prisma.$LeasePaymentPayload<ExtArgs>[]
     feeLineItems: Prisma.$LeaseFeeLineItemPayload<ExtArgs>[]
+    renewalRequests: Prisma.$LeaseRenewalRequestPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1710,6 +1851,7 @@ export interface Prisma__LeaseClient<T, Null = never, ExtArgs extends runtime.Ty
   resident<T extends Prisma.ResidentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ResidentDefaultArgs<ExtArgs>>): Prisma.Prisma__ResidentClient<runtime.Types.Result.GetResult<Prisma.$ResidentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   payments<T extends Prisma.Lease$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lease$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeasePaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   feeLineItems<T extends Prisma.Lease$feeLineItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lease$feeLineItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeaseFeeLineItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  renewalRequests<T extends Prisma.Lease$renewalRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lease$renewalRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeaseRenewalRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2199,6 +2341,30 @@ export type Lease$feeLineItemsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.LeaseFeeLineItemScalarFieldEnum | Prisma.LeaseFeeLineItemScalarFieldEnum[]
+}
+
+/**
+ * Lease.renewalRequests
+ */
+export type Lease$renewalRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LeaseRenewalRequest
+   */
+  select?: Prisma.LeaseRenewalRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LeaseRenewalRequest
+   */
+  omit?: Prisma.LeaseRenewalRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LeaseRenewalRequestInclude<ExtArgs> | null
+  where?: Prisma.LeaseRenewalRequestWhereInput
+  orderBy?: Prisma.LeaseRenewalRequestOrderByWithRelationInput | Prisma.LeaseRenewalRequestOrderByWithRelationInput[]
+  cursor?: Prisma.LeaseRenewalRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LeaseRenewalRequestScalarFieldEnum | Prisma.LeaseRenewalRequestScalarFieldEnum[]
 }
 
 /**

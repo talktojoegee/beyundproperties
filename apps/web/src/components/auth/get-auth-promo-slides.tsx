@@ -21,16 +21,16 @@ export function getAuthPromoSlides(
       },
       {
         id: 'register-addons',
-        title: 'Choose the addons you need — nothing extra.',
+        title: 'Every module is included from day one.',
         description:
-          'Start with HR included free, then add CRM, properties, logistics, accounting, and more when you are ready.',
+          'Properties, CRM, HR, payroll, accounting, projects, and AI are already in your workspace — ready to use.',
         preview: <AuthAddonsPreview />,
       },
       {
         id: 'register-grow',
         title: 'Grow on one platform without switching tools.',
         description:
-          'As your operations expand, activate new capabilities inside the same workspace instead of migrating to another system.',
+          'As your operations expand, keep working in the same workspace instead of migrating to another system.',
         preview: <AuthWorkflowPreview />,
       },
     ];
@@ -41,21 +41,21 @@ export function getAuthPromoSlides(
       id: 'login-welcome',
       title: 'Welcome back! Please sign in to your workspace.',
       description:
-        'Manage properties, teams, workflows, and operations from one connected platform. Pick the addons you need and grow without switching tools.',
+        'Manage properties, people, finance, and operations from one connected platform. Every module is already included.',
       preview: <AuthDashboardPreview />,
     },
     {
       id: 'login-workflows',
-      title: 'Route requests through clear approval workflows.',
+      title: 'Keep people, property, and finance in one place.',
       description:
-        'Move expenses, leave, payments, and admin requests through the right approvers with a full audit trail.',
+        'Run listings, tenancy, HR, payroll, and accounting together with a full audit trail.',
       preview: <AuthWorkflowPreview />,
     },
     {
       id: 'login-modular',
-      title: 'One account. Modular capabilities. Your pace.',
+      title: 'One account. The full product. Your team.',
       description:
-        'Use only the business modules you need today, and add more from the marketplace as your organization grows.',
+        'Properties, CRM, HR, accounting, projects, and AI are part of the application — no marketplace or add-on billing.',
       preview: <AuthAddonsPreview />,
     },
   ];

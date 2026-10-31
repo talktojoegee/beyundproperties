@@ -16,31 +16,6 @@ import { ChevronRight, FileText, Folder } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 
-function PremiumPlaceholder({
-  title,
-  description,
-}: {
-  title: string;
-  description: string;
-}) {
-  return (
-    <Card className="border-dashed border-slate-200 dark:border-slate-700">
-      <CardBody className="flex flex-col items-center justify-center py-14 text-center">
-        <p className="font-medium text-slate-900 dark:text-slate-100">
-          {title}
-        </p>
-        <p className="mt-2 max-w-md text-sm text-slate-500">{description}</p>
-        <Link
-          href="/dashboard/marketplace"
-          className="mt-4 text-sm font-medium text-brand-600"
-        >
-          View in marketplace
-        </Link>
-      </CardBody>
-    </Card>
-  );
-}
-
 export function EmployeeProfileDocumentsTab({
   profile,
   editHref,
@@ -55,19 +30,10 @@ export function EmployeeProfileDocumentsTab({
   const { data, isLoading } = useHrEmployeeMedia(
     profile.id,
     { page, limit, folderId },
-    profile.entitlements.media,
+    true,
   );
   const { data: sharedItems, isLoading: sharedLoading } =
-    useSharedEmployeeLibraryItems(profile.entitlements.media && profile.isSelfView);
-
-  if (!profile.entitlements.media) {
-    return (
-      <PremiumPlaceholder
-        title="Media add-on required"
-        description="Subscribe to Media to browse folders and files for this employee."
-      />
-    );
-  }
+    useSharedEmployeeLibraryItems(profile.isSelfView);
 
   const folders = data?.folders ?? [];
   const files = data?.files?.data ?? [];
@@ -244,7 +210,10 @@ export function EmployeeProfileDocumentsTab({
                     </thead>
                     <tbody>
                       {sharedItems.map((item) => {
-                        const label = item.file?.fileName ?? item.folder?.name ?? 'Shared item';
+                        const label =
+                          item.file?.fileName ??
+                          item.folder?.name ??
+                          'Shared item';
                         const itemType = item.file ? 'File' : 'Folder';
                         const ownerHref = item.ownerEmployeeId
                           ? `/dashboard/hr/employees/${item.ownerEmployeeId}?tab=documents`
@@ -259,7 +228,8 @@ export function EmployeeProfileDocumentsTab({
                             <Td>
                               <div className="flex items-center gap-2">
                                 <span>{itemType}</span>
-                                {(item.file?.isLocked || item.folder?.isLocked) ? (
+                                {item.file?.isLocked ||
+                                item.folder?.isLocked ? (
                                   <Badge tone="amber">Locked</Badge>
                                 ) : null}
                               </div>

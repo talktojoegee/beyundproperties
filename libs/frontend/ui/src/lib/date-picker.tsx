@@ -22,9 +22,25 @@ export interface DatePickerProps {
   min?: string;
   max?: string;
   className?: string;
+  label?: string;
+  error?: string;
 }
 
 const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
 
 function parseIsoDate(value: string) {
   const [year, month, day] = value.split('-').map(Number);
@@ -70,6 +86,20 @@ function isWithinRange(iso: string, min?: string, max?: string) {
   return true;
 }
 
+function yearsInRange(min?: string, max?: string) {
+  const now = new Date().getFullYear();
+  const start = min ? Number(min.slice(0, 4)) : now - 120;
+  const end = max ? Number(max.slice(0, 4)) : now + 20;
+  const years: number[] = [];
+  for (let year = end; year >= start; year -= 1) {
+    years.push(year);
+  }
+  return years;
+}
+
+const headerSelectClass =
+  'cursor-pointer rounded-lg border-0 bg-transparent py-1 pl-1.5 pr-1 text-center text-sm font-semibold text-slate-900 outline-none hover:bg-slate-100 focus:bg-slate-100 dark:text-slate-100 dark:hover:bg-slate-800 dark:focus:bg-slate-800';
+
 export function DatePicker({
   value = '',
   onChange,
@@ -79,6 +109,8 @@ export function DatePicker({
   min,
   max,
   className,
+  label,
+  error,
 }: DatePickerProps) {
   const generatedId = useId();
   const pickerId = id ?? generatedId;
@@ -103,16 +135,23 @@ export function DatePicker({
 
     const rect = trigger.getBoundingClientRect();
     const viewportPadding = 8;
-    const menuHeight = 340;
+    const menuHeight = 360;
+    const width = Math.max(rect.width, 288);
+    const left = Math.min(
+      Math.max(viewportPadding, rect.left),
+      Math.max(viewportPadding, window.innerWidth - width - viewportPadding),
+    );
     const spaceBelow = window.innerHeight - rect.bottom - viewportPadding;
     const spaceAbove = rect.top - viewportPadding;
     const openUpward = spaceBelow < menuHeight && spaceAbove > spaceBelow;
 
     setMenuStyle({
       position: 'fixed',
-      left: rect.left,
-      width: Math.max(rect.width, 288),
+      left,
+      width,
       zIndex: 9999,
+      maxHeight: Math.max(240, openUpward ? spaceAbove : spaceBelow),
+      overflowY: 'auto',
       ...(openUpward
         ? { bottom: window.innerHeight - rect.top + viewportPadding }
         : { top: rect.bottom + viewportPadding }),
@@ -194,10 +233,7 @@ export function DatePicker({
     });
   }, [max, min, viewMonth]);
 
-  const monthLabel = viewMonth.toLocaleDateString(undefined, {
-    month: 'long',
-    year: 'numeric',
-  });
+  const years = useMemo(() => yearsInRange(min, max), [max, min]);
 
   const menu =
     open && mounted
@@ -205,9 +241,9 @@ export function DatePicker({
           <div
             ref={menuRef}
             style={menuStyle}
-            className="overflow-hidden rounded-2xl border border-white/50 bg-white/90 p-4 shadow-2xl shadow-slate-900/10 backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/95"
+            className="overflow-y-auto rounded-2xl border border-white/50 bg-white/90 p-4 shadow-2xl shadow-slate-900/10 backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/95"
           >
-            <div className="mb-3 flex items-center justify-between">
+            <div className="mb-3 flex items-center justify-between gap-1">
               <button
                 type="button"
                 onClick={() =>
@@ -218,9 +254,50 @@ export function DatePicker({
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
-              <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                {monthLabel}
-              </p>
+              <div className="flex min-w-0 items-center justify-center">
+                <select
+                  aria-label="Month"
+                  value={viewMonth.getMonth()}
+                  onMouseDown={(event) => event.stopPropagation()}
+                  onChange={(event) =>
+                    setViewMonth(
+                      new Date(
+                        viewMonth.getFullYear(),
+                        Number(event.target.value),
+                        1,
+                      ),
+                    )
+                  }
+                  className={cn(headerSelectClass, 'max-w-[9.5rem]')}
+                >
+                  {MONTHS.map((month, index) => (
+                    <option key={month} value={index}>
+                      {month}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  aria-label="Year"
+                  value={viewMonth.getFullYear()}
+                  onMouseDown={(event) => event.stopPropagation()}
+                  onChange={(event) =>
+                    setViewMonth(
+                      new Date(
+                        Number(event.target.value),
+                        viewMonth.getMonth(),
+                        1,
+                      ),
+                    )
+                  }
+                  className={cn(headerSelectClass, 'w-[4.75rem]')}
+                >
+                  {years.map((year) => (
+                    <option key={year} value={year}>
+                      {year}
+                    </option>
+                  ))}
+                </select>
+              </div>
               <button
                 type="button"
                 onClick={() => setViewMonth((current) => addMonths(current, 1))}
@@ -259,7 +336,7 @@ export function DatePicker({
                       close();
                     }}
                     className={cn(
-                      'h-9 rounded-xl text-sm transition-colors',
+                      'h-8 rounded-xl text-sm transition-colors',
                       !day.inMonth && 'text-slate-300 dark:text-slate-600',
                       day.inMonth && 'text-slate-700 dark:text-slate-200',
                       day.disabled && 'cursor-not-allowed opacity-40',
@@ -312,30 +389,43 @@ export function DatePicker({
       : null;
 
   return (
-    <div className={cn('relative', className)}>
-      <button
-        ref={triggerRef}
-        id={pickerId}
-        type="button"
-        disabled={disabled}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        onClick={() => setOpen((current) => !current)}
-        className={cn(
-          'flex h-10 w-full items-center justify-between rounded-xl border border-white/60 bg-white/70 px-3 py-2 text-left text-sm shadow-sm backdrop-blur-sm transition-all duration-300',
-          'hover:border-white/80 hover:bg-white/85 focus-visible:border-brand-400/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/20',
-          'disabled:cursor-not-allowed disabled:opacity-50',
-          'dark:border-white/10 dark:bg-slate-900/50 dark:hover:bg-slate-900/70',
-          !value && 'text-slate-400',
-          value && 'text-slate-900 dark:text-slate-100',
-        )}
-      >
-        <span className="truncate">
-          {value ? formatDisplay(value) : placeholder}
-        </span>
-        <Calendar className="h-4 w-4 shrink-0 text-slate-400" />
-      </button>
-      {menu}
+    <div className={cn('w-full', className)}>
+      {label ? (
+        <label
+          htmlFor={pickerId}
+          className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300"
+        >
+          {label}
+        </label>
+      ) : null}
+      <div className="relative">
+        <button
+          ref={triggerRef}
+          id={pickerId}
+          type="button"
+          disabled={disabled}
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          onClick={() => setOpen((current) => !current)}
+          className={cn(
+            'flex h-10 w-full items-center justify-between rounded-xl border border-white/60 bg-white/70 px-3 py-2 text-left text-sm shadow-sm backdrop-blur-sm transition-all duration-300',
+            'hover:border-white/80 hover:bg-white/85 focus-visible:border-brand-400/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/20',
+            'disabled:cursor-not-allowed disabled:opacity-50',
+            'dark:border-white/10 dark:bg-slate-900/50 dark:hover:bg-slate-900/70',
+            error &&
+              'border-rose-400 focus-visible:border-rose-500 focus-visible:ring-rose-500',
+            !value && 'text-slate-400',
+            value && 'text-slate-900 dark:text-slate-100',
+          )}
+        >
+          <span className="truncate">
+            {value ? formatDisplay(value) : placeholder}
+          </span>
+          <Calendar className="h-4 w-4 shrink-0 text-slate-400" />
+        </button>
+        {menu}
+      </div>
+      {error ? <p className="mt-1 text-xs text-rose-600">{error}</p> : null}
     </div>
   );
 }

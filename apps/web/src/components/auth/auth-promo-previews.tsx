@@ -56,7 +56,7 @@ export function AuthDashboardPreview() {
               </p>
               <p className="flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-slate-200" />
-                Logistics
+                HR
               </p>
               <p className="flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-slate-400" />
@@ -71,11 +71,13 @@ export function AuthDashboardPreview() {
 }
 
 export function AuthWorkflowPreview() {
-  const steps = ['Request', 'Manager', 'Finance', 'Approved'];
+  const steps = ['Listing', 'Tenancy', 'Payroll', 'Reports'];
 
   return (
     <div className="mt-8 w-full max-w-lg rounded-2xl bg-white p-5 shadow-lg">
-      <p className="text-sm font-semibold text-slate-900">Approval workflow</p>
+      <p className="text-sm font-semibold text-slate-900">
+        Connected workspace
+      </p>
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {steps.map((step, index) => (
           <div key={step} className="flex items-center gap-2">
@@ -90,12 +92,12 @@ export function AuthWorkflowPreview() {
       </div>
       <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
         <div className="rounded-xl bg-emerald-50 p-3 text-emerald-800">
-          <p className="font-semibold">12 approved</p>
+          <p className="font-semibold">12 listings</p>
           <p className="mt-1 text-emerald-700/80">This week</p>
         </div>
         <div className="rounded-xl bg-amber-50 p-3 text-amber-900">
-          <p className="font-semibold">4 pending</p>
-          <p className="mt-1 text-amber-800/80">Awaiting review</p>
+          <p className="font-semibold">4 leases</p>
+          <p className="mt-1 text-amber-800/80">Renewing soon</p>
         </div>
       </div>
     </div>
@@ -107,16 +109,15 @@ export function AuthAddonsPreview() {
     'Properties',
     'CRM',
     'HR & Payroll',
-    'Workflow',
-    'Logistics',
+    'Projects',
     'Accounting',
   ];
 
   return (
     <div className="mt-8 w-full max-w-lg rounded-2xl bg-white p-5 shadow-lg">
-      <p className="text-sm font-semibold text-slate-900">Your addon stack</p>
+      <p className="text-sm font-semibold text-slate-900">Your workspace</p>
       <p className="mt-1 text-xs text-slate-500">
-        Activate only what your business needs today.
+        Every module is included for your team.
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
         {addons.map((addon) => (
@@ -129,7 +130,7 @@ export function AuthAddonsPreview() {
         ))}
       </div>
       <div className="mt-4 rounded-xl border border-dashed border-slate-200 p-3 text-xs text-slate-500">
-        Add more capabilities from the marketplace as you grow.
+        Properties, people, finance, and AI in one platform.
       </div>
     </div>
   );

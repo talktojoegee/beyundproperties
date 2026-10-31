@@ -4,7 +4,7 @@ export type LeaveNavItem = {
   href: string;
 };
 
-/** Leave management sub-menu (nested under HR → Leave management). */
+/** Leave management sub-menu under HR. */
 export const LEAVE_NAV_OPERATIONS: LeaveNavItem[] = [
   { id: 'leave-overview', label: 'Dashboard', href: '/leave' },
   {

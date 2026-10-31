@@ -10,6 +10,7 @@ import {
   PLATFORM_PERMISSION_MODULE,
   SYSTEM_ROLES,
   addonSlugFromRoleSlug,
+  CORE_ADDON_SLUGS,
   isAddonRoleSlug,
   isAssignableSystemRoleSlug,
   isCorePermissionModule,
@@ -1054,7 +1055,7 @@ export class RoleService implements OnModuleInit {
       include: { addon: { select: { slug: true } } },
     });
 
-    const slugs = new Set<string>();
+    const slugs = new Set<string>(CORE_ADDON_SLUGS);
     for (const row of rows) {
       if (
         isReadableAddonEntitlement({

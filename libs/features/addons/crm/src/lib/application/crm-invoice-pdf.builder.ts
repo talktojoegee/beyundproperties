@@ -2,8 +2,6 @@ import PDFDocument from 'pdfkit';
 
 export interface InvoicePdfLineItem {
   description: string;
-  productName: string | null;
-  productSku: string | null;
   quantity: string;
   unitPrice: string;
   discountAmount: string;
@@ -18,7 +16,6 @@ export interface InvoicePdfInput {
   status: string;
   invoiceDate: Date | null;
   dueDate: Date | null;
-  locationName: string | null;
   contactName: string | null;
   contactEmail: string | null;
   contactPhone: string | null;
@@ -96,9 +93,6 @@ export function buildInvoicePdf(input: InvoicePdfInput): Promise<Buffer> {
 
     doc.fontSize(9).fillColor('#64748b');
     doc.text(`Status: ${formatStatus(input.status)}`, left, y);
-    if (input.locationName) {
-      doc.text(`Location: ${input.locationName}`, left + 180, y);
-    }
     y += 24;
 
     const billToX = left;
@@ -179,19 +173,9 @@ export function buildInvoicePdf(input: InvoicePdfInput): Promise<Buffer> {
           y = doc.page.margins.top;
         }
 
-        const itemName = item.productName ?? item.description;
-        const rowHeight = item.productSku ? 28 : 20;
-
-        doc.fillColor('#0f172a').text(itemName, col.item + 6, y, {
+        doc.fillColor('#0f172a').text(item.description, col.item + 6, y, {
           width: pageWidth * 0.4,
         });
-        if (item.productSku) {
-          doc
-            .fillColor('#64748b')
-            .fontSize(7)
-            .text(item.productSku, col.item + 6, y + 11);
-          doc.fontSize(8);
-        }
         doc.fillColor('#0f172a');
         doc.text(item.quantity, col.qty, y);
         doc.text(formatNaira(item.unitPrice), col.unit, y);
@@ -199,7 +183,7 @@ export function buildInvoicePdf(input: InvoicePdfInput): Promise<Buffer> {
           width: pageWidth * 0.2,
           align: 'right',
         });
-        y += rowHeight;
+        y += 20;
       }
     }
 

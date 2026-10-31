@@ -1,10 +1,8 @@
 'use client';
 
-import { ADDON_SLUGS } from '@saas/constants';
 import {
   useAccountingJournalEntries,
   useAccountingJournalEntry,
-  useAddonAccess,
 } from '@saas/hooks';
 import { PageHeader } from '@saas/navigation';
 import {
@@ -26,10 +24,9 @@ import {
   formatDisplayDate,
 } from '@saas/ui';
 import { AccountingJournalEntrySummaryDto } from '@saas/types';
-import { Calculator, Eye, Plus, Search } from 'lucide-react';
+import { Eye, Plus, Search } from 'lucide-react';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { AddonSubscriptionPrompt } from '../../../../components/marketplace/addon-subscription-prompt';
 import {
   DATE_PRESET_OPTIONS,
   DatePreset,
@@ -199,11 +196,6 @@ export default function AccountingJournalPage() {
     useState<AccountingJournalEntrySummaryDto | null>(null);
   const limit = 20;
 
-  const {
-    hasAccess: hasAccounting,
-    needsRenewal,
-    isLoading: addonLoading,
-  } = useAddonAccess(ADDON_SLUGS.ACCOUNTING);
   const range = useMemo(() => getPresetRange(preset), [preset]);
   const { data, isLoading } = useAccountingJournalEntries(
     {
@@ -214,26 +206,8 @@ export default function AccountingJournalPage() {
       status: status || undefined,
       ...range,
     },
-    hasAccounting,
+    true,
   );
-
-  if (!addonLoading && !hasAccounting) {
-    return (
-      <>
-        <PageHeader
-          title="Journal"
-          description="General ledger journal entries for your organization"
-        />
-        <AddonSubscriptionPrompt
-          name="Accounting"
-          addonSlug={ADDON_SLUGS.ACCOUNTING}
-          needsRenewal={needsRenewal}
-          icon={<Calculator className="h-5 w-5" />}
-          description="Install the Accounting addon from the marketplace to view journal entries."
-        />
-      </>
-    );
-  }
 
   return (
     <>

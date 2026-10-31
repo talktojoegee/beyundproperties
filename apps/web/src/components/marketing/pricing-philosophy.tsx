@@ -1,5 +1,4 @@
 import { ArrowRight } from 'lucide-react';
-import { LANDING_TRIAL_DAYS } from '../../lib/landing-catalog';
 import { MarketingCtaLink } from './marketing-cta-link';
 import { SectionHeading } from './section-heading';
 
@@ -9,8 +8,8 @@ export function PricingPhilosophy() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Pricing philosophy"
-          title="Only Pay for What Your Business Needs."
-          description="Why pay for dozens of features your team will never use? Build your workspace around your actual needs and add capabilities as you grow."
+          title="One workspace. The full platform."
+          description="Every module is included. Your team uses one account, one organization, and one connected set of tools."
         />
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
@@ -44,19 +43,20 @@ export function PricingPhilosophy() {
               This platform
             </p>
             <h3 className="mt-2 text-xl font-bold text-slate-900 dark:text-white">
-              Choose what you activate
+              Everything included
             </h3>
             <ul className="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-300">
-              <li>✓ Feature A</li>
-              <li>✓ Feature D</li>
+              <li>✓ Properties, tenancy, and ownership</li>
+              <li>✓ CRM, accounting, and reports</li>
+              <li>✓ HR, payroll, and leave</li>
+              <li>✓ Projects, calendar, chat, and AI</li>
             </ul>
             <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
-              Then add Finance, HR, Logistics, CRM, AI, and more as your
-              organization grows.
+              No marketplace. No add-on subscriptions. Your workspace already
+              has the product.
             </p>
             <p className="mt-4 text-sm font-medium text-brand-700 dark:text-brand-300">
-              Paid addons can include a {LANDING_TRIAL_DAYS}-day trial where
-              configured. HR is included free for every workspace.
+              Invite your team and start working from one connected platform.
             </p>
           </article>
         </div>
@@ -74,7 +74,7 @@ export function PricingPhilosophy() {
               <ArrowRight className="h-4 w-4" />
             </MarketingCtaLink>
             <MarketingCtaLink href="#addons" variant="outline" size="lg">
-              Explore Addons
+              Explore modules
             </MarketingCtaLink>
           </div>
         </div>

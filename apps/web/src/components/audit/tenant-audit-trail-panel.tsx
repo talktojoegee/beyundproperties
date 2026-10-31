@@ -220,7 +220,7 @@ export function TenantAuditTrailPanel() {
       <Card>
         <CardHeader
           title="Activity log"
-          description="Audit trail across your active addons"
+          description="Audit trail across your workspace modules"
           action={
             isFetching ? (
               <span className="inline-flex items-center gap-2 text-xs text-slate-500">

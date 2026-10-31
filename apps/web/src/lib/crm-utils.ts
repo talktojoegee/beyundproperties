@@ -10,7 +10,9 @@ import type {
 } from '@saas/types';
 import { resolveApiAssetUrl } from './property-utils';
 
-export function resolveContactImageUrl(url: string | null | undefined): string | null {
+export function resolveContactImageUrl(
+  url: string | null | undefined,
+): string | null {
   if (!url) {
     return null;
   }
@@ -18,38 +20,28 @@ export function resolveContactImageUrl(url: string | null | undefined): string |
 }
 
 export function getContactTypeAccent(type: string): {
-  frame: string;
-  glow: string;
   avatar: string;
   badge: 'gray' | 'green' | 'red' | 'amber' | 'blue' | 'brand' | 'violet';
 } {
   switch (type) {
     case 'client':
       return {
-        frame: 'from-emerald-400 to-teal-600',
-        glow: 'bg-emerald-400',
-        avatar: 'bg-gradient-to-br from-emerald-500 to-teal-600',
+        avatar: 'bg-emerald-700',
         badge: 'green',
       };
     case 'vendor':
       return {
-        frame: 'from-amber-400 to-orange-500',
-        glow: 'bg-amber-400',
-        avatar: 'bg-gradient-to-br from-amber-500 to-orange-500',
+        avatar: 'bg-amber-700',
         badge: 'amber',
       };
     case 'lead':
       return {
-        frame: 'from-brand-500 to-violet-600',
-        glow: 'bg-brand-500',
-        avatar: 'bg-gradient-to-br from-brand-500 to-violet-600',
+        avatar: 'bg-slate-700',
         badge: 'violet',
       };
     default:
       return {
-        frame: 'from-sky-400 to-blue-600',
-        glow: 'bg-sky-400',
-        avatar: 'bg-gradient-to-br from-sky-500 to-blue-600',
+        avatar: 'bg-slate-600',
         badge: 'blue',
       };
   }
@@ -163,6 +155,12 @@ export function getActivityTypeAccent(type: string): {
         bg: 'bg-violet-500/10',
         iconColor: 'text-violet-600',
         border: 'border-l-violet-500',
+      };
+    case 'sms':
+      return {
+        bg: 'bg-teal-500/10',
+        iconColor: 'text-teal-600',
+        border: 'border-l-teal-500',
       };
     case 'meeting':
       return {

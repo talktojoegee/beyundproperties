@@ -81,6 +81,13 @@ export interface BuildingSummary {
   unitCount: number;
 }
 
+export interface BuildingInventoryItem extends BuildingSummary {
+  propertyId: string;
+  propertyName: string;
+  propertyCode: string | null;
+  propertySlug: string;
+}
+
 export interface UnitSummary {
   id: string;
   buildingId: string;
@@ -91,6 +98,25 @@ export interface UnitSummary {
   sqft: number | null;
   rentAmount: string | null;
   status: UnitStatus;
+}
+
+export interface UnitLeaseSummary {
+  id: string;
+  status: string;
+  startDate: string;
+  endDate: string | null;
+  rentAmount: string;
+  residentId: string;
+  residentName: string;
+}
+
+export interface UnitDetail extends UnitSummary {
+  propertyId: string;
+  propertyName: string;
+  propertyCode: string | null;
+  propertySlug: string;
+  buildingName: string;
+  currentLease: UnitLeaseSummary | null;
 }
 
 export interface OwnerSummary {
@@ -125,6 +151,7 @@ export interface ResidentGuarantor {
 }
 
 export interface ResidentProfile {
+  photoUrl?: string | null;
   title?: string | null;
   dateOfBirth?: string | null;
   gender?: 'male' | 'female' | 'other' | null;
@@ -177,6 +204,8 @@ export interface ResidentSummary {
   alternatePhone: string | null;
   profile: ResidentProfile;
   activeLeases: number;
+  portalEnabled?: boolean;
+  portalLastLoginAt?: string | null;
 }
 
 export interface LeaseFeeLineItemSummary {
@@ -193,6 +222,11 @@ export interface LeaseSummary {
   unitId: string;
   residentId: string;
   unitNumber: string;
+  propertyId: string;
+  propertySlug: string;
+  propertyName: string;
+  buildingId: string;
+  buildingName: string;
   residentName: string;
   startDate: string;
   endDate: string | null;

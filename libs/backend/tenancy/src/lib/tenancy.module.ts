@@ -10,7 +10,6 @@ import { TenantGuard } from './guards/tenant.guard';
 import { TenantMiddleware } from './middleware/tenant.middleware';
 import { PlatformAuthController } from './presentation/platform-auth.controller';
 import {
-  PlatformGenerationJobsController,
   PlatformModelAspectRatiosController,
   PlatformModelFamiliesController,
   PlatformModelFeaturesController,
@@ -74,7 +73,6 @@ import { PlatformAssetService } from './services/platform-asset.service';
     PlatformModelAspectRatiosController,
     PlatformModelProvidersController,
     PlatformModelRegistryController,
-    PlatformGenerationJobsController,
   ],
   providers: [
     TenantService,

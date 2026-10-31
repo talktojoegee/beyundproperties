@@ -27,7 +27,7 @@ export function BusinessFitSection() {
             'Role-based access across teams',
             'Multi-user organization workspaces',
             'Centralized business information',
-            'Modular addons you control',
+            'Connected modules in one workspace',
             'Scales from small teams to structured operations',
           ].map((item) => (
             <div
@@ -257,7 +257,7 @@ export function SecuritySection() {
               {
                 icon: Building2,
                 title: 'Tenant isolation',
-                text: 'Each workspace keeps its users, addons, and data scoped.',
+                text: 'Each workspace keeps its users, modules, and data scoped.',
               },
               {
                 icon: ShieldCheck,

@@ -10,10 +10,10 @@ import {
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
+  Palette,
   User,
 } from 'lucide-react';
 import Link from 'next/link';
-import { getApiBaseUrl } from '@saas/api-client';
 import {
   useHasHrAddon,
   useHasLeaveAddon,
@@ -24,6 +24,8 @@ import { useAuth } from '@saas/web-auth';
 import { cn, ThemeToggle } from '@saas/ui';
 import { UserAvatar } from './user-avatar';
 import { NotificationBell } from './notification-bell';
+import { AppearanceDialog } from './appearance-dialog';
+import { TopbarAttendanceChip } from './topbar-attendance-chip';
 
 function resolveAvatarUrl(path?: string | null): string | null {
   if (!path?.trim()) return null;
@@ -33,7 +35,8 @@ function resolveAvatarUrl(path?: string | null): string | null {
     return value;
   }
 
-  const apiBase = getApiBaseUrl();
+  const apiBase =
+    process.env['NEXT_PUBLIC_API_URL'] ?? 'http://localhost:3002/api/v1';
   const origin = apiBase.replace(/\/api\/v1\/?$/, '');
   return value.startsWith('/') ? `${origin}${value}` : `${origin}/${value}`;
 }
@@ -44,15 +47,18 @@ export function AppTopbar({
   menuOpen = false,
   onLogout,
   onRestartTour,
+  translucent = false,
 }: {
   onMenu?: () => void;
   sidebarCollapsed?: boolean;
   menuOpen?: boolean;
   onLogout: () => void;
   onRestartTour?: () => void;
+  translucent?: boolean;
 }) {
-  const { user, tenant } = useAuth();
+  const { user } = useAuth();
   const [open, setOpen] = useState(false);
+  const [appearanceOpen, setAppearanceOpen] = useState(false);
   const { hasHr } = useHasHrAddon(true);
   const { hasLeave } = useHasLeaveAddon(true);
   const { hasMedia } = useHasMediaAddon(true);
@@ -76,14 +82,27 @@ export function AppTopbar({
   const canShowProfileActions = Boolean(myProfile && hasHr);
   const canShowDocumentsAction = Boolean(myProfile && hasHr && hasMedia);
   const canShowLeaveAction = Boolean(myProfile && hasLeave);
-  const workspaceName = tenant?.name?.trim() || 'Workspace';
+  const displayName =
+    [firstName, lastName].filter(Boolean).join(' ') || 'Account';
 
   return (
-    <header className="liquid-surface relative z-10 flex h-16 items-center justify-between border-b border-white/40 px-4 sm:px-6 dark:border-white/5">
+    <header
+      className={cn(
+        'relative z-10 grid h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-4 sm:px-6',
+        translucent
+          ? 'border-b border-white/10 bg-transparent'
+          : 'liquid-surface border-b border-white/40 dark:border-white/5',
+      )}
+    >
       <button
         type="button"
         onClick={onMenu}
-        className="relative z-10 cursor-pointer rounded-xl p-2 text-slate-500 transition-all duration-300 hover:bg-white/50 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-slate-100"
+        className={cn(
+          'relative z-10 cursor-pointer rounded-xl p-2 transition-all duration-300',
+          translucent
+            ? 'border border-white/40 bg-white/80 text-slate-700 shadow-sm backdrop-blur-md hover:bg-white dark:border-white/15 dark:bg-slate-950/70 dark:text-white dark:hover:bg-slate-900'
+            : 'text-slate-500 hover:bg-white/50 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-slate-100',
+        )}
         aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         aria-expanded={!sidebarCollapsed || menuOpen}
       >
@@ -99,31 +118,8 @@ export function AppTopbar({
         </span>
       </button>
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 hidden h-16 items-center justify-center lg:flex">
-        <div className="pointer-events-auto group relative max-w-[min(42vw,28rem)]">
-          <div
-            aria-hidden
-            className="absolute -inset-x-3 -inset-y-1 rounded-full bg-gradient-to-r from-brand-500/10 via-amber-400/10 to-sky-400/10 opacity-0 blur-md transition duration-500 group-hover:opacity-100"
-          />
-          <div className="relative flex items-center gap-2.5 rounded-full border border-slate-200/80 bg-white/70 px-4 py-1.5 shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_8px_24px_-12px_rgba(15,23,42,0.25)] backdrop-blur-xl transition duration-300 group-hover:border-brand-300/50 dark:border-white/10 dark:bg-slate-900/55 dark:shadow-[0_1px_0_rgba(255,255,255,0.06)_inset,0_12px_28px_-14px_rgba(0,0,0,0.65)] dark:group-hover:border-brand-400/30">
-            <span className="relative flex h-2 w-2 shrink-0">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-500/40 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-600 shadow-[0_0_0_3px_rgba(220,38,38,0.12)] dark:bg-brand-400" />
-            </span>
-            <div className="min-w-0 text-center">
-              <p className="truncate bg-gradient-to-b from-slate-900 to-slate-600 bg-clip-text text-[13px] font-semibold tracking-[0.04em] text-transparent dark:from-white dark:to-slate-300">
-                {workspaceName}
-              </p>
-            </div>
-            <span
-              aria-hidden
-              className="h-3 w-px shrink-0 bg-gradient-to-b from-transparent via-slate-300 to-transparent dark:via-slate-600"
-            />
-            <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500">
-              Hub
-            </span>
-          </div>
-        </div>
+      <div className="flex min-w-0 justify-center">
+        <TopbarAttendanceChip translucent={translucent} />
       </div>
 
       <div className="relative z-10 flex items-center gap-2">
@@ -148,10 +144,12 @@ export function AppTopbar({
             aria-expanded={open}
             aria-haspopup="menu"
             className={cn(
-              'flex cursor-pointer items-center gap-2 rounded-2xl border border-transparent px-2 py-1.5 transition-all duration-300 sm:gap-3',
-              open
-                ? 'border-white/50 bg-white/60 shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/5'
-                : 'hover:bg-white/50 dark:hover:bg-white/5',
+              'flex max-w-full cursor-pointer items-center gap-2 rounded-2xl border px-2 py-1.5 transition-all duration-300 sm:gap-2.5 sm:pr-3',
+              translucent
+                ? 'border-white/50 bg-white/90 text-slate-900 shadow-sm backdrop-blur-xl hover:bg-white dark:border-white/15 dark:bg-slate-950/80 dark:text-white dark:hover:bg-slate-900'
+                : open
+                  ? 'border-white/50 bg-white/60 shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/5'
+                  : 'border-transparent hover:bg-white/50 dark:hover:bg-white/5',
             )}
           >
             <UserAvatar
@@ -160,18 +158,35 @@ export function AppTopbar({
               lastName={lastName}
               size="sm"
             />
-            <div className="hidden text-left sm:block">
-              <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
-                {firstName} {lastName}
+            <div className="hidden min-w-0 max-w-[9.5rem] text-left sm:block md:max-w-[12rem] lg:max-w-[14rem]">
+              <p
+                className={cn(
+                  'truncate text-sm font-semibold leading-5',
+                  translucent
+                    ? 'text-slate-900 dark:text-white'
+                    : 'text-slate-900 dark:text-slate-100',
+                )}
+              >
+                {displayName}
               </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p
+                className={cn(
+                  'truncate text-xs leading-4',
+                  translucent
+                    ? 'text-slate-600 dark:text-slate-300'
+                    : 'text-slate-500 dark:text-slate-400',
+                )}
+              >
                 Member
               </p>
             </div>
             <ChevronDown
               size={16}
               className={cn(
-                'hidden text-slate-400 transition sm:block',
+                'hidden shrink-0 transition sm:block',
+                translucent
+                  ? 'text-slate-500 dark:text-slate-300'
+                  : 'text-slate-400',
                 open && 'rotate-180',
               )}
             />
@@ -182,7 +197,7 @@ export function AppTopbar({
               <div className="fixed inset-0 z-10" onClick={close} />
               <div
                 role="menu"
-                className="absolute right-0 z-20 mt-2 w-56 overflow-hidden rounded-2xl border border-white/50 bg-white/80 py-1 shadow-2xl shadow-slate-900/10 backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/80"
+                className="absolute right-0 z-20 mt-2 w-56 overflow-hidden rounded-2xl border border-slate-200 bg-white py-1 shadow-2xl shadow-slate-900/15 dark:border-white/10 dark:bg-slate-900"
               >
                 <div className="border-b border-slate-100 px-4 py-3 dark:border-slate-700">
                   <p className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -259,6 +274,21 @@ export function AppTopbar({
                   role="menuitem"
                   onClick={() => {
                     close();
+                    setAppearanceOpen(true);
+                  }}
+                  className="flex w-full items-center gap-2.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-700/60"
+                >
+                  <Palette size={16} />
+                  Appearance
+                </button>
+
+                <div className="my-1 border-t border-slate-100 dark:border-slate-700" />
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    close();
                     void onLogout();
                   }}
                   className="flex w-full items-center gap-2.5 px-4 py-2.5 text-sm text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
@@ -271,6 +301,10 @@ export function AppTopbar({
           )}
         </div>
       </div>
+      <AppearanceDialog
+        open={appearanceOpen}
+        onClose={() => setAppearanceOpen(false)}
+      />
     </header>
   );
 }

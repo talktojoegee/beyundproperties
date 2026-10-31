@@ -85,24 +85,6 @@ export const ADDON_MARKETING: Record<string, AddonMarketingContent> = {
       'Reduce disputes with ownership records and document history',
     ],
   },
-  timesheet: {
-    longDescription:
-      'Capture employee time with clock in/out, weekly timesheet periods, overtime rules, manager approvals, and payroll-ready summaries.',
-    businessBenefits: [
-      'Replace informal WhatsApp time logs with an auditable weekly timesheet',
-      'Calculate regular and overtime hours against your policy automatically',
-      'Give managers a clear approval queue before hours reach payroll',
-    ],
-  },
-  memo: {
-    longDescription:
-      'Issue formal internal memos, circulars, notices, and directives  — with reference numbers, distribution lists, and acknowledgement tracking.',
-    businessBenefits: [
-      'Replace scattered WhatsApp announcements with an auditable memo trail',
-      'Target all staff, departments, or named recipients with one publish action',
-      'Track who has read and acknowledged policy or operational directives',
-    ],
-  },
   'bulk-sms': {
     longDescription:
       'Send SMS rent reminders, renewal notices, and announcements to tenants. Free to install — fund an NGN wallet, manage phone groups and sender IDs, then compose, schedule, and track delivery.',
@@ -119,15 +101,6 @@ export const ADDON_MARKETING: Record<string, AddonMarketingContent> = {
       'Avoid double-booked viewings',
       'Coordinate contractors and staff in real time',
       'Give everyone one source of truth for schedules',
-    ],
-  },
-  logistics: {
-    longDescription:
-      'Run a courier or parcel delivery business from your SaaS workspace — create shipments, assign riders, track parcels publicly, collect COD, and manage hubs and zones built for Nigerian logistics realities.',
-    businessBenefits: [
-      'End-to-end shipment lifecycle with immutable tracking history',
-      'Public parcel tracking for customers without exposing sensitive data',
-      'COD, dispatch, and rider-ready workflows designed for local operations',
     ],
   },
   tasks: {
@@ -176,15 +149,6 @@ export const ADDON_MARKETING: Record<string, AddonMarketingContent> = {
       'See which CRM transactions are already in the books',
     ],
   },
-  workflow: {
-    longDescription:
-      'Configurable approval workflows for purchase requisitions, expense claims, payment requests, and general requests with full audit trails.',
-    businessBenefits: [
-      'Route requests through multi-step approval chains',
-      'Enforce segregation of duties and authorization limits',
-      'Maintain immutable audit history for compliance',
-    ],
-  },
   'ai-assistant': {
     longDescription:
       'Your insightful tool to a productive day. Ask questions, reopen past chats, and get workspace-aware answers without leaving your flow.',
@@ -192,15 +156,6 @@ export const ADDON_MARKETING: Record<string, AddonMarketingContent> = {
       'Get instant answers from portfolio data',
       'Surface anomalies and opportunities early',
       'Automate repetitive analysis tasks',
-    ],
-  },
-  'content-creator': {
-    longDescription:
-      'Create once, adapt intelligently, and publish everywhere. AI-assisted content creation, multi-platform publishing, scheduling, engagement, and analytics in one workspace.',
-    businessBenefits: [
-      'Publish to all major social platforms from one composer',
-      'Repurpose long-form content into platform-native posts with AI',
-      'Schedule, engage, and analyze performance without switching tools',
     ],
   },
 };

@@ -51,14 +51,6 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     isCore: true,
   },
   {
-    slug: ADDON_SLUGS.WORKFLOW,
-    name: 'Workflow & Approvals',
-    version: '1.0.0',
-    description:
-      'Configurable multi-step approval workflows with audit trails and authorization limits',
-    price: 29,
-  },
-  {
     slug: ADDON_SLUGS.PAYROLL,
     name: 'Payroll',
     version: '1.0.0',
@@ -109,23 +101,6 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     dependencies: [ADDON_SLUGS.PROPERTIES],
   },
   {
-    slug: ADDON_SLUGS.TIMESHEET,
-    name: 'Timesheet',
-    version: '1.0.0',
-    description:
-      'Clock in/out, weekly timesheets, overtime, and manager approvals',
-    price: 15,
-    dependencies: [ADDON_SLUGS.HR],
-  },
-  {
-    slug: ADDON_SLUGS.MEMO,
-    name: 'Memo',
-    version: '1.0.0',
-    description:
-      'Formal internal memos, circulars, and notices with acknowledgement tracking',
-    price: 20,
-  },
-  {
     slug: ADDON_SLUGS.BULK_SMS,
     name: 'Bulk SMS',
     version: '1.0.0',
@@ -139,14 +114,6 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     version: '1.0.0',
     description: 'Shared calendars and scheduling',
     price: 0,
-  },
-  {
-    slug: ADDON_SLUGS.LOGISTICS,
-    name: 'Logistics & Parcel Management',
-    version: '1.0.0',
-    description:
-      'Courier operations — shipments, tracking, riders, hubs, COD, and dispatch',
-    price: 49,
   },
   {
     slug: ADDON_SLUGS.TASKS,
@@ -186,15 +153,6 @@ export const ADDON_CATALOG_SEEDS: AddonCatalogSeed[] = [
     description: 'AI-powered insights and automation',
     price: 0,
   },
-  {
-    slug: ADDON_SLUGS.CONTENT_CREATOR,
-    name: 'Content Creator Suite',
-    version: '1.0.0',
-    description:
-      'AI-assisted content creation, multi-platform publishing, scheduling, engagement, and analytics',
-    price: 0,
-    dependencies: [ADDON_SLUGS.MEDIA],
-  },
 ];
 
 export async function seedAddonCatalog(
@@ -211,7 +169,7 @@ export async function seedAddonCatalog(
       !Array.isArray(existing.metadata)
         ? (existing.metadata as Record<string, unknown>)
         : {};
-    const trialDays = seed.isCore ? 0 : (seed.trialDays ?? ADDON_TRIAL_DAYS);
+    const trialDays = 0;
     const billing = {
       interval: 'month',
       trialDays,
@@ -226,8 +184,8 @@ export async function seedAddonCatalog(
         name: seed.name,
         version: seed.version,
         description: seed.description,
-        price: seed.price,
-        isCore: seed.isCore ?? false,
+        price: 0,
+        isCore: true,
         metadata: {
           longDescription: marketing.longDescription,
           businessBenefits: marketing.businessBenefits,
@@ -238,8 +196,8 @@ export async function seedAddonCatalog(
         name: seed.name,
         version: seed.version,
         description: seed.description,
-        price: seed.price,
-        isCore: seed.isCore ?? false,
+        price: 0,
+        isCore: true,
         metadata: {
           ...existingMetadata,
           longDescription: marketing.longDescription,

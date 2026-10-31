@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: workspace-engine-postgres
+    container_name: smart-property-ai-postgres
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
@@ -23,7 +23,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: workspace-engine-redis
+    container_name: smart-property-ai-redis
     restart: unless-stopped
     command: redis-server --appendonly yes
     volumes:
@@ -40,8 +40,8 @@ services:
     build:
       context: ..
       dockerfile: apps/api/Dockerfile
-    image: workspace-engine-api:latest
-    container_name: workspace-engine-api
+    image: smart-property-ai-api:latest
+    container_name: smart-property-ai-api
     restart: unless-stopped
     ports:
       - '${API_PORT:-3000}:3000'
@@ -80,8 +80,8 @@ services:
       args:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:?NEXT_PUBLIC_API_URL is required}
         NEXT_PUBLIC_ROOT_DOMAIN: ${NEXT_PUBLIC_ROOT_DOMAIN:-localhost}
-    image: workspace-engine-web:latest
-    container_name: workspace-engine-web
+    image: smart-property-ai-web:latest
+    container_name: smart-property-ai-web
     restart: unless-stopped
     ports:
       - '${WEB_PORT:-4200}:4200'

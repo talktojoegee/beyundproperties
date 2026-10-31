@@ -21,9 +21,9 @@ const USE_CASES = [
     description: 'Manage properties, tenancy, ownership, and field agents.',
   },
   {
-    title: 'Logistics Businesses',
+    title: 'Finance & HR teams',
     description:
-      'Track deliveries, riders, hubs, COD, and customer-facing parcel status.',
+      'Run payroll, leave, attendance, and accounting from the same employee records.',
   },
   {
     title: 'Operations-Heavy Teams',

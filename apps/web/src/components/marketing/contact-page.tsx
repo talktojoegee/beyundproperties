@@ -318,15 +318,15 @@ export function ContactPage() {
                     Prefer a guided demo?
                   </p>
                   <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-                    Create a workspace and explore addons at your own pace, or
-                    message us to schedule an onboarding call.
+                    Create a workspace and explore the platform at your own
+                    pace, or message us to schedule an onboarding call.
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <MarketingCtaLink href="/register">
                       Get started
                     </MarketingCtaLink>
                     <MarketingCtaLink href="/#addons" variant="outline">
-                      Browse addons
+                      Browse modules
                     </MarketingCtaLink>
                   </div>
                 </div>
@@ -393,7 +393,7 @@ export function ContactPage() {
                       required
                       rows={5}
                       value={message}
-                      placeholder="Tell us about your team, timeline, or the addons you’re interested in…"
+                      placeholder="Tell us about your team, timeline, or the modules you want to use…"
                       onChange={(event) => setMessage(event.target.value)}
                       className={inputClassName}
                     />

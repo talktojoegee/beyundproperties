@@ -2,7 +2,16 @@
 
 import type { PropertyStatusStatDto } from '@saas/types';
 import { ColorStatCard } from '@saas/ui';
-import { Building2 } from 'lucide-react';
+import {
+  BadgeCheck,
+  Building2,
+  CircleDashed,
+  CircleOff,
+  Handshake,
+  KeyRound,
+  PauseCircle,
+} from 'lucide-react';
+import type { ReactNode } from 'react';
 
 const CARD_COLORS: Array<
   'brand' | 'violet' | 'blue' | 'emerald' | 'amber' | 'rose' | 'indigo'
@@ -30,6 +39,29 @@ function mapStatusColorToCardColor(
   }
 }
 
+function statusIcon(slug: string, label: string): ReactNode {
+  const key = `${slug} ${label}`.toLowerCase();
+  if (key.includes('active') && !key.includes('inactive')) {
+    return <BadgeCheck className="h-5 w-5" />;
+  }
+  if (key.includes('inactive')) {
+    return <CircleOff className="h-5 w-5" />;
+  }
+  if (key.includes('transaction')) {
+    return <Handshake className="h-5 w-5" />;
+  }
+  if (key.includes('sold')) {
+    return <BadgeCheck className="h-5 w-5" />;
+  }
+  if (key.includes('rent')) {
+    return <KeyRound className="h-5 w-5" />;
+  }
+  if (key.includes('archiv') || key.includes('closed')) {
+    return <PauseCircle className="h-5 w-5" />;
+  }
+  return <CircleDashed className="h-5 w-5" />;
+}
+
 export function PropertyStatusStatCards({
   stats,
   isLoading,
@@ -43,11 +75,11 @@ export function PropertyStatusStatCards({
 }) {
   if (isLoading) {
     return (
-      <div className="mb-6 flex gap-4 overflow-x-auto pb-2">
-        {Array.from({ length: 5 }).map((_, index) => (
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
+        {Array.from({ length: 6 }).map((_, index) => (
           <div
             key={index}
-            className="h-[132px] min-w-[200px] shrink-0 animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-800"
+            className="h-28 animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-800"
           />
         ))}
       </div>
@@ -57,32 +89,33 @@ export function PropertyStatusStatCards({
   const items = stats?.byStatus ?? [];
 
   return (
-    <div className="mb-6 flex gap-4 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300 dark:[&::-webkit-scrollbar-thumb]:bg-slate-600">
-      <div className="min-w-[200px] shrink-0">
-        <ColorStatCard
-          label="All properties"
-          value={stats?.total ?? 0}
-          hint="Entire portfolio"
-          color="indigo"
-          icon={<Building2 className="h-5 w-5" />}
-          active={!activeStatus}
-          onClick={() => onStatusChange('')}
-        />
-      </div>
+    <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
+      <ColorStatCard
+        label="All properties"
+        value={stats?.total ?? 0}
+        hint="Entire portfolio"
+        color="indigo"
+        icon={<Building2 className="h-5 w-5" />}
+        active={!activeStatus}
+        onClick={() => onStatusChange('')}
+      />
       {items.map((item, index) => (
-        <div key={item.slug} className="min-w-[200px] shrink-0">
-          <ColorStatCard
-            label={item.label}
-            value={item.count}
-            hint={`Status: ${item.label}`}
-            color={mapStatusColorToCardColor(item.color, index)}
-            active={activeStatus === item.slug}
-            onClick={() =>
-              onStatusChange(activeStatus === item.slug ? '' : item.slug)
-            }
-            dense
-          />
-        </div>
+        <ColorStatCard
+          key={item.slug}
+          label={item.label}
+          value={item.count}
+          hint={
+            activeStatus === item.slug
+              ? 'Showing this status'
+              : 'Click to filter'
+          }
+          color={mapStatusColorToCardColor(item.color, index)}
+          icon={statusIcon(item.slug, item.label)}
+          active={activeStatus === item.slug}
+          onClick={() =>
+            onStatusChange(activeStatus === item.slug ? '' : item.slug)
+          }
+        />
       ))}
     </div>
   );

@@ -1,12 +1,18 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { Prisma, PrismaService } from '@saas/database';
 import {
+  BuildingInventoryItem,
   BuildingSummary,
   OwnerSummary,
   PaginatedResult,
   PropertyDetail,
   PropertyOwnerSummary,
   PropertySummary,
+  UnitDetail,
   UnitSummary,
 } from '@saas/domain-property';
 import {
@@ -16,8 +22,11 @@ import {
   CreatePropertyInput,
   CreateUnitInput,
   LinkPropertyOwnerInput,
+  ListBuildingsQuery,
+  ListUnitsQuery,
   UpdatePropertyInput,
   UpdateOwnerInput,
+  UpdateUnitInput,
   bulkImportPropertyRowSchema,
 } from '@saas/validation';
 import {
@@ -25,6 +34,13 @@ import {
   UploadedImageFile,
 } from './property-image.service';
 import { PropertyStatusOptionService } from './property-status-option.service';
+
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function isUuid(value: string): boolean {
+  return UUID_RE.test(value);
+}
 
 @Injectable()
 export class PropertyService {
@@ -139,9 +155,13 @@ export class PropertyService {
     return { propertyCode };
   }
 
-  async getById(tenantId: string, id: string): Promise<PropertyDetail> {
+  async getById(tenantId: string, idOrSlug: string): Promise<PropertyDetail> {
     const property = await this.prisma.property.findFirst({
-      where: { id, tenantId, deletedAt: null },
+      where: {
+        tenantId,
+        deletedAt: null,
+        ...(isUuid(idOrSlug) ? { id: idOrSlug } : { slug: idOrSlug }),
+      },
       include: {
         estate: { select: { name: true } },
         buildings: {
@@ -233,7 +253,9 @@ export class PropertyService {
         failed.push({
           index,
           errors: [
-            error instanceof Error ? error.message : 'Failed to create property',
+            error instanceof Error
+              ? error.message
+              : 'Failed to create property',
           ],
         });
       }
@@ -325,7 +347,9 @@ export class PropertyService {
 
     const buildings = await this.prisma.building.findMany({
       where: { propertyId, tenantId, deletedAt: null },
-      include: { _count: { select: { units: true } } },
+      include: {
+        _count: { select: { units: { where: { deletedAt: null } } } },
+      },
       orderBy: { name: 'asc' },
     });
 
@@ -336,6 +360,91 @@ export class PropertyService {
       yearBuilt: building.yearBuilt,
       unitCount: building._count.units,
     }));
+  }
+
+  async listTenantBuildings(
+    tenantId: string,
+    query: ListBuildingsQuery,
+  ): Promise<PaginatedResult<BuildingInventoryItem>> {
+    const where: Prisma.BuildingWhereInput = {
+      tenantId,
+      deletedAt: null,
+      property: { deletedAt: null },
+      ...(query.propertyId ? { propertyId: query.propertyId } : {}),
+      ...(query.search
+        ? {
+            OR: [
+              { name: { contains: query.search, mode: 'insensitive' } },
+              {
+                property: {
+                  name: { contains: query.search, mode: 'insensitive' },
+                },
+              },
+              {
+                property: {
+                  propertyCode: {
+                    contains: query.search,
+                    mode: 'insensitive',
+                  },
+                },
+              },
+            ],
+          }
+        : {}),
+    };
+
+    const [total, rows] = await Promise.all([
+      this.prisma.building.count({ where }),
+      this.prisma.building.findMany({
+        where,
+        skip: (query.page - 1) * query.limit,
+        take: query.limit,
+        orderBy: [{ property: { name: 'asc' } }, { name: 'asc' }],
+        include: {
+          property: {
+            select: { id: true, name: true, propertyCode: true, slug: true },
+          },
+          _count: { select: { units: { where: { deletedAt: null } } } },
+        },
+      }),
+    ]);
+
+    return {
+      data: rows.map((building) => this.toBuildingInventory(building)),
+      meta: {
+        page: query.page,
+        limit: query.limit,
+        total,
+        totalPages: Math.ceil(total / query.limit) || 1,
+      },
+    };
+  }
+
+  async getBuilding(
+    tenantId: string,
+    buildingId: string,
+  ): Promise<BuildingInventoryItem> {
+    const building = await this.prisma.building.findFirst({
+      where: { id: buildingId, tenantId, deletedAt: null },
+      include: {
+        property: {
+          select: {
+            id: true,
+            name: true,
+            propertyCode: true,
+            slug: true,
+            deletedAt: true,
+          },
+        },
+        _count: { select: { units: { where: { deletedAt: null } } } },
+      },
+    });
+
+    if (!building || building.property.deletedAt) {
+      throw new NotFoundException('Building not found');
+    }
+
+    return this.toBuildingInventory(building);
   }
 
   async createBuilding(
@@ -364,18 +473,100 @@ export class PropertyService {
     };
   }
 
-  async listUnits(
-    tenantId: string,
-    buildingId: string,
-  ): Promise<UnitSummary[]> {
+  async listUnits(tenantId: string, buildingId: string): Promise<UnitDetail[]> {
     await this.requireBuilding(tenantId, buildingId);
 
     const units = await this.prisma.unit.findMany({
       where: { buildingId, tenantId, deletedAt: null },
       orderBy: { unitNumber: 'asc' },
+      include: this.unitDetailInclude,
     });
 
-    return units.map((unit) => this.toUnitSummary(unit));
+    return units.map((unit) => this.toUnitDetail(unit));
+  }
+
+  async listTenantUnits(
+    tenantId: string,
+    query: ListUnitsQuery,
+  ): Promise<PaginatedResult<UnitDetail>> {
+    const where: Prisma.UnitWhereInput = {
+      tenantId,
+      deletedAt: null,
+      building: {
+        deletedAt: null,
+        property: { deletedAt: null },
+        ...(query.buildingId ? { id: query.buildingId } : {}),
+        ...(query.propertyId ? { propertyId: query.propertyId } : {}),
+      },
+      ...(query.status ? { status: query.status } : {}),
+      ...(query.search
+        ? {
+            OR: [
+              { unitNumber: { contains: query.search, mode: 'insensitive' } },
+              {
+                building: {
+                  name: { contains: query.search, mode: 'insensitive' },
+                },
+              },
+              {
+                building: {
+                  property: {
+                    name: { contains: query.search, mode: 'insensitive' },
+                  },
+                },
+              },
+              {
+                building: {
+                  property: {
+                    propertyCode: {
+                      contains: query.search,
+                      mode: 'insensitive',
+                    },
+                  },
+                },
+              },
+            ],
+          }
+        : {}),
+    };
+
+    const [total, rows] = await Promise.all([
+      this.prisma.unit.count({ where }),
+      this.prisma.unit.findMany({
+        where,
+        skip: (query.page - 1) * query.limit,
+        take: query.limit,
+        orderBy: [
+          { building: { property: { name: 'asc' } } },
+          { building: { name: 'asc' } },
+          { unitNumber: 'asc' },
+        ],
+        include: this.unitDetailInclude,
+      }),
+    ]);
+
+    return {
+      data: rows.map((unit) => this.toUnitDetail(unit)),
+      meta: {
+        page: query.page,
+        limit: query.limit,
+        total,
+        totalPages: Math.ceil(total / query.limit) || 1,
+      },
+    };
+  }
+
+  async getUnit(tenantId: string, unitId: string): Promise<UnitDetail> {
+    const unit = await this.prisma.unit.findFirst({
+      where: { id: unitId, tenantId, deletedAt: null },
+      include: this.unitDetailInclude,
+    });
+
+    if (!unit || unit.building.deletedAt || unit.building.property.deletedAt) {
+      throw new NotFoundException('Unit not found');
+    }
+
+    return this.toUnitDetail(unit);
   }
 
   async createUnit(
@@ -402,11 +593,7 @@ export class PropertyService {
     return this.toUnitSummary(unit);
   }
 
-  async updateUnit(
-    tenantId: string,
-    unitId: string,
-    input: Partial<CreateUnitInput>,
-  ) {
+  async updateUnit(tenantId: string, unitId: string, input: UpdateUnitInput) {
     const unit = await this.prisma.unit.findFirst({
       where: { id: unitId, tenantId, deletedAt: null },
     });
@@ -964,6 +1151,59 @@ export class PropertyService {
     return building;
   }
 
+  private readonly unitDetailInclude = {
+    building: {
+      include: {
+        property: {
+          select: {
+            id: true,
+            name: true,
+            propertyCode: true,
+            slug: true,
+            deletedAt: true,
+          },
+        },
+      },
+    },
+    leases: {
+      where: { deletedAt: null, status: 'active' as const },
+      orderBy: { startDate: 'desc' as const },
+      take: 1,
+      include: {
+        resident: {
+          select: { id: true, firstName: true, lastName: true },
+        },
+      },
+    },
+  };
+
+  private toBuildingInventory(building: {
+    id: string;
+    name: string;
+    floors: number | null;
+    yearBuilt: number | null;
+    propertyId: string;
+    property: {
+      id: string;
+      name: string;
+      propertyCode: string | null;
+      slug: string;
+    };
+    _count: { units: number };
+  }): BuildingInventoryItem {
+    return {
+      id: building.id,
+      name: building.name,
+      floors: building.floors,
+      yearBuilt: building.yearBuilt,
+      unitCount: building._count.units,
+      propertyId: building.property.id,
+      propertyName: building.property.name,
+      propertyCode: building.property.propertyCode,
+      propertySlug: building.property.slug,
+    };
+  }
+
   private toUnitSummary(unit: {
     id: string;
     buildingId: string;
@@ -985,6 +1225,59 @@ export class PropertyService {
       sqft: unit.sqft,
       rentAmount: unit.rentAmount?.toString() ?? null,
       status: unit.status as UnitSummary['status'],
+    };
+  }
+
+  private toUnitDetail(unit: {
+    id: string;
+    buildingId: string;
+    unitNumber: string;
+    floor: number | null;
+    bedrooms: number | null;
+    bathrooms: Prisma.Decimal | null;
+    sqft: number | null;
+    rentAmount: Prisma.Decimal | null;
+    status: string;
+    building: {
+      deletedAt: Date | null;
+      name: string;
+      property: {
+        id: string;
+        name: string;
+        propertyCode: string | null;
+        slug: string;
+        deletedAt: Date | null;
+      };
+    };
+    leases: Array<{
+      id: string;
+      status: string;
+      startDate: Date;
+      endDate: Date | null;
+      rentAmount: Prisma.Decimal;
+      resident: { id: string; firstName: string; lastName: string };
+    }>;
+  }): UnitDetail {
+    const lease = unit.leases[0];
+    return {
+      ...this.toUnitSummary(unit),
+      propertyId: unit.building.property.id,
+      propertyName: unit.building.property.name,
+      propertyCode: unit.building.property.propertyCode,
+      propertySlug: unit.building.property.slug,
+      buildingName: unit.building.name,
+      currentLease: lease
+        ? {
+            id: lease.id,
+            status: lease.status,
+            startDate: lease.startDate.toISOString(),
+            endDate: lease.endDate?.toISOString() ?? null,
+            rentAmount: lease.rentAmount.toString(),
+            residentId: lease.resident.id,
+            residentName:
+              `${lease.resident.firstName} ${lease.resident.lastName}`.trim(),
+          }
+        : null,
     };
   }
 }

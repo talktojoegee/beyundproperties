@@ -276,7 +276,6 @@ export type TenantMediaFileWhereInput = {
   folder?: Prisma.XOR<Prisma.TenantMediaFolderNullableScalarRelationFilter, Prisma.TenantMediaFolderWhereInput> | null
   uploader?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   shares?: Prisma.TenantMediaShareListRelationFilter
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobListRelationFilter
   chatMessageAttachments?: Prisma.ChatMessageAttachmentListRelationFilter
 }
 
@@ -297,7 +296,6 @@ export type TenantMediaFileOrderByWithRelationInput = {
   folder?: Prisma.TenantMediaFolderOrderByWithRelationInput
   uploader?: Prisma.UserOrderByWithRelationInput
   shares?: Prisma.TenantMediaShareOrderByRelationAggregateInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobOrderByRelationAggregateInput
   chatMessageAttachments?: Prisma.ChatMessageAttachmentOrderByRelationAggregateInput
 }
 
@@ -321,7 +319,6 @@ export type TenantMediaFileWhereUniqueInput = Prisma.AtLeast<{
   folder?: Prisma.XOR<Prisma.TenantMediaFolderNullableScalarRelationFilter, Prisma.TenantMediaFolderWhereInput> | null
   uploader?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   shares?: Prisma.TenantMediaShareListRelationFilter
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobListRelationFilter
   chatMessageAttachments?: Prisma.ChatMessageAttachmentListRelationFilter
 }, "id">
 
@@ -377,7 +374,6 @@ export type TenantMediaFileCreateInput = {
   folder?: Prisma.TenantMediaFolderCreateNestedOneWithoutFilesInput
   uploader?: Prisma.UserCreateNestedOneWithoutTenantMediaFilesInput
   shares?: Prisma.TenantMediaShareCreateNestedManyWithoutFileInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutOutputMediaInput
   chatMessageAttachments?: Prisma.ChatMessageAttachmentCreateNestedManyWithoutFileInput
 }
 
@@ -395,7 +391,6 @@ export type TenantMediaFileUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   shares?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutFileInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutOutputMediaInput
   chatMessageAttachments?: Prisma.ChatMessageAttachmentUncheckedCreateNestedManyWithoutFileInput
 }
 
@@ -413,7 +408,6 @@ export type TenantMediaFileUpdateInput = {
   folder?: Prisma.TenantMediaFolderUpdateOneWithoutFilesNestedInput
   uploader?: Prisma.UserUpdateOneWithoutTenantMediaFilesNestedInput
   shares?: Prisma.TenantMediaShareUpdateManyWithoutFileNestedInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobUpdateManyWithoutOutputMediaNestedInput
   chatMessageAttachments?: Prisma.ChatMessageAttachmentUpdateManyWithoutFileNestedInput
 }
 
@@ -431,7 +425,6 @@ export type TenantMediaFileUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shares?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutFileNestedInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutOutputMediaNestedInput
   chatMessageAttachments?: Prisma.ChatMessageAttachmentUncheckedUpdateManyWithoutFileNestedInput
 }
 
@@ -692,22 +685,6 @@ export type TenantMediaFileUpdateOneWithoutSharesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantMediaFileUpdateToOneWithWhereWithoutSharesInput, Prisma.TenantMediaFileUpdateWithoutSharesInput>, Prisma.TenantMediaFileUncheckedUpdateWithoutSharesInput>
 }
 
-export type TenantMediaFileCreateNestedOneWithoutCreatorGenerationOutputsInput = {
-  create?: Prisma.XOR<Prisma.TenantMediaFileCreateWithoutCreatorGenerationOutputsInput, Prisma.TenantMediaFileUncheckedCreateWithoutCreatorGenerationOutputsInput>
-  connectOrCreate?: Prisma.TenantMediaFileCreateOrConnectWithoutCreatorGenerationOutputsInput
-  connect?: Prisma.TenantMediaFileWhereUniqueInput
-}
-
-export type TenantMediaFileUpdateOneWithoutCreatorGenerationOutputsNestedInput = {
-  create?: Prisma.XOR<Prisma.TenantMediaFileCreateWithoutCreatorGenerationOutputsInput, Prisma.TenantMediaFileUncheckedCreateWithoutCreatorGenerationOutputsInput>
-  connectOrCreate?: Prisma.TenantMediaFileCreateOrConnectWithoutCreatorGenerationOutputsInput
-  upsert?: Prisma.TenantMediaFileUpsertWithoutCreatorGenerationOutputsInput
-  disconnect?: Prisma.TenantMediaFileWhereInput | boolean
-  delete?: Prisma.TenantMediaFileWhereInput | boolean
-  connect?: Prisma.TenantMediaFileWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantMediaFileUpdateToOneWithWhereWithoutCreatorGenerationOutputsInput, Prisma.TenantMediaFileUpdateWithoutCreatorGenerationOutputsInput>, Prisma.TenantMediaFileUncheckedUpdateWithoutCreatorGenerationOutputsInput>
-}
-
 export type TenantMediaFileCreateNestedOneWithoutChatMessageAttachmentsInput = {
   create?: Prisma.XOR<Prisma.TenantMediaFileCreateWithoutChatMessageAttachmentsInput, Prisma.TenantMediaFileUncheckedCreateWithoutChatMessageAttachmentsInput>
   connectOrCreate?: Prisma.TenantMediaFileCreateOrConnectWithoutChatMessageAttachmentsInput
@@ -735,7 +712,6 @@ export type TenantMediaFileCreateWithoutTenantInput = {
   folder?: Prisma.TenantMediaFolderCreateNestedOneWithoutFilesInput
   uploader?: Prisma.UserCreateNestedOneWithoutTenantMediaFilesInput
   shares?: Prisma.TenantMediaShareCreateNestedManyWithoutFileInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutOutputMediaInput
   chatMessageAttachments?: Prisma.ChatMessageAttachmentCreateNestedManyWithoutFileInput
 }
 
@@ -752,7 +728,6 @@ export type TenantMediaFileUncheckedCreateWithoutTenantInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   shares?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutFileInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutOutputMediaInput
   chatMessageAttachments?: Prisma.ChatMessageAttachmentUncheckedCreateNestedManyWithoutFileInput
 }
 
@@ -813,7 +788,6 @@ export type TenantMediaFileCreateWithoutUploaderInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutTenantMediaFilesInput
   folder?: Prisma.TenantMediaFolderCreateNestedOneWithoutFilesInput
   shares?: Prisma.TenantMediaShareCreateNestedManyWithoutFileInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutOutputMediaInput
   chatMessageAttachments?: Prisma.ChatMessageAttachmentCreateNestedManyWithoutFileInput
 }
 
@@ -830,7 +804,6 @@ export type TenantMediaFileUncheckedCreateWithoutUploaderInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   shares?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutFileInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutOutputMediaInput
   chatMessageAttachments?: Prisma.ChatMessageAttachmentUncheckedCreateNestedManyWithoutFileInput
 }
 
@@ -873,7 +846,6 @@ export type TenantMediaFileCreateWithoutFolderInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutTenantMediaFilesInput
   uploader?: Prisma.UserCreateNestedOneWithoutTenantMediaFilesInput
   shares?: Prisma.TenantMediaShareCreateNestedManyWithoutFileInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutOutputMediaInput
   chatMessageAttachments?: Prisma.ChatMessageAttachmentCreateNestedManyWithoutFileInput
 }
 
@@ -890,7 +862,6 @@ export type TenantMediaFileUncheckedCreateWithoutFolderInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   shares?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutFileInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutOutputMediaInput
   chatMessageAttachments?: Prisma.ChatMessageAttachmentUncheckedCreateNestedManyWithoutFileInput
 }
 
@@ -933,7 +904,6 @@ export type TenantMediaFileCreateWithoutSharesInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutTenantMediaFilesInput
   folder?: Prisma.TenantMediaFolderCreateNestedOneWithoutFilesInput
   uploader?: Prisma.UserCreateNestedOneWithoutTenantMediaFilesInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutOutputMediaInput
   chatMessageAttachments?: Prisma.ChatMessageAttachmentCreateNestedManyWithoutFileInput
 }
 
@@ -950,7 +920,6 @@ export type TenantMediaFileUncheckedCreateWithoutSharesInput = {
   pinHash?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutOutputMediaInput
   chatMessageAttachments?: Prisma.ChatMessageAttachmentUncheckedCreateNestedManyWithoutFileInput
 }
 
@@ -983,7 +952,6 @@ export type TenantMediaFileUpdateWithoutSharesInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutTenantMediaFilesNestedInput
   folder?: Prisma.TenantMediaFolderUpdateOneWithoutFilesNestedInput
   uploader?: Prisma.UserUpdateOneWithoutTenantMediaFilesNestedInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobUpdateManyWithoutOutputMediaNestedInput
   chatMessageAttachments?: Prisma.ChatMessageAttachmentUpdateManyWithoutFileNestedInput
 }
 
@@ -1000,91 +968,6 @@ export type TenantMediaFileUncheckedUpdateWithoutSharesInput = {
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutOutputMediaNestedInput
-  chatMessageAttachments?: Prisma.ChatMessageAttachmentUncheckedUpdateManyWithoutFileNestedInput
-}
-
-export type TenantMediaFileCreateWithoutCreatorGenerationOutputsInput = {
-  id?: string
-  fileName: string
-  filePath: string
-  mimeType?: string | null
-  fileSize?: number | null
-  isLocked?: boolean
-  pinHash?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  tenant: Prisma.TenantCreateNestedOneWithoutTenantMediaFilesInput
-  folder?: Prisma.TenantMediaFolderCreateNestedOneWithoutFilesInput
-  uploader?: Prisma.UserCreateNestedOneWithoutTenantMediaFilesInput
-  shares?: Prisma.TenantMediaShareCreateNestedManyWithoutFileInput
-  chatMessageAttachments?: Prisma.ChatMessageAttachmentCreateNestedManyWithoutFileInput
-}
-
-export type TenantMediaFileUncheckedCreateWithoutCreatorGenerationOutputsInput = {
-  id?: string
-  tenantId: string
-  folderId?: string | null
-  uploadedByUserId?: string | null
-  fileName: string
-  filePath: string
-  mimeType?: string | null
-  fileSize?: number | null
-  isLocked?: boolean
-  pinHash?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  shares?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutFileInput
-  chatMessageAttachments?: Prisma.ChatMessageAttachmentUncheckedCreateNestedManyWithoutFileInput
-}
-
-export type TenantMediaFileCreateOrConnectWithoutCreatorGenerationOutputsInput = {
-  where: Prisma.TenantMediaFileWhereUniqueInput
-  create: Prisma.XOR<Prisma.TenantMediaFileCreateWithoutCreatorGenerationOutputsInput, Prisma.TenantMediaFileUncheckedCreateWithoutCreatorGenerationOutputsInput>
-}
-
-export type TenantMediaFileUpsertWithoutCreatorGenerationOutputsInput = {
-  update: Prisma.XOR<Prisma.TenantMediaFileUpdateWithoutCreatorGenerationOutputsInput, Prisma.TenantMediaFileUncheckedUpdateWithoutCreatorGenerationOutputsInput>
-  create: Prisma.XOR<Prisma.TenantMediaFileCreateWithoutCreatorGenerationOutputsInput, Prisma.TenantMediaFileUncheckedCreateWithoutCreatorGenerationOutputsInput>
-  where?: Prisma.TenantMediaFileWhereInput
-}
-
-export type TenantMediaFileUpdateToOneWithWhereWithoutCreatorGenerationOutputsInput = {
-  where?: Prisma.TenantMediaFileWhereInput
-  data: Prisma.XOR<Prisma.TenantMediaFileUpdateWithoutCreatorGenerationOutputsInput, Prisma.TenantMediaFileUncheckedUpdateWithoutCreatorGenerationOutputsInput>
-}
-
-export type TenantMediaFileUpdateWithoutCreatorGenerationOutputsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  fileName?: Prisma.StringFieldUpdateOperationsInput | string
-  filePath?: Prisma.StringFieldUpdateOperationsInput | string
-  mimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  tenant?: Prisma.TenantUpdateOneRequiredWithoutTenantMediaFilesNestedInput
-  folder?: Prisma.TenantMediaFolderUpdateOneWithoutFilesNestedInput
-  uploader?: Prisma.UserUpdateOneWithoutTenantMediaFilesNestedInput
-  shares?: Prisma.TenantMediaShareUpdateManyWithoutFileNestedInput
-  chatMessageAttachments?: Prisma.ChatMessageAttachmentUpdateManyWithoutFileNestedInput
-}
-
-export type TenantMediaFileUncheckedUpdateWithoutCreatorGenerationOutputsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  folderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fileName?: Prisma.StringFieldUpdateOperationsInput | string
-  filePath?: Prisma.StringFieldUpdateOperationsInput | string
-  mimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isLocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  shares?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutFileNestedInput
   chatMessageAttachments?: Prisma.ChatMessageAttachmentUncheckedUpdateManyWithoutFileNestedInput
 }
 
@@ -1102,7 +985,6 @@ export type TenantMediaFileCreateWithoutChatMessageAttachmentsInput = {
   folder?: Prisma.TenantMediaFolderCreateNestedOneWithoutFilesInput
   uploader?: Prisma.UserCreateNestedOneWithoutTenantMediaFilesInput
   shares?: Prisma.TenantMediaShareCreateNestedManyWithoutFileInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutOutputMediaInput
 }
 
 export type TenantMediaFileUncheckedCreateWithoutChatMessageAttachmentsInput = {
@@ -1119,7 +1001,6 @@ export type TenantMediaFileUncheckedCreateWithoutChatMessageAttachmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   shares?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutFileInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutOutputMediaInput
 }
 
 export type TenantMediaFileCreateOrConnectWithoutChatMessageAttachmentsInput = {
@@ -1152,7 +1033,6 @@ export type TenantMediaFileUpdateWithoutChatMessageAttachmentsInput = {
   folder?: Prisma.TenantMediaFolderUpdateOneWithoutFilesNestedInput
   uploader?: Prisma.UserUpdateOneWithoutTenantMediaFilesNestedInput
   shares?: Prisma.TenantMediaShareUpdateManyWithoutFileNestedInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobUpdateManyWithoutOutputMediaNestedInput
 }
 
 export type TenantMediaFileUncheckedUpdateWithoutChatMessageAttachmentsInput = {
@@ -1169,7 +1049,6 @@ export type TenantMediaFileUncheckedUpdateWithoutChatMessageAttachmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shares?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutFileNestedInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutOutputMediaNestedInput
 }
 
 export type TenantMediaFileCreateManyTenantInput = {
@@ -1199,7 +1078,6 @@ export type TenantMediaFileUpdateWithoutTenantInput = {
   folder?: Prisma.TenantMediaFolderUpdateOneWithoutFilesNestedInput
   uploader?: Prisma.UserUpdateOneWithoutTenantMediaFilesNestedInput
   shares?: Prisma.TenantMediaShareUpdateManyWithoutFileNestedInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobUpdateManyWithoutOutputMediaNestedInput
   chatMessageAttachments?: Prisma.ChatMessageAttachmentUpdateManyWithoutFileNestedInput
 }
 
@@ -1216,7 +1094,6 @@ export type TenantMediaFileUncheckedUpdateWithoutTenantInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shares?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutFileNestedInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutOutputMediaNestedInput
   chatMessageAttachments?: Prisma.ChatMessageAttachmentUncheckedUpdateManyWithoutFileNestedInput
 }
 
@@ -1261,7 +1138,6 @@ export type TenantMediaFileUpdateWithoutUploaderInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutTenantMediaFilesNestedInput
   folder?: Prisma.TenantMediaFolderUpdateOneWithoutFilesNestedInput
   shares?: Prisma.TenantMediaShareUpdateManyWithoutFileNestedInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobUpdateManyWithoutOutputMediaNestedInput
   chatMessageAttachments?: Prisma.ChatMessageAttachmentUpdateManyWithoutFileNestedInput
 }
 
@@ -1278,7 +1154,6 @@ export type TenantMediaFileUncheckedUpdateWithoutUploaderInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shares?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutFileNestedInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutOutputMediaNestedInput
   chatMessageAttachments?: Prisma.ChatMessageAttachmentUncheckedUpdateManyWithoutFileNestedInput
 }
 
@@ -1323,7 +1198,6 @@ export type TenantMediaFileUpdateWithoutFolderInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutTenantMediaFilesNestedInput
   uploader?: Prisma.UserUpdateOneWithoutTenantMediaFilesNestedInput
   shares?: Prisma.TenantMediaShareUpdateManyWithoutFileNestedInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobUpdateManyWithoutOutputMediaNestedInput
   chatMessageAttachments?: Prisma.ChatMessageAttachmentUpdateManyWithoutFileNestedInput
 }
 
@@ -1340,7 +1214,6 @@ export type TenantMediaFileUncheckedUpdateWithoutFolderInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shares?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutFileNestedInput
-  creatorGenerationOutputs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutOutputMediaNestedInput
   chatMessageAttachments?: Prisma.ChatMessageAttachmentUncheckedUpdateManyWithoutFileNestedInput
 }
 
@@ -1365,13 +1238,11 @@ export type TenantMediaFileUncheckedUpdateManyWithoutFolderInput = {
 
 export type TenantMediaFileCountOutputType = {
   shares: number
-  creatorGenerationOutputs: number
   chatMessageAttachments: number
 }
 
 export type TenantMediaFileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   shares?: boolean | TenantMediaFileCountOutputTypeCountSharesArgs
-  creatorGenerationOutputs?: boolean | TenantMediaFileCountOutputTypeCountCreatorGenerationOutputsArgs
   chatMessageAttachments?: boolean | TenantMediaFileCountOutputTypeCountChatMessageAttachmentsArgs
 }
 
@@ -1390,13 +1261,6 @@ export type TenantMediaFileCountOutputTypeDefaultArgs<ExtArgs extends runtime.Ty
  */
 export type TenantMediaFileCountOutputTypeCountSharesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.TenantMediaShareWhereInput
-}
-
-/**
- * TenantMediaFileCountOutputType without action
- */
-export type TenantMediaFileCountOutputTypeCountCreatorGenerationOutputsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.CreatorGenerationJobWhereInput
 }
 
 /**
@@ -1424,7 +1288,6 @@ export type TenantMediaFileSelect<ExtArgs extends runtime.Types.Extensions.Inter
   folder?: boolean | Prisma.TenantMediaFile$folderArgs<ExtArgs>
   uploader?: boolean | Prisma.TenantMediaFile$uploaderArgs<ExtArgs>
   shares?: boolean | Prisma.TenantMediaFile$sharesArgs<ExtArgs>
-  creatorGenerationOutputs?: boolean | Prisma.TenantMediaFile$creatorGenerationOutputsArgs<ExtArgs>
   chatMessageAttachments?: boolean | Prisma.TenantMediaFile$chatMessageAttachmentsArgs<ExtArgs>
   _count?: boolean | Prisma.TenantMediaFileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tenantMediaFile"]>
@@ -1486,7 +1349,6 @@ export type TenantMediaFileInclude<ExtArgs extends runtime.Types.Extensions.Inte
   folder?: boolean | Prisma.TenantMediaFile$folderArgs<ExtArgs>
   uploader?: boolean | Prisma.TenantMediaFile$uploaderArgs<ExtArgs>
   shares?: boolean | Prisma.TenantMediaFile$sharesArgs<ExtArgs>
-  creatorGenerationOutputs?: boolean | Prisma.TenantMediaFile$creatorGenerationOutputsArgs<ExtArgs>
   chatMessageAttachments?: boolean | Prisma.TenantMediaFile$chatMessageAttachmentsArgs<ExtArgs>
   _count?: boolean | Prisma.TenantMediaFileCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1508,7 +1370,6 @@ export type $TenantMediaFilePayload<ExtArgs extends runtime.Types.Extensions.Int
     folder: Prisma.$TenantMediaFolderPayload<ExtArgs> | null
     uploader: Prisma.$UserPayload<ExtArgs> | null
     shares: Prisma.$TenantMediaSharePayload<ExtArgs>[]
-    creatorGenerationOutputs: Prisma.$CreatorGenerationJobPayload<ExtArgs>[]
     chatMessageAttachments: Prisma.$ChatMessageAttachmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1922,7 +1783,6 @@ export interface Prisma__TenantMediaFileClient<T, Null = never, ExtArgs extends 
   folder<T extends Prisma.TenantMediaFile$folderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantMediaFile$folderArgs<ExtArgs>>): Prisma.Prisma__TenantMediaFolderClient<runtime.Types.Result.GetResult<Prisma.$TenantMediaFolderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   uploader<T extends Prisma.TenantMediaFile$uploaderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantMediaFile$uploaderArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   shares<T extends Prisma.TenantMediaFile$sharesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantMediaFile$sharesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenantMediaSharePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  creatorGenerationOutputs<T extends Prisma.TenantMediaFile$creatorGenerationOutputsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantMediaFile$creatorGenerationOutputsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreatorGenerationJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   chatMessageAttachments<T extends Prisma.TenantMediaFile$chatMessageAttachmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantMediaFile$chatMessageAttachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatMessageAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2425,30 +2285,6 @@ export type TenantMediaFile$sharesArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.TenantMediaShareScalarFieldEnum | Prisma.TenantMediaShareScalarFieldEnum[]
-}
-
-/**
- * TenantMediaFile.creatorGenerationOutputs
- */
-export type TenantMediaFile$creatorGenerationOutputsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CreatorGenerationJob
-   */
-  select?: Prisma.CreatorGenerationJobSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the CreatorGenerationJob
-   */
-  omit?: Prisma.CreatorGenerationJobOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CreatorGenerationJobInclude<ExtArgs> | null
-  where?: Prisma.CreatorGenerationJobWhereInput
-  orderBy?: Prisma.CreatorGenerationJobOrderByWithRelationInput | Prisma.CreatorGenerationJobOrderByWithRelationInput[]
-  cursor?: Prisma.CreatorGenerationJobWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.CreatorGenerationJobScalarFieldEnum | Prisma.CreatorGenerationJobScalarFieldEnum[]
 }
 
 /**

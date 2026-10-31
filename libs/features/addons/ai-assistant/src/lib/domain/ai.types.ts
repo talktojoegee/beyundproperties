@@ -2,12 +2,18 @@ import type { AiActionClassification } from '@saas/constants';
 
 export type AiProviderId = 'openai' | 'anthropic' | 'google';
 
+export interface AiChatImagePart {
+  mimeType: string;
+  dataBase64: string;
+}
+
 export interface AiChatMessage {
   role: 'system' | 'user' | 'assistant' | 'tool';
   content: string;
   toolCallId?: string;
   name?: string;
   toolCalls?: AiToolCallRequest[];
+  images?: AiChatImagePart[];
 }
 
 export interface AiToolDefinition {

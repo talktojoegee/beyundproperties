@@ -66,6 +66,18 @@ const nextConfig = {
   images: {
     remotePatterns: buildImageRemotePatterns(),
   },
+  async rewrites() {
+    return [
+      {
+        source: '/properties',
+        destination: '/dashboard/properties',
+      },
+      {
+        source: '/properties/:path*',
+        destination: '/dashboard/properties/:path*',
+      },
+    ];
+  },
   // Temporary escape hatch for production Docker images while UI type debt is cleaned up.
   // Set NEXT_IGNORE_BUILD_ERRORS=1 in the image build only — keep local `next build` strict by default.
   typescript: {

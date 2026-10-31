@@ -1,4 +1,4 @@
-import { Injectable, NestMiddleware } from '@nestjs/common';
+import { Injectable, NestMiddleware, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { API_PREFIX, PLATFORM_API_SEGMENT } from '@saas/constants';
 import { TenantContext, isPlatformRoute, resolveTenantSlug } from '@saas/utils';
@@ -36,14 +36,21 @@ export class TenantMiddleware implements NestMiddleware {
       return;
     }
 
-    const tenant = await this.tenantService.resolveForRequest(slug);
-    TenantContext.patch({
-      tenantId: tenant.id,
-      slug: tenant.slug,
-      name: tenant.name,
-      status: tenant.status,
-      config: tenant.config,
-      branding: tenant.branding,
-    });
+    try {
+      const tenant = await this.tenantService.resolveForRequest(slug);
+      TenantContext.patch({
+        tenantId: tenant.id,
+        slug: tenant.slug,
+        name: tenant.name,
+        status: tenant.status,
+        config: tenant.config,
+        branding: tenant.branding,
+      });
+    } catch (error) {
+      if (error instanceof NotFoundException) {
+        return;
+      }
+      throw error;
+    }
   }
 }

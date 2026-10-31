@@ -206,7 +206,10 @@ export function PropertyListingPublicView({
       <main className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6">
         <section className="overflow-hidden rounded-3xl border border-white/50 bg-slate-900 shadow-2xl">
           {listing.property.images.length > 0 ? (
-            <PropertyImageCarousel images={listing.property.images} />
+            <PropertyImageCarousel
+              images={listing.property.images}
+              name={listing.tenantName}
+            />
           ) : (
             <div className="flex aspect-[16/9] items-center justify-center text-slate-400">
               No photos available
@@ -339,9 +342,11 @@ export function PropertyListingPublicView({
 
           <div className="space-y-5 lg:sticky lg:top-6 lg:self-start">
             <Card className="overflow-hidden">
-              <div className="bg-gradient-to-br from-brand-600 to-brand-800 p-5 text-white">
-                <p className="text-sm text-white/80">Asking price</p>
-                <div className="mt-2 [&_p]:text-white [&_span]:text-white">
+              <div className="border-b border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-slate-900/60">
+                <p className="text-sm text-slate-500 dark:text-slate-400">
+                  Asking price
+                </p>
+                <div className="mt-2">
                   <ListingPriceDetail
                     listingType={listing.listingType}
                     price={listing.price}

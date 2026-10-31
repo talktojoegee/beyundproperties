@@ -61,6 +61,53 @@ export function formatPropertySlug(title: string): string {
   );
 }
 
+export function propertyHref(property: {
+  id: string;
+  slug?: string | null;
+}): string {
+  return `/properties/${property.slug || property.id}`;
+}
+
+export function propertyEditHref(property: {
+  id: string;
+  slug?: string | null;
+}): string {
+  return `${propertyHref(property)}/edit`;
+}
+
+export function propertyUnitHref(
+  property: { id: string; slug?: string | null },
+  unitId: string,
+): string {
+  return `${propertyHref(property)}/units/${unitId}`;
+}
+
+export function leaseUnitHref(lease: {
+  unitId: string;
+  propertyId?: string | null;
+  propertySlug?: string | null;
+}): string | null {
+  if (!lease.unitId || (!lease.propertyId && !lease.propertySlug)) {
+    return null;
+  }
+
+  return propertyUnitHref(
+    { id: lease.propertyId || '', slug: lease.propertySlug },
+    lease.unitId,
+  );
+}
+
+export function buildingHref(buildingId: string): string {
+  return `/dashboard/properties/buildings/${buildingId}`;
+}
+
+export function tenantProfileHref(residentId: string): string {
+  return `/dashboard/properties/tenancy/tenants/${residentId}`;
+}
+
+export const ENTITY_NAME_LINK_CLASS =
+  'font-medium text-brand-700 hover:underline dark:text-brand-400';
+
 export function sanitizePropertyHtml(html: string): string {
   if (!html.trim()) {
     return '';
@@ -90,6 +137,13 @@ export function sanitizePropertyHtml(html: string): string {
   return template.innerHTML;
 }
 
+export function resolveTenantPhotoUrl(path?: string | null): string | null {
+  if (!path) {
+    return null;
+  }
+  return resolveApiAssetUrl(path);
+}
+
 export function resolveApiAssetUrl(path: string): string {
   if (path.startsWith('http')) {
     return path;
@@ -103,10 +157,7 @@ export function resolveApiAssetUrl(path: string): string {
   let normalized = path.startsWith('/') ? path : `/${path}`;
 
   // Property images may be returned as tenantId/propertyId/fileName
-  if (
-    !normalized.startsWith(apiPrefix) &&
-    !normalized.includes('/uploads/')
-  ) {
+  if (!normalized.startsWith(apiPrefix) && !normalized.includes('/uploads/')) {
     normalized = `${apiPrefix}/uploads/properties${normalized}`;
   }
 

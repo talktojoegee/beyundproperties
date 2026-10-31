@@ -128,12 +128,12 @@ export function DashboardMockup({ className }: { className?: string }) {
 
       <div className="absolute -left-6 top-16 hidden w-40 rounded-xl border border-slate-200 bg-white p-3 shadow-md dark:border-slate-700 dark:bg-slate-900 lg:block">
         <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-          Active addons
+          Workspace modules
         </p>
         <div className="mt-2 space-y-1 text-xs font-medium text-slate-800 dark:text-slate-100">
           <p>CRM</p>
-          <p>Workflow</p>
-          <p>Logistics</p>
+          <p>HR</p>
+          <p>Accounting</p>
         </div>
       </div>
 

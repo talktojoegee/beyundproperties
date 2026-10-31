@@ -340,7 +340,6 @@ export type ModelRegistryEntryWhereInput = {
   family?: Prisma.XOR<Prisma.ModelFamilyNullableScalarRelationFilter, Prisma.ModelFamilyWhereInput> | null
   fallbackModel?: Prisma.XOR<Prisma.ModelRegistryEntryNullableScalarRelationFilter, Prisma.ModelRegistryEntryWhereInput> | null
   fallbackFor?: Prisma.ModelRegistryEntryListRelationFilter
-  generationJobs?: Prisma.CreatorGenerationJobListRelationFilter
 }
 
 export type ModelRegistryEntryOrderByWithRelationInput = {
@@ -367,7 +366,6 @@ export type ModelRegistryEntryOrderByWithRelationInput = {
   family?: Prisma.ModelFamilyOrderByWithRelationInput
   fallbackModel?: Prisma.ModelRegistryEntryOrderByWithRelationInput
   fallbackFor?: Prisma.ModelRegistryEntryOrderByRelationAggregateInput
-  generationJobs?: Prisma.CreatorGenerationJobOrderByRelationAggregateInput
 }
 
 export type ModelRegistryEntryWhereUniqueInput = Prisma.AtLeast<{
@@ -397,7 +395,6 @@ export type ModelRegistryEntryWhereUniqueInput = Prisma.AtLeast<{
   family?: Prisma.XOR<Prisma.ModelFamilyNullableScalarRelationFilter, Prisma.ModelFamilyWhereInput> | null
   fallbackModel?: Prisma.XOR<Prisma.ModelRegistryEntryNullableScalarRelationFilter, Prisma.ModelRegistryEntryWhereInput> | null
   fallbackFor?: Prisma.ModelRegistryEntryListRelationFilter
-  generationJobs?: Prisma.CreatorGenerationJobListRelationFilter
 }, "id" | "modelKey">
 
 export type ModelRegistryEntryOrderByWithAggregationInput = {
@@ -473,7 +470,6 @@ export type ModelRegistryEntryCreateInput = {
   family?: Prisma.ModelFamilyCreateNestedOneWithoutRegistryEntriesInput
   fallbackModel?: Prisma.ModelRegistryEntryCreateNestedOneWithoutFallbackForInput
   fallbackFor?: Prisma.ModelRegistryEntryCreateNestedManyWithoutFallbackModelInput
-  generationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutRegistryEntryInput
 }
 
 export type ModelRegistryEntryUncheckedCreateInput = {
@@ -497,7 +493,6 @@ export type ModelRegistryEntryUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   fallbackFor?: Prisma.ModelRegistryEntryUncheckedCreateNestedManyWithoutFallbackModelInput
-  generationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutRegistryEntryInput
 }
 
 export type ModelRegistryEntryUpdateInput = {
@@ -521,7 +516,6 @@ export type ModelRegistryEntryUpdateInput = {
   family?: Prisma.ModelFamilyUpdateOneWithoutRegistryEntriesNestedInput
   fallbackModel?: Prisma.ModelRegistryEntryUpdateOneWithoutFallbackForNestedInput
   fallbackFor?: Prisma.ModelRegistryEntryUpdateManyWithoutFallbackModelNestedInput
-  generationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutRegistryEntryNestedInput
 }
 
 export type ModelRegistryEntryUncheckedUpdateInput = {
@@ -545,7 +539,6 @@ export type ModelRegistryEntryUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fallbackFor?: Prisma.ModelRegistryEntryUncheckedUpdateManyWithoutFallbackModelNestedInput
-  generationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutRegistryEntryNestedInput
 }
 
 export type ModelRegistryEntryCreateManyInput = {
@@ -704,11 +697,6 @@ export type ModelRegistryEntrySumOrderByAggregateInput = {
   avgGenTimeSec?: Prisma.SortOrder
 }
 
-export type ModelRegistryEntryScalarRelationFilter = {
-  is?: Prisma.ModelRegistryEntryWhereInput
-  isNot?: Prisma.ModelRegistryEntryWhereInput
-}
-
 export type ModelRegistryEntryCreateNestedManyWithoutProviderInput = {
   create?: Prisma.XOR<Prisma.ModelRegistryEntryCreateWithoutProviderInput, Prisma.ModelRegistryEntryUncheckedCreateWithoutProviderInput> | Prisma.ModelRegistryEntryCreateWithoutProviderInput[] | Prisma.ModelRegistryEntryUncheckedCreateWithoutProviderInput[]
   connectOrCreate?: Prisma.ModelRegistryEntryCreateOrConnectWithoutProviderInput | Prisma.ModelRegistryEntryCreateOrConnectWithoutProviderInput[]
@@ -851,20 +839,6 @@ export type ModelRegistryEntryUncheckedUpdateManyWithoutFallbackModelNestedInput
   deleteMany?: Prisma.ModelRegistryEntryScalarWhereInput | Prisma.ModelRegistryEntryScalarWhereInput[]
 }
 
-export type ModelRegistryEntryCreateNestedOneWithoutGenerationJobsInput = {
-  create?: Prisma.XOR<Prisma.ModelRegistryEntryCreateWithoutGenerationJobsInput, Prisma.ModelRegistryEntryUncheckedCreateWithoutGenerationJobsInput>
-  connectOrCreate?: Prisma.ModelRegistryEntryCreateOrConnectWithoutGenerationJobsInput
-  connect?: Prisma.ModelRegistryEntryWhereUniqueInput
-}
-
-export type ModelRegistryEntryUpdateOneRequiredWithoutGenerationJobsNestedInput = {
-  create?: Prisma.XOR<Prisma.ModelRegistryEntryCreateWithoutGenerationJobsInput, Prisma.ModelRegistryEntryUncheckedCreateWithoutGenerationJobsInput>
-  connectOrCreate?: Prisma.ModelRegistryEntryCreateOrConnectWithoutGenerationJobsInput
-  upsert?: Prisma.ModelRegistryEntryUpsertWithoutGenerationJobsInput
-  connect?: Prisma.ModelRegistryEntryWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ModelRegistryEntryUpdateToOneWithWhereWithoutGenerationJobsInput, Prisma.ModelRegistryEntryUpdateWithoutGenerationJobsInput>, Prisma.ModelRegistryEntryUncheckedUpdateWithoutGenerationJobsInput>
-}
-
 export type ModelRegistryEntryCreateWithoutProviderInput = {
   id?: string
   modelKey?: string
@@ -885,7 +859,6 @@ export type ModelRegistryEntryCreateWithoutProviderInput = {
   family?: Prisma.ModelFamilyCreateNestedOneWithoutRegistryEntriesInput
   fallbackModel?: Prisma.ModelRegistryEntryCreateNestedOneWithoutFallbackForInput
   fallbackFor?: Prisma.ModelRegistryEntryCreateNestedManyWithoutFallbackModelInput
-  generationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutRegistryEntryInput
 }
 
 export type ModelRegistryEntryUncheckedCreateWithoutProviderInput = {
@@ -908,7 +881,6 @@ export type ModelRegistryEntryUncheckedCreateWithoutProviderInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   fallbackFor?: Prisma.ModelRegistryEntryUncheckedCreateNestedManyWithoutFallbackModelInput
-  generationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutRegistryEntryInput
 }
 
 export type ModelRegistryEntryCreateOrConnectWithoutProviderInput = {
@@ -982,7 +954,6 @@ export type ModelRegistryEntryCreateWithoutFamilyInput = {
   provider?: Prisma.ModelProviderCreateNestedOneWithoutRegistryEntriesInput
   fallbackModel?: Prisma.ModelRegistryEntryCreateNestedOneWithoutFallbackForInput
   fallbackFor?: Prisma.ModelRegistryEntryCreateNestedManyWithoutFallbackModelInput
-  generationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutRegistryEntryInput
 }
 
 export type ModelRegistryEntryUncheckedCreateWithoutFamilyInput = {
@@ -1005,7 +976,6 @@ export type ModelRegistryEntryUncheckedCreateWithoutFamilyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   fallbackFor?: Prisma.ModelRegistryEntryUncheckedCreateNestedManyWithoutFallbackModelInput
-  generationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutRegistryEntryInput
 }
 
 export type ModelRegistryEntryCreateOrConnectWithoutFamilyInput = {
@@ -1054,7 +1024,6 @@ export type ModelRegistryEntryCreateWithoutFallbackForInput = {
   provider?: Prisma.ModelProviderCreateNestedOneWithoutRegistryEntriesInput
   family?: Prisma.ModelFamilyCreateNestedOneWithoutRegistryEntriesInput
   fallbackModel?: Prisma.ModelRegistryEntryCreateNestedOneWithoutFallbackForInput
-  generationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutRegistryEntryInput
 }
 
 export type ModelRegistryEntryUncheckedCreateWithoutFallbackForInput = {
@@ -1077,7 +1046,6 @@ export type ModelRegistryEntryUncheckedCreateWithoutFallbackForInput = {
   status?: $Enums.ModelRegistryStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  generationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutRegistryEntryInput
 }
 
 export type ModelRegistryEntryCreateOrConnectWithoutFallbackForInput = {
@@ -1105,7 +1073,6 @@ export type ModelRegistryEntryCreateWithoutFallbackModelInput = {
   provider?: Prisma.ModelProviderCreateNestedOneWithoutRegistryEntriesInput
   family?: Prisma.ModelFamilyCreateNestedOneWithoutRegistryEntriesInput
   fallbackFor?: Prisma.ModelRegistryEntryCreateNestedManyWithoutFallbackModelInput
-  generationJobs?: Prisma.CreatorGenerationJobCreateNestedManyWithoutRegistryEntryInput
 }
 
 export type ModelRegistryEntryUncheckedCreateWithoutFallbackModelInput = {
@@ -1128,7 +1095,6 @@ export type ModelRegistryEntryUncheckedCreateWithoutFallbackModelInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   fallbackFor?: Prisma.ModelRegistryEntryUncheckedCreateNestedManyWithoutFallbackModelInput
-  generationJobs?: Prisma.CreatorGenerationJobUncheckedCreateNestedManyWithoutRegistryEntryInput
 }
 
 export type ModelRegistryEntryCreateOrConnectWithoutFallbackModelInput = {
@@ -1172,7 +1138,6 @@ export type ModelRegistryEntryUpdateWithoutFallbackForInput = {
   provider?: Prisma.ModelProviderUpdateOneWithoutRegistryEntriesNestedInput
   family?: Prisma.ModelFamilyUpdateOneWithoutRegistryEntriesNestedInput
   fallbackModel?: Prisma.ModelRegistryEntryUpdateOneWithoutFallbackForNestedInput
-  generationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutRegistryEntryNestedInput
 }
 
 export type ModelRegistryEntryUncheckedUpdateWithoutFallbackForInput = {
@@ -1195,7 +1160,6 @@ export type ModelRegistryEntryUncheckedUpdateWithoutFallbackForInput = {
   status?: Prisma.EnumModelRegistryStatusFieldUpdateOperationsInput | $Enums.ModelRegistryStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  generationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutRegistryEntryNestedInput
 }
 
 export type ModelRegistryEntryUpsertWithWhereUniqueWithoutFallbackModelInput = {
@@ -1212,114 +1176,6 @@ export type ModelRegistryEntryUpdateWithWhereUniqueWithoutFallbackModelInput = {
 export type ModelRegistryEntryUpdateManyWithWhereWithoutFallbackModelInput = {
   where: Prisma.ModelRegistryEntryScalarWhereInput
   data: Prisma.XOR<Prisma.ModelRegistryEntryUpdateManyMutationInput, Prisma.ModelRegistryEntryUncheckedUpdateManyWithoutFallbackModelInput>
-}
-
-export type ModelRegistryEntryCreateWithoutGenerationJobsInput = {
-  id?: string
-  modelKey?: string
-  displayName: string
-  providerModelId: string
-  domain: $Enums.ModelFeatureDomain
-  featureName: string
-  resolutionIds?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  maxResolution?: string | null
-  maxDurationSec?: number
-  creditsPerGen?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  providerCostUsd?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  avgGenTimeSec?: number
-  reference?: string | null
-  status?: $Enums.ModelRegistryStatus
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  provider?: Prisma.ModelProviderCreateNestedOneWithoutRegistryEntriesInput
-  family?: Prisma.ModelFamilyCreateNestedOneWithoutRegistryEntriesInput
-  fallbackModel?: Prisma.ModelRegistryEntryCreateNestedOneWithoutFallbackForInput
-  fallbackFor?: Prisma.ModelRegistryEntryCreateNestedManyWithoutFallbackModelInput
-}
-
-export type ModelRegistryEntryUncheckedCreateWithoutGenerationJobsInput = {
-  id?: string
-  modelKey?: string
-  displayName: string
-  providerModelId: string
-  domain: $Enums.ModelFeatureDomain
-  featureName: string
-  providerId?: string | null
-  familyId?: string | null
-  fallbackModelId?: string | null
-  resolutionIds?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  maxResolution?: string | null
-  maxDurationSec?: number
-  creditsPerGen?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  providerCostUsd?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  avgGenTimeSec?: number
-  reference?: string | null
-  status?: $Enums.ModelRegistryStatus
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  fallbackFor?: Prisma.ModelRegistryEntryUncheckedCreateNestedManyWithoutFallbackModelInput
-}
-
-export type ModelRegistryEntryCreateOrConnectWithoutGenerationJobsInput = {
-  where: Prisma.ModelRegistryEntryWhereUniqueInput
-  create: Prisma.XOR<Prisma.ModelRegistryEntryCreateWithoutGenerationJobsInput, Prisma.ModelRegistryEntryUncheckedCreateWithoutGenerationJobsInput>
-}
-
-export type ModelRegistryEntryUpsertWithoutGenerationJobsInput = {
-  update: Prisma.XOR<Prisma.ModelRegistryEntryUpdateWithoutGenerationJobsInput, Prisma.ModelRegistryEntryUncheckedUpdateWithoutGenerationJobsInput>
-  create: Prisma.XOR<Prisma.ModelRegistryEntryCreateWithoutGenerationJobsInput, Prisma.ModelRegistryEntryUncheckedCreateWithoutGenerationJobsInput>
-  where?: Prisma.ModelRegistryEntryWhereInput
-}
-
-export type ModelRegistryEntryUpdateToOneWithWhereWithoutGenerationJobsInput = {
-  where?: Prisma.ModelRegistryEntryWhereInput
-  data: Prisma.XOR<Prisma.ModelRegistryEntryUpdateWithoutGenerationJobsInput, Prisma.ModelRegistryEntryUncheckedUpdateWithoutGenerationJobsInput>
-}
-
-export type ModelRegistryEntryUpdateWithoutGenerationJobsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  modelKey?: Prisma.StringFieldUpdateOperationsInput | string
-  displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  providerModelId?: Prisma.StringFieldUpdateOperationsInput | string
-  domain?: Prisma.EnumModelFeatureDomainFieldUpdateOperationsInput | $Enums.ModelFeatureDomain
-  featureName?: Prisma.StringFieldUpdateOperationsInput | string
-  resolutionIds?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  maxResolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  maxDurationSec?: Prisma.IntFieldUpdateOperationsInput | number
-  creditsPerGen?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  providerCostUsd?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  avgGenTimeSec?: Prisma.IntFieldUpdateOperationsInput | number
-  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumModelRegistryStatusFieldUpdateOperationsInput | $Enums.ModelRegistryStatus
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  provider?: Prisma.ModelProviderUpdateOneWithoutRegistryEntriesNestedInput
-  family?: Prisma.ModelFamilyUpdateOneWithoutRegistryEntriesNestedInput
-  fallbackModel?: Prisma.ModelRegistryEntryUpdateOneWithoutFallbackForNestedInput
-  fallbackFor?: Prisma.ModelRegistryEntryUpdateManyWithoutFallbackModelNestedInput
-}
-
-export type ModelRegistryEntryUncheckedUpdateWithoutGenerationJobsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  modelKey?: Prisma.StringFieldUpdateOperationsInput | string
-  displayName?: Prisma.StringFieldUpdateOperationsInput | string
-  providerModelId?: Prisma.StringFieldUpdateOperationsInput | string
-  domain?: Prisma.EnumModelFeatureDomainFieldUpdateOperationsInput | $Enums.ModelFeatureDomain
-  featureName?: Prisma.StringFieldUpdateOperationsInput | string
-  providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  familyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  fallbackModelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  resolutionIds?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  maxResolution?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  maxDurationSec?: Prisma.IntFieldUpdateOperationsInput | number
-  creditsPerGen?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  providerCostUsd?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  avgGenTimeSec?: Prisma.IntFieldUpdateOperationsInput | number
-  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumModelRegistryStatusFieldUpdateOperationsInput | $Enums.ModelRegistryStatus
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  fallbackFor?: Prisma.ModelRegistryEntryUncheckedUpdateManyWithoutFallbackModelNestedInput
 }
 
 export type ModelRegistryEntryCreateManyProviderInput = {
@@ -1363,7 +1219,6 @@ export type ModelRegistryEntryUpdateWithoutProviderInput = {
   family?: Prisma.ModelFamilyUpdateOneWithoutRegistryEntriesNestedInput
   fallbackModel?: Prisma.ModelRegistryEntryUpdateOneWithoutFallbackForNestedInput
   fallbackFor?: Prisma.ModelRegistryEntryUpdateManyWithoutFallbackModelNestedInput
-  generationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutRegistryEntryNestedInput
 }
 
 export type ModelRegistryEntryUncheckedUpdateWithoutProviderInput = {
@@ -1386,7 +1241,6 @@ export type ModelRegistryEntryUncheckedUpdateWithoutProviderInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fallbackFor?: Prisma.ModelRegistryEntryUncheckedUpdateManyWithoutFallbackModelNestedInput
-  generationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutRegistryEntryNestedInput
 }
 
 export type ModelRegistryEntryUncheckedUpdateManyWithoutProviderInput = {
@@ -1451,7 +1305,6 @@ export type ModelRegistryEntryUpdateWithoutFamilyInput = {
   provider?: Prisma.ModelProviderUpdateOneWithoutRegistryEntriesNestedInput
   fallbackModel?: Prisma.ModelRegistryEntryUpdateOneWithoutFallbackForNestedInput
   fallbackFor?: Prisma.ModelRegistryEntryUpdateManyWithoutFallbackModelNestedInput
-  generationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutRegistryEntryNestedInput
 }
 
 export type ModelRegistryEntryUncheckedUpdateWithoutFamilyInput = {
@@ -1474,7 +1327,6 @@ export type ModelRegistryEntryUncheckedUpdateWithoutFamilyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fallbackFor?: Prisma.ModelRegistryEntryUncheckedUpdateManyWithoutFallbackModelNestedInput
-  generationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutRegistryEntryNestedInput
 }
 
 export type ModelRegistryEntryUncheckedUpdateManyWithoutFamilyInput = {
@@ -1539,7 +1391,6 @@ export type ModelRegistryEntryUpdateWithoutFallbackModelInput = {
   provider?: Prisma.ModelProviderUpdateOneWithoutRegistryEntriesNestedInput
   family?: Prisma.ModelFamilyUpdateOneWithoutRegistryEntriesNestedInput
   fallbackFor?: Prisma.ModelRegistryEntryUpdateManyWithoutFallbackModelNestedInput
-  generationJobs?: Prisma.CreatorGenerationJobUpdateManyWithoutRegistryEntryNestedInput
 }
 
 export type ModelRegistryEntryUncheckedUpdateWithoutFallbackModelInput = {
@@ -1562,7 +1413,6 @@ export type ModelRegistryEntryUncheckedUpdateWithoutFallbackModelInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fallbackFor?: Prisma.ModelRegistryEntryUncheckedUpdateManyWithoutFallbackModelNestedInput
-  generationJobs?: Prisma.CreatorGenerationJobUncheckedUpdateManyWithoutRegistryEntryNestedInput
 }
 
 export type ModelRegistryEntryUncheckedUpdateManyWithoutFallbackModelInput = {
@@ -1593,12 +1443,10 @@ export type ModelRegistryEntryUncheckedUpdateManyWithoutFallbackModelInput = {
 
 export type ModelRegistryEntryCountOutputType = {
   fallbackFor: number
-  generationJobs: number
 }
 
 export type ModelRegistryEntryCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   fallbackFor?: boolean | ModelRegistryEntryCountOutputTypeCountFallbackForArgs
-  generationJobs?: boolean | ModelRegistryEntryCountOutputTypeCountGenerationJobsArgs
 }
 
 /**
@@ -1616,13 +1464,6 @@ export type ModelRegistryEntryCountOutputTypeDefaultArgs<ExtArgs extends runtime
  */
 export type ModelRegistryEntryCountOutputTypeCountFallbackForArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ModelRegistryEntryWhereInput
-}
-
-/**
- * ModelRegistryEntryCountOutputType without action
- */
-export type ModelRegistryEntryCountOutputTypeCountGenerationJobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.CreatorGenerationJobWhereInput
 }
 
 
@@ -1650,7 +1491,6 @@ export type ModelRegistryEntrySelect<ExtArgs extends runtime.Types.Extensions.In
   family?: boolean | Prisma.ModelRegistryEntry$familyArgs<ExtArgs>
   fallbackModel?: boolean | Prisma.ModelRegistryEntry$fallbackModelArgs<ExtArgs>
   fallbackFor?: boolean | Prisma.ModelRegistryEntry$fallbackForArgs<ExtArgs>
-  generationJobs?: boolean | Prisma.ModelRegistryEntry$generationJobsArgs<ExtArgs>
   _count?: boolean | Prisma.ModelRegistryEntryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["modelRegistryEntry"]>
 
@@ -1732,7 +1572,6 @@ export type ModelRegistryEntryInclude<ExtArgs extends runtime.Types.Extensions.I
   family?: boolean | Prisma.ModelRegistryEntry$familyArgs<ExtArgs>
   fallbackModel?: boolean | Prisma.ModelRegistryEntry$fallbackModelArgs<ExtArgs>
   fallbackFor?: boolean | Prisma.ModelRegistryEntry$fallbackForArgs<ExtArgs>
-  generationJobs?: boolean | Prisma.ModelRegistryEntry$generationJobsArgs<ExtArgs>
   _count?: boolean | Prisma.ModelRegistryEntryCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ModelRegistryEntryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1753,7 +1592,6 @@ export type $ModelRegistryEntryPayload<ExtArgs extends runtime.Types.Extensions.
     family: Prisma.$ModelFamilyPayload<ExtArgs> | null
     fallbackModel: Prisma.$ModelRegistryEntryPayload<ExtArgs> | null
     fallbackFor: Prisma.$ModelRegistryEntryPayload<ExtArgs>[]
-    generationJobs: Prisma.$CreatorGenerationJobPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2173,7 +2011,6 @@ export interface Prisma__ModelRegistryEntryClient<T, Null = never, ExtArgs exten
   family<T extends Prisma.ModelRegistryEntry$familyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ModelRegistryEntry$familyArgs<ExtArgs>>): Prisma.Prisma__ModelFamilyClient<runtime.Types.Result.GetResult<Prisma.$ModelFamilyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   fallbackModel<T extends Prisma.ModelRegistryEntry$fallbackModelArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ModelRegistryEntry$fallbackModelArgs<ExtArgs>>): Prisma.Prisma__ModelRegistryEntryClient<runtime.Types.Result.GetResult<Prisma.$ModelRegistryEntryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   fallbackFor<T extends Prisma.ModelRegistryEntry$fallbackForArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ModelRegistryEntry$fallbackForArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ModelRegistryEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  generationJobs<T extends Prisma.ModelRegistryEntry$generationJobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ModelRegistryEntry$generationJobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreatorGenerationJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2701,30 +2538,6 @@ export type ModelRegistryEntry$fallbackForArgs<ExtArgs extends runtime.Types.Ext
   take?: number
   skip?: number
   distinct?: Prisma.ModelRegistryEntryScalarFieldEnum | Prisma.ModelRegistryEntryScalarFieldEnum[]
-}
-
-/**
- * ModelRegistryEntry.generationJobs
- */
-export type ModelRegistryEntry$generationJobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CreatorGenerationJob
-   */
-  select?: Prisma.CreatorGenerationJobSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the CreatorGenerationJob
-   */
-  omit?: Prisma.CreatorGenerationJobOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CreatorGenerationJobInclude<ExtArgs> | null
-  where?: Prisma.CreatorGenerationJobWhereInput
-  orderBy?: Prisma.CreatorGenerationJobOrderByWithRelationInput | Prisma.CreatorGenerationJobOrderByWithRelationInput[]
-  cursor?: Prisma.CreatorGenerationJobWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.CreatorGenerationJobScalarFieldEnum | Prisma.CreatorGenerationJobScalarFieldEnum[]
 }
 
 /**

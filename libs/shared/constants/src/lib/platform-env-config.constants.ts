@@ -221,7 +221,7 @@ export const PLATFORM_ENV_SECTIONS: PlatformEnvSectionDefinition[] = [
   {
     id: 'ai',
     label: 'AI providers',
-    description: 'LLM keys for AI Assistant and Content Creator.',
+    description: 'LLM keys for AI Assistant and platform model registry.',
     fields: [
       { key: 'AI_ENABLED', label: 'AI enabled', type: 'boolean' },
       {
@@ -252,92 +252,6 @@ export const PLATFORM_ENV_SECTIONS: PlatformEnvSectionDefinition[] = [
       { key: 'KUDI_SMS_API_KEY', label: 'KudiSMS API key', secret: true },
       { key: 'KUDI_BASE_URL', label: 'KudiSMS base URL', type: 'url' },
       { key: 'RETAIL_SMS_COST', label: 'Retail SMS cost', type: 'number' },
-    ],
-  },
-  {
-    id: 'content_creator',
-    label: 'Content Creator',
-    description:
-      'Social OAuth credentials for Facebook, Instagram, LinkedIn, and other publishing platforms.',
-    fields: [
-      {
-        key: 'CREATOR_TOKEN_ENCRYPTION_KEY',
-        label: 'Token encryption key',
-        secret: true,
-        description:
-          'Encrypts stored social tokens. Falls back to JWT access secret if empty.',
-      },
-      { key: 'CREATOR_FACEBOOK_APP_ID', label: 'Facebook app ID' },
-      {
-        key: 'CREATOR_FACEBOOK_APP_SECRET',
-        label: 'Facebook app secret',
-        secret: true,
-      },
-      {
-        key: 'CREATOR_FACEBOOK_OAUTH_SCOPES',
-        label: 'Facebook OAuth scopes',
-        description:
-          'Comma-separated. Default: pages_show_list. For comment sync add pages_read_user_content and pages_read_engagement (plus pages_manage_engagement to reply) after Meta App Review.',
-      },
-      { key: 'CREATOR_INSTAGRAM_APP_ID', label: 'Instagram app ID' },
-      {
-        key: 'CREATOR_INSTAGRAM_APP_SECRET',
-        label: 'Instagram app secret',
-        secret: true,
-      },
-      {
-        key: 'CREATOR_INSTAGRAM_OAUTH_SCOPES',
-        label: 'Instagram OAuth scopes',
-        description:
-          'Comma-separated. Default: instagram_business_basic,instagram_business_content_publish,pages_show_list,pages_read_engagement. Legacy instagram_basic and instagram_content_publish are invalid after Meta’s 2025 scope migration.',
-      },
-      { key: 'CREATOR_LINKEDIN_CLIENT_ID', label: 'LinkedIn client ID' },
-      {
-        key: 'CREATOR_LINKEDIN_CLIENT_SECRET',
-        label: 'LinkedIn client secret',
-        secret: true,
-      },
-      {
-        key: 'CREATOR_LINKEDIN_API_VERSION',
-        label: 'LinkedIn API version',
-        description:
-          'LinkedIn-Version header (YYYYMM, e.g. 202607). Not the Share on LinkedIn product label — use a currently active version from LinkedIn docs.',
-      },
-      { key: 'CREATOR_X_CLIENT_ID', label: 'X client ID' },
-      {
-        key: 'CREATOR_X_CLIENT_SECRET',
-        label: 'X client secret',
-        secret: true,
-      },
-      { key: 'CREATOR_TIKTOK_CLIENT_KEY', label: 'TikTok client key' },
-      {
-        key: 'CREATOR_TIKTOK_CLIENT_SECRET',
-        label: 'TikTok client secret',
-        secret: true,
-      },
-      { key: 'CREATOR_YOUTUBE_CLIENT_ID', label: 'YouTube client ID' },
-      {
-        key: 'CREATOR_YOUTUBE_CLIENT_SECRET',
-        label: 'YouTube client secret',
-        secret: true,
-      },
-      { key: 'CREATOR_THREADS_APP_ID', label: 'Threads app ID' },
-      {
-        key: 'CREATOR_THREADS_APP_SECRET',
-        label: 'Threads app secret',
-        secret: true,
-      },
-      { key: 'CREATOR_PINTEREST_APP_ID', label: 'Pinterest app ID' },
-      {
-        key: 'CREATOR_PINTEREST_APP_SECRET',
-        label: 'Pinterest app secret',
-        secret: true,
-      },
-      {
-        key: 'CREATOR_BLUESKY_SERVICE_URL',
-        label: 'Bluesky service URL',
-        type: 'url',
-      },
     ],
   },
 ];

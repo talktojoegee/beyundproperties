@@ -17,6 +17,8 @@ interface AuthState {
   accessTokenExpiresAt: number | null;
   hydrated: boolean;
   setSession: (session: AuthSession) => void;
+  updateUser: (patch: Partial<AuthUser>) => void;
+  updateTenant: (patch: Partial<AuthTenant>) => void;
   clearSession: () => void;
   setHydrated: (value: boolean) => void;
 }
@@ -97,6 +99,31 @@ function createAuthStore() {
             hydrated: true,
           });
         },
+        updateUser: (patch) =>
+          set((state) => {
+            if (!state.user) {
+              return state;
+            }
+            return {
+              user: {
+                ...state.user,
+                ...patch,
+                uiPreferences: patch.uiPreferences ?? state.user.uiPreferences,
+              },
+            };
+          }),
+        updateTenant: (patch) =>
+          set((state) => {
+            if (!state.tenant) {
+              return state;
+            }
+            return {
+              tenant: {
+                ...state.tenant,
+                ...patch,
+              },
+            };
+          }),
         clearSession: () =>
           set({
             user: null,

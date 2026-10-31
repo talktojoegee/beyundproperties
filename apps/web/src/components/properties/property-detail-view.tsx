@@ -44,6 +44,7 @@ import { PROPERTY_COUNTRY_OPTIONS } from '../../lib/property-constants';
 import {
   getStatusBadgeTone,
   getStatusLabel,
+  propertyEditHref,
   sanitizePropertyHtml,
 } from '../../lib/property-utils';
 
@@ -134,23 +135,15 @@ function formatRelativeTime(value: string): string {
 
 function getStatusActionClass(slug: string): string {
   const styles: Record<string, string> = {
-    under_transaction:
-      'bg-gradient-to-br from-cyan-500 to-cyan-600 shadow-lg shadow-cyan-500/30 hover:shadow-cyan-500/45 text-white',
-    sold: 'bg-gradient-to-br from-violet-500 to-violet-700 shadow-lg shadow-violet-500/30 hover:shadow-violet-500/45 text-white',
-    rented:
-      'bg-gradient-to-br from-slate-700 to-slate-900 shadow-lg shadow-slate-900/30 hover:shadow-slate-900/45 text-white',
-    published:
-      'bg-gradient-to-br from-emerald-500 to-emerald-600 shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/45 text-white',
-    active:
-      'bg-gradient-to-br from-emerald-500 to-emerald-600 shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/45 text-white',
-    closed:
-      'bg-gradient-to-br from-amber-400 to-amber-500 shadow-lg shadow-amber-500/30 hover:shadow-amber-500/45 text-white',
+    under_transaction: 'bg-cyan-700 text-white hover:bg-cyan-800',
+    sold: 'bg-violet-700 text-white hover:bg-violet-800',
+    rented: 'bg-slate-800 text-white hover:bg-slate-900',
+    published: 'bg-emerald-700 text-white hover:bg-emerald-800',
+    active: 'bg-emerald-700 text-white hover:bg-emerald-800',
+    closed: 'bg-amber-600 text-white hover:bg-amber-700',
   };
 
-  return (
-    styles[slug] ??
-    'bg-gradient-to-br from-brand-500 to-brand-700 shadow-lg shadow-brand-600/30 hover:shadow-brand-600/45 text-white'
-  );
+  return styles[slug] ?? 'bg-brand-600 text-white hover:bg-brand-700';
 }
 
 function SectionTitle({
@@ -238,11 +231,8 @@ export function PropertyDetailView({
         </div>
 
         <div className="flex flex-wrap gap-2">
-          <Link href={`/dashboard/properties/${property.id}/edit`}>
-            <Button
-              size="sm"
-              className="cursor-pointer border-0 bg-gradient-to-br from-amber-400 to-amber-500 text-white shadow-lg shadow-amber-500/30 hover:from-amber-400 hover:to-amber-600 hover:shadow-amber-500/45"
-            >
+          <Link href={propertyEditHref(property)}>
+            <Button size="sm" className="cursor-pointer">
               <Pencil className="h-4 w-4" />
               Edit
             </Button>
@@ -296,15 +286,6 @@ export function PropertyDetailView({
                   )
                 }
               />
-
-              <div className="rounded-xl border border-slate-200/70 bg-slate-50/80 px-3 py-2.5 dark:border-white/10 dark:bg-white/5">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
-                  SEO URL
-                </p>
-                <p className="mt-0.5 truncate font-mono text-sm text-brand-700 dark:text-brand-300">
-                  /properties/{property.slug}
-                </p>
-              </div>
 
               {property.description ? (
                 <div>
@@ -482,7 +463,7 @@ export function PropertyDetailView({
                       key={amenity}
                       className="flex items-center gap-2 rounded-xl bg-white/30 px-3 py-2 text-sm text-slate-700 backdrop-blur-sm dark:bg-white/5 dark:text-slate-300"
                     >
-                      <span className="h-2 w-2 shrink-0 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 shadow-sm" />
+                      <span className="h-2 w-2 shrink-0 rounded-full bg-slate-400" />
                       {amenity}
                     </li>
                   ))}
@@ -493,6 +474,7 @@ export function PropertyDetailView({
 
           <PropertyBuildingsPanel
             propertyId={property.id}
+            propertySlug={property.slug}
             buildings={property.buildings}
           />
 
@@ -547,7 +529,7 @@ export function PropertyDetailView({
 
           <PropertyDetailOwnershipPanel owners={property.owners} />
 
-          <PropertyDetailSaleAgentsPanel />
+          <PropertyDetailSaleAgentsPanel propertyId={property.id} />
         </div>
       </div>
     </div>

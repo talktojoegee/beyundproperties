@@ -6,7 +6,8 @@ services:
     build:
       context: ..
       dockerfile: apps/api/Dockerfile
-    container_name: workspace-engine-api
+    image: smart-property-ai-api:dev
+    container_name: smart-property-ai-api
     restart: unless-stopped
     ports:
       - '3000:3000'
@@ -30,7 +31,8 @@ services:
       args:
         NEXT_PUBLIC_API_URL: http://localhost:3000/api/v1
         NEXT_PUBLIC_ROOT_DOMAIN: localhost
-    container_name: workspace-engine-web
+    image: smart-property-ai-web:dev
+    container_name: smart-property-ai-web
     restart: unless-stopped
     ports:
       - '4300:4300'

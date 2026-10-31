@@ -3,7 +3,11 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { ADDON_SLUGS, READABLE_ADDON_STATUSES } from '@saas/constants';
+import {
+  ADDON_SLUGS,
+  isCoreAddonSlug,
+  READABLE_ADDON_STATUSES,
+} from '@saas/constants';
 import { PrismaService } from '@saas/database';
 import { PaginatedResult } from '@saas/domain-property';
 import {
@@ -68,9 +72,7 @@ export class PropertyEstateService {
     ]);
 
     return {
-      data: rows.map((row) =>
-        this.toSummaryDto(row, row._count.properties),
-      ),
+      data: rows.map((row) => this.toSummaryDto(row, row._count.properties)),
       meta: {
         page: query.page,
         limit: query.limit,
@@ -222,7 +224,11 @@ export class PropertyEstateService {
     return this.getById(tenantId, id);
   }
 
-  async unassignProperty(tenantId: string, estateId: string, propertyId: string) {
+  async unassignProperty(
+    tenantId: string,
+    estateId: string,
+    propertyId: string,
+  ) {
     await this.requireEstate(tenantId, estateId);
 
     const property = await this.prisma.property.findFirst({
@@ -281,6 +287,9 @@ export class PropertyEstateService {
   }
 
   private async hasReadableAddon(tenantId: string, slug: string) {
+    if (isCoreAddonSlug(slug)) {
+      return true;
+    }
     const entitlement = await this.prisma.tenantAddon.findFirst({
       where: {
         tenantId,
@@ -323,69 +332,64 @@ export class PropertyEstateService {
       };
     }
 
-    const [
-      properties,
-      buildingCount,
-      units,
-      activeLeases,
-      leaseRevenueAgg,
-    ] = await Promise.all([
-      this.prisma.property.findMany({
-        where: { tenantId, id: { in: propertyIds }, deletedAt: null },
-        select: {
-          status: true,
-          listingPrice: true,
-          rentalPrice: true,
-        },
-      }),
-      this.prisma.building.count({
-        where: {
-          tenantId,
-          propertyId: { in: propertyIds },
-          deletedAt: null,
-        },
-      }),
-      this.prisma.unit.findMany({
-        where: {
-          tenantId,
-          building: {
+    const [properties, buildingCount, units, activeLeases, leaseRevenueAgg] =
+      await Promise.all([
+        this.prisma.property.findMany({
+          where: { tenantId, id: { in: propertyIds }, deletedAt: null },
+          select: {
+            status: true,
+            listingPrice: true,
+            rentalPrice: true,
+          },
+        }),
+        this.prisma.building.count({
+          where: {
+            tenantId,
             propertyId: { in: propertyIds },
             deletedAt: null,
           },
-          deletedAt: null,
-        },
-        select: { status: true },
-      }),
-      this.prisma.lease.count({
-        where: {
-          tenantId,
-          status: 'active',
-          deletedAt: null,
-          unit: {
-            deletedAt: null,
+        }),
+        this.prisma.unit.findMany({
+          where: {
+            tenantId,
             building: {
               propertyId: { in: propertyIds },
               deletedAt: null,
             },
-          },
-        },
-      }),
-      this.prisma.lease.aggregate({
-        where: {
-          tenantId,
-          status: 'active',
-          deletedAt: null,
-          unit: {
             deletedAt: null,
-            building: {
-              propertyId: { in: propertyIds },
+          },
+          select: { status: true },
+        }),
+        this.prisma.lease.count({
+          where: {
+            tenantId,
+            status: 'active',
+            deletedAt: null,
+            unit: {
               deletedAt: null,
+              building: {
+                propertyId: { in: propertyIds },
+                deletedAt: null,
+              },
             },
           },
-        },
-        _sum: { rentAmount: true },
-      }),
-    ]);
+        }),
+        this.prisma.lease.aggregate({
+          where: {
+            tenantId,
+            status: 'active',
+            deletedAt: null,
+            unit: {
+              deletedAt: null,
+              building: {
+                propertyId: { in: propertyIds },
+                deletedAt: null,
+              },
+            },
+          },
+          _sum: { rentAmount: true },
+        }),
+      ]);
 
     const propertyStatusMap = new Map<string, number>();
     let totalListingValue = 0;
@@ -494,7 +498,10 @@ export class PropertyEstateService {
         where: {
           tenantId,
           status: 'completed',
-          OR: [{ leadId: { in: leadIds } }, { invoice: { leadId: { in: leadIds } } }],
+          OR: [
+            { leadId: { in: leadIds } },
+            { invoice: { leadId: { in: leadIds } } },
+          ],
         },
         select: {
           id: true,
@@ -651,16 +658,14 @@ export class PropertyEstateService {
 
     const invoiceIds =
       leadIds.length > 0
-        ? (
-            await this.prisma.crmInvoice.findMany({
-              where: {
-                tenantId,
-                deletedAt: null,
-                leadId: { in: leadIds.map((lead) => lead.id) },
-              },
-              select: { id: true, totalAmount: true, paidAmount: true },
-            })
-          )
+        ? await this.prisma.crmInvoice.findMany({
+            where: {
+              tenantId,
+              deletedAt: null,
+              leadId: { in: leadIds.map((lead) => lead.id) },
+            },
+            select: { id: true, totalAmount: true, paidAmount: true },
+          })
         : [];
 
     const invoiceIdList = invoiceIds.map((invoice) => invoice.id);
@@ -681,7 +686,12 @@ export class PropertyEstateService {
 
     const sourceFilters = [
       ...(invoiceIdList.length
-        ? [{ sourceType: 'crm_invoice' as const, sourceId: { in: invoiceIdList } }]
+        ? [
+            {
+              sourceType: 'crm_invoice' as const,
+              sourceId: { in: invoiceIdList },
+            },
+          ]
         : []),
       ...(paymentIds.length
         ? [{ sourceType: 'crm_payment' as const, sourceId: { in: paymentIds } }]

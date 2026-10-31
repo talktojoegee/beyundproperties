@@ -27,8 +27,6 @@ import {
   listModelProvidersSchema,
   listModelRegistryEntriesSchema,
   listModelResolutionsSchema,
-  listPlatformGenerationJobsSchema,
-  platformGenerationJobStatsSchema,
   updateModelAspectRatioSchema,
   updateModelFamilySchema,
   updateModelFeatureSchema,
@@ -298,39 +296,5 @@ export class PlatformModelRegistryController {
   @RequireAdminPermissions(PERMISSIONS.PLATFORM_MODEL_REGISTRY_WRITE)
   remove(@Param('id', ParseUUIDPipe) id: string) {
     return this.creative.removeRegistryEntry(id);
-  }
-}
-
-@Controller('platform/creative/generation-jobs')
-@SkipTenant()
-export class PlatformGenerationJobsController {
-  constructor(private readonly creative: PlatformCreativeService) {}
-
-  @Get()
-  @RequireAdminPermissions(PERMISSIONS.PLATFORM_MODEL_REGISTRY_READ)
-  list(@Query() query: Record<string, string>) {
-    return this.creative.listGenerationJobs(
-      listPlatformGenerationJobsSchema.parse(query),
-    );
-  }
-
-  @Get('stats')
-  @RequireAdminPermissions(PERMISSIONS.PLATFORM_MODEL_REGISTRY_READ)
-  stats(@Query() query: Record<string, string>) {
-    return this.creative.getGenerationJobStats(
-      platformGenerationJobStatsSchema.parse(query),
-    );
-  }
-
-  @Get(':id')
-  @RequireAdminPermissions(PERMISSIONS.PLATFORM_MODEL_REGISTRY_READ)
-  get(@Param('id', ParseUUIDPipe) id: string) {
-    return this.creative.getGenerationJob(id);
-  }
-
-  @Post(':id/refund')
-  @RequireAdminPermissions(PERMISSIONS.PLATFORM_MODEL_REGISTRY_WRITE)
-  refund(@Param('id', ParseUUIDPipe) id: string) {
-    return this.creative.refundGenerationJob(id);
   }
 }

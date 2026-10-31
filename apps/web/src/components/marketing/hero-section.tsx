@@ -20,8 +20,8 @@ export function HeroSection() {
 
           <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed text-slate-600 dark:text-slate-300">
             Powerful business software built around the way your organization
-            actually works. Start with what you need, add more when you need it,
-            and pay only for the capabilities you use.
+            actually works. Properties, people, finance, and operations live in
+            one workspace — every module included.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -30,14 +30,14 @@ export function HeroSection() {
               <ArrowRight className="h-4 w-4" />
             </MarketingCtaLink>
             <MarketingCtaLink href="#addons" variant="outline" size="lg">
-              Explore Addons
+              Explore modules
             </MarketingCtaLink>
           </div>
 
           <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
             Start small. Scale without switching platforms.{' '}
             <span className="block sm:inline">
-              No unnecessary bundles. No paying for features you don&apos;t use.
+              One workspace. The full product included.
             </span>
           </p>
         </div>

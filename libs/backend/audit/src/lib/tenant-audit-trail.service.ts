@@ -21,9 +21,7 @@ const EXPORT_ROW_CAP = 10_000;
 const SOURCE_DEFAULT_ADDON_SLUG: Record<AuditTrailSourceKey, string> = {
   property_ownership: ADDON_SLUGS.PROPERTIES,
   hr_employee: ADDON_SLUGS.HR,
-  workflow: ADDON_SLUGS.WORKFLOW,
   ai_assistant: ADDON_SLUGS.AI_ASSISTANT,
-  content_creator: ADDON_SLUGS.CONTENT_CREATOR,
   accounting_journal: ADDON_SLUGS.ACCOUNTING,
   bulk_sms: ADDON_SLUGS.BULK_SMS,
 };
@@ -279,54 +277,9 @@ export class TenantAuditTrailService {
           addonSlug,
           moduleLabel,
         );
-      case 'workflow':
-        return this.mapWorkflowRows(
-          await this.prisma.workflowAction.findMany({
-            where: {
-              tenantId,
-              ...(createdAt ? { createdAt } : {}),
-            },
-            take,
-            orderBy: { createdAt: 'desc' },
-            include: {
-              actor: {
-                include: {
-                  user: {
-                    select: {
-                      firstName: true,
-                      lastName: true,
-                      email: true,
-                    },
-                  },
-                },
-              },
-              request: {
-                select: {
-                  title: true,
-                  referenceNumber: true,
-                },
-              },
-            },
-          }),
-          addonSlug,
-          moduleLabel,
-        );
       case 'ai_assistant':
         return this.mapAiRows(
           await this.prisma.aiAuditLog.findMany({
-            where: {
-              tenantId,
-              ...(createdAt ? { createdAt } : {}),
-            },
-            take,
-            orderBy: { createdAt: 'desc' },
-          }),
-          addonSlug,
-          moduleLabel,
-        );
-      case 'content_creator':
-        return this.mapCreatorRows(
-          await this.prisma.creatorAuditLog.findMany({
             where: {
               tenantId,
               ...(createdAt ? { createdAt } : {}),
@@ -459,42 +412,6 @@ export class TenantAuditTrailService {
     }));
   }
 
-  private mapWorkflowRows(
-    rows: Array<{
-      id: string;
-      actionType: string;
-      previousStatus: string;
-      newStatus: string;
-      comment: string | null;
-      createdAt: Date;
-      actor: {
-        user: {
-          firstName: string | null;
-          lastName: string | null;
-          email: string;
-        };
-      };
-      request: { title: string; referenceNumber: string };
-    }>,
-    addonSlug: string,
-    moduleLabel: string,
-  ): TenantAuditTrailEntry[] {
-    return rows.map((row) => ({
-      id: `workflow:${row.id}`,
-      source: 'workflow',
-      addonSlug,
-      module: moduleLabel,
-      action: this.formatActionLabel(row.actionType),
-      summary: [`${row.previousStatus} → ${row.newStatus}`, row.comment?.trim()]
-        .filter(Boolean)
-        .join(' · '),
-      actorName: this.formatPersonName(row.actor.user),
-      actorEmail: row.actor.user.email,
-      entityLabel: `${row.request.referenceNumber} · ${row.request.title}`,
-      createdAt: row.createdAt.toISOString(),
-    }));
-  }
-
   private mapAiRows(
     rows: Array<{
       id: string;
@@ -526,31 +443,6 @@ export class TenantAuditTrailService {
       actorName: null,
       actorEmail: null,
       entityLabel: row.toolName,
-      createdAt: row.createdAt.toISOString(),
-    }));
-  }
-
-  private mapCreatorRows(
-    rows: Array<{
-      id: string;
-      action: string;
-      resourceType: string;
-      resourceId: string | null;
-      createdAt: Date;
-    }>,
-    addonSlug: string,
-    moduleLabel: string,
-  ): TenantAuditTrailEntry[] {
-    return rows.map((row) => ({
-      id: `content_creator:${row.id}`,
-      source: 'content_creator',
-      addonSlug,
-      module: moduleLabel,
-      action: this.formatActionLabel(row.action),
-      summary: `${row.resourceType}${row.resourceId ? ` (${row.resourceId})` : ''}`,
-      actorName: null,
-      actorEmail: null,
-      entityLabel: row.resourceType,
       createdAt: row.createdAt.toISOString(),
     }));
   }

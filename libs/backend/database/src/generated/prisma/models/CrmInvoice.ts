@@ -47,7 +47,6 @@ export type CrmInvoiceMinAggregateOutputType = {
   tenantId: string | null
   leadId: string | null
   contactId: string | null
-  locationId: string | null
   createdByMembershipId: string | null
   publicToken: string | null
   invoiceNumber: string | null
@@ -73,7 +72,6 @@ export type CrmInvoiceMaxAggregateOutputType = {
   tenantId: string | null
   leadId: string | null
   contactId: string | null
-  locationId: string | null
   createdByMembershipId: string | null
   publicToken: string | null
   invoiceNumber: string | null
@@ -99,7 +97,6 @@ export type CrmInvoiceCountAggregateOutputType = {
   tenantId: number
   leadId: number
   contactId: number
-  locationId: number
   createdByMembershipId: number
   publicToken: number
   invoiceNumber: number
@@ -143,7 +140,6 @@ export type CrmInvoiceMinAggregateInputType = {
   tenantId?: true
   leadId?: true
   contactId?: true
-  locationId?: true
   createdByMembershipId?: true
   publicToken?: true
   invoiceNumber?: true
@@ -169,7 +165,6 @@ export type CrmInvoiceMaxAggregateInputType = {
   tenantId?: true
   leadId?: true
   contactId?: true
-  locationId?: true
   createdByMembershipId?: true
   publicToken?: true
   invoiceNumber?: true
@@ -195,7 +190,6 @@ export type CrmInvoiceCountAggregateInputType = {
   tenantId?: true
   leadId?: true
   contactId?: true
-  locationId?: true
   createdByMembershipId?: true
   publicToken?: true
   invoiceNumber?: true
@@ -308,7 +302,6 @@ export type CrmInvoiceGroupByOutputType = {
   tenantId: string
   leadId: string | null
   contactId: string | null
-  locationId: string | null
   createdByMembershipId: string | null
   publicToken: string
   invoiceNumber: string
@@ -357,7 +350,6 @@ export type CrmInvoiceWhereInput = {
   tenantId?: Prisma.UuidFilter<"CrmInvoice"> | string
   leadId?: Prisma.UuidNullableFilter<"CrmInvoice"> | string | null
   contactId?: Prisma.UuidNullableFilter<"CrmInvoice"> | string | null
-  locationId?: Prisma.UuidNullableFilter<"CrmInvoice"> | string | null
   createdByMembershipId?: Prisma.UuidNullableFilter<"CrmInvoice"> | string | null
   publicToken?: Prisma.StringFilter<"CrmInvoice"> | string
   invoiceNumber?: Prisma.StringFilter<"CrmInvoice"> | string
@@ -379,7 +371,6 @@ export type CrmInvoiceWhereInput = {
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   lead?: Prisma.XOR<Prisma.CrmLeadNullableScalarRelationFilter, Prisma.CrmLeadWhereInput> | null
   contact?: Prisma.XOR<Prisma.CrmContactNullableScalarRelationFilter, Prisma.CrmContactWhereInput> | null
-  location?: Prisma.XOR<Prisma.CrmLocationNullableScalarRelationFilter, Prisma.CrmLocationWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.TenantMembershipNullableScalarRelationFilter, Prisma.TenantMembershipWhereInput> | null
   payments?: Prisma.CrmPaymentListRelationFilter
   lineItems?: Prisma.CrmInvoiceLineItemListRelationFilter
@@ -390,7 +381,6 @@ export type CrmInvoiceOrderByWithRelationInput = {
   tenantId?: Prisma.SortOrder
   leadId?: Prisma.SortOrderInput | Prisma.SortOrder
   contactId?: Prisma.SortOrderInput | Prisma.SortOrder
-  locationId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdByMembershipId?: Prisma.SortOrderInput | Prisma.SortOrder
   publicToken?: Prisma.SortOrder
   invoiceNumber?: Prisma.SortOrder
@@ -412,7 +402,6 @@ export type CrmInvoiceOrderByWithRelationInput = {
   tenant?: Prisma.TenantOrderByWithRelationInput
   lead?: Prisma.CrmLeadOrderByWithRelationInput
   contact?: Prisma.CrmContactOrderByWithRelationInput
-  location?: Prisma.CrmLocationOrderByWithRelationInput
   createdBy?: Prisma.TenantMembershipOrderByWithRelationInput
   payments?: Prisma.CrmPaymentOrderByRelationAggregateInput
   lineItems?: Prisma.CrmInvoiceLineItemOrderByRelationAggregateInput
@@ -428,7 +417,6 @@ export type CrmInvoiceWhereUniqueInput = Prisma.AtLeast<{
   tenantId?: Prisma.UuidFilter<"CrmInvoice"> | string
   leadId?: Prisma.UuidNullableFilter<"CrmInvoice"> | string | null
   contactId?: Prisma.UuidNullableFilter<"CrmInvoice"> | string | null
-  locationId?: Prisma.UuidNullableFilter<"CrmInvoice"> | string | null
   createdByMembershipId?: Prisma.UuidNullableFilter<"CrmInvoice"> | string | null
   invoiceNumber?: Prisma.StringFilter<"CrmInvoice"> | string
   title?: Prisma.StringFilter<"CrmInvoice"> | string
@@ -449,7 +437,6 @@ export type CrmInvoiceWhereUniqueInput = Prisma.AtLeast<{
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   lead?: Prisma.XOR<Prisma.CrmLeadNullableScalarRelationFilter, Prisma.CrmLeadWhereInput> | null
   contact?: Prisma.XOR<Prisma.CrmContactNullableScalarRelationFilter, Prisma.CrmContactWhereInput> | null
-  location?: Prisma.XOR<Prisma.CrmLocationNullableScalarRelationFilter, Prisma.CrmLocationWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.TenantMembershipNullableScalarRelationFilter, Prisma.TenantMembershipWhereInput> | null
   payments?: Prisma.CrmPaymentListRelationFilter
   lineItems?: Prisma.CrmInvoiceLineItemListRelationFilter
@@ -460,7 +447,6 @@ export type CrmInvoiceOrderByWithAggregationInput = {
   tenantId?: Prisma.SortOrder
   leadId?: Prisma.SortOrderInput | Prisma.SortOrder
   contactId?: Prisma.SortOrderInput | Prisma.SortOrder
-  locationId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdByMembershipId?: Prisma.SortOrderInput | Prisma.SortOrder
   publicToken?: Prisma.SortOrder
   invoiceNumber?: Prisma.SortOrder
@@ -494,7 +480,6 @@ export type CrmInvoiceScalarWhereWithAggregatesInput = {
   tenantId?: Prisma.UuidWithAggregatesFilter<"CrmInvoice"> | string
   leadId?: Prisma.UuidNullableWithAggregatesFilter<"CrmInvoice"> | string | null
   contactId?: Prisma.UuidNullableWithAggregatesFilter<"CrmInvoice"> | string | null
-  locationId?: Prisma.UuidNullableWithAggregatesFilter<"CrmInvoice"> | string | null
   createdByMembershipId?: Prisma.UuidNullableWithAggregatesFilter<"CrmInvoice"> | string | null
   publicToken?: Prisma.StringWithAggregatesFilter<"CrmInvoice"> | string
   invoiceNumber?: Prisma.StringWithAggregatesFilter<"CrmInvoice"> | string
@@ -537,7 +522,6 @@ export type CrmInvoiceCreateInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutCrmInvoicesInput
   lead?: Prisma.CrmLeadCreateNestedOneWithoutInvoicesInput
   contact?: Prisma.CrmContactCreateNestedOneWithoutInvoicesInput
-  location?: Prisma.CrmLocationCreateNestedOneWithoutInvoicesInput
   createdBy?: Prisma.TenantMembershipCreateNestedOneWithoutCrmInvoicesCreatedInput
   payments?: Prisma.CrmPaymentCreateNestedManyWithoutInvoiceInput
   lineItems?: Prisma.CrmInvoiceLineItemCreateNestedManyWithoutInvoiceInput
@@ -548,7 +532,6 @@ export type CrmInvoiceUncheckedCreateInput = {
   tenantId: string
   leadId?: string | null
   contactId?: string | null
-  locationId?: string | null
   createdByMembershipId?: string | null
   publicToken?: string
   invoiceNumber: string
@@ -593,7 +576,6 @@ export type CrmInvoiceUpdateInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutCrmInvoicesNestedInput
   lead?: Prisma.CrmLeadUpdateOneWithoutInvoicesNestedInput
   contact?: Prisma.CrmContactUpdateOneWithoutInvoicesNestedInput
-  location?: Prisma.CrmLocationUpdateOneWithoutInvoicesNestedInput
   createdBy?: Prisma.TenantMembershipUpdateOneWithoutCrmInvoicesCreatedNestedInput
   payments?: Prisma.CrmPaymentUpdateManyWithoutInvoiceNestedInput
   lineItems?: Prisma.CrmInvoiceLineItemUpdateManyWithoutInvoiceNestedInput
@@ -604,7 +586,6 @@ export type CrmInvoiceUncheckedUpdateInput = {
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicToken?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
@@ -632,7 +613,6 @@ export type CrmInvoiceCreateManyInput = {
   tenantId: string
   leadId?: string | null
   contactId?: string | null
-  locationId?: string | null
   createdByMembershipId?: string | null
   publicToken?: string
   invoiceNumber: string
@@ -679,7 +659,6 @@ export type CrmInvoiceUncheckedUpdateManyInput = {
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicToken?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
@@ -720,7 +699,6 @@ export type CrmInvoiceCountOrderByAggregateInput = {
   tenantId?: Prisma.SortOrder
   leadId?: Prisma.SortOrder
   contactId?: Prisma.SortOrder
-  locationId?: Prisma.SortOrder
   createdByMembershipId?: Prisma.SortOrder
   publicToken?: Prisma.SortOrder
   invoiceNumber?: Prisma.SortOrder
@@ -754,7 +732,6 @@ export type CrmInvoiceMaxOrderByAggregateInput = {
   tenantId?: Prisma.SortOrder
   leadId?: Prisma.SortOrder
   contactId?: Prisma.SortOrder
-  locationId?: Prisma.SortOrder
   createdByMembershipId?: Prisma.SortOrder
   publicToken?: Prisma.SortOrder
   invoiceNumber?: Prisma.SortOrder
@@ -780,7 +757,6 @@ export type CrmInvoiceMinOrderByAggregateInput = {
   tenantId?: Prisma.SortOrder
   leadId?: Prisma.SortOrder
   contactId?: Prisma.SortOrder
-  locationId?: Prisma.SortOrder
   createdByMembershipId?: Prisma.SortOrder
   publicToken?: Prisma.SortOrder
   invoiceNumber?: Prisma.SortOrder
@@ -1021,48 +997,6 @@ export type CrmInvoiceUpdateOneWithoutPaymentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CrmInvoiceUpdateToOneWithWhereWithoutPaymentsInput, Prisma.CrmInvoiceUpdateWithoutPaymentsInput>, Prisma.CrmInvoiceUncheckedUpdateWithoutPaymentsInput>
 }
 
-export type CrmInvoiceCreateNestedManyWithoutLocationInput = {
-  create?: Prisma.XOR<Prisma.CrmInvoiceCreateWithoutLocationInput, Prisma.CrmInvoiceUncheckedCreateWithoutLocationInput> | Prisma.CrmInvoiceCreateWithoutLocationInput[] | Prisma.CrmInvoiceUncheckedCreateWithoutLocationInput[]
-  connectOrCreate?: Prisma.CrmInvoiceCreateOrConnectWithoutLocationInput | Prisma.CrmInvoiceCreateOrConnectWithoutLocationInput[]
-  createMany?: Prisma.CrmInvoiceCreateManyLocationInputEnvelope
-  connect?: Prisma.CrmInvoiceWhereUniqueInput | Prisma.CrmInvoiceWhereUniqueInput[]
-}
-
-export type CrmInvoiceUncheckedCreateNestedManyWithoutLocationInput = {
-  create?: Prisma.XOR<Prisma.CrmInvoiceCreateWithoutLocationInput, Prisma.CrmInvoiceUncheckedCreateWithoutLocationInput> | Prisma.CrmInvoiceCreateWithoutLocationInput[] | Prisma.CrmInvoiceUncheckedCreateWithoutLocationInput[]
-  connectOrCreate?: Prisma.CrmInvoiceCreateOrConnectWithoutLocationInput | Prisma.CrmInvoiceCreateOrConnectWithoutLocationInput[]
-  createMany?: Prisma.CrmInvoiceCreateManyLocationInputEnvelope
-  connect?: Prisma.CrmInvoiceWhereUniqueInput | Prisma.CrmInvoiceWhereUniqueInput[]
-}
-
-export type CrmInvoiceUpdateManyWithoutLocationNestedInput = {
-  create?: Prisma.XOR<Prisma.CrmInvoiceCreateWithoutLocationInput, Prisma.CrmInvoiceUncheckedCreateWithoutLocationInput> | Prisma.CrmInvoiceCreateWithoutLocationInput[] | Prisma.CrmInvoiceUncheckedCreateWithoutLocationInput[]
-  connectOrCreate?: Prisma.CrmInvoiceCreateOrConnectWithoutLocationInput | Prisma.CrmInvoiceCreateOrConnectWithoutLocationInput[]
-  upsert?: Prisma.CrmInvoiceUpsertWithWhereUniqueWithoutLocationInput | Prisma.CrmInvoiceUpsertWithWhereUniqueWithoutLocationInput[]
-  createMany?: Prisma.CrmInvoiceCreateManyLocationInputEnvelope
-  set?: Prisma.CrmInvoiceWhereUniqueInput | Prisma.CrmInvoiceWhereUniqueInput[]
-  disconnect?: Prisma.CrmInvoiceWhereUniqueInput | Prisma.CrmInvoiceWhereUniqueInput[]
-  delete?: Prisma.CrmInvoiceWhereUniqueInput | Prisma.CrmInvoiceWhereUniqueInput[]
-  connect?: Prisma.CrmInvoiceWhereUniqueInput | Prisma.CrmInvoiceWhereUniqueInput[]
-  update?: Prisma.CrmInvoiceUpdateWithWhereUniqueWithoutLocationInput | Prisma.CrmInvoiceUpdateWithWhereUniqueWithoutLocationInput[]
-  updateMany?: Prisma.CrmInvoiceUpdateManyWithWhereWithoutLocationInput | Prisma.CrmInvoiceUpdateManyWithWhereWithoutLocationInput[]
-  deleteMany?: Prisma.CrmInvoiceScalarWhereInput | Prisma.CrmInvoiceScalarWhereInput[]
-}
-
-export type CrmInvoiceUncheckedUpdateManyWithoutLocationNestedInput = {
-  create?: Prisma.XOR<Prisma.CrmInvoiceCreateWithoutLocationInput, Prisma.CrmInvoiceUncheckedCreateWithoutLocationInput> | Prisma.CrmInvoiceCreateWithoutLocationInput[] | Prisma.CrmInvoiceUncheckedCreateWithoutLocationInput[]
-  connectOrCreate?: Prisma.CrmInvoiceCreateOrConnectWithoutLocationInput | Prisma.CrmInvoiceCreateOrConnectWithoutLocationInput[]
-  upsert?: Prisma.CrmInvoiceUpsertWithWhereUniqueWithoutLocationInput | Prisma.CrmInvoiceUpsertWithWhereUniqueWithoutLocationInput[]
-  createMany?: Prisma.CrmInvoiceCreateManyLocationInputEnvelope
-  set?: Prisma.CrmInvoiceWhereUniqueInput | Prisma.CrmInvoiceWhereUniqueInput[]
-  disconnect?: Prisma.CrmInvoiceWhereUniqueInput | Prisma.CrmInvoiceWhereUniqueInput[]
-  delete?: Prisma.CrmInvoiceWhereUniqueInput | Prisma.CrmInvoiceWhereUniqueInput[]
-  connect?: Prisma.CrmInvoiceWhereUniqueInput | Prisma.CrmInvoiceWhereUniqueInput[]
-  update?: Prisma.CrmInvoiceUpdateWithWhereUniqueWithoutLocationInput | Prisma.CrmInvoiceUpdateWithWhereUniqueWithoutLocationInput[]
-  updateMany?: Prisma.CrmInvoiceUpdateManyWithWhereWithoutLocationInput | Prisma.CrmInvoiceUpdateManyWithWhereWithoutLocationInput[]
-  deleteMany?: Prisma.CrmInvoiceScalarWhereInput | Prisma.CrmInvoiceScalarWhereInput[]
-}
-
 export type CrmInvoiceCreateWithoutTenantInput = {
   id?: string
   publicToken?: string
@@ -1084,7 +1018,6 @@ export type CrmInvoiceCreateWithoutTenantInput = {
   deletedAt?: Date | string | null
   lead?: Prisma.CrmLeadCreateNestedOneWithoutInvoicesInput
   contact?: Prisma.CrmContactCreateNestedOneWithoutInvoicesInput
-  location?: Prisma.CrmLocationCreateNestedOneWithoutInvoicesInput
   createdBy?: Prisma.TenantMembershipCreateNestedOneWithoutCrmInvoicesCreatedInput
   payments?: Prisma.CrmPaymentCreateNestedManyWithoutInvoiceInput
   lineItems?: Prisma.CrmInvoiceLineItemCreateNestedManyWithoutInvoiceInput
@@ -1094,7 +1027,6 @@ export type CrmInvoiceUncheckedCreateWithoutTenantInput = {
   id?: string
   leadId?: string | null
   contactId?: string | null
-  locationId?: string | null
   createdByMembershipId?: string | null
   publicToken?: string
   invoiceNumber: string
@@ -1151,7 +1083,6 @@ export type CrmInvoiceScalarWhereInput = {
   tenantId?: Prisma.UuidFilter<"CrmInvoice"> | string
   leadId?: Prisma.UuidNullableFilter<"CrmInvoice"> | string | null
   contactId?: Prisma.UuidNullableFilter<"CrmInvoice"> | string | null
-  locationId?: Prisma.UuidNullableFilter<"CrmInvoice"> | string | null
   createdByMembershipId?: Prisma.UuidNullableFilter<"CrmInvoice"> | string | null
   publicToken?: Prisma.StringFilter<"CrmInvoice"> | string
   invoiceNumber?: Prisma.StringFilter<"CrmInvoice"> | string
@@ -1194,7 +1125,6 @@ export type CrmInvoiceCreateWithoutCreatedByInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutCrmInvoicesInput
   lead?: Prisma.CrmLeadCreateNestedOneWithoutInvoicesInput
   contact?: Prisma.CrmContactCreateNestedOneWithoutInvoicesInput
-  location?: Prisma.CrmLocationCreateNestedOneWithoutInvoicesInput
   payments?: Prisma.CrmPaymentCreateNestedManyWithoutInvoiceInput
   lineItems?: Prisma.CrmInvoiceLineItemCreateNestedManyWithoutInvoiceInput
 }
@@ -1204,7 +1134,6 @@ export type CrmInvoiceUncheckedCreateWithoutCreatedByInput = {
   tenantId: string
   leadId?: string | null
   contactId?: string | null
-  locationId?: string | null
   publicToken?: string
   invoiceNumber: string
   title: string
@@ -1273,7 +1202,6 @@ export type CrmInvoiceCreateWithoutContactInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutCrmInvoicesInput
   lead?: Prisma.CrmLeadCreateNestedOneWithoutInvoicesInput
-  location?: Prisma.CrmLocationCreateNestedOneWithoutInvoicesInput
   createdBy?: Prisma.TenantMembershipCreateNestedOneWithoutCrmInvoicesCreatedInput
   payments?: Prisma.CrmPaymentCreateNestedManyWithoutInvoiceInput
   lineItems?: Prisma.CrmInvoiceLineItemCreateNestedManyWithoutInvoiceInput
@@ -1283,7 +1211,6 @@ export type CrmInvoiceUncheckedCreateWithoutContactInput = {
   id?: string
   tenantId: string
   leadId?: string | null
-  locationId?: string | null
   createdByMembershipId?: string | null
   publicToken?: string
   invoiceNumber: string
@@ -1353,7 +1280,6 @@ export type CrmInvoiceCreateWithoutLeadInput = {
   deletedAt?: Date | string | null
   tenant: Prisma.TenantCreateNestedOneWithoutCrmInvoicesInput
   contact?: Prisma.CrmContactCreateNestedOneWithoutInvoicesInput
-  location?: Prisma.CrmLocationCreateNestedOneWithoutInvoicesInput
   createdBy?: Prisma.TenantMembershipCreateNestedOneWithoutCrmInvoicesCreatedInput
   payments?: Prisma.CrmPaymentCreateNestedManyWithoutInvoiceInput
   lineItems?: Prisma.CrmInvoiceLineItemCreateNestedManyWithoutInvoiceInput
@@ -1363,7 +1289,6 @@ export type CrmInvoiceUncheckedCreateWithoutLeadInput = {
   id?: string
   tenantId: string
   contactId?: string | null
-  locationId?: string | null
   createdByMembershipId?: string | null
   publicToken?: string
   invoiceNumber: string
@@ -1434,7 +1359,6 @@ export type CrmInvoiceCreateWithoutLineItemsInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutCrmInvoicesInput
   lead?: Prisma.CrmLeadCreateNestedOneWithoutInvoicesInput
   contact?: Prisma.CrmContactCreateNestedOneWithoutInvoicesInput
-  location?: Prisma.CrmLocationCreateNestedOneWithoutInvoicesInput
   createdBy?: Prisma.TenantMembershipCreateNestedOneWithoutCrmInvoicesCreatedInput
   payments?: Prisma.CrmPaymentCreateNestedManyWithoutInvoiceInput
 }
@@ -1444,7 +1368,6 @@ export type CrmInvoiceUncheckedCreateWithoutLineItemsInput = {
   tenantId: string
   leadId?: string | null
   contactId?: string | null
-  locationId?: string | null
   createdByMembershipId?: string | null
   publicToken?: string
   invoiceNumber: string
@@ -1504,7 +1427,6 @@ export type CrmInvoiceUpdateWithoutLineItemsInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutCrmInvoicesNestedInput
   lead?: Prisma.CrmLeadUpdateOneWithoutInvoicesNestedInput
   contact?: Prisma.CrmContactUpdateOneWithoutInvoicesNestedInput
-  location?: Prisma.CrmLocationUpdateOneWithoutInvoicesNestedInput
   createdBy?: Prisma.TenantMembershipUpdateOneWithoutCrmInvoicesCreatedNestedInput
   payments?: Prisma.CrmPaymentUpdateManyWithoutInvoiceNestedInput
 }
@@ -1514,7 +1436,6 @@ export type CrmInvoiceUncheckedUpdateWithoutLineItemsInput = {
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicToken?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1558,7 +1479,6 @@ export type CrmInvoiceCreateWithoutPaymentsInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutCrmInvoicesInput
   lead?: Prisma.CrmLeadCreateNestedOneWithoutInvoicesInput
   contact?: Prisma.CrmContactCreateNestedOneWithoutInvoicesInput
-  location?: Prisma.CrmLocationCreateNestedOneWithoutInvoicesInput
   createdBy?: Prisma.TenantMembershipCreateNestedOneWithoutCrmInvoicesCreatedInput
   lineItems?: Prisma.CrmInvoiceLineItemCreateNestedManyWithoutInvoiceInput
 }
@@ -1568,7 +1488,6 @@ export type CrmInvoiceUncheckedCreateWithoutPaymentsInput = {
   tenantId: string
   leadId?: string | null
   contactId?: string | null
-  locationId?: string | null
   createdByMembershipId?: string | null
   publicToken?: string
   invoiceNumber: string
@@ -1628,7 +1547,6 @@ export type CrmInvoiceUpdateWithoutPaymentsInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutCrmInvoicesNestedInput
   lead?: Prisma.CrmLeadUpdateOneWithoutInvoicesNestedInput
   contact?: Prisma.CrmContactUpdateOneWithoutInvoicesNestedInput
-  location?: Prisma.CrmLocationUpdateOneWithoutInvoicesNestedInput
   createdBy?: Prisma.TenantMembershipUpdateOneWithoutCrmInvoicesCreatedNestedInput
   lineItems?: Prisma.CrmInvoiceLineItemUpdateManyWithoutInvoiceNestedInput
 }
@@ -1638,7 +1556,6 @@ export type CrmInvoiceUncheckedUpdateWithoutPaymentsInput = {
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicToken?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1660,91 +1577,10 @@ export type CrmInvoiceUncheckedUpdateWithoutPaymentsInput = {
   lineItems?: Prisma.CrmInvoiceLineItemUncheckedUpdateManyWithoutInvoiceNestedInput
 }
 
-export type CrmInvoiceCreateWithoutLocationInput = {
-  id?: string
-  publicToken?: string
-  invoiceNumber: string
-  title: string
-  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: $Enums.CrmInvoiceStatus
-  invoiceDate?: Date | string | null
-  dueDate?: Date | string | null
-  issuedAt?: Date | string | null
-  paidAt?: Date | string | null
-  notes?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  tenant: Prisma.TenantCreateNestedOneWithoutCrmInvoicesInput
-  lead?: Prisma.CrmLeadCreateNestedOneWithoutInvoicesInput
-  contact?: Prisma.CrmContactCreateNestedOneWithoutInvoicesInput
-  createdBy?: Prisma.TenantMembershipCreateNestedOneWithoutCrmInvoicesCreatedInput
-  payments?: Prisma.CrmPaymentCreateNestedManyWithoutInvoiceInput
-  lineItems?: Prisma.CrmInvoiceLineItemCreateNestedManyWithoutInvoiceInput
-}
-
-export type CrmInvoiceUncheckedCreateWithoutLocationInput = {
-  id?: string
-  tenantId: string
-  leadId?: string | null
-  contactId?: string | null
-  createdByMembershipId?: string | null
-  publicToken?: string
-  invoiceNumber: string
-  title: string
-  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: $Enums.CrmInvoiceStatus
-  invoiceDate?: Date | string | null
-  dueDate?: Date | string | null
-  issuedAt?: Date | string | null
-  paidAt?: Date | string | null
-  notes?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  payments?: Prisma.CrmPaymentUncheckedCreateNestedManyWithoutInvoiceInput
-  lineItems?: Prisma.CrmInvoiceLineItemUncheckedCreateNestedManyWithoutInvoiceInput
-}
-
-export type CrmInvoiceCreateOrConnectWithoutLocationInput = {
-  where: Prisma.CrmInvoiceWhereUniqueInput
-  create: Prisma.XOR<Prisma.CrmInvoiceCreateWithoutLocationInput, Prisma.CrmInvoiceUncheckedCreateWithoutLocationInput>
-}
-
-export type CrmInvoiceCreateManyLocationInputEnvelope = {
-  data: Prisma.CrmInvoiceCreateManyLocationInput | Prisma.CrmInvoiceCreateManyLocationInput[]
-  skipDuplicates?: boolean
-}
-
-export type CrmInvoiceUpsertWithWhereUniqueWithoutLocationInput = {
-  where: Prisma.CrmInvoiceWhereUniqueInput
-  update: Prisma.XOR<Prisma.CrmInvoiceUpdateWithoutLocationInput, Prisma.CrmInvoiceUncheckedUpdateWithoutLocationInput>
-  create: Prisma.XOR<Prisma.CrmInvoiceCreateWithoutLocationInput, Prisma.CrmInvoiceUncheckedCreateWithoutLocationInput>
-}
-
-export type CrmInvoiceUpdateWithWhereUniqueWithoutLocationInput = {
-  where: Prisma.CrmInvoiceWhereUniqueInput
-  data: Prisma.XOR<Prisma.CrmInvoiceUpdateWithoutLocationInput, Prisma.CrmInvoiceUncheckedUpdateWithoutLocationInput>
-}
-
-export type CrmInvoiceUpdateManyWithWhereWithoutLocationInput = {
-  where: Prisma.CrmInvoiceScalarWhereInput
-  data: Prisma.XOR<Prisma.CrmInvoiceUpdateManyMutationInput, Prisma.CrmInvoiceUncheckedUpdateManyWithoutLocationInput>
-}
-
 export type CrmInvoiceCreateManyTenantInput = {
   id?: string
   leadId?: string | null
   contactId?: string | null
-  locationId?: string | null
   createdByMembershipId?: string | null
   publicToken?: string
   invoiceNumber: string
@@ -1786,7 +1622,6 @@ export type CrmInvoiceUpdateWithoutTenantInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lead?: Prisma.CrmLeadUpdateOneWithoutInvoicesNestedInput
   contact?: Prisma.CrmContactUpdateOneWithoutInvoicesNestedInput
-  location?: Prisma.CrmLocationUpdateOneWithoutInvoicesNestedInput
   createdBy?: Prisma.TenantMembershipUpdateOneWithoutCrmInvoicesCreatedNestedInput
   payments?: Prisma.CrmPaymentUpdateManyWithoutInvoiceNestedInput
   lineItems?: Prisma.CrmInvoiceLineItemUpdateManyWithoutInvoiceNestedInput
@@ -1796,7 +1631,6 @@ export type CrmInvoiceUncheckedUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicToken?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1823,7 +1657,6 @@ export type CrmInvoiceUncheckedUpdateManyWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicToken?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1849,7 +1682,6 @@ export type CrmInvoiceCreateManyCreatedByInput = {
   tenantId: string
   leadId?: string | null
   contactId?: string | null
-  locationId?: string | null
   publicToken?: string
   invoiceNumber: string
   title: string
@@ -1891,7 +1723,6 @@ export type CrmInvoiceUpdateWithoutCreatedByInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutCrmInvoicesNestedInput
   lead?: Prisma.CrmLeadUpdateOneWithoutInvoicesNestedInput
   contact?: Prisma.CrmContactUpdateOneWithoutInvoicesNestedInput
-  location?: Prisma.CrmLocationUpdateOneWithoutInvoicesNestedInput
   payments?: Prisma.CrmPaymentUpdateManyWithoutInvoiceNestedInput
   lineItems?: Prisma.CrmInvoiceLineItemUpdateManyWithoutInvoiceNestedInput
 }
@@ -1901,7 +1732,6 @@ export type CrmInvoiceUncheckedUpdateWithoutCreatedByInput = {
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicToken?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1928,7 +1758,6 @@ export type CrmInvoiceUncheckedUpdateManyWithoutCreatedByInput = {
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicToken?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1952,7 +1781,6 @@ export type CrmInvoiceCreateManyContactInput = {
   id?: string
   tenantId: string
   leadId?: string | null
-  locationId?: string | null
   createdByMembershipId?: string | null
   publicToken?: string
   invoiceNumber: string
@@ -1994,7 +1822,6 @@ export type CrmInvoiceUpdateWithoutContactInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutCrmInvoicesNestedInput
   lead?: Prisma.CrmLeadUpdateOneWithoutInvoicesNestedInput
-  location?: Prisma.CrmLocationUpdateOneWithoutInvoicesNestedInput
   createdBy?: Prisma.TenantMembershipUpdateOneWithoutCrmInvoicesCreatedNestedInput
   payments?: Prisma.CrmPaymentUpdateManyWithoutInvoiceNestedInput
   lineItems?: Prisma.CrmInvoiceLineItemUpdateManyWithoutInvoiceNestedInput
@@ -2004,7 +1831,6 @@ export type CrmInvoiceUncheckedUpdateWithoutContactInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicToken?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2031,7 +1857,6 @@ export type CrmInvoiceUncheckedUpdateManyWithoutContactInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicToken?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2056,7 +1881,6 @@ export type CrmInvoiceCreateManyLeadInput = {
   id?: string
   tenantId: string
   contactId?: string | null
-  locationId?: string | null
   createdByMembershipId?: string | null
   publicToken?: string
   invoiceNumber: string
@@ -2098,7 +1922,6 @@ export type CrmInvoiceUpdateWithoutLeadInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenant?: Prisma.TenantUpdateOneRequiredWithoutCrmInvoicesNestedInput
   contact?: Prisma.CrmContactUpdateOneWithoutInvoicesNestedInput
-  location?: Prisma.CrmLocationUpdateOneWithoutInvoicesNestedInput
   createdBy?: Prisma.TenantMembershipUpdateOneWithoutCrmInvoicesCreatedNestedInput
   payments?: Prisma.CrmPaymentUpdateManyWithoutInvoiceNestedInput
   lineItems?: Prisma.CrmInvoiceLineItemUpdateManyWithoutInvoiceNestedInput
@@ -2108,7 +1931,6 @@ export type CrmInvoiceUncheckedUpdateWithoutLeadInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicToken?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2134,111 +1956,6 @@ export type CrmInvoiceUncheckedUpdateWithoutLeadInput = {
 export type CrmInvoiceUncheckedUpdateManyWithoutLeadInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  publicToken?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumCrmInvoiceStatusFieldUpdateOperationsInput | $Enums.CrmInvoiceStatus
-  invoiceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-}
-
-export type CrmInvoiceCreateManyLocationInput = {
-  id?: string
-  tenantId: string
-  leadId?: string | null
-  contactId?: string | null
-  createdByMembershipId?: string | null
-  publicToken?: string
-  invoiceNumber: string
-  title: string
-  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  totalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: $Enums.CrmInvoiceStatus
-  invoiceDate?: Date | string | null
-  dueDate?: Date | string | null
-  issuedAt?: Date | string | null
-  paidAt?: Date | string | null
-  notes?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-}
-
-export type CrmInvoiceUpdateWithoutLocationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  publicToken?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumCrmInvoiceStatusFieldUpdateOperationsInput | $Enums.CrmInvoiceStatus
-  invoiceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  tenant?: Prisma.TenantUpdateOneRequiredWithoutCrmInvoicesNestedInput
-  lead?: Prisma.CrmLeadUpdateOneWithoutInvoicesNestedInput
-  contact?: Prisma.CrmContactUpdateOneWithoutInvoicesNestedInput
-  createdBy?: Prisma.TenantMembershipUpdateOneWithoutCrmInvoicesCreatedNestedInput
-  payments?: Prisma.CrmPaymentUpdateManyWithoutInvoiceNestedInput
-  lineItems?: Prisma.CrmInvoiceLineItemUpdateManyWithoutInvoiceNestedInput
-}
-
-export type CrmInvoiceUncheckedUpdateWithoutLocationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  publicToken?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumCrmInvoiceStatusFieldUpdateOperationsInput | $Enums.CrmInvoiceStatus
-  invoiceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  payments?: Prisma.CrmPaymentUncheckedUpdateManyWithoutInvoiceNestedInput
-  lineItems?: Prisma.CrmInvoiceLineItemUncheckedUpdateManyWithoutInvoiceNestedInput
-}
-
-export type CrmInvoiceUncheckedUpdateManyWithoutLocationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   publicToken?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2305,7 +2022,6 @@ export type CrmInvoiceSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   tenantId?: boolean
   leadId?: boolean
   contactId?: boolean
-  locationId?: boolean
   createdByMembershipId?: boolean
   publicToken?: boolean
   invoiceNumber?: boolean
@@ -2327,7 +2043,6 @@ export type CrmInvoiceSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   lead?: boolean | Prisma.CrmInvoice$leadArgs<ExtArgs>
   contact?: boolean | Prisma.CrmInvoice$contactArgs<ExtArgs>
-  location?: boolean | Prisma.CrmInvoice$locationArgs<ExtArgs>
   createdBy?: boolean | Prisma.CrmInvoice$createdByArgs<ExtArgs>
   payments?: boolean | Prisma.CrmInvoice$paymentsArgs<ExtArgs>
   lineItems?: boolean | Prisma.CrmInvoice$lineItemsArgs<ExtArgs>
@@ -2339,7 +2054,6 @@ export type CrmInvoiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   tenantId?: boolean
   leadId?: boolean
   contactId?: boolean
-  locationId?: boolean
   createdByMembershipId?: boolean
   publicToken?: boolean
   invoiceNumber?: boolean
@@ -2361,7 +2075,6 @@ export type CrmInvoiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   lead?: boolean | Prisma.CrmInvoice$leadArgs<ExtArgs>
   contact?: boolean | Prisma.CrmInvoice$contactArgs<ExtArgs>
-  location?: boolean | Prisma.CrmInvoice$locationArgs<ExtArgs>
   createdBy?: boolean | Prisma.CrmInvoice$createdByArgs<ExtArgs>
 }, ExtArgs["result"]["crmInvoice"]>
 
@@ -2370,7 +2083,6 @@ export type CrmInvoiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   tenantId?: boolean
   leadId?: boolean
   contactId?: boolean
-  locationId?: boolean
   createdByMembershipId?: boolean
   publicToken?: boolean
   invoiceNumber?: boolean
@@ -2392,7 +2104,6 @@ export type CrmInvoiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   lead?: boolean | Prisma.CrmInvoice$leadArgs<ExtArgs>
   contact?: boolean | Prisma.CrmInvoice$contactArgs<ExtArgs>
-  location?: boolean | Prisma.CrmInvoice$locationArgs<ExtArgs>
   createdBy?: boolean | Prisma.CrmInvoice$createdByArgs<ExtArgs>
 }, ExtArgs["result"]["crmInvoice"]>
 
@@ -2401,7 +2112,6 @@ export type CrmInvoiceSelectScalar = {
   tenantId?: boolean
   leadId?: boolean
   contactId?: boolean
-  locationId?: boolean
   createdByMembershipId?: boolean
   publicToken?: boolean
   invoiceNumber?: boolean
@@ -2422,12 +2132,11 @@ export type CrmInvoiceSelectScalar = {
   deletedAt?: boolean
 }
 
-export type CrmInvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "leadId" | "contactId" | "locationId" | "createdByMembershipId" | "publicToken" | "invoiceNumber" | "title" | "amount" | "discountAmount" | "taxAmount" | "totalAmount" | "paidAmount" | "status" | "invoiceDate" | "dueDate" | "issuedAt" | "paidAt" | "notes" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["crmInvoice"]>
+export type CrmInvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "leadId" | "contactId" | "createdByMembershipId" | "publicToken" | "invoiceNumber" | "title" | "amount" | "discountAmount" | "taxAmount" | "totalAmount" | "paidAmount" | "status" | "invoiceDate" | "dueDate" | "issuedAt" | "paidAt" | "notes" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["crmInvoice"]>
 export type CrmInvoiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   lead?: boolean | Prisma.CrmInvoice$leadArgs<ExtArgs>
   contact?: boolean | Prisma.CrmInvoice$contactArgs<ExtArgs>
-  location?: boolean | Prisma.CrmInvoice$locationArgs<ExtArgs>
   createdBy?: boolean | Prisma.CrmInvoice$createdByArgs<ExtArgs>
   payments?: boolean | Prisma.CrmInvoice$paymentsArgs<ExtArgs>
   lineItems?: boolean | Prisma.CrmInvoice$lineItemsArgs<ExtArgs>
@@ -2437,14 +2146,12 @@ export type CrmInvoiceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.E
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   lead?: boolean | Prisma.CrmInvoice$leadArgs<ExtArgs>
   contact?: boolean | Prisma.CrmInvoice$contactArgs<ExtArgs>
-  location?: boolean | Prisma.CrmInvoice$locationArgs<ExtArgs>
   createdBy?: boolean | Prisma.CrmInvoice$createdByArgs<ExtArgs>
 }
 export type CrmInvoiceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   lead?: boolean | Prisma.CrmInvoice$leadArgs<ExtArgs>
   contact?: boolean | Prisma.CrmInvoice$contactArgs<ExtArgs>
-  location?: boolean | Prisma.CrmInvoice$locationArgs<ExtArgs>
   createdBy?: boolean | Prisma.CrmInvoice$createdByArgs<ExtArgs>
 }
 
@@ -2454,7 +2161,6 @@ export type $CrmInvoicePayload<ExtArgs extends runtime.Types.Extensions.Internal
     tenant: Prisma.$TenantPayload<ExtArgs>
     lead: Prisma.$CrmLeadPayload<ExtArgs> | null
     contact: Prisma.$CrmContactPayload<ExtArgs> | null
-    location: Prisma.$CrmLocationPayload<ExtArgs> | null
     createdBy: Prisma.$TenantMembershipPayload<ExtArgs> | null
     payments: Prisma.$CrmPaymentPayload<ExtArgs>[]
     lineItems: Prisma.$CrmInvoiceLineItemPayload<ExtArgs>[]
@@ -2464,7 +2170,6 @@ export type $CrmInvoicePayload<ExtArgs extends runtime.Types.Extensions.Internal
     tenantId: string
     leadId: string | null
     contactId: string | null
-    locationId: string | null
     createdByMembershipId: string | null
     publicToken: string
     invoiceNumber: string
@@ -2880,7 +2585,6 @@ export interface Prisma__CrmInvoiceClient<T, Null = never, ExtArgs extends runti
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   lead<T extends Prisma.CrmInvoice$leadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CrmInvoice$leadArgs<ExtArgs>>): Prisma.Prisma__CrmLeadClient<runtime.Types.Result.GetResult<Prisma.$CrmLeadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   contact<T extends Prisma.CrmInvoice$contactArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CrmInvoice$contactArgs<ExtArgs>>): Prisma.Prisma__CrmContactClient<runtime.Types.Result.GetResult<Prisma.$CrmContactPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  location<T extends Prisma.CrmInvoice$locationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CrmInvoice$locationArgs<ExtArgs>>): Prisma.Prisma__CrmLocationClient<runtime.Types.Result.GetResult<Prisma.$CrmLocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.CrmInvoice$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CrmInvoice$createdByArgs<ExtArgs>>): Prisma.Prisma__TenantMembershipClient<runtime.Types.Result.GetResult<Prisma.$TenantMembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   payments<T extends Prisma.CrmInvoice$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CrmInvoice$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CrmPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   lineItems<T extends Prisma.CrmInvoice$lineItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CrmInvoice$lineItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CrmInvoiceLineItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2917,7 +2621,6 @@ export interface CrmInvoiceFieldRefs {
   readonly tenantId: Prisma.FieldRef<"CrmInvoice", 'String'>
   readonly leadId: Prisma.FieldRef<"CrmInvoice", 'String'>
   readonly contactId: Prisma.FieldRef<"CrmInvoice", 'String'>
-  readonly locationId: Prisma.FieldRef<"CrmInvoice", 'String'>
   readonly createdByMembershipId: Prisma.FieldRef<"CrmInvoice", 'String'>
   readonly publicToken: Prisma.FieldRef<"CrmInvoice", 'String'>
   readonly invoiceNumber: Prisma.FieldRef<"CrmInvoice", 'String'>
@@ -3372,25 +3075,6 @@ export type CrmInvoice$contactArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   include?: Prisma.CrmContactInclude<ExtArgs> | null
   where?: Prisma.CrmContactWhereInput
-}
-
-/**
- * CrmInvoice.location
- */
-export type CrmInvoice$locationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CrmLocation
-   */
-  select?: Prisma.CrmLocationSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the CrmLocation
-   */
-  omit?: Prisma.CrmLocationOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CrmLocationInclude<ExtArgs> | null
-  where?: Prisma.CrmLocationWhereInput
 }
 
 /**

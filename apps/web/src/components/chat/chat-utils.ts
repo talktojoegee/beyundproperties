@@ -48,12 +48,12 @@ export function memberInitials(
 }
 
 const AVATAR_TONES = [
-  'from-rose-500 to-brand-700',
-  'from-amber-500 to-orange-700',
-  'from-emerald-500 to-teal-700',
-  'from-sky-500 to-blue-700',
-  'from-violet-500 to-indigo-700',
-  'from-fuchsia-500 to-pink-700',
+  'bg-slate-600',
+  'bg-brand-700',
+  'bg-emerald-700',
+  'bg-sky-700',
+  'bg-amber-700',
+  'bg-slate-700',
 ] as const;
 
 export function avatarTone(seed: string): string {

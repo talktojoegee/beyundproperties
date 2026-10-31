@@ -6,12 +6,8 @@ import {
   HR_DEFAULT_WORK_DAY_START,
   HR_STANDARD_WORK_MINUTES,
 } from '@saas/constants';
-import {
-  useHrAttendanceToday,
-  useHrClockIn,
-  useHrClockOut,
-} from '@saas/hooks';
-import { Button, Card, CardBody, showAlert } from '@saas/ui';
+import { useHrAttendanceToday, useHrClockIn, useHrClockOut } from '@saas/hooks';
+import { Button, Card, CardBody, cn, showAlert } from '@saas/ui';
 import { Loader2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 
@@ -33,7 +29,7 @@ function formatDuration(totalSeconds: number) {
     .join(':');
 }
 
-export function HrClockInCard() {
+export function HrClockInCard({ compact = false }: { compact?: boolean }) {
   const { data, isLoading, refetch } = useHrAttendanceToday(true);
   const clockIn = useHrClockIn();
   const clockOut = useHrClockOut();
@@ -52,9 +48,7 @@ export function HrClockInCard() {
     if (!isClockedIn || !sessionClockInAt) return 0;
     return Math.max(
       0,
-      Math.floor(
-        (Date.now() - new Date(sessionClockInAt).getTime()) / 1000,
-      ),
+      Math.floor((Date.now() - new Date(sessionClockInAt).getTime()) / 1000),
     );
   }, [isClockedIn, sessionClockInAt, tick]);
 
@@ -79,9 +73,7 @@ export function HrClockInCard() {
     return Math.min(100, Math.round((todayWorkedSeconds / target) * 100));
   }, [standardWorkMinutes, todayWorkedSeconds]);
 
-  const centerTimer = isClockedIn
-    ? sessionElapsedSeconds
-    : todayWorkedSeconds;
+  const centerTimer = isClockedIn ? sessionElapsedSeconds : todayWorkedSeconds;
 
   const clockInLabel = formatClockTime(data?.currentSession?.clockInAt);
   const clockOutLabel = isClockedIn
@@ -120,8 +112,13 @@ export function HrClockInCard() {
 
   if (isLoading) {
     return (
-      <Card className="overflow-hidden border-brand-200/80 shadow-sm dark:border-brand-900/40">
-        <CardBody className="flex min-h-[220px] items-center justify-center">
+      <Card>
+        <CardBody
+          className={cn(
+            'flex items-center justify-center',
+            compact ? 'min-h-[140px]' : 'min-h-[220px]',
+          )}
+        >
           <Loader2 className="h-6 w-6 animate-spin text-brand-600" />
         </CardBody>
       </Card>
@@ -130,12 +127,12 @@ export function HrClockInCard() {
 
   if (!data?.linked) {
     return (
-      <Card className="overflow-hidden border-brand-200/80 shadow-sm dark:border-brand-900/40">
-        <CardBody className="space-y-3 p-6">
-          <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+      <Card>
+        <CardBody className={compact ? 'space-y-2 p-4' : 'space-y-3 p-6'}>
+          <h3 className="font-semibold text-slate-900 dark:text-slate-100">
             Attendance
           </h3>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             {data?.message ??
               'Link your user account to an employee profile to use clock in/out.'}
           </p>
@@ -148,42 +145,81 @@ export function HrClockInCard() {
     !data.canClockIn && !data.canClockOut && !isClockedIn;
   const canAct = (data.canClockIn || data.canClockOut) && !pending;
 
+  const actionLabel = isClockedIn
+    ? 'Clock out'
+    : attendanceComplete
+      ? 'Completed for today'
+      : 'Clock in';
+
   return (
-    <Card className="overflow-hidden border-brand-200/80 shadow-md dark:border-brand-900/40">
-      <CardBody className="space-y-5 p-6">
-        <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-3">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-              Clock in
-            </p>
-            <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-slate-100">
-              {clockInLabel}
-            </p>
-          </div>
-
-          <div className="text-center">
-            <p
-              className="font-mono text-2xl font-bold tracking-tight text-brand-600 dark:text-brand-400 sm:text-3xl"
-              aria-live="polite"
+    <Card>
+      <CardBody className={compact ? 'space-y-3 p-4' : 'space-y-5 p-6'}>
+        {compact ? (
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                Attendance
+              </p>
+              <p
+                className="mt-1 font-mono text-xl font-semibold tabular-nums text-slate-900 dark:text-slate-100"
+                aria-live="polite"
+              >
+                {formatDuration(centerTimer)}
+              </p>
+              <p className="mt-1 text-xs text-slate-500">
+                In {clockInLabel} · Out {clockOutLabel}
+              </p>
+            </div>
+            <Button
+              type="button"
+              size="sm"
+              disabled={!canAct}
+              loading={pending}
+              onClick={() =>
+                void (isClockedIn ? handleClockOut() : handleClockIn())
+              }
             >
-              {formatDuration(centerTimer)}
-            </p>
+              {actionLabel}
+            </Button>
           </div>
-
-          <div className="text-right">
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-              Clock out
-            </p>
-            <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-slate-100">
-              {clockOutLabel}
-            </p>
+        ) : (
+          <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-3">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                Clock in
+              </p>
+              <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-slate-100">
+                {clockInLabel}
+              </p>
+            </div>
+            <div className="text-center">
+              <p
+                className="font-mono text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl"
+                aria-live="polite"
+              >
+                {formatDuration(centerTimer)}
+              </p>
+            </div>
+            <div className="text-right">
+              <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                Clock out
+              </p>
+              <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-slate-100">
+                {clockOutLabel}
+              </p>
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="space-y-2">
-          <div className="h-2.5 overflow-hidden rounded-full bg-brand-100 dark:bg-brand-950/50">
+          <div
+            className={cn(
+              'overflow-hidden rounded-full bg-slate-100 dark:bg-white/10',
+              compact ? 'h-1.5' : 'h-2.5',
+            )}
+          >
             <div
-              className="h-full rounded-full bg-gradient-to-r from-brand-500 to-brand-700 transition-all duration-500"
+              className="h-full rounded-full bg-brand-600 transition-all duration-500"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -192,25 +228,23 @@ export function HrClockInCard() {
           </p>
         </div>
 
-        <Button
-          type="button"
-          size="lg"
-          className="h-12 w-full rounded-2xl text-base font-semibold"
-          disabled={!canAct}
-          loading={pending}
-          onClick={() =>
-            void (isClockedIn ? handleClockOut() : handleClockIn())
-          }
-        >
-          {isClockedIn
-            ? 'Clock out'
-            : attendanceComplete
-              ? 'Completed for today'
-              : 'Clock in'}
-        </Button>
+        {compact ? null : (
+          <Button
+            type="button"
+            size="lg"
+            className="h-12 w-full"
+            disabled={!canAct}
+            loading={pending}
+            onClick={() =>
+              void (isClockedIn ? handleClockOut() : handleClockIn())
+            }
+          >
+            {actionLabel}
+          </Button>
+        )}
 
-        {data.message ? (
-          <p className="text-center text-sm text-slate-600 dark:text-slate-400">
+        {data.message && !compact ? (
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             {data.message}
           </p>
         ) : null}

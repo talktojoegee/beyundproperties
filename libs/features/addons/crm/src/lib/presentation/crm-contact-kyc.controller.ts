@@ -34,9 +34,9 @@ export class CrmContactKycController {
     @CurrentTenant() tenant: TenantContextData,
     @Param('contactId', ParseUUIDPipe) contactId: string,
   ) {
-    return this.documents.listDocuments(tenant.tenantId!, contactId).then(
-      (documents) => ({ documents }),
-    );
+    return this.documents
+      .listDocuments(tenant.tenantId!, contactId)
+      .then((documents) => ({ documents }));
   }
 
   @Post('documents')
@@ -81,7 +81,20 @@ export class CrmContactKycController {
       return { profilePictureUrl: null };
     }
 
-    return this.documents.uploadProfilePicture(tenant.tenantId!, contactId, file);
+    return this.documents.uploadProfilePicture(
+      tenant.tenantId!,
+      contactId,
+      file,
+    );
+  }
+
+  @Delete('profile-picture')
+  @RequirePermissions(CRM_PERMISSIONS.UPDATE)
+  removeProfilePicture(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('contactId', ParseUUIDPipe) contactId: string,
+  ) {
+    return this.documents.removeProfilePicture(tenant.tenantId!, contactId);
   }
 
   @Delete('documents/:documentId')
@@ -91,6 +104,10 @@ export class CrmContactKycController {
     @Param('contactId', ParseUUIDPipe) contactId: string,
     @Param('documentId', ParseUUIDPipe) documentId: string,
   ) {
-    return this.documents.removeDocument(tenant.tenantId!, contactId, documentId);
+    return this.documents.removeDocument(
+      tenant.tenantId!,
+      contactId,
+      documentId,
+    );
   }
 }

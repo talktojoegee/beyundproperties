@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import {
   forwardRef,
+  type ReactNode,
   useCallback,
   useEffect,
   useImperativeHandle,
@@ -26,6 +27,7 @@ export interface RichTextEditorProps {
   disabled?: boolean;
   placeholder?: string;
   className?: string;
+  toolbarEnd?: ReactNode;
 }
 
 function normalizeHtml(html: string) {
@@ -46,6 +48,7 @@ export const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
       disabled = false,
       placeholder,
       className,
+      toolbarEnd,
     },
     ref,
   ) => {
@@ -155,6 +158,9 @@ export const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
             >
               <Link2 className="h-4 w-4" />
             </ToolbarButton>
+            {toolbarEnd ? (
+              <div className="ml-auto flex items-center pl-1">{toolbarEnd}</div>
+            ) : null}
           </div>
 
           <div

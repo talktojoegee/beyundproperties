@@ -290,6 +290,16 @@ export type LeasePayment = Prisma.LeasePaymentModel
  */
 export type TenancySettings = Prisma.TenancySettingsModel
 /**
+ * Model ResidentPortalAccess
+ * 
+ */
+export type ResidentPortalAccess = Prisma.ResidentPortalAccessModel
+/**
+ * Model LeaseRenewalRequest
+ * 
+ */
+export type LeaseRenewalRequest = Prisma.LeaseRenewalRequestModel
+/**
  * Model CrmPipelineStage
  * 
  */
@@ -329,41 +339,6 @@ export type CrmInvoiceLineItem = Prisma.CrmInvoiceLineItemModel
  * 
  */
 export type CrmPayment = Prisma.CrmPaymentModel
-/**
- * Model CrmProductCategory
- * 
- */
-export type CrmProductCategory = Prisma.CrmProductCategoryModel
-/**
- * Model CrmLocation
- * 
- */
-export type CrmLocation = Prisma.CrmLocationModel
-/**
- * Model CrmProduct
- * 
- */
-export type CrmProduct = Prisma.CrmProductModel
-/**
- * Model CrmProductImage
- * 
- */
-export type CrmProductImage = Prisma.CrmProductImageModel
-/**
- * Model CrmProductLocationStock
- * 
- */
-export type CrmProductLocationStock = Prisma.CrmProductLocationStockModel
-/**
- * Model CrmStockMovement
- * 
- */
-export type CrmStockMovement = Prisma.CrmStockMovementModel
-/**
- * Model CrmInventoryAlert
- * 
- */
-export type CrmInventoryAlert = Prisma.CrmInventoryAlertModel
 /**
  * Model AccountingAccount
  * 
@@ -550,51 +525,6 @@ export type ProjectExpense = Prisma.ProjectExpenseModel
  */
 export type ProjectIncome = Prisma.ProjectIncomeModel
 /**
- * Model WorkflowType
- * 
- */
-export type WorkflowType = Prisma.WorkflowTypeModel
-/**
- * Model WorkflowRequest
- * 
- */
-export type WorkflowRequest = Prisma.WorkflowRequestModel
-/**
- * Model WorkflowStep
- * 
- */
-export type WorkflowStep = Prisma.WorkflowStepModel
-/**
- * Model WorkflowAction
- * 
- */
-export type WorkflowAction = Prisma.WorkflowActionModel
-/**
- * Model WorkflowAttachment
- * 
- */
-export type WorkflowAttachment = Prisma.WorkflowAttachmentModel
-/**
- * Model WorkflowDelegation
- * 
- */
-export type WorkflowDelegation = Prisma.WorkflowDelegationModel
-/**
- * Model WorkflowAuthorizationLimit
- * 
- */
-export type WorkflowAuthorizationLimit = Prisma.WorkflowAuthorizationLimitModel
-/**
- * Model WorkflowFinancialLink
- * 
- */
-export type WorkflowFinancialLink = Prisma.WorkflowFinancialLinkModel
-/**
- * Model WorkflowSequence
- * 
- */
-export type WorkflowSequence = Prisma.WorkflowSequenceModel
-/**
  * Model CalendarEntry
  * 
  */
@@ -775,161 +705,6 @@ export type EmailAutomation = Prisma.EmailAutomationModel
  */
 export type EmailDeliveryLog = Prisma.EmailDeliveryLogModel
 /**
- * Model LogisticsSettings
- * 
- */
-export type LogisticsSettings = Prisma.LogisticsSettingsModel
-/**
- * Model LogisticsShipment
- * 
- */
-export type LogisticsShipment = Prisma.LogisticsShipmentModel
-/**
- * Model LogisticsShipmentItem
- * 
- */
-export type LogisticsShipmentItem = Prisma.LogisticsShipmentItemModel
-/**
- * Model LogisticsTrackingEvent
- * 
- */
-export type LogisticsTrackingEvent = Prisma.LogisticsTrackingEventModel
-/**
- * Model LogisticsRider
- * 
- */
-export type LogisticsRider = Prisma.LogisticsRiderModel
-/**
- * Model LogisticsDeliveryAttempt
- * 
- */
-export type LogisticsDeliveryAttempt = Prisma.LogisticsDeliveryAttemptModel
-/**
- * Model LogisticsHub
- * 
- */
-export type LogisticsHub = Prisma.LogisticsHubModel
-/**
- * Model LogisticsZone
- * 
- */
-export type LogisticsZone = Prisma.LogisticsZoneModel
-/**
- * Model LogisticsDeliveryRun
- * 
- */
-export type LogisticsDeliveryRun = Prisma.LogisticsDeliveryRunModel
-/**
- * Model LogisticsDeliveryRunShipment
- * 
- */
-export type LogisticsDeliveryRunShipment = Prisma.LogisticsDeliveryRunShipmentModel
-/**
- * Model LogisticsPricingRule
- * 
- */
-export type LogisticsPricingRule = Prisma.LogisticsPricingRuleModel
-/**
- * Model LogisticsCodTransaction
- * 
- */
-export type LogisticsCodTransaction = Prisma.LogisticsCodTransactionModel
-/**
- * Model LogisticsRiderCommission
- * 
- */
-export type LogisticsRiderCommission = Prisma.LogisticsRiderCommissionModel
-/**
- * Model LogisticsContact
- * 
- */
-export type LogisticsContact = Prisma.LogisticsContactModel
-/**
- * Model CreatorSettings
- * 
- */
-export type CreatorSettings = Prisma.CreatorSettingsModel
-/**
- * Model CreatorBrandKit
- * 
- */
-export type CreatorBrandKit = Prisma.CreatorBrandKitModel
-/**
- * Model CreatorSocialAccount
- * 
- */
-export type CreatorSocialAccount = Prisma.CreatorSocialAccountModel
-/**
- * Model CreatorSocialAccountGroup
- * 
- */
-export type CreatorSocialAccountGroup = Prisma.CreatorSocialAccountGroupModel
-/**
- * Model CreatorSocialAccountGroupMember
- * 
- */
-export type CreatorSocialAccountGroupMember = Prisma.CreatorSocialAccountGroupMemberModel
-/**
- * Model CreatorPost
- * 
- */
-export type CreatorPost = Prisma.CreatorPostModel
-/**
- * Model CreatorPostVariant
- * 
- */
-export type CreatorPostVariant = Prisma.CreatorPostVariantModel
-/**
- * Model CreatorPostMedia
- * 
- */
-export type CreatorPostMedia = Prisma.CreatorPostMediaModel
-/**
- * Model CreatorPostTarget
- * 
- */
-export type CreatorPostTarget = Prisma.CreatorPostTargetModel
-/**
- * Model CreatorPublishJob
- * 
- */
-export type CreatorPublishJob = Prisma.CreatorPublishJobModel
-/**
- * Model CreatorOAuthState
- * 
- */
-export type CreatorOAuthState = Prisma.CreatorOAuthStateModel
-/**
- * Model CreatorAuditLog
- * 
- */
-export type CreatorAuditLog = Prisma.CreatorAuditLogModel
-/**
- * Model CreatorScheduleSlot
- * 
- */
-export type CreatorScheduleSlot = Prisma.CreatorScheduleSlotModel
-/**
- * Model CreatorEngagementItem
- * 
- */
-export type CreatorEngagementItem = Prisma.CreatorEngagementItemModel
-/**
- * Model CreatorCampaign
- * 
- */
-export type CreatorCampaign = Prisma.CreatorCampaignModel
-/**
- * Model CreatorAutomation
- * 
- */
-export type CreatorAutomation = Prisma.CreatorAutomationModel
-/**
- * Model CreatorGenerationJob
- * 
- */
-export type CreatorGenerationJob = Prisma.CreatorGenerationJobModel
-/**
  * Model SupportTicket
  * 
  */
@@ -960,37 +735,7 @@ export type ChatMessage = Prisma.ChatMessageModel
  */
 export type ChatMessageAttachment = Prisma.ChatMessageAttachmentModel
 /**
- * Model OfficeMemo
- * 
- */
-export type OfficeMemo = Prisma.OfficeMemoModel
-/**
- * Model OfficeMemoDepartment
- * 
- */
-export type OfficeMemoDepartment = Prisma.OfficeMemoDepartmentModel
-/**
- * Model OfficeMemoRecipient
- * 
- */
-export type OfficeMemoRecipient = Prisma.OfficeMemoRecipientModel
-/**
  * Model InAppNotification
  * 
  */
 export type InAppNotification = Prisma.InAppNotificationModel
-/**
- * Model TimesheetSettings
- * 
- */
-export type TimesheetSettings = Prisma.TimesheetSettingsModel
-/**
- * Model TimesheetPeriod
- * 
- */
-export type TimesheetPeriod = Prisma.TimesheetPeriodModel
-/**
- * Model TimesheetManualEntry
- * 
- */
-export type TimesheetManualEntry = Prisma.TimesheetManualEntryModel

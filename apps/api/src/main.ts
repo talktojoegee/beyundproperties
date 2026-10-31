@@ -58,6 +58,8 @@ async function bootstrap() {
   });
 
   app.setGlobalPrefix(API_PREFIX);
+  app.useBodyParser('json', { limit: '4mb' });
+  app.useBodyParser('urlencoded', { limit: '4mb', extended: true });
   app.use(cookieParser());
   app.useStaticAssets(join(process.cwd(), 'uploads'), {
     prefix: `/${API_PREFIX}/uploads/`,

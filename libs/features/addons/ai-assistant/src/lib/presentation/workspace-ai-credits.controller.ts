@@ -7,7 +7,7 @@ import { AiCreditService } from '../application/ai-credit.service';
 
 /**
  * Shared AI credits wallet for any tenant member.
- * Not gated by AI Assistant or Content Creator addons — the wallet is platform-wide.
+ * Not gated by the AI Assistant addon — the wallet is platform-wide.
  */
 @Controller('workspace/ai-credits')
 @RequireTenant()

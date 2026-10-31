@@ -35,6 +35,7 @@ const PUBLIC_AUTH_PATHS = [
   '/reset-password',
   '/verify-email',
   '/oauth/callback',
+  '/portal',
 ];
 
 export function handleSessionExpired(): void {

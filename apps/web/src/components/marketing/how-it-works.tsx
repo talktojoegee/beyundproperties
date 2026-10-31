@@ -9,15 +9,15 @@ const STEPS = [
   },
   {
     step: '02',
-    title: 'Choose Your Capabilities',
+    title: 'Use the Full Platform',
     description:
-      'Activate the addons that fit your business today — CRM, HR, logistics, property, finance, and more.',
+      'Properties, CRM, HR, payroll, accounting, projects, and AI are all included for every workspace.',
   },
   {
     step: '03',
     title: 'Grow Without Switching Platforms',
     description:
-      'As your organization expands, add more capabilities without migrating to another system.',
+      'As your organization expands, keep using the same workspace instead of migrating to another system.',
   },
 ] as const;
 

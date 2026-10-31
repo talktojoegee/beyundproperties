@@ -240,7 +240,7 @@ export class TransactionalEmailService {
       periodEnd: formatEmailDate(context.periodEnd),
       actionLabel: this.templates.actionLabelForTrigger(context.triggerKey),
       dashboardUrl: `${appUrl}/dashboard`,
-      marketplaceUrl: `${appUrl}/dashboard/marketplace`,
+      marketplaceUrl: `${appUrl}/dashboard`,
       appName,
       supportEmail,
     };

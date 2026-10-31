@@ -1,5 +1,6 @@
 'use client';
 
+import { isCoreAddonSlug } from '@saas/constants';
 import { useInstalledAddons, useMarketplaceCatalog } from '@saas/hooks';
 import { PageHeader } from '@saas/navigation';
 import { Badge, Card, CardBody } from '@saas/ui';
@@ -38,16 +39,16 @@ export function GenericAddonPage({ addonSlug }: { addonSlug: string }) {
     return (
       <div className="flex flex-col items-center justify-center py-16">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
-        <p className="mt-3 text-sm text-slate-500">Loading addon...</p>
+        <p className="mt-3 text-sm text-slate-500">Loading module…</p>
       </div>
     );
   }
 
-  if (!tenantAddon) {
+  if (!tenantAddon && !isCoreAddonSlug(addonSlug)) {
     notFound();
   }
 
-  const title = addon?.name ?? tenantAddon.addonName ?? addonSlug;
+  const title = addon?.name ?? tenantAddon?.addonName ?? addonSlug;
   const description =
     addon?.description ??
     `Manage ${title} in your workspace. Full workflows are coming soon.`;
@@ -71,12 +72,14 @@ export function GenericAddonPage({ addonSlug }: { addonSlug: string }) {
               </p>
             </div>
           </div>
-          <Badge tone="brand" className="mb-4 capitalize">
-            {tenantAddon.status}
-          </Badge>
+          {tenantAddon?.status ? (
+            <Badge tone="brand" className="mb-4 capitalize">
+              {tenantAddon.status}
+            </Badge>
+          ) : null}
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            This addon is installed and active. Full feature workflows for{' '}
-            {title} are coming soon.
+            {title} is part of your workspace. Full feature workflows are coming
+            soon.
           </p>
         </CardBody>
       </Card>

@@ -1,10 +1,10 @@
 'use client';
 
 import {
-  useBuildingUnits,
   useLeases,
   useProperties,
   useProperty,
+  useUnitsInventory,
 } from '@saas/hooks';
 import {
   Badge,
@@ -24,11 +24,18 @@ import { DoorOpen, Home } from 'lucide-react';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { formatLeaseAmount } from './tenancy-shared';
+import {
+  ENTITY_NAME_LINK_CLASS,
+  propertyHref,
+  propertyUnitHref,
+} from '../../../lib/property-utils';
 
 export function TenancyVacantUnitsPanel() {
   const [propertyId, setPropertyId] = useState('');
   const [buildingId, setBuildingId] = useState('');
+  const [page, setPage] = useState(1);
   const [propertiesPage, setPropertiesPage] = useState(1);
+  const limit = 20;
   const propertiesLimit = 20;
 
   const { data: properties, isLoading: propertiesLoading } = useProperties({
@@ -42,10 +49,13 @@ export function TenancyVacantUnitsPanel() {
   });
   const { data: property, isLoading: propertyLoading } =
     useProperty(propertyId);
-  const { data: units, isLoading: unitsLoading } = useBuildingUnits(
-    buildingId,
-    Boolean(buildingId),
-  );
+  const { data: vacant, isLoading: unitsLoading } = useUnitsInventory({
+    page,
+    limit,
+    status: 'vacant',
+    propertyId: propertyId || undefined,
+    buildingId: buildingId || undefined,
+  });
 
   const totalUnits = useMemo(
     () => properties?.data.reduce((sum, item) => sum + item.unitCount, 0) ?? 0,
@@ -54,8 +64,7 @@ export function TenancyVacantUnitsPanel() {
   const occupiedUnits = activeLeases?.meta.total ?? 0;
   const vacantEstimate = Math.max(totalUnits - occupiedUnits, 0);
   const propertiesTotalPages = properties?.meta.totalPages ?? 1;
-
-  const vacantUnits = (units ?? []).filter((unit) => unit.status === 'vacant');
+  const vacantRows = vacant?.data ?? [];
   const isLoading =
     propertiesLoading || leasesLoading || propertyLoading || unitsLoading;
 
@@ -98,6 +107,7 @@ export function TenancyVacantUnitsPanel() {
               onChange={(value) => {
                 setPropertyId(value);
                 setBuildingId('');
+                setPage(1);
               }}
               options={[
                 { value: '', label: 'All properties' },
@@ -110,9 +120,17 @@ export function TenancyVacantUnitsPanel() {
             <SearchableSelect
               label="Building"
               value={buildingId}
-              onChange={setBuildingId}
+              onChange={(value) => {
+                setBuildingId(value);
+                setPage(1);
+              }}
               options={[
-                { value: '', label: 'Select building' },
+                {
+                  value: '',
+                  label: propertyId
+                    ? 'All buildings'
+                    : 'Select a property first',
+                },
                 ...(property?.buildings ?? []).map((building) => ({
                   value: building.id,
                   label: building.name,
@@ -127,69 +145,92 @@ export function TenancyVacantUnitsPanel() {
                 totalPages={propertiesTotalPages}
                 total={properties?.meta.total ?? 0}
                 pageSize={propertiesLimit}
-                onPageChange={setPropertiesPage}
+                onPageChange={(nextPage) => {
+                  setPropertiesPage(nextPage);
+                  setPropertyId('');
+                  setBuildingId('');
+                  setPage(1);
+                }}
               />
             </div>
           ) : null}
         </CardBody>
 
         <CardBody className="p-0">
-          {!propertyId || !buildingId ? (
-            <div className="px-6 py-8 text-sm text-slate-500 dark:text-slate-400">
-              Select a property and building to browse vacant units. Add units
-              from{' '}
-              <Link
-                href="/dashboard/properties/manage"
-                className="font-medium text-brand-600 hover:underline"
-              >
-                Manage Properties
-              </Link>{' '}
-              if none are listed yet.
-            </div>
-          ) : (
-            <Table>
-              <thead>
-                <tr>
-                  <SerialTh />
-                  <Th>Unit</Th>
-                  <Th>Floor</Th>
-                  <Th>Bedrooms</Th>
-                  <Th>List rent</Th>
-                  <Th>Status</Th>
-                </tr>
-              </thead>
-              <tbody>
-                {isLoading ? (
-                  <EmptyRow colSpan={6} message="Loading units…" />
-                ) : !vacantUnits.length ? (
-                  <EmptyRow
-                    colSpan={6}
-                    message="No vacant units in this building."
-                  />
-                ) : (
-                  vacantUnits.map((unit, index) => (
-                    <tr key={unit.id}>
-                      <SerialTd
-                        index={index}
-                        page={1}
-                        pageSize={vacantUnits.length}
-                      />
-                      <Td className="font-medium">{unit.unitNumber}</Td>
-                      <Td>{unit.floor ?? '—'}</Td>
-                      <Td>{unit.bedrooms ?? '—'}</Td>
-                      <Td>{formatLeaseAmount(unit.rentAmount)}</Td>
-                      <Td>
-                        <Badge tone="gray" className="capitalize">
-                          {unit.status}
-                        </Badge>
-                      </Td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </Table>
-          )}
+          <Table>
+            <thead>
+              <tr>
+                <SerialTh />
+                <Th>Unit</Th>
+                <Th>Property</Th>
+                <Th>Floor</Th>
+                <Th>Bedrooms</Th>
+                <Th>List rent</Th>
+                <Th>Status</Th>
+              </tr>
+            </thead>
+            <tbody>
+              {isLoading ? (
+                <EmptyRow colSpan={7} message="Loading units…" />
+              ) : !vacantRows.length ? (
+                <EmptyRow
+                  colSpan={7}
+                  message="No vacant units match the current filters."
+                />
+              ) : (
+                vacantRows.map((unit, index) => (
+                  <tr key={unit.id}>
+                    <SerialTd index={index} page={page} pageSize={limit} />
+                    <Td>
+                      <Link
+                        href={propertyUnitHref(
+                          { id: unit.propertyId, slug: unit.propertySlug },
+                          unit.id,
+                        )}
+                        className={ENTITY_NAME_LINK_CLASS}
+                      >
+                        {unit.unitNumber}
+                      </Link>
+                      <div className="text-xs font-normal text-slate-500">
+                        {unit.buildingName}
+                      </div>
+                    </Td>
+                    <Td>
+                      <Link
+                        href={propertyHref({
+                          id: unit.propertyId,
+                          slug: unit.propertySlug,
+                        })}
+                        className={ENTITY_NAME_LINK_CLASS}
+                      >
+                        {unit.propertyName}
+                      </Link>
+                    </Td>
+                    <Td>{unit.floor ?? '—'}</Td>
+                    <Td>{unit.bedrooms ?? '—'}</Td>
+                    <Td>{formatLeaseAmount(unit.rentAmount)}</Td>
+                    <Td>
+                      <Badge tone="gray" className="capitalize">
+                        {unit.status}
+                      </Badge>
+                    </Td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </Table>
         </CardBody>
+        {vacant?.meta ? (
+          <CardBody className="border-t border-slate-200/80 py-3 dark:border-slate-700/80">
+            <Pagination
+              page={vacant.meta.page}
+              totalPages={vacant.meta.totalPages}
+              total={vacant.meta.total}
+              pageSize={limit}
+              onPageChange={setPage}
+            />
+          </CardBody>
+        ) : null}
       </Card>
 
       {!propertyId ? (
@@ -222,7 +263,7 @@ export function TenancyVacantUnitsPanel() {
                       />
                       <Td>
                         <Link
-                          href={`/dashboard/properties/${item.id}`}
+                          href={propertyHref(item)}
                           className="font-medium text-slate-900 hover:underline dark:text-slate-100"
                         >
                           {item.name}
@@ -236,7 +277,7 @@ export function TenancyVacantUnitsPanel() {
               </tbody>
             </Table>
           </CardBody>
-          {propertiesTotalPages > 1 ? (
+          {properties?.meta ? (
             <CardBody className="border-t border-slate-200/80 py-3 dark:border-slate-700/80">
               <Pagination
                 page={propertiesPage}

@@ -81,10 +81,10 @@ export class TenantGuard implements CanActivate {
   }
 
   private async resolveTenantFromUser(user: AuthenticatedUser): Promise<void> {
-    const tenant = user.tenantSlug
-      ? await this.tenantService.resolveForRequest(user.tenantSlug)
-      : user.tenantId
-        ? await this.tenantService.resolveById(user.tenantId)
+    const tenant = user.tenantId
+      ? await this.tenantService.findById(user.tenantId)
+      : user.tenantSlug
+        ? await this.tenantService.findBySlug(user.tenantSlug)
         : null;
 
     if (!tenant) {

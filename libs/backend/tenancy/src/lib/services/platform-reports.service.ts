@@ -146,7 +146,9 @@ const CATALOG: Array<{
   },
 ];
 
-function decimalToNumber(value: { toString(): string } | number | null) {
+function decimalToNumber(
+  value: { toString(): string } | number | null | undefined,
+) {
   if (value == null) return 0;
   const parsed = Number(typeof value === 'number' ? value : value.toString());
   return Number.isFinite(parsed) ? parsed : 0;
@@ -1098,71 +1100,57 @@ export class PlatformReportsService implements OnModuleInit {
     until: Date,
   ): Promise<ReportDocument> {
     const createdAt = createdAtInRange(since, until);
-    const [
-      jobs,
-      balances,
-      packs,
-      purchases,
-      deductions,
-      refunds,
-      purchaseRows,
-    ] = await Promise.all([
-      this.prisma.creatorGenerationJob.findMany({
-        where: { createdAt },
-        select: {
-          domain: true,
-          status: true,
-          creditsCharged: true,
-          createdAt: true,
-          completedAt: true,
-          tenant: { select: { name: true, slug: true } },
-          registryEntry: {
-            select: {
-              displayName: true,
-              creditsPerGen: true,
-              providerCostUsd: true,
-            },
+    const jobs: Array<{
+      domain: string;
+      status: string;
+      creditsCharged: number | null;
+      createdAt: Date;
+      completedAt: Date | null;
+      tenant: { name: string; slug: string } | null;
+      registryEntry: {
+        displayName: string;
+        creditsPerGen: number | null;
+        providerCostUsd: number | null;
+      } | null;
+    }> = [];
+    const [balances, packs, purchases, deductions, refunds, purchaseRows] =
+      await Promise.all([
+        this.prisma.aiCreditBalance.findMany({
+          select: { balance: true, totalUsed: true, totalPurchased: true },
+        }),
+        this.prisma.aiCreditPack.findMany({
+          where: { isActive: true },
+          select: { credits: true, bonusCredits: true, price: true },
+        }),
+        this.prisma.aiCreditTransaction.aggregate({
+          where: { type: 'purchase', createdAt },
+          _sum: { amount: true },
+          _count: { _all: true },
+        }),
+        this.prisma.aiCreditTransaction.aggregate({
+          where: { type: 'deduction', createdAt },
+          _sum: { amount: true },
+          _count: { _all: true },
+        }),
+        this.prisma.aiCreditTransaction.aggregate({
+          where: { type: 'refund', createdAt },
+          _sum: { amount: true },
+          _count: { _all: true },
+        }),
+        this.prisma.aiCreditTransaction.findMany({
+          where: { type: 'purchase', createdAt },
+          orderBy: { createdAt: 'desc' },
+          take: EXCEL_CAP,
+          select: {
+            createdAt: true,
+            amount: true,
+            description: true,
+            packId: true,
+            paymentRef: true,
+            tenant: { select: { name: true, slug: true } },
           },
-        },
-        take: EXCEL_CAP,
-        orderBy: { createdAt: 'desc' },
-      }),
-      this.prisma.aiCreditBalance.findMany({
-        select: { balance: true, totalUsed: true, totalPurchased: true },
-      }),
-      this.prisma.aiCreditPack.findMany({
-        where: { isActive: true },
-        select: { credits: true, bonusCredits: true, price: true },
-      }),
-      this.prisma.aiCreditTransaction.aggregate({
-        where: { type: 'purchase', createdAt },
-        _sum: { amount: true },
-        _count: { _all: true },
-      }),
-      this.prisma.aiCreditTransaction.aggregate({
-        where: { type: 'deduction', createdAt },
-        _sum: { amount: true },
-        _count: { _all: true },
-      }),
-      this.prisma.aiCreditTransaction.aggregate({
-        where: { type: 'refund', createdAt },
-        _sum: { amount: true },
-        _count: { _all: true },
-      }),
-      this.prisma.aiCreditTransaction.findMany({
-        where: { type: 'purchase', createdAt },
-        orderBy: { createdAt: 'desc' },
-        take: EXCEL_CAP,
-        select: {
-          createdAt: true,
-          amount: true,
-          description: true,
-          packId: true,
-          paymentRef: true,
-          tenant: { select: { name: true, slug: true } },
-        },
-      }),
-    ]);
+        }),
+      ]);
 
     const packIds = [
       ...new Set(

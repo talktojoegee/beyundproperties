@@ -5,6 +5,7 @@ import { Label } from '@saas/ui';
 import { ImagePlus, Upload, X } from 'lucide-react';
 import Image from 'next/image';
 import { useCallback, useRef, useState } from 'react';
+import { PropertyImageWatermark } from './property-image-watermark';
 
 export interface PropertyImageGalleryProps {
   files: File[];
@@ -119,6 +120,7 @@ export function PropertyImageGallery({
                 className="object-cover"
                 onLoad={() => URL.revokeObjectURL(preview.url)}
               />
+              <PropertyImageWatermark size="sm" />
               {!disabled && (
                 <button
                   type="button"

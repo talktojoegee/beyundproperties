@@ -171,6 +171,16 @@ export default function LoginPage() {
         <AuthSocialButtons mode="signin" />
       </form>
 
+      <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
+        Tenant looking to pay rent or renew?{' '}
+        <Link
+          href="/portal/login"
+          className="font-semibold text-slate-900 hover:text-brand-600 dark:text-white dark:hover:text-brand-400"
+        >
+          Open the tenant portal
+        </Link>
+      </p>
+
       <p className="mt-8 text-center text-sm text-slate-500 dark:text-slate-400">
         Don&apos;t have an account?{' '}
         <Link

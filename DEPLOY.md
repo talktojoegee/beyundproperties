@@ -18,12 +18,12 @@ Production deployment for the Workspace Engine monorepo.
                     └─────────────┘     └──────────────┘
 ```
 
-| Service    | Image                  | Port (default) |
-| ---------- | ---------------------- | -------------- |
-| `web`      | `workspace-engine-web` | 4200           |
-| `api`      | `workspace-engine-api` | 3000           |
-| `postgres` | `postgres:16-alpine`   | internal only  |
-| `redis`    | `redis:7-alpine`       | internal only  |
+| Service    | Image                   | Port (default) |
+| ---------- | ----------------------- | -------------- |
+| `web`      | `smart-property-ai-web` | 4200           |
+| `api`      | `smart-property-ai-api` | 3000           |
+| `postgres` | `postgres:16-alpine`    | internal only  |
+| `redis`    | `redis:7-alpine`        | internal only  |
 
 ## Prerequisites
 
@@ -168,8 +168,8 @@ GitHub Actions runs lint, test, and build on every PR. On `main`, it also verifi
 For registry-based deploys, push images and pull on your server:
 
 ```bash
-docker tag workspace-engine-api:latest registry.example.com/workspace-engine-api:latest
-docker push registry.example.com/workspace-engine-api:latest
+docker tag smart-property-ai-api:latest registry.example.com/smart-property-ai-api:latest
+docker push registry.example.com/smart-property-ai-api:latest
 ```
 
 ## Development vs production compose
@@ -192,7 +192,7 @@ pnpm dev:web            # Web on :4200
 
 **API fails on startup — environment validation**
 
-Check API logs: `docker logs workspace-engine-api`. Ensure JWT secrets are at least 32 characters.
+Check API logs: `docker logs smart-property-ai-api`. Ensure JWT secrets are at least 32 characters.
 
 **Web shows wrong API URL**
 

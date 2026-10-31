@@ -31,6 +31,7 @@ export const crmActivityTypeEnum = z.enum([
   'email',
   'meeting',
   'task',
+  'sms',
 ]);
 
 export const crmMeansOfIdentificationEnum = z.enum([
@@ -145,6 +146,28 @@ export const listCrmActivitiesSchema = paginationSchema.extend({
   dateTo: z.string().date().optional(),
 });
 
+export const sendCrmMessageSchema = z
+  .object({
+    leadId: z.string().uuid().optional(),
+    contactId: z.string().uuid().optional(),
+    channel: z.enum(['email', 'sms']),
+    subject: z.string().max(255).optional(),
+    body: z.string().min(1).max(10000),
+    senderId: z.string().max(20).optional(),
+  })
+  .refine((data) => Boolean(data.leadId || data.contactId), {
+    message: 'Message must be linked to a lead or contact',
+  })
+  .superRefine((data, ctx) => {
+    if (data.channel === 'email' && !data.subject?.trim()) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['subject'],
+        message: 'Subject is required for email',
+      });
+    }
+  });
+
 export const crmInvoiceStatusEnum = z.enum([
   'draft',
   'sent',
@@ -188,7 +211,6 @@ export const crmInvoiceOverviewSchema = z.object({
 });
 
 export const createCrmInvoiceLineItemSchema = z.object({
-  productId: z.string().uuid().optional(),
   description: z.string().min(1).max(500),
   quantity: z.coerce.number().positive(),
   unitPrice: z.coerce.number().min(0),
@@ -199,7 +221,6 @@ export const createCrmInvoiceLineItemSchema = z.object({
 const createCrmInvoiceBaseSchema = z.object({
   leadId: z.string().uuid().optional(),
   contactId: z.string().uuid().optional(),
-  locationId: z.string().uuid().optional(),
   title: z.string().min(1).max(255),
   invoiceDate: z.string().optional(),
   amount: z.coerce.number().min(0).optional(),
@@ -257,114 +278,6 @@ export const publicCrmInvoicePaymentVerifySchema = z.object({
   reference: z.string().min(1).max(100),
 });
 
-export const crmProductTypeEnum = z.enum(['physical', 'service', 'virtual']);
-
-export const crmStockMovementTypeEnum = z.enum([
-  'purchase',
-  'sale',
-  'adjustment',
-  'return_in',
-  'return_out',
-  'transfer_in',
-  'transfer_out',
-]);
-
-export const listCrmProductsSchema = paginationSchema.extend({
-  type: crmProductTypeEnum.optional(),
-  categoryId: z.string().uuid().optional(),
-  lowStock: optionalQueryBoolean,
-  isActive: optionalQueryBoolean,
-  limit: z.coerce.number().int().min(1).max(200).default(20),
-});
-
-export const createCrmProductSchema = z.object({
-  categoryId: z.string().uuid().optional(),
-  sku: z.string().min(1).max(100),
-  name: z.string().min(1).max(255),
-  description: z.string().max(50000).optional(),
-  type: crmProductTypeEnum.optional(),
-  unit: z.string().max(50).optional(),
-  price: z.coerce.number().min(0).optional(),
-  costPrice: z.coerce.number().min(0).optional(),
-  trackInventory: z.boolean().optional(),
-  quantityOnHand: z.coerce.number().min(0).optional(),
-  lowStockThreshold: z.coerce.number().min(0).nullable().optional(),
-  reorderPoint: z.coerce.number().min(0).nullable().optional(),
-  reorderQuantity: z.coerce.number().min(0).nullable().optional(),
-  downloadUrl: z.string().url().max(2048).optional().or(z.literal('')),
-  isActive: z.boolean().optional(),
-});
-
-export const updateCrmProductSchema = createCrmProductSchema.partial();
-
-export const listCrmProductCategoriesSchema = paginationSchema;
-
-export const createCrmProductCategorySchema = z.object({
-  name: z.string().min(1).max(100),
-  description: z.string().max(1000).optional(),
-  sortOrder: z.coerce.number().int().min(0).optional(),
-});
-
-export const updateCrmProductCategorySchema =
-  createCrmProductCategorySchema.partial();
-
-export const listCrmStockMovementsSchema = paginationSchema.extend({
-  productId: z.string().uuid().optional(),
-  type: crmStockMovementTypeEnum.optional(),
-});
-
-export const createCrmStockMovementSchema = z
-  .object({
-    productId: z.string().uuid(),
-    type: crmStockMovementTypeEnum,
-    quantity: z.coerce.number().positive(),
-    locationId: z.string().uuid().optional(),
-    fromLocationId: z.string().uuid().optional(),
-    toLocationId: z.string().uuid().optional(),
-    reference: z.string().max(100).optional(),
-    notes: z.string().max(10000).optional(),
-  })
-  .superRefine((value, ctx) => {
-    if (
-      value.type === 'transfer_out' &&
-      value.fromLocationId &&
-      value.toLocationId &&
-      value.fromLocationId === value.toLocationId
-    ) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: 'Source and destination locations must differ',
-        path: ['toLocationId'],
-      });
-    }
-  });
-
-export const listCrmInventoryAlertsSchema = paginationSchema.extend({
-  acknowledged: optionalQueryBoolean,
-  type: z.enum(['low_stock', 'out_of_stock', 'reorder_point']).optional(),
-});
-
-export const listCrmLocationsSchema = paginationSchema.extend({
-  isActive: optionalQueryBoolean,
-});
-
-export const createCrmLocationSchema = z.object({
-  name: z.string().min(1).max(255),
-  code: z.string().max(50).optional(),
-  addressLine1: z.string().max(255).optional(),
-  addressLine2: z.string().max(255).optional(),
-  city: z.string().max(100).optional(),
-  state: z.string().max(100).optional(),
-  country: z.string().max(100).optional(),
-  postalCode: z.string().max(20).optional(),
-  phone: z.string().max(50).optional(),
-  email: z.string().email().max(255).optional().or(z.literal('')),
-  isDefault: z.boolean().optional(),
-  isActive: z.boolean().optional(),
-});
-
-export const updateCrmLocationSchema = createCrmLocationSchema.partial();
-
 export type CreateCrmContactInput = z.infer<typeof createCrmContactSchema>;
 export type UpdateCrmContactInput = z.infer<typeof updateCrmContactSchema>;
 export type BulkImportCrmContactRowInput = z.infer<
@@ -384,6 +297,7 @@ export type UpdateCrmPipelineStageInput = z.infer<
 >;
 export type CreateCrmActivityInput = z.infer<typeof createCrmActivitySchema>;
 export type UpdateCrmActivityInput = z.infer<typeof updateCrmActivitySchema>;
+export type SendCrmMessageInput = z.infer<typeof sendCrmMessageSchema>;
 export type CreateCrmInvoiceInput = z.infer<typeof createCrmInvoiceSchema>;
 export type UpdateCrmInvoiceInput = z.infer<typeof updateCrmInvoiceSchema>;
 export type CreateCrmPaymentInput = z.infer<typeof createCrmPaymentSchema>;
@@ -394,19 +308,6 @@ export type SendCrmInvoiceEmailInput = z.infer<
 export type PublicCrmInvoicePaymentInput = z.infer<
   typeof publicCrmInvoicePaymentSchema
 >;
-export type CreateCrmProductInput = z.infer<typeof createCrmProductSchema>;
-export type UpdateCrmProductInput = z.infer<typeof updateCrmProductSchema>;
-export type CreateCrmProductCategoryInput = z.infer<
-  typeof createCrmProductCategorySchema
->;
-export type UpdateCrmProductCategoryInput = z.infer<
-  typeof updateCrmProductCategorySchema
->;
-export type CreateCrmStockMovementInput = z.infer<
-  typeof createCrmStockMovementSchema
->;
-export type CreateCrmLocationInput = z.infer<typeof createCrmLocationSchema>;
-export type UpdateCrmLocationInput = z.infer<typeof updateCrmLocationSchema>;
 export type CreateCrmInvoiceLineItemInput = z.infer<
   typeof createCrmInvoiceLineItemSchema
 >;

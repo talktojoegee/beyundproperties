@@ -158,15 +158,8 @@ export function buildAuthLifecycleEmailHtml(
         Hi {{firstName}},
       </p>
       <p style="margin:14px 0 0;font-size:15px;line-height:1.7;color:#334155;">
-        Welcome to <strong>{{tenantName}}</strong> on {{appName}}. Your workspace is live and ready for your team — start lean, then add the capabilities you need as you grow.
+        Welcome to <strong>{{tenantName}}</strong> on {{appName}}. Your workspace is live with the full platform — properties, people, finance, and operations — ready for your team.
       </p>
-
-      <div style="margin-top:20px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#fff7ed 0%,#ffffff 100%);border:1px solid #ffedd5;">
-        <p style="margin:0;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#c2410c;">Trial access</p>
-        <p style="margin:8px 0 0;font-size:14px;line-height:1.6;color:#9a3412;">
-          You have <strong>{{trialDays}} days</strong> to explore core tools, invite teammates, and try marketplace addons before you subscribe.
-        </p>
-      </div>
 
       <p style="margin:24px 0 10px;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#64748b;">
         Get started in three steps
@@ -177,28 +170,28 @@ export function buildAuthLifecycleEmailHtml(
           'Set up your profile, invite your team, and review the modules already available in your workspace.',
         )}
         ${featureRow(
-          '2. Browse the marketplace',
-          'Discover addons for HR, CRM, accounting, logistics, content, and more — install only what fits your business.',
+          '2. Set up your workspace',
+          'Configure properties, people, and finance so your team can work from one place.',
         )}
         ${featureRow(
-          '3. Subscribe when you’re ready',
-          'Choose a billing term for each addon from Billing. Activate, renew, or extend subscriptions anytime.',
+          '3. Start collaborating',
+          'Use chat, calendar, reports, and AI alongside your day-to-day operations.',
         )}
       </table>
 
       <div style="margin-top:8px;padding:18px;border-radius:16px;border:1px solid #e2e8f0;background:#f8fafc;">
-        <p style="margin:0;font-size:14px;font-weight:700;color:#0f172a;">Need more features?</p>
+        <p style="margin:0;font-size:14px;font-weight:700;color:#0f172a;">Need a hand?</p>
         <p style="margin:8px 0 0;font-size:13px;line-height:1.65;color:#475569;">
-          Visit the <a href="{{marketplaceUrl}}" style="color:#c00000;font-weight:600;text-decoration:none;">Marketplace</a> to explore and install addons.
-          Manage plans, renewals, and checkout from
-          <a href="{{billingUrl}}" style="color:#c00000;font-weight:600;text-decoration:none;">Billing</a>.
+          Open your
+          <a href="{{dashboardUrl}}" style="color:#c00000;font-weight:600;text-decoration:none;">dashboard</a>
+          or reply to this email and we will help you get set up.
         </p>
       </div>
     `,
     ctaLabel: 'Open dashboard',
     ctaUrlTag: '{{dashboardUrl}}',
-    secondaryCtaLabel: 'Browse marketplace',
-    secondaryCtaUrlTag: '{{marketplaceUrl}}',
+    secondaryCtaLabel: 'Sign in',
+    secondaryCtaUrlTag: '{{loginUrl}}',
     footerNote:
       'Sign in anytime at {{loginUrl}}. Prefer billing first? {{billingUrl}}. Questions? Reply to this email or contact {{supportEmail}}.',
   });

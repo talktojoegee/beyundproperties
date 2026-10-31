@@ -14,11 +14,13 @@ import { useParams, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { PropertyDetailView } from '../../../../components/properties/property-detail-view';
 import { PropertiesAddonGate } from '../../../../components/properties/properties-addon-gate';
+import { useCanonicalPropertyUrl } from '../../../../lib/use-canonical-property-url';
 
 export default function PropertyDetailPage() {
   const router = useRouter();
   const params = useParams<{ id: string }>();
   const { data: property, isLoading, error } = useProperty(params.id);
+  useCanonicalPropertyUrl(property);
   const { data: statuses } = usePropertyStatusOptions();
   const updateProperty = useUpdateProperty();
   const deleteProperty = useDeleteProperty();

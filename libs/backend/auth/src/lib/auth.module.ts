@@ -3,6 +3,7 @@ import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
 import { PermissionsModule } from '@saas/permissions';
 import { AuthService } from './application/auth.service';
+import { UserPreferencesService } from './application/user-preferences.service';
 import { OAuthProviderService } from './application/oauth-provider.service';
 import { OAuthService } from './application/oauth.service';
 import { PasswordService } from './application/password.service';
@@ -23,6 +24,7 @@ import { JwtAuthGuard } from './presentation/guards/jwt-auth.guard';
   controllers: [AuthController],
   providers: [
     AuthService,
+    UserPreferencesService,
     OAuthService,
     OAuthProviderService,
     PasswordService,

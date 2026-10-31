@@ -4,6 +4,7 @@ import { TENANCY_NAV_OPERATIONS } from '@saas/constants';
 import { use } from 'react';
 import { PropertiesTenancyShell } from '../../../../../components/properties/properties-tenancy-shell';
 import { TenancyLeasesPanel } from '../../../../../components/properties/tenancy/tenancy-leases-panel';
+import { TenancyRenewalRequestsPanel } from '../../../../../components/properties/tenancy/tenancy-renewal-requests-panel';
 import { TenancyOccupancyPanel } from '../../../../../components/properties/tenancy/tenancy-occupancy-panel';
 import { TenancyOverviewPanel } from '../../../../../components/properties/tenancy/tenancy-overview-panel';
 import { TenancySettingsPanel } from '../../../../../components/properties/tenancy/tenancy-settings-panel';
@@ -40,7 +41,12 @@ function resolveSectionContent(sectionPath: string) {
     case 'vacant-units':
       return <TenancyVacantUnitsPanel />;
     case 'renewals':
-      return <TenancyLeasesPanel view="renewals" />;
+      return (
+        <div className="space-y-6">
+          <TenancyRenewalRequestsPanel />
+          <TenancyLeasesPanel view="renewals" />
+        </div>
+      );
     case 'evictions':
       return <TenancyLeasesPanel view="evictions" />;
     case 'settings':

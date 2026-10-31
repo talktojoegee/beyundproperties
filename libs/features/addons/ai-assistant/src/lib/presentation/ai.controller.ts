@@ -23,11 +23,13 @@ import {
   aiChatSchema,
   confirmAiActionSchema,
   createAiConversationSchema,
+  generatePropertyDescriptionSchema,
   updateAiConversationSchema,
   updateAiSettingsSchema,
   type AiChatInput,
   type ConfirmAiActionInput,
   type CreateAiConversationInput,
+  type GeneratePropertyDescriptionInput,
   type UpdateAiConversationInput,
   type UpdateAiSettingsInput,
 } from '@saas/validation';
@@ -55,6 +57,21 @@ export class AiController {
     private readonly knowledge: AiKnowledgeService,
     private readonly credits: AiCreditService,
   ) {}
+
+  @Post('generate-property-description')
+  @RequirePermissions(AI_ASSISTANT_PERMISSIONS.CHAT)
+  generatePropertyDescription(
+    @CurrentUser() user: AuthenticatedUser,
+    @CurrentTenant() tenant: TenantContextData,
+    @Body(ZodBody(generatePropertyDescriptionSchema))
+    body: GeneratePropertyDescriptionInput,
+  ) {
+    return this.orchestrator.generatePropertyDescription(
+      user,
+      tenant.tenantId!,
+      body,
+    );
+  }
 
   @Post('chat')
   @RequirePermissions(AI_ASSISTANT_PERMISSIONS.CHAT)

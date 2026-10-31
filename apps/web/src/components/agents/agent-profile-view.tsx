@@ -1,7 +1,18 @@
 'use client';
 
 import { usePropertyAgentProfile } from '@saas/hooks';
-import { Button, Card, CardBody, ColorStatCard, EmptyRow, SerialTd, SerialTh, Table, Td, Th } from '@saas/ui';
+import {
+  Button,
+  Card,
+  CardBody,
+  ColorStatCard,
+  EmptyRow,
+  SerialTd,
+  SerialTh,
+  Table,
+  Td,
+  Th,
+} from '@saas/ui';
 import {
   ArrowLeft,
   Banknote,
@@ -14,6 +25,7 @@ import {
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { AgentStatusBadge, formatAgentMoney } from './agents-shared';
+import { propertyHref } from '../../lib/property-utils';
 
 function ProfileField({
   label,
@@ -340,7 +352,7 @@ export function AgentProfileView({ agentId }: { agentId: string }) {
                       <Td>
                         {row.propertyId ? (
                           <Link
-                            href={`/dashboard/properties/${row.propertyId}`}
+                            href={propertyHref({ id: row.propertyId })}
                             className="font-medium text-brand-600 hover:text-brand-700 hover:underline"
                           >
                             {label}
@@ -356,7 +368,9 @@ export function AgentProfileView({ agentId }: { agentId: string }) {
                           <span className="font-medium">{label}</span>
                         )}
                         {sublabel ? (
-                          <div className="text-xs text-slate-500">{sublabel}</div>
+                          <div className="text-xs text-slate-500">
+                            {sublabel}
+                          </div>
                         ) : null}
                       </Td>
                       <Td>{row.city ?? '—'}</Td>

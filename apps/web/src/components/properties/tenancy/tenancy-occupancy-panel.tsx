@@ -1,6 +1,7 @@
 'use client';
 
 import { useLeases } from '@saas/hooks';
+import { LeaseDto } from '@saas/types';
 import {
   Card,
   CardBody,
@@ -14,12 +15,32 @@ import {
   Th,
 } from '@saas/ui';
 import { Building2, DoorOpen, Home } from 'lucide-react';
+import Link from 'next/link';
 import { useMemo, useState } from 'react';
+import {
+  ENTITY_NAME_LINK_CLASS,
+  leaseUnitHref,
+  tenantProfileHref,
+} from '../../../lib/property-utils';
 import {
   LeaseStatusBadge,
   formatLeaseAmount,
   formatLeaseDate,
 } from './tenancy-shared';
+
+function OccupancyUnitName({ lease }: { lease: LeaseDto }) {
+  const href = leaseUnitHref(lease);
+
+  if (!href) {
+    return <span className="font-medium">{lease.unitNumber}</span>;
+  }
+
+  return (
+    <Link href={href} className={ENTITY_NAME_LINK_CLASS}>
+      {lease.unitNumber}
+    </Link>
+  );
+}
 
 export function TenancyOccupancyPanel() {
   const [page, setPage] = useState(1);
@@ -101,8 +122,24 @@ export function TenancyOccupancyPanel() {
                 rows.map((lease, index) => (
                   <tr key={lease.id}>
                     <SerialTd index={index} page={page} pageSize={limit} />
-                    <Td className="font-medium">{lease.unitNumber}</Td>
-                    <Td>{lease.residentName}</Td>
+                    <Td>
+                      <OccupancyUnitName lease={lease} />
+                      {lease.propertyName || lease.buildingName ? (
+                        <div className="text-xs font-normal text-slate-500">
+                          {[lease.propertyName, lease.buildingName]
+                            .filter(Boolean)
+                            .join(' · ')}
+                        </div>
+                      ) : null}
+                    </Td>
+                    <Td>
+                      <Link
+                        href={tenantProfileHref(lease.residentId)}
+                        className={ENTITY_NAME_LINK_CLASS}
+                      >
+                        {lease.residentName}
+                      </Link>
+                    </Td>
                     <Td>{formatLeaseDate(lease.startDate)}</Td>
                     <Td>{formatLeaseDate(lease.endDate)}</Td>
                     <Td>{formatLeaseAmount(lease.rentAmount)}</Td>
@@ -118,7 +155,7 @@ export function TenancyOccupancyPanel() {
           </Table>
         </CardBody>
 
-        {data?.meta && data.meta.totalPages > 1 ? (
+        {data?.meta ? (
           <CardBody className="border-t border-slate-200/80 py-3 dark:border-slate-700/80">
             <Pagination
               page={data.meta.page}

@@ -135,8 +135,6 @@ export class ReportsDetailService {
         return this.leaveDetail(tenantId, opts);
       case ADDON_SLUGS.HR:
         return this.hrDetail(tenantId, opts);
-      case ADDON_SLUGS.TIMESHEET:
-        return this.timesheetDetail(tenantId, opts);
       case ADDON_SLUGS.PAYROLL:
         return this.payrollDetail(tenantId, opts);
       case ADDON_SLUGS.CRM:
@@ -153,22 +151,14 @@ export class ReportsDetailService {
         return this.agentsDetail(tenantId, opts);
       case ADDON_SLUGS.PROJECTS:
         return this.projectsDetail(tenantId, opts);
-      case ADDON_SLUGS.WORKFLOW:
-        return this.workflowDetail(tenantId, opts);
       case ADDON_SLUGS.CALENDAR:
         return this.calendarDetail(tenantId, opts);
       case ADDON_SLUGS.CHAT:
         return this.chatDetail(tenantId, opts);
-      case ADDON_SLUGS.MEMO:
-        return this.memoDetail(tenantId, opts);
       case ADDON_SLUGS.BULK_SMS:
         return this.bulkSmsDetail(tenantId, opts);
-      case ADDON_SLUGS.LOGISTICS:
-        return this.logisticsDetail(tenantId, opts);
       case ADDON_SLUGS.MEDIA:
         return this.mediaDetail(tenantId, opts);
-      case ADDON_SLUGS.CONTENT_CREATOR:
-        return this.contentCreatorDetail(tenantId, opts);
       case ADDON_SLUGS.AI_ASSISTANT:
         return this.aiDetail(tenantId, opts);
       default:
@@ -346,76 +336,6 @@ export class ReportsDetailService {
         status: row.status,
         hireDate: formatDate(row.hireDate),
         createdAt: formatDateTime(row.createdAt),
-      })),
-    };
-  }
-
-  private async timesheetDetail(tenantId: string, opts: DetailOpts) {
-    const where = {
-      tenantId,
-      createdAt: { gte: opts.from, lte: opts.to },
-      ...(opts.status ? { status: opts.status as never } : {}),
-      ...(opts.search
-        ? {
-            employee: {
-              OR: [
-                {
-                  firstName: {
-                    contains: opts.search,
-                    mode: 'insensitive' as const,
-                  },
-                },
-                {
-                  lastName: {
-                    contains: opts.search,
-                    mode: 'insensitive' as const,
-                  },
-                },
-              ],
-            },
-          }
-        : {}),
-    };
-
-    const [total, rows] = await Promise.all([
-      this.prisma.timesheetPeriod.count({ where }),
-      this.prisma.timesheetPeriod.findMany({
-        where,
-        include: {
-          employee: {
-            select: { firstName: true, lastName: true, employeeNumber: true },
-          },
-        },
-        orderBy: { periodStart: 'desc' },
-        skip: opts.skip,
-        take: opts.take,
-      }),
-    ]);
-
-    return {
-      columns: [
-        { key: 'employee', label: 'Employee' },
-        { key: 'employeeNumber', label: 'Staff No.' },
-        { key: 'periodStart', label: 'Week start' },
-        { key: 'periodEnd', label: 'Week end' },
-        { key: 'status', label: 'Status' },
-        { key: 'workedHours', label: 'Worked (hrs)' },
-        { key: 'regularHours', label: 'Regular (hrs)' },
-        { key: 'overtimeHours', label: 'OT (hrs)' },
-        { key: 'submittedAt', label: 'Submitted' },
-      ],
-      statusOptions: ['open', 'submitted', 'approved', 'rejected', 'locked'],
-      total,
-      rows: rows.map((row) => ({
-        employee: fullName(row.employee.firstName, row.employee.lastName),
-        employeeNumber: row.employee.employeeNumber,
-        periodStart: formatDate(row.periodStart),
-        periodEnd: formatDate(row.periodEnd),
-        status: row.status,
-        workedHours: minutesToHours(row.totalWorkedMinutes),
-        regularHours: minutesToHours(row.totalRegularMinutes),
-        overtimeHours: minutesToHours(row.totalOvertimeMinutes),
-        submittedAt: formatDateTime(row.submittedAt),
       })),
     };
   }
@@ -877,76 +797,6 @@ export class ReportsDetailService {
     };
   }
 
-  private async workflowDetail(tenantId: string, opts: DetailOpts) {
-    const where = {
-      tenantId,
-      createdAt: { gte: opts.from, lte: opts.to },
-      ...(opts.status ? { status: opts.status as never } : {}),
-      ...(opts.search
-        ? {
-            OR: [
-              {
-                title: { contains: opts.search, mode: 'insensitive' as const },
-              },
-              {
-                referenceNumber: {
-                  contains: opts.search,
-                  mode: 'insensitive' as const,
-                },
-              },
-            ],
-          }
-        : {}),
-    };
-
-    const [total, rows] = await Promise.all([
-      this.prisma.workflowRequest.count({ where }),
-      this.prisma.workflowRequest.findMany({
-        where,
-        include: {
-          workflowType: { select: { name: true } },
-        },
-        orderBy: { createdAt: 'desc' },
-        skip: opts.skip,
-        take: opts.take,
-      }),
-    ]);
-
-    return {
-      columns: [
-        { key: 'reference', label: 'Reference' },
-        { key: 'title', label: 'Title' },
-        { key: 'type', label: 'Type' },
-        { key: 'status', label: 'Status' },
-        { key: 'amount', label: 'Amount' },
-        { key: 'submittedAt', label: 'Submitted' },
-      ],
-      statusOptions: [
-        'draft',
-        'submitted',
-        'pending_approval',
-        'returned',
-        'rejected',
-        'approved',
-        'finally_approved',
-        'cancelled',
-        'expired',
-        'on_hold',
-        'processing',
-        'completed',
-      ],
-      total,
-      rows: rows.map((row) => ({
-        reference: row.referenceNumber,
-        title: row.title,
-        type: row.workflowType?.name ?? '—',
-        status: row.status,
-        amount: row.amount != null ? money(row.amount) : '—',
-        submittedAt: formatDateTime(row.submittedAt),
-      })),
-    };
-  }
-
   private async calendarDetail(tenantId: string, opts: DetailOpts) {
     const where = {
       tenantId,
@@ -1044,79 +894,6 @@ export class ReportsDetailService {
     };
   }
 
-  private async memoDetail(tenantId: string, opts: DetailOpts) {
-    const where = {
-      tenantId,
-      createdAt: { gte: opts.from, lte: opts.to },
-      ...(opts.status ? { status: opts.status as never } : {}),
-      ...(opts.search
-        ? {
-            OR: [
-              {
-                subject: {
-                  contains: opts.search,
-                  mode: 'insensitive' as const,
-                },
-              },
-              {
-                referenceNo: {
-                  contains: opts.search,
-                  mode: 'insensitive' as const,
-                },
-              },
-            ],
-          }
-        : {}),
-    };
-
-    const [total, rows] = await Promise.all([
-      this.prisma.officeMemo.count({ where }),
-      this.prisma.officeMemo.findMany({
-        where,
-        include: {
-          author: {
-            include: {
-              user: {
-                select: { firstName: true, lastName: true, email: true },
-              },
-            },
-          },
-          _count: { select: { recipients: true } },
-        },
-        orderBy: { createdAt: 'desc' },
-        skip: opts.skip,
-        take: opts.take,
-      }),
-    ]);
-
-    return {
-      columns: [
-        { key: 'reference', label: 'Reference' },
-        { key: 'subject', label: 'Subject' },
-        { key: 'kind', label: 'Kind' },
-        { key: 'priority', label: 'Priority' },
-        { key: 'status', label: 'Status' },
-        { key: 'author', label: 'Author' },
-        { key: 'recipients', label: 'Recipients' },
-        { key: 'publishedAt', label: 'Published' },
-      ],
-      statusOptions: ['draft', 'published', 'archived'],
-      total,
-      rows: rows.map((row) => ({
-        reference: row.referenceNo,
-        subject: row.subject,
-        kind: row.kind,
-        priority: row.priority,
-        status: row.status,
-        author:
-          fullName(row.author.user.firstName, row.author.user.lastName) ||
-          row.author.user.email,
-        recipients: row._count.recipients,
-        publishedAt: formatDateTime(row.publishedAt),
-      })),
-    };
-  }
-
   private async bulkSmsDetail(tenantId: string, opts: DetailOpts) {
     const where = {
       tenantId,
@@ -1178,65 +955,6 @@ export class ReportsDetailService {
     };
   }
 
-  private async logisticsDetail(tenantId: string, opts: DetailOpts) {
-    const where = {
-      tenantId,
-      createdAt: { gte: opts.from, lte: opts.to },
-      ...(opts.status ? { status: opts.status as never } : {}),
-      ...(opts.search
-        ? {
-            OR: [
-              {
-                trackingNumber: {
-                  contains: opts.search,
-                  mode: 'insensitive' as const,
-                },
-              },
-              {
-                shipmentReference: {
-                  contains: opts.search,
-                  mode: 'insensitive' as const,
-                },
-              },
-            ],
-          }
-        : {}),
-    };
-
-    const [total, rows] = await Promise.all([
-      this.prisma.logisticsShipment.count({ where }),
-      this.prisma.logisticsShipment.findMany({
-        where,
-        orderBy: { createdAt: 'desc' },
-        skip: opts.skip,
-        take: opts.take,
-      }),
-    ]);
-
-    return {
-      columns: [
-        { key: 'tracking', label: 'Tracking #' },
-        { key: 'reference', label: 'Reference' },
-        { key: 'status', label: 'Status' },
-        { key: 'priority', label: 'Priority' },
-        { key: 'deliveryFee', label: 'Delivery fee' },
-        { key: 'codAmount', label: 'COD' },
-        { key: 'createdAt', label: 'Created' },
-      ],
-      statusOptions: [],
-      total,
-      rows: rows.map((row) => ({
-        tracking: row.trackingNumber,
-        reference: row.shipmentReference,
-        status: row.status,
-        priority: row.priority,
-        deliveryFee: money(row.deliveryFee),
-        codAmount: money(row.codAmount),
-        createdAt: formatDateTime(row.createdAt),
-      })),
-    };
-  }
-
   private async mediaDetail(tenantId: string, opts: DetailOpts) {
     const where = {
       tenantId,
@@ -1284,58 +1002,6 @@ export class ReportsDetailService {
           ? fullName(row.uploader.firstName, row.uploader.lastName) ||
             row.uploader.email
           : '—',
-        createdAt: formatDateTime(row.createdAt),
-      })),
-    };
-  }
-
-  private async contentCreatorDetail(tenantId: string, opts: DetailOpts) {
-    const where = {
-      tenantId,
-      createdAt: { gte: opts.from, lte: opts.to },
-      deletedAt: null,
-      ...(opts.status ? { status: opts.status as never } : {}),
-      ...(opts.search
-        ? { title: { contains: opts.search, mode: 'insensitive' as const } }
-        : {}),
-    };
-
-    const [total, rows] = await Promise.all([
-      this.prisma.creatorPost.count({ where }),
-      this.prisma.creatorPost.findMany({
-        where,
-        orderBy: { createdAt: 'desc' },
-        skip: opts.skip,
-        take: opts.take,
-      }),
-    ]);
-
-    return {
-      columns: [
-        { key: 'title', label: 'Title' },
-        { key: 'contentType', label: 'Type' },
-        { key: 'status', label: 'Status' },
-        { key: 'scheduledAt', label: 'Scheduled' },
-        { key: 'publishedAt', label: 'Published' },
-        { key: 'createdAt', label: 'Created' },
-      ],
-      statusOptions: [
-        'draft',
-        'pending_review',
-        'approved',
-        'scheduled',
-        'publishing',
-        'published',
-        'failed',
-        'cancelled',
-      ],
-      total,
-      rows: rows.map((row) => ({
-        title: row.title || 'Untitled',
-        contentType: row.contentType,
-        status: row.status,
-        scheduledAt: formatDateTime(row.scheduledAt),
-        publishedAt: formatDateTime(row.publishedAt),
         createdAt: formatDateTime(row.createdAt),
       })),
     };

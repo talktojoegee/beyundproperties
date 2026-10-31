@@ -6,11 +6,13 @@ import {
   usePermissions,
   useTenantSettings,
 } from '@saas/hooks';
+import { useAuthStore } from '@saas/stores';
 import { ensureSession, logout, useAuth } from '@saas/web-auth';
 import { useRouter } from 'next/navigation';
 import { ReactNode, useEffect, useMemo, useState } from 'react';
 import { AppSidebar } from './app-sidebar';
 import { AppTopbar } from './app-topbar';
+import { WallpaperProvider, useWallpaper } from './wallpaper-context';
 import { useAddonTour } from './addon-tour';
 import { useOnboardingTour } from './onboarding-tour';
 import {
@@ -35,7 +37,11 @@ import { cn } from '@saas/ui';
 function mapNavChildren(
   children?: RegistryNavItemDto[],
 ): AppNavChild[] | undefined {
-  return children?.map((child) => ({
+  if (!Array.isArray(children) || children.length === 0) {
+    return undefined;
+  }
+
+  return children.map((child) => ({
     id: child.id,
     href: normalizeNavHref(child.href),
     label: child.label,
@@ -61,6 +67,21 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   const { data: tenantSettings } = useTenantSettings(canFetch);
   const { startTour, restartTour } = useOnboardingTour();
   const { startAddonTour } = useAddonTour();
+
+  useEffect(() => {
+    const nextSlug = tenantSettings?.slug?.trim();
+    if (!nextSlug || !tenant) {
+      return;
+    }
+    const nextName = tenantSettings.name?.trim() || tenant.name;
+    if (tenant.slug === nextSlug && tenant.name === nextName) {
+      return;
+    }
+    useAuthStore.getState().updateTenant({
+      slug: nextSlug,
+      name: nextName,
+    });
+  }, [tenant, tenantSettings?.name, tenantSettings?.slug]);
 
   useEffect(() => {
     setMounted(true);
@@ -244,25 +265,35 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   }, [installedAddonSignature, refetchRegistry, refetchPermissions]);
 
   const addonItems = useMemo<AppNavItem[]>(() => {
-    const filtered = filterNavByPermissions(
-      filterNavByAddonEntitlements(
-        enrichInstalledDedicatedAddonNavigation(
-          enrichAddonNavigation(registry?.navigation ?? []),
+    try {
+      const filtered = filterNavByPermissions(
+        filterNavByAddonEntitlements(
+          enrichInstalledDedicatedAddonNavigation(
+            enrichAddonNavigation(registry?.navigation ?? []),
+            installedAddonSlugs,
+          ),
           installedAddonSlugs,
         ),
-        installedAddonSlugs,
-      ),
-      permissionSet,
-    );
+        permissionSet,
+        permissionsData != null,
+      );
 
-    return filtered.map((item) => ({
-      id: item.id,
-      href: normalizeNavHref(item.href),
-      label: item.label,
-      icon: resolveNavIcon(item.icon),
-      children: mapNavChildren(item.children),
-    }));
-  }, [registry?.navigation, permissionSet, installedAddonSlugs]);
+      return filtered.map((item) => ({
+        id: item.id,
+        href: normalizeNavHref(item.href),
+        label: item.label,
+        icon: resolveNavIcon(item.icon),
+        children: mapNavChildren(item.children),
+      }));
+    } catch {
+      return [];
+    }
+  }, [
+    registry?.navigation,
+    permissionSet,
+    installedAddonSlugs,
+    permissionsData,
+  ]);
 
   const navSections = useMemo(() => buildNavSections(addonItems), [addonItems]);
 
@@ -284,24 +315,79 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="relative flex h-screen overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-24 top-20 h-72 w-72 rounded-full bg-brand-500/10 blur-3xl" />
-        <div className="absolute right-0 top-1/3 h-96 w-96 rounded-full bg-indigo-500/10 blur-3xl" />
-        <div className="absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-sky-400/10 blur-3xl" />
-      </div>
+    <WallpaperProvider>
+      <DashboardChrome
+        navSections={navSections}
+        tenantName={tenant?.name}
+        logoUrl={tenantSettings?.branding?.logoUrl?.trim() || platformLogoUrl}
+        sidebarCollapsed={sidebarCollapsed}
+        drawerOpen={drawerOpen}
+        onToggleSidebar={toggleSidebar}
+        onCloseDrawer={() => setDrawerOpen(false)}
+        onLogout={handleLogout}
+        onRestartTour={restartTour}
+      >
+        {children}
+      </DashboardChrome>
+    </WallpaperProvider>
+  );
+}
+
+function DashboardChrome({
+  children,
+  navSections,
+  tenantName,
+  logoUrl,
+  sidebarCollapsed,
+  drawerOpen,
+  onToggleSidebar,
+  onCloseDrawer,
+  onLogout,
+  onRestartTour,
+}: {
+  children: ReactNode;
+  navSections: ReturnType<typeof buildNavSections>;
+  tenantName?: string;
+  logoUrl?: string | null;
+  sidebarCollapsed: boolean;
+  drawerOpen: boolean;
+  onToggleSidebar: () => void;
+  onCloseDrawer: () => void;
+  onLogout: () => Promise<void>;
+  onRestartTour: () => void;
+}) {
+  const { hasWallpaper, overlay, shellStyle } = useWallpaper();
+
+  return (
+    <div
+      className={cn(
+        'relative flex h-screen overflow-hidden',
+        hasWallpaper && 'wallpaper-shell',
+        hasWallpaper && overlay === 'dark' && 'wallpaper-shell-dark',
+        hasWallpaper && overlay === 'light' && 'wallpaper-shell-light',
+      )}
+      style={shellStyle}
+    >
+      {!hasWallpaper ? (
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -left-24 top-20 h-72 w-72 rounded-full bg-brand-500/10 blur-3xl" />
+          <div className="absolute right-0 top-1/3 h-96 w-96 rounded-full bg-indigo-500/10 blur-3xl" />
+          <div className="absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-sky-400/10 blur-3xl" />
+        </div>
+      ) : null}
 
       <div
         className={cn(
-          'relative hidden shrink-0 transition-[width] duration-300 ease-out lg:block',
+          'relative hidden h-full min-h-0 shrink-0 transition-[width] duration-300 ease-out lg:flex lg:flex-col',
           sidebarCollapsed ? 'w-[4.5rem] overflow-visible' : 'w-64',
         )}
       >
         <AppSidebar
           sections={navSections}
-          tenantName={tenant?.name}
-          logoUrl={tenantSettings?.branding?.logoUrl?.trim() || platformLogoUrl}
+          tenantName={tenantName}
+          logoUrl={logoUrl}
           collapsed={sidebarCollapsed}
+          translucent={hasWallpaper}
         />
       </div>
 
@@ -309,32 +395,40 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         <div className="fixed inset-0 z-40 lg:hidden">
           <div
             className="absolute inset-0 bg-slate-900/30 backdrop-blur-sm"
-            onClick={() => setDrawerOpen(false)}
+            onClick={onCloseDrawer}
           />
           <div className="absolute left-0 top-0 h-full">
             <AppSidebar
               sections={navSections}
-              tenantName={tenant?.name}
-              logoUrl={
-                tenantSettings?.branding?.logoUrl?.trim() || platformLogoUrl
-              }
-              onNavigate={() => setDrawerOpen(false)}
+              tenantName={tenantName}
+              logoUrl={logoUrl}
+              onNavigate={onCloseDrawer}
+              translucent={hasWallpaper}
             />
           </div>
         </div>
       )}
 
-      <div className="relative flex flex-1 flex-col overflow-hidden">
+      <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden">
         <AppTopbar
-          onMenu={toggleSidebar}
+          onMenu={onToggleSidebar}
           sidebarCollapsed={sidebarCollapsed}
           menuOpen={drawerOpen}
-          onLogout={handleLogout}
-          onRestartTour={restartTour}
+          onLogout={onLogout}
+          onRestartTour={onRestartTour}
+          translucent={hasWallpaper}
         />
-        <main className="relative flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
-          {children}
-        </main>
+        <div
+          className={cn(
+            'relative flex min-h-0 flex-1 flex-col overflow-hidden',
+            hasWallpaper &&
+              'mx-2 mb-2 rounded-[1.5rem] border border-white/20 bg-white/80 shadow-[0_24px_80px_-24px_rgba(15,23,42,0.45)] backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/72',
+          )}
+        >
+          <main className="relative flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+            {children}
+          </main>
+        </div>
       </div>
     </div>
   );

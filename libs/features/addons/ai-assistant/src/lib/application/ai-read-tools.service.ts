@@ -6,8 +6,6 @@ const CRM_READ = 'crm:read';
 const HR_READ = 'hr:read';
 const LEAVE_READ = 'leave:read';
 const PAYROLL_READ = 'payroll:read';
-const WORKFLOW_APPROVE = 'workflow:approve';
-const WORKFLOW_READ = 'workflow:read';
 const ACCOUNTING_READ = 'accounting:read';
 
 function hasPermission(context: AiToolContext, slug: string) {
@@ -17,7 +15,10 @@ function hasPermission(context: AiToolContext, slug: string) {
 function fullName(
   person?: { firstName?: string | null; lastName?: string | null } | null,
 ) {
-  return [person?.firstName, person?.lastName].filter(Boolean).join(' ').trim() || null;
+  return (
+    [person?.firstName, person?.lastName].filter(Boolean).join(' ').trim() ||
+    null
+  );
 }
 
 function startOfMonth(date = new Date()) {
@@ -39,36 +40,6 @@ export class AiReadToolsService {
     const insights: Array<Record<string, unknown>> = [];
     const summary: string[] = [];
 
-    if (hasPermission(context, WORKFLOW_APPROVE)) {
-      const pending = await this.prisma.workflowRequest.count({
-        where: {
-          tenantId: context.tenantId,
-          status: 'pending_approval',
-          currentAssigneeEmployeeId: context.employeeId ?? undefined,
-        },
-      });
-      if (pending > 0) {
-        summary.push(`${pending} pending approval${pending === 1 ? '' : 's'}`);
-      }
-
-      const slaBreaches = await this.prisma.workflowRequest.count({
-        where: {
-          tenantId: context.tenantId,
-          status: 'pending_approval',
-          submittedAt: { lt: daysAgo(5) },
-        },
-      });
-      if (slaBreaches > 0) {
-        summary.push(`${slaBreaches} workflow request${slaBreaches === 1 ? '' : 's'} waiting more than 5 days`);
-        insights.push({
-          title: 'Approval bottleneck',
-          description: `${slaBreaches} request(s) have been pending for more than 5 days.`,
-          severity: slaBreaches >= 3 ? 'warning' : 'info',
-          source: 'workflow_requests',
-        });
-      }
-    }
-
     if (hasPermission(context, CRM_READ)) {
       const overdueInvoices = await this.prisma.crmInvoice.count({
         where: {
@@ -84,7 +55,9 @@ export class AiReadToolsService {
         },
       });
       if (overdueInvoices > 0) {
-        summary.push(`${overdueInvoices} overdue invoice${overdueInvoices === 1 ? '' : 's'}`);
+        summary.push(
+          `${overdueInvoices} overdue invoice${overdueInvoices === 1 ? '' : 's'}`,
+        );
         insights.push({
           title: 'Overdue invoices',
           description: `${overdueInvoices} invoice(s) are past due and may need follow-up.`,
@@ -94,25 +67,14 @@ export class AiReadToolsService {
       }
     }
 
-    if (hasPermission(context, WORKFLOW_READ) && context.employeeId) {
-      const myRequests = await this.prisma.workflowRequest.count({
-        where: {
-          tenantId: context.tenantId,
-          requesterEmployeeId: context.employeeId,
-          status: { in: ['pending_approval', 'submitted'] },
-        },
-      });
-      if (myRequests > 0) {
-        summary.push(`${myRequests} of your requests awaiting action`);
-      }
-    }
-
     if (hasPermission(context, LEAVE_READ)) {
       const pendingLeave = await this.prisma.hrLeaveApplication.count({
         where: { tenantId: context.tenantId, status: 'pending' },
       });
       if (pendingLeave > 0) {
-        summary.push(`${pendingLeave} pending leave request${pendingLeave === 1 ? '' : 's'}`);
+        summary.push(
+          `${pendingLeave} pending leave request${pendingLeave === 1 ? '' : 's'}`,
+        );
       }
     }
 
@@ -128,164 +90,9 @@ export class AiReadToolsService {
     };
   }
 
-  async getPendingApprovals(context: AiToolContext, limit: number) {
-    const rows = await this.prisma.workflowRequest.findMany({
-      where: {
-        tenantId: context.tenantId,
-        status: 'pending_approval',
-        currentAssigneeEmployeeId: context.employeeId ?? undefined,
-      },
-      orderBy: { submittedAt: 'asc' },
-      take: limit,
-      select: {
-        id: true,
-        referenceNumber: true,
-        title: true,
-        status: true,
-        amount: true,
-        currency: true,
-        submittedAt: true,
-        requesterEmployee: { select: { firstName: true, lastName: true } },
-      },
-    });
-
-    return {
-      count: rows.length,
-      items: rows.map((row) => ({
-        id: row.id,
-        referenceNumber: row.referenceNumber,
-        title: row.title,
-        status: row.status,
-        amount: row.amount?.toString() ?? null,
-        currency: row.currency,
-        submittedAt: row.submittedAt?.toISOString() ?? null,
-        requesterName: fullName(row.requesterEmployee),
-      })),
-    };
-  }
-
-  async getWorkflowStatus(context: AiToolContext, input: Record<string, unknown>) {
-    const requestId = typeof input['requestId'] === 'string' ? input['requestId'] : undefined;
-    const referenceNumber =
-      typeof input['referenceNumber'] === 'string' ? input['referenceNumber'] : undefined;
-
-    if (!requestId && !referenceNumber) {
-      return { found: false, error: 'Provide requestId or referenceNumber' };
-    }
-
-    const row = await this.prisma.workflowRequest.findFirst({
-      where: {
-        tenantId: context.tenantId,
-        ...(requestId ? { id: requestId } : {}),
-        ...(referenceNumber ? { referenceNumber } : {}),
-      },
-      include: {
-        workflowType: { select: { name: true, code: true } },
-        steps: {
-          orderBy: { stepOrder: 'asc' },
-          include: { assignee: { select: { firstName: true, lastName: true } } },
-        },
-        actions: { orderBy: { createdAt: 'desc' }, take: 12 },
-        requesterEmployee: { select: { firstName: true, lastName: true } },
-        currentAssignee: { select: { firstName: true, lastName: true } },
-      },
-    });
-
-    if (!row) {
-      return { found: false };
-    }
-
-    const outstanding = row.steps.find((step) => step.status === 'active');
-
-    return {
-      found: true,
-      id: row.id,
-      referenceNumber: row.referenceNumber,
-      title: row.title,
-      status: row.status,
-      workflowType: row.workflowType.name,
-      amount: row.amount?.toString() ?? null,
-      currency: row.currency,
-      requesterName: fullName(row.requesterEmployee),
-      currentAssigneeName: fullName(row.currentAssignee),
-      outstandingAction: outstanding
-        ? `Awaiting ${fullName(outstanding.assignee) ?? 'assignee'} at step ${outstanding.stepOrder}`
-        : row.status,
-      steps: row.steps.map((step) => ({
-        stepOrder: step.stepOrder,
-        status: step.status,
-        assigneeName: fullName(step.assignee),
-        completedAt: step.completedAt?.toISOString() ?? null,
-      })),
-      recentActions: row.actions.map((action) => ({
-        actionType: action.actionType,
-        createdAt: action.createdAt.toISOString(),
-        comment: action.comment,
-      })),
-    };
-  }
-
-  async searchWorkflowRequests(context: AiToolContext, input: Record<string, unknown>) {
-    const status = typeof input['status'] === 'string' ? input['status'] : undefined;
-    const query = typeof input['query'] === 'string' ? input['query'].trim() : '';
-    const limit = Math.min(Number(input['limit'] ?? 20), 50);
-
-    const rows = await this.prisma.workflowRequest.findMany({
-      where: {
-        tenantId: context.tenantId,
-        ...(status ? { status: status as never } : {}),
-        ...(query
-          ? {
-              OR: [
-                { title: { contains: query, mode: 'insensitive' } },
-                { referenceNumber: { contains: query, mode: 'insensitive' } },
-              ],
-            }
-          : {}),
-      },
-      orderBy: { updatedAt: 'desc' },
-      take: limit,
-      select: {
-        id: true,
-        referenceNumber: true,
-        title: true,
-        status: true,
-        amount: true,
-        currency: true,
-        updatedAt: true,
-      },
-    });
-
-    return {
-      count: rows.length,
-      items: rows.map((row) => ({
-        ...row,
-        amount: row.amount?.toString() ?? null,
-        updatedAt: row.updatedAt.toISOString(),
-      })),
-    };
-  }
-
-  async summarizeWorkflowRequest(context: AiToolContext, input: Record<string, unknown>) {
-    const detail = await this.getWorkflowStatus(context, input);
-    if (!detail.found) {
-      return detail;
-    }
-
-    return {
-      ...detail,
-      summary: [
-        `${detail.referenceNumber}: ${detail.title}`,
-        `Status: ${detail.status}`,
-        detail.amount ? `Amount: ${detail.currency} ${detail.amount}` : null,
-        `Requester: ${detail.requesterName ?? '—'}`,
-        `Outstanding: ${detail.outstandingAction}`,
-      ].filter(Boolean),
-    };
-  }
-
   async searchInvoices(context: AiToolContext, input: Record<string, unknown>) {
-    const query = typeof input['query'] === 'string' ? input['query'].trim() : '';
+    const query =
+      typeof input['query'] === 'string' ? input['query'].trim() : '';
     const overdueOnly = Boolean(input['overdueOnly']);
     const minAmount = Number(input['minAmount'] ?? 0);
     const limit = Math.min(Number(input['limit'] ?? 20), 50);
@@ -332,16 +139,18 @@ export class AiReadToolsService {
         totalAmount: row.totalAmount.toString(),
         paidAmount: row.paidAmount.toString(),
         dueDate: row.dueDate?.toISOString() ?? null,
-        customer:
-          fullName(row.contact) || row.contact?.company || null,
+        customer: fullName(row.contact) || row.contact?.company || null,
       })),
     };
   }
 
   async getInvoice(context: AiToolContext, input: Record<string, unknown>) {
-    const invoiceId = typeof input['invoiceId'] === 'string' ? input['invoiceId'] : undefined;
+    const invoiceId =
+      typeof input['invoiceId'] === 'string' ? input['invoiceId'] : undefined;
     const invoiceNumber =
-      typeof input['invoiceNumber'] === 'string' ? input['invoiceNumber'] : undefined;
+      typeof input['invoiceNumber'] === 'string'
+        ? input['invoiceNumber']
+        : undefined;
 
     const row = await this.prisma.crmInvoice.findFirst({
       where: {
@@ -351,7 +160,14 @@ export class AiReadToolsService {
         ...(invoiceNumber ? { invoiceNumber } : {}),
       },
       include: {
-        contact: { select: { firstName: true, lastName: true, company: true, email: true } },
+        contact: {
+          select: {
+            firstName: true,
+            lastName: true,
+            company: true,
+            email: true,
+          },
+        },
         lineItems: { orderBy: { sortOrder: 'asc' }, take: 20 },
       },
     });
@@ -384,7 +200,10 @@ export class AiReadToolsService {
     };
   }
 
-  async getInvoiceSummary(context: AiToolContext, input: Record<string, unknown>) {
+  async getInvoiceSummary(
+    context: AiToolContext,
+    input: Record<string, unknown>,
+  ) {
     const periodDays = Math.min(Number(input['periodDays'] ?? 30), 366);
     const since = daysAgo(periodDays);
 
@@ -404,7 +223,10 @@ export class AiReadToolsService {
           deletedAt: null,
           OR: [
             { status: 'overdue' },
-            { status: { in: ['sent', 'partly_paid'] }, dueDate: { lt: new Date() } },
+            {
+              status: { in: ['sent', 'partly_paid'] },
+              dueDate: { lt: new Date() },
+            },
           ],
         },
         _count: { _all: true },
@@ -435,59 +257,17 @@ export class AiReadToolsService {
     };
   }
 
-  async getWorkflowPerformance(context: AiToolContext, input: Record<string, unknown>) {
-    const periodDays = Math.min(Number(input['periodDays'] ?? 30), 366);
-    const since = daysAgo(periodDays);
-
-    const [submitted, approved, rejected, pending, sla] = await Promise.all([
-      this.prisma.workflowRequest.count({
-        where: { tenantId: context.tenantId, submittedAt: { gte: since } },
-      }),
-      this.prisma.workflowRequest.count({
-        where: {
-          tenantId: context.tenantId,
-          status: { in: ['approved', 'finally_approved', 'completed'] },
-          finallyApprovedAt: { gte: since },
-        },
-      }),
-      this.prisma.workflowRequest.count({
-        where: {
-          tenantId: context.tenantId,
-          status: 'rejected',
-          updatedAt: { gte: since },
-        },
-      }),
-      this.prisma.workflowRequest.count({
-        where: { tenantId: context.tenantId, status: 'pending_approval' },
-      }),
-      this.prisma.workflowRequest.count({
-        where: {
-          tenantId: context.tenantId,
-          status: 'pending_approval',
-          submittedAt: { lt: daysAgo(5) },
-        },
-      }),
-    ]);
-
-    return {
-      periodDays,
-      submitted,
-      approved,
-      rejected,
-      currentlyPending: pending,
-      slaBreachesOver5Days: sla,
-      source: 'workflow_requests',
-      fabricated: false,
-    };
-  }
-
   async searchRecords(context: AiToolContext, input: Record<string, unknown>) {
     const query = String(input['query'] ?? '').trim();
-    const module = typeof input['module'] === 'string' ? input['module'] : 'all';
+    const module =
+      typeof input['module'] === 'string' ? input['module'] : 'all';
     const limit = Math.min(Number(input['limit'] ?? 10), 25);
     const results: Array<Record<string, unknown>> = [];
 
-    if ((module === 'crm' || module === 'all') && hasPermission(context, CRM_READ)) {
+    if (
+      (module === 'crm' || module === 'all') &&
+      hasPermission(context, CRM_READ)
+    ) {
       const contacts = await this.prisma.crmContact.findMany({
         where: {
           tenantId: context.tenantId,
@@ -519,7 +299,10 @@ export class AiReadToolsService {
       );
     }
 
-    if ((module === 'hr' || module === 'all') && hasPermission(context, HR_READ)) {
+    if (
+      (module === 'hr' || module === 'all') &&
+      hasPermission(context, HR_READ)
+    ) {
       const employees = await this.prisma.hrEmployee.findMany({
         where: {
           tenantId: context.tenantId,
@@ -570,7 +353,8 @@ export class AiReadToolsService {
     const record = employee.record;
     const yearsOfService = record.hireDate
       ? Math.floor(
-          (Date.now() - record.hireDate.getTime()) / (365.25 * 24 * 60 * 60 * 1000),
+          (Date.now() - record.hireDate.getTime()) /
+            (365.25 * 24 * 60 * 60 * 1000),
         )
       : null;
 
@@ -599,7 +383,10 @@ export class AiReadToolsService {
     return result;
   }
 
-  async getEmployeeActivity(context: AiToolContext, input: Record<string, unknown>) {
+  async getEmployeeActivity(
+    context: AiToolContext,
+    input: Record<string, unknown>,
+  ) {
     const employee = await this.findEmployee(context, input);
     if (!employee.record) {
       return employee.error
@@ -608,12 +395,15 @@ export class AiReadToolsService {
     }
 
     const record = employee.record;
-    const periodDays = Math.min(Math.max(Number(input['periodDays'] ?? 30), 1), 90);
+    const periodDays = Math.min(
+      Math.max(Number(input['periodDays'] ?? 30), 1),
+      90,
+    );
     const since = daysAgo(periodDays);
     const limit = 12;
     const name = fullName(record) || record.email || 'this employee';
 
-    const [audits, attendance, leave, workflows, sessions, lastLoginAt] =
+    const [audits, attendance, leave, sessions, lastLoginAt] =
       await Promise.all([
         this.prisma.hrEmployeeAuditLog.findMany({
           where: {
@@ -645,23 +435,6 @@ export class AiReadToolsService {
               },
               orderBy: { createdAt: 'desc' },
               take: limit,
-            })
-          : Promise.resolve([]),
-        hasPermission(context, WORKFLOW_READ)
-          ? this.prisma.workflowRequest.findMany({
-              where: {
-                tenantId: context.tenantId,
-                requesterEmployeeId: record.id,
-                createdAt: { gte: since },
-              },
-              orderBy: { createdAt: 'desc' },
-              take: limit,
-              select: {
-                createdAt: true,
-                title: true,
-                status: true,
-                referenceNumber: true,
-              },
             })
           : Promise.resolve([]),
         record.userId
@@ -710,11 +483,6 @@ export class AiReadToolsService {
         type: 'Leave',
         summary: `${entry.leaveType} leave ${entry.status} (${entry.startDate.toISOString().slice(0, 10)} – ${entry.endDate.toISOString().slice(0, 10)})`,
       })),
-      ...workflows.map((entry) => ({
-        at: entry.createdAt.toISOString(),
-        type: 'Workflow',
-        summary: `${entry.referenceNumber}: ${entry.title} (${entry.status})`,
-      })),
       ...sessions.map((entry) => ({
         at: entry.lastActiveAt.toISOString(),
         type: 'Session',
@@ -723,7 +491,8 @@ export class AiReadToolsService {
     ]
       .sort(
         (left, right) =>
-          new Date(String(right.at)).getTime() - new Date(String(left.at)).getTime(),
+          new Date(String(right.at)).getTime() -
+          new Date(String(left.at)).getTime(),
       )
       .slice(0, 20);
 
@@ -734,7 +503,9 @@ export class AiReadToolsService {
       email: record.email,
       employeeNumber: record.employeeNumber,
       periodDays,
-      lastLoginAt: lastLoginAt?.toISOString() ?? (record.userId ? null : 'No linked user account'),
+      lastLoginAt:
+        lastLoginAt?.toISOString() ??
+        (record.userId ? null : 'No linked user account'),
       items,
       message:
         items.length > 0
@@ -749,8 +520,10 @@ export class AiReadToolsService {
   ) {
     const rawEmployeeId =
       typeof input['employeeId'] === 'string' ? input['employeeId'].trim() : '';
-    const email = typeof input['email'] === 'string' ? input['email'].trim() : '';
-    const rawQuery = typeof input['query'] === 'string' ? input['query'].trim() : '';
+    const email =
+      typeof input['email'] === 'string' ? input['email'].trim() : '';
+    const rawQuery =
+      typeof input['query'] === 'string' ? input['query'].trim() : '';
     const employeeId = UUID_RE.test(rawEmployeeId) ? rawEmployeeId : '';
     const query = email || rawQuery || (!employeeId ? rawEmployeeId : '');
 
@@ -786,7 +559,10 @@ export class AiReadToolsService {
     return { record };
   }
 
-  async getLeaveSummary(context: AiToolContext, input: Record<string, unknown>) {
+  async getLeaveSummary(
+    context: AiToolContext,
+    input: Record<string, unknown>,
+  ) {
     const periodDays = Math.min(Number(input['periodDays'] ?? 30), 366);
     const since = daysAgo(periodDays);
 

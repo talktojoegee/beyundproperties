@@ -4,8 +4,8 @@ import {
   ADDON_SLUGS,
   addAddonBillingMonths,
   CORE_ADDON_SLUGS,
-  EXPIRED_ADDON_STATUSES,
   getAddonMarketing,
+  isCoreAddonSlug,
   isReadableAddonEntitlement,
   isWritableAddonEntitlement,
   parseAddonBillingConfig,
@@ -74,8 +74,11 @@ export class AddonCatalogService {
     return addons.map((addon) => ({
       slug: addon.slug,
       name: addon.name,
-      price: addon.isCore ? 0 : Number(addon.price) || 0,
-      isCore: addon.isCore,
+      price:
+        addon.isCore || isCoreAddonSlug(addon.slug)
+          ? 0
+          : Number(addon.price) || 0,
+      isCore: addon.isCore || isCoreAddonSlug(addon.slug),
     }));
   }
 
@@ -155,18 +158,16 @@ export class AddonCatalogService {
     await this.persistExpiredAddonStatuses(rows);
     await this.persistMissingPaidPeriodEnds(rows);
 
-    return rows
-      .filter((row) => {
-        if (
-          CORE_ADDON_SLUGS.includes(
-            row.addon.slug as (typeof CORE_ADDON_SLUGS)[number],
-          )
-        ) {
-          return !EXPIRED_ADDON_STATUSES.has(row.status);
-        }
-        return isReadableAddonEntitlement(this.toEntitlementDates(row));
-      })
-      .map((row) => row.addon.slug);
+    const slugs = new Set<string>(CORE_ADDON_SLUGS);
+    for (const row of rows) {
+      if (isCoreAddonSlug(row.addon.slug)) {
+        continue;
+      }
+      if (isReadableAddonEntitlement(this.toEntitlementDates(row))) {
+        slugs.add(row.addon.slug);
+      }
+    }
+    return Array.from(slugs);
   }
 
   isReadableStatus(
@@ -367,9 +368,12 @@ export class AddonCatalogService {
       description: addon.description,
       longDescription,
       businessBenefits,
-      price: addon.price.toString(),
+      price:
+        addon.isCore || isCoreAddonSlug(addon.slug)
+          ? '0'
+          : addon.price.toString(),
       visibility: addon.visibility,
-      isCore: addon.isCore,
+      isCore: addon.isCore || isCoreAddonSlug(addon.slug),
       dependencies: dependencySlugs,
       relatedAddons,
       billingInterval: billing.interval,

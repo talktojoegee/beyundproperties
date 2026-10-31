@@ -14,9 +14,6 @@ const CRM_CREATE = 'crm:create';
 const HR_READ = 'hr:read';
 const LEAVE_READ = 'leave:read';
 const PAYROLL_READ = 'payroll:read';
-const WORKFLOW_READ = 'workflow:read';
-const WORKFLOW_APPROVE = 'workflow:approve';
-const WORKFLOW_CREATE = 'workflow:create';
 const ACCOUNTING_READ = 'accounting:read';
 const PROJECTS_READ = 'projects:read';
 const PROJECTS_MANAGE = 'projects:manage';
@@ -79,87 +76,13 @@ export class AiToolRegistryService {
           'Get a permission-aware daily briefing with pending items and insights for the current user. Never invent counts.',
         classification: AI_ACTION_CLASSIFICATIONS.READ,
         requiredPermissions: [AI_ASSISTANT_PERMISSIONS.CHAT],
-        inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-        handler: async (_input, context) => this.reads.getDailyBriefing(context),
-      },
-      {
-        name: 'get_pending_approvals',
-        description: 'List workflow requests awaiting approval by the current user.',
-        classification: AI_ACTION_CLASSIFICATIONS.READ,
-        requiredPermissions: [WORKFLOW_READ, WORKFLOW_APPROVE],
-        requiredAddon: ADDON_SLUGS.WORKFLOW,
         inputSchema: {
           type: 'object',
-          properties: { limit: { type: 'integer', minimum: 1, maximum: 50 } },
+          properties: {},
           additionalProperties: false,
         },
-        handler: async (input, context) =>
-          this.reads.getPendingApprovals(context, Number(input['limit'] ?? 10)),
-      },
-      {
-        name: 'get_workflow_status',
-        description: 'Get status and approval chain for a workflow request by ID or reference number.',
-        classification: AI_ACTION_CLASSIFICATIONS.READ,
-        requiredPermissions: [WORKFLOW_READ],
-        requiredAddon: ADDON_SLUGS.WORKFLOW,
-        inputSchema: {
-          type: 'object',
-          properties: {
-            requestId: { type: 'string', format: 'uuid' },
-            referenceNumber: { type: 'string' },
-          },
-          additionalProperties: false,
-        },
-        handler: async (input, context) => this.reads.getWorkflowStatus(context, input),
-      },
-      {
-        name: 'summarize_workflow_request',
-        description: 'Summarize a workflow request: status, requester, amount, approvers, outstanding action.',
-        classification: AI_ACTION_CLASSIFICATIONS.READ,
-        requiredPermissions: [WORKFLOW_READ],
-        requiredAddon: ADDON_SLUGS.WORKFLOW,
-        inputSchema: {
-          type: 'object',
-          properties: {
-            requestId: { type: 'string', format: 'uuid' },
-            referenceNumber: { type: 'string' },
-          },
-          additionalProperties: false,
-        },
-        handler: async (input, context) =>
-          this.reads.summarizeWorkflowRequest(context, input),
-      },
-      {
-        name: 'search_workflow_requests',
-        description: 'Search tenant workflow requests by status or title/reference keywords.',
-        classification: AI_ACTION_CLASSIFICATIONS.READ,
-        requiredPermissions: [WORKFLOW_READ],
-        requiredAddon: ADDON_SLUGS.WORKFLOW,
-        inputSchema: {
-          type: 'object',
-          properties: {
-            status: { type: 'string' },
-            query: { type: 'string' },
-            limit: { type: 'integer', minimum: 1, maximum: 50 },
-          },
-          additionalProperties: false,
-        },
-        handler: async (input, context) =>
-          this.reads.searchWorkflowRequests(context, input),
-      },
-      {
-        name: 'get_workflow_performance',
-        description: 'Workflow approval performance metrics for a recent period. Uses actual request counts only.',
-        classification: AI_ACTION_CLASSIFICATIONS.READ,
-        requiredPermissions: [WORKFLOW_READ],
-        requiredAddon: ADDON_SLUGS.WORKFLOW,
-        inputSchema: {
-          type: 'object',
-          properties: { periodDays: { type: 'integer', minimum: 1, maximum: 366 } },
-          additionalProperties: false,
-        },
-        handler: async (input, context) =>
-          this.reads.getWorkflowPerformance(context, input),
+        handler: async (_input, context) =>
+          this.reads.getDailyBriefing(context),
       },
       {
         name: 'search_invoices',
@@ -178,11 +101,13 @@ export class AiToolRegistryService {
           },
           additionalProperties: false,
         },
-        handler: async (input, context) => this.reads.searchInvoices(context, input),
+        handler: async (input, context) =>
+          this.reads.searchInvoices(context, input),
       },
       {
         name: 'get_invoice',
-        description: 'Get a single invoice by ID or invoice number, including outstanding balance.',
+        description:
+          'Get a single invoice by ID or invoice number, including outstanding balance.',
         classification: AI_ACTION_CLASSIFICATIONS.READ,
         requiredPermissions: [CRM_READ],
         requiredAddon: ADDON_SLUGS.CRM,
@@ -194,24 +119,30 @@ export class AiToolRegistryService {
           },
           additionalProperties: false,
         },
-        handler: async (input, context) => this.reads.getInvoice(context, input),
+        handler: async (input, context) =>
+          this.reads.getInvoice(context, input),
       },
       {
         name: 'get_invoice_summary',
-        description: 'Invoice report for a recent period: issued, overdue, and paid totals from stored data.',
+        description:
+          'Invoice report for a recent period: issued, overdue, and paid totals from stored data.',
         classification: AI_ACTION_CLASSIFICATIONS.READ,
         requiredPermissions: [CRM_READ],
         requiredAddon: ADDON_SLUGS.CRM,
         inputSchema: {
           type: 'object',
-          properties: { periodDays: { type: 'integer', minimum: 1, maximum: 366 } },
+          properties: {
+            periodDays: { type: 'integer', minimum: 1, maximum: 366 },
+          },
           additionalProperties: false,
         },
-        handler: async (input, context) => this.reads.getInvoiceSummary(context, input),
+        handler: async (input, context) =>
+          this.reads.getInvoiceSummary(context, input),
       },
       {
         name: 'search_records',
-        description: 'Search CRM contacts and HR employees. Only modules the user can access are searched.',
+        description:
+          'Search CRM contacts and HR employees. Only modules the user can access are searched.',
         classification: AI_ACTION_CLASSIFICATIONS.READ,
         requiredPermissions: [AI_ASSISTANT_PERMISSIONS.CHAT],
         inputSchema: {
@@ -224,7 +155,8 @@ export class AiToolRegistryService {
           required: ['query'],
           additionalProperties: false,
         },
-        handler: async (input, context) => this.reads.searchRecords(context, input),
+        handler: async (input, context) =>
+          this.reads.searchRecords(context, input),
       },
       {
         name: 'get_employee',
@@ -242,12 +174,13 @@ export class AiToolRegistryService {
           },
           additionalProperties: false,
         },
-        handler: async (input, context) => this.reads.getEmployee(context, input),
+        handler: async (input, context) =>
+          this.reads.getEmployee(context, input),
       },
       {
         name: 'get_employee_activity',
         description:
-          'Recent system activity for an employee: attendance, leave, HR changes, workflow requests, and login sessions. Use for follow-ups like "what were his/her recent activities" after discussing an employee.',
+          'Recent system activity for an employee: attendance, leave, HR changes, and login sessions. Use for follow-ups like "what were his/her recent activities" after discussing an employee.',
         classification: AI_ACTION_CLASSIFICATIONS.READ,
         requiredPermissions: [HR_READ],
         requiredAddon: ADDON_SLUGS.HR,
@@ -266,7 +199,8 @@ export class AiToolRegistryService {
       },
       {
         name: 'get_employee_salary',
-        description: 'Get salary fields for an employee. Requires payroll permission.',
+        description:
+          'Get salary fields for an employee. Requires payroll permission.',
         classification: AI_ACTION_CLASSIFICATIONS.SENSITIVE,
         requiredPermissions: [HR_READ, PAYROLL_READ],
         requiredAddon: ADDON_SLUGS.PAYROLL,
@@ -278,29 +212,40 @@ export class AiToolRegistryService {
           },
           additionalProperties: false,
         },
-        handler: async (input, context) => this.reads.getEmployee(context, input),
+        handler: async (input, context) =>
+          this.reads.getEmployee(context, input),
       },
       {
         name: 'get_leave_summary',
-        description: 'Summarize leave activity: pending, approved, and rejected counts.',
+        description:
+          'Summarize leave activity: pending, approved, and rejected counts.',
         classification: AI_ACTION_CLASSIFICATIONS.READ,
         requiredPermissions: [LEAVE_READ],
         requiredAddon: ADDON_SLUGS.LEAVE,
         inputSchema: {
           type: 'object',
-          properties: { periodDays: { type: 'integer', minimum: 1, maximum: 366 } },
+          properties: {
+            periodDays: { type: 'integer', minimum: 1, maximum: 366 },
+          },
           additionalProperties: false,
         },
-        handler: async (input, context) => this.reads.getLeaveSummary(context, input),
+        handler: async (input, context) =>
+          this.reads.getLeaveSummary(context, input),
       },
       {
         name: 'get_accounting_summary',
-        description: 'Count journal entries created this month. Does not invent financial figures.',
+        description:
+          'Count journal entries created this month. Does not invent financial figures.',
         classification: AI_ACTION_CLASSIFICATIONS.READ,
         requiredPermissions: [ACCOUNTING_READ],
         requiredAddon: ADDON_SLUGS.ACCOUNTING,
-        inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-        handler: async (_input, context) => this.reads.getAccountingSummary(context),
+        inputSchema: {
+          type: 'object',
+          properties: {},
+          additionalProperties: false,
+        },
+        handler: async (_input, context) =>
+          this.reads.getAccountingSummary(context),
       },
       {
         name: 'search_knowledge',
@@ -314,11 +259,13 @@ export class AiToolRegistryService {
           required: ['query'],
           additionalProperties: false,
         },
-        handler: async (input, context) => this.knowledge.search(context, input),
+        handler: async (input, context) =>
+          this.knowledge.search(context, input),
       },
       {
         name: 'prepare_leave_request',
-        description: 'Prepare a leave request draft. Does not submit or create a record.',
+        description:
+          'Prepare a leave request draft. Does not submit or create a record.',
         classification: AI_ACTION_CLASSIFICATIONS.PREPARE,
         requiredPermissions: [LEAVE_READ],
         requiredAddon: ADDON_SLUGS.LEAVE,
@@ -332,56 +279,8 @@ export class AiToolRegistryService {
           },
           additionalProperties: false,
         },
-        handler: async (input, context) => this.reads.prepareLeaveRequest(context, input),
-      },
-      {
-        name: 'approve_workflow_requests',
-        description:
-          'Approve pending workflow requests assigned to the current user. Can approve all pending or specific requests by ID. This performs a final approval.',
-        classification: AI_ACTION_CLASSIFICATIONS.WRITE,
-        requiredPermissions: [WORKFLOW_APPROVE],
-        requiredAddon: ADDON_SLUGS.WORKFLOW,
-        confirmationRequired: true,
-        inputSchema: {
-          type: 'object',
-          properties: {
-            scope: {
-              type: 'string',
-              enum: ['all', 'selected'],
-              description: 'Approve all pending or only selected requests',
-            },
-            requestIds: {
-              type: 'array',
-              items: { type: 'string' },
-              description: 'Specific request IDs to approve (when scope is selected)',
-            },
-            comment: { type: 'string', description: 'Optional approval comment' },
-          },
-          additionalProperties: false,
-        },
         handler: async (input, context) =>
-          this.writes.approveWorkflowRequests(context, input),
-      },
-      {
-        name: 'reject_workflow_request',
-        description:
-          'Reject a pending workflow request assigned to the current user. A reason is required.',
-        classification: AI_ACTION_CLASSIFICATIONS.WRITE,
-        requiredPermissions: [WORKFLOW_APPROVE],
-        requiredAddon: ADDON_SLUGS.WORKFLOW,
-        confirmationRequired: true,
-        inputSchema: {
-          type: 'object',
-          properties: {
-            requestId: { type: 'string', format: 'uuid' },
-            referenceNumber: { type: 'string' },
-            reason: { type: 'string', description: 'Required rejection reason' },
-          },
-          required: ['reason'],
-          additionalProperties: false,
-        },
-        handler: async (input, context) =>
-          this.writes.rejectWorkflowRequest(context, input),
+          this.reads.prepareLeaveRequest(context, input),
       },
       // ── CRM Write Tools ──────────────────────────────────────────────
       {
@@ -400,13 +299,18 @@ export class AiToolRegistryService {
             email: { type: 'string', description: 'Email address' },
             phone: { type: 'string', description: 'Phone number' },
             company: { type: 'string', description: 'Company name' },
-            type: { type: 'string', enum: ['client', 'lead', 'vendor', 'other'], description: 'Contact type' },
+            type: {
+              type: 'string',
+              enum: ['client', 'lead', 'vendor', 'other'],
+              description: 'Contact type',
+            },
             notes: { type: 'string' },
           },
           required: ['firstName', 'lastName'],
           additionalProperties: false,
         },
-        handler: async (input, context) => this.writes.createContact(context, input),
+        handler: async (input, context) =>
+          this.writes.createContact(context, input),
       },
       {
         name: 'add_lead',
@@ -425,10 +329,25 @@ export class AiToolRegistryService {
             email: { type: 'string' },
             phone: { type: 'string' },
             company: { type: 'string' },
-            source: { type: 'string', enum: ['website', 'referral', 'walk_in', 'social_media', 'advertisement', 'agent', 'other'] },
+            source: {
+              type: 'string',
+              enum: [
+                'website',
+                'referral',
+                'walk_in',
+                'social_media',
+                'advertisement',
+                'agent',
+                'other',
+              ],
+            },
             value: { type: 'number', description: 'Estimated deal value' },
             notes: { type: 'string' },
-            contactId: { type: 'string', format: 'uuid', description: 'Link to existing contact' },
+            contactId: {
+              type: 'string',
+              format: 'uuid',
+              description: 'Link to existing contact',
+            },
           },
           required: ['title'],
           additionalProperties: false,
@@ -438,7 +357,7 @@ export class AiToolRegistryService {
       {
         name: 'create_invoice',
         description:
-          'Create a new CRM invoice. Accepts product/title, quantity, unitPrice, customerEmail, dates, and location. Automatically generates invoice number.',
+          'Create a new CRM invoice with a free-text line item, quantity, unitPrice, customerEmail, and dates. Automatically generates invoice number.',
         classification: AI_ACTION_CLASSIFICATIONS.WRITE,
         requiredPermissions: [CRM_CREATE],
         requiredAddon: ADDON_SLUGS.CRM,
@@ -446,23 +365,50 @@ export class AiToolRegistryService {
         inputSchema: {
           type: 'object',
           properties: {
-            title: { type: 'string', description: 'Invoice title or product name' },
-            product: { type: 'string', description: 'Alias for title / product name' },
-            customerEmail: { type: 'string', description: 'Customer email to auto-link contact' },
-            quantity: { type: 'number', minimum: 1, description: 'Quantity (default 1)' },
-            unitPrice: { type: 'number', minimum: 0, description: 'Price per unit' },
-            amount: { type: 'number', minimum: 0, description: 'Total amount (if no unitPrice)' },
+            title: {
+              type: 'string',
+              description: 'Invoice title or line description',
+            },
+            description: {
+              type: 'string',
+              description: 'Alias for title / line description',
+            },
+            customerEmail: {
+              type: 'string',
+              description: 'Customer email to auto-link contact',
+            },
+            quantity: {
+              type: 'number',
+              minimum: 1,
+              description: 'Quantity (default 1)',
+            },
+            unitPrice: {
+              type: 'number',
+              minimum: 0,
+              description: 'Price per unit',
+            },
+            amount: {
+              type: 'number',
+              minimum: 0,
+              description: 'Total amount (if no unitPrice)',
+            },
             discountAmount: { type: 'number', minimum: 0 },
             taxAmount: { type: 'number', minimum: 0 },
-            invoiceDate: { type: 'string', description: 'Invoice date (YYYY-MM-DD or "today")' },
-            dueDate: { type: 'string', description: 'Due date (YYYY-MM-DD or "7 days from today")' },
-            location: { type: 'string', description: 'Location name' },
+            invoiceDate: {
+              type: 'string',
+              description: 'Invoice date (YYYY-MM-DD or "today")',
+            },
+            dueDate: {
+              type: 'string',
+              description: 'Due date (YYYY-MM-DD or "7 days from today")',
+            },
             notes: { type: 'string' },
             contactId: { type: 'string', format: 'uuid' },
           },
           additionalProperties: false,
         },
-        handler: async (input, context) => this.writes.createInvoice(context, input),
+        handler: async (input, context) =>
+          this.writes.createInvoice(context, input),
       },
       // ── Project Write Tools ──────────────────────────────────────────
       {
@@ -478,8 +424,14 @@ export class AiToolRegistryService {
           properties: {
             name: { type: 'string', description: 'Project name (required)' },
             description: { type: 'string' },
-            status: { type: 'string', enum: ['planning', 'active', 'on_hold', 'completed', 'cancelled'] },
-            priority: { type: 'string', enum: ['low', 'medium', 'high', 'urgent'] },
+            status: {
+              type: 'string',
+              enum: ['planning', 'active', 'on_hold', 'completed', 'cancelled'],
+            },
+            priority: {
+              type: 'string',
+              enum: ['low', 'medium', 'high', 'urgent'],
+            },
             startDate: { type: 'string', description: 'YYYY-MM-DD or "today"' },
             dueDate: { type: 'string', description: 'YYYY-MM-DD' },
             budget: { type: 'number', minimum: 0 },
@@ -488,7 +440,8 @@ export class AiToolRegistryService {
           required: ['name'],
           additionalProperties: false,
         },
-        handler: async (input, context) => this.writes.createProject(context, input),
+        handler: async (input, context) =>
+          this.writes.createProject(context, input),
       },
       {
         name: 'analyse_project_performance',
@@ -501,11 +454,15 @@ export class AiToolRegistryService {
           type: 'object',
           properties: {
             projectId: { type: 'string', format: 'uuid' },
-            projectName: { type: 'string', description: 'Search by project name' },
+            projectName: {
+              type: 'string',
+              description: 'Search by project name',
+            },
           },
           additionalProperties: false,
         },
-        handler: async (input, context) => this.writes.analyseProjectPerformance(context, input),
+        handler: async (input, context) =>
+          this.writes.analyseProjectPerformance(context, input),
       },
       // ── Leave Write Tools ────────────────────────────────────────────
       {
@@ -519,7 +476,10 @@ export class AiToolRegistryService {
         inputSchema: {
           type: 'object',
           properties: {
-            leaveType: { type: 'string', description: 'e.g. "annual", "sick", "casual"' },
+            leaveType: {
+              type: 'string',
+              description: 'e.g. "annual", "sick", "casual"',
+            },
             startDate: { type: 'string', description: 'YYYY-MM-DD' },
             endDate: { type: 'string', description: 'YYYY-MM-DD' },
             reason: { type: 'string' },
@@ -527,33 +487,10 @@ export class AiToolRegistryService {
           required: ['leaveType', 'startDate', 'endDate'],
           additionalProperties: false,
         },
-        handler: async (input, context) => this.writes.submitLeaveApplication(context, input),
+        handler: async (input, context) =>
+          this.writes.submitLeaveApplication(context, input),
       },
       // ── Workflow Write Tools ─────────────────────────────────────────
-      {
-        name: 'create_workflow_request',
-        description:
-          'Create a new workflow request (draft). Specify workflow type by name or ID, title, optional description, and amount.',
-        classification: AI_ACTION_CLASSIFICATIONS.WRITE,
-        requiredPermissions: [WORKFLOW_CREATE],
-        requiredAddon: ADDON_SLUGS.WORKFLOW,
-        confirmationRequired: true,
-        inputSchema: {
-          type: 'object',
-          properties: {
-            title: { type: 'string', description: 'Request title (required)' },
-            workflowTypeId: { type: 'string', format: 'uuid' },
-            typeName: { type: 'string', description: 'Search for workflow type by name' },
-            workflowType: { type: 'string', description: 'Alias for typeName' },
-            description: { type: 'string' },
-            amount: { type: 'number', minimum: 0 },
-            currency: { type: 'string' },
-          },
-          required: ['title'],
-          additionalProperties: false,
-        },
-        handler: async (input, context) => this.writes.createWorkflowRequest(context, input),
-      },
     ];
   }
 }

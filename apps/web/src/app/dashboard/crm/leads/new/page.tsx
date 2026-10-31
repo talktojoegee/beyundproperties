@@ -5,6 +5,7 @@ import {
   useCreateCrmLead,
   useCrmPipelineStages,
   useProperties,
+  useUploadCrmContactProfilePicture,
 } from '@saas/hooks';
 import { ApiError } from '@saas/api-client';
 import { PageHeader } from '@saas/navigation';
@@ -23,11 +24,14 @@ import { Check } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { CrmContactPhotoPicker } from '../../../../../components/crm/crm-contact-photo-picker';
 
 export default function NewCrmLeadPage() {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
   const createLead = useCreateCrmLead();
+  const uploadPhoto = useUploadCrmContactProfilePicture();
   const { data: stages } = useCrmPipelineStages();
   const { data: properties } = useProperties({ limit: 100 });
 
@@ -78,6 +82,12 @@ export default function NewCrmLeadPage() {
         pipelineStageId: values.pipelineStageId || undefined,
         email: values.email || undefined,
       });
+      if (photoFile && lead.contactId) {
+        await uploadPhoto.mutateAsync({
+          contactId: lead.contactId,
+          file: photoFile,
+        });
+      }
       router.push(`/dashboard/crm/leads/${lead.id}`);
     } catch (submitError) {
       setError(
@@ -101,6 +111,22 @@ export default function NewCrmLeadPage() {
             className="grid gap-4 md:grid-cols-2"
             onSubmit={handleSubmit(onSubmit)}
           >
+            <div className="md:col-span-2">
+              <CrmContactPhotoPicker
+                file={photoFile}
+                onChange={setPhotoFile}
+                disabled={
+                  isSubmitting || createLead.isPending || uploadPhoto.isPending
+                }
+              />
+              {photoFile ? (
+                <p className="mt-2 text-xs text-slate-500">
+                  First and last name are required to save this photo on the
+                  contact record.
+                </p>
+              ) : null}
+            </div>
+
             <div className="md:col-span-2">
               <Label htmlFor="title">Lead title</Label>
               <Input
@@ -219,7 +245,9 @@ export default function NewCrmLeadPage() {
             <div className="md:col-span-2 flex gap-2">
               <Button
                 type="submit"
-                disabled={isSubmitting || createLead.isPending}
+                disabled={
+                  isSubmitting || createLead.isPending || uploadPhoto.isPending
+                }
               >
                 <Check className="mr-2 h-4 w-4" />
                 Create lead

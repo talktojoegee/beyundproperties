@@ -31,6 +31,7 @@ import {
   Users,
 } from 'lucide-react';
 import Link from 'next/link';
+import { propertyHref } from '../../lib/property-utils';
 import {
   PropertyEstateAccountingTrendChart,
   PropertyEstateOccupancyChart,
@@ -281,7 +282,10 @@ export function PropertyEstateOverviewPanel({
                           {payment.method.replace(/_/g, ' ')}
                         </Td>
                         <Td>
-                          <CurrencyDisplay amount={payment.amount} currency="NGN" />
+                          <CurrencyDisplay
+                            amount={payment.amount}
+                            currency="NGN"
+                          />
                         </Td>
                       </tr>
                     ))}
@@ -291,14 +295,13 @@ export function PropertyEstateOverviewPanel({
             </Card>
           ) : null}
 
-          {hasAccounting &&
-          Number(accounting?.postedRevenue ?? 0) === 0 ? (
+          {hasAccounting && Number(accounting?.postedRevenue ?? 0) === 0 ? (
             <Card>
               <CardBody>
                 <p className="text-sm text-slate-600 dark:text-slate-400">
-                  Accounting is enabled, but no posted ledger revenue is linked to
-                  this estate yet. Post CRM invoices or payments for properties in
-                  this community to see accounting charts here.
+                  Accounting is enabled, but no posted ledger revenue is linked
+                  to this estate yet. Post CRM invoices or payments for
+                  properties in this community to see accounting charts here.
                 </p>
               </CardBody>
             </Card>
@@ -311,14 +314,14 @@ export function PropertyEstateOverviewPanel({
               Revenue insights
             </h3>
             <p className="text-sm text-slate-600 dark:text-slate-400">
-              Install the CRM or Accounting extension to track invoiced revenue,
-              collections, and posted ledger income for properties in this estate.
+              Link CRM invoices or posted accounting revenue to properties in
+              this estate to see collections and ledger income here.
             </p>
             <Link
-              href="/dashboard/marketplace"
+              href="/dashboard/crm/invoices"
               className="inline-flex text-sm font-medium text-brand-600 hover:underline dark:text-brand-400"
             >
-              Browse marketplace extensions
+              Open invoices
             </Link>
           </CardBody>
         </Card>
@@ -351,7 +354,7 @@ export function PropertyEstateOverviewPanel({
                   <tr key={property.id}>
                     <Td>
                       <Link
-                        href={`/dashboard/properties/${property.id}`}
+                        href={propertyHref(property)}
                         className="font-medium text-brand-600 hover:underline dark:text-brand-400"
                       >
                         {property.name}
@@ -359,8 +362,9 @@ export function PropertyEstateOverviewPanel({
                     </Td>
                     <Td>{property.propertyCode ?? '—'}</Td>
                     <Td>
-                      {[property.city, property.state].filter(Boolean).join(', ') ||
-                        '—'}
+                      {[property.city, property.state]
+                        .filter(Boolean)
+                        .join(', ') || '—'}
                     </Td>
                     <Td>
                       <Badge tone="gray">{property.status}</Badge>

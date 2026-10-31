@@ -30,7 +30,15 @@ import {
   Td,
   Th,
 } from '@saas/ui';
-import { Building2, Eye, LayoutGrid, Pencil, Plus, Search, Upload } from 'lucide-react';
+import {
+  Building2,
+  Eye,
+  LayoutGrid,
+  Pencil,
+  Plus,
+  Search,
+  Upload,
+} from 'lucide-react';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { bulkImportPropertyRowSchema } from '@saas/validation';
@@ -38,6 +46,8 @@ import { BulkImportWizard } from '../../../../components/shared/bulk-import-wiza
 import {
   getStatusBadgeTone,
   getStatusLabel,
+  propertyEditHref,
+  propertyHref,
 } from '../../../../lib/property-utils';
 import { PropertiesAddonGate } from '../../../../components/properties/properties-addon-gate';
 import { PropertyStatusStatCards } from '../../../../components/properties/property-status-stat-cards';
@@ -74,7 +84,8 @@ export default function ManagePropertiesPage() {
   const limit = 20;
 
   const { data: tenantStatuses } = usePropertyStatusOptions();
-  const { data: statusStats, isLoading: statsLoading } = usePropertyStatusStats();
+  const { data: statusStats, isLoading: statsLoading } =
+    usePropertyStatusStats();
   const { data: kindOptions } = usePropertyKindOptionsAll();
   const { data: categoryOptions } = usePropertyCategoryOptionsAll();
   const { data: estates } = usePropertyEstatesAll();
@@ -162,7 +173,11 @@ export default function ManagePropertiesPage() {
       description="Search, edit, and administer your property portfolio."
       action={
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" size="sm" onClick={() => setImportOpen(true)}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setImportOpen(true)}
+          >
             <Upload className="h-4 w-4" />
             Bulk upload
           </Button>
@@ -300,23 +315,30 @@ export default function ManagePropertiesPage() {
                     >
                       <SerialTd page={page} pageSize={limit} index={index} />
                       <Td>
-                        <span className="rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                          {property.propertyCode ?? '—'}
-                        </span>
+                        {property.propertyCode ? (
+                          <Link
+                            href={propertyHref(property)}
+                            className="rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-brand-950/40 dark:hover:text-brand-300"
+                          >
+                            {property.propertyCode}
+                          </Link>
+                        ) : (
+                          <span className="rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                            —
+                          </span>
+                        )}
                       </Td>
                       <Td>
                         <div className="max-w-xs">
                           <Link
-                            href={`/dashboard/properties/${property.id}`}
+                            href={propertyHref(property)}
                             className="font-medium text-slate-900 hover:text-brand-600 dark:text-slate-100 dark:hover:text-brand-400"
                           >
                             {property.name}
                           </Link>
                         </div>
                       </Td>
-                      <Td>
-                        {getLookupLabel(property.kind, kindOptions)}
-                      </Td>
+                      <Td>{getLookupLabel(property.kind, kindOptions)}</Td>
                       <Td>
                         {getLookupLabel(property.category, categoryOptions)}
                       </Td>
@@ -363,7 +385,7 @@ export default function ManagePropertiesPage() {
                       </Td>
                       <Td>
                         <div className="flex gap-1">
-                          <Link href={`/dashboard/properties/${property.id}`}>
+                          <Link href={propertyHref(property)}>
                             <Button
                               variant="ghost"
                               size="sm"
@@ -373,9 +395,7 @@ export default function ManagePropertiesPage() {
                               <Eye className="h-4 w-4" />
                             </Button>
                           </Link>
-                          <Link
-                            href={`/dashboard/properties/${property.id}/edit`}
-                          >
+                          <Link href={propertyEditHref(property)}>
                             <Button
                               variant="ghost"
                               size="sm"
@@ -403,30 +423,27 @@ export default function ManagePropertiesPage() {
           </Card>
         )}
 
-      {!isLoading &&
-        !error &&
-        data?.data.length === 0 &&
-        !hasActiveFilters && (
-          <Card className="mt-4">
-            <CardBody className="flex flex-col items-center py-12 text-center">
-              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 dark:bg-brand-950/40">
-                <Building2 className="h-7 w-7" />
-              </div>
-              <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-                No properties yet
-              </h3>
-              <p className="mt-1 max-w-sm text-sm text-slate-500 dark:text-slate-400">
-                Add your first property to get started.
-              </p>
-              <Link href="/dashboard/properties/new" className="mt-4">
-                <Button>
-                  <Plus className="h-4 w-4" />
-                  Add property
-                </Button>
-              </Link>
-            </CardBody>
-          </Card>
-        )}
+      {!isLoading && !error && data?.data.length === 0 && !hasActiveFilters && (
+        <Card className="mt-4">
+          <CardBody className="flex flex-col items-center py-12 text-center">
+            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 dark:bg-brand-950/40">
+              <Building2 className="h-7 w-7" />
+            </div>
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+              No properties yet
+            </h3>
+            <p className="mt-1 max-w-sm text-sm text-slate-500 dark:text-slate-400">
+              Add your first property to get started.
+            </p>
+            <Link href="/dashboard/properties/new" className="mt-4">
+              <Button>
+                <Plus className="h-4 w-4" />
+                Add property
+              </Button>
+            </Link>
+          </CardBody>
+        </Card>
+      )}
       <BulkImportWizard
         open={importOpen}
         onClose={() => setImportOpen(false)}

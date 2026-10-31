@@ -13,7 +13,6 @@ import {
   CreateCrmInvoiceLineItemInput,
   UpdateCrmInvoiceInput,
 } from '@saas/validation';
-import { CrmDefaultsService } from './crm-defaults.service';
 import { buildInvoicePdf } from './crm-invoice-pdf.builder';
 import { AccountingJournalLookupService } from '@saas/addon-accounting';
 
@@ -59,7 +58,6 @@ function computeInvoiceTotals(
 export class CrmInvoiceService {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly defaults: CrmDefaultsService,
     private readonly emailService: EmailService,
     private readonly configService: ConfigService,
     private readonly tenantService: TenantService,
@@ -199,82 +197,51 @@ export class CrmInvoiceService {
       ...(query.status ? { status: query.status as never } : {}),
     };
 
-    const [invoices, payments, saleMovements, catalogProducts] =
-      await Promise.all([
-        this.prisma.crmInvoice.findMany({
-          where: invoiceWhere,
-          select: {
-            id: true,
-            invoiceNumber: true,
-            title: true,
-            totalAmount: true,
-            paidAmount: true,
-            status: true,
-            leadId: true,
-            contactId: true,
-            createdAt: true,
-            paidAt: true,
-            lead: { select: { title: true } },
-            contact: { select: { firstName: true, lastName: true } },
-          },
-          orderBy: { createdAt: 'desc' },
-        }),
-        this.prisma.crmPayment.findMany({
-          where: {
-            tenantId,
-            ...(createdAt ? { createdAt } : {}),
-          },
-          select: {
-            id: true,
-            amount: true,
-            status: true,
-            reference: true,
-            paidAt: true,
-            createdAt: true,
-            invoice: { select: { invoiceNumber: true } },
-            lead: { select: { title: true } },
-            contact: { select: { firstName: true, lastName: true } },
-          },
-          orderBy: { createdAt: 'desc' },
-          take: 20,
-        }),
-        this.prisma.crmStockMovement.findMany({
-          where: {
-            tenantId,
-            type: 'sale',
-            ...(createdAt ? { createdAt } : {}),
-          },
-          include: {
-            product: {
-              select: {
-                id: true,
-                name: true,
-                sku: true,
-                type: true,
-                price: true,
-                isActive: true,
-              },
-            },
-          },
-        }),
-        this.prisma.crmProduct.findMany({
-          where: { tenantId, deletedAt: null, isActive: true },
-          select: {
-            id: true,
-            name: true,
-            sku: true,
-            type: true,
-            price: true,
-          },
-        }),
-      ]);
+    const [invoices, payments] = await Promise.all([
+      this.prisma.crmInvoice.findMany({
+        where: invoiceWhere,
+        select: {
+          id: true,
+          invoiceNumber: true,
+          title: true,
+          totalAmount: true,
+          paidAmount: true,
+          status: true,
+          leadId: true,
+          contactId: true,
+          createdAt: true,
+          paidAt: true,
+          lead: { select: { title: true } },
+          contact: { select: { firstName: true, lastName: true } },
+        },
+        orderBy: { createdAt: 'desc' },
+      }),
+      this.prisma.crmPayment.findMany({
+        where: {
+          tenantId,
+          ...(createdAt ? { createdAt } : {}),
+        },
+        select: {
+          id: true,
+          amount: true,
+          status: true,
+          reference: true,
+          paidAt: true,
+          createdAt: true,
+          invoice: { select: { invoiceNumber: true } },
+          lead: { select: { title: true } },
+          contact: { select: { firstName: true, lastName: true } },
+        },
+        orderBy: { createdAt: 'desc' },
+        take: 20,
+      }),
+    ]);
 
     const stats = this.computeStats(invoices);
     const invoicesByStatus = this.buildStatusBreakdown(invoices);
     const revenueTrend = this.buildRevenueTrend(invoices, payments);
     const recentTransactions = this.buildRecentTransactions(invoices, payments);
     const topCustomers = this.buildTopCustomers(invoices);
-    const topProducts = this.buildTopProducts(saleMovements, catalogProducts);
 
     return {
       stats,
@@ -282,7 +249,6 @@ export class CrmInvoiceService {
       revenueTrend,
       recentTransactions,
       topCustomers,
-      topProducts,
     };
   }
 
@@ -578,104 +544,12 @@ export class CrmInvoiceService {
       }));
   }
 
-  private buildTopProducts(
-    saleMovements: Array<{
-      quantity: { toString(): string };
-      product: {
-        id: string;
-        name: string;
-        sku: string;
-        type: string;
-        price: { toString(): string };
-        isActive: boolean;
-      };
-    }>,
-    catalogProducts: Array<{
-      id: string;
-      name: string;
-      sku: string;
-      type: string;
-      price: { toString(): string };
-    }>,
-  ) {
-    const saleMap = new Map<
-      string,
-      {
-        id: string;
-        name: string;
-        sku: string;
-        type: string;
-        unitsSold: number;
-        revenue: number;
-      }
-    >();
-
-    for (const movement of saleMovements) {
-      if (!movement.product.isActive) continue;
-
-      const current = saleMap.get(movement.product.id) ?? {
-        id: movement.product.id,
-        name: movement.product.name,
-        sku: movement.product.sku,
-        type: movement.product.type,
-        unitsSold: 0,
-        revenue: 0,
-      };
-      const qty = Number(movement.quantity);
-      const price = Number(movement.product.price);
-      current.unitsSold += qty;
-      current.revenue += qty * price;
-      saleMap.set(movement.product.id, current);
-    }
-
-    const buildForType = (type: string) => {
-      const fromSales = [...saleMap.values()]
-        .filter((item) => item.type === type)
-        .sort((left, right) => right.revenue - left.revenue);
-
-      const usedIds = new Set(fromSales.map((item) => item.id));
-      const fallback = catalogProducts
-        .filter((product) => product.type === type && !usedIds.has(product.id))
-        .sort((left, right) => Number(right.price) - Number(left.price))
-        .slice(0, Math.max(0, 5 - fromSales.length))
-        .map((product) => ({
-          id: product.id,
-          name: product.name,
-          sku: product.sku,
-          type: product.type,
-          unitsSold: 0,
-          revenue: 0,
-        }));
-
-      return [...fromSales, ...fallback].slice(0, 5).map((item) => ({
-        id: item.id,
-        name: item.name,
-        sku: item.sku,
-        type: item.type,
-        unitsSold: item.unitsSold.toFixed(2),
-        revenue: item.revenue.toFixed(2),
-      }));
-    };
-
-    return {
-      physical: buildForType('physical'),
-      service: buildForType('service'),
-      virtual: buildForType('virtual'),
-    };
-  }
-
   async create(
     tenantId: string,
     input: CreateCrmInvoiceInput,
     createdByMembershipId?: string,
   ) {
-    await this.defaults.ensureTenantDefaults(tenantId);
-    await this.validateRelations(
-      tenantId,
-      input.leadId,
-      input.contactId,
-      input.locationId,
-    );
+    await this.validateRelations(tenantId, input.leadId, input.contactId);
 
     const { invoiceNumber } = await this.getNextNumber(tenantId);
     const lineItems = input.lineItems ?? [];
@@ -698,8 +572,6 @@ export class CrmInvoiceService {
 
     const { amount, discountAmount, taxAmount, totalAmount } = totals;
     const status = input.status ?? 'draft';
-    const locationId =
-      input.locationId ?? (await this.defaults.getDefaultLocationId(tenantId));
 
     const created = await this.prisma.crmInvoice.create({
       data: {
@@ -708,7 +580,6 @@ export class CrmInvoiceService {
         title: input.title.trim(),
         leadId: input.leadId ?? null,
         contactId: input.contactId ?? null,
-        locationId,
         createdByMembershipId: createdByMembershipId ?? null,
         amount,
         discountAmount,
@@ -725,7 +596,6 @@ export class CrmInvoiceService {
           lineItems.length > 0
             ? {
                 create: lineItems.map((item, index) => ({
-                  productId: item.productId ?? null,
                   description: item.description.trim(),
                   quantity: item.quantity,
                   unitPrice: item.unitPrice,
@@ -774,7 +644,6 @@ export class CrmInvoiceService {
         title: input.title?.trim(),
         leadId: input.leadId,
         contactId: input.contactId,
-        locationId: input.locationId,
         amount: input.amount,
         discountAmount: input.discountAmount,
         taxAmount: input.taxAmount,
@@ -811,7 +680,6 @@ export class CrmInvoiceService {
     return {
       lead: true,
       contact: true,
-      location: true,
       createdBy: {
         include: {
           user: {
@@ -821,7 +689,6 @@ export class CrmInvoiceService {
       },
       lineItems: {
         orderBy: { sortOrder: 'asc' as const },
-        include: { product: true },
       },
     };
   }
@@ -901,7 +768,6 @@ export class CrmInvoiceService {
       status: invoice.status,
       invoiceDate: invoice.invoiceDate,
       dueDate: invoice.dueDate,
-      locationName: invoice.location?.name ?? null,
       contactName,
       contactEmail: invoice.contact?.email ?? null,
       contactPhone: invoice.contact?.phone ?? null,
@@ -916,8 +782,6 @@ export class CrmInvoiceService {
       notes: invoice.notes,
       lineItems: (invoice.lineItems ?? []).map((item) => ({
         description: item.description,
-        productName: item.product?.name ?? null,
-        productSku: item.product?.sku ?? null,
         quantity: item.quantity.toString(),
         unitPrice: item.unitPrice.toString(),
         discountAmount: item.discountAmount.toString(),
@@ -946,7 +810,6 @@ export class CrmInvoiceService {
         lead: { select: { email: true } },
         lineItems: {
           orderBy: { sortOrder: 'asc' },
-          include: { product: true },
         },
       },
     });
@@ -976,7 +839,6 @@ export class CrmInvoiceService {
       balanceDue,
       lineItems: invoice.lineItems.map((item) => ({
         description: item.description,
-        productName: item.product?.name ?? null,
         quantity: item.quantity.toString(),
         unitPrice: item.unitPrice.toString(),
         lineTotal: item.lineTotal.toString(),
@@ -1012,7 +874,6 @@ export class CrmInvoiceService {
     tenantId: string,
     leadId?: string,
     contactId?: string,
-    locationId?: string,
   ) {
     if (leadId) {
       const lead = await this.prisma.crmLead.findFirst({
@@ -1025,12 +886,6 @@ export class CrmInvoiceService {
         where: { id: contactId, tenantId, deletedAt: null },
       });
       if (!contact) throw new BadRequestException('Contact not found');
-    }
-    if (locationId) {
-      const location = await this.prisma.crmLocation.findFirst({
-        where: { id: locationId, tenantId, deletedAt: null },
-      });
-      if (!location) throw new BadRequestException('Location not found');
     }
   }
 
@@ -1050,7 +905,6 @@ export class CrmInvoiceService {
     title: string;
     leadId: string | null;
     contactId: string | null;
-    locationId: string | null;
     amount: { toString(): string };
     discountAmount: { toString(): string };
     taxAmount: { toString(): string };
@@ -1076,7 +930,6 @@ export class CrmInvoiceService {
       phone: string | null;
       company: string | null;
     } | null;
-    location?: { name: string } | null;
     createdBy?: {
       user?: {
         firstName: string | null;
@@ -1086,7 +939,6 @@ export class CrmInvoiceService {
     } | null;
     lineItems?: Array<{
       id: string;
-      productId: string | null;
       description: string;
       quantity: { toString(): string };
       unitPrice: { toString(): string };
@@ -1094,7 +946,6 @@ export class CrmInvoiceService {
       taxAmount: { toString(): string };
       lineTotal: { toString(): string };
       sortOrder: number;
-      product?: { name: string; sku: string } | null;
     }>;
   }) {
     const createdByUser = row.createdBy?.user;
@@ -1119,8 +970,6 @@ export class CrmInvoiceService {
       contactEmail: row.contact?.email ?? null,
       contactPhone: row.contact?.phone ?? null,
       contactCompany: row.contact?.company ?? null,
-      locationId: row.locationId,
-      locationName: row.location?.name ?? null,
       createdByName,
       amount: row.amount.toString(),
       discountAmount: row.discountAmount.toString(),
@@ -1135,9 +984,6 @@ export class CrmInvoiceService {
       notes: row.notes,
       lineItems: row.lineItems?.map((item) => ({
         id: item.id,
-        productId: item.productId,
-        productName: item.product?.name ?? null,
-        productSku: item.product?.sku ?? null,
         description: item.description,
         quantity: item.quantity.toString(),
         unitPrice: item.unitPrice.toString(),

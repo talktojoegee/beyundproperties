@@ -817,7 +817,7 @@ function ConversationPane({
           ) : null}
           {uploadState ? (
             <div
-              className="mb-3 overflow-hidden rounded-2xl border border-brand-200/70 bg-gradient-to-b from-brand-50/90 to-white/90 p-3 shadow-sm dark:border-brand-500/20 dark:from-brand-950/40 dark:to-slate-950/70"
+              className="mb-3 overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 dark:border-white/10 dark:bg-slate-900/60"
               role="status"
               aria-live="polite"
               aria-busy="true"

@@ -1,16 +1,8 @@
 'use client';
 
 import type { PropertyDetailDto } from '@saas/types';
-import {
-  Card,
-  CardBody,
-  CardHeader,
-  EmptyRow,
-  Table,
-  Td,
-  Th,
-} from '@saas/ui';
-import { Briefcase, Layers, UserCircle } from 'lucide-react';
+import { Card, CardBody, CardHeader, EmptyRow, Table, Td, Th } from '@saas/ui';
+import { Layers } from 'lucide-react';
 import Link from 'next/link';
 
 function SectionTitle({
@@ -46,7 +38,11 @@ function OwnerNameLink({
     );
   }
 
-  return <span className="font-medium text-slate-900 dark:text-slate-100">{name}</span>;
+  return (
+    <span className="font-medium text-slate-900 dark:text-slate-100">
+      {name}
+    </span>
+  );
 }
 
 export function PropertyDetailOwnershipPanel({
@@ -124,30 +120,4 @@ export function PropertyDetailOwnershipPanel({
   );
 }
 
-export function PropertyDetailSaleAgentsPanel() {
-  return (
-    <Card>
-      <CardHeader
-        title={
-          <SectionTitle icon={Briefcase} title="Sale Agents" />
-        }
-      />
-      <CardBody>
-        <div className="flex flex-col items-center gap-3 py-6 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-500 dark:bg-slate-800">
-            <UserCircle className="h-6 w-6" />
-          </div>
-          <div>
-            <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
-              Agency feature coming soon
-            </p>
-            <p className="mt-1 max-w-xs text-sm text-slate-500 dark:text-slate-400">
-              Agents who participated in this sale will appear here once the
-              agency module is enabled.
-            </p>
-          </div>
-        </div>
-      </CardBody>
-    </Card>
-  );
-}
+export { PropertyDetailSaleAgentsPanel } from './property-detail-sale-agents-panel';

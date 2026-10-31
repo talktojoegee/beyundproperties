@@ -74,7 +74,7 @@ jobs:
           context: .
           file: apps/api/Dockerfile
           push: false
-          tags: workspace-engine-api:ci
+          tags: smart-property-ai-api:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -84,7 +84,7 @@ jobs:
           context: .
           file: apps/web/Dockerfile
           push: false
-          tags: workspace-engine-web:ci
+          tags: smart-property-ai-web:ci
           build-args: |
             NEXT_PUBLIC_API_URL=http://localhost:3000/api/v1
             NEXT_PUBLIC_ROOT_DOMAIN=localhost

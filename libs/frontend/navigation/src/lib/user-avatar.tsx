@@ -57,7 +57,7 @@ export function UserAvatar({
   return (
     <span
       className={cn(
-        'flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-violet-600 font-semibold text-white shadow-sm',
+        'flex shrink-0 items-center justify-center rounded-full bg-brand-600 font-semibold text-white',
         cls,
         className,
       )}

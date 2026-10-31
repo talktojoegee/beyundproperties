@@ -5,6 +5,7 @@ import {
   useCrmActivities,
   useCrmContact,
   useCrmLeads,
+  useRemoveCrmContactProfilePicture,
   useUpdateCrmContact,
   useUploadCrmContactProfilePicture,
 } from '@saas/hooks';
@@ -29,18 +30,14 @@ import {
   ArrowLeft,
   Building2,
   Calendar,
-  CheckSquare,
-  FileText,
   Mail,
   MessageSquare,
   Pencil,
   Phone,
   Receipt,
-  StickyNote,
+  Smartphone,
   Target,
   Archive,
-  Users,
-  Video,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -48,49 +45,31 @@ import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import {
   formatContactName,
-  getActivityTypeAccent,
-  getActivityTypeLabel,
   getContactTypeAccent,
   getStageBadgeTone,
   getStageGlassAccent,
   resolveContactImageUrl,
 } from '../../lib/crm-utils';
 import { CrmContactFormFields } from './crm-contact-form-fields';
+import { CrmContactPhotoPicker } from './crm-contact-photo-picker';
 import {
   CrmContactOwnedPropertiesPanel,
   CrmContactOwnershipDocumentsPanel,
 } from './crm-contact-property-sections';
 import { CrmContactKycPanel } from './crm-contact-kyc-panel';
-
-const ACTIVITY_ICONS = {
-  note: StickyNote,
-  call: Phone,
-  email: Mail,
-  meeting: Video,
-  task: CheckSquare,
-} as const;
-
-function ActivityIcon({ type }: { type: string }) {
-  const Icon =
-    ACTIVITY_ICONS[type as keyof typeof ACTIVITY_ICONS] ?? MessageSquare;
-  const accent = getActivityTypeAccent(type);
-  return (
-    <div
-      className={cn(
-        'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-sm',
-        accent.bg,
-      )}
-    >
-      <Icon className={cn('h-4 w-4', accent.iconColor)} />
-    </div>
-  );
-}
+import { CrmActivityLog } from './crm-activity-log';
 
 export function CrmContactDetailView({ contactId }: { contactId: string }) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [editOpen, setEditOpen] = useState(false);
+  const [messageChannel, setMessageChannel] = useState<'email' | 'sms' | null>(
+    null,
+  );
+  const [photoFile, setPhotoFile] = useState<File | null | undefined>(
+    undefined,
+  );
 
   const { data: contact, isLoading } = useCrmContact(contactId);
   const { data: leads } = useCrmLeads({ limit: 50 }, Boolean(contact));
@@ -101,6 +80,7 @@ export function CrmContactDetailView({ contactId }: { contactId: string }) {
   const updateContact = useUpdateCrmContact();
   const archiveContact = useArchiveCrmContact();
   const uploadProfilePicture = useUploadCrmContactProfilePicture();
+  const removeProfilePicture = useRemoveCrmContactProfilePicture();
 
   const {
     register,
@@ -114,7 +94,11 @@ export function CrmContactDetailView({ contactId }: { contactId: string }) {
     defaultValues: { type: 'lead' },
   });
 
-  const busy = isSubmitting || updateContact.isPending;
+  const busy =
+    isSubmitting ||
+    updateContact.isPending ||
+    uploadProfilePicture.isPending ||
+    removeProfilePicture.isPending;
 
   useEffect(() => {
     if (!contact) return;
@@ -138,6 +122,15 @@ export function CrmContactDetailView({ contactId }: { contactId: string }) {
         id: contact.id,
         input: values,
       });
+      if (photoFile) {
+        await uploadProfilePicture.mutateAsync({
+          contactId: contact.id,
+          file: photoFile,
+        });
+      } else if (photoFile === null && contact.profilePictureUrl) {
+        await removeProfilePicture.mutateAsync(contact.id);
+      }
+      setPhotoFile(undefined);
       setEditOpen(false);
       setSuccess('Contact updated successfully.');
     } catch (err) {
@@ -169,7 +162,9 @@ export function CrmContactDetailView({ contactId }: { contactId: string }) {
       setSuccess('Profile photo updated.');
     } catch (err) {
       setError(
-        err instanceof ApiError ? err.message : 'Failed to update profile photo.',
+        err instanceof ApiError
+          ? err.message
+          : 'Failed to update profile photo.',
       );
     }
   }
@@ -235,125 +230,132 @@ export function CrmContactDetailView({ contactId }: { contactId: string }) {
         </div>
       ) : null}
 
-      <section
-        className={cn(
-          'relative overflow-hidden rounded-3xl bg-gradient-to-br p-[1px] shadow-xl',
-          accent.frame,
-        )}
-      >
-        <div className="relative rounded-[23px] bg-white/95 p-6 dark:bg-slate-900/95 sm:p-8">
-          <div
-            className={cn(
-              'pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-30 blur-3xl',
-              accent.glow,
-            )}
-          />
-          <div
-            className={cn(
-              'pointer-events-none absolute -bottom-8 left-1/3 h-32 w-32 rounded-full opacity-20 blur-3xl',
-              accent.glow,
-            )}
-          />
-
-          <div className="relative flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-              <label className="group relative shrink-0 cursor-pointer">
-                <div
-                  className={cn(
-                    'flex h-20 w-20 items-center justify-center overflow-hidden rounded-3xl text-2xl font-bold text-white shadow-lg ring-offset-2 transition group-hover:ring-2 group-hover:ring-brand-400',
-                    !profileImageUrl && accent.avatar,
-                  )}
-                >
-                  {profileImageUrl ? (
-                    <img
-                      src={profileImageUrl}
-                      alt={name}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    initials || '?'
-                  )}
-                </div>
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 rounded-b-3xl bg-black/50 py-1 text-center text-[10px] font-medium text-white opacity-0 transition group-hover:opacity-100">
-                  Change photo
-                </span>
-                <input
-                  type="file"
-                  className="hidden"
-                  accept={CRM_CONTACT_PROFILE_PHOTO_ACCEPT}
-                  disabled={uploadProfilePicture.isPending}
-                  onChange={handleProfilePictureChange}
-                />
-              </label>
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 sm:text-3xl">
-                    {name}
-                  </h1>
-                  <Badge tone={accent.badge} className="capitalize">
-                    {contact.type}
-                  </Badge>
-                </div>
-                {contact.company ? (
-                  <p className="mt-2 flex items-center gap-2 text-slate-500">
-                    <Building2 className="h-4 w-4 shrink-0" />
-                    {contact.company}
-                  </p>
+      <section className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-slate-900/60 sm:p-8">
+        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
+            <label className="group relative shrink-0 cursor-pointer">
+              <div
+                className={cn(
+                  'flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl text-2xl font-bold text-white ring-offset-2 transition group-hover:ring-2 group-hover:ring-brand-400',
+                  !profileImageUrl && accent.avatar,
+                )}
+              >
+                {profileImageUrl ? (
+                  <img
+                    src={profileImageUrl}
+                    alt={name}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  initials || '?'
+                )}
+              </div>
+              <span className="pointer-events-none absolute inset-x-0 bottom-0 rounded-b-3xl bg-black/50 py-1 text-center text-[10px] font-medium text-white opacity-0 transition group-hover:opacity-100">
+                Change photo
+              </span>
+              <input
+                type="file"
+                className="hidden"
+                accept={CRM_CONTACT_PROFILE_PHOTO_ACCEPT}
+                disabled={uploadProfilePicture.isPending}
+                onChange={handleProfilePictureChange}
+              />
+            </label>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 sm:text-3xl">
+                  {name}
+                </h1>
+                <Badge tone={accent.badge} className="capitalize">
+                  {contact.type}
+                </Badge>
+              </div>
+              {contact.company ? (
+                <p className="mt-2 flex items-center gap-2 text-slate-500">
+                  <Building2 className="h-4 w-4 shrink-0" />
+                  {contact.company}
+                </p>
+              ) : null}
+              <div className="mt-4 flex flex-wrap gap-2">
+                {contact.email ? (
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3 py-1.5 text-sm text-slate-700 transition hover:border-brand-300 hover:text-brand-600 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-200"
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                    {contact.email}
+                  </a>
                 ) : null}
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {contact.email ? (
-                    <a
-                      href={`mailto:${contact.email}`}
-                      className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3 py-1.5 text-sm text-slate-700 transition hover:border-brand-300 hover:text-brand-600 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-200"
-                    >
-                      <Mail className="h-3.5 w-3.5" />
-                      {contact.email}
-                    </a>
-                  ) : null}
-                  {contact.phone ? (
-                    <a
-                      href={`tel:${contact.phone}`}
-                      className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3 py-1.5 text-sm text-slate-700 transition hover:border-brand-300 hover:text-brand-600 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-200"
-                    >
-                      <Phone className="h-3.5 w-3.5" />
-                      {contact.phone}
-                    </a>
-                  ) : null}
-                </div>
+                {contact.phone ? (
+                  <a
+                    href={`tel:${contact.phone}`}
+                    className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3 py-1.5 text-sm text-slate-700 transition hover:border-brand-300 hover:text-brand-600 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-200"
+                  >
+                    <Phone className="h-3.5 w-3.5" />
+                    {contact.phone}
+                  </a>
+                ) : null}
               </div>
             </div>
+          </div>
 
-            <div className="flex shrink-0 flex-wrap gap-2">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => {
-                  setError(null);
-                  setEditOpen(true);
-                }}
-              >
-                <Pencil className="h-4 w-4" />
-                Edit
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={!contact.email}
+              title={
+                contact.email ? `Email ${contact.email}` : 'No email on file'
+              }
+              onClick={() => setMessageChannel('email')}
+            >
+              <Mail className="h-4 w-4" />
+              Email
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={!contact.phone}
+              title={
+                contact.phone ? `SMS ${contact.phone}` : 'No phone on file'
+              }
+              onClick={() => setMessageChannel('sms')}
+            >
+              <Smartphone className="h-4 w-4" />
+              SMS
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setError(null);
+                setPhotoFile(undefined);
+                setEditOpen(true);
+              }}
+            >
+              <Pencil className="h-4 w-4" />
+              Edit
+            </Button>
+            <Link href={`/dashboard/crm/invoices/new?contactId=${contact.id}`}>
+              <Button size="sm">
+                <Receipt className="h-4 w-4" />
+                Create invoice
               </Button>
-              <Link href={`/dashboard/crm/invoices/new?contactId=${contact.id}`}>
-                <Button size="sm">
-                  <Receipt className="h-4 w-4" />
-                  Create invoice
-                </Button>
-              </Link>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="text-amber-700 hover:bg-amber-50 dark:text-amber-400"
-                onClick={handleArchive}
-                disabled={archiveContact.isPending}
-              >
-                <Archive className="h-4 w-4" />
-                Archive
-              </Button>
-            </div>
+            </Link>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="text-amber-700 hover:bg-amber-50 dark:text-amber-400"
+              onClick={handleArchive}
+              disabled={archiveContact.isPending}
+            >
+              <Archive className="h-4 w-4" />
+              Archive
+            </Button>
           </div>
         </div>
       </section>
@@ -413,16 +415,25 @@ export function CrmContactDetailView({ contactId }: { contactId: string }) {
       {contact.notes ? (
         <Card>
           <CardHeader
-            title="Notes"
-            description="Internal notes about this contact"
+            title="Profile notes"
+            description="Saved on the contact record"
           />
           <CardBody>
-            <div className="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-sm leading-relaxed text-slate-700 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-300">
+            <div className="whitespace-pre-wrap rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-sm leading-relaxed text-slate-700 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-300">
               {contact.notes}
             </div>
           </CardBody>
         </Card>
       ) : null}
+
+      <CrmActivityLog
+        contactId={contact.id}
+        recipientName={name}
+        email={contact.email}
+        phone={contact.phone}
+        messageChannel={messageChannel}
+        onMessageChannelChange={setMessageChannel}
+      />
 
       <CrmContactKycPanel contact={contact} />
 
@@ -431,159 +442,82 @@ export function CrmContactDetailView({ contactId }: { contactId: string }) {
         <CrmContactOwnershipDocumentsPanel contactId={contact.id} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Card>
-          <CardHeader
-            title="Related leads"
-            description="Pipeline opportunities linked to this contact"
-            action={
-              relatedLeads.length ? (
-                <Link
-                  href="/dashboard/crm/leads"
-                  className="text-sm font-medium text-brand-600 hover:underline"
-                >
-                  View pipeline
-                </Link>
-              ) : null
-            }
-          />
-          <CardBody>
-            {!relatedLeads.length ? (
-              <div className="rounded-xl border border-dashed border-slate-200 px-4 py-10 text-center dark:border-slate-700">
-                <Target className="mx-auto h-8 w-8 text-slate-300" />
-                <p className="mt-3 text-sm text-slate-500">No related leads yet</p>
-                <Link
-                  href="/dashboard/crm/leads/new"
-                  className="mt-3 inline-block text-sm font-medium text-brand-600 hover:underline"
-                >
-                  Create a lead
-                </Link>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                {relatedLeads.map((lead) => {
-                  const stageAccent = getStageGlassAccent(lead.pipelineStageColor);
-                  return (
-                    <Link
-                      key={lead.id}
-                      href={`/dashboard/crm/leads/${lead.id}`}
+      <Card>
+        <CardHeader
+          title="Related leads"
+          description="Pipeline opportunities linked to this contact"
+          action={
+            relatedLeads.length ? (
+              <Link
+                href="/dashboard/crm/leads"
+                className="text-sm font-medium text-brand-600 hover:underline"
+              >
+                View pipeline
+              </Link>
+            ) : null
+          }
+        />
+        <CardBody>
+          {!relatedLeads.length ? (
+            <div className="rounded-xl border border-dashed border-slate-200 px-4 py-10 text-center dark:border-slate-700">
+              <Target className="mx-auto h-8 w-8 text-slate-300" />
+              <p className="mt-3 text-sm text-slate-500">
+                No related leads yet
+              </p>
+              <Link
+                href="/dashboard/crm/leads/new"
+                className="mt-3 inline-block text-sm font-medium text-brand-600 hover:underline"
+              >
+                Create a lead
+              </Link>
+            </div>
+          ) : (
+            <div className="grid gap-3 sm:grid-cols-2">
+              {relatedLeads.map((lead) => {
+                const stageAccent = getStageGlassAccent(
+                  lead.pipelineStageColor,
+                );
+                return (
+                  <Link
+                    key={lead.id}
+                    href={`/dashboard/crm/leads/${lead.id}`}
+                    className={cn(
+                      'group relative block overflow-hidden rounded-xl border border-slate-200 p-4 transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md dark:border-slate-700 dark:hover:border-brand-500/40',
+                      'border-l-4',
+                      stageAccent.border,
+                    )}
+                  >
+                    <div
                       className={cn(
-                        'group relative block overflow-hidden rounded-xl border border-slate-200 p-4 transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md dark:border-slate-700 dark:hover:border-brand-500/40',
-                        'border-l-4',
-                        stageAccent.border,
+                        'pointer-events-none absolute inset-0 bg-gradient-to-r opacity-0 transition group-hover:opacity-100',
+                        stageAccent.glow,
                       )}
-                    >
-                      <div
-                        className={cn(
-                          'pointer-events-none absolute inset-0 bg-gradient-to-r opacity-0 transition group-hover:opacity-100',
-                          stageAccent.glow,
-                        )}
-                      />
-                      <div className="relative flex items-start justify-between gap-3">
-                        <div className="min-w-0">
-                          <p className="font-semibold text-slate-900 group-hover:text-brand-600 dark:text-slate-100">
-                            {lead.title}
+                    />
+                    <div className="relative flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="font-semibold text-slate-900 group-hover:text-brand-600 dark:text-slate-100">
+                          {lead.title}
+                        </p>
+                        {lead.value ? (
+                          <p className="mt-1 text-sm font-medium text-slate-700 dark:text-slate-300">
+                            <CurrencyDisplay amount={lead.value} />
                           </p>
-                          {lead.value ? (
-                            <p className="mt-1 text-sm font-medium text-slate-700 dark:text-slate-300">
-                              <CurrencyDisplay amount={lead.value} />
-                            </p>
-                          ) : null}
-                          <p className="mt-1 text-xs text-slate-500">
-                            Added{' '}
-                            {new Date(lead.createdAt).toLocaleDateString()}
-                          </p>
-                        </div>
-                        <Badge tone={getStageBadgeTone(lead.pipelineStageColor)}>
-                          {lead.pipelineStageLabel}
-                        </Badge>
+                        ) : null}
+                        <p className="mt-1 text-xs text-slate-500">
+                          Added {new Date(lead.createdAt).toLocaleDateString()}
+                        </p>
                       </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            )}
-          </CardBody>
-        </Card>
-
-        <Card>
-          <CardHeader
-            title="Recent activity"
-            description="Calls, emails, meetings, and notes"
-            action={
-              activityCount ? (
-                <Link
-                  href="/dashboard/crm/activities"
-                  className="text-sm font-medium text-brand-600 hover:underline"
-                >
-                  View all
-                </Link>
-              ) : null
-            }
-          />
-          <CardBody>
-            {!activities?.data.length ? (
-              <div className="rounded-xl border border-dashed border-slate-200 px-4 py-10 text-center dark:border-slate-700">
-                <Users className="mx-auto h-8 w-8 text-slate-300" />
-                <p className="mt-3 text-sm text-slate-500">No activities yet</p>
-              </div>
-            ) : (
-              <ul className="relative space-y-4">
-                {activities.data.map((activity, index) => {
-                  const accent = getActivityTypeAccent(activity.type);
-                  const isLast = index === activities.data.length - 1;
-                  return (
-                    <li key={activity.id} className="relative flex gap-4">
-                      {!isLast ? (
-                        <span className="absolute left-5 top-11 h-[calc(100%-0.5rem)] w-px bg-slate-200 dark:bg-slate-700" />
-                      ) : null}
-                      <ActivityIcon type={activity.type} />
-                      <div
-                        className={cn(
-                          'min-w-0 flex-1 rounded-xl border border-slate-200 border-l-4 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900/50',
-                          accent.border,
-                        )}
-                      >
-                        <div className="flex flex-wrap items-start justify-between gap-2">
-                          <div className="min-w-0">
-                            <p className="font-medium text-slate-900 dark:text-slate-100">
-                              {activity.subject}
-                            </p>
-                            {activity.body ? (
-                              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                                {activity.body}
-                              </p>
-                            ) : null}
-                          </div>
-                          <Badge tone="gray" className="shrink-0 capitalize">
-                            {getActivityTypeLabel(activity.type)}
-                          </Badge>
-                        </div>
-                        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
-                          <span>{activity.createdByName ?? 'Unknown'}</span>
-                          <span>·</span>
-                          <span>
-                            {new Date(activity.createdAt).toLocaleString()}
-                          </span>
-                          {activity.leadTitle ? (
-                            <>
-                              <span>·</span>
-                              <span className="inline-flex items-center gap-1">
-                                <FileText className="h-3 w-3" />
-                                {activity.leadTitle}
-                              </span>
-                            </>
-                          ) : null}
-                        </div>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </CardBody>
-        </Card>
-      </div>
+                      <Badge tone={getStageBadgeTone(lead.pipelineStageColor)}>
+                        {lead.pipelineStageLabel}
+                      </Badge>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </CardBody>
+      </Card>
 
       <Dialog
         open={editOpen}
@@ -592,6 +526,12 @@ export function CrmContactDetailView({ contactId }: { contactId: string }) {
         description="Update contact details and CRM classification."
       >
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+          <CrmContactPhotoPicker
+            existingUrl={contact.profilePictureUrl}
+            file={photoFile}
+            onChange={setPhotoFile}
+            disabled={busy}
+          />
           <CrmContactFormFields
             register={register}
             errors={errors}

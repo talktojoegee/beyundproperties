@@ -13,11 +13,11 @@ export type PropertiesNavItem = {
   label: string;
   href: string;
   children?: PropertiesNavItem[];
-  /** Paid add-on shown under Properties (requires separate subscription). */
+  /** Related module shown as a sub-menu under Properties. */
   premiumAddonSlug?: string;
 };
 
-/** Properties sidebar — portfolio setup, operations, and nested premium add-ons. */
+/** Properties sidebar — portfolio setup, operations, and nested modules. */
 export const PROPERTIES_NAV_OPERATIONS: PropertiesNavItem[] = [
   {
     id: 'properties-listing',
@@ -26,14 +26,31 @@ export const PROPERTIES_NAV_OPERATIONS: PropertiesNavItem[] = [
     children: LISTING_NAV_OPERATIONS,
   },
   {
-    id: 'properties-manage',
-    label: 'Manage Properties',
+    id: 'properties-portfolio',
+    label: 'Properties',
     href: '/properties/manage',
-  },
-  {
-    id: 'properties-new',
-    label: 'Add New Property',
-    href: '/properties/new',
+    children: [
+      {
+        id: 'properties-manage',
+        label: 'Manage Properties',
+        href: '/properties/manage',
+      },
+      {
+        id: 'properties-new',
+        label: 'Add New Property',
+        href: '/properties/new',
+      },
+      {
+        id: 'properties-buildings',
+        label: 'Manage Buildings',
+        href: '/properties/buildings',
+      },
+      {
+        id: 'properties-units',
+        label: 'Manage Units',
+        href: '/properties/units',
+      },
+    ],
   },
   {
     id: 'properties-estates',

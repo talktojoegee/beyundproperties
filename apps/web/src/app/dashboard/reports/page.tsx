@@ -7,7 +7,7 @@ export default function ReportsPage() {
   return (
     <ReportsAddonGate
       title="Reports"
-      description="Live KPIs drawn from the addons your tenant has activated."
+      description="Live KPIs drawn from activity across your workspace."
     >
       <ReportsHub />
     </ReportsAddonGate>

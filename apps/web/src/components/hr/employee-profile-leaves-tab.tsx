@@ -21,35 +21,9 @@ import {
   Th,
 } from '@saas/ui';
 import { Eye } from 'lucide-react';
-import Link from 'next/link';
 import { useState } from 'react';
 import { LeaveApplicationDetailModal } from '../leave/leave-application-detail-modal';
 import { EmployeeLeaveBalanceCards } from './employee-leave-balance-cards';
-
-function PremiumPlaceholder({
-  title,
-  description,
-}: {
-  title: string;
-  description: string;
-}) {
-  return (
-    <Card className="border-dashed border-slate-200 dark:border-slate-700">
-      <CardBody className="flex flex-col items-center justify-center py-14 text-center">
-        <p className="font-medium text-slate-900 dark:text-slate-100">
-          {title}
-        </p>
-        <p className="mt-2 max-w-md text-sm text-slate-500">{description}</p>
-        <Link
-          href="/dashboard/marketplace"
-          className="mt-4 text-sm font-medium text-brand-600"
-        >
-          View in marketplace
-        </Link>
-      </CardBody>
-    </Card>
-  );
-}
 
 function statusTone(status: string): 'emerald' | 'amber' | 'rose' | 'gray' {
   if (status === 'approved') return 'emerald';
@@ -71,26 +45,17 @@ export function EmployeeProfileLeavesTab({
   const { data, isLoading, refetch } = useHrEmployeeLeaveApplications(
     profile.id,
     { page, limit },
-    profile.entitlements.leave,
+    true,
   );
   const {
     data: balances,
     isLoading: balancesLoading,
     refetch: refetchBalances,
-  } = useHrEmployeeLeaveBalances(profile.id, profile.entitlements.leave);
-  const { data: authorization } = usePermissions(profile.entitlements.leave);
+  } = useHrEmployeeLeaveBalances(profile.id, true);
+  const { data: authorization } = usePermissions(true);
 
   const canManageLeave =
     authorization?.permissions.includes('leave:manage') ?? false;
-
-  if (!profile.entitlements.leave) {
-    return (
-      <PremiumPlaceholder
-        title="Leave management add-on required"
-        description="Subscribe to Leave Management to view leave applications for this employee."
-      />
-    );
-  }
 
   const rows = data?.data ?? [];
   const meta = data?.meta;

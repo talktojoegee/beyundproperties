@@ -151,7 +151,10 @@ export class CrmContactDocumentService {
       );
     }
 
-    await this.requireContact(tenantId, contactId);
+    const contact = await this.requireContact(tenantId, contactId);
+    if (contact.profilePicturePath) {
+      await this.objectStorage.deleteObject(contact.profilePicturePath);
+    }
 
     const extension = path.extname(file.originalname) || '.jpg';
     const stored = await this.objectStorage.putTenantObject(
@@ -176,6 +179,20 @@ export class CrmContactDocumentService {
     return {
       profilePictureUrl: this.buildPublicUrl(stored.filePath),
     };
+  }
+
+  async removeProfilePicture(tenantId: string, contactId: string) {
+    const contact = await this.requireContact(tenantId, contactId);
+    if (contact.profilePicturePath) {
+      await this.objectStorage.deleteObject(contact.profilePicturePath);
+    }
+
+    await this.prisma.crmContact.update({
+      where: { id: contactId },
+      data: { profilePicturePath: null },
+    });
+
+    return { profilePictureUrl: null };
   }
 
   async listDocuments(tenantId: string, contactId: string) {

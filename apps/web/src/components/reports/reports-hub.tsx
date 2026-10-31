@@ -226,7 +226,7 @@ export function ReportsHub() {
     <div className="space-y-6">
       <PageHeader
         title="Reports"
-        description="Stakeholder-ready analytics across your active addons — compare modules, drill into addon ledgers, and export board packs."
+        description="Stakeholder-ready analytics across your workspace — compare modules, drill into ledgers, and export board packs."
         action={
           <div className="flex flex-wrap gap-2">
             <Button
@@ -358,7 +358,7 @@ export function ReportsHub() {
                   {!data?.availableModules.length &&
                   !analyticsQuery.isLoading ? (
                     <span className="text-sm text-slate-500">
-                      Activate addons to unlock module filters.
+                      Module filters will appear as data is available.
                     </span>
                   ) : null}
                 </div>
@@ -366,13 +366,13 @@ export function ReportsHub() {
             ) : (
               <>
                 <div className="space-y-1.5">
-                  <Label htmlFor="reports-module">Addon</Label>
+                  <Label htmlFor="reports-module">Module</Label>
                   <SearchableSelect
                     id="reports-module"
                     value={detailModule}
-                    placeholder="Select addon"
-                    searchPlaceholder="Search addons…"
-                    emptyMessage="No active addons"
+                    placeholder="Select module"
+                    searchPlaceholder="Search modules…"
+                    emptyMessage="No modules available"
                     options={catalogModules.map((module) => ({
                       value: module.slug,
                       label: module.title,
@@ -812,14 +812,7 @@ function ModuleCards({ data }: { data: ReportsAnalyticsDto }) {
             No modules in this view
           </p>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Select at least one active module, or install more from the{' '}
-            <Link
-              href="/dashboard/marketplace"
-              className="font-medium text-brand-600 hover:text-brand-700"
-            >
-              marketplace
-            </Link>
-            .
+            Select at least one module to include in this view.
           </p>
         </CardBody>
       </Card>

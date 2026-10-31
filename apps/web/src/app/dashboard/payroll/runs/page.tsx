@@ -78,12 +78,11 @@ export default function PayrollRunsPage() {
       description="Create and manage monthly payroll batches"
     >
       <div className="mb-4 flex justify-end">
-        <Link
-          href="/dashboard/payroll/runs/new"
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 px-4 py-2 text-sm font-medium text-white shadow-lg"
-        >
-          <Plus className="h-4 w-4" />
-          New Run
+        <Link href="/dashboard/payroll/runs/new">
+          <Button size="sm">
+            <Plus className="h-4 w-4" />
+            New Run
+          </Button>
         </Link>
       </div>
 
@@ -107,21 +106,32 @@ export default function PayrollRunsPage() {
                 <EmptyRow colSpan={8}>Loading payroll runs…</EmptyRow>
               ) : runs?.data.length ? (
                 runs.data.map((run) => {
-                  const period = formatPayPeriod(run.periodStart, run.periodEnd);
+                  const period = formatPayPeriod(
+                    run.periodStart,
+                    run.periodEnd,
+                  );
                   return (
                     <tr key={run.id}>
                       <Td>
                         <div className="font-semibold">{period.month}</div>
-                        <div className="text-xs text-slate-500">{period.range}</div>
+                        <div className="text-xs text-slate-500">
+                          {period.range}
+                        </div>
                       </Td>
                       <Td>
                         <Badge tone="blue">{run.employeeCount}</Badge>
                       </Td>
                       <Td>
-                        <CurrencyDisplay amount={run.totalGross} currency="NGN" />
+                        <CurrencyDisplay
+                          amount={run.totalGross}
+                          currency="NGN"
+                        />
                       </Td>
                       <Td className="text-rose-600">
-                        <CurrencyDisplay amount={run.totalPaye} currency="NGN" />
+                        <CurrencyDisplay
+                          amount={run.totalPaye}
+                          currency="NGN"
+                        />
                       </Td>
                       <Td className="text-emerald-600">
                         <CurrencyDisplay amount={run.totalNet} currency="NGN" />
@@ -144,8 +154,12 @@ export default function PayrollRunsPage() {
                                 type="button"
                                 size="sm"
                                 variant="outline"
-                                disabled={processRun.isPending || cancelRun.isPending}
-                                onClick={() => void processRun.mutateAsync(run.id)}
+                                disabled={
+                                  processRun.isPending || cancelRun.isPending
+                                }
+                                onClick={() =>
+                                  void processRun.mutateAsync(run.id)
+                                }
                               >
                                 Process
                               </Button>
@@ -153,8 +167,12 @@ export default function PayrollRunsPage() {
                                 type="button"
                                 size="sm"
                                 variant="danger"
-                                disabled={processRun.isPending || cancelRun.isPending}
-                                onClick={() => void handleCancel(run.id, 'cancel')}
+                                disabled={
+                                  processRun.isPending || cancelRun.isPending
+                                }
+                                onClick={() =>
+                                  void handleCancel(run.id, 'cancel')
+                                }
                               >
                                 Cancel
                               </Button>
@@ -166,8 +184,12 @@ export default function PayrollRunsPage() {
                                 type="button"
                                 size="sm"
                                 variant="outline"
-                                disabled={approveRun.isPending || cancelRun.isPending}
-                                onClick={() => void approveRun.mutateAsync(run.id)}
+                                disabled={
+                                  approveRun.isPending || cancelRun.isPending
+                                }
+                                onClick={() =>
+                                  void approveRun.mutateAsync(run.id)
+                                }
                               >
                                 Approve
                               </Button>
@@ -175,8 +197,12 @@ export default function PayrollRunsPage() {
                                 type="button"
                                 size="sm"
                                 variant="danger"
-                                disabled={approveRun.isPending || cancelRun.isPending}
-                                onClick={() => void handleCancel(run.id, 'decline')}
+                                disabled={
+                                  approveRun.isPending || cancelRun.isPending
+                                }
+                                onClick={() =>
+                                  void handleCancel(run.id, 'decline')
+                                }
                               >
                                 Decline
                               </Button>
@@ -187,7 +213,9 @@ export default function PayrollRunsPage() {
                               <Button
                                 type="button"
                                 size="sm"
-                                disabled={payRun.isPending || cancelRun.isPending}
+                                disabled={
+                                  payRun.isPending || cancelRun.isPending
+                                }
                                 onClick={() => void payRun.mutateAsync(run.id)}
                               >
                                 Mark paid
@@ -196,8 +224,12 @@ export default function PayrollRunsPage() {
                                 type="button"
                                 size="sm"
                                 variant="danger"
-                                disabled={payRun.isPending || cancelRun.isPending}
-                                onClick={() => void handleCancel(run.id, 'cancel')}
+                                disabled={
+                                  payRun.isPending || cancelRun.isPending
+                                }
+                                onClick={() =>
+                                  void handleCancel(run.id, 'cancel')
+                                }
                               >
                                 Cancel
                               </Button>

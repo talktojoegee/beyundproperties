@@ -11,8 +11,15 @@ import type { EnvConfig } from '@saas/config';
 import { AI_SUGGESTED_PROMPTS } from '@saas/constants';
 import type { AuthenticatedUser } from '@saas/domain-identity';
 import { AddonEntitlementService } from '@saas/marketplace';
-import type { AiChatResponseDto, AiDailyBriefingDto } from '@saas/types';
-import type { AiChatInput } from '@saas/validation';
+import type {
+  AiChatResponseDto,
+  AiDailyBriefingDto,
+  AiGeneratedPropertyDescriptionDto,
+} from '@saas/types';
+import type {
+  AiChatInput,
+  GeneratePropertyDescriptionInput,
+} from '@saas/validation';
 import type { AiChatMessage, AiCompletionResult } from '../domain/ai.types';
 import { toAiProviderUnavailableException } from '../infrastructure/providers/ai-provider.errors';
 import { AiProviderRegistry } from '../infrastructure/providers/ai-provider.registry';
@@ -60,7 +67,10 @@ export class AiOrchestratorService {
     }
 
     await this.usage.assertWithinLimits(tenantId);
-    await this.creditService.assertSufficientCredits(user.membershipId!);
+    await this.creditService.assertSufficientCreditsForTenant(
+      tenantId,
+      user.membershipId!,
+    );
 
     const requestContext = await this.context.buildContext(
       user,
@@ -371,6 +381,111 @@ export class AiOrchestratorService {
     };
   }
 
+  async generatePropertyDescription(
+    user: AuthenticatedUser,
+    tenantId: string,
+    input: GeneratePropertyDescriptionInput,
+  ): Promise<AiGeneratedPropertyDescriptionDto> {
+    if (!this.config.get('AI_ENABLED', { infer: true })) {
+      throw new ServiceUnavailableException('AI assistant is disabled');
+    }
+
+    await this.usage.assertWithinLimits(tenantId);
+    await this.creditService.assertSufficientCreditsForTenant(
+      tenantId,
+      user.membershipId!,
+    );
+
+    const tenantSettings = await this.settings.getOrCreate(tenantId);
+    if (!tenantSettings.enabled) {
+      throw new ServiceUnavailableException(
+        'AI assistant is disabled for this organization',
+      );
+    }
+
+    const { provider, model } =
+      this.settings.resolveActiveProvider(tenantSettings);
+    const facts = formatPropertyDescriptionFacts(input);
+    const purpose = input.purpose === 'listing' ? 'listing' : 'property';
+
+    let completion: AiCompletionResult;
+    try {
+      completion = await this.providers.complete(provider, {
+        model,
+        temperature: 0.55,
+        maxTokens: 4096,
+        messages: [
+          {
+            role: 'system',
+            content:
+              purpose === 'listing'
+                ? PROPERTY_LISTING_DESCRIPTION_SYSTEM_PROMPT
+                : PROPERTY_DESCRIPTION_SYSTEM_PROMPT,
+          },
+          {
+            role: 'user',
+            content: facts,
+            images: input.images?.map((image) => ({
+              mimeType: image.mimeType,
+              dataBase64: image.dataBase64,
+            })),
+          },
+        ],
+      });
+    } catch (error) {
+      const mapped = toAiProviderUnavailableException(error, this.logger);
+      await this.audit.log({
+        tenantId,
+        membershipId: user.membershipId!,
+        eventType: 'property_description_failed',
+        provider,
+        model,
+        success: false,
+        errorMessage: error instanceof Error ? error.message : mapped.message,
+      });
+      throw mapped;
+    }
+
+    const description = toPropertyDescriptionHtml(completion.content);
+    if (!description) {
+      throw new BadRequestException(
+        'Could not generate a description. Add more details or photos and try again.',
+      );
+    }
+
+    await this.usage.recordUsage({
+      tenantId,
+      membershipId: user.membershipId!,
+      provider,
+      model,
+      promptTokens: completion.usage.promptTokens,
+      completionTokens: completion.usage.completionTokens,
+      totalTokens: completion.usage.totalTokens,
+    });
+    await this.creditService.deductCredits(
+      tenantId,
+      user.membershipId!,
+      null,
+      0,
+    );
+    await this.audit.log({
+      tenantId,
+      membershipId: user.membershipId!,
+      eventType: 'property_description_generated',
+      provider,
+      model,
+      promptTokens: completion.usage.promptTokens,
+      completionTokens: completion.usage.completionTokens,
+      success: true,
+      metadata: {
+        purpose,
+        imageCount: input.images?.length ?? 0,
+      },
+    });
+
+    return { description };
+  }
+
   async getDailyBriefing(
     user: AuthenticatedUser,
     tenantId: string,
@@ -429,4 +544,126 @@ function resolveAssistantReply(
   }
 
   return modelContent;
+}
+
+const PROPERTY_DESCRIPTION_SYSTEM_PROMPT = `You write property descriptions for a real-estate operations workspace.
+Return HTML only, using <p>, <ul>, <li>, and <strong>. No title, no markdown, no emojis.
+Write 90–160 words in a professional, specific tone. Finish every sentence. If amenities are listed, end with a short bullet list of those amenities only.
+Use only the facts provided and details clearly visible in attached photos.
+Do not invent amenities, prices, sizes, or neighborhood claims. If a fact is missing, omit it.`;
+
+const PROPERTY_LISTING_DESCRIPTION_SYSTEM_PROMPT = `You write marketing listing copy for a real-estate workspace.
+Return HTML only, using <p>, <ul>, <li>, and <strong>. No title, no markdown, no emojis.
+Write 90–160 words that a buyer or tenant would read. Stay factual. Use only provided details and features clearly visible in attached photos.
+Do not invent amenities, prices, sizes, or neighborhood claims.`;
+
+function formatPropertyDescriptionFacts(
+  input: GeneratePropertyDescriptionInput,
+): string {
+  const lines: string[] = ['Write a description from these property facts:'];
+  const add = (label: string, value: string | number | undefined | null) => {
+    if (value === undefined || value === null || String(value).trim() === '') {
+      return;
+    }
+    lines.push(`- ${label}: ${String(value).trim()}`);
+  };
+
+  add('Title', input.title);
+  add('Type', input.kind);
+  add('Category', input.category);
+  add('Estate / community', input.estate);
+  add('Address', input.addressLine1);
+  add('City', input.city);
+  add('State', input.state);
+  add('Country', input.country);
+  add('Bedrooms', input.bedrooms);
+  add('Bathrooms', input.bathrooms);
+  add('Area (sqft)', input.areaSqft);
+  add('Year built', input.yearBuilt);
+  add('Listing price', input.listingPrice);
+  add('Rental price (monthly)', input.rentalPrice);
+  if (input.amenities?.length) {
+    lines.push(`- Amenities: ${input.amenities.join(', ')}`);
+  }
+  if (input.images?.length) {
+    lines.push(
+      `- Photos attached: ${input.images.length}. Use visible features that match the facts.`,
+    );
+  }
+  if (input.existingDescription?.trim()) {
+    lines.push(
+      '',
+      'There is an existing draft. Improve it using the facts and photos. Keep accurate details already present:',
+      input.existingDescription.trim(),
+    );
+  }
+
+  return lines.join('\n');
+}
+
+function toPropertyDescriptionHtml(raw: string): string {
+  let text = raw.trim();
+  if (!text) {
+    return '';
+  }
+
+  text = text
+    .replace(/^```(?:html)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+
+  if (!/<[a-z][\s\S]*>/i.test(text)) {
+    text = text
+      .split(/\n{2,}/)
+      .map((paragraph) => paragraph.replace(/\n+/g, ' ').trim())
+      .filter(Boolean)
+      .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
+      .join('');
+  }
+
+  return sanitizeGeneratedHtml(text);
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+const ALLOWED_DESCRIPTION_TAGS = new Set([
+  'p',
+  'ul',
+  'ol',
+  'li',
+  'strong',
+  'em',
+  'b',
+  'i',
+  'br',
+]);
+
+function sanitizeGeneratedHtml(html: string): string {
+  const withoutScripts = html
+    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?>[\s\S]*?<\/style>/gi, '');
+
+  const cleaned = withoutScripts.replace(
+    /<\/?([a-z0-9]+)(\s[^>]*)?>/gi,
+    (match, tag: string) => {
+      const name = tag.toLowerCase();
+      if (!ALLOWED_DESCRIPTION_TAGS.has(name)) {
+        return '';
+      }
+      if (name === 'br') {
+        return '<br>';
+      }
+      if (match.startsWith('</')) {
+        return `</${name}>`;
+      }
+      return `<${name}>`;
+    },
+  );
+
+  return cleaned.replace(/\s+/g, ' ').replace(/> </g, '><').trim();
 }

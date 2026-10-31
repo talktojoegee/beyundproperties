@@ -11,22 +11,18 @@ import {
   Building2,
   Calculator,
   Calendar,
-  Clock,
   FolderKanban,
   GitBranch,
   Landmark,
   MessageSquare,
-  ScrollText,
   MessagesSquare,
   Package,
   PieChart,
   Send,
   Sparkles,
-  Truck,
   UserCheck,
   Users,
   Wallet,
-  Workflow,
 } from 'lucide-react';
 
 export type LandingAddonCategory =
@@ -35,7 +31,6 @@ export type LandingAddonCategory =
   | 'finance'
   | 'hr'
   | 'sales'
-  | 'logistics'
   | 'property'
   | 'communications'
   | 'ai';
@@ -78,18 +73,12 @@ export const LANDING_ADDON_CATEGORIES: LandingAddonCategoryMeta[] = [
   {
     id: 'hr',
     label: 'People & HR',
-    description:
-      'Employees, payroll, leave, timesheets, and workforce management.',
+    description: 'Employees, payroll, leave, and workforce management.',
   },
   {
     id: 'sales',
     label: 'Sales & CRM',
     description: 'Leads, contacts, and customer relationships.',
-  },
-  {
-    id: 'logistics',
-    label: 'Logistics',
-    description: 'Shipments, riders, tracking, and delivery operations.',
   },
   {
     id: 'property',
@@ -155,15 +144,6 @@ const CATALOG_SEEDS: Array<{
     icon: UserCheck,
   },
   {
-    slug: ADDON_SLUGS.WORKFLOW,
-    name: 'Workflow & Approvals',
-    description: 'Multi-step approvals with audit trails',
-    price: 29,
-    popular: true,
-    category: 'operations',
-    icon: Workflow,
-  },
-  {
     slug: ADDON_SLUGS.PAYROLL,
     name: 'Payroll',
     description: 'Payslips, statutory deductions, and payroll runs',
@@ -178,14 +158,6 @@ const CATALOG_SEEDS: Array<{
     price: 19,
     category: 'hr',
     icon: Calendar,
-  },
-  {
-    slug: ADDON_SLUGS.TIMESHEET,
-    name: 'Timesheet',
-    description: 'Clock in/out, weekly timesheets, overtime, and approvals',
-    price: 15,
-    category: 'hr',
-    icon: Clock,
   },
   {
     slug: ADDON_SLUGS.MEDIA,
@@ -220,14 +192,6 @@ const CATALOG_SEEDS: Array<{
     icon: Landmark,
   },
   {
-    slug: ADDON_SLUGS.MEMO,
-    name: 'Memo',
-    description: 'Formal office memos, circulars, and staff notices',
-    price: 20,
-    category: 'communications',
-    icon: ScrollText,
-  },
-  {
     slug: ADDON_SLUGS.BULK_SMS,
     name: 'Bulk SMS',
     description: 'NGN wallet SMS with groups, scheduling, and history',
@@ -242,15 +206,6 @@ const CATALOG_SEEDS: Array<{
     price: 0,
     category: 'operations',
     icon: Calendar,
-  },
-  {
-    slug: ADDON_SLUGS.LOGISTICS,
-    name: 'Logistics & Parcel Management',
-    description: 'Shipments, riders, hubs, COD, and public tracking',
-    price: 49,
-    popular: true,
-    category: 'logistics',
-    icon: Truck,
   },
   {
     slug: ADDON_SLUGS.TASKS,
@@ -280,7 +235,7 @@ const CATALOG_SEEDS: Array<{
   {
     slug: ADDON_SLUGS.REPORTS,
     name: 'Reports',
-    description: 'Free KPIs and insights from your active addons',
+    description: 'KPIs and insights across your workspace modules',
     price: 0,
     category: 'operations',
     icon: PieChart,
@@ -318,22 +273,22 @@ export const LANDING_FAQ = [
   {
     question: 'What is this platform?',
     answer:
-      'A modular business management platform where your organization runs operations from one workspace — properties, people, finance, logistics, CRM, workflows, and more — activated through addons you choose.',
+      'A business management platform where your organization runs operations from one workspace — properties, people, finance, CRM, and more — all included.',
   },
   {
     question: 'Who is this platform for?',
     answer:
-      'Growing businesses, professional services firms, property operators, logistics teams, and multi-department organizations that want one connected system instead of scattered tools.',
+      'Growing businesses, professional services firms, property operators, and multi-department organizations that want one connected system instead of scattered tools.',
   },
   {
     question: 'Do I have to pay for every feature?',
     answer:
-      'No. The platform is designed around a modular model. You choose the capabilities your organization needs and add more as your requirements grow.',
+      'No. Properties, people, finance, projects, and AI are all included in the product. There is no marketplace or add-on billing.',
   },
   {
-    question: 'Can I add addons later?',
+    question: 'Are some modules extra?',
     answer:
-      'Yes. Start with what you need today and activate additional addons from your workspace marketplace whenever your business is ready.',
+      'No. Every remaining module is a core part of the application. Related screens such as Leave, Agents, and Tenancy appear as sub-menus under HR and Properties.',
   },
   {
     question: 'Can different departments use the platform?',
@@ -355,11 +310,7 @@ export const LANDING_FAQ = [
     answer:
       'Yes. Multi-user workspaces, approval workflows, audit trails, and modular addons support structured operations across departments.',
   },
-  {
-    question: 'Can I automate approval processes?',
-    answer:
-      'Yes. The Workflow & Approvals addon routes requests through configurable multi-step chains with full history and authorization limits.',
-  },
+
   {
     question: 'Does it include AI?',
     answer:

@@ -6,7 +6,6 @@ import { ArrowRight, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import {
   filterLandingAddons,
-  formatLandingPrice,
   LANDING_ADDON_CATEGORIES,
   LANDING_ADDONS,
   type LandingAddon,
@@ -19,12 +18,10 @@ function AddonCard({
   addon,
   selected,
   onSelect,
-  currencyCode,
 }: {
   addon: LandingAddon;
   selected: boolean;
   onSelect: () => void;
-  currencyCode: string;
 }) {
   const Icon = addon.icon;
 
@@ -45,7 +42,7 @@ function AddonCard({
         </div>
         <div className="flex flex-wrap justify-end gap-1">
           {addon.popular ? <Badge tone="amber">Popular</Badge> : null}
-          {addon.isCore ? <Badge tone="green">Included</Badge> : null}
+          <Badge tone="green">Included</Badge>
         </div>
       </div>
       <h3 className="text-base font-semibold text-slate-900 dark:text-white">
@@ -55,14 +52,14 @@ function AddonCard({
         {addon.shortDescription}
       </p>
       <p className="mt-4 text-sm font-semibold text-brand-700 dark:text-brand-300">
-        {formatLandingPrice(addon.priceMonthly, currencyCode)}
+        Included
       </p>
     </button>
   );
 }
 
 export function AddonExplorer({
-  currencyCode = 'NGN',
+  currencyCode: _currencyCode = 'NGN',
   addons: addonsProp,
 }: {
   currencyCode?: string;
@@ -86,9 +83,9 @@ export function AddonExplorer({
     <section id="addons" className="py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Build your stack"
-          title="Powerful Addons. One Platform."
-          description="Don't pay for an oversized software package. Choose the capabilities your business needs and build your own business platform."
+          eyebrow="What's included"
+          title="Every module. One platform."
+          description="Properties, people, finance, projects, and AI are all part of the product — not extras you have to activate."
         />
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -98,13 +95,13 @@ export function AddonExplorer({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search addons..."
-              aria-label="Search addons"
+              placeholder="Search modules..."
+              aria-label="Search modules"
               className="h-11 w-full rounded-xl border border-slate-200 bg-white pr-3 pl-10 text-sm outline-none ring-brand-500/30 focus:ring-2 dark:border-slate-700 dark:bg-slate-900"
             />
           </div>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            {addons.length} addon{addons.length === 1 ? '' : 's'} available
+            {addons.length} module{addons.length === 1 ? '' : 's'} included
           </p>
         </div>
 
@@ -134,12 +131,11 @@ export function AddonExplorer({
                 addon={addon}
                 selected={selected?.slug === addon.slug}
                 onSelect={() => setSelectedSlug(addon.slug)}
-                currencyCode={currencyCode}
               />
             ))}
             {addons.length === 0 ? (
               <div className="col-span-full rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-700">
-                No addons match your search. Try another category or keyword.
+                No modules match your search. Try another category or keyword.
               </div>
             ) : null}
           </div>
@@ -173,13 +169,13 @@ export function AddonExplorer({
                     <ArrowRight className="h-4 w-4" />
                   </MarketingCtaLink>
                   <MarketingCtaLink href="/register" variant="outline">
-                    Explore addon
+                    Explore module
                   </MarketingCtaLink>
                 </div>
               </>
             ) : (
               <p className="text-sm text-slate-600 dark:text-slate-300">
-                Select an addon to see what it can do for your business.
+                Select a module to see what it can do for your business.
               </p>
             )}
           </aside>
@@ -190,9 +186,8 @@ export function AddonExplorer({
             Build Your Own Business Stack
           </p>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
-            Instead of buying CRM + HR + Accounting + Logistics + Workflow + AI
-            as separate products, connect the addons you need around one
-            platform.
+            Instead of buying CRM, HR, Accounting, Projects, and AI as separate
+            products, run them together in one workspace.
           </p>
         </div>
       </div>

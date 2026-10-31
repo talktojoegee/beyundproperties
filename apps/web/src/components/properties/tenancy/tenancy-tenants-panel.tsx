@@ -1,6 +1,10 @@
 'use client';
 
-import { useCreateResident, useResidents } from '@saas/hooks';
+import {
+  useCreateResident,
+  useResidents,
+  useUploadResidentPhoto,
+} from '@saas/hooks';
 import { RESIDENT_ID_TYPES } from '@saas/constants';
 import {
   Button,
@@ -24,6 +28,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { TenantRegistrationForm } from './tenant-registration-form';
 import { residentDisplayName } from './tenancy-shared';
+import { resolveTenantPhotoUrl } from '../../../lib/property-utils';
 
 function idTypeLabel(value?: string | null) {
   return (
@@ -45,10 +50,20 @@ export function TenancyTenantsPanel() {
     search: search || undefined,
   });
   const createResident = useCreateResident();
+  const uploadPhoto = useUploadResidentPhoto();
 
-  async function handleCreate(values: CreateResidentInput) {
+  async function handleCreate(
+    values: CreateResidentInput,
+    photo?: File | null,
+  ) {
     try {
-      await createResident.mutateAsync(values);
+      const resident = await createResident.mutateAsync(values);
+      if (photo) {
+        await uploadPhoto.mutateAsync({
+          residentId: resident.id,
+          file: photo,
+        });
+      }
       notifyTransactionSuccess('Tenant registered');
       setDialogOpen(false);
     } catch (error) {
@@ -111,14 +126,38 @@ export function TenancyTenantsPanel() {
                     <Td>
                       <Link
                         href={`/dashboard/properties/tenancy/tenants/${resident.id}`}
-                        className="font-medium text-slate-900 hover:text-brand-600 dark:text-slate-100"
+                        className="flex items-center gap-3 font-medium text-slate-900 hover:text-brand-600 dark:text-slate-100"
                       >
-                        {residentDisplayName(resident)}
+                        {resident.profile.photoUrl ? (
+                          <img
+                            src={
+                              resolveTenantPhotoUrl(
+                                resident.profile.photoUrl,
+                              ) ?? ''
+                            }
+                            alt=""
+                            className="h-9 w-9 rounded-lg object-cover"
+                          />
+                        ) : (
+                          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                            {residentDisplayName(resident)
+                              .split(' ')
+                              .map((part) => part[0])
+                              .join('')
+                              .slice(0, 2)
+                              .toUpperCase()}
+                          </span>
+                        )}
+                        <span>
+                          <span className="block">
+                            {residentDisplayName(resident)}
+                          </span>
+                          <span className="block text-xs font-normal text-slate-500">
+                            {resident.profile.stateOfOrigin ?? '—'}
+                            {resident.email ? ` · ${resident.email}` : ''}
+                          </span>
+                        </span>
                       </Link>
-                      <div className="text-xs text-slate-500">
-                        {resident.profile.stateOfOrigin ?? '—'}
-                        {resident.email ? ` · ${resident.email}` : ''}
-                      </div>
                     </Td>
                     <Td>{resident.phone ?? '—'}</Td>
                     <Td>
@@ -146,7 +185,7 @@ export function TenancyTenantsPanel() {
           </Table>
         </CardBody>
 
-        {data?.meta && data.meta.totalPages > 1 ? (
+        {data?.meta ? (
           <CardBody className="border-t border-slate-200/80 py-3 dark:border-slate-700/80">
             <Pagination
               page={data.meta.page}
@@ -168,8 +207,9 @@ export function TenancyTenantsPanel() {
         className="max-w-4xl"
       >
         <TenantRegistrationForm
+          key={dialogOpen ? 'open' : 'closed'}
           onSubmit={handleCreate}
-          isSubmitting={createResident.isPending}
+          isSubmitting={createResident.isPending || uploadPhoto.isPending}
           onCancel={() => setDialogOpen(false)}
         />
       </Dialog>

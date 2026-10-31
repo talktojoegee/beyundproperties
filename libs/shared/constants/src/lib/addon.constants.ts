@@ -189,8 +189,6 @@ export const ADDON_SLUGS = {
   AGENTS: 'agents',
   TENANCY: 'tenancy',
   OWNERSHIP: 'ownership',
-  TIMESHEET: 'timesheet',
-  MEMO: 'memo',
   BULK_SMS: 'bulk-sms',
   CALENDAR: 'calendar',
   TASKS: 'tasks',
@@ -200,28 +198,26 @@ export const ADDON_SLUGS = {
   AI_ASSISTANT: 'ai-assistant',
   ACCOUNTING: 'accounting',
   MEDIA: 'media',
-  WORKFLOW: 'workflow',
-  LOGISTICS: 'logistics',
-  CONTENT_CREATOR: 'content-creator',
 } as const;
 
 export type AddonSlug = (typeof ADDON_SLUGS)[keyof typeof ADDON_SLUGS];
 
-/** Free addons auto-installed for every tenant (sidebar + API access). */
-export const CORE_ADDON_SLUGS: AddonSlug[] = [ADDON_SLUGS.HR];
+/** Every product module is included for every workspace. */
+export const CORE_ADDON_SLUGS: AddonSlug[] = Object.values(
+  ADDON_SLUGS,
+) as AddonSlug[];
+
+export function isCoreAddonSlug(slug: string): slug is AddonSlug {
+  return CORE_ADDON_SLUGS.includes(slug as AddonSlug);
+}
 
 /**
- * HR-dependent add-ons that appear only under HR navigation (not as top-level
- * Extensions items). Catalog fallback nav is suppressed for these slugs.
+ * Modules that appear only under HR navigation (not as top-level items).
  */
-export const HR_NESTED_ADDON_SLUGS: AddonSlug[] = [
-  ADDON_SLUGS.LEAVE,
-  ADDON_SLUGS.TIMESHEET,
-];
+export const HR_NESTED_ADDON_SLUGS: AddonSlug[] = [ADDON_SLUGS.LEAVE];
 
 /**
- * Property portfolio add-ons that appear only under Properties navigation
- * (not as top-level Extensions items).
+ * Modules that appear only under Properties navigation.
  */
 export const PROPERTIES_NESTED_ADDON_SLUGS: AddonSlug[] = [
   ADDON_SLUGS.AGENTS,
@@ -230,8 +226,7 @@ export const PROPERTIES_NESTED_ADDON_SLUGS: AddonSlug[] = [
 ];
 
 /**
- * Project add-ons that appear only under Projects navigation
- * (not as top-level Extensions items).
+ * Modules that appear only under Projects navigation.
  */
 export const PROJECTS_NESTED_ADDON_SLUGS: AddonSlug[] = [ADDON_SLUGS.TASKS];
 
@@ -240,10 +235,9 @@ export const PROJECTS_NESTED_ADDON_SLUGS: AddonSlug[] = [ADDON_SLUGS.TASKS];
  */
 export const SUPPRESSED_ADDON_NAV_SLUGS: AddonSlug[] = [];
 
-/** Where nested premium addons appear in the sidebar (marketplace + docs). */
+/** Where related modules appear in the sidebar. */
 export const ADDON_NAV_PARENT_LABELS: Partial<Record<AddonSlug, string>> = {
   [ADDON_SLUGS.LEAVE]: 'HR → Leave management',
-  [ADDON_SLUGS.TIMESHEET]: 'HR → Timesheet',
   [ADDON_SLUGS.AGENTS]: 'Properties → Agents',
   [ADDON_SLUGS.TENANCY]: 'Properties → Tenancy',
   [ADDON_SLUGS.OWNERSHIP]: 'Properties → Ownership',
@@ -262,10 +256,8 @@ export function isNestedPremiumAddonSlug(slug: string): boolean {
   );
 }
 
-/**
- * Add-ons that appear under the Portfolio sidebar section (not Extensions).
- */
-export const PORTFOLIO_ADDON_SLUGS: AddonSlug[] = [ADDON_SLUGS.PROPERTIES];
+/** @deprecated All modules now appear as core sidebar sections. */
+export const PORTFOLIO_ADDON_SLUGS: AddonSlug[] = [];
 
 export const WRITABLE_ADDON_STATUSES = new Set(['trial', 'active', 'grace']);
 

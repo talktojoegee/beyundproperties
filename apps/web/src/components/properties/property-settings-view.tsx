@@ -40,7 +40,7 @@ function SettingsTabButton({
       className={cn(
         'flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all',
         active
-          ? 'bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-sm shadow-brand-600/25'
+          ? 'bg-brand-600 text-white'
           : 'text-slate-600 hover:bg-white/70 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-slate-100',
       )}
     >
@@ -89,12 +89,8 @@ export function PropertySettingsView() {
       </div>
 
       {tab === 'status' ? <PropertyStatusSettingsPanel /> : null}
-      {tab === 'types' ? (
-        <PropertyKindOptionsPanel />
-      ) : null}
-      {tab === 'categories' ? (
-        <PropertyCategoryOptionsPanel />
-      ) : null}
+      {tab === 'types' ? <PropertyKindOptionsPanel /> : null}
+      {tab === 'categories' ? <PropertyCategoryOptionsPanel /> : null}
     </PropertiesAddonGate>
   );
 }

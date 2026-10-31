@@ -9,8 +9,8 @@ import {
 } from '@nestjs/common';
 import {
   CORE_ADDON_SLUGS,
-  ADDON_SLUGS,
   ANALYTICS_EVENTS,
+  isCoreAddonSlug,
   parseAddonBillingConfig,
 } from '@saas/constants';
 import { Prisma, PrismaService } from '@saas/database';
@@ -22,11 +22,8 @@ import { AddonCatalogService } from './addon-catalog.service';
 import { AddonPeriodHistoryService } from './addon-period-history.service';
 import { AddonRegistryService } from './addon-registry.service';
 
-/** Paid Properties nest addons that require Paystack before access (no free trial). */
-const PAY_FIRST_ADDON_SLUGS = new Set<string>([
-  ADDON_SLUGS.TENANCY,
-  ADDON_SLUGS.OWNERSHIP,
-]);
+/** No module is sold separately; payment is never required before access. */
+const PAY_FIRST_ADDON_SLUGS = new Set<string>();
 
 @Injectable()
 export class AddonLifecycleService {
@@ -79,7 +76,7 @@ export class AddonLifecycleService {
       type: 'addon.installed',
       title: `${addon.name} installed`,
       body: `${addon.name} is now available in your workspace.`,
-      href: '/dashboard/marketplace',
+      href: '/dashboard',
       addonSlug: slug,
     });
 
@@ -90,6 +87,10 @@ export class AddonLifecycleService {
     const addon = await this.catalog.findBySlug(slug);
     if (!addon) {
       throw new NotFoundException(`Addon "${slug}" not found in catalog`);
+    }
+
+    if (isCoreAddonSlug(slug)) {
+      return this.install(tenantId, slug);
     }
 
     const billing = parseAddonBillingConfig(
@@ -136,7 +137,7 @@ export class AddonLifecycleService {
     }
   }
 
-  /** Installs and activates free core addons (e.g. HR) for a tenant if missing. */
+  /** Installs and activates every bundled module for a tenant if missing. */
   async ensureCoreAddonsForTenant(tenantId: string): Promise<void> {
     for (const slug of CORE_ADDON_SLUGS) {
       const existing = await this.catalog.getTenantAddon(tenantId, slug);
@@ -198,7 +199,7 @@ export class AddonLifecycleService {
       await this.requireSubscriptionIfPaid(tenantId, slug);
     }
     const catalogAddon = await this.catalog.findBySlug(slug);
-    if (catalogAddon) {
+    if (catalogAddon && !isCoreAddonSlug(slug)) {
       await this.assertPaidDependenciesReadable(tenantId, catalogAddon);
     }
     const tenantAddon = await this.requireTenantAddon(tenantId, slug);
@@ -239,7 +240,7 @@ export class AddonLifecycleService {
       type: 'addon.activated',
       title: `${updated.addon.name} is active`,
       body: `You can start using ${updated.addon.name} from your dashboard.`,
-      href: '/dashboard/marketplace',
+      href: '/dashboard',
       addonSlug: slug,
     });
 
@@ -286,7 +287,7 @@ export class AddonLifecycleService {
   async deactivate(tenantId: string, slug: string) {
     if (CORE_ADDON_SLUGS.includes(slug as (typeof CORE_ADDON_SLUGS)[number])) {
       throw new BadRequestException(
-        `Core addon "${slug}" cannot be deactivated.`,
+        `Core module "${slug}" cannot be deactivated.`,
       );
     }
 
@@ -322,6 +323,12 @@ export class AddonLifecycleService {
   }
 
   async uninstall(tenantId: string, slug: string) {
+    if (isCoreAddonSlug(slug)) {
+      throw new BadRequestException(
+        `Core module "${slug}" cannot be uninstalled.`,
+      );
+    }
+
     const tenantAddon = await this.requireTenantAddon(tenantId, slug);
     await this.assertNoDependents(tenantId, tenantAddon.addonId);
 
@@ -348,17 +355,12 @@ export class AddonLifecycleService {
       (addon.metadata as Record<string, unknown>) ?? {},
     );
     const isFree = Number(addon.price) <= 0;
-    const isCoreFree =
-      isFree &&
-      (addon.isCore ||
-        CORE_ADDON_SLUGS.includes(
-          addon.slug as (typeof CORE_ADDON_SLUGS)[number],
-        ));
-    const catalogTrialDays = addon.isCore || isFree ? 0 : billing.trialDays;
+    const isBundled = addon.isCore || isCoreAddonSlug(addon.slug);
+    const catalogTrialDays = isBundled || isFree ? 0 : billing.trialDays;
     const trialDays = PAY_FIRST_ADDON_SLUGS.has(addon.slug)
       ? 0
       : catalogTrialDays;
-    const requiresPaymentBeforeAccess = !isFree && trialDays <= 0;
+    const requiresPaymentBeforeAccess = !isBundled && !isFree && trialDays <= 0;
     const trialEndsAt = new Date();
     trialEndsAt.setDate(trialEndsAt.getDate() + trialDays);
 
@@ -366,7 +368,7 @@ export class AddonLifecycleService {
       data: {
         tenantId,
         addonId: addon.id,
-        status: isCoreFree
+        status: isBundled
           ? 'active'
           : isFree
             ? 'suspended'
@@ -375,11 +377,11 @@ export class AddonLifecycleService {
               : 'trial',
         config: config as Prisma.InputJsonValue,
         trialEndsAt:
-          isCoreFree || isFree || requiresPaymentBeforeAccess
+          isBundled || isFree || requiresPaymentBeforeAccess
             ? null
             : trialEndsAt,
         activatedAt:
-          isCoreFree || (!isFree && !requiresPaymentBeforeAccess)
+          isBundled || (!isFree && !requiresPaymentBeforeAccess)
             ? new Date()
             : null,
       },
@@ -391,20 +393,20 @@ export class AddonLifecycleService {
       await addonModule.onInstall(tenantId);
     }
 
-    if (isCoreFree) {
+    if (isBundled) {
       await this.grantEntitlementsForAddon(tenantId, addon.slug, addon.name);
     } else if (!requiresPaymentBeforeAccess && !isFree) {
       await this.grantEntitlementsForAddon(tenantId, addon.slug, addon.name);
     }
 
-    if (isCoreFree && addonModule?.onActivate) {
+    if (isBundled && addonModule?.onActivate) {
       await addonModule.onActivate(tenantId);
     }
 
     await this.periods.record({
       tenantId,
       tenantAddonId: tenantAddon.id,
-      source: isCoreFree
+      source: isBundled
         ? 'checkout'
         : isFree
           ? 'checkout'
@@ -413,8 +415,8 @@ export class AddonLifecycleService {
             : 'trial',
       startsAt: tenantAddon.activatedAt ?? tenantAddon.installedAt,
       endsAt: tenantAddon.trialEndsAt,
-      note: isCoreFree
-        ? 'Core/free addon activated'
+      note: isBundled
+        ? 'Bundled workspace module activated'
         : isFree
           ? 'Installed — activate from marketplace'
           : requiresPaymentBeforeAccess
@@ -425,11 +427,11 @@ export class AddonLifecycleService {
     return tenantAddon;
   }
 
-  private isPaidCatalogAddon(addon: {
+  private isPaidCatalogAddon(_addon: {
     price: { toString(): string } | number | string;
     isCore?: boolean;
   }): boolean {
-    return !addon.isCore && Number(addon.price) > 0;
+    return false;
   }
 
   private paidDependencyRequirementMessage(
@@ -566,6 +568,10 @@ export class AddonLifecycleService {
     tenantId: string,
     slug: string,
   ): Promise<void> {
+    if (isCoreAddonSlug(slug)) {
+      return;
+    }
+
     const addon = await this.prisma.addon.findUnique({ where: { slug } });
     if (!addon || Number(addon.price) <= 0) {
       return;
