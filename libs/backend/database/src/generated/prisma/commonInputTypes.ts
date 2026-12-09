@@ -684,6 +684,74 @@ export type EnumPropertyOwnershipRequestStatusWithAggregatesFilter<$PrismaModel 
   _max?: Prisma.NestedEnumPropertyOwnershipRequestStatusFilter<$PrismaModel>
 }
 
+export type EnumMaintenancePriorityFilter<$PrismaModel = never> = {
+  equals?: $Enums.MaintenancePriority | Prisma.EnumMaintenancePriorityFieldRefInput<$PrismaModel>
+  in?: $Enums.MaintenancePriority[] | Prisma.ListEnumMaintenancePriorityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MaintenancePriority[] | Prisma.ListEnumMaintenancePriorityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMaintenancePriorityFilter<$PrismaModel> | $Enums.MaintenancePriority
+}
+
+export type EnumMaintenanceRequestStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.MaintenanceRequestStatus | Prisma.EnumMaintenanceRequestStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MaintenanceRequestStatus[] | Prisma.ListEnumMaintenanceRequestStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MaintenanceRequestStatus[] | Prisma.ListEnumMaintenanceRequestStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMaintenanceRequestStatusFilter<$PrismaModel> | $Enums.MaintenanceRequestStatus
+}
+
+export type EnumMaintenancePriorityWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MaintenancePriority | Prisma.EnumMaintenancePriorityFieldRefInput<$PrismaModel>
+  in?: $Enums.MaintenancePriority[] | Prisma.ListEnumMaintenancePriorityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MaintenancePriority[] | Prisma.ListEnumMaintenancePriorityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMaintenancePriorityWithAggregatesFilter<$PrismaModel> | $Enums.MaintenancePriority
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMaintenancePriorityFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMaintenancePriorityFilter<$PrismaModel>
+}
+
+export type EnumMaintenanceRequestStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MaintenanceRequestStatus | Prisma.EnumMaintenanceRequestStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MaintenanceRequestStatus[] | Prisma.ListEnumMaintenanceRequestStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MaintenanceRequestStatus[] | Prisma.ListEnumMaintenanceRequestStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMaintenanceRequestStatusWithAggregatesFilter<$PrismaModel> | $Enums.MaintenanceRequestStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMaintenanceRequestStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMaintenanceRequestStatusFilter<$PrismaModel>
+}
+
+export type EnumMaintenanceMessageAuthorFilter<$PrismaModel = never> = {
+  equals?: $Enums.MaintenanceMessageAuthor | Prisma.EnumMaintenanceMessageAuthorFieldRefInput<$PrismaModel>
+  in?: $Enums.MaintenanceMessageAuthor[] | Prisma.ListEnumMaintenanceMessageAuthorFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MaintenanceMessageAuthor[] | Prisma.ListEnumMaintenanceMessageAuthorFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMaintenanceMessageAuthorFilter<$PrismaModel> | $Enums.MaintenanceMessageAuthor
+}
+
+export type EnumMaintenanceMessageAuthorWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MaintenanceMessageAuthor | Prisma.EnumMaintenanceMessageAuthorFieldRefInput<$PrismaModel>
+  in?: $Enums.MaintenanceMessageAuthor[] | Prisma.ListEnumMaintenanceMessageAuthorFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MaintenanceMessageAuthor[] | Prisma.ListEnumMaintenanceMessageAuthorFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMaintenanceMessageAuthorWithAggregatesFilter<$PrismaModel> | $Enums.MaintenanceMessageAuthor
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMaintenanceMessageAuthorFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMaintenanceMessageAuthorFilter<$PrismaModel>
+}
+
+export type EnumMaintenanceFrequencyFilter<$PrismaModel = never> = {
+  equals?: $Enums.MaintenanceFrequency | Prisma.EnumMaintenanceFrequencyFieldRefInput<$PrismaModel>
+  in?: $Enums.MaintenanceFrequency[] | Prisma.ListEnumMaintenanceFrequencyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MaintenanceFrequency[] | Prisma.ListEnumMaintenanceFrequencyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMaintenanceFrequencyFilter<$PrismaModel> | $Enums.MaintenanceFrequency
+}
+
+export type EnumMaintenanceFrequencyWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MaintenanceFrequency | Prisma.EnumMaintenanceFrequencyFieldRefInput<$PrismaModel>
+  in?: $Enums.MaintenanceFrequency[] | Prisma.ListEnumMaintenanceFrequencyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MaintenanceFrequency[] | Prisma.ListEnumMaintenanceFrequencyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMaintenanceFrequencyWithAggregatesFilter<$PrismaModel> | $Enums.MaintenanceFrequency
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMaintenanceFrequencyFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMaintenanceFrequencyFilter<$PrismaModel>
+}
+
 export type EnumLeaseStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.LeaseStatus | Prisma.EnumLeaseStatusFieldRefInput<$PrismaModel>
   in?: $Enums.LeaseStatus[] | Prisma.ListEnumLeaseStatusFieldRefInput<$PrismaModel>
@@ -733,6 +801,23 @@ export type EnumLeasePaymentMethodWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumLeasePaymentMethodFilter<$PrismaModel>
   _max?: Prisma.NestedEnumLeasePaymentMethodFilter<$PrismaModel>
+}
+
+export type EnumResidentPortalActivityKindFilter<$PrismaModel = never> = {
+  equals?: $Enums.ResidentPortalActivityKind | Prisma.EnumResidentPortalActivityKindFieldRefInput<$PrismaModel>
+  in?: $Enums.ResidentPortalActivityKind[] | Prisma.ListEnumResidentPortalActivityKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ResidentPortalActivityKind[] | Prisma.ListEnumResidentPortalActivityKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumResidentPortalActivityKindFilter<$PrismaModel> | $Enums.ResidentPortalActivityKind
+}
+
+export type EnumResidentPortalActivityKindWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ResidentPortalActivityKind | Prisma.EnumResidentPortalActivityKindFieldRefInput<$PrismaModel>
+  in?: $Enums.ResidentPortalActivityKind[] | Prisma.ListEnumResidentPortalActivityKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ResidentPortalActivityKind[] | Prisma.ListEnumResidentPortalActivityKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumResidentPortalActivityKindWithAggregatesFilter<$PrismaModel> | $Enums.ResidentPortalActivityKind
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumResidentPortalActivityKindFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumResidentPortalActivityKindFilter<$PrismaModel>
 }
 
 export type EnumLeaseRenewalRequestStatusFilter<$PrismaModel = never> = {
@@ -2444,6 +2529,74 @@ export type NestedEnumPropertyOwnershipRequestStatusWithAggregatesFilter<$Prisma
   _max?: Prisma.NestedEnumPropertyOwnershipRequestStatusFilter<$PrismaModel>
 }
 
+export type NestedEnumMaintenancePriorityFilter<$PrismaModel = never> = {
+  equals?: $Enums.MaintenancePriority | Prisma.EnumMaintenancePriorityFieldRefInput<$PrismaModel>
+  in?: $Enums.MaintenancePriority[] | Prisma.ListEnumMaintenancePriorityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MaintenancePriority[] | Prisma.ListEnumMaintenancePriorityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMaintenancePriorityFilter<$PrismaModel> | $Enums.MaintenancePriority
+}
+
+export type NestedEnumMaintenanceRequestStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.MaintenanceRequestStatus | Prisma.EnumMaintenanceRequestStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MaintenanceRequestStatus[] | Prisma.ListEnumMaintenanceRequestStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MaintenanceRequestStatus[] | Prisma.ListEnumMaintenanceRequestStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMaintenanceRequestStatusFilter<$PrismaModel> | $Enums.MaintenanceRequestStatus
+}
+
+export type NestedEnumMaintenancePriorityWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MaintenancePriority | Prisma.EnumMaintenancePriorityFieldRefInput<$PrismaModel>
+  in?: $Enums.MaintenancePriority[] | Prisma.ListEnumMaintenancePriorityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MaintenancePriority[] | Prisma.ListEnumMaintenancePriorityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMaintenancePriorityWithAggregatesFilter<$PrismaModel> | $Enums.MaintenancePriority
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMaintenancePriorityFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMaintenancePriorityFilter<$PrismaModel>
+}
+
+export type NestedEnumMaintenanceRequestStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MaintenanceRequestStatus | Prisma.EnumMaintenanceRequestStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MaintenanceRequestStatus[] | Prisma.ListEnumMaintenanceRequestStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MaintenanceRequestStatus[] | Prisma.ListEnumMaintenanceRequestStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMaintenanceRequestStatusWithAggregatesFilter<$PrismaModel> | $Enums.MaintenanceRequestStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMaintenanceRequestStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMaintenanceRequestStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumMaintenanceMessageAuthorFilter<$PrismaModel = never> = {
+  equals?: $Enums.MaintenanceMessageAuthor | Prisma.EnumMaintenanceMessageAuthorFieldRefInput<$PrismaModel>
+  in?: $Enums.MaintenanceMessageAuthor[] | Prisma.ListEnumMaintenanceMessageAuthorFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MaintenanceMessageAuthor[] | Prisma.ListEnumMaintenanceMessageAuthorFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMaintenanceMessageAuthorFilter<$PrismaModel> | $Enums.MaintenanceMessageAuthor
+}
+
+export type NestedEnumMaintenanceMessageAuthorWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MaintenanceMessageAuthor | Prisma.EnumMaintenanceMessageAuthorFieldRefInput<$PrismaModel>
+  in?: $Enums.MaintenanceMessageAuthor[] | Prisma.ListEnumMaintenanceMessageAuthorFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MaintenanceMessageAuthor[] | Prisma.ListEnumMaintenanceMessageAuthorFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMaintenanceMessageAuthorWithAggregatesFilter<$PrismaModel> | $Enums.MaintenanceMessageAuthor
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMaintenanceMessageAuthorFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMaintenanceMessageAuthorFilter<$PrismaModel>
+}
+
+export type NestedEnumMaintenanceFrequencyFilter<$PrismaModel = never> = {
+  equals?: $Enums.MaintenanceFrequency | Prisma.EnumMaintenanceFrequencyFieldRefInput<$PrismaModel>
+  in?: $Enums.MaintenanceFrequency[] | Prisma.ListEnumMaintenanceFrequencyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MaintenanceFrequency[] | Prisma.ListEnumMaintenanceFrequencyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMaintenanceFrequencyFilter<$PrismaModel> | $Enums.MaintenanceFrequency
+}
+
+export type NestedEnumMaintenanceFrequencyWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MaintenanceFrequency | Prisma.EnumMaintenanceFrequencyFieldRefInput<$PrismaModel>
+  in?: $Enums.MaintenanceFrequency[] | Prisma.ListEnumMaintenanceFrequencyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MaintenanceFrequency[] | Prisma.ListEnumMaintenanceFrequencyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMaintenanceFrequencyWithAggregatesFilter<$PrismaModel> | $Enums.MaintenanceFrequency
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMaintenanceFrequencyFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMaintenanceFrequencyFilter<$PrismaModel>
+}
+
 export type NestedEnumLeaseStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.LeaseStatus | Prisma.EnumLeaseStatusFieldRefInput<$PrismaModel>
   in?: $Enums.LeaseStatus[] | Prisma.ListEnumLeaseStatusFieldRefInput<$PrismaModel>
@@ -2493,6 +2646,23 @@ export type NestedEnumLeasePaymentMethodWithAggregatesFilter<$PrismaModel = neve
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumLeasePaymentMethodFilter<$PrismaModel>
   _max?: Prisma.NestedEnumLeasePaymentMethodFilter<$PrismaModel>
+}
+
+export type NestedEnumResidentPortalActivityKindFilter<$PrismaModel = never> = {
+  equals?: $Enums.ResidentPortalActivityKind | Prisma.EnumResidentPortalActivityKindFieldRefInput<$PrismaModel>
+  in?: $Enums.ResidentPortalActivityKind[] | Prisma.ListEnumResidentPortalActivityKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ResidentPortalActivityKind[] | Prisma.ListEnumResidentPortalActivityKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumResidentPortalActivityKindFilter<$PrismaModel> | $Enums.ResidentPortalActivityKind
+}
+
+export type NestedEnumResidentPortalActivityKindWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ResidentPortalActivityKind | Prisma.EnumResidentPortalActivityKindFieldRefInput<$PrismaModel>
+  in?: $Enums.ResidentPortalActivityKind[] | Prisma.ListEnumResidentPortalActivityKindFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ResidentPortalActivityKind[] | Prisma.ListEnumResidentPortalActivityKindFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumResidentPortalActivityKindWithAggregatesFilter<$PrismaModel> | $Enums.ResidentPortalActivityKind
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumResidentPortalActivityKindFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumResidentPortalActivityKindFilter<$PrismaModel>
 }
 
 export type NestedEnumLeaseRenewalRequestStatusFilter<$PrismaModel = never> = {

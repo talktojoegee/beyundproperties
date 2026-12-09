@@ -10,6 +10,7 @@ import { TenancyOverviewPanel } from '../../../../../components/properties/tenan
 import { TenancySettingsPanel } from '../../../../../components/properties/tenancy/tenancy-settings-panel';
 import { TenancyTenantsPanel } from '../../../../../components/properties/tenancy/tenancy-tenants-panel';
 import { TenancyVacantUnitsPanel } from '../../../../../components/properties/tenancy/tenancy-vacant-units-panel';
+import { MaintenanceBoard } from '../../../../../components/properties/tenancy/maintenance-board';
 
 const GROUP_DESCRIPTION =
   'Tenants, leases, occupancy, move-in/out, renewals, and notices.';
@@ -49,6 +50,8 @@ function resolveSectionContent(sectionPath: string) {
       );
     case 'evictions':
       return <TenancyLeasesPanel view="evictions" />;
+    case 'maintenance':
+      return <MaintenanceBoard />;
     case 'settings':
       return <TenancySettingsPanel />;
     default:

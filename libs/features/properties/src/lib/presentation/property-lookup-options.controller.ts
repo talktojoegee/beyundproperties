@@ -28,7 +28,7 @@ import { PropertyKindOptionService } from '../application/property-kind-option.s
 
 @Controller('property-kind-options')
 @RequireTenant()
-@RequireAddon(ADDON_SLUGS.PROPERTIES)
+@RequireAddon(ADDON_SLUGS.PROPERTY_SETTINGS)
 export class PropertyKindOptionsController {
   constructor(private readonly kinds: PropertyKindOptionService) {}
 
@@ -86,7 +86,7 @@ export class PropertyKindOptionsController {
 
 @Controller('property-category-options')
 @RequireTenant()
-@RequireAddon(ADDON_SLUGS.PROPERTIES)
+@RequireAddon(ADDON_SLUGS.PROPERTY_SETTINGS)
 export class PropertyCategoryOptionsController {
   constructor(private readonly categories: PropertyCategoryOptionService) {}
 

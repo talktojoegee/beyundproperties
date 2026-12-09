@@ -241,7 +241,12 @@ export type TenantWhereInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestListRelationFilter
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogListRelationFilter
   residents?: Prisma.ResidentListRelationFilter
+  residentDocuments?: Prisma.ResidentDocumentListRelationFilter
+  maintenanceRequests?: Prisma.MaintenanceRequestListRelationFilter
+  maintenanceMessages?: Prisma.MaintenanceMessageListRelationFilter
+  maintenanceSchedules?: Prisma.MaintenanceScheduleListRelationFilter
   residentPortalAccesses?: Prisma.ResidentPortalAccessListRelationFilter
+  residentPortalActivities?: Prisma.ResidentPortalActivityListRelationFilter
   leasePayments?: Prisma.LeasePaymentListRelationFilter
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemListRelationFilter
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestListRelationFilter
@@ -342,7 +347,12 @@ export type TenantOrderByWithRelationInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestOrderByRelationAggregateInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogOrderByRelationAggregateInput
   residents?: Prisma.ResidentOrderByRelationAggregateInput
+  residentDocuments?: Prisma.ResidentDocumentOrderByRelationAggregateInput
+  maintenanceRequests?: Prisma.MaintenanceRequestOrderByRelationAggregateInput
+  maintenanceMessages?: Prisma.MaintenanceMessageOrderByRelationAggregateInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleOrderByRelationAggregateInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessOrderByRelationAggregateInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityOrderByRelationAggregateInput
   leasePayments?: Prisma.LeasePaymentOrderByRelationAggregateInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemOrderByRelationAggregateInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestOrderByRelationAggregateInput
@@ -446,7 +456,12 @@ export type TenantWhereUniqueInput = Prisma.AtLeast<{
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestListRelationFilter
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogListRelationFilter
   residents?: Prisma.ResidentListRelationFilter
+  residentDocuments?: Prisma.ResidentDocumentListRelationFilter
+  maintenanceRequests?: Prisma.MaintenanceRequestListRelationFilter
+  maintenanceMessages?: Prisma.MaintenanceMessageListRelationFilter
+  maintenanceSchedules?: Prisma.MaintenanceScheduleListRelationFilter
   residentPortalAccesses?: Prisma.ResidentPortalAccessListRelationFilter
+  residentPortalActivities?: Prisma.ResidentPortalActivityListRelationFilter
   leasePayments?: Prisma.LeasePaymentListRelationFilter
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemListRelationFilter
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestListRelationFilter
@@ -580,7 +595,12 @@ export type TenantCreateInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -680,7 +700,12 @@ export type TenantUncheckedCreateInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -780,7 +805,12 @@ export type TenantUpdateInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -880,7 +910,12 @@ export type TenantUncheckedUpdateInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -1357,6 +1392,62 @@ export type TenantUpdateOneRequiredWithoutResidentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutResidentsInput, Prisma.TenantUpdateWithoutResidentsInput>, Prisma.TenantUncheckedUpdateWithoutResidentsInput>
 }
 
+export type TenantCreateNestedOneWithoutResidentDocumentsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutResidentDocumentsInput, Prisma.TenantUncheckedCreateWithoutResidentDocumentsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutResidentDocumentsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutResidentDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutResidentDocumentsInput, Prisma.TenantUncheckedCreateWithoutResidentDocumentsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutResidentDocumentsInput
+  upsert?: Prisma.TenantUpsertWithoutResidentDocumentsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutResidentDocumentsInput, Prisma.TenantUpdateWithoutResidentDocumentsInput>, Prisma.TenantUncheckedUpdateWithoutResidentDocumentsInput>
+}
+
+export type TenantCreateNestedOneWithoutMaintenanceRequestsInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutMaintenanceRequestsInput, Prisma.TenantUncheckedCreateWithoutMaintenanceRequestsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutMaintenanceRequestsInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutMaintenanceRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutMaintenanceRequestsInput, Prisma.TenantUncheckedCreateWithoutMaintenanceRequestsInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutMaintenanceRequestsInput
+  upsert?: Prisma.TenantUpsertWithoutMaintenanceRequestsInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutMaintenanceRequestsInput, Prisma.TenantUpdateWithoutMaintenanceRequestsInput>, Prisma.TenantUncheckedUpdateWithoutMaintenanceRequestsInput>
+}
+
+export type TenantCreateNestedOneWithoutMaintenanceMessagesInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutMaintenanceMessagesInput, Prisma.TenantUncheckedCreateWithoutMaintenanceMessagesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutMaintenanceMessagesInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutMaintenanceMessagesNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutMaintenanceMessagesInput, Prisma.TenantUncheckedCreateWithoutMaintenanceMessagesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutMaintenanceMessagesInput
+  upsert?: Prisma.TenantUpsertWithoutMaintenanceMessagesInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutMaintenanceMessagesInput, Prisma.TenantUpdateWithoutMaintenanceMessagesInput>, Prisma.TenantUncheckedUpdateWithoutMaintenanceMessagesInput>
+}
+
+export type TenantCreateNestedOneWithoutMaintenanceSchedulesInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutMaintenanceSchedulesInput, Prisma.TenantUncheckedCreateWithoutMaintenanceSchedulesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutMaintenanceSchedulesInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutMaintenanceSchedulesNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutMaintenanceSchedulesInput, Prisma.TenantUncheckedCreateWithoutMaintenanceSchedulesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutMaintenanceSchedulesInput
+  upsert?: Prisma.TenantUpsertWithoutMaintenanceSchedulesInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutMaintenanceSchedulesInput, Prisma.TenantUpdateWithoutMaintenanceSchedulesInput>, Prisma.TenantUncheckedUpdateWithoutMaintenanceSchedulesInput>
+}
+
 export type TenantCreateNestedOneWithoutTenancyFeeTypeOptionsInput = {
   create?: Prisma.XOR<Prisma.TenantCreateWithoutTenancyFeeTypeOptionsInput, Prisma.TenantUncheckedCreateWithoutTenancyFeeTypeOptionsInput>
   connectOrCreate?: Prisma.TenantCreateOrConnectWithoutTenancyFeeTypeOptionsInput
@@ -1425,6 +1516,20 @@ export type TenantUpdateOneRequiredWithoutResidentPortalAccessesNestedInput = {
   upsert?: Prisma.TenantUpsertWithoutResidentPortalAccessesInput
   connect?: Prisma.TenantWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutResidentPortalAccessesInput, Prisma.TenantUpdateWithoutResidentPortalAccessesInput>, Prisma.TenantUncheckedUpdateWithoutResidentPortalAccessesInput>
+}
+
+export type TenantCreateNestedOneWithoutResidentPortalActivitiesInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutResidentPortalActivitiesInput, Prisma.TenantUncheckedCreateWithoutResidentPortalActivitiesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutResidentPortalActivitiesInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutResidentPortalActivitiesNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutResidentPortalActivitiesInput, Prisma.TenantUncheckedCreateWithoutResidentPortalActivitiesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutResidentPortalActivitiesInput
+  upsert?: Prisma.TenantUpsertWithoutResidentPortalActivitiesInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutResidentPortalActivitiesInput, Prisma.TenantUpdateWithoutResidentPortalActivitiesInput>, Prisma.TenantUncheckedUpdateWithoutResidentPortalActivitiesInput>
 }
 
 export type TenantCreateNestedOneWithoutLeaseRenewalRequestsInput = {
@@ -2340,7 +2445,12 @@ export type TenantCreateWithoutIndustryInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -2439,7 +2549,12 @@ export type TenantUncheckedCreateWithoutIndustryInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -2581,7 +2696,12 @@ export type TenantCreateWithoutMembershipsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -2680,7 +2800,12 @@ export type TenantUncheckedCreateWithoutMembershipsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -2795,7 +2920,12 @@ export type TenantUpdateWithoutMembershipsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -2894,7 +3024,12 @@ export type TenantUncheckedUpdateWithoutMembershipsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -2993,7 +3128,12 @@ export type TenantCreateWithoutRolesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -3092,7 +3232,12 @@ export type TenantUncheckedCreateWithoutRolesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -3207,7 +3352,12 @@ export type TenantUpdateWithoutRolesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -3306,7 +3456,12 @@ export type TenantUncheckedUpdateWithoutRolesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -3405,7 +3560,12 @@ export type TenantCreateWithoutAddonsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -3504,7 +3664,12 @@ export type TenantUncheckedCreateWithoutAddonsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -3619,7 +3784,12 @@ export type TenantUpdateWithoutAddonsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -3718,7 +3888,12 @@ export type TenantUncheckedUpdateWithoutAddonsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -3817,7 +3992,12 @@ export type TenantCreateWithoutBillingCustomersInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -3916,7 +4096,12 @@ export type TenantUncheckedCreateWithoutBillingCustomersInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -4031,7 +4216,12 @@ export type TenantUpdateWithoutBillingCustomersInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -4130,7 +4320,12 @@ export type TenantUncheckedUpdateWithoutBillingCustomersInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -4229,7 +4424,12 @@ export type TenantCreateWithoutAddonSubscriptionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -4328,7 +4528,12 @@ export type TenantUncheckedCreateWithoutAddonSubscriptionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -4443,7 +4648,12 @@ export type TenantUpdateWithoutAddonSubscriptionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -4542,7 +4752,12 @@ export type TenantUncheckedUpdateWithoutAddonSubscriptionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -4641,7 +4856,12 @@ export type TenantCreateWithoutAddonSubscriptionPeriodsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -4740,7 +4960,12 @@ export type TenantUncheckedCreateWithoutAddonSubscriptionPeriodsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -4855,7 +5080,12 @@ export type TenantUpdateWithoutAddonSubscriptionPeriodsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -4954,7 +5184,12 @@ export type TenantUncheckedUpdateWithoutAddonSubscriptionPeriodsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -5053,7 +5288,12 @@ export type TenantCreateWithoutPropertyStatusOptionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -5152,7 +5392,12 @@ export type TenantUncheckedCreateWithoutPropertyStatusOptionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -5267,7 +5512,12 @@ export type TenantUpdateWithoutPropertyStatusOptionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -5366,7 +5616,12 @@ export type TenantUncheckedUpdateWithoutPropertyStatusOptionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -5465,7 +5720,12 @@ export type TenantCreateWithoutPropertyKindOptionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -5564,7 +5824,12 @@ export type TenantUncheckedCreateWithoutPropertyKindOptionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -5679,7 +5944,12 @@ export type TenantUpdateWithoutPropertyKindOptionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -5778,7 +6048,12 @@ export type TenantUncheckedUpdateWithoutPropertyKindOptionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -5877,7 +6152,12 @@ export type TenantCreateWithoutPropertyCategoryOptionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -5976,7 +6256,12 @@ export type TenantUncheckedCreateWithoutPropertyCategoryOptionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -6091,7 +6376,12 @@ export type TenantUpdateWithoutPropertyCategoryOptionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -6190,7 +6480,12 @@ export type TenantUncheckedUpdateWithoutPropertyCategoryOptionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -6289,7 +6584,12 @@ export type TenantCreateWithoutPropertyEstatesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -6388,7 +6688,12 @@ export type TenantUncheckedCreateWithoutPropertyEstatesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -6503,7 +6808,12 @@ export type TenantUpdateWithoutPropertyEstatesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -6602,7 +6912,12 @@ export type TenantUncheckedUpdateWithoutPropertyEstatesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -6701,7 +7016,12 @@ export type TenantCreateWithoutPropertiesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -6800,7 +7120,12 @@ export type TenantUncheckedCreateWithoutPropertiesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -6915,7 +7240,12 @@ export type TenantUpdateWithoutPropertiesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -7014,7 +7344,12 @@ export type TenantUncheckedUpdateWithoutPropertiesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -7113,7 +7448,12 @@ export type TenantCreateWithoutPropertyListingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -7212,7 +7552,12 @@ export type TenantUncheckedCreateWithoutPropertyListingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -7327,7 +7672,12 @@ export type TenantUpdateWithoutPropertyListingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -7426,7 +7776,12 @@ export type TenantUncheckedUpdateWithoutPropertyListingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -7525,7 +7880,12 @@ export type TenantCreateWithoutOwnersInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -7624,7 +7984,12 @@ export type TenantUncheckedCreateWithoutOwnersInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -7739,7 +8104,12 @@ export type TenantUpdateWithoutOwnersInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -7838,7 +8208,12 @@ export type TenantUncheckedUpdateWithoutOwnersInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -7937,7 +8312,12 @@ export type TenantCreateWithoutPropertyOwnershipEventsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -8036,7 +8416,12 @@ export type TenantUncheckedCreateWithoutPropertyOwnershipEventsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -8151,7 +8536,12 @@ export type TenantUpdateWithoutPropertyOwnershipEventsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -8250,7 +8640,12 @@ export type TenantUncheckedUpdateWithoutPropertyOwnershipEventsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -8349,7 +8744,12 @@ export type TenantCreateWithoutPropertyOwnershipDocumentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -8448,7 +8848,12 @@ export type TenantUncheckedCreateWithoutPropertyOwnershipDocumentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -8563,7 +8968,12 @@ export type TenantUpdateWithoutPropertyOwnershipDocumentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -8662,7 +9072,12 @@ export type TenantUncheckedUpdateWithoutPropertyOwnershipDocumentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -8761,7 +9176,12 @@ export type TenantCreateWithoutPropertyOwnershipRequestsInput = {
   propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -8860,7 +9280,12 @@ export type TenantUncheckedCreateWithoutPropertyOwnershipRequestsInput = {
   propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -8975,7 +9400,12 @@ export type TenantUpdateWithoutPropertyOwnershipRequestsInput = {
   propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -9074,7 +9504,12 @@ export type TenantUncheckedUpdateWithoutPropertyOwnershipRequestsInput = {
   propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -9173,7 +9608,12 @@ export type TenantCreateWithoutPropertyOwnershipAuditLogsInput = {
   propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentCreateNestedManyWithoutTenantInput
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -9272,7 +9712,12 @@ export type TenantUncheckedCreateWithoutPropertyOwnershipAuditLogsInput = {
   propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -9387,7 +9832,12 @@ export type TenantUpdateWithoutPropertyOwnershipAuditLogsInput = {
   propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUpdateManyWithoutTenantNestedInput
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -9486,7 +9936,12 @@ export type TenantUncheckedUpdateWithoutPropertyOwnershipAuditLogsInput = {
   propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -9585,7 +10040,12 @@ export type TenantCreateWithoutResidentsInput = {
   propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentCreateNestedManyWithoutTenantInput
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -9684,7 +10144,12 @@ export type TenantUncheckedCreateWithoutResidentsInput = {
   propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -9799,7 +10264,12 @@ export type TenantUpdateWithoutResidentsInput = {
   propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUpdateManyWithoutTenantNestedInput
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -9898,7 +10368,1740 @@ export type TenantUncheckedUpdateWithoutResidentsInput = {
   propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
+  leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
+  leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedUpdateManyWithoutTenantNestedInput
+  tenancySettings?: Prisma.TenancySettingsUncheckedUpdateOneWithoutTenantNestedInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUncheckedUpdateManyWithoutTenantNestedInput
+  crmContacts?: Prisma.CrmContactUncheckedUpdateManyWithoutTenantNestedInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  crmLeads?: Prisma.CrmLeadUncheckedUpdateManyWithoutTenantNestedInput
+  crmActivities?: Prisma.CrmActivityUncheckedUpdateManyWithoutTenantNestedInput
+  crmInvoices?: Prisma.CrmInvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  crmPayments?: Prisma.CrmPaymentUncheckedUpdateManyWithoutTenantNestedInput
+  accountingAccounts?: Prisma.AccountingAccountUncheckedUpdateManyWithoutTenantNestedInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUncheckedUpdateManyWithoutTenantNestedInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUncheckedUpdateManyWithoutTenantNestedInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUncheckedUpdateManyWithoutTenantNestedInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUncheckedUpdateManyWithoutTenantNestedInput
+  accountingSettings?: Prisma.AccountingSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  hrDepartments?: Prisma.HrDepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployees?: Prisma.HrEmployeeUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaShares?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutTenantNestedInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUncheckedUpdateManyWithoutTenantNestedInput
+  hrPayslips?: Prisma.HrPayslipUncheckedUpdateManyWithoutTenantNestedInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedUpdateManyWithoutTenantNestedInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedUpdateManyWithoutTenantNestedInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUncheckedUpdateManyWithoutTenantNestedInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUncheckedUpdateManyWithoutTenantNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutTenantNestedInput
+  projectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutTenantNestedInput
+  projectExpenses?: Prisma.ProjectExpenseUncheckedUpdateManyWithoutTenantNestedInput
+  projectIncomes?: Prisma.ProjectIncomeUncheckedUpdateManyWithoutTenantNestedInput
+  calendarEntries?: Prisma.CalendarEntryUncheckedUpdateManyWithoutTenantNestedInput
+  chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutTenantNestedInput
+  inAppNotifications?: Prisma.InAppNotificationUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUncheckedUpdateManyWithoutTenantNestedInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutTenantNestedInput
+  aiUsageRecords?: Prisma.AiUsageRecordUncheckedUpdateManyWithoutTenantNestedInput
+  aiAuditLogs?: Prisma.AiAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUncheckedUpdateManyWithoutTenantNestedInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUncheckedUpdateManyWithoutTenantNestedInput
+  smsWallet?: Prisma.SmsWalletUncheckedUpdateOneWithoutTenantNestedInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUncheckedUpdateManyWithoutTenantNestedInput
+  smsSenderIds?: Prisma.SmsSenderIdUncheckedUpdateManyWithoutTenantNestedInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUncheckedUpdateManyWithoutTenantNestedInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUncheckedUpdateManyWithoutTenantNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutResidentDocumentsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  trialEndsAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  industry?: Prisma.IndustryCreateNestedOneWithoutTenantsInput
+  memberships?: Prisma.TenantMembershipCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  addons?: Prisma.TenantAddonCreateNestedManyWithoutTenantInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutTenantInput
+  addonSubscriptions?: Prisma.AddonSubscriptionCreateNestedManyWithoutTenantInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutTenantInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutTenantInput
+  propertyEstates?: Prisma.PropertyEstateCreateNestedManyWithoutTenantInput
+  propertyKindOptions?: Prisma.PropertyKindOptionCreateNestedManyWithoutTenantInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionCreateNestedManyWithoutTenantInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionCreateNestedManyWithoutTenantInput
+  propertyListings?: Prisma.PropertyListingCreateNestedManyWithoutTenantInput
+  owners?: Prisma.OwnerCreateNestedManyWithoutTenantInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutTenantInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentCreateNestedManyWithoutTenantInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
+  residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
+  residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
+  leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
+  leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionCreateNestedManyWithoutTenantInput
+  tenancySettings?: Prisma.TenancySettingsCreateNestedOneWithoutTenantInput
+  crmPipelineStages?: Prisma.CrmPipelineStageCreateNestedManyWithoutTenantInput
+  crmContacts?: Prisma.CrmContactCreateNestedManyWithoutTenantInput
+  crmContactDocuments?: Prisma.CrmContactDocumentCreateNestedManyWithoutTenantInput
+  crmLeads?: Prisma.CrmLeadCreateNestedManyWithoutTenantInput
+  crmActivities?: Prisma.CrmActivityCreateNestedManyWithoutTenantInput
+  crmInvoices?: Prisma.CrmInvoiceCreateNestedManyWithoutTenantInput
+  crmPayments?: Prisma.CrmPaymentCreateNestedManyWithoutTenantInput
+  accountingAccounts?: Prisma.AccountingAccountCreateNestedManyWithoutTenantInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryCreateNestedManyWithoutTenantInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineCreateNestedManyWithoutTenantInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountCreateNestedManyWithoutTenantInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionCreateNestedManyWithoutTenantInput
+  accountingSettings?: Prisma.AccountingSettingsCreateNestedOneWithoutTenantInput
+  hrDepartments?: Prisma.HrDepartmentCreateNestedManyWithoutTenantInput
+  hrEmployees?: Prisma.HrEmployeeCreateNestedManyWithoutTenantInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentCreateNestedManyWithoutTenantInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareCreateNestedManyWithoutTenantInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderCreateNestedManyWithoutTenantInput
+  tenantMediaFiles?: Prisma.TenantMediaFileCreateNestedManyWithoutTenantInput
+  tenantMediaShares?: Prisma.TenantMediaShareCreateNestedManyWithoutTenantInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationCreateNestedManyWithoutTenantInput
+  hrPayslips?: Prisma.HrPayslipCreateNestedManyWithoutTenantInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeCreateNestedManyWithoutTenantInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
+  payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefCreateNestedManyWithoutTenantInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionCreateNestedManyWithoutTenantInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureCreateNestedManyWithoutTenantInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutTenantInput
+  projectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutTenantInput
+  projectExpenses?: Prisma.ProjectExpenseCreateNestedManyWithoutTenantInput
+  projectIncomes?: Prisma.ProjectIncomeCreateNestedManyWithoutTenantInput
+  calendarEntries?: Prisma.CalendarEntryCreateNestedManyWithoutTenantInput
+  chatRooms?: Prisma.ChatRoomCreateNestedManyWithoutTenantInput
+  inAppNotifications?: Prisma.InAppNotificationCreateNestedManyWithoutTenantInput
+  propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutTenantInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryCreateNestedManyWithoutTenantInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentCreateNestedManyWithoutTenantInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionCreateNestedManyWithoutTenantInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutCreateNestedManyWithoutTenantInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitCreateNestedManyWithoutTenantInput
+  aiTenantSettings?: Prisma.AiTenantSettingsCreateNestedOneWithoutTenantInput
+  aiConversations?: Prisma.AiConversationCreateNestedManyWithoutTenantInput
+  aiUsageRecords?: Prisma.AiUsageRecordCreateNestedManyWithoutTenantInput
+  aiAuditLogs?: Prisma.AiAuditLogCreateNestedManyWithoutTenantInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentCreateNestedManyWithoutTenantInput
+  aiCreditBalances?: Prisma.AiCreditBalanceCreateNestedManyWithoutTenantInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionCreateNestedManyWithoutTenantInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogCreateNestedManyWithoutTenantInput
+  smsWallet?: Prisma.SmsWalletCreateNestedOneWithoutTenantInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupCreateNestedManyWithoutTenantInput
+  smsSenderIds?: Prisma.SmsSenderIdCreateNestedManyWithoutTenantInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageCreateNestedManyWithoutTenantInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleCreateNestedManyWithoutTenantInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutResidentDocumentsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  industryId?: string | null
+  trialEndsAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  memberships?: Prisma.TenantMembershipUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  addons?: Prisma.TenantAddonUncheckedCreateNestedManyWithoutTenantInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutTenantInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutTenantInput
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutTenantInput
+  propertyEstates?: Prisma.PropertyEstateUncheckedCreateNestedManyWithoutTenantInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyListings?: Prisma.PropertyListingUncheckedCreateNestedManyWithoutTenantInput
+  owners?: Prisma.OwnerUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
+  leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
+  leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedCreateNestedManyWithoutTenantInput
+  tenancySettings?: Prisma.TenancySettingsUncheckedCreateNestedOneWithoutTenantInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUncheckedCreateNestedManyWithoutTenantInput
+  crmContacts?: Prisma.CrmContactUncheckedCreateNestedManyWithoutTenantInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUncheckedCreateNestedManyWithoutTenantInput
+  crmLeads?: Prisma.CrmLeadUncheckedCreateNestedManyWithoutTenantInput
+  crmActivities?: Prisma.CrmActivityUncheckedCreateNestedManyWithoutTenantInput
+  crmInvoices?: Prisma.CrmInvoiceUncheckedCreateNestedManyWithoutTenantInput
+  crmPayments?: Prisma.CrmPaymentUncheckedCreateNestedManyWithoutTenantInput
+  accountingAccounts?: Prisma.AccountingAccountUncheckedCreateNestedManyWithoutTenantInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUncheckedCreateNestedManyWithoutTenantInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUncheckedCreateNestedManyWithoutTenantInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUncheckedCreateNestedManyWithoutTenantInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUncheckedCreateNestedManyWithoutTenantInput
+  accountingSettings?: Prisma.AccountingSettingsUncheckedCreateNestedOneWithoutTenantInput
+  hrDepartments?: Prisma.HrDepartmentUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployees?: Prisma.HrEmployeeUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaShares?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutTenantInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUncheckedCreateNestedManyWithoutTenantInput
+  hrPayslips?: Prisma.HrPayslipUncheckedCreateNestedManyWithoutTenantInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedCreateNestedManyWithoutTenantInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedCreateNestedManyWithoutTenantInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUncheckedCreateNestedManyWithoutTenantInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUncheckedCreateNestedManyWithoutTenantInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutTenantInput
+  projectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutTenantInput
+  projectExpenses?: Prisma.ProjectExpenseUncheckedCreateNestedManyWithoutTenantInput
+  projectIncomes?: Prisma.ProjectIncomeUncheckedCreateNestedManyWithoutTenantInput
+  calendarEntries?: Prisma.CalendarEntryUncheckedCreateNestedManyWithoutTenantInput
+  chatRooms?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutTenantInput
+  inAppNotifications?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUncheckedCreateNestedManyWithoutTenantInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUncheckedCreateNestedOneWithoutTenantInput
+  aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutTenantInput
+  aiUsageRecords?: Prisma.AiUsageRecordUncheckedCreateNestedManyWithoutTenantInput
+  aiAuditLogs?: Prisma.AiAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUncheckedCreateNestedManyWithoutTenantInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUncheckedCreateNestedManyWithoutTenantInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUncheckedCreateNestedManyWithoutTenantInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUncheckedCreateNestedManyWithoutTenantInput
+  smsWallet?: Prisma.SmsWalletUncheckedCreateNestedOneWithoutTenantInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUncheckedCreateNestedManyWithoutTenantInput
+  smsSenderIds?: Prisma.SmsSenderIdUncheckedCreateNestedManyWithoutTenantInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUncheckedCreateNestedManyWithoutTenantInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUncheckedCreateNestedManyWithoutTenantInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutResidentDocumentsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutResidentDocumentsInput, Prisma.TenantUncheckedCreateWithoutResidentDocumentsInput>
+}
+
+export type TenantUpsertWithoutResidentDocumentsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutResidentDocumentsInput, Prisma.TenantUncheckedUpdateWithoutResidentDocumentsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutResidentDocumentsInput, Prisma.TenantUncheckedCreateWithoutResidentDocumentsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutResidentDocumentsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutResidentDocumentsInput, Prisma.TenantUncheckedUpdateWithoutResidentDocumentsInput>
+}
+
+export type TenantUpdateWithoutResidentDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  industry?: Prisma.IndustryUpdateOneWithoutTenantsNestedInput
+  memberships?: Prisma.TenantMembershipUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  addons?: Prisma.TenantAddonUpdateManyWithoutTenantNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutTenantNestedInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUpdateManyWithoutTenantNestedInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutTenantNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutTenantNestedInput
+  propertyEstates?: Prisma.PropertyEstateUpdateManyWithoutTenantNestedInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUpdateManyWithoutTenantNestedInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUpdateManyWithoutTenantNestedInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUpdateManyWithoutTenantNestedInput
+  propertyListings?: Prisma.PropertyListingUpdateManyWithoutTenantNestedInput
+  owners?: Prisma.OwnerUpdateManyWithoutTenantNestedInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUpdateManyWithoutTenantNestedInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUpdateManyWithoutTenantNestedInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
+  residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
+  residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
+  leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
+  leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUpdateManyWithoutTenantNestedInput
+  tenancySettings?: Prisma.TenancySettingsUpdateOneWithoutTenantNestedInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUpdateManyWithoutTenantNestedInput
+  crmContacts?: Prisma.CrmContactUpdateManyWithoutTenantNestedInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUpdateManyWithoutTenantNestedInput
+  crmLeads?: Prisma.CrmLeadUpdateManyWithoutTenantNestedInput
+  crmActivities?: Prisma.CrmActivityUpdateManyWithoutTenantNestedInput
+  crmInvoices?: Prisma.CrmInvoiceUpdateManyWithoutTenantNestedInput
+  crmPayments?: Prisma.CrmPaymentUpdateManyWithoutTenantNestedInput
+  accountingAccounts?: Prisma.AccountingAccountUpdateManyWithoutTenantNestedInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUpdateManyWithoutTenantNestedInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUpdateManyWithoutTenantNestedInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUpdateManyWithoutTenantNestedInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUpdateManyWithoutTenantNestedInput
+  accountingSettings?: Prisma.AccountingSettingsUpdateOneWithoutTenantNestedInput
+  hrDepartments?: Prisma.HrDepartmentUpdateManyWithoutTenantNestedInput
+  hrEmployees?: Prisma.HrEmployeeUpdateManyWithoutTenantNestedInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUpdateManyWithoutTenantNestedInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUpdateManyWithoutTenantNestedInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUpdateManyWithoutTenantNestedInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUpdateManyWithoutTenantNestedInput
+  tenantMediaShares?: Prisma.TenantMediaShareUpdateManyWithoutTenantNestedInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUpdateManyWithoutTenantNestedInput
+  hrPayslips?: Prisma.HrPayslipUpdateManyWithoutTenantNestedInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUpdateManyWithoutTenantNestedInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUpdateManyWithoutTenantNestedInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUpdateManyWithoutTenantNestedInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUpdateManyWithoutTenantNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutTenantNestedInput
+  projectTasks?: Prisma.ProjectTaskUpdateManyWithoutTenantNestedInput
+  projectExpenses?: Prisma.ProjectExpenseUpdateManyWithoutTenantNestedInput
+  projectIncomes?: Prisma.ProjectIncomeUpdateManyWithoutTenantNestedInput
+  calendarEntries?: Prisma.CalendarEntryUpdateManyWithoutTenantNestedInput
+  chatRooms?: Prisma.ChatRoomUpdateManyWithoutTenantNestedInput
+  inAppNotifications?: Prisma.InAppNotificationUpdateManyWithoutTenantNestedInput
+  propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutTenantNestedInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUpdateManyWithoutTenantNestedInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUpdateManyWithoutTenantNestedInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUpdateManyWithoutTenantNestedInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUpdateManyWithoutTenantNestedInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUpdateManyWithoutTenantNestedInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUpdateOneWithoutTenantNestedInput
+  aiConversations?: Prisma.AiConversationUpdateManyWithoutTenantNestedInput
+  aiUsageRecords?: Prisma.AiUsageRecordUpdateManyWithoutTenantNestedInput
+  aiAuditLogs?: Prisma.AiAuditLogUpdateManyWithoutTenantNestedInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUpdateManyWithoutTenantNestedInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUpdateManyWithoutTenantNestedInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUpdateManyWithoutTenantNestedInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUpdateManyWithoutTenantNestedInput
+  smsWallet?: Prisma.SmsWalletUpdateOneWithoutTenantNestedInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUpdateManyWithoutTenantNestedInput
+  smsSenderIds?: Prisma.SmsSenderIdUpdateManyWithoutTenantNestedInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUpdateManyWithoutTenantNestedInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUpdateManyWithoutTenantNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutResidentDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  memberships?: Prisma.TenantMembershipUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  addons?: Prisma.TenantAddonUncheckedUpdateManyWithoutTenantNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutTenantNestedInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutTenantNestedInput
+  propertyEstates?: Prisma.PropertyEstateUncheckedUpdateManyWithoutTenantNestedInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyListings?: Prisma.PropertyListingUncheckedUpdateManyWithoutTenantNestedInput
+  owners?: Prisma.OwnerUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
+  leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
+  leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedUpdateManyWithoutTenantNestedInput
+  tenancySettings?: Prisma.TenancySettingsUncheckedUpdateOneWithoutTenantNestedInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUncheckedUpdateManyWithoutTenantNestedInput
+  crmContacts?: Prisma.CrmContactUncheckedUpdateManyWithoutTenantNestedInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  crmLeads?: Prisma.CrmLeadUncheckedUpdateManyWithoutTenantNestedInput
+  crmActivities?: Prisma.CrmActivityUncheckedUpdateManyWithoutTenantNestedInput
+  crmInvoices?: Prisma.CrmInvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  crmPayments?: Prisma.CrmPaymentUncheckedUpdateManyWithoutTenantNestedInput
+  accountingAccounts?: Prisma.AccountingAccountUncheckedUpdateManyWithoutTenantNestedInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUncheckedUpdateManyWithoutTenantNestedInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUncheckedUpdateManyWithoutTenantNestedInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUncheckedUpdateManyWithoutTenantNestedInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUncheckedUpdateManyWithoutTenantNestedInput
+  accountingSettings?: Prisma.AccountingSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  hrDepartments?: Prisma.HrDepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployees?: Prisma.HrEmployeeUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaShares?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutTenantNestedInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUncheckedUpdateManyWithoutTenantNestedInput
+  hrPayslips?: Prisma.HrPayslipUncheckedUpdateManyWithoutTenantNestedInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedUpdateManyWithoutTenantNestedInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedUpdateManyWithoutTenantNestedInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUncheckedUpdateManyWithoutTenantNestedInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUncheckedUpdateManyWithoutTenantNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutTenantNestedInput
+  projectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutTenantNestedInput
+  projectExpenses?: Prisma.ProjectExpenseUncheckedUpdateManyWithoutTenantNestedInput
+  projectIncomes?: Prisma.ProjectIncomeUncheckedUpdateManyWithoutTenantNestedInput
+  calendarEntries?: Prisma.CalendarEntryUncheckedUpdateManyWithoutTenantNestedInput
+  chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutTenantNestedInput
+  inAppNotifications?: Prisma.InAppNotificationUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUncheckedUpdateManyWithoutTenantNestedInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutTenantNestedInput
+  aiUsageRecords?: Prisma.AiUsageRecordUncheckedUpdateManyWithoutTenantNestedInput
+  aiAuditLogs?: Prisma.AiAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUncheckedUpdateManyWithoutTenantNestedInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUncheckedUpdateManyWithoutTenantNestedInput
+  smsWallet?: Prisma.SmsWalletUncheckedUpdateOneWithoutTenantNestedInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUncheckedUpdateManyWithoutTenantNestedInput
+  smsSenderIds?: Prisma.SmsSenderIdUncheckedUpdateManyWithoutTenantNestedInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUncheckedUpdateManyWithoutTenantNestedInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUncheckedUpdateManyWithoutTenantNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutMaintenanceRequestsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  trialEndsAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  industry?: Prisma.IndustryCreateNestedOneWithoutTenantsInput
+  memberships?: Prisma.TenantMembershipCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  addons?: Prisma.TenantAddonCreateNestedManyWithoutTenantInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutTenantInput
+  addonSubscriptions?: Prisma.AddonSubscriptionCreateNestedManyWithoutTenantInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutTenantInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutTenantInput
+  propertyEstates?: Prisma.PropertyEstateCreateNestedManyWithoutTenantInput
+  propertyKindOptions?: Prisma.PropertyKindOptionCreateNestedManyWithoutTenantInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionCreateNestedManyWithoutTenantInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionCreateNestedManyWithoutTenantInput
+  propertyListings?: Prisma.PropertyListingCreateNestedManyWithoutTenantInput
+  owners?: Prisma.OwnerCreateNestedManyWithoutTenantInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutTenantInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentCreateNestedManyWithoutTenantInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
+  residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
+  residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
+  leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
+  leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionCreateNestedManyWithoutTenantInput
+  tenancySettings?: Prisma.TenancySettingsCreateNestedOneWithoutTenantInput
+  crmPipelineStages?: Prisma.CrmPipelineStageCreateNestedManyWithoutTenantInput
+  crmContacts?: Prisma.CrmContactCreateNestedManyWithoutTenantInput
+  crmContactDocuments?: Prisma.CrmContactDocumentCreateNestedManyWithoutTenantInput
+  crmLeads?: Prisma.CrmLeadCreateNestedManyWithoutTenantInput
+  crmActivities?: Prisma.CrmActivityCreateNestedManyWithoutTenantInput
+  crmInvoices?: Prisma.CrmInvoiceCreateNestedManyWithoutTenantInput
+  crmPayments?: Prisma.CrmPaymentCreateNestedManyWithoutTenantInput
+  accountingAccounts?: Prisma.AccountingAccountCreateNestedManyWithoutTenantInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryCreateNestedManyWithoutTenantInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineCreateNestedManyWithoutTenantInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountCreateNestedManyWithoutTenantInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionCreateNestedManyWithoutTenantInput
+  accountingSettings?: Prisma.AccountingSettingsCreateNestedOneWithoutTenantInput
+  hrDepartments?: Prisma.HrDepartmentCreateNestedManyWithoutTenantInput
+  hrEmployees?: Prisma.HrEmployeeCreateNestedManyWithoutTenantInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentCreateNestedManyWithoutTenantInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareCreateNestedManyWithoutTenantInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderCreateNestedManyWithoutTenantInput
+  tenantMediaFiles?: Prisma.TenantMediaFileCreateNestedManyWithoutTenantInput
+  tenantMediaShares?: Prisma.TenantMediaShareCreateNestedManyWithoutTenantInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationCreateNestedManyWithoutTenantInput
+  hrPayslips?: Prisma.HrPayslipCreateNestedManyWithoutTenantInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeCreateNestedManyWithoutTenantInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
+  payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefCreateNestedManyWithoutTenantInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionCreateNestedManyWithoutTenantInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureCreateNestedManyWithoutTenantInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutTenantInput
+  projectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutTenantInput
+  projectExpenses?: Prisma.ProjectExpenseCreateNestedManyWithoutTenantInput
+  projectIncomes?: Prisma.ProjectIncomeCreateNestedManyWithoutTenantInput
+  calendarEntries?: Prisma.CalendarEntryCreateNestedManyWithoutTenantInput
+  chatRooms?: Prisma.ChatRoomCreateNestedManyWithoutTenantInput
+  inAppNotifications?: Prisma.InAppNotificationCreateNestedManyWithoutTenantInput
+  propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutTenantInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryCreateNestedManyWithoutTenantInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentCreateNestedManyWithoutTenantInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionCreateNestedManyWithoutTenantInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutCreateNestedManyWithoutTenantInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitCreateNestedManyWithoutTenantInput
+  aiTenantSettings?: Prisma.AiTenantSettingsCreateNestedOneWithoutTenantInput
+  aiConversations?: Prisma.AiConversationCreateNestedManyWithoutTenantInput
+  aiUsageRecords?: Prisma.AiUsageRecordCreateNestedManyWithoutTenantInput
+  aiAuditLogs?: Prisma.AiAuditLogCreateNestedManyWithoutTenantInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentCreateNestedManyWithoutTenantInput
+  aiCreditBalances?: Prisma.AiCreditBalanceCreateNestedManyWithoutTenantInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionCreateNestedManyWithoutTenantInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogCreateNestedManyWithoutTenantInput
+  smsWallet?: Prisma.SmsWalletCreateNestedOneWithoutTenantInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupCreateNestedManyWithoutTenantInput
+  smsSenderIds?: Prisma.SmsSenderIdCreateNestedManyWithoutTenantInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageCreateNestedManyWithoutTenantInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleCreateNestedManyWithoutTenantInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutMaintenanceRequestsInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  industryId?: string | null
+  trialEndsAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  memberships?: Prisma.TenantMembershipUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  addons?: Prisma.TenantAddonUncheckedCreateNestedManyWithoutTenantInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutTenantInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutTenantInput
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutTenantInput
+  propertyEstates?: Prisma.PropertyEstateUncheckedCreateNestedManyWithoutTenantInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyListings?: Prisma.PropertyListingUncheckedCreateNestedManyWithoutTenantInput
+  owners?: Prisma.OwnerUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
+  leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
+  leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedCreateNestedManyWithoutTenantInput
+  tenancySettings?: Prisma.TenancySettingsUncheckedCreateNestedOneWithoutTenantInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUncheckedCreateNestedManyWithoutTenantInput
+  crmContacts?: Prisma.CrmContactUncheckedCreateNestedManyWithoutTenantInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUncheckedCreateNestedManyWithoutTenantInput
+  crmLeads?: Prisma.CrmLeadUncheckedCreateNestedManyWithoutTenantInput
+  crmActivities?: Prisma.CrmActivityUncheckedCreateNestedManyWithoutTenantInput
+  crmInvoices?: Prisma.CrmInvoiceUncheckedCreateNestedManyWithoutTenantInput
+  crmPayments?: Prisma.CrmPaymentUncheckedCreateNestedManyWithoutTenantInput
+  accountingAccounts?: Prisma.AccountingAccountUncheckedCreateNestedManyWithoutTenantInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUncheckedCreateNestedManyWithoutTenantInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUncheckedCreateNestedManyWithoutTenantInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUncheckedCreateNestedManyWithoutTenantInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUncheckedCreateNestedManyWithoutTenantInput
+  accountingSettings?: Prisma.AccountingSettingsUncheckedCreateNestedOneWithoutTenantInput
+  hrDepartments?: Prisma.HrDepartmentUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployees?: Prisma.HrEmployeeUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaShares?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutTenantInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUncheckedCreateNestedManyWithoutTenantInput
+  hrPayslips?: Prisma.HrPayslipUncheckedCreateNestedManyWithoutTenantInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedCreateNestedManyWithoutTenantInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedCreateNestedManyWithoutTenantInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUncheckedCreateNestedManyWithoutTenantInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUncheckedCreateNestedManyWithoutTenantInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutTenantInput
+  projectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutTenantInput
+  projectExpenses?: Prisma.ProjectExpenseUncheckedCreateNestedManyWithoutTenantInput
+  projectIncomes?: Prisma.ProjectIncomeUncheckedCreateNestedManyWithoutTenantInput
+  calendarEntries?: Prisma.CalendarEntryUncheckedCreateNestedManyWithoutTenantInput
+  chatRooms?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutTenantInput
+  inAppNotifications?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUncheckedCreateNestedManyWithoutTenantInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUncheckedCreateNestedOneWithoutTenantInput
+  aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutTenantInput
+  aiUsageRecords?: Prisma.AiUsageRecordUncheckedCreateNestedManyWithoutTenantInput
+  aiAuditLogs?: Prisma.AiAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUncheckedCreateNestedManyWithoutTenantInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUncheckedCreateNestedManyWithoutTenantInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUncheckedCreateNestedManyWithoutTenantInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUncheckedCreateNestedManyWithoutTenantInput
+  smsWallet?: Prisma.SmsWalletUncheckedCreateNestedOneWithoutTenantInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUncheckedCreateNestedManyWithoutTenantInput
+  smsSenderIds?: Prisma.SmsSenderIdUncheckedCreateNestedManyWithoutTenantInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUncheckedCreateNestedManyWithoutTenantInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUncheckedCreateNestedManyWithoutTenantInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutMaintenanceRequestsInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutMaintenanceRequestsInput, Prisma.TenantUncheckedCreateWithoutMaintenanceRequestsInput>
+}
+
+export type TenantUpsertWithoutMaintenanceRequestsInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutMaintenanceRequestsInput, Prisma.TenantUncheckedUpdateWithoutMaintenanceRequestsInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutMaintenanceRequestsInput, Prisma.TenantUncheckedCreateWithoutMaintenanceRequestsInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutMaintenanceRequestsInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutMaintenanceRequestsInput, Prisma.TenantUncheckedUpdateWithoutMaintenanceRequestsInput>
+}
+
+export type TenantUpdateWithoutMaintenanceRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  industry?: Prisma.IndustryUpdateOneWithoutTenantsNestedInput
+  memberships?: Prisma.TenantMembershipUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  addons?: Prisma.TenantAddonUpdateManyWithoutTenantNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutTenantNestedInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUpdateManyWithoutTenantNestedInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutTenantNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutTenantNestedInput
+  propertyEstates?: Prisma.PropertyEstateUpdateManyWithoutTenantNestedInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUpdateManyWithoutTenantNestedInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUpdateManyWithoutTenantNestedInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUpdateManyWithoutTenantNestedInput
+  propertyListings?: Prisma.PropertyListingUpdateManyWithoutTenantNestedInput
+  owners?: Prisma.OwnerUpdateManyWithoutTenantNestedInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUpdateManyWithoutTenantNestedInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUpdateManyWithoutTenantNestedInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
+  residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
+  residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
+  leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
+  leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUpdateManyWithoutTenantNestedInput
+  tenancySettings?: Prisma.TenancySettingsUpdateOneWithoutTenantNestedInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUpdateManyWithoutTenantNestedInput
+  crmContacts?: Prisma.CrmContactUpdateManyWithoutTenantNestedInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUpdateManyWithoutTenantNestedInput
+  crmLeads?: Prisma.CrmLeadUpdateManyWithoutTenantNestedInput
+  crmActivities?: Prisma.CrmActivityUpdateManyWithoutTenantNestedInput
+  crmInvoices?: Prisma.CrmInvoiceUpdateManyWithoutTenantNestedInput
+  crmPayments?: Prisma.CrmPaymentUpdateManyWithoutTenantNestedInput
+  accountingAccounts?: Prisma.AccountingAccountUpdateManyWithoutTenantNestedInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUpdateManyWithoutTenantNestedInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUpdateManyWithoutTenantNestedInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUpdateManyWithoutTenantNestedInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUpdateManyWithoutTenantNestedInput
+  accountingSettings?: Prisma.AccountingSettingsUpdateOneWithoutTenantNestedInput
+  hrDepartments?: Prisma.HrDepartmentUpdateManyWithoutTenantNestedInput
+  hrEmployees?: Prisma.HrEmployeeUpdateManyWithoutTenantNestedInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUpdateManyWithoutTenantNestedInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUpdateManyWithoutTenantNestedInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUpdateManyWithoutTenantNestedInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUpdateManyWithoutTenantNestedInput
+  tenantMediaShares?: Prisma.TenantMediaShareUpdateManyWithoutTenantNestedInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUpdateManyWithoutTenantNestedInput
+  hrPayslips?: Prisma.HrPayslipUpdateManyWithoutTenantNestedInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUpdateManyWithoutTenantNestedInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUpdateManyWithoutTenantNestedInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUpdateManyWithoutTenantNestedInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUpdateManyWithoutTenantNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutTenantNestedInput
+  projectTasks?: Prisma.ProjectTaskUpdateManyWithoutTenantNestedInput
+  projectExpenses?: Prisma.ProjectExpenseUpdateManyWithoutTenantNestedInput
+  projectIncomes?: Prisma.ProjectIncomeUpdateManyWithoutTenantNestedInput
+  calendarEntries?: Prisma.CalendarEntryUpdateManyWithoutTenantNestedInput
+  chatRooms?: Prisma.ChatRoomUpdateManyWithoutTenantNestedInput
+  inAppNotifications?: Prisma.InAppNotificationUpdateManyWithoutTenantNestedInput
+  propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutTenantNestedInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUpdateManyWithoutTenantNestedInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUpdateManyWithoutTenantNestedInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUpdateManyWithoutTenantNestedInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUpdateManyWithoutTenantNestedInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUpdateManyWithoutTenantNestedInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUpdateOneWithoutTenantNestedInput
+  aiConversations?: Prisma.AiConversationUpdateManyWithoutTenantNestedInput
+  aiUsageRecords?: Prisma.AiUsageRecordUpdateManyWithoutTenantNestedInput
+  aiAuditLogs?: Prisma.AiAuditLogUpdateManyWithoutTenantNestedInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUpdateManyWithoutTenantNestedInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUpdateManyWithoutTenantNestedInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUpdateManyWithoutTenantNestedInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUpdateManyWithoutTenantNestedInput
+  smsWallet?: Prisma.SmsWalletUpdateOneWithoutTenantNestedInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUpdateManyWithoutTenantNestedInput
+  smsSenderIds?: Prisma.SmsSenderIdUpdateManyWithoutTenantNestedInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUpdateManyWithoutTenantNestedInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUpdateManyWithoutTenantNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutMaintenanceRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  memberships?: Prisma.TenantMembershipUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  addons?: Prisma.TenantAddonUncheckedUpdateManyWithoutTenantNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutTenantNestedInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutTenantNestedInput
+  propertyEstates?: Prisma.PropertyEstateUncheckedUpdateManyWithoutTenantNestedInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyListings?: Prisma.PropertyListingUncheckedUpdateManyWithoutTenantNestedInput
+  owners?: Prisma.OwnerUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
+  leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
+  leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedUpdateManyWithoutTenantNestedInput
+  tenancySettings?: Prisma.TenancySettingsUncheckedUpdateOneWithoutTenantNestedInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUncheckedUpdateManyWithoutTenantNestedInput
+  crmContacts?: Prisma.CrmContactUncheckedUpdateManyWithoutTenantNestedInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  crmLeads?: Prisma.CrmLeadUncheckedUpdateManyWithoutTenantNestedInput
+  crmActivities?: Prisma.CrmActivityUncheckedUpdateManyWithoutTenantNestedInput
+  crmInvoices?: Prisma.CrmInvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  crmPayments?: Prisma.CrmPaymentUncheckedUpdateManyWithoutTenantNestedInput
+  accountingAccounts?: Prisma.AccountingAccountUncheckedUpdateManyWithoutTenantNestedInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUncheckedUpdateManyWithoutTenantNestedInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUncheckedUpdateManyWithoutTenantNestedInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUncheckedUpdateManyWithoutTenantNestedInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUncheckedUpdateManyWithoutTenantNestedInput
+  accountingSettings?: Prisma.AccountingSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  hrDepartments?: Prisma.HrDepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployees?: Prisma.HrEmployeeUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaShares?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutTenantNestedInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUncheckedUpdateManyWithoutTenantNestedInput
+  hrPayslips?: Prisma.HrPayslipUncheckedUpdateManyWithoutTenantNestedInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedUpdateManyWithoutTenantNestedInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedUpdateManyWithoutTenantNestedInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUncheckedUpdateManyWithoutTenantNestedInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUncheckedUpdateManyWithoutTenantNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutTenantNestedInput
+  projectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutTenantNestedInput
+  projectExpenses?: Prisma.ProjectExpenseUncheckedUpdateManyWithoutTenantNestedInput
+  projectIncomes?: Prisma.ProjectIncomeUncheckedUpdateManyWithoutTenantNestedInput
+  calendarEntries?: Prisma.CalendarEntryUncheckedUpdateManyWithoutTenantNestedInput
+  chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutTenantNestedInput
+  inAppNotifications?: Prisma.InAppNotificationUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUncheckedUpdateManyWithoutTenantNestedInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutTenantNestedInput
+  aiUsageRecords?: Prisma.AiUsageRecordUncheckedUpdateManyWithoutTenantNestedInput
+  aiAuditLogs?: Prisma.AiAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUncheckedUpdateManyWithoutTenantNestedInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUncheckedUpdateManyWithoutTenantNestedInput
+  smsWallet?: Prisma.SmsWalletUncheckedUpdateOneWithoutTenantNestedInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUncheckedUpdateManyWithoutTenantNestedInput
+  smsSenderIds?: Prisma.SmsSenderIdUncheckedUpdateManyWithoutTenantNestedInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUncheckedUpdateManyWithoutTenantNestedInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUncheckedUpdateManyWithoutTenantNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutMaintenanceMessagesInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  trialEndsAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  industry?: Prisma.IndustryCreateNestedOneWithoutTenantsInput
+  memberships?: Prisma.TenantMembershipCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  addons?: Prisma.TenantAddonCreateNestedManyWithoutTenantInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutTenantInput
+  addonSubscriptions?: Prisma.AddonSubscriptionCreateNestedManyWithoutTenantInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutTenantInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutTenantInput
+  propertyEstates?: Prisma.PropertyEstateCreateNestedManyWithoutTenantInput
+  propertyKindOptions?: Prisma.PropertyKindOptionCreateNestedManyWithoutTenantInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionCreateNestedManyWithoutTenantInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionCreateNestedManyWithoutTenantInput
+  propertyListings?: Prisma.PropertyListingCreateNestedManyWithoutTenantInput
+  owners?: Prisma.OwnerCreateNestedManyWithoutTenantInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutTenantInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentCreateNestedManyWithoutTenantInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
+  residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
+  residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
+  leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
+  leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionCreateNestedManyWithoutTenantInput
+  tenancySettings?: Prisma.TenancySettingsCreateNestedOneWithoutTenantInput
+  crmPipelineStages?: Prisma.CrmPipelineStageCreateNestedManyWithoutTenantInput
+  crmContacts?: Prisma.CrmContactCreateNestedManyWithoutTenantInput
+  crmContactDocuments?: Prisma.CrmContactDocumentCreateNestedManyWithoutTenantInput
+  crmLeads?: Prisma.CrmLeadCreateNestedManyWithoutTenantInput
+  crmActivities?: Prisma.CrmActivityCreateNestedManyWithoutTenantInput
+  crmInvoices?: Prisma.CrmInvoiceCreateNestedManyWithoutTenantInput
+  crmPayments?: Prisma.CrmPaymentCreateNestedManyWithoutTenantInput
+  accountingAccounts?: Prisma.AccountingAccountCreateNestedManyWithoutTenantInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryCreateNestedManyWithoutTenantInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineCreateNestedManyWithoutTenantInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountCreateNestedManyWithoutTenantInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionCreateNestedManyWithoutTenantInput
+  accountingSettings?: Prisma.AccountingSettingsCreateNestedOneWithoutTenantInput
+  hrDepartments?: Prisma.HrDepartmentCreateNestedManyWithoutTenantInput
+  hrEmployees?: Prisma.HrEmployeeCreateNestedManyWithoutTenantInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentCreateNestedManyWithoutTenantInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareCreateNestedManyWithoutTenantInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderCreateNestedManyWithoutTenantInput
+  tenantMediaFiles?: Prisma.TenantMediaFileCreateNestedManyWithoutTenantInput
+  tenantMediaShares?: Prisma.TenantMediaShareCreateNestedManyWithoutTenantInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationCreateNestedManyWithoutTenantInput
+  hrPayslips?: Prisma.HrPayslipCreateNestedManyWithoutTenantInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeCreateNestedManyWithoutTenantInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
+  payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefCreateNestedManyWithoutTenantInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionCreateNestedManyWithoutTenantInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureCreateNestedManyWithoutTenantInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutTenantInput
+  projectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutTenantInput
+  projectExpenses?: Prisma.ProjectExpenseCreateNestedManyWithoutTenantInput
+  projectIncomes?: Prisma.ProjectIncomeCreateNestedManyWithoutTenantInput
+  calendarEntries?: Prisma.CalendarEntryCreateNestedManyWithoutTenantInput
+  chatRooms?: Prisma.ChatRoomCreateNestedManyWithoutTenantInput
+  inAppNotifications?: Prisma.InAppNotificationCreateNestedManyWithoutTenantInput
+  propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutTenantInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryCreateNestedManyWithoutTenantInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentCreateNestedManyWithoutTenantInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionCreateNestedManyWithoutTenantInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutCreateNestedManyWithoutTenantInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitCreateNestedManyWithoutTenantInput
+  aiTenantSettings?: Prisma.AiTenantSettingsCreateNestedOneWithoutTenantInput
+  aiConversations?: Prisma.AiConversationCreateNestedManyWithoutTenantInput
+  aiUsageRecords?: Prisma.AiUsageRecordCreateNestedManyWithoutTenantInput
+  aiAuditLogs?: Prisma.AiAuditLogCreateNestedManyWithoutTenantInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentCreateNestedManyWithoutTenantInput
+  aiCreditBalances?: Prisma.AiCreditBalanceCreateNestedManyWithoutTenantInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionCreateNestedManyWithoutTenantInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogCreateNestedManyWithoutTenantInput
+  smsWallet?: Prisma.SmsWalletCreateNestedOneWithoutTenantInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupCreateNestedManyWithoutTenantInput
+  smsSenderIds?: Prisma.SmsSenderIdCreateNestedManyWithoutTenantInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageCreateNestedManyWithoutTenantInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleCreateNestedManyWithoutTenantInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutMaintenanceMessagesInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  industryId?: string | null
+  trialEndsAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  memberships?: Prisma.TenantMembershipUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  addons?: Prisma.TenantAddonUncheckedCreateNestedManyWithoutTenantInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutTenantInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutTenantInput
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutTenantInput
+  propertyEstates?: Prisma.PropertyEstateUncheckedCreateNestedManyWithoutTenantInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyListings?: Prisma.PropertyListingUncheckedCreateNestedManyWithoutTenantInput
+  owners?: Prisma.OwnerUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
+  leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
+  leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedCreateNestedManyWithoutTenantInput
+  tenancySettings?: Prisma.TenancySettingsUncheckedCreateNestedOneWithoutTenantInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUncheckedCreateNestedManyWithoutTenantInput
+  crmContacts?: Prisma.CrmContactUncheckedCreateNestedManyWithoutTenantInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUncheckedCreateNestedManyWithoutTenantInput
+  crmLeads?: Prisma.CrmLeadUncheckedCreateNestedManyWithoutTenantInput
+  crmActivities?: Prisma.CrmActivityUncheckedCreateNestedManyWithoutTenantInput
+  crmInvoices?: Prisma.CrmInvoiceUncheckedCreateNestedManyWithoutTenantInput
+  crmPayments?: Prisma.CrmPaymentUncheckedCreateNestedManyWithoutTenantInput
+  accountingAccounts?: Prisma.AccountingAccountUncheckedCreateNestedManyWithoutTenantInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUncheckedCreateNestedManyWithoutTenantInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUncheckedCreateNestedManyWithoutTenantInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUncheckedCreateNestedManyWithoutTenantInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUncheckedCreateNestedManyWithoutTenantInput
+  accountingSettings?: Prisma.AccountingSettingsUncheckedCreateNestedOneWithoutTenantInput
+  hrDepartments?: Prisma.HrDepartmentUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployees?: Prisma.HrEmployeeUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaShares?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutTenantInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUncheckedCreateNestedManyWithoutTenantInput
+  hrPayslips?: Prisma.HrPayslipUncheckedCreateNestedManyWithoutTenantInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedCreateNestedManyWithoutTenantInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedCreateNestedManyWithoutTenantInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUncheckedCreateNestedManyWithoutTenantInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUncheckedCreateNestedManyWithoutTenantInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutTenantInput
+  projectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutTenantInput
+  projectExpenses?: Prisma.ProjectExpenseUncheckedCreateNestedManyWithoutTenantInput
+  projectIncomes?: Prisma.ProjectIncomeUncheckedCreateNestedManyWithoutTenantInput
+  calendarEntries?: Prisma.CalendarEntryUncheckedCreateNestedManyWithoutTenantInput
+  chatRooms?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutTenantInput
+  inAppNotifications?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUncheckedCreateNestedManyWithoutTenantInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUncheckedCreateNestedOneWithoutTenantInput
+  aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutTenantInput
+  aiUsageRecords?: Prisma.AiUsageRecordUncheckedCreateNestedManyWithoutTenantInput
+  aiAuditLogs?: Prisma.AiAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUncheckedCreateNestedManyWithoutTenantInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUncheckedCreateNestedManyWithoutTenantInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUncheckedCreateNestedManyWithoutTenantInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUncheckedCreateNestedManyWithoutTenantInput
+  smsWallet?: Prisma.SmsWalletUncheckedCreateNestedOneWithoutTenantInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUncheckedCreateNestedManyWithoutTenantInput
+  smsSenderIds?: Prisma.SmsSenderIdUncheckedCreateNestedManyWithoutTenantInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUncheckedCreateNestedManyWithoutTenantInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUncheckedCreateNestedManyWithoutTenantInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutMaintenanceMessagesInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutMaintenanceMessagesInput, Prisma.TenantUncheckedCreateWithoutMaintenanceMessagesInput>
+}
+
+export type TenantUpsertWithoutMaintenanceMessagesInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutMaintenanceMessagesInput, Prisma.TenantUncheckedUpdateWithoutMaintenanceMessagesInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutMaintenanceMessagesInput, Prisma.TenantUncheckedCreateWithoutMaintenanceMessagesInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutMaintenanceMessagesInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutMaintenanceMessagesInput, Prisma.TenantUncheckedUpdateWithoutMaintenanceMessagesInput>
+}
+
+export type TenantUpdateWithoutMaintenanceMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  industry?: Prisma.IndustryUpdateOneWithoutTenantsNestedInput
+  memberships?: Prisma.TenantMembershipUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  addons?: Prisma.TenantAddonUpdateManyWithoutTenantNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutTenantNestedInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUpdateManyWithoutTenantNestedInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutTenantNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutTenantNestedInput
+  propertyEstates?: Prisma.PropertyEstateUpdateManyWithoutTenantNestedInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUpdateManyWithoutTenantNestedInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUpdateManyWithoutTenantNestedInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUpdateManyWithoutTenantNestedInput
+  propertyListings?: Prisma.PropertyListingUpdateManyWithoutTenantNestedInput
+  owners?: Prisma.OwnerUpdateManyWithoutTenantNestedInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUpdateManyWithoutTenantNestedInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUpdateManyWithoutTenantNestedInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
+  residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
+  residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
+  leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
+  leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUpdateManyWithoutTenantNestedInput
+  tenancySettings?: Prisma.TenancySettingsUpdateOneWithoutTenantNestedInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUpdateManyWithoutTenantNestedInput
+  crmContacts?: Prisma.CrmContactUpdateManyWithoutTenantNestedInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUpdateManyWithoutTenantNestedInput
+  crmLeads?: Prisma.CrmLeadUpdateManyWithoutTenantNestedInput
+  crmActivities?: Prisma.CrmActivityUpdateManyWithoutTenantNestedInput
+  crmInvoices?: Prisma.CrmInvoiceUpdateManyWithoutTenantNestedInput
+  crmPayments?: Prisma.CrmPaymentUpdateManyWithoutTenantNestedInput
+  accountingAccounts?: Prisma.AccountingAccountUpdateManyWithoutTenantNestedInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUpdateManyWithoutTenantNestedInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUpdateManyWithoutTenantNestedInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUpdateManyWithoutTenantNestedInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUpdateManyWithoutTenantNestedInput
+  accountingSettings?: Prisma.AccountingSettingsUpdateOneWithoutTenantNestedInput
+  hrDepartments?: Prisma.HrDepartmentUpdateManyWithoutTenantNestedInput
+  hrEmployees?: Prisma.HrEmployeeUpdateManyWithoutTenantNestedInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUpdateManyWithoutTenantNestedInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUpdateManyWithoutTenantNestedInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUpdateManyWithoutTenantNestedInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUpdateManyWithoutTenantNestedInput
+  tenantMediaShares?: Prisma.TenantMediaShareUpdateManyWithoutTenantNestedInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUpdateManyWithoutTenantNestedInput
+  hrPayslips?: Prisma.HrPayslipUpdateManyWithoutTenantNestedInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUpdateManyWithoutTenantNestedInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUpdateManyWithoutTenantNestedInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUpdateManyWithoutTenantNestedInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUpdateManyWithoutTenantNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutTenantNestedInput
+  projectTasks?: Prisma.ProjectTaskUpdateManyWithoutTenantNestedInput
+  projectExpenses?: Prisma.ProjectExpenseUpdateManyWithoutTenantNestedInput
+  projectIncomes?: Prisma.ProjectIncomeUpdateManyWithoutTenantNestedInput
+  calendarEntries?: Prisma.CalendarEntryUpdateManyWithoutTenantNestedInput
+  chatRooms?: Prisma.ChatRoomUpdateManyWithoutTenantNestedInput
+  inAppNotifications?: Prisma.InAppNotificationUpdateManyWithoutTenantNestedInput
+  propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutTenantNestedInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUpdateManyWithoutTenantNestedInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUpdateManyWithoutTenantNestedInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUpdateManyWithoutTenantNestedInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUpdateManyWithoutTenantNestedInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUpdateManyWithoutTenantNestedInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUpdateOneWithoutTenantNestedInput
+  aiConversations?: Prisma.AiConversationUpdateManyWithoutTenantNestedInput
+  aiUsageRecords?: Prisma.AiUsageRecordUpdateManyWithoutTenantNestedInput
+  aiAuditLogs?: Prisma.AiAuditLogUpdateManyWithoutTenantNestedInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUpdateManyWithoutTenantNestedInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUpdateManyWithoutTenantNestedInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUpdateManyWithoutTenantNestedInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUpdateManyWithoutTenantNestedInput
+  smsWallet?: Prisma.SmsWalletUpdateOneWithoutTenantNestedInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUpdateManyWithoutTenantNestedInput
+  smsSenderIds?: Prisma.SmsSenderIdUpdateManyWithoutTenantNestedInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUpdateManyWithoutTenantNestedInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUpdateManyWithoutTenantNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutMaintenanceMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  memberships?: Prisma.TenantMembershipUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  addons?: Prisma.TenantAddonUncheckedUpdateManyWithoutTenantNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutTenantNestedInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutTenantNestedInput
+  propertyEstates?: Prisma.PropertyEstateUncheckedUpdateManyWithoutTenantNestedInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyListings?: Prisma.PropertyListingUncheckedUpdateManyWithoutTenantNestedInput
+  owners?: Prisma.OwnerUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
+  leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
+  leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedUpdateManyWithoutTenantNestedInput
+  tenancySettings?: Prisma.TenancySettingsUncheckedUpdateOneWithoutTenantNestedInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUncheckedUpdateManyWithoutTenantNestedInput
+  crmContacts?: Prisma.CrmContactUncheckedUpdateManyWithoutTenantNestedInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  crmLeads?: Prisma.CrmLeadUncheckedUpdateManyWithoutTenantNestedInput
+  crmActivities?: Prisma.CrmActivityUncheckedUpdateManyWithoutTenantNestedInput
+  crmInvoices?: Prisma.CrmInvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  crmPayments?: Prisma.CrmPaymentUncheckedUpdateManyWithoutTenantNestedInput
+  accountingAccounts?: Prisma.AccountingAccountUncheckedUpdateManyWithoutTenantNestedInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUncheckedUpdateManyWithoutTenantNestedInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUncheckedUpdateManyWithoutTenantNestedInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUncheckedUpdateManyWithoutTenantNestedInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUncheckedUpdateManyWithoutTenantNestedInput
+  accountingSettings?: Prisma.AccountingSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  hrDepartments?: Prisma.HrDepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployees?: Prisma.HrEmployeeUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaShares?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutTenantNestedInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUncheckedUpdateManyWithoutTenantNestedInput
+  hrPayslips?: Prisma.HrPayslipUncheckedUpdateManyWithoutTenantNestedInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedUpdateManyWithoutTenantNestedInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedUpdateManyWithoutTenantNestedInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUncheckedUpdateManyWithoutTenantNestedInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUncheckedUpdateManyWithoutTenantNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutTenantNestedInput
+  projectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutTenantNestedInput
+  projectExpenses?: Prisma.ProjectExpenseUncheckedUpdateManyWithoutTenantNestedInput
+  projectIncomes?: Prisma.ProjectIncomeUncheckedUpdateManyWithoutTenantNestedInput
+  calendarEntries?: Prisma.CalendarEntryUncheckedUpdateManyWithoutTenantNestedInput
+  chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutTenantNestedInput
+  inAppNotifications?: Prisma.InAppNotificationUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUncheckedUpdateManyWithoutTenantNestedInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutTenantNestedInput
+  aiUsageRecords?: Prisma.AiUsageRecordUncheckedUpdateManyWithoutTenantNestedInput
+  aiAuditLogs?: Prisma.AiAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUncheckedUpdateManyWithoutTenantNestedInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUncheckedUpdateManyWithoutTenantNestedInput
+  smsWallet?: Prisma.SmsWalletUncheckedUpdateOneWithoutTenantNestedInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUncheckedUpdateManyWithoutTenantNestedInput
+  smsSenderIds?: Prisma.SmsSenderIdUncheckedUpdateManyWithoutTenantNestedInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUncheckedUpdateManyWithoutTenantNestedInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUncheckedUpdateManyWithoutTenantNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutMaintenanceSchedulesInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  trialEndsAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  industry?: Prisma.IndustryCreateNestedOneWithoutTenantsInput
+  memberships?: Prisma.TenantMembershipCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  addons?: Prisma.TenantAddonCreateNestedManyWithoutTenantInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutTenantInput
+  addonSubscriptions?: Prisma.AddonSubscriptionCreateNestedManyWithoutTenantInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutTenantInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutTenantInput
+  propertyEstates?: Prisma.PropertyEstateCreateNestedManyWithoutTenantInput
+  propertyKindOptions?: Prisma.PropertyKindOptionCreateNestedManyWithoutTenantInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionCreateNestedManyWithoutTenantInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionCreateNestedManyWithoutTenantInput
+  propertyListings?: Prisma.PropertyListingCreateNestedManyWithoutTenantInput
+  owners?: Prisma.OwnerCreateNestedManyWithoutTenantInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutTenantInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentCreateNestedManyWithoutTenantInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
+  residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
+  leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
+  leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionCreateNestedManyWithoutTenantInput
+  tenancySettings?: Prisma.TenancySettingsCreateNestedOneWithoutTenantInput
+  crmPipelineStages?: Prisma.CrmPipelineStageCreateNestedManyWithoutTenantInput
+  crmContacts?: Prisma.CrmContactCreateNestedManyWithoutTenantInput
+  crmContactDocuments?: Prisma.CrmContactDocumentCreateNestedManyWithoutTenantInput
+  crmLeads?: Prisma.CrmLeadCreateNestedManyWithoutTenantInput
+  crmActivities?: Prisma.CrmActivityCreateNestedManyWithoutTenantInput
+  crmInvoices?: Prisma.CrmInvoiceCreateNestedManyWithoutTenantInput
+  crmPayments?: Prisma.CrmPaymentCreateNestedManyWithoutTenantInput
+  accountingAccounts?: Prisma.AccountingAccountCreateNestedManyWithoutTenantInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryCreateNestedManyWithoutTenantInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineCreateNestedManyWithoutTenantInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountCreateNestedManyWithoutTenantInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionCreateNestedManyWithoutTenantInput
+  accountingSettings?: Prisma.AccountingSettingsCreateNestedOneWithoutTenantInput
+  hrDepartments?: Prisma.HrDepartmentCreateNestedManyWithoutTenantInput
+  hrEmployees?: Prisma.HrEmployeeCreateNestedManyWithoutTenantInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentCreateNestedManyWithoutTenantInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareCreateNestedManyWithoutTenantInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderCreateNestedManyWithoutTenantInput
+  tenantMediaFiles?: Prisma.TenantMediaFileCreateNestedManyWithoutTenantInput
+  tenantMediaShares?: Prisma.TenantMediaShareCreateNestedManyWithoutTenantInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationCreateNestedManyWithoutTenantInput
+  hrPayslips?: Prisma.HrPayslipCreateNestedManyWithoutTenantInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeCreateNestedManyWithoutTenantInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
+  payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefCreateNestedManyWithoutTenantInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionCreateNestedManyWithoutTenantInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureCreateNestedManyWithoutTenantInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutTenantInput
+  projectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutTenantInput
+  projectExpenses?: Prisma.ProjectExpenseCreateNestedManyWithoutTenantInput
+  projectIncomes?: Prisma.ProjectIncomeCreateNestedManyWithoutTenantInput
+  calendarEntries?: Prisma.CalendarEntryCreateNestedManyWithoutTenantInput
+  chatRooms?: Prisma.ChatRoomCreateNestedManyWithoutTenantInput
+  inAppNotifications?: Prisma.InAppNotificationCreateNestedManyWithoutTenantInput
+  propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutTenantInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryCreateNestedManyWithoutTenantInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentCreateNestedManyWithoutTenantInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionCreateNestedManyWithoutTenantInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutCreateNestedManyWithoutTenantInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitCreateNestedManyWithoutTenantInput
+  aiTenantSettings?: Prisma.AiTenantSettingsCreateNestedOneWithoutTenantInput
+  aiConversations?: Prisma.AiConversationCreateNestedManyWithoutTenantInput
+  aiUsageRecords?: Prisma.AiUsageRecordCreateNestedManyWithoutTenantInput
+  aiAuditLogs?: Prisma.AiAuditLogCreateNestedManyWithoutTenantInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentCreateNestedManyWithoutTenantInput
+  aiCreditBalances?: Prisma.AiCreditBalanceCreateNestedManyWithoutTenantInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionCreateNestedManyWithoutTenantInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogCreateNestedManyWithoutTenantInput
+  smsWallet?: Prisma.SmsWalletCreateNestedOneWithoutTenantInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupCreateNestedManyWithoutTenantInput
+  smsSenderIds?: Prisma.SmsSenderIdCreateNestedManyWithoutTenantInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageCreateNestedManyWithoutTenantInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleCreateNestedManyWithoutTenantInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutMaintenanceSchedulesInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  industryId?: string | null
+  trialEndsAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  memberships?: Prisma.TenantMembershipUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  addons?: Prisma.TenantAddonUncheckedCreateNestedManyWithoutTenantInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutTenantInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutTenantInput
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutTenantInput
+  propertyEstates?: Prisma.PropertyEstateUncheckedCreateNestedManyWithoutTenantInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyListings?: Prisma.PropertyListingUncheckedCreateNestedManyWithoutTenantInput
+  owners?: Prisma.OwnerUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
+  leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
+  leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedCreateNestedManyWithoutTenantInput
+  tenancySettings?: Prisma.TenancySettingsUncheckedCreateNestedOneWithoutTenantInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUncheckedCreateNestedManyWithoutTenantInput
+  crmContacts?: Prisma.CrmContactUncheckedCreateNestedManyWithoutTenantInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUncheckedCreateNestedManyWithoutTenantInput
+  crmLeads?: Prisma.CrmLeadUncheckedCreateNestedManyWithoutTenantInput
+  crmActivities?: Prisma.CrmActivityUncheckedCreateNestedManyWithoutTenantInput
+  crmInvoices?: Prisma.CrmInvoiceUncheckedCreateNestedManyWithoutTenantInput
+  crmPayments?: Prisma.CrmPaymentUncheckedCreateNestedManyWithoutTenantInput
+  accountingAccounts?: Prisma.AccountingAccountUncheckedCreateNestedManyWithoutTenantInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUncheckedCreateNestedManyWithoutTenantInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUncheckedCreateNestedManyWithoutTenantInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUncheckedCreateNestedManyWithoutTenantInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUncheckedCreateNestedManyWithoutTenantInput
+  accountingSettings?: Prisma.AccountingSettingsUncheckedCreateNestedOneWithoutTenantInput
+  hrDepartments?: Prisma.HrDepartmentUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployees?: Prisma.HrEmployeeUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaShares?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutTenantInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUncheckedCreateNestedManyWithoutTenantInput
+  hrPayslips?: Prisma.HrPayslipUncheckedCreateNestedManyWithoutTenantInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedCreateNestedManyWithoutTenantInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedCreateNestedManyWithoutTenantInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUncheckedCreateNestedManyWithoutTenantInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUncheckedCreateNestedManyWithoutTenantInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutTenantInput
+  projectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutTenantInput
+  projectExpenses?: Prisma.ProjectExpenseUncheckedCreateNestedManyWithoutTenantInput
+  projectIncomes?: Prisma.ProjectIncomeUncheckedCreateNestedManyWithoutTenantInput
+  calendarEntries?: Prisma.CalendarEntryUncheckedCreateNestedManyWithoutTenantInput
+  chatRooms?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutTenantInput
+  inAppNotifications?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUncheckedCreateNestedManyWithoutTenantInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUncheckedCreateNestedOneWithoutTenantInput
+  aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutTenantInput
+  aiUsageRecords?: Prisma.AiUsageRecordUncheckedCreateNestedManyWithoutTenantInput
+  aiAuditLogs?: Prisma.AiAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUncheckedCreateNestedManyWithoutTenantInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUncheckedCreateNestedManyWithoutTenantInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUncheckedCreateNestedManyWithoutTenantInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUncheckedCreateNestedManyWithoutTenantInput
+  smsWallet?: Prisma.SmsWalletUncheckedCreateNestedOneWithoutTenantInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUncheckedCreateNestedManyWithoutTenantInput
+  smsSenderIds?: Prisma.SmsSenderIdUncheckedCreateNestedManyWithoutTenantInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUncheckedCreateNestedManyWithoutTenantInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUncheckedCreateNestedManyWithoutTenantInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutMaintenanceSchedulesInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutMaintenanceSchedulesInput, Prisma.TenantUncheckedCreateWithoutMaintenanceSchedulesInput>
+}
+
+export type TenantUpsertWithoutMaintenanceSchedulesInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutMaintenanceSchedulesInput, Prisma.TenantUncheckedUpdateWithoutMaintenanceSchedulesInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutMaintenanceSchedulesInput, Prisma.TenantUncheckedCreateWithoutMaintenanceSchedulesInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutMaintenanceSchedulesInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutMaintenanceSchedulesInput, Prisma.TenantUncheckedUpdateWithoutMaintenanceSchedulesInput>
+}
+
+export type TenantUpdateWithoutMaintenanceSchedulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  industry?: Prisma.IndustryUpdateOneWithoutTenantsNestedInput
+  memberships?: Prisma.TenantMembershipUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  addons?: Prisma.TenantAddonUpdateManyWithoutTenantNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutTenantNestedInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUpdateManyWithoutTenantNestedInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutTenantNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutTenantNestedInput
+  propertyEstates?: Prisma.PropertyEstateUpdateManyWithoutTenantNestedInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUpdateManyWithoutTenantNestedInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUpdateManyWithoutTenantNestedInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUpdateManyWithoutTenantNestedInput
+  propertyListings?: Prisma.PropertyListingUpdateManyWithoutTenantNestedInput
+  owners?: Prisma.OwnerUpdateManyWithoutTenantNestedInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUpdateManyWithoutTenantNestedInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUpdateManyWithoutTenantNestedInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
+  residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
+  leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
+  leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUpdateManyWithoutTenantNestedInput
+  tenancySettings?: Prisma.TenancySettingsUpdateOneWithoutTenantNestedInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUpdateManyWithoutTenantNestedInput
+  crmContacts?: Prisma.CrmContactUpdateManyWithoutTenantNestedInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUpdateManyWithoutTenantNestedInput
+  crmLeads?: Prisma.CrmLeadUpdateManyWithoutTenantNestedInput
+  crmActivities?: Prisma.CrmActivityUpdateManyWithoutTenantNestedInput
+  crmInvoices?: Prisma.CrmInvoiceUpdateManyWithoutTenantNestedInput
+  crmPayments?: Prisma.CrmPaymentUpdateManyWithoutTenantNestedInput
+  accountingAccounts?: Prisma.AccountingAccountUpdateManyWithoutTenantNestedInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUpdateManyWithoutTenantNestedInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUpdateManyWithoutTenantNestedInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUpdateManyWithoutTenantNestedInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUpdateManyWithoutTenantNestedInput
+  accountingSettings?: Prisma.AccountingSettingsUpdateOneWithoutTenantNestedInput
+  hrDepartments?: Prisma.HrDepartmentUpdateManyWithoutTenantNestedInput
+  hrEmployees?: Prisma.HrEmployeeUpdateManyWithoutTenantNestedInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUpdateManyWithoutTenantNestedInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUpdateManyWithoutTenantNestedInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUpdateManyWithoutTenantNestedInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUpdateManyWithoutTenantNestedInput
+  tenantMediaShares?: Prisma.TenantMediaShareUpdateManyWithoutTenantNestedInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUpdateManyWithoutTenantNestedInput
+  hrPayslips?: Prisma.HrPayslipUpdateManyWithoutTenantNestedInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUpdateManyWithoutTenantNestedInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUpdateManyWithoutTenantNestedInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUpdateManyWithoutTenantNestedInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUpdateManyWithoutTenantNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutTenantNestedInput
+  projectTasks?: Prisma.ProjectTaskUpdateManyWithoutTenantNestedInput
+  projectExpenses?: Prisma.ProjectExpenseUpdateManyWithoutTenantNestedInput
+  projectIncomes?: Prisma.ProjectIncomeUpdateManyWithoutTenantNestedInput
+  calendarEntries?: Prisma.CalendarEntryUpdateManyWithoutTenantNestedInput
+  chatRooms?: Prisma.ChatRoomUpdateManyWithoutTenantNestedInput
+  inAppNotifications?: Prisma.InAppNotificationUpdateManyWithoutTenantNestedInput
+  propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutTenantNestedInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUpdateManyWithoutTenantNestedInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUpdateManyWithoutTenantNestedInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUpdateManyWithoutTenantNestedInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUpdateManyWithoutTenantNestedInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUpdateManyWithoutTenantNestedInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUpdateOneWithoutTenantNestedInput
+  aiConversations?: Prisma.AiConversationUpdateManyWithoutTenantNestedInput
+  aiUsageRecords?: Prisma.AiUsageRecordUpdateManyWithoutTenantNestedInput
+  aiAuditLogs?: Prisma.AiAuditLogUpdateManyWithoutTenantNestedInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUpdateManyWithoutTenantNestedInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUpdateManyWithoutTenantNestedInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUpdateManyWithoutTenantNestedInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUpdateManyWithoutTenantNestedInput
+  smsWallet?: Prisma.SmsWalletUpdateOneWithoutTenantNestedInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUpdateManyWithoutTenantNestedInput
+  smsSenderIds?: Prisma.SmsSenderIdUpdateManyWithoutTenantNestedInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUpdateManyWithoutTenantNestedInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUpdateManyWithoutTenantNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutMaintenanceSchedulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  memberships?: Prisma.TenantMembershipUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  addons?: Prisma.TenantAddonUncheckedUpdateManyWithoutTenantNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutTenantNestedInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutTenantNestedInput
+  propertyEstates?: Prisma.PropertyEstateUncheckedUpdateManyWithoutTenantNestedInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyListings?: Prisma.PropertyListingUncheckedUpdateManyWithoutTenantNestedInput
+  owners?: Prisma.OwnerUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -9998,7 +12201,12 @@ export type TenantCreateWithoutTenancyFeeTypeOptionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -10097,7 +12305,12 @@ export type TenantUncheckedCreateWithoutTenancyFeeTypeOptionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -10212,7 +12425,12 @@ export type TenantUpdateWithoutTenancyFeeTypeOptionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -10311,7 +12529,12 @@ export type TenantUncheckedUpdateWithoutTenancyFeeTypeOptionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -10410,7 +12633,12 @@ export type TenantCreateWithoutLeaseFeeLineItemsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
   tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionCreateNestedManyWithoutTenantInput
@@ -10509,7 +12737,12 @@ export type TenantUncheckedCreateWithoutLeaseFeeLineItemsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
   tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedCreateNestedManyWithoutTenantInput
@@ -10624,7 +12857,12 @@ export type TenantUpdateWithoutLeaseFeeLineItemsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
   tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUpdateManyWithoutTenantNestedInput
@@ -10723,7 +12961,12 @@ export type TenantUncheckedUpdateWithoutLeaseFeeLineItemsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
   tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedUpdateManyWithoutTenantNestedInput
@@ -10822,7 +13065,12 @@ export type TenantCreateWithoutLeasePaymentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
   tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionCreateNestedManyWithoutTenantInput
@@ -10921,7 +13169,12 @@ export type TenantUncheckedCreateWithoutLeasePaymentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
   tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedCreateNestedManyWithoutTenantInput
@@ -11036,7 +13289,12 @@ export type TenantUpdateWithoutLeasePaymentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
   tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUpdateManyWithoutTenantNestedInput
@@ -11135,7 +13393,12 @@ export type TenantUncheckedUpdateWithoutLeasePaymentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
   tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedUpdateManyWithoutTenantNestedInput
@@ -11234,7 +13497,12 @@ export type TenantCreateWithoutTenancySettingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -11333,7 +13601,12 @@ export type TenantUncheckedCreateWithoutTenancySettingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -11448,7 +13721,12 @@ export type TenantUpdateWithoutTenancySettingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -11547,7 +13825,12 @@ export type TenantUncheckedUpdateWithoutTenancySettingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -11646,6 +13929,11 @@ export type TenantCreateWithoutResidentPortalAccessesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -11745,6 +14033,11 @@ export type TenantUncheckedCreateWithoutResidentPortalAccessesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -11860,6 +14153,11 @@ export type TenantUpdateWithoutResidentPortalAccessesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -11959,6 +14257,443 @@ export type TenantUncheckedUpdateWithoutResidentPortalAccessesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
+  leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
+  leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedUpdateManyWithoutTenantNestedInput
+  tenancySettings?: Prisma.TenancySettingsUncheckedUpdateOneWithoutTenantNestedInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUncheckedUpdateManyWithoutTenantNestedInput
+  crmContacts?: Prisma.CrmContactUncheckedUpdateManyWithoutTenantNestedInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  crmLeads?: Prisma.CrmLeadUncheckedUpdateManyWithoutTenantNestedInput
+  crmActivities?: Prisma.CrmActivityUncheckedUpdateManyWithoutTenantNestedInput
+  crmInvoices?: Prisma.CrmInvoiceUncheckedUpdateManyWithoutTenantNestedInput
+  crmPayments?: Prisma.CrmPaymentUncheckedUpdateManyWithoutTenantNestedInput
+  accountingAccounts?: Prisma.AccountingAccountUncheckedUpdateManyWithoutTenantNestedInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUncheckedUpdateManyWithoutTenantNestedInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUncheckedUpdateManyWithoutTenantNestedInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUncheckedUpdateManyWithoutTenantNestedInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUncheckedUpdateManyWithoutTenantNestedInput
+  accountingSettings?: Prisma.AccountingSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  hrDepartments?: Prisma.HrDepartmentUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployees?: Prisma.HrEmployeeUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUncheckedUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUncheckedUpdateManyWithoutTenantNestedInput
+  tenantMediaShares?: Prisma.TenantMediaShareUncheckedUpdateManyWithoutTenantNestedInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUncheckedUpdateManyWithoutTenantNestedInput
+  hrPayslips?: Prisma.HrPayslipUncheckedUpdateManyWithoutTenantNestedInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedUpdateManyWithoutTenantNestedInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedUpdateManyWithoutTenantNestedInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedUpdateManyWithoutTenantNestedInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  payrollSettings?: Prisma.PayrollSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  payrollRuns?: Prisma.PayrollRunUncheckedUpdateManyWithoutTenantNestedInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUncheckedUpdateManyWithoutTenantNestedInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedUpdateManyWithoutTenantNestedInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUncheckedUpdateManyWithoutTenantNestedInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUncheckedUpdateManyWithoutTenantNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutTenantNestedInput
+  projectTasks?: Prisma.ProjectTaskUncheckedUpdateManyWithoutTenantNestedInput
+  projectExpenses?: Prisma.ProjectExpenseUncheckedUpdateManyWithoutTenantNestedInput
+  projectIncomes?: Prisma.ProjectIncomeUncheckedUpdateManyWithoutTenantNestedInput
+  calendarEntries?: Prisma.CalendarEntryUncheckedUpdateManyWithoutTenantNestedInput
+  chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutTenantNestedInput
+  inAppNotifications?: Prisma.InAppNotificationUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgents?: Prisma.PropertyAgentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUncheckedUpdateManyWithoutTenantNestedInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUncheckedUpdateManyWithoutTenantNestedInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUncheckedUpdateOneWithoutTenantNestedInput
+  aiConversations?: Prisma.AiConversationUncheckedUpdateManyWithoutTenantNestedInput
+  aiUsageRecords?: Prisma.AiUsageRecordUncheckedUpdateManyWithoutTenantNestedInput
+  aiAuditLogs?: Prisma.AiAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUncheckedUpdateManyWithoutTenantNestedInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUncheckedUpdateManyWithoutTenantNestedInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUncheckedUpdateManyWithoutTenantNestedInput
+  smsWallet?: Prisma.SmsWalletUncheckedUpdateOneWithoutTenantNestedInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUncheckedUpdateManyWithoutTenantNestedInput
+  smsSenderIds?: Prisma.SmsSenderIdUncheckedUpdateManyWithoutTenantNestedInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUncheckedUpdateManyWithoutTenantNestedInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUncheckedUpdateManyWithoutTenantNestedInput
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutResidentPortalActivitiesInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  trialEndsAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  industry?: Prisma.IndustryCreateNestedOneWithoutTenantsInput
+  memberships?: Prisma.TenantMembershipCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleCreateNestedManyWithoutTenantInput
+  addons?: Prisma.TenantAddonCreateNestedManyWithoutTenantInput
+  billingCustomers?: Prisma.BillingCustomerCreateNestedManyWithoutTenantInput
+  addonSubscriptions?: Prisma.AddonSubscriptionCreateNestedManyWithoutTenantInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodCreateNestedManyWithoutTenantInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutTenantInput
+  propertyEstates?: Prisma.PropertyEstateCreateNestedManyWithoutTenantInput
+  propertyKindOptions?: Prisma.PropertyKindOptionCreateNestedManyWithoutTenantInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionCreateNestedManyWithoutTenantInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionCreateNestedManyWithoutTenantInput
+  propertyListings?: Prisma.PropertyListingCreateNestedManyWithoutTenantInput
+  owners?: Prisma.OwnerCreateNestedManyWithoutTenantInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventCreateNestedManyWithoutTenantInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentCreateNestedManyWithoutTenantInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
+  residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
+  residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
+  leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionCreateNestedManyWithoutTenantInput
+  tenancySettings?: Prisma.TenancySettingsCreateNestedOneWithoutTenantInput
+  crmPipelineStages?: Prisma.CrmPipelineStageCreateNestedManyWithoutTenantInput
+  crmContacts?: Prisma.CrmContactCreateNestedManyWithoutTenantInput
+  crmContactDocuments?: Prisma.CrmContactDocumentCreateNestedManyWithoutTenantInput
+  crmLeads?: Prisma.CrmLeadCreateNestedManyWithoutTenantInput
+  crmActivities?: Prisma.CrmActivityCreateNestedManyWithoutTenantInput
+  crmInvoices?: Prisma.CrmInvoiceCreateNestedManyWithoutTenantInput
+  crmPayments?: Prisma.CrmPaymentCreateNestedManyWithoutTenantInput
+  accountingAccounts?: Prisma.AccountingAccountCreateNestedManyWithoutTenantInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryCreateNestedManyWithoutTenantInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineCreateNestedManyWithoutTenantInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountCreateNestedManyWithoutTenantInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionCreateNestedManyWithoutTenantInput
+  accountingSettings?: Prisma.AccountingSettingsCreateNestedOneWithoutTenantInput
+  hrDepartments?: Prisma.HrDepartmentCreateNestedManyWithoutTenantInput
+  hrEmployees?: Prisma.HrEmployeeCreateNestedManyWithoutTenantInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentCreateNestedManyWithoutTenantInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareCreateNestedManyWithoutTenantInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderCreateNestedManyWithoutTenantInput
+  tenantMediaFiles?: Prisma.TenantMediaFileCreateNestedManyWithoutTenantInput
+  tenantMediaShares?: Prisma.TenantMediaShareCreateNestedManyWithoutTenantInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationCreateNestedManyWithoutTenantInput
+  hrPayslips?: Prisma.HrPayslipCreateNestedManyWithoutTenantInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeCreateNestedManyWithoutTenantInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayCreateNestedManyWithoutTenantInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryCreateNestedManyWithoutTenantInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsCreateNestedOneWithoutTenantInput
+  payrollSettings?: Prisma.PayrollSettingsCreateNestedOneWithoutTenantInput
+  payrollRuns?: Prisma.PayrollRunCreateNestedManyWithoutTenantInput
+  payrollTaxBands?: Prisma.PayrollTaxBandCreateNestedManyWithoutTenantInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefCreateNestedManyWithoutTenantInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionCreateNestedManyWithoutTenantInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureCreateNestedManyWithoutTenantInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutTenantInput
+  projectTasks?: Prisma.ProjectTaskCreateNestedManyWithoutTenantInput
+  projectExpenses?: Prisma.ProjectExpenseCreateNestedManyWithoutTenantInput
+  projectIncomes?: Prisma.ProjectIncomeCreateNestedManyWithoutTenantInput
+  calendarEntries?: Prisma.CalendarEntryCreateNestedManyWithoutTenantInput
+  chatRooms?: Prisma.ChatRoomCreateNestedManyWithoutTenantInput
+  inAppNotifications?: Prisma.InAppNotificationCreateNestedManyWithoutTenantInput
+  propertyAgents?: Prisma.PropertyAgentCreateNestedManyWithoutTenantInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryCreateNestedManyWithoutTenantInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentCreateNestedManyWithoutTenantInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionCreateNestedManyWithoutTenantInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutCreateNestedManyWithoutTenantInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitCreateNestedManyWithoutTenantInput
+  aiTenantSettings?: Prisma.AiTenantSettingsCreateNestedOneWithoutTenantInput
+  aiConversations?: Prisma.AiConversationCreateNestedManyWithoutTenantInput
+  aiUsageRecords?: Prisma.AiUsageRecordCreateNestedManyWithoutTenantInput
+  aiAuditLogs?: Prisma.AiAuditLogCreateNestedManyWithoutTenantInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentCreateNestedManyWithoutTenantInput
+  aiCreditBalances?: Prisma.AiCreditBalanceCreateNestedManyWithoutTenantInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionCreateNestedManyWithoutTenantInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogCreateNestedManyWithoutTenantInput
+  smsWallet?: Prisma.SmsWalletCreateNestedOneWithoutTenantInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupCreateNestedManyWithoutTenantInput
+  smsSenderIds?: Prisma.SmsSenderIdCreateNestedManyWithoutTenantInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageCreateNestedManyWithoutTenantInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleCreateNestedManyWithoutTenantInput
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutResidentPortalActivitiesInput = {
+  id?: string
+  slug: string
+  name: string
+  status?: $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  industryId?: string | null
+  trialEndsAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  memberships?: Prisma.TenantMembershipUncheckedCreateNestedManyWithoutTenantInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutTenantInput
+  addons?: Prisma.TenantAddonUncheckedCreateNestedManyWithoutTenantInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedCreateNestedManyWithoutTenantInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUncheckedCreateNestedManyWithoutTenantInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUncheckedCreateNestedManyWithoutTenantInput
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutTenantInput
+  propertyEstates?: Prisma.PropertyEstateUncheckedCreateNestedManyWithoutTenantInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUncheckedCreateNestedManyWithoutTenantInput
+  propertyListings?: Prisma.PropertyListingUncheckedCreateNestedManyWithoutTenantInput
+  owners?: Prisma.OwnerUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
+  leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedCreateNestedManyWithoutTenantInput
+  tenancySettings?: Prisma.TenancySettingsUncheckedCreateNestedOneWithoutTenantInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUncheckedCreateNestedManyWithoutTenantInput
+  crmContacts?: Prisma.CrmContactUncheckedCreateNestedManyWithoutTenantInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUncheckedCreateNestedManyWithoutTenantInput
+  crmLeads?: Prisma.CrmLeadUncheckedCreateNestedManyWithoutTenantInput
+  crmActivities?: Prisma.CrmActivityUncheckedCreateNestedManyWithoutTenantInput
+  crmInvoices?: Prisma.CrmInvoiceUncheckedCreateNestedManyWithoutTenantInput
+  crmPayments?: Prisma.CrmPaymentUncheckedCreateNestedManyWithoutTenantInput
+  accountingAccounts?: Prisma.AccountingAccountUncheckedCreateNestedManyWithoutTenantInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUncheckedCreateNestedManyWithoutTenantInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUncheckedCreateNestedManyWithoutTenantInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUncheckedCreateNestedManyWithoutTenantInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUncheckedCreateNestedManyWithoutTenantInput
+  accountingSettings?: Prisma.AccountingSettingsUncheckedCreateNestedOneWithoutTenantInput
+  hrDepartments?: Prisma.HrDepartmentUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployees?: Prisma.HrEmployeeUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUncheckedCreateNestedManyWithoutTenantInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUncheckedCreateNestedManyWithoutTenantInput
+  tenantMediaShares?: Prisma.TenantMediaShareUncheckedCreateNestedManyWithoutTenantInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUncheckedCreateNestedManyWithoutTenantInput
+  hrPayslips?: Prisma.HrPayslipUncheckedCreateNestedManyWithoutTenantInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUncheckedCreateNestedManyWithoutTenantInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUncheckedCreateNestedManyWithoutTenantInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUncheckedCreateNestedManyWithoutTenantInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUncheckedCreateNestedOneWithoutTenantInput
+  payrollSettings?: Prisma.PayrollSettingsUncheckedCreateNestedOneWithoutTenantInput
+  payrollRuns?: Prisma.PayrollRunUncheckedCreateNestedManyWithoutTenantInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUncheckedCreateNestedManyWithoutTenantInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUncheckedCreateNestedManyWithoutTenantInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUncheckedCreateNestedManyWithoutTenantInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUncheckedCreateNestedManyWithoutTenantInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutTenantInput
+  projectTasks?: Prisma.ProjectTaskUncheckedCreateNestedManyWithoutTenantInput
+  projectExpenses?: Prisma.ProjectExpenseUncheckedCreateNestedManyWithoutTenantInput
+  projectIncomes?: Prisma.ProjectIncomeUncheckedCreateNestedManyWithoutTenantInput
+  calendarEntries?: Prisma.CalendarEntryUncheckedCreateNestedManyWithoutTenantInput
+  chatRooms?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutTenantInput
+  inAppNotifications?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgents?: Prisma.PropertyAgentUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUncheckedCreateNestedManyWithoutTenantInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUncheckedCreateNestedManyWithoutTenantInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUncheckedCreateNestedOneWithoutTenantInput
+  aiConversations?: Prisma.AiConversationUncheckedCreateNestedManyWithoutTenantInput
+  aiUsageRecords?: Prisma.AiUsageRecordUncheckedCreateNestedManyWithoutTenantInput
+  aiAuditLogs?: Prisma.AiAuditLogUncheckedCreateNestedManyWithoutTenantInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUncheckedCreateNestedManyWithoutTenantInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUncheckedCreateNestedManyWithoutTenantInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUncheckedCreateNestedManyWithoutTenantInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUncheckedCreateNestedManyWithoutTenantInput
+  smsWallet?: Prisma.SmsWalletUncheckedCreateNestedOneWithoutTenantInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUncheckedCreateNestedManyWithoutTenantInput
+  smsSenderIds?: Prisma.SmsSenderIdUncheckedCreateNestedManyWithoutTenantInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUncheckedCreateNestedManyWithoutTenantInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUncheckedCreateNestedManyWithoutTenantInput
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutResidentPortalActivitiesInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutResidentPortalActivitiesInput, Prisma.TenantUncheckedCreateWithoutResidentPortalActivitiesInput>
+}
+
+export type TenantUpsertWithoutResidentPortalActivitiesInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutResidentPortalActivitiesInput, Prisma.TenantUncheckedUpdateWithoutResidentPortalActivitiesInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutResidentPortalActivitiesInput, Prisma.TenantUncheckedCreateWithoutResidentPortalActivitiesInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutResidentPortalActivitiesInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutResidentPortalActivitiesInput, Prisma.TenantUncheckedUpdateWithoutResidentPortalActivitiesInput>
+}
+
+export type TenantUpdateWithoutResidentPortalActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  industry?: Prisma.IndustryUpdateOneWithoutTenantsNestedInput
+  memberships?: Prisma.TenantMembershipUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutTenantNestedInput
+  addons?: Prisma.TenantAddonUpdateManyWithoutTenantNestedInput
+  billingCustomers?: Prisma.BillingCustomerUpdateManyWithoutTenantNestedInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUpdateManyWithoutTenantNestedInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUpdateManyWithoutTenantNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutTenantNestedInput
+  propertyEstates?: Prisma.PropertyEstateUpdateManyWithoutTenantNestedInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUpdateManyWithoutTenantNestedInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUpdateManyWithoutTenantNestedInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUpdateManyWithoutTenantNestedInput
+  propertyListings?: Prisma.PropertyListingUpdateManyWithoutTenantNestedInput
+  owners?: Prisma.OwnerUpdateManyWithoutTenantNestedInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUpdateManyWithoutTenantNestedInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUpdateManyWithoutTenantNestedInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
+  residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
+  residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
+  leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
+  leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
+  tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUpdateManyWithoutTenantNestedInput
+  tenancySettings?: Prisma.TenancySettingsUpdateOneWithoutTenantNestedInput
+  crmPipelineStages?: Prisma.CrmPipelineStageUpdateManyWithoutTenantNestedInput
+  crmContacts?: Prisma.CrmContactUpdateManyWithoutTenantNestedInput
+  crmContactDocuments?: Prisma.CrmContactDocumentUpdateManyWithoutTenantNestedInput
+  crmLeads?: Prisma.CrmLeadUpdateManyWithoutTenantNestedInput
+  crmActivities?: Prisma.CrmActivityUpdateManyWithoutTenantNestedInput
+  crmInvoices?: Prisma.CrmInvoiceUpdateManyWithoutTenantNestedInput
+  crmPayments?: Prisma.CrmPaymentUpdateManyWithoutTenantNestedInput
+  accountingAccounts?: Prisma.AccountingAccountUpdateManyWithoutTenantNestedInput
+  accountingJournalEntries?: Prisma.AccountingJournalEntryUpdateManyWithoutTenantNestedInput
+  accountingJournalEntryLines?: Prisma.AccountingJournalEntryLineUpdateManyWithoutTenantNestedInput
+  accountingBankAccounts?: Prisma.AccountingBankAccountUpdateManyWithoutTenantNestedInput
+  accountingBankTransactions?: Prisma.AccountingBankTransactionUpdateManyWithoutTenantNestedInput
+  accountingSettings?: Prisma.AccountingSettingsUpdateOneWithoutTenantNestedInput
+  hrDepartments?: Prisma.HrDepartmentUpdateManyWithoutTenantNestedInput
+  hrEmployees?: Prisma.HrEmployeeUpdateManyWithoutTenantNestedInput
+  hrEmployeeDocuments?: Prisma.HrEmployeeDocumentUpdateManyWithoutTenantNestedInput
+  hrEmployeeAuditLogs?: Prisma.HrEmployeeAuditLogUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFolders?: Prisma.HrEmployeeMediaFolderUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaFiles?: Prisma.HrEmployeeMediaFileUpdateManyWithoutTenantNestedInput
+  hrEmployeeMediaShares?: Prisma.HrEmployeeMediaShareUpdateManyWithoutTenantNestedInput
+  tenantMediaFolders?: Prisma.TenantMediaFolderUpdateManyWithoutTenantNestedInput
+  tenantMediaFiles?: Prisma.TenantMediaFileUpdateManyWithoutTenantNestedInput
+  tenantMediaShares?: Prisma.TenantMediaShareUpdateManyWithoutTenantNestedInput
+  hrLeaveApplications?: Prisma.HrLeaveApplicationUpdateManyWithoutTenantNestedInput
+  hrPayslips?: Prisma.HrPayslipUpdateManyWithoutTenantNestedInput
+  hrLeaveTypes?: Prisma.HrLeaveTypeUpdateManyWithoutTenantNestedInput
+  hrPublicHolidays?: Prisma.HrPublicHolidayUpdateManyWithoutTenantNestedInput
+  hrAttendanceEntries?: Prisma.HrAttendanceEntryUpdateManyWithoutTenantNestedInput
+  hrAttendanceSettings?: Prisma.HrAttendanceSettingsUpdateOneWithoutTenantNestedInput
+  payrollSettings?: Prisma.PayrollSettingsUpdateOneWithoutTenantNestedInput
+  payrollRuns?: Prisma.PayrollRunUpdateManyWithoutTenantNestedInput
+  payrollTaxBands?: Prisma.PayrollTaxBandUpdateManyWithoutTenantNestedInput
+  payrollTaxReliefs?: Prisma.PayrollTaxReliefUpdateManyWithoutTenantNestedInput
+  payrollStatutoryDeductions?: Prisma.PayrollStatutoryDeductionUpdateManyWithoutTenantNestedInput
+  payrollSalaryStructures?: Prisma.PayrollSalaryStructureUpdateManyWithoutTenantNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutTenantNestedInput
+  projectTasks?: Prisma.ProjectTaskUpdateManyWithoutTenantNestedInput
+  projectExpenses?: Prisma.ProjectExpenseUpdateManyWithoutTenantNestedInput
+  projectIncomes?: Prisma.ProjectIncomeUpdateManyWithoutTenantNestedInput
+  calendarEntries?: Prisma.CalendarEntryUpdateManyWithoutTenantNestedInput
+  chatRooms?: Prisma.ChatRoomUpdateManyWithoutTenantNestedInput
+  inAppNotifications?: Prisma.InAppNotificationUpdateManyWithoutTenantNestedInput
+  propertyAgents?: Prisma.PropertyAgentUpdateManyWithoutTenantNestedInput
+  propertyAgentTerritories?: Prisma.PropertyAgentTerritoryUpdateManyWithoutTenantNestedInput
+  propertyAgentAssignments?: Prisma.PropertyAgentAssignmentUpdateManyWithoutTenantNestedInput
+  propertyAgentCommissions?: Prisma.PropertyAgentCommissionUpdateManyWithoutTenantNestedInput
+  propertyAgentPayouts?: Prisma.PropertyAgentPayoutUpdateManyWithoutTenantNestedInput
+  propertyAgentVisits?: Prisma.PropertyAgentVisitUpdateManyWithoutTenantNestedInput
+  aiTenantSettings?: Prisma.AiTenantSettingsUpdateOneWithoutTenantNestedInput
+  aiConversations?: Prisma.AiConversationUpdateManyWithoutTenantNestedInput
+  aiUsageRecords?: Prisma.AiUsageRecordUpdateManyWithoutTenantNestedInput
+  aiAuditLogs?: Prisma.AiAuditLogUpdateManyWithoutTenantNestedInput
+  aiKnowledgeDocuments?: Prisma.AiKnowledgeDocumentUpdateManyWithoutTenantNestedInput
+  aiCreditBalances?: Prisma.AiCreditBalanceUpdateManyWithoutTenantNestedInput
+  aiCreditTransactions?: Prisma.AiCreditTransactionUpdateManyWithoutTenantNestedInput
+  emailDeliveryLogs?: Prisma.EmailDeliveryLogUpdateManyWithoutTenantNestedInput
+  smsWallet?: Prisma.SmsWalletUpdateOneWithoutTenantNestedInput
+  smsPhoneGroups?: Prisma.SmsPhoneGroupUpdateManyWithoutTenantNestedInput
+  smsSenderIds?: Prisma.SmsSenderIdUpdateManyWithoutTenantNestedInput
+  bulkSmsMessages?: Prisma.BulkSmsMessageUpdateManyWithoutTenantNestedInput
+  bulkSmsSchedules?: Prisma.BulkSmsScheduleUpdateManyWithoutTenantNestedInput
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutResidentPortalActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  branding?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  config?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  industryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  memberships?: Prisma.TenantMembershipUncheckedUpdateManyWithoutTenantNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutTenantNestedInput
+  addons?: Prisma.TenantAddonUncheckedUpdateManyWithoutTenantNestedInput
+  billingCustomers?: Prisma.BillingCustomerUncheckedUpdateManyWithoutTenantNestedInput
+  addonSubscriptions?: Prisma.AddonSubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+  addonSubscriptionPeriods?: Prisma.AddonSubscriptionPeriodUncheckedUpdateManyWithoutTenantNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutTenantNestedInput
+  propertyEstates?: Prisma.PropertyEstateUncheckedUpdateManyWithoutTenantNestedInput
+  propertyKindOptions?: Prisma.PropertyKindOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyCategoryOptions?: Prisma.PropertyCategoryOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyStatusOptions?: Prisma.PropertyStatusOptionUncheckedUpdateManyWithoutTenantNestedInput
+  propertyListings?: Prisma.PropertyListingUncheckedUpdateManyWithoutTenantNestedInput
+  owners?: Prisma.OwnerUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipEvents?: Prisma.PropertyOwnershipEventUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipDocuments?: Prisma.PropertyOwnershipDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
+  propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
+  residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -12058,7 +14793,12 @@ export type TenantCreateWithoutLeaseRenewalRequestsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionCreateNestedManyWithoutTenantInput
@@ -12157,7 +14897,12 @@ export type TenantUncheckedCreateWithoutLeaseRenewalRequestsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedCreateNestedManyWithoutTenantInput
@@ -12272,7 +15017,12 @@ export type TenantUpdateWithoutLeaseRenewalRequestsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUpdateManyWithoutTenantNestedInput
@@ -12371,7 +15121,12 @@ export type TenantUncheckedUpdateWithoutLeaseRenewalRequestsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   tenancyFeeTypeOptions?: Prisma.TenancyFeeTypeOptionUncheckedUpdateManyWithoutTenantNestedInput
@@ -12470,7 +15225,12 @@ export type TenantCreateWithoutCrmPipelineStagesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -12569,7 +15329,12 @@ export type TenantUncheckedCreateWithoutCrmPipelineStagesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -12684,7 +15449,12 @@ export type TenantUpdateWithoutCrmPipelineStagesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -12783,7 +15553,12 @@ export type TenantUncheckedUpdateWithoutCrmPipelineStagesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -12882,7 +15657,12 @@ export type TenantCreateWithoutCrmContactsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -12981,7 +15761,12 @@ export type TenantUncheckedCreateWithoutCrmContactsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -13096,7 +15881,12 @@ export type TenantUpdateWithoutCrmContactsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -13195,7 +15985,12 @@ export type TenantUncheckedUpdateWithoutCrmContactsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -13294,7 +16089,12 @@ export type TenantCreateWithoutCrmContactDocumentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -13393,7 +16193,12 @@ export type TenantUncheckedCreateWithoutCrmContactDocumentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -13508,7 +16313,12 @@ export type TenantUpdateWithoutCrmContactDocumentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -13607,7 +16417,12 @@ export type TenantUncheckedUpdateWithoutCrmContactDocumentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -13706,7 +16521,12 @@ export type TenantCreateWithoutCrmLeadsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -13805,7 +16625,12 @@ export type TenantUncheckedCreateWithoutCrmLeadsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -13920,7 +16745,12 @@ export type TenantUpdateWithoutCrmLeadsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -14019,7 +16849,12 @@ export type TenantUncheckedUpdateWithoutCrmLeadsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -14118,7 +16953,12 @@ export type TenantCreateWithoutCrmActivitiesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -14217,7 +17057,12 @@ export type TenantUncheckedCreateWithoutCrmActivitiesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -14332,7 +17177,12 @@ export type TenantUpdateWithoutCrmActivitiesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -14431,7 +17281,12 @@ export type TenantUncheckedUpdateWithoutCrmActivitiesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -14530,7 +17385,12 @@ export type TenantCreateWithoutCrmInvoicesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -14629,7 +17489,12 @@ export type TenantUncheckedCreateWithoutCrmInvoicesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -14744,7 +17609,12 @@ export type TenantUpdateWithoutCrmInvoicesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -14843,7 +17713,12 @@ export type TenantUncheckedUpdateWithoutCrmInvoicesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -14942,7 +17817,12 @@ export type TenantCreateWithoutCrmPaymentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -15041,7 +17921,12 @@ export type TenantUncheckedCreateWithoutCrmPaymentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -15156,7 +18041,12 @@ export type TenantUpdateWithoutCrmPaymentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -15255,7 +18145,12 @@ export type TenantUncheckedUpdateWithoutCrmPaymentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -15354,7 +18249,12 @@ export type TenantCreateWithoutAccountingAccountsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -15453,7 +18353,12 @@ export type TenantUncheckedCreateWithoutAccountingAccountsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -15568,7 +18473,12 @@ export type TenantUpdateWithoutAccountingAccountsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -15667,7 +18577,12 @@ export type TenantUncheckedUpdateWithoutAccountingAccountsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -15766,7 +18681,12 @@ export type TenantCreateWithoutAccountingJournalEntriesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -15865,7 +18785,12 @@ export type TenantUncheckedCreateWithoutAccountingJournalEntriesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -15980,7 +18905,12 @@ export type TenantUpdateWithoutAccountingJournalEntriesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -16079,7 +19009,12 @@ export type TenantUncheckedUpdateWithoutAccountingJournalEntriesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -16178,7 +19113,12 @@ export type TenantCreateWithoutAccountingJournalEntryLinesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -16277,7 +19217,12 @@ export type TenantUncheckedCreateWithoutAccountingJournalEntryLinesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -16392,7 +19337,12 @@ export type TenantUpdateWithoutAccountingJournalEntryLinesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -16491,7 +19441,12 @@ export type TenantUncheckedUpdateWithoutAccountingJournalEntryLinesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -16590,7 +19545,12 @@ export type TenantCreateWithoutAccountingBankAccountsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -16689,7 +19649,12 @@ export type TenantUncheckedCreateWithoutAccountingBankAccountsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -16804,7 +19769,12 @@ export type TenantUpdateWithoutAccountingBankAccountsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -16903,7 +19873,12 @@ export type TenantUncheckedUpdateWithoutAccountingBankAccountsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -17002,7 +19977,12 @@ export type TenantCreateWithoutAccountingBankTransactionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -17101,7 +20081,12 @@ export type TenantUncheckedCreateWithoutAccountingBankTransactionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -17216,7 +20201,12 @@ export type TenantUpdateWithoutAccountingBankTransactionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -17315,7 +20305,12 @@ export type TenantUncheckedUpdateWithoutAccountingBankTransactionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -17414,7 +20409,12 @@ export type TenantCreateWithoutAccountingSettingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -17513,7 +20513,12 @@ export type TenantUncheckedCreateWithoutAccountingSettingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -17628,7 +20633,12 @@ export type TenantUpdateWithoutAccountingSettingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -17727,7 +20737,12 @@ export type TenantUncheckedUpdateWithoutAccountingSettingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -17826,7 +20841,12 @@ export type TenantCreateWithoutHrDepartmentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -17925,7 +20945,12 @@ export type TenantUncheckedCreateWithoutHrDepartmentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -18040,7 +21065,12 @@ export type TenantUpdateWithoutHrDepartmentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -18139,7 +21169,12 @@ export type TenantUncheckedUpdateWithoutHrDepartmentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -18238,7 +21273,12 @@ export type TenantCreateWithoutHrEmployeesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -18337,7 +21377,12 @@ export type TenantUncheckedCreateWithoutHrEmployeesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -18452,7 +21497,12 @@ export type TenantUpdateWithoutHrEmployeesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -18551,7 +21601,12 @@ export type TenantUncheckedUpdateWithoutHrEmployeesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -18650,7 +21705,12 @@ export type TenantCreateWithoutHrAttendanceEntriesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -18749,7 +21809,12 @@ export type TenantUncheckedCreateWithoutHrAttendanceEntriesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -18864,7 +21929,12 @@ export type TenantUpdateWithoutHrAttendanceEntriesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -18963,7 +22033,12 @@ export type TenantUncheckedUpdateWithoutHrAttendanceEntriesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -19062,7 +22137,12 @@ export type TenantCreateWithoutHrAttendanceSettingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -19161,7 +22241,12 @@ export type TenantUncheckedCreateWithoutHrAttendanceSettingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -19276,7 +22361,12 @@ export type TenantUpdateWithoutHrAttendanceSettingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -19375,7 +22465,12 @@ export type TenantUncheckedUpdateWithoutHrAttendanceSettingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -19474,7 +22569,12 @@ export type TenantCreateWithoutHrEmployeeDocumentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -19573,7 +22673,12 @@ export type TenantUncheckedCreateWithoutHrEmployeeDocumentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -19688,7 +22793,12 @@ export type TenantUpdateWithoutHrEmployeeDocumentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -19787,7 +22897,12 @@ export type TenantUncheckedUpdateWithoutHrEmployeeDocumentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -19886,7 +23001,12 @@ export type TenantCreateWithoutHrEmployeeAuditLogsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -19985,7 +23105,12 @@ export type TenantUncheckedCreateWithoutHrEmployeeAuditLogsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -20100,7 +23225,12 @@ export type TenantUpdateWithoutHrEmployeeAuditLogsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -20199,7 +23329,12 @@ export type TenantUncheckedUpdateWithoutHrEmployeeAuditLogsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -20298,7 +23433,12 @@ export type TenantCreateWithoutHrEmployeeMediaFoldersInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -20397,7 +23537,12 @@ export type TenantUncheckedCreateWithoutHrEmployeeMediaFoldersInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -20512,7 +23657,12 @@ export type TenantUpdateWithoutHrEmployeeMediaFoldersInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -20611,7 +23761,12 @@ export type TenantUncheckedUpdateWithoutHrEmployeeMediaFoldersInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -20710,7 +23865,12 @@ export type TenantCreateWithoutHrEmployeeMediaFilesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -20809,7 +23969,12 @@ export type TenantUncheckedCreateWithoutHrEmployeeMediaFilesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -20924,7 +24089,12 @@ export type TenantUpdateWithoutHrEmployeeMediaFilesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -21023,7 +24193,12 @@ export type TenantUncheckedUpdateWithoutHrEmployeeMediaFilesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -21122,7 +24297,12 @@ export type TenantCreateWithoutHrEmployeeMediaSharesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -21221,7 +24401,12 @@ export type TenantUncheckedCreateWithoutHrEmployeeMediaSharesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -21336,7 +24521,12 @@ export type TenantUpdateWithoutHrEmployeeMediaSharesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -21435,7 +24625,12 @@ export type TenantUncheckedUpdateWithoutHrEmployeeMediaSharesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -21534,7 +24729,12 @@ export type TenantCreateWithoutTenantMediaFoldersInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -21633,7 +24833,12 @@ export type TenantUncheckedCreateWithoutTenantMediaFoldersInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -21748,7 +24953,12 @@ export type TenantUpdateWithoutTenantMediaFoldersInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -21847,7 +25057,12 @@ export type TenantUncheckedUpdateWithoutTenantMediaFoldersInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -21946,7 +25161,12 @@ export type TenantCreateWithoutTenantMediaFilesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -22045,7 +25265,12 @@ export type TenantUncheckedCreateWithoutTenantMediaFilesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -22160,7 +25385,12 @@ export type TenantUpdateWithoutTenantMediaFilesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -22259,7 +25489,12 @@ export type TenantUncheckedUpdateWithoutTenantMediaFilesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -22358,7 +25593,12 @@ export type TenantCreateWithoutTenantMediaSharesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -22457,7 +25697,12 @@ export type TenantUncheckedCreateWithoutTenantMediaSharesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -22572,7 +25817,12 @@ export type TenantUpdateWithoutTenantMediaSharesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -22671,7 +25921,12 @@ export type TenantUncheckedUpdateWithoutTenantMediaSharesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -22770,7 +26025,12 @@ export type TenantCreateWithoutHrLeaveApplicationsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -22869,7 +26129,12 @@ export type TenantUncheckedCreateWithoutHrLeaveApplicationsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -22984,7 +26249,12 @@ export type TenantUpdateWithoutHrLeaveApplicationsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -23083,7 +26353,12 @@ export type TenantUncheckedUpdateWithoutHrLeaveApplicationsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -23182,7 +26457,12 @@ export type TenantCreateWithoutHrPayslipsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -23281,7 +26561,12 @@ export type TenantUncheckedCreateWithoutHrPayslipsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -23396,7 +26681,12 @@ export type TenantUpdateWithoutHrPayslipsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -23495,7 +26785,12 @@ export type TenantUncheckedUpdateWithoutHrPayslipsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -23594,7 +26889,12 @@ export type TenantCreateWithoutPayrollSettingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -23693,7 +26993,12 @@ export type TenantUncheckedCreateWithoutPayrollSettingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -23808,7 +27113,12 @@ export type TenantUpdateWithoutPayrollSettingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -23907,7 +27217,12 @@ export type TenantUncheckedUpdateWithoutPayrollSettingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -24006,7 +27321,12 @@ export type TenantCreateWithoutPayrollRunsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -24105,7 +27425,12 @@ export type TenantUncheckedCreateWithoutPayrollRunsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -24220,7 +27545,12 @@ export type TenantUpdateWithoutPayrollRunsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -24319,7 +27649,12 @@ export type TenantUncheckedUpdateWithoutPayrollRunsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -24418,7 +27753,12 @@ export type TenantCreateWithoutPayrollTaxBandsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -24517,7 +27857,12 @@ export type TenantUncheckedCreateWithoutPayrollTaxBandsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -24632,7 +27977,12 @@ export type TenantUpdateWithoutPayrollTaxBandsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -24731,7 +28081,12 @@ export type TenantUncheckedUpdateWithoutPayrollTaxBandsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -24830,7 +28185,12 @@ export type TenantCreateWithoutPayrollTaxReliefsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -24929,7 +28289,12 @@ export type TenantUncheckedCreateWithoutPayrollTaxReliefsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -25044,7 +28409,12 @@ export type TenantUpdateWithoutPayrollTaxReliefsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -25143,7 +28513,12 @@ export type TenantUncheckedUpdateWithoutPayrollTaxReliefsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -25242,7 +28617,12 @@ export type TenantCreateWithoutPayrollStatutoryDeductionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -25341,7 +28721,12 @@ export type TenantUncheckedCreateWithoutPayrollStatutoryDeductionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -25456,7 +28841,12 @@ export type TenantUpdateWithoutPayrollStatutoryDeductionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -25555,7 +28945,12 @@ export type TenantUncheckedUpdateWithoutPayrollStatutoryDeductionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -25654,7 +29049,12 @@ export type TenantCreateWithoutPayrollSalaryStructuresInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -25753,7 +29153,12 @@ export type TenantUncheckedCreateWithoutPayrollSalaryStructuresInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -25868,7 +29273,12 @@ export type TenantUpdateWithoutPayrollSalaryStructuresInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -25967,7 +29377,12 @@ export type TenantUncheckedUpdateWithoutPayrollSalaryStructuresInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -26066,7 +29481,12 @@ export type TenantCreateWithoutHrLeaveTypesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -26165,7 +29585,12 @@ export type TenantUncheckedCreateWithoutHrLeaveTypesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -26280,7 +29705,12 @@ export type TenantUpdateWithoutHrLeaveTypesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -26379,7 +29809,12 @@ export type TenantUncheckedUpdateWithoutHrLeaveTypesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -26478,7 +29913,12 @@ export type TenantCreateWithoutHrPublicHolidaysInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -26577,7 +30017,12 @@ export type TenantUncheckedCreateWithoutHrPublicHolidaysInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -26692,7 +30137,12 @@ export type TenantUpdateWithoutHrPublicHolidaysInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -26791,7 +30241,12 @@ export type TenantUncheckedUpdateWithoutHrPublicHolidaysInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -26890,7 +30345,12 @@ export type TenantCreateWithoutProjectsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -26989,7 +30449,12 @@ export type TenantUncheckedCreateWithoutProjectsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -27104,7 +30569,12 @@ export type TenantUpdateWithoutProjectsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -27203,7 +30673,12 @@ export type TenantUncheckedUpdateWithoutProjectsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -27302,7 +30777,12 @@ export type TenantCreateWithoutProjectTasksInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -27401,7 +30881,12 @@ export type TenantUncheckedCreateWithoutProjectTasksInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -27516,7 +31001,12 @@ export type TenantUpdateWithoutProjectTasksInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -27615,7 +31105,12 @@ export type TenantUncheckedUpdateWithoutProjectTasksInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -27714,7 +31209,12 @@ export type TenantCreateWithoutProjectExpensesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -27813,7 +31313,12 @@ export type TenantUncheckedCreateWithoutProjectExpensesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -27928,7 +31433,12 @@ export type TenantUpdateWithoutProjectExpensesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -28027,7 +31537,12 @@ export type TenantUncheckedUpdateWithoutProjectExpensesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -28126,7 +31641,12 @@ export type TenantCreateWithoutProjectIncomesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -28225,7 +31745,12 @@ export type TenantUncheckedCreateWithoutProjectIncomesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -28340,7 +31865,12 @@ export type TenantUpdateWithoutProjectIncomesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -28439,7 +31969,12 @@ export type TenantUncheckedUpdateWithoutProjectIncomesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -28538,7 +32073,12 @@ export type TenantCreateWithoutCalendarEntriesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -28637,7 +32177,12 @@ export type TenantUncheckedCreateWithoutCalendarEntriesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -28752,7 +32297,12 @@ export type TenantUpdateWithoutCalendarEntriesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -28851,7 +32401,12 @@ export type TenantUncheckedUpdateWithoutCalendarEntriesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -28950,7 +32505,12 @@ export type TenantCreateWithoutPropertyAgentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -29049,7 +32609,12 @@ export type TenantUncheckedCreateWithoutPropertyAgentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -29164,7 +32729,12 @@ export type TenantUpdateWithoutPropertyAgentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -29263,7 +32833,12 @@ export type TenantUncheckedUpdateWithoutPropertyAgentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -29362,7 +32937,12 @@ export type TenantCreateWithoutPropertyAgentTerritoriesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -29461,7 +33041,12 @@ export type TenantUncheckedCreateWithoutPropertyAgentTerritoriesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -29576,7 +33161,12 @@ export type TenantUpdateWithoutPropertyAgentTerritoriesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -29675,7 +33265,12 @@ export type TenantUncheckedUpdateWithoutPropertyAgentTerritoriesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -29774,7 +33369,12 @@ export type TenantCreateWithoutPropertyAgentAssignmentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -29873,7 +33473,12 @@ export type TenantUncheckedCreateWithoutPropertyAgentAssignmentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -29988,7 +33593,12 @@ export type TenantUpdateWithoutPropertyAgentAssignmentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -30087,7 +33697,12 @@ export type TenantUncheckedUpdateWithoutPropertyAgentAssignmentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -30186,7 +33801,12 @@ export type TenantCreateWithoutPropertyAgentCommissionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -30285,7 +33905,12 @@ export type TenantUncheckedCreateWithoutPropertyAgentCommissionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -30400,7 +34025,12 @@ export type TenantUpdateWithoutPropertyAgentCommissionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -30499,7 +34129,12 @@ export type TenantUncheckedUpdateWithoutPropertyAgentCommissionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -30598,7 +34233,12 @@ export type TenantCreateWithoutPropertyAgentPayoutsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -30697,7 +34337,12 @@ export type TenantUncheckedCreateWithoutPropertyAgentPayoutsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -30812,7 +34457,12 @@ export type TenantUpdateWithoutPropertyAgentPayoutsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -30911,7 +34561,12 @@ export type TenantUncheckedUpdateWithoutPropertyAgentPayoutsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -31010,7 +34665,12 @@ export type TenantCreateWithoutPropertyAgentVisitsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -31109,7 +34769,12 @@ export type TenantUncheckedCreateWithoutPropertyAgentVisitsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -31224,7 +34889,12 @@ export type TenantUpdateWithoutPropertyAgentVisitsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -31323,7 +34993,12 @@ export type TenantUncheckedUpdateWithoutPropertyAgentVisitsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -31422,7 +35097,12 @@ export type TenantCreateWithoutAiTenantSettingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -31521,7 +35201,12 @@ export type TenantUncheckedCreateWithoutAiTenantSettingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -31636,7 +35321,12 @@ export type TenantUpdateWithoutAiTenantSettingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -31735,7 +35425,12 @@ export type TenantUncheckedUpdateWithoutAiTenantSettingsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -31834,7 +35529,12 @@ export type TenantCreateWithoutAiConversationsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -31933,7 +35633,12 @@ export type TenantUncheckedCreateWithoutAiConversationsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -32048,7 +35753,12 @@ export type TenantUpdateWithoutAiConversationsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -32147,7 +35857,12 @@ export type TenantUncheckedUpdateWithoutAiConversationsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -32246,7 +35961,12 @@ export type TenantCreateWithoutAiUsageRecordsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -32345,7 +36065,12 @@ export type TenantUncheckedCreateWithoutAiUsageRecordsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -32460,7 +36185,12 @@ export type TenantUpdateWithoutAiUsageRecordsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -32559,7 +36289,12 @@ export type TenantUncheckedUpdateWithoutAiUsageRecordsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -32658,7 +36393,12 @@ export type TenantCreateWithoutAiAuditLogsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -32757,7 +36497,12 @@ export type TenantUncheckedCreateWithoutAiAuditLogsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -32872,7 +36617,12 @@ export type TenantUpdateWithoutAiAuditLogsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -32971,7 +36721,12 @@ export type TenantUncheckedUpdateWithoutAiAuditLogsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -33070,7 +36825,12 @@ export type TenantCreateWithoutAiKnowledgeDocumentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -33169,7 +36929,12 @@ export type TenantUncheckedCreateWithoutAiKnowledgeDocumentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -33284,7 +37049,12 @@ export type TenantUpdateWithoutAiKnowledgeDocumentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -33383,7 +37153,12 @@ export type TenantUncheckedUpdateWithoutAiKnowledgeDocumentsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -33482,7 +37257,12 @@ export type TenantCreateWithoutAiCreditBalancesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -33581,7 +37361,12 @@ export type TenantUncheckedCreateWithoutAiCreditBalancesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -33696,7 +37481,12 @@ export type TenantUpdateWithoutAiCreditBalancesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -33795,7 +37585,12 @@ export type TenantUncheckedUpdateWithoutAiCreditBalancesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -33894,7 +37689,12 @@ export type TenantCreateWithoutSmsWalletInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -33993,7 +37793,12 @@ export type TenantUncheckedCreateWithoutSmsWalletInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -34108,7 +37913,12 @@ export type TenantUpdateWithoutSmsWalletInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -34207,7 +38017,12 @@ export type TenantUncheckedUpdateWithoutSmsWalletInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -34306,7 +38121,12 @@ export type TenantCreateWithoutSmsPhoneGroupsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -34405,7 +38225,12 @@ export type TenantUncheckedCreateWithoutSmsPhoneGroupsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -34520,7 +38345,12 @@ export type TenantUpdateWithoutSmsPhoneGroupsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -34619,7 +38449,12 @@ export type TenantUncheckedUpdateWithoutSmsPhoneGroupsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -34718,7 +38553,12 @@ export type TenantCreateWithoutSmsSenderIdsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -34817,7 +38657,12 @@ export type TenantUncheckedCreateWithoutSmsSenderIdsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -34932,7 +38777,12 @@ export type TenantUpdateWithoutSmsSenderIdsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -35031,7 +38881,12 @@ export type TenantUncheckedUpdateWithoutSmsSenderIdsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -35130,7 +38985,12 @@ export type TenantCreateWithoutBulkSmsMessagesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -35229,7 +39089,12 @@ export type TenantUncheckedCreateWithoutBulkSmsMessagesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -35344,7 +39209,12 @@ export type TenantUpdateWithoutBulkSmsMessagesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -35443,7 +39313,12 @@ export type TenantUncheckedUpdateWithoutBulkSmsMessagesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -35542,7 +39417,12 @@ export type TenantCreateWithoutBulkSmsSchedulesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -35641,7 +39521,12 @@ export type TenantUncheckedCreateWithoutBulkSmsSchedulesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -35756,7 +39641,12 @@ export type TenantUpdateWithoutBulkSmsSchedulesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -35855,7 +39745,12 @@ export type TenantUncheckedUpdateWithoutBulkSmsSchedulesInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -35954,7 +39849,12 @@ export type TenantCreateWithoutAiCreditTransactionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -36053,7 +39953,12 @@ export type TenantUncheckedCreateWithoutAiCreditTransactionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -36168,7 +40073,12 @@ export type TenantUpdateWithoutAiCreditTransactionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -36267,7 +40177,12 @@ export type TenantUncheckedUpdateWithoutAiCreditTransactionsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -36366,7 +40281,12 @@ export type TenantCreateWithoutEmailDeliveryLogsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -36465,7 +40385,12 @@ export type TenantUncheckedCreateWithoutEmailDeliveryLogsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -36580,7 +40505,12 @@ export type TenantUpdateWithoutEmailDeliveryLogsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -36679,7 +40609,12 @@ export type TenantUncheckedUpdateWithoutEmailDeliveryLogsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -36778,7 +40713,12 @@ export type TenantCreateWithoutSupportTicketsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -36877,7 +40817,12 @@ export type TenantUncheckedCreateWithoutSupportTicketsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -36992,7 +40937,12 @@ export type TenantUpdateWithoutSupportTicketsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -37091,7 +41041,12 @@ export type TenantUncheckedUpdateWithoutSupportTicketsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -37190,7 +41145,12 @@ export type TenantCreateWithoutChatRoomsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -37289,7 +41249,12 @@ export type TenantUncheckedCreateWithoutChatRoomsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -37404,7 +41369,12 @@ export type TenantUpdateWithoutChatRoomsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -37503,7 +41473,12 @@ export type TenantUncheckedUpdateWithoutChatRoomsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -37602,7 +41577,12 @@ export type TenantCreateWithoutInAppNotificationsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestCreateNestedManyWithoutTenantInput
@@ -37701,7 +41681,12 @@ export type TenantUncheckedCreateWithoutInAppNotificationsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedCreateNestedManyWithoutTenantInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedCreateNestedManyWithoutTenantInput
   residents?: Prisma.ResidentUncheckedCreateNestedManyWithoutTenantInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedCreateNestedManyWithoutTenantInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedCreateNestedManyWithoutTenantInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedCreateNestedManyWithoutTenantInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedCreateNestedManyWithoutTenantInput
   leasePayments?: Prisma.LeasePaymentUncheckedCreateNestedManyWithoutTenantInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedCreateNestedManyWithoutTenantInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedCreateNestedManyWithoutTenantInput
@@ -37816,7 +41801,12 @@ export type TenantUpdateWithoutInAppNotificationsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -37915,7 +41905,12 @@ export type TenantUncheckedUpdateWithoutInAppNotificationsInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -38026,7 +42021,12 @@ export type TenantUpdateWithoutIndustryInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUpdateManyWithoutTenantNestedInput
@@ -38125,7 +42125,12 @@ export type TenantUncheckedUpdateWithoutIndustryInput = {
   propertyOwnershipRequests?: Prisma.PropertyOwnershipRequestUncheckedUpdateManyWithoutTenantNestedInput
   propertyOwnershipAuditLogs?: Prisma.PropertyOwnershipAuditLogUncheckedUpdateManyWithoutTenantNestedInput
   residents?: Prisma.ResidentUncheckedUpdateManyWithoutTenantNestedInput
+  residentDocuments?: Prisma.ResidentDocumentUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceRequests?: Prisma.MaintenanceRequestUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceMessages?: Prisma.MaintenanceMessageUncheckedUpdateManyWithoutTenantNestedInput
+  maintenanceSchedules?: Prisma.MaintenanceScheduleUncheckedUpdateManyWithoutTenantNestedInput
   residentPortalAccesses?: Prisma.ResidentPortalAccessUncheckedUpdateManyWithoutTenantNestedInput
+  residentPortalActivities?: Prisma.ResidentPortalActivityUncheckedUpdateManyWithoutTenantNestedInput
   leasePayments?: Prisma.LeasePaymentUncheckedUpdateManyWithoutTenantNestedInput
   leaseFeeLineItems?: Prisma.LeaseFeeLineItemUncheckedUpdateManyWithoutTenantNestedInput
   leaseRenewalRequests?: Prisma.LeaseRenewalRequestUncheckedUpdateManyWithoutTenantNestedInput
@@ -38232,7 +42237,12 @@ export type TenantCountOutputType = {
   propertyOwnershipRequests: number
   propertyOwnershipAuditLogs: number
   residents: number
+  residentDocuments: number
+  maintenanceRequests: number
+  maintenanceMessages: number
+  maintenanceSchedules: number
   residentPortalAccesses: number
+  residentPortalActivities: number
   leasePayments: number
   leaseFeeLineItems: number
   leaseRenewalRequests: number
@@ -38315,7 +42325,12 @@ export type TenantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   propertyOwnershipRequests?: boolean | TenantCountOutputTypeCountPropertyOwnershipRequestsArgs
   propertyOwnershipAuditLogs?: boolean | TenantCountOutputTypeCountPropertyOwnershipAuditLogsArgs
   residents?: boolean | TenantCountOutputTypeCountResidentsArgs
+  residentDocuments?: boolean | TenantCountOutputTypeCountResidentDocumentsArgs
+  maintenanceRequests?: boolean | TenantCountOutputTypeCountMaintenanceRequestsArgs
+  maintenanceMessages?: boolean | TenantCountOutputTypeCountMaintenanceMessagesArgs
+  maintenanceSchedules?: boolean | TenantCountOutputTypeCountMaintenanceSchedulesArgs
   residentPortalAccesses?: boolean | TenantCountOutputTypeCountResidentPortalAccessesArgs
+  residentPortalActivities?: boolean | TenantCountOutputTypeCountResidentPortalActivitiesArgs
   leasePayments?: boolean | TenantCountOutputTypeCountLeasePaymentsArgs
   leaseFeeLineItems?: boolean | TenantCountOutputTypeCountLeaseFeeLineItemsArgs
   leaseRenewalRequests?: boolean | TenantCountOutputTypeCountLeaseRenewalRequestsArgs
@@ -38518,8 +42533,43 @@ export type TenantCountOutputTypeCountResidentsArgs<ExtArgs extends runtime.Type
 /**
  * TenantCountOutputType without action
  */
+export type TenantCountOutputTypeCountResidentDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ResidentDocumentWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountMaintenanceRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MaintenanceRequestWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountMaintenanceMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MaintenanceMessageWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountMaintenanceSchedulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MaintenanceScheduleWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
 export type TenantCountOutputTypeCountResidentPortalAccessesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ResidentPortalAccessWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountResidentPortalActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ResidentPortalActivityWhereInput
 }
 
 /**
@@ -38981,7 +43031,12 @@ export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   propertyOwnershipRequests?: boolean | Prisma.Tenant$propertyOwnershipRequestsArgs<ExtArgs>
   propertyOwnershipAuditLogs?: boolean | Prisma.Tenant$propertyOwnershipAuditLogsArgs<ExtArgs>
   residents?: boolean | Prisma.Tenant$residentsArgs<ExtArgs>
+  residentDocuments?: boolean | Prisma.Tenant$residentDocumentsArgs<ExtArgs>
+  maintenanceRequests?: boolean | Prisma.Tenant$maintenanceRequestsArgs<ExtArgs>
+  maintenanceMessages?: boolean | Prisma.Tenant$maintenanceMessagesArgs<ExtArgs>
+  maintenanceSchedules?: boolean | Prisma.Tenant$maintenanceSchedulesArgs<ExtArgs>
   residentPortalAccesses?: boolean | Prisma.Tenant$residentPortalAccessesArgs<ExtArgs>
+  residentPortalActivities?: boolean | Prisma.Tenant$residentPortalActivitiesArgs<ExtArgs>
   leasePayments?: boolean | Prisma.Tenant$leasePaymentsArgs<ExtArgs>
   leaseFeeLineItems?: boolean | Prisma.Tenant$leaseFeeLineItemsArgs<ExtArgs>
   leaseRenewalRequests?: boolean | Prisma.Tenant$leaseRenewalRequestsArgs<ExtArgs>
@@ -39117,7 +43172,12 @@ export type TenantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   propertyOwnershipRequests?: boolean | Prisma.Tenant$propertyOwnershipRequestsArgs<ExtArgs>
   propertyOwnershipAuditLogs?: boolean | Prisma.Tenant$propertyOwnershipAuditLogsArgs<ExtArgs>
   residents?: boolean | Prisma.Tenant$residentsArgs<ExtArgs>
+  residentDocuments?: boolean | Prisma.Tenant$residentDocumentsArgs<ExtArgs>
+  maintenanceRequests?: boolean | Prisma.Tenant$maintenanceRequestsArgs<ExtArgs>
+  maintenanceMessages?: boolean | Prisma.Tenant$maintenanceMessagesArgs<ExtArgs>
+  maintenanceSchedules?: boolean | Prisma.Tenant$maintenanceSchedulesArgs<ExtArgs>
   residentPortalAccesses?: boolean | Prisma.Tenant$residentPortalAccessesArgs<ExtArgs>
+  residentPortalActivities?: boolean | Prisma.Tenant$residentPortalActivitiesArgs<ExtArgs>
   leasePayments?: boolean | Prisma.Tenant$leasePaymentsArgs<ExtArgs>
   leaseFeeLineItems?: boolean | Prisma.Tenant$leaseFeeLineItemsArgs<ExtArgs>
   leaseRenewalRequests?: boolean | Prisma.Tenant$leaseRenewalRequestsArgs<ExtArgs>
@@ -39216,7 +43276,12 @@ export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     propertyOwnershipRequests: Prisma.$PropertyOwnershipRequestPayload<ExtArgs>[]
     propertyOwnershipAuditLogs: Prisma.$PropertyOwnershipAuditLogPayload<ExtArgs>[]
     residents: Prisma.$ResidentPayload<ExtArgs>[]
+    residentDocuments: Prisma.$ResidentDocumentPayload<ExtArgs>[]
+    maintenanceRequests: Prisma.$MaintenanceRequestPayload<ExtArgs>[]
+    maintenanceMessages: Prisma.$MaintenanceMessagePayload<ExtArgs>[]
+    maintenanceSchedules: Prisma.$MaintenanceSchedulePayload<ExtArgs>[]
     residentPortalAccesses: Prisma.$ResidentPortalAccessPayload<ExtArgs>[]
+    residentPortalActivities: Prisma.$ResidentPortalActivityPayload<ExtArgs>[]
     leasePayments: Prisma.$LeasePaymentPayload<ExtArgs>[]
     leaseFeeLineItems: Prisma.$LeaseFeeLineItemPayload<ExtArgs>[]
     leaseRenewalRequests: Prisma.$LeaseRenewalRequestPayload<ExtArgs>[]
@@ -39710,7 +43775,12 @@ export interface Prisma__TenantClient<T, Null = never, ExtArgs extends runtime.T
   propertyOwnershipRequests<T extends Prisma.Tenant$propertyOwnershipRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$propertyOwnershipRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PropertyOwnershipRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   propertyOwnershipAuditLogs<T extends Prisma.Tenant$propertyOwnershipAuditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$propertyOwnershipAuditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PropertyOwnershipAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   residents<T extends Prisma.Tenant$residentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$residentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResidentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  residentDocuments<T extends Prisma.Tenant$residentDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$residentDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResidentDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  maintenanceRequests<T extends Prisma.Tenant$maintenanceRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$maintenanceRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MaintenanceRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  maintenanceMessages<T extends Prisma.Tenant$maintenanceMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$maintenanceMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MaintenanceMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  maintenanceSchedules<T extends Prisma.Tenant$maintenanceSchedulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$maintenanceSchedulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MaintenanceSchedulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   residentPortalAccesses<T extends Prisma.Tenant$residentPortalAccessesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$residentPortalAccessesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResidentPortalAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  residentPortalActivities<T extends Prisma.Tenant$residentPortalActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$residentPortalActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResidentPortalActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leasePayments<T extends Prisma.Tenant$leasePaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$leasePaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeasePaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leaseFeeLineItems<T extends Prisma.Tenant$leaseFeeLineItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$leaseFeeLineItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeaseFeeLineItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leaseRenewalRequests<T extends Prisma.Tenant$leaseRenewalRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$leaseRenewalRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeaseRenewalRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -40670,6 +44740,102 @@ export type Tenant$residentsArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 /**
+ * Tenant.residentDocuments
+ */
+export type Tenant$residentDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ResidentDocument
+   */
+  select?: Prisma.ResidentDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ResidentDocument
+   */
+  omit?: Prisma.ResidentDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ResidentDocumentInclude<ExtArgs> | null
+  where?: Prisma.ResidentDocumentWhereInput
+  orderBy?: Prisma.ResidentDocumentOrderByWithRelationInput | Prisma.ResidentDocumentOrderByWithRelationInput[]
+  cursor?: Prisma.ResidentDocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ResidentDocumentScalarFieldEnum | Prisma.ResidentDocumentScalarFieldEnum[]
+}
+
+/**
+ * Tenant.maintenanceRequests
+ */
+export type Tenant$maintenanceRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MaintenanceRequest
+   */
+  select?: Prisma.MaintenanceRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MaintenanceRequest
+   */
+  omit?: Prisma.MaintenanceRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MaintenanceRequestInclude<ExtArgs> | null
+  where?: Prisma.MaintenanceRequestWhereInput
+  orderBy?: Prisma.MaintenanceRequestOrderByWithRelationInput | Prisma.MaintenanceRequestOrderByWithRelationInput[]
+  cursor?: Prisma.MaintenanceRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MaintenanceRequestScalarFieldEnum | Prisma.MaintenanceRequestScalarFieldEnum[]
+}
+
+/**
+ * Tenant.maintenanceMessages
+ */
+export type Tenant$maintenanceMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MaintenanceMessage
+   */
+  select?: Prisma.MaintenanceMessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MaintenanceMessage
+   */
+  omit?: Prisma.MaintenanceMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MaintenanceMessageInclude<ExtArgs> | null
+  where?: Prisma.MaintenanceMessageWhereInput
+  orderBy?: Prisma.MaintenanceMessageOrderByWithRelationInput | Prisma.MaintenanceMessageOrderByWithRelationInput[]
+  cursor?: Prisma.MaintenanceMessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MaintenanceMessageScalarFieldEnum | Prisma.MaintenanceMessageScalarFieldEnum[]
+}
+
+/**
+ * Tenant.maintenanceSchedules
+ */
+export type Tenant$maintenanceSchedulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MaintenanceSchedule
+   */
+  select?: Prisma.MaintenanceScheduleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MaintenanceSchedule
+   */
+  omit?: Prisma.MaintenanceScheduleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MaintenanceScheduleInclude<ExtArgs> | null
+  where?: Prisma.MaintenanceScheduleWhereInput
+  orderBy?: Prisma.MaintenanceScheduleOrderByWithRelationInput | Prisma.MaintenanceScheduleOrderByWithRelationInput[]
+  cursor?: Prisma.MaintenanceScheduleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MaintenanceScheduleScalarFieldEnum | Prisma.MaintenanceScheduleScalarFieldEnum[]
+}
+
+/**
  * Tenant.residentPortalAccesses
  */
 export type Tenant$residentPortalAccessesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -40691,6 +44857,30 @@ export type Tenant$residentPortalAccessesArgs<ExtArgs extends runtime.Types.Exte
   take?: number
   skip?: number
   distinct?: Prisma.ResidentPortalAccessScalarFieldEnum | Prisma.ResidentPortalAccessScalarFieldEnum[]
+}
+
+/**
+ * Tenant.residentPortalActivities
+ */
+export type Tenant$residentPortalActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ResidentPortalActivity
+   */
+  select?: Prisma.ResidentPortalActivitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ResidentPortalActivity
+   */
+  omit?: Prisma.ResidentPortalActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ResidentPortalActivityInclude<ExtArgs> | null
+  where?: Prisma.ResidentPortalActivityWhereInput
+  orderBy?: Prisma.ResidentPortalActivityOrderByWithRelationInput | Prisma.ResidentPortalActivityOrderByWithRelationInput[]
+  cursor?: Prisma.ResidentPortalActivityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ResidentPortalActivityScalarFieldEnum | Prisma.ResidentPortalActivityScalarFieldEnum[]
 }
 
 /**

@@ -3,7 +3,11 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { randomUUID } from 'crypto';
+import { mkdir, unlink, writeFile } from 'fs/promises';
+import * as path from 'path';
 import { ObjectStorageService, Prisma, PrismaService } from '@saas/database';
+import { TenantPortalDocumentDto } from '@saas/types';
 import {
   LeaseFeeLineItemSummary,
   LeasePaymentSummary,
@@ -19,6 +23,7 @@ import {
   UpdateLeaseInput,
   UpdateResidentInput,
 } from '@saas/validation';
+import { allocatePortalCode } from './portal-code';
 import { TenancyFeeTypeService } from './tenancy-fee-type.service';
 
 const RESIDENT_PHOTO_MIME_TYPES = new Set([
@@ -27,6 +32,16 @@ const RESIDENT_PHOTO_MIME_TYPES = new Set([
   'image/webp',
   'image/gif',
 ]);
+
+const RESIDENT_DOCUMENT_MIME_TYPES = new Set([
+  'application/pdf',
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+]);
+
+const MAX_RESIDENT_DOCUMENT_BYTES = 10 * 1024 * 1024;
 const MAX_RESIDENT_PHOTO_BYTES = 5 * 1024 * 1024;
 
 export interface UploadedResidentPhotoFile {
@@ -183,9 +198,17 @@ export class LeaseService {
   }
 
   async createResident(tenantId: string, input: CreateResidentInput) {
+    const portalCode = await allocatePortalCode(async (code) => {
+      const existing = await this.prisma.resident.findFirst({
+        where: { portalCode: code },
+        select: { id: true },
+      });
+      return Boolean(existing);
+    });
     const resident = await this.prisma.resident.create({
       data: {
         tenantId,
+        portalCode,
         firstName: input.firstName,
         middleName: input.middleName,
         lastName: input.lastName,
@@ -1091,6 +1114,7 @@ export class LeaseService {
 
   private toResidentSummary(resident: {
     id: string;
+    portalCode: string;
     firstName: string;
     middleName: string | null;
     lastName: string;
@@ -1103,6 +1127,7 @@ export class LeaseService {
   }): ResidentSummary {
     return {
       id: resident.id,
+      portalCode: resident.portalCode,
       firstName: resident.firstName,
       middleName: resident.middleName,
       lastName: resident.lastName,
@@ -1242,6 +1267,119 @@ export class LeaseService {
       status: lease.status as LeaseSummary['status'],
       signedAt: lease.signedAt?.toISOString() ?? null,
     };
+  }
+
+  async listResidentDocuments(
+    tenantId: string,
+    residentId: string,
+  ): Promise<TenantPortalDocumentDto[]> {
+    await this.requireResident(tenantId, residentId);
+    const rows = await this.prisma.residentDocument.findMany({
+      where: { tenantId, residentId },
+      orderBy: { createdAt: 'desc' },
+    });
+    return rows.map((row) => ({
+      id: row.id,
+      title: row.title,
+      fileName: row.fileName,
+      mimeType: row.mimeType,
+      fileSize: row.fileSize,
+      createdAt: row.createdAt.toISOString(),
+    }));
+  }
+
+  async uploadResidentDocument(
+    tenantId: string,
+    residentId: string,
+    file: UploadedResidentPhotoFile,
+    title?: string,
+  ): Promise<TenantPortalDocumentDto> {
+    await this.requireResident(tenantId, residentId);
+    const mimeType = (file?.mimetype || '').toLowerCase();
+    if (!file?.buffer?.length) {
+      throw new BadRequestException('No document provided');
+    }
+    if (!RESIDENT_DOCUMENT_MIME_TYPES.has(mimeType)) {
+      throw new BadRequestException('Document must be a PDF or an image');
+    }
+    if (file.size > MAX_RESIDENT_DOCUMENT_BYTES) {
+      throw new BadRequestException('Document must be 10MB or smaller');
+    }
+
+    const originalName = path.basename(file.originalname || 'document');
+    const extension = path.extname(originalName).slice(0, 8) || '.pdf';
+    const fileName = originalName.slice(0, 255);
+    const documentTitle =
+      title?.trim().slice(0, 160) ||
+      path.basename(fileName, path.extname(fileName)).slice(0, 160) ||
+      'Document';
+
+    let filePath: string;
+    try {
+      const stored = await this.objectStorage.putTenantObject(
+        tenantId,
+        'resident-documents',
+        {
+          buffer: file.buffer,
+          contentType: mimeType,
+          originalName: fileName,
+        },
+        { extraSegments: [residentId], fallbackExt: extension },
+      );
+      filePath = stored.filePath;
+    } catch {
+      const relative = path
+        .join('resident-documents', `${randomUUID()}${extension}`)
+        .replace(/\\/g, '/');
+      const absolute = path.resolve(process.cwd(), 'uploads', relative);
+      await mkdir(path.dirname(absolute), { recursive: true });
+      await writeFile(absolute, file.buffer);
+      filePath = relative;
+    }
+
+    const row = await this.prisma.residentDocument.create({
+      data: {
+        tenantId,
+        residentId,
+        title: documentTitle,
+        fileName,
+        filePath,
+        mimeType,
+        fileSize: file.size,
+      },
+    });
+    return {
+      id: row.id,
+      title: row.title,
+      fileName: row.fileName,
+      mimeType: row.mimeType,
+      fileSize: row.fileSize,
+      createdAt: row.createdAt.toISOString(),
+    };
+  }
+
+  async deleteResidentDocument(
+    tenantId: string,
+    residentId: string,
+    documentId: string,
+  ) {
+    const row = await this.prisma.residentDocument.findFirst({
+      where: { id: documentId, tenantId, residentId },
+    });
+    if (!row) {
+      throw new NotFoundException('Document not found');
+    }
+    if (row.filePath.startsWith('s3:')) {
+      await this.objectStorage.deleteObject(row.filePath);
+    } else {
+      const root = path.resolve(process.cwd(), 'uploads');
+      const resolved = path.resolve(root, row.filePath);
+      if (resolved.startsWith(`${root}${path.sep}`)) {
+        await unlink(resolved).catch(() => undefined);
+      }
+    }
+    await this.prisma.residentDocument.delete({ where: { id: row.id } });
+    return { success: true };
   }
 
   private toPaymentSummary(row: {

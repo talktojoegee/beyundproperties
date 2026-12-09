@@ -96,12 +96,17 @@ export const ModelName = {
   GeoState: 'GeoState',
   GeoLga: 'GeoLga',
   Resident: 'Resident',
+  ResidentDocument: 'ResidentDocument',
+  MaintenanceRequest: 'MaintenanceRequest',
+  MaintenanceMessage: 'MaintenanceMessage',
+  MaintenanceSchedule: 'MaintenanceSchedule',
   Lease: 'Lease',
   TenancyFeeTypeOption: 'TenancyFeeTypeOption',
   LeaseFeeLineItem: 'LeaseFeeLineItem',
   LeasePayment: 'LeasePayment',
   TenancySettings: 'TenancySettings',
   ResidentPortalAccess: 'ResidentPortalAccess',
+  ResidentPortalActivity: 'ResidentPortalActivity',
   LeaseRenewalRequest: 'LeaseRenewalRequest',
   CrmPipelineStage: 'CrmPipelineStage',
   CrmContact: 'CrmContact',
@@ -907,6 +912,7 @@ export const ResidentScalarFieldEnum = {
   firstName: 'firstName',
   middleName: 'middleName',
   lastName: 'lastName',
+  portalCode: 'portalCode',
   email: 'email',
   phone: 'phone',
   alternatePhone: 'alternatePhone',
@@ -917,6 +923,69 @@ export const ResidentScalarFieldEnum = {
 } as const
 
 export type ResidentScalarFieldEnum = (typeof ResidentScalarFieldEnum)[keyof typeof ResidentScalarFieldEnum]
+
+
+export const ResidentDocumentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  residentId: 'residentId',
+  title: 'title',
+  fileName: 'fileName',
+  filePath: 'filePath',
+  mimeType: 'mimeType',
+  fileSize: 'fileSize',
+  createdAt: 'createdAt'
+} as const
+
+export type ResidentDocumentScalarFieldEnum = (typeof ResidentDocumentScalarFieldEnum)[keyof typeof ResidentDocumentScalarFieldEnum]
+
+
+export const MaintenanceRequestScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  residentId: 'residentId',
+  leaseId: 'leaseId',
+  title: 'title',
+  category: 'category',
+  description: 'description',
+  priority: 'priority',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MaintenanceRequestScalarFieldEnum = (typeof MaintenanceRequestScalarFieldEnum)[keyof typeof MaintenanceRequestScalarFieldEnum]
+
+
+export const MaintenanceMessageScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  requestId: 'requestId',
+  author: 'author',
+  body: 'body',
+  createdAt: 'createdAt'
+} as const
+
+export type MaintenanceMessageScalarFieldEnum = (typeof MaintenanceMessageScalarFieldEnum)[keyof typeof MaintenanceMessageScalarFieldEnum]
+
+
+export const MaintenanceScheduleScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  residentId: 'residentId',
+  leaseId: 'leaseId',
+  title: 'title',
+  category: 'category',
+  description: 'description',
+  priority: 'priority',
+  frequency: 'frequency',
+  nextDueOn: 'nextDueOn',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MaintenanceScheduleScalarFieldEnum = (typeof MaintenanceScheduleScalarFieldEnum)[keyof typeof MaintenanceScheduleScalarFieldEnum]
 
 
 export const LeaseScalarFieldEnum = {
@@ -1029,6 +1098,17 @@ export const ResidentPortalAccessScalarFieldEnum = {
 } as const
 
 export type ResidentPortalAccessScalarFieldEnum = (typeof ResidentPortalAccessScalarFieldEnum)[keyof typeof ResidentPortalAccessScalarFieldEnum]
+
+
+export const ResidentPortalActivityScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  residentId: 'residentId',
+  kind: 'kind',
+  createdAt: 'createdAt'
+} as const
+
+export type ResidentPortalActivityScalarFieldEnum = (typeof ResidentPortalActivityScalarFieldEnum)[keyof typeof ResidentPortalActivityScalarFieldEnum]
 
 
 export const LeaseRenewalRequestScalarFieldEnum = {

@@ -17,9 +17,34 @@ export const updateAddonPricingSchema = z.object({
   annualDiscount: z.coerce.number().min(0).default(0),
 });
 
+export const updateAddonDependenciesSchema = z.object({
+  dependsOn: z
+    .array(z.string().trim().min(1).max(63))
+    .max(50)
+    .transform((slugs) => [...new Set(slugs)]),
+});
+
+export const updateAddonDetailsSchema = z
+  .object({
+    visibility: z.enum(['public', 'beta', 'private']).optional(),
+    name: z.string().trim().min(1).max(150).optional(),
+    description: z.string().trim().max(2000).nullable().optional(),
+  })
+  .refine(
+    (value) =>
+      value.visibility !== undefined ||
+      value.name !== undefined ||
+      value.description !== undefined,
+    { message: 'At least one field is required' },
+  );
+
 export type InstallAddonInput = z.infer<typeof installAddonSchema>;
 export type UpdateTenantAddonInput = z.infer<typeof updateTenantAddonSchema>;
 export type UpdateAddonPricingInput = z.infer<typeof updateAddonPricingSchema>;
+export type UpdateAddonDependenciesInput = z.infer<
+  typeof updateAddonDependenciesSchema
+>;
+export type UpdateAddonDetailsInput = z.infer<typeof updateAddonDetailsSchema>;
 
 const emptyToUndefined = (value: unknown) =>
   value === '' || value === 'all' || value === undefined || value === null

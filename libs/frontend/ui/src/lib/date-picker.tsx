@@ -11,7 +11,7 @@ import {
   useState,
 } from 'react';
 import { createPortal } from 'react-dom';
-import { cn } from './utils';
+import { cn, overlayHost } from './utils';
 
 export interface DatePickerProps {
   value?: string;
@@ -24,6 +24,7 @@ export interface DatePickerProps {
   className?: string;
   label?: string;
   error?: string;
+  ariaLabel?: string;
 }
 
 const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
@@ -111,6 +112,7 @@ export function DatePicker({
   className,
   label,
   error,
+  ariaLabel,
 }: DatePickerProps) {
   const generatedId = useId();
   const pickerId = id ?? generatedId;
@@ -384,7 +386,7 @@ export function DatePicker({
               ) : null}
             </div>
           </div>,
-          document.body,
+          overlayHost(triggerRef.current),
         )
       : null;
 
@@ -406,6 +408,7 @@ export function DatePicker({
           disabled={disabled}
           aria-haspopup="dialog"
           aria-expanded={open}
+          aria-label={ariaLabel}
           onClick={() => setOpen((current) => !current)}
           className={cn(
             'flex h-10 w-full items-center justify-between rounded-xl border border-white/60 bg-white/70 px-3 py-2 text-left text-sm shadow-sm backdrop-blur-sm transition-all duration-300',

@@ -212,6 +212,26 @@ export class PrismaService implements OnModuleDestroy, OnModuleInit {
     return this.db.resident;
   }
 
+  get residentDocument() {
+    return this.db.residentDocument;
+  }
+
+  get maintenanceRequest() {
+    return this.db.maintenanceRequest;
+  }
+
+  get maintenanceMessage() {
+    return this.db.maintenanceMessage;
+  }
+
+  get maintenanceSchedule() {
+    return this.db.maintenanceSchedule;
+  }
+
+  get residentPortalActivity() {
+    return this.db.residentPortalActivity;
+  }
+
   get lease() {
     return this.db.lease;
   }

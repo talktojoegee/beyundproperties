@@ -6,14 +6,14 @@ import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { PropertyListingDetailView } from '../../../../../components/properties/property-listing-detail-view';
-import { PropertiesAddonGate } from '../../../../../components/properties/properties-addon-gate';
+import { PropertyListingsAddonGate } from '../../../../../components/properties/property-listings-addon-gate';
 
 export default function PropertyListingDetailPage() {
   const params = useParams<{ id: string }>();
   const { data: listing, isLoading, error } = usePropertyListing(params.id);
 
   return (
-    <PropertiesAddonGate
+    <PropertyListingsAddonGate
       title={listing?.title ?? 'Listing'}
       description="Marketing listing details, media, and lead capture"
       action={
@@ -36,6 +36,6 @@ export default function PropertyListingDetailPage() {
       ) : (
         <PropertyListingDetailView listing={listing} />
       )}
-    </PropertiesAddonGate>
+    </PropertyListingsAddonGate>
   );
 }

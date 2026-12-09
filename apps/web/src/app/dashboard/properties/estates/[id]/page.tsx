@@ -11,7 +11,7 @@ import { Button, Dialog } from '@saas/ui';
 import { ArrowLeft, Link2 } from 'lucide-react';
 import Link from 'next/link';
 import { use, useMemo, useState } from 'react';
-import { PropertiesAddonGate } from '../../../../../components/properties/properties-addon-gate';
+import { EstatesAddonGate } from '../../../../../components/properties/estates-addon-gate';
 import { PropertyEstateOverviewPanel } from '../../../../../components/properties/property-estate-overview-panel';
 
 export default function PropertyEstateDetailPage({
@@ -33,7 +33,9 @@ export default function PropertyEstateDetailPage({
   const unassignProperty = useUnassignPropertyEstateProperty();
 
   const unassignedProperties = useMemo(() => {
-    const assignedIds = new Set(estate?.properties.map((property) => property.id));
+    const assignedIds = new Set(
+      estate?.properties.map((property) => property.id),
+    );
     return (availableProperties?.data ?? []).filter(
       (property) => !assignedIds.has(property.id),
     );
@@ -85,7 +87,7 @@ export default function PropertyEstateDetailPage({
   }
 
   return (
-    <PropertiesAddonGate
+    <EstatesAddonGate
       title={estate?.name ?? 'Estate'}
       description="Portfolio overview, revenue insights, and assigned properties"
       action={
@@ -182,6 +184,6 @@ export default function PropertyEstateDetailPage({
           </div>
         </div>
       </Dialog>
-    </PropertiesAddonGate>
+    </EstatesAddonGate>
   );
 }

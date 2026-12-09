@@ -4,3 +4,7 @@ export {
   PropertiesAddon,
   propertiesAddonProvider,
 } from './lib/properties.addon';
+export {
+  PropertySettingsAddon,
+  propertySettingsAddonProvider,
+} from './lib/property-settings.addon';

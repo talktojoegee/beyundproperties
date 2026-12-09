@@ -8,17 +8,25 @@ import {
 } from '@saas/stores';
 import {
   LeasePaymentDto,
-  LeaseRenewalRequestDto,
   TenantPortalAuthDto,
+  TenantPortalCalendarEventDto,
+  TenantPortalDocumentFileDto,
+  TenantPortalDocumentPageDto,
   TenantPortalHomeDto,
+  TenantPortalInvoiceDetailDto,
+  TenantPortalInvoicePageDto,
+  TenantPortalInvoicePayDto,
+  MaintenanceScheduleDto,
+  TenantPortalMaintenanceDetailDto,
+  TenantPortalMaintenanceDto,
+  TenantPortalMaintenancePageDto,
+  TenantPortalPaymentPageDto,
   TenantPortalLeaseDto,
-  TenantPortalResidentDto,
 } from '@saas/types';
 import {
   TenantPortalChangePasswordInput,
   TenantPortalLoginInput,
-  TenantPortalRenewalRequestInput,
-  TenantPortalUpdateProfileInput,
+  TenantPortalMaintenanceRequestInput,
 } from '@saas/validation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
@@ -63,12 +71,23 @@ export async function loginResidentPortal(input: TenantPortalLoginInput) {
 
 export function logoutResidentPortal() {
   const workspace = useResidentPortalStore.getState().workspace?.slug;
-  useResidentPortalStore.getState().clearSession();
-  if (typeof window !== 'undefined') {
-    window.location.href = workspace
-      ? `/portal/login?company=${encodeURIComponent(workspace)}`
-      : '/portal/login';
+  const token = useResidentPortalStore.getState().accessToken;
+  const leave = () => {
+    useResidentPortalStore.getState().clearSession();
+    if (typeof window !== 'undefined') {
+      window.location.href = workspace
+        ? `/portal/login?company=${encodeURIComponent(workspace)}`
+        : '/portal/login';
+    }
+  };
+  if (!token) {
+    leave();
+    return;
   }
+  void getPortalApiClient()
+    .post('/tenant-portal/auth/logout', {})
+    .catch(() => undefined)
+    .finally(leave);
 }
 
 export function useResidentPortalSession() {
@@ -89,6 +108,17 @@ export function useResidentPortalSession() {
   };
 }
 
+export function useTenantPortalCalendar() {
+  return useQuery({
+    queryKey: ['tenant-portal', 'calendar'],
+    queryFn: () =>
+      getPortalApiClient().get<TenantPortalCalendarEventDto[]>(
+        '/tenant-portal/calendar',
+      ),
+    enabled: hasResidentPortalSession(),
+  });
+}
+
 export function useTenantPortalHome() {
   return useQuery({
     queryKey: ['tenant-portal', 'home'],
@@ -107,6 +137,27 @@ export function useTenantPortalLeases() {
   });
 }
 
+export type PortalListParams = {
+  page: number;
+  pageSize: number;
+  debouncedQuery: string;
+  from: string;
+  to: string;
+  status: string;
+};
+
+function portalListPath(path: string, params: PortalListParams) {
+  const search = new URLSearchParams({
+    page: String(params.page),
+    pageSize: String(params.pageSize),
+  });
+  if (params.debouncedQuery) search.set('search', params.debouncedQuery);
+  if (params.from) search.set('from', params.from);
+  if (params.to) search.set('to', params.to);
+  if (params.status) search.set('status', params.status);
+  return `${path}?${search.toString()}`;
+}
+
 export function useTenantPortalPayments(leaseId?: string | null) {
   return useQuery({
     queryKey: ['tenant-portal', 'payments', leaseId],
@@ -118,53 +169,194 @@ export function useTenantPortalPayments(leaseId?: string | null) {
   });
 }
 
-export function useTenantPortalRenewals() {
+export function useTenantPortalPaymentPage(params: PortalListParams) {
   return useQuery({
-    queryKey: ['tenant-portal', 'renewals'],
+    queryKey: ['tenant-portal', 'payment-page', params],
     queryFn: () =>
-      getPortalApiClient().get<LeaseRenewalRequestDto[]>(
-        '/tenant-portal/renewals',
+      getPortalApiClient().get<TenantPortalPaymentPageDto>(
+        portalListPath('/tenant-portal/payments', params),
       ),
     enabled: hasResidentPortalSession(),
   });
 }
 
-export function useRequestLeaseRenewal() {
+export function useTenantPortalInvoicePage(params: PortalListParams) {
+  return useQuery({
+    queryKey: ['tenant-portal', 'invoice-page', params],
+    queryFn: () =>
+      getPortalApiClient().get<TenantPortalInvoicePageDto>(
+        portalListPath('/tenant-portal/invoices', params),
+      ),
+    enabled: hasResidentPortalSession(),
+  });
+}
+
+export function useTenantPortalMaintenancePage(params: PortalListParams) {
+  return useQuery({
+    queryKey: ['tenant-portal', 'maintenance-page', params],
+    queryFn: () =>
+      getPortalApiClient().get<TenantPortalMaintenancePageDto>(
+        portalListPath('/tenant-portal/maintenance', params),
+      ),
+    enabled: hasResidentPortalSession(),
+  });
+}
+
+export function useTenantPortalPaymentReceipt() {
+  return useMutation({
+    mutationFn: (paymentId: string) =>
+      getPortalApiClient().get<TenantPortalDocumentFileDto>(
+        `/tenant-portal/payments/${paymentId}/receipt`,
+      ),
+  });
+}
+
+export function useTenantPortalInvoiceFile() {
+  return useMutation({
+    mutationFn: (invoiceId: string) =>
+      getPortalApiClient().get<TenantPortalDocumentFileDto>(
+        `/tenant-portal/invoices/${invoiceId}/file`,
+      ),
+  });
+}
+
+export function useTenantPortalInvoice(invoiceId: string) {
+  return useQuery({
+    queryKey: ['tenant-portal', 'invoice', invoiceId],
+    queryFn: () =>
+      getPortalApiClient().get<TenantPortalInvoiceDetailDto>(
+        `/tenant-portal/invoices/${encodeURIComponent(invoiceId)}`,
+      ),
+    enabled: hasResidentPortalSession() && Boolean(invoiceId),
+  });
+}
+
+export function useStartPortalInvoicePayment(invoiceId: string) {
+  return useMutation({
+    mutationFn: () =>
+      getPortalApiClient().post<TenantPortalInvoicePayDto>(
+        `/tenant-portal/invoices/${encodeURIComponent(invoiceId)}/pay`,
+        {},
+      ),
+  });
+}
+
+export function useConfirmPortalInvoicePayment(invoiceId: string) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (input: TenantPortalRenewalRequestInput) =>
-      getPortalApiClient().post<LeaseRenewalRequestDto>(
-        '/tenant-portal/renewals',
-        input,
+    mutationFn: (reference: string) =>
+      getPortalApiClient().post<TenantPortalInvoiceDetailDto>(
+        `/tenant-portal/invoices/${encodeURIComponent(invoiceId)}/pay/confirm`,
+        { reference },
       ),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['tenant-portal'] });
+    onSuccess: (detail) => {
+      queryClient.setQueryData(['tenant-portal', 'invoice', invoiceId], detail);
+      queryClient.invalidateQueries({
+        queryKey: ['tenant-portal', 'invoice-page'],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ['tenant-portal', 'payment-page'],
+      });
+      queryClient.invalidateQueries({ queryKey: ['tenant-portal', 'home'] });
+      queryClient.invalidateQueries({
+        queryKey: ['tenant-portal', 'calendar'],
+      });
     },
   });
 }
 
-export function useUpdatePortalProfile() {
+export function useTenantPortalMaintenanceSchedules() {
+  return useQuery({
+    queryKey: ['tenant-portal', 'maintenance-schedules'],
+    queryFn: () =>
+      getPortalApiClient().get<MaintenanceScheduleDto[]>(
+        '/tenant-portal/maintenance/schedules',
+      ),
+    enabled: hasResidentPortalSession(),
+  });
+}
+
+export function useTenantPortalMaintenanceThread(requestId: string) {
+  return useQuery({
+    queryKey: ['tenant-portal', 'maintenance', requestId],
+    queryFn: () =>
+      getPortalApiClient().get<TenantPortalMaintenanceDetailDto>(
+        `/tenant-portal/maintenance/${requestId}`,
+      ),
+    enabled: hasResidentPortalSession() && Boolean(requestId),
+    refetchInterval: 8000,
+  });
+}
+
+export function usePostPortalMaintenanceMessage(requestId: string) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (input: TenantPortalUpdateProfileInput) =>
-      getPortalApiClient().patch<TenantPortalResidentDto>(
-        '/tenant-portal/profile',
+    mutationFn: (body: string) =>
+      getPortalApiClient().post<TenantPortalMaintenanceDetailDto>(
+        `/tenant-portal/maintenance/${requestId}/messages`,
+        { body },
+      ),
+    onSuccess: (detail) => {
+      queryClient.setQueryData(
+        ['tenant-portal', 'maintenance', requestId],
+        detail,
+      );
+    },
+  });
+}
+
+export function useCreatePortalMaintenance() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: TenantPortalMaintenanceRequestInput) =>
+      getPortalApiClient().post<TenantPortalMaintenanceDto>(
+        '/tenant-portal/maintenance',
         input,
       ),
-    onSuccess: (resident) => {
-      useResidentPortalStore.getState().updateResident(resident);
-      queryClient.invalidateQueries({ queryKey: ['tenant-portal', 'home'] });
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['tenant-portal', 'maintenance-page'],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ['tenant-portal', 'calendar'],
+      });
     },
+  });
+}
+
+export function useTenantPortalDocumentPage(params: PortalListParams) {
+  return useQuery({
+    queryKey: ['tenant-portal', 'document-page', params],
+    queryFn: () =>
+      getPortalApiClient().get<TenantPortalDocumentPageDto>(
+        portalListPath('/tenant-portal/documents', params),
+      ),
+    enabled: hasResidentPortalSession(),
+  });
+}
+
+export function useTenantPortalDocumentFile() {
+  return useMutation({
+    mutationFn: (id: string) =>
+      getPortalApiClient().get<TenantPortalDocumentFileDto>(
+        `/tenant-portal/documents/${id}`,
+      ),
   });
 }
 
 export function useChangePortalPassword() {
+  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (input: TenantPortalChangePasswordInput) =>
       getPortalApiClient().post<{ success: boolean }>(
         '/tenant-portal/password',
         input,
       ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['tenant-portal', 'calendar'],
+      });
+    },
   });
 }
 

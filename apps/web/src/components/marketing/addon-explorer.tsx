@@ -66,7 +66,7 @@ export function AddonExplorer({
   addons?: LandingAddon[];
 }) {
   const catalog = addonsProp?.length ? addonsProp : LANDING_ADDONS;
-  const [category, setCategory] = useState<LandingAddonCategory>('all');
+  const [category, setCategory] = useState<LandingAddonCategory>('property');
   const [query, setQuery] = useState('');
   const addons = useMemo(
     () => filterLandingAddons(catalog, category, query),
@@ -84,8 +84,8 @@ export function AddonExplorer({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="What's included"
-          title="Every module. One platform."
-          description="Properties, people, finance, projects, and AI are all part of the product — not extras you have to activate."
+          title="Property modules. One platform."
+          description="Listings, tenancy, ownership, CRM, finance, and AI are part of the product — not extras you have to activate."
         />
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

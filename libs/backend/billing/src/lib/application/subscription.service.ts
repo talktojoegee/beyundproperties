@@ -141,10 +141,10 @@ export class SubscriptionService {
       currency,
       successUrl:
         input.successUrl ??
-        `${appUrl}/marketplace?checkout=success&addon=${addon.slug}`,
+        `${appUrl}/dashboard/marketplace?checkout=success&addon=${addon.slug}`,
       cancelUrl:
         input.cancelUrl ??
-        `${appUrl}/marketplace?checkout=cancelled&addon=${addon.slug}`,
+        `${appUrl}/dashboard/marketplace?checkout=cancelled&addon=${addon.slug}`,
       stripePriceId: metadata['stripePriceId'],
       paystackPlanCode: metadata['paystackPlanCode'],
       termMonths,

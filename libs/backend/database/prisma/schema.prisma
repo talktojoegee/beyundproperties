@@ -66,7 +66,12 @@ model Tenant {
   propertyOwnershipRequests PropertyOwnershipRequest[]
   propertyOwnershipAuditLogs PropertyOwnershipAuditLog[]
   residents          Resident[]
+  residentDocuments  ResidentDocument[]
+  maintenanceRequests MaintenanceRequest[]
+  maintenanceMessages MaintenanceMessage[]
+  maintenanceSchedules MaintenanceSchedule[]
   residentPortalAccesses ResidentPortalAccess[]
+  residentPortalActivities ResidentPortalActivity[]
   leasePayments      LeasePayment[]
   leaseFeeLineItems  LeaseFeeLineItem[]
   leaseRenewalRequests LeaseRenewalRequest[]
@@ -1165,6 +1170,8 @@ model Resident {
   firstName      String    @map("first_name") @db.VarChar(100)
   middleName     String?   @map("middle_name") @db.VarChar(100)
   lastName       String    @map("last_name") @db.VarChar(100)
+  /// Unique sign-in id for the resident desk. Not the company id.
+  portalCode     String    @unique @map("portal_code") @db.VarChar(16)
   email          String?   @db.VarChar(255)
   phone          String?   @db.VarChar(50)
   alternatePhone String?   @map("alternate_phone") @db.VarChar(50)
@@ -1175,11 +1182,119 @@ model Resident {
 
   tenant Tenant  @relation(fields: [tenantId], references: [id])
   leases Lease[]
+  documents ResidentDocument[]
+  maintenanceRequests MaintenanceRequest[]
+  maintenanceSchedules MaintenanceSchedule[]
   portalAccess ResidentPortalAccess?
+  portalActivities ResidentPortalActivity[]
   renewalRequests LeaseRenewalRequest[]
 
   @@index([tenantId], map: "idx_residents_tenant")
   @@map("residents")
+}
+
+model ResidentDocument {
+  id         String   @id @default(uuid()) @db.Uuid
+  tenantId   String   @map("tenant_id") @db.Uuid
+  residentId String   @map("resident_id") @db.Uuid
+  title      String   @db.VarChar(160)
+  fileName   String   @map("file_name") @db.VarChar(255)
+  filePath   String   @map("file_path") @db.VarChar(500)
+  mimeType   String   @map("mime_type") @db.VarChar(120)
+  fileSize   Int      @map("file_size")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant   Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  resident Resident @relation(fields: [residentId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, residentId], map: "idx_resident_documents_tenant_resident")
+  @@map("resident_documents")
+}
+
+enum MaintenancePriority {
+  low
+  normal
+  urgent
+}
+
+enum MaintenanceRequestStatus {
+  open
+  in_progress
+  in_review
+  resolved
+  closed
+}
+
+model MaintenanceRequest {
+  id          String                   @id @default(uuid()) @db.Uuid
+  tenantId    String                   @map("tenant_id") @db.Uuid
+  residentId  String                   @map("resident_id") @db.Uuid
+  leaseId     String?                  @map("lease_id") @db.Uuid
+  title       String                   @db.VarChar(160)
+  category    String                   @db.VarChar(40)
+  description String                   @db.Text
+  priority    MaintenancePriority      @default(normal)
+  status      MaintenanceRequestStatus @default(open)
+  createdAt   DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime                 @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant   Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  resident Resident @relation(fields: [residentId], references: [id], onDelete: Cascade)
+  lease    Lease?   @relation(fields: [leaseId], references: [id], onDelete: SetNull)
+  messages MaintenanceMessage[]
+
+  @@index([tenantId, residentId], map: "idx_maintenance_requests_tenant_resident")
+  @@map("maintenance_requests")
+}
+
+enum MaintenanceMessageAuthor {
+  resident
+  staff
+}
+
+model MaintenanceMessage {
+  id        String                   @id @default(uuid()) @db.Uuid
+  tenantId  String                   @map("tenant_id") @db.Uuid
+  requestId String                   @map("request_id") @db.Uuid
+  author    MaintenanceMessageAuthor
+  body      String                   @db.Text
+  createdAt DateTime                 @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant  Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  request MaintenanceRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, requestId, createdAt], map: "idx_maintenance_messages_request")
+  @@map("maintenance_messages")
+}
+
+enum MaintenanceFrequency {
+  weekly
+  monthly
+  quarterly
+  yearly
+}
+
+model MaintenanceSchedule {
+  id          String               @id @default(uuid()) @db.Uuid
+  tenantId    String               @map("tenant_id") @db.Uuid
+  residentId  String               @map("resident_id") @db.Uuid
+  leaseId     String?              @map("lease_id") @db.Uuid
+  title       String               @db.VarChar(160)
+  category    String               @db.VarChar(40)
+  description String               @default("") @db.Text
+  priority    MaintenancePriority  @default(normal)
+  frequency   MaintenanceFrequency
+  nextDueOn   DateTime             @map("next_due_on") @db.Date
+  active      Boolean              @default(true)
+  createdAt   DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant   Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  resident Resident @relation(fields: [residentId], references: [id], onDelete: Cascade)
+  lease    Lease?   @relation(fields: [leaseId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, residentId], map: "idx_maintenance_schedules_tenant_resident")
+  @@map("maintenance_schedules")
 }
 
 model Lease {
@@ -1204,6 +1319,8 @@ model Lease {
   payments     LeasePayment[]
   feeLineItems LeaseFeeLineItem[]
   renewalRequests LeaseRenewalRequest[]
+  maintenanceRequests MaintenanceRequest[]
+  maintenanceSchedules MaintenanceSchedule[]
 
   @@index([tenantId], map: "idx_leases_tenant")
   @@index([unitId], map: "idx_leases_unit")
@@ -1323,6 +1440,26 @@ model ResidentPortalAccess {
 
   @@index([tenantId], map: "idx_resident_portal_access_tenant")
   @@map("resident_portal_access")
+}
+
+enum ResidentPortalActivityKind {
+  login
+  logout
+  password_changed
+}
+
+model ResidentPortalActivity {
+  id         String                     @id @default(uuid()) @db.Uuid
+  tenantId   String                     @map("tenant_id") @db.Uuid
+  residentId String                     @map("resident_id") @db.Uuid
+  kind       ResidentPortalActivityKind
+  createdAt  DateTime                   @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant   Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  resident Resident @relation(fields: [residentId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, residentId, createdAt], map: "idx_resident_portal_activities_resident")
+  @@map("resident_portal_activities")
 }
 
 enum LeaseRenewalRequestStatus {

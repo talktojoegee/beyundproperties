@@ -22,7 +22,7 @@ import { AddonCatalogService } from './addon-catalog.service';
 import { AddonPeriodHistoryService } from './addon-period-history.service';
 import { AddonRegistryService } from './addon-registry.service';
 
-/** No module is sold separately; payment is never required before access. */
+/** Empty: every premium addon gets a trial (days come from seed metadata). */
 const PAY_FIRST_ADDON_SLUGS = new Set<string>();
 
 @Injectable()
@@ -427,11 +427,11 @@ export class AddonLifecycleService {
     return tenantAddon;
   }
 
-  private isPaidCatalogAddon(_addon: {
+  private isPaidCatalogAddon(addon: {
     price: { toString(): string } | number | string;
     isCore?: boolean;
   }): boolean {
-    return false;
+    return !addon.isCore && Number(addon.price) > 0;
   }
 
   private paidDependencyRequirementMessage(

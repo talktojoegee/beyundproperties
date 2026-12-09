@@ -224,6 +224,7 @@ export interface GeoLgaDto {
 
 export interface ResidentDto {
   id: string;
+  portalCode: string;
   firstName: string;
   middleName: string | null;
   lastName: string;
@@ -383,11 +384,34 @@ export interface TenantPortalWorkspaceDto {
 
 export interface TenantPortalResidentDto {
   id: string;
+  portalCode: string;
   firstName: string;
+  middleName: string | null;
   lastName: string;
   email: string | null;
   phone: string | null;
   alternatePhone: string | null;
+  profile: ResidentProfileDto;
+}
+
+export type TenantPortalCalendarKindDto =
+  | 'invoice'
+  | 'payment'
+  | 'maintenance'
+  | 'rent_due'
+  | 'login'
+  | 'logout'
+  | 'lease'
+  | 'notice'
+  | 'document'
+  | 'password';
+
+export interface TenantPortalCalendarEventDto {
+  id: string;
+  kind: TenantPortalCalendarKindDto;
+  occurredAt: string;
+  title: string;
+  detail: string;
 }
 
 export interface TenantPortalLeaseDto {
@@ -403,9 +427,216 @@ export interface TenantPortalLeaseDto {
   unitNumber: string;
   floor: number | null;
   bedrooms: number | null;
+  bathrooms: string | null;
+  areaSqft: string | null;
+  yearBuilt: number | null;
   buildingName: string;
+  propertyId: string;
   propertyName: string;
   propertyAddress: string | null;
+  propertyImageUrl: string | null;
+  description: string | null;
+  features: string[];
+  kind: string | null;
+  category: string | null;
+  amenities: string[];
+  images: TenantPortalPropertyImageDto[];
+}
+
+export interface TenantPortalPropertyImageDto {
+  id: string;
+  url: string;
+  fileName: string;
+}
+
+export interface TenantPortalDocumentDto {
+  id: string;
+  title: string;
+  fileName: string;
+  mimeType: string;
+  fileSize: number;
+  createdAt: string;
+}
+
+export interface TenantPortalDocumentFileDto {
+  fileName: string;
+  mimeType: string;
+  file: string;
+}
+
+export interface TenantPortalDocumentSummaryDto {
+  count: number;
+  pdfCount: number;
+  imageCount: number;
+  latestCreatedAt: string | null;
+}
+
+export interface TenantPortalDocumentPageDto
+  extends TenantPortalPage<TenantPortalDocumentDto> {
+  summary: TenantPortalDocumentSummaryDto;
+}
+
+export type TenantPortalInvoiceStatusDto = 'paid' | 'partial' | 'due';
+
+export interface TenantPortalInvoiceDto {
+  id: string;
+  number: string;
+  title: string;
+  description: string;
+  amount: string;
+  amountPaid: string;
+  balanceDue: string;
+  status: TenantPortalInvoiceStatusDto;
+  issuedAt: string;
+}
+
+export interface TenantPortalInvoiceLineDto {
+  description: string;
+  quantity: string;
+  unitAmount: string;
+  amount: string;
+}
+
+export interface TenantPortalInvoicePartyDto {
+  name: string;
+  email: string | null;
+  phone: string | null;
+  address: string | null;
+}
+
+export interface TenantPortalInvoicePaymentDto {
+  reference: string | null;
+  method: string;
+  amount: string;
+  paidAt: string;
+}
+
+export interface TenantPortalInvoiceDetailDto {
+  invoice: TenantPortalInvoiceDto;
+  lines: TenantPortalInvoiceLineDto[];
+  from: TenantPortalInvoicePartyDto;
+  billTo: TenantPortalInvoicePartyDto;
+  propertyName: string;
+  unitNumber: string;
+  payments: TenantPortalInvoicePaymentDto[];
+  onlinePayment: boolean;
+}
+
+export interface TenantPortalInvoicePayDto {
+  accessCode: string;
+  reference: string;
+  publicKey: string;
+  email: string;
+  amount: string;
+}
+
+export type TenantPortalMaintenanceStatusDto =
+  | 'open'
+  | 'in_progress'
+  | 'in_review'
+  | 'resolved'
+  | 'closed';
+
+export type TenantPortalMaintenancePriorityDto = 'low' | 'normal' | 'urgent';
+
+export interface TenantPortalPage<T> {
+  items: T[];
+  page: number;
+  pageSize: number;
+  total: number;
+}
+
+export interface TenantPortalPaymentSummaryDto {
+  count: number;
+  totalAmount: string;
+  balanceDue: string;
+  latestPaidAt: string | null;
+  rentCount: number;
+  depositCount: number;
+}
+
+export interface TenantPortalPaymentPageDto
+  extends TenantPortalPage<LeasePaymentDto> {
+  summary: TenantPortalPaymentSummaryDto;
+}
+
+export interface TenantPortalInvoiceSummaryDto {
+  count: number;
+  billed: string;
+  paid: string;
+  balance: string;
+}
+
+export interface TenantPortalInvoicePageDto
+  extends TenantPortalPage<TenantPortalInvoiceDto> {
+  summary: TenantPortalInvoiceSummaryDto;
+}
+
+export interface TenantPortalMaintenanceSummaryDto {
+  total: number;
+  open: number;
+  inProgress: number;
+  inReview: number;
+  resolved: number;
+}
+
+export interface TenantPortalMaintenancePageDto
+  extends TenantPortalPage<TenantPortalMaintenanceDto> {
+  summary: TenantPortalMaintenanceSummaryDto;
+}
+
+export interface TenantPortalRenewalSummaryDto {
+  total: number;
+  pending: number;
+  approved: number;
+  declined: number;
+}
+
+export interface TenantPortalRenewalPageDto
+  extends TenantPortalPage<LeaseRenewalRequestDto> {
+  summary: TenantPortalRenewalSummaryDto;
+}
+
+export interface TenantPortalMaintenanceDto {
+  id: string;
+  residentId: string;
+  residentName: string;
+  place: string;
+  title: string;
+  category: string;
+  description: string;
+  priority: TenantPortalMaintenancePriorityDto;
+  status: TenantPortalMaintenanceStatusDto;
+  messageCount: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface MaintenanceScheduleDto {
+  id: string;
+  residentId: string;
+  residentName: string;
+  place: string;
+  title: string;
+  category: string;
+  description: string;
+  priority: TenantPortalMaintenancePriorityDto;
+  frequency: 'weekly' | 'monthly' | 'quarterly' | 'yearly';
+  nextDueOn: string;
+  active: boolean;
+}
+
+export interface MaintenanceMessageDto {
+  id: string;
+  author: 'resident' | 'staff';
+  authorName: string;
+  body: string;
+  createdAt: string;
+}
+
+export interface TenantPortalMaintenanceDetailDto {
+  request: TenantPortalMaintenanceDto;
+  messages: MaintenanceMessageDto[];
 }
 
 export interface TenantPortalHomeDto {
@@ -426,6 +657,7 @@ export interface TenantPortalAuthDto {
 
 export interface ResidentPortalInviteDto {
   portalEnabled: boolean;
+  portalCode: string;
   lastLoginAt: string | null;
   temporaryPassword?: string;
   loginPath: string;

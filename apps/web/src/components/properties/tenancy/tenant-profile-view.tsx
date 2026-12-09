@@ -49,6 +49,8 @@ import { useMemo, useState } from 'react';
 import { LeaseInvoicePanel } from './lease-payment-history';
 import { RecordLeasePaymentDialog } from './record-lease-payment-dialog';
 import { SendTenantReminderDialog } from './send-tenant-reminder-dialog';
+import { TenantDocumentsCard } from './tenant-documents-card';
+import { TenantMaintenanceCard } from './tenant-maintenance-card';
 import { TenantPortalAccessCard } from './tenant-portal-access-card';
 import { TenantRegistrationForm } from './tenant-registration-form';
 import { resolveTenantPhotoUrl } from '../../../lib/property-utils';
@@ -358,7 +360,11 @@ export function TenantProfileView({ tenantId }: { tenantId: string }) {
         </CardBody>
       </Card>
 
-      <TenantPortalAccessCard residentId={tenantId} email={tenant.email} />
+      <TenantPortalAccessCard residentId={tenantId} />
+
+      <TenantDocumentsCard residentId={tenantId} />
+
+      <TenantMaintenanceCard residentId={tenantId} />
 
       <div className="grid gap-6 xl:grid-cols-2">
         <ProfileSection title="Personal information">

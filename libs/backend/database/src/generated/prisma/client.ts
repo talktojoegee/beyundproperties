@@ -265,6 +265,26 @@ export type GeoLga = Prisma.GeoLgaModel
  */
 export type Resident = Prisma.ResidentModel
 /**
+ * Model ResidentDocument
+ * 
+ */
+export type ResidentDocument = Prisma.ResidentDocumentModel
+/**
+ * Model MaintenanceRequest
+ * 
+ */
+export type MaintenanceRequest = Prisma.MaintenanceRequestModel
+/**
+ * Model MaintenanceMessage
+ * 
+ */
+export type MaintenanceMessage = Prisma.MaintenanceMessageModel
+/**
+ * Model MaintenanceSchedule
+ * 
+ */
+export type MaintenanceSchedule = Prisma.MaintenanceScheduleModel
+/**
  * Model Lease
  * 
  */
@@ -294,6 +314,11 @@ export type TenancySettings = Prisma.TenancySettingsModel
  * 
  */
 export type ResidentPortalAccess = Prisma.ResidentPortalAccessModel
+/**
+ * Model ResidentPortalActivity
+ * 
+ */
+export type ResidentPortalActivity = Prisma.ResidentPortalActivityModel
 /**
  * Model LeaseRenewalRequest
  * 

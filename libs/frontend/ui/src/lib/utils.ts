@@ -5,6 +5,14 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+/** Keep portaled menus inside the desk so they inherit its light theme. */
+export function overlayHost(trigger: HTMLElement | null) {
+  return (
+    (trigger?.closest('.tenant-desk, .desk-site') as HTMLElement | null) ??
+    document.body
+  );
+}
+
 export function formatDate(
   value: string | Date | null | undefined,
   includeTime = false,

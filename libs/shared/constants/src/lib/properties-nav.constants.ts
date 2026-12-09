@@ -23,12 +23,14 @@ export const PROPERTIES_NAV_OPERATIONS: PropertiesNavItem[] = [
     id: 'properties-listing',
     label: 'Property Listing',
     href: '/properties/listing',
+    premiumAddonSlug: ADDON_SLUGS.PROPERTY_LISTINGS,
     children: LISTING_NAV_OPERATIONS,
   },
   {
     id: 'properties-portfolio',
     label: 'Properties',
     href: '/properties/manage',
+    premiumAddonSlug: ADDON_SLUGS.PROPERTIES,
     children: [
       {
         id: 'properties-manage',
@@ -56,6 +58,7 @@ export const PROPERTIES_NAV_OPERATIONS: PropertiesNavItem[] = [
     id: 'properties-estates',
     label: 'Estates / Communities',
     href: '/properties/estates',
+    premiumAddonSlug: ADDON_SLUGS.ESTATES,
   },
   {
     id: 'properties-ownership',
@@ -75,6 +78,7 @@ export const PROPERTIES_NAV_OPERATIONS: PropertiesNavItem[] = [
     id: 'properties-reports',
     label: 'Reports & Analytics',
     href: '/properties/reports',
+    premiumAddonSlug: ADDON_SLUGS.PROPERTY_REPORTS,
     children: REPORTS_NAV_OPERATIONS,
   },
   {
@@ -88,6 +92,7 @@ export const PROPERTIES_NAV_OPERATIONS: PropertiesNavItem[] = [
     id: 'properties-settings',
     label: 'Property Settings',
     href: '/properties/settings',
+    premiumAddonSlug: ADDON_SLUGS.PROPERTY_SETTINGS,
   },
 ];
 

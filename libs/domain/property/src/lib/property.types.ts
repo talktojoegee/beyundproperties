@@ -196,6 +196,7 @@ export interface ResidentProfile {
 
 export interface ResidentSummary {
   id: string;
+  portalCode: string;
   firstName: string;
   middleName: string | null;
   lastName: string;

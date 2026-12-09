@@ -13,7 +13,7 @@ export function FaqSection() {
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           title="Frequently asked questions"
-          description="Clear answers about how the modular platform works."
+          description="Clear answers about the property and real estate platform."
         />
 
         <div className="mt-10 space-y-3">

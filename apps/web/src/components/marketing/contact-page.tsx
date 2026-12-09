@@ -207,8 +207,8 @@ export function ContactPage() {
           <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
             <SectionHeading
               eyebrow="Contact"
-              title="Let’s talk about your workspace"
-              description="Reach the Workspace Engine team for product questions, partnership enquiries, or onboarding support. We typically respond within one business day."
+              title="Let’s talk about your property workspace"
+              description="Reach our team for portfolio onboarding, partnership enquiries, or product questions. We typically respond within one business day."
             />
           </div>
         </section>
@@ -318,8 +318,8 @@ export function ContactPage() {
                     Prefer a guided demo?
                   </p>
                   <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-                    Create a workspace and explore the platform at your own
-                    pace, or message us to schedule an onboarding call.
+                    Create a property workspace and explore listings, tenancy,
+                    and rent tools at your own pace — or message us for a demo.
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <MarketingCtaLink href="/register">

@@ -37,7 +37,7 @@ import {
 } from '../../../../../components/properties/property-description-ai-button';
 import { PropertyListingPropertyPreview } from '../../../../../components/properties/property-listing-property-preview';
 import { resolveApiAssetUrl } from '../../../../../lib/property-utils';
-import { PropertiesAddonGate } from '../../../../../components/properties/properties-addon-gate';
+import { PropertyListingsAddonGate } from '../../../../../components/properties/property-listings-addon-gate';
 import {
   getListingTypeLabel,
   getListingPriceFieldLabels,
@@ -211,7 +211,7 @@ function CreatePropertyListingPage() {
   }
 
   return (
-    <PropertiesAddonGate
+    <PropertyListingsAddonGate
       title="Create Listing"
       description="Turn a property into a marketing advertisement"
       action={
@@ -500,7 +500,7 @@ function CreatePropertyListingPage() {
           listingRentalPrice={formRentalPrice}
         />
       </form>
-    </PropertiesAddonGate>
+    </PropertyListingsAddonGate>
   );
 }
 

@@ -11,7 +11,7 @@ import {
   useState,
 } from 'react';
 import { createPortal } from 'react-dom';
-import { cn } from './utils';
+import { cn, overlayHost } from './utils';
 import { resolveSelectPlaceholder } from './form-placeholders';
 
 export interface SearchableSelectOption {
@@ -32,6 +32,8 @@ export interface SearchableSelectProps {
   name?: string;
   label?: string;
   className?: string;
+  ariaLabel?: string;
+  searchable?: boolean;
 }
 
 export function SearchableSelect({
@@ -46,6 +48,8 @@ export function SearchableSelect({
   name,
   label,
   className,
+  ariaLabel,
+  searchable = true,
 }: SearchableSelectProps) {
   const generatedId = useId();
   const selectId = id ?? name ?? generatedId;
@@ -158,13 +162,13 @@ export function SearchableSelect({
 
     document.addEventListener('mousedown', handlePointerDown);
     document.addEventListener('keydown', handleEscape);
-    searchRef.current?.focus();
+    if (searchable) searchRef.current?.focus();
 
     return () => {
       document.removeEventListener('mousedown', handlePointerDown);
       document.removeEventListener('keydown', handleEscape);
     };
-  }, [close, open]);
+  }, [close, open, searchable]);
 
   const menu =
     open && mounted
@@ -174,19 +178,21 @@ export function SearchableSelect({
             style={menuStyle}
             className="flex flex-col overflow-hidden rounded-2xl border border-white/50 bg-white/80 shadow-2xl shadow-slate-900/10 backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/85"
           >
-            <div className="border-b border-white/40 p-2 dark:border-white/5">
-              <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input
-                  ref={searchRef}
-                  type="text"
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder={searchPlaceholder}
-                  className="h-9 w-full rounded-xl border border-white/50 bg-white/60 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 backdrop-blur-sm focus:border-brand-400/60 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-white/10 dark:bg-slate-950/50 dark:text-slate-100"
-                />
+            {searchable ? (
+              <div className="border-b border-white/40 p-2 dark:border-white/5">
+                <div className="relative">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <input
+                    ref={searchRef}
+                    type="text"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder={searchPlaceholder}
+                    className="h-9 w-full rounded-xl border border-white/50 bg-white/60 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 backdrop-blur-sm focus:border-brand-400/60 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-white/10 dark:bg-slate-950/50 dark:text-slate-100"
+                  />
+                </div>
               </div>
-            </div>
+            ) : null}
             <ul
               role="listbox"
               className="min-h-0 flex-1 overflow-y-auto p-1"
@@ -236,7 +242,7 @@ export function SearchableSelect({
               )}
             </ul>
           </div>,
-          document.body,
+          overlayHost(triggerRef.current),
         )
       : null;
 
@@ -258,6 +264,7 @@ export function SearchableSelect({
           disabled={disabled}
           aria-haspopup="listbox"
           aria-expanded={open}
+          aria-label={ariaLabel}
           onClick={() => setOpen((current) => !current)}
           className={cn(
             'flex h-10 w-full cursor-pointer items-center justify-between rounded-xl border border-white/60 bg-white/70 px-3 py-2 text-left text-sm text-slate-900 shadow-sm backdrop-blur-sm transition-all duration-300',

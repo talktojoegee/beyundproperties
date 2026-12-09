@@ -429,12 +429,17 @@ export const ModelName = {
   GeoState: 'GeoState',
   GeoLga: 'GeoLga',
   Resident: 'Resident',
+  ResidentDocument: 'ResidentDocument',
+  MaintenanceRequest: 'MaintenanceRequest',
+  MaintenanceMessage: 'MaintenanceMessage',
+  MaintenanceSchedule: 'MaintenanceSchedule',
   Lease: 'Lease',
   TenancyFeeTypeOption: 'TenancyFeeTypeOption',
   LeaseFeeLineItem: 'LeaseFeeLineItem',
   LeasePayment: 'LeasePayment',
   TenancySettings: 'TenancySettings',
   ResidentPortalAccess: 'ResidentPortalAccess',
+  ResidentPortalActivity: 'ResidentPortalActivity',
   LeaseRenewalRequest: 'LeaseRenewalRequest',
   CrmPipelineStage: 'CrmPipelineStage',
   CrmContact: 'CrmContact',
@@ -539,7 +544,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "industry" | "tenant" | "user" | "userOAuthAccount" | "adminUser" | "adminUserRole" | "adminSession" | "platformAdminActivityLog" | "platformConfig" | "platformEnvVariable" | "tenantMembership" | "refreshToken" | "userSession" | "authAttempt" | "apiRequestLog" | "passwordResetToken" | "emailVerificationToken" | "permission" | "role" | "rolePermission" | "userRole" | "addon" | "addonDependency" | "tenantAddon" | "billingCustomer" | "addonSubscription" | "addonSubscriptionPeriod" | "propertyStatusOption" | "propertyKindOption" | "propertyCategoryOption" | "propertyEstate" | "property" | "propertyImage" | "propertyListing" | "building" | "unit" | "owner" | "propertyOwner" | "propertyOwnershipEvent" | "propertyOwnershipDocument" | "propertyOwnershipRequest" | "propertyOwnershipAuditLog" | "geoState" | "geoLga" | "resident" | "lease" | "tenancyFeeTypeOption" | "leaseFeeLineItem" | "leasePayment" | "tenancySettings" | "residentPortalAccess" | "leaseRenewalRequest" | "crmPipelineStage" | "crmContact" | "crmContactDocument" | "crmLead" | "crmActivity" | "crmInvoice" | "crmInvoiceLineItem" | "crmPayment" | "accountingAccount" | "accountingJournalEntry" | "accountingJournalEntryLine" | "accountingBankAccount" | "accountingBankTransaction" | "accountingSettings" | "hrDepartment" | "hrEmployee" | "hrAttendanceEntry" | "hrAttendanceSettings" | "hrEmployeeDocument" | "hrEmployeeAuditLog" | "hrEmployeeMediaFolder" | "hrEmployeeMediaFile" | "hrEmployeeMediaShare" | "tenantMediaFolder" | "tenantMediaFile" | "tenantMediaShare" | "hrLeaveApplication" | "hrPayslip" | "payrollSettings" | "payrollRun" | "payrollTaxBand" | "payrollTaxRelief" | "payrollStatutoryDeduction" | "payrollSalaryStructure" | "payrollSalaryStructureComponent" | "hrLeaveType" | "hrPublicHoliday" | "project" | "projectMember" | "projectMilestone" | "projectTask" | "projectTaskAssignee" | "projectTaskComment" | "projectExpense" | "projectIncome" | "calendarEntry" | "propertyAgent" | "propertyAgentTerritory" | "propertyAgentAssignment" | "propertyAgentCommission" | "propertyAgentPayout" | "propertyAgentVisit" | "modelProvider" | "adminAuditTrailLog" | "modelResolution" | "modelAspectRatio" | "modelFeature" | "modelFamily" | "modelRegistryEntry" | "aiTenantSettings" | "aiConversation" | "aiMessage" | "aiToolCall" | "aiActionConfirmation" | "aiUsageRecord" | "aiAuditLog" | "aiKnowledgeDocument" | "aiKnowledgeChunk" | "aiCreditBalance" | "smsWallet" | "smsWalletTransaction" | "smsPhoneGroup" | "smsSenderId" | "bulkSmsMessage" | "bulkSmsSchedule" | "aiCreditTransaction" | "aiCreditPack" | "aiCreditSettings" | "emailTemplate" | "emailAutomation" | "emailDeliveryLog" | "supportTicket" | "supportTicketMessage" | "chatRoom" | "chatRoomMember" | "chatMessage" | "chatMessageAttachment" | "inAppNotification"
+    modelProps: "industry" | "tenant" | "user" | "userOAuthAccount" | "adminUser" | "adminUserRole" | "adminSession" | "platformAdminActivityLog" | "platformConfig" | "platformEnvVariable" | "tenantMembership" | "refreshToken" | "userSession" | "authAttempt" | "apiRequestLog" | "passwordResetToken" | "emailVerificationToken" | "permission" | "role" | "rolePermission" | "userRole" | "addon" | "addonDependency" | "tenantAddon" | "billingCustomer" | "addonSubscription" | "addonSubscriptionPeriod" | "propertyStatusOption" | "propertyKindOption" | "propertyCategoryOption" | "propertyEstate" | "property" | "propertyImage" | "propertyListing" | "building" | "unit" | "owner" | "propertyOwner" | "propertyOwnershipEvent" | "propertyOwnershipDocument" | "propertyOwnershipRequest" | "propertyOwnershipAuditLog" | "geoState" | "geoLga" | "resident" | "residentDocument" | "maintenanceRequest" | "maintenanceMessage" | "maintenanceSchedule" | "lease" | "tenancyFeeTypeOption" | "leaseFeeLineItem" | "leasePayment" | "tenancySettings" | "residentPortalAccess" | "residentPortalActivity" | "leaseRenewalRequest" | "crmPipelineStage" | "crmContact" | "crmContactDocument" | "crmLead" | "crmActivity" | "crmInvoice" | "crmInvoiceLineItem" | "crmPayment" | "accountingAccount" | "accountingJournalEntry" | "accountingJournalEntryLine" | "accountingBankAccount" | "accountingBankTransaction" | "accountingSettings" | "hrDepartment" | "hrEmployee" | "hrAttendanceEntry" | "hrAttendanceSettings" | "hrEmployeeDocument" | "hrEmployeeAuditLog" | "hrEmployeeMediaFolder" | "hrEmployeeMediaFile" | "hrEmployeeMediaShare" | "tenantMediaFolder" | "tenantMediaFile" | "tenantMediaShare" | "hrLeaveApplication" | "hrPayslip" | "payrollSettings" | "payrollRun" | "payrollTaxBand" | "payrollTaxRelief" | "payrollStatutoryDeduction" | "payrollSalaryStructure" | "payrollSalaryStructureComponent" | "hrLeaveType" | "hrPublicHoliday" | "project" | "projectMember" | "projectMilestone" | "projectTask" | "projectTaskAssignee" | "projectTaskComment" | "projectExpense" | "projectIncome" | "calendarEntry" | "propertyAgent" | "propertyAgentTerritory" | "propertyAgentAssignment" | "propertyAgentCommission" | "propertyAgentPayout" | "propertyAgentVisit" | "modelProvider" | "adminAuditTrailLog" | "modelResolution" | "modelAspectRatio" | "modelFeature" | "modelFamily" | "modelRegistryEntry" | "aiTenantSettings" | "aiConversation" | "aiMessage" | "aiToolCall" | "aiActionConfirmation" | "aiUsageRecord" | "aiAuditLog" | "aiKnowledgeDocument" | "aiKnowledgeChunk" | "aiCreditBalance" | "smsWallet" | "smsWalletTransaction" | "smsPhoneGroup" | "smsSenderId" | "bulkSmsMessage" | "bulkSmsSchedule" | "aiCreditTransaction" | "aiCreditPack" | "aiCreditSettings" | "emailTemplate" | "emailAutomation" | "emailDeliveryLog" | "supportTicket" | "supportTicketMessage" | "chatRoom" | "chatRoomMember" | "chatMessage" | "chatMessageAttachment" | "inAppNotification"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3873,6 +3878,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ResidentDocument: {
+      payload: Prisma.$ResidentDocumentPayload<ExtArgs>
+      fields: Prisma.ResidentDocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ResidentDocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidentDocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ResidentDocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidentDocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.ResidentDocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidentDocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ResidentDocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidentDocumentPayload>
+        }
+        findMany: {
+          args: Prisma.ResidentDocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidentDocumentPayload>[]
+        }
+        create: {
+          args: Prisma.ResidentDocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidentDocumentPayload>
+        }
+        createMany: {
+          args: Prisma.ResidentDocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ResidentDocumentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidentDocumentPayload>[]
+        }
+        delete: {
+          args: Prisma.ResidentDocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidentDocumentPayload>
+        }
+        update: {
+          args: Prisma.ResidentDocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidentDocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.ResidentDocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ResidentDocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ResidentDocumentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidentDocumentPayload>[]
+        }
+        upsert: {
+          args: Prisma.ResidentDocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidentDocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.ResidentDocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateResidentDocument>
+        }
+        groupBy: {
+          args: Prisma.ResidentDocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResidentDocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ResidentDocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResidentDocumentCountAggregateOutputType> | number
+        }
+      }
+    }
+    MaintenanceRequest: {
+      payload: Prisma.$MaintenanceRequestPayload<ExtArgs>
+      fields: Prisma.MaintenanceRequestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MaintenanceRequestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceRequestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MaintenanceRequestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceRequestPayload>
+        }
+        findFirst: {
+          args: Prisma.MaintenanceRequestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceRequestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MaintenanceRequestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceRequestPayload>
+        }
+        findMany: {
+          args: Prisma.MaintenanceRequestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceRequestPayload>[]
+        }
+        create: {
+          args: Prisma.MaintenanceRequestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceRequestPayload>
+        }
+        createMany: {
+          args: Prisma.MaintenanceRequestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MaintenanceRequestCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceRequestPayload>[]
+        }
+        delete: {
+          args: Prisma.MaintenanceRequestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceRequestPayload>
+        }
+        update: {
+          args: Prisma.MaintenanceRequestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceRequestPayload>
+        }
+        deleteMany: {
+          args: Prisma.MaintenanceRequestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MaintenanceRequestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MaintenanceRequestUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceRequestPayload>[]
+        }
+        upsert: {
+          args: Prisma.MaintenanceRequestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceRequestPayload>
+        }
+        aggregate: {
+          args: Prisma.MaintenanceRequestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMaintenanceRequest>
+        }
+        groupBy: {
+          args: Prisma.MaintenanceRequestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MaintenanceRequestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MaintenanceRequestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MaintenanceRequestCountAggregateOutputType> | number
+        }
+      }
+    }
+    MaintenanceMessage: {
+      payload: Prisma.$MaintenanceMessagePayload<ExtArgs>
+      fields: Prisma.MaintenanceMessageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MaintenanceMessageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceMessagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MaintenanceMessageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceMessagePayload>
+        }
+        findFirst: {
+          args: Prisma.MaintenanceMessageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceMessagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MaintenanceMessageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceMessagePayload>
+        }
+        findMany: {
+          args: Prisma.MaintenanceMessageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceMessagePayload>[]
+        }
+        create: {
+          args: Prisma.MaintenanceMessageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceMessagePayload>
+        }
+        createMany: {
+          args: Prisma.MaintenanceMessageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MaintenanceMessageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceMessagePayload>[]
+        }
+        delete: {
+          args: Prisma.MaintenanceMessageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceMessagePayload>
+        }
+        update: {
+          args: Prisma.MaintenanceMessageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceMessagePayload>
+        }
+        deleteMany: {
+          args: Prisma.MaintenanceMessageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MaintenanceMessageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MaintenanceMessageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceMessagePayload>[]
+        }
+        upsert: {
+          args: Prisma.MaintenanceMessageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceMessagePayload>
+        }
+        aggregate: {
+          args: Prisma.MaintenanceMessageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMaintenanceMessage>
+        }
+        groupBy: {
+          args: Prisma.MaintenanceMessageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MaintenanceMessageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MaintenanceMessageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MaintenanceMessageCountAggregateOutputType> | number
+        }
+      }
+    }
+    MaintenanceSchedule: {
+      payload: Prisma.$MaintenanceSchedulePayload<ExtArgs>
+      fields: Prisma.MaintenanceScheduleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MaintenanceScheduleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceSchedulePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MaintenanceScheduleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceSchedulePayload>
+        }
+        findFirst: {
+          args: Prisma.MaintenanceScheduleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceSchedulePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MaintenanceScheduleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceSchedulePayload>
+        }
+        findMany: {
+          args: Prisma.MaintenanceScheduleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceSchedulePayload>[]
+        }
+        create: {
+          args: Prisma.MaintenanceScheduleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceSchedulePayload>
+        }
+        createMany: {
+          args: Prisma.MaintenanceScheduleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MaintenanceScheduleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceSchedulePayload>[]
+        }
+        delete: {
+          args: Prisma.MaintenanceScheduleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceSchedulePayload>
+        }
+        update: {
+          args: Prisma.MaintenanceScheduleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceSchedulePayload>
+        }
+        deleteMany: {
+          args: Prisma.MaintenanceScheduleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MaintenanceScheduleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MaintenanceScheduleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceSchedulePayload>[]
+        }
+        upsert: {
+          args: Prisma.MaintenanceScheduleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MaintenanceSchedulePayload>
+        }
+        aggregate: {
+          args: Prisma.MaintenanceScheduleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMaintenanceSchedule>
+        }
+        groupBy: {
+          args: Prisma.MaintenanceScheduleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MaintenanceScheduleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MaintenanceScheduleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MaintenanceScheduleCountAggregateOutputType> | number
+        }
+      }
+    }
     Lease: {
       payload: Prisma.$LeasePayload<ExtArgs>
       fields: Prisma.LeaseFieldRefs
@@ -4314,6 +4615,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ResidentPortalAccessCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ResidentPortalAccessCountAggregateOutputType> | number
+        }
+      }
+    }
+    ResidentPortalActivity: {
+      payload: Prisma.$ResidentPortalActivityPayload<ExtArgs>
+      fields: Prisma.ResidentPortalActivityFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ResidentPortalActivityFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidentPortalActivityPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ResidentPortalActivityFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidentPortalActivityPayload>
+        }
+        findFirst: {
+          args: Prisma.ResidentPortalActivityFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidentPortalActivityPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ResidentPortalActivityFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidentPortalActivityPayload>
+        }
+        findMany: {
+          args: Prisma.ResidentPortalActivityFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidentPortalActivityPayload>[]
+        }
+        create: {
+          args: Prisma.ResidentPortalActivityCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidentPortalActivityPayload>
+        }
+        createMany: {
+          args: Prisma.ResidentPortalActivityCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ResidentPortalActivityCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidentPortalActivityPayload>[]
+        }
+        delete: {
+          args: Prisma.ResidentPortalActivityDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidentPortalActivityPayload>
+        }
+        update: {
+          args: Prisma.ResidentPortalActivityUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidentPortalActivityPayload>
+        }
+        deleteMany: {
+          args: Prisma.ResidentPortalActivityDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ResidentPortalActivityUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ResidentPortalActivityUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidentPortalActivityPayload>[]
+        }
+        upsert: {
+          args: Prisma.ResidentPortalActivityUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResidentPortalActivityPayload>
+        }
+        aggregate: {
+          args: Prisma.ResidentPortalActivityAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateResidentPortalActivity>
+        }
+        groupBy: {
+          args: Prisma.ResidentPortalActivityGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResidentPortalActivityGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ResidentPortalActivityCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResidentPortalActivityCountAggregateOutputType> | number
         }
       }
     }
@@ -11640,6 +12015,7 @@ export const ResidentScalarFieldEnum = {
   firstName: 'firstName',
   middleName: 'middleName',
   lastName: 'lastName',
+  portalCode: 'portalCode',
   email: 'email',
   phone: 'phone',
   alternatePhone: 'alternatePhone',
@@ -11650,6 +12026,69 @@ export const ResidentScalarFieldEnum = {
 } as const
 
 export type ResidentScalarFieldEnum = (typeof ResidentScalarFieldEnum)[keyof typeof ResidentScalarFieldEnum]
+
+
+export const ResidentDocumentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  residentId: 'residentId',
+  title: 'title',
+  fileName: 'fileName',
+  filePath: 'filePath',
+  mimeType: 'mimeType',
+  fileSize: 'fileSize',
+  createdAt: 'createdAt'
+} as const
+
+export type ResidentDocumentScalarFieldEnum = (typeof ResidentDocumentScalarFieldEnum)[keyof typeof ResidentDocumentScalarFieldEnum]
+
+
+export const MaintenanceRequestScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  residentId: 'residentId',
+  leaseId: 'leaseId',
+  title: 'title',
+  category: 'category',
+  description: 'description',
+  priority: 'priority',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MaintenanceRequestScalarFieldEnum = (typeof MaintenanceRequestScalarFieldEnum)[keyof typeof MaintenanceRequestScalarFieldEnum]
+
+
+export const MaintenanceMessageScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  requestId: 'requestId',
+  author: 'author',
+  body: 'body',
+  createdAt: 'createdAt'
+} as const
+
+export type MaintenanceMessageScalarFieldEnum = (typeof MaintenanceMessageScalarFieldEnum)[keyof typeof MaintenanceMessageScalarFieldEnum]
+
+
+export const MaintenanceScheduleScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  residentId: 'residentId',
+  leaseId: 'leaseId',
+  title: 'title',
+  category: 'category',
+  description: 'description',
+  priority: 'priority',
+  frequency: 'frequency',
+  nextDueOn: 'nextDueOn',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MaintenanceScheduleScalarFieldEnum = (typeof MaintenanceScheduleScalarFieldEnum)[keyof typeof MaintenanceScheduleScalarFieldEnum]
 
 
 export const LeaseScalarFieldEnum = {
@@ -11762,6 +12201,17 @@ export const ResidentPortalAccessScalarFieldEnum = {
 } as const
 
 export type ResidentPortalAccessScalarFieldEnum = (typeof ResidentPortalAccessScalarFieldEnum)[keyof typeof ResidentPortalAccessScalarFieldEnum]
+
+
+export const ResidentPortalActivityScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  residentId: 'residentId',
+  kind: 'kind',
+  createdAt: 'createdAt'
+} as const
+
+export type ResidentPortalActivityScalarFieldEnum = (typeof ResidentPortalActivityScalarFieldEnum)[keyof typeof ResidentPortalActivityScalarFieldEnum]
 
 
 export const LeaseRenewalRequestScalarFieldEnum = {
@@ -13716,6 +14166,62 @@ export type ListEnumPropertyOwnershipRequestStatusFieldRefInput<$PrismaModel> = 
 
 
 /**
+ * Reference to a field of type 'MaintenancePriority'
+ */
+export type EnumMaintenancePriorityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MaintenancePriority'>
+    
+
+
+/**
+ * Reference to a field of type 'MaintenancePriority[]'
+ */
+export type ListEnumMaintenancePriorityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MaintenancePriority[]'>
+    
+
+
+/**
+ * Reference to a field of type 'MaintenanceRequestStatus'
+ */
+export type EnumMaintenanceRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MaintenanceRequestStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'MaintenanceRequestStatus[]'
+ */
+export type ListEnumMaintenanceRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MaintenanceRequestStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'MaintenanceMessageAuthor'
+ */
+export type EnumMaintenanceMessageAuthorFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MaintenanceMessageAuthor'>
+    
+
+
+/**
+ * Reference to a field of type 'MaintenanceMessageAuthor[]'
+ */
+export type ListEnumMaintenanceMessageAuthorFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MaintenanceMessageAuthor[]'>
+    
+
+
+/**
+ * Reference to a field of type 'MaintenanceFrequency'
+ */
+export type EnumMaintenanceFrequencyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MaintenanceFrequency'>
+    
+
+
+/**
+ * Reference to a field of type 'MaintenanceFrequency[]'
+ */
+export type ListEnumMaintenanceFrequencyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MaintenanceFrequency[]'>
+    
+
+
+/**
  * Reference to a field of type 'LeaseStatus'
  */
 export type EnumLeaseStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeaseStatus'>
@@ -13754,6 +14260,20 @@ export type EnumLeasePaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputTyp
  * Reference to a field of type 'LeasePaymentMethod[]'
  */
 export type ListEnumLeasePaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeasePaymentMethod[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ResidentPortalActivityKind'
+ */
+export type EnumResidentPortalActivityKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResidentPortalActivityKind'>
+    
+
+
+/**
+ * Reference to a field of type 'ResidentPortalActivityKind[]'
+ */
+export type ListEnumResidentPortalActivityKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResidentPortalActivityKind[]'>
     
 
 
@@ -14765,12 +15285,17 @@ export type GlobalOmitConfig = {
   geoState?: Prisma.GeoStateOmit
   geoLga?: Prisma.GeoLgaOmit
   resident?: Prisma.ResidentOmit
+  residentDocument?: Prisma.ResidentDocumentOmit
+  maintenanceRequest?: Prisma.MaintenanceRequestOmit
+  maintenanceMessage?: Prisma.MaintenanceMessageOmit
+  maintenanceSchedule?: Prisma.MaintenanceScheduleOmit
   lease?: Prisma.LeaseOmit
   tenancyFeeTypeOption?: Prisma.TenancyFeeTypeOptionOmit
   leaseFeeLineItem?: Prisma.LeaseFeeLineItemOmit
   leasePayment?: Prisma.LeasePaymentOmit
   tenancySettings?: Prisma.TenancySettingsOmit
   residentPortalAccess?: Prisma.ResidentPortalAccessOmit
+  residentPortalActivity?: Prisma.ResidentPortalActivityOmit
   leaseRenewalRequest?: Prisma.LeaseRenewalRequestOmit
   crmPipelineStage?: Prisma.CrmPipelineStageOmit
   crmContact?: Prisma.CrmContactOmit

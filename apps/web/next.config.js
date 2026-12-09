@@ -63,6 +63,11 @@ const nextConfig = {
   turbopack: {
     root: workspaceRoot,
   },
+  // Next 16.2 restores Turbopack's dev cache and then leaks PostCSS workers
+  // until the machine runs out of memory. Keep this off in dev.
+  experimental: {
+    turbopackFileSystemCacheForDev: false,
+  },
   images: {
     remotePatterns: buildImageRemotePatterns(),
   },

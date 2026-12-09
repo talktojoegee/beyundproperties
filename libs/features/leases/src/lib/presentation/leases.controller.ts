@@ -23,11 +23,15 @@ import {
   createLeaseSchema,
   createResidentSchema,
   enableResidentPortalSchema,
+  maintenanceMessageSchema,
+  maintenanceScheduleSchema,
+  updateMaintenanceScheduleSchema,
   listLeasesSchema,
   paginationSchema,
   reviewLeaseRenewalRequestSchema,
   sendTenantReminderSchema,
   updateLeaseSchema,
+  updateMaintenanceRequestSchema,
   updateResidentSchema,
   updateTenancySettingsSchema,
 } from '@saas/validation';
@@ -112,6 +116,142 @@ export class ResidentsController {
     @Param('id') id: string,
   ) {
     return this.leases.removeResidentPhoto(tenant.tenantId!, id);
+  }
+
+  @Get(':id/documents')
+  @RequirePermissions(PERMISSIONS.PROPERTY_READ)
+  listDocuments(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id') id: string,
+  ) {
+    return this.leases.listResidentDocuments(tenant.tenantId!, id);
+  }
+
+  @Post(':id/documents')
+  @RequirePermissions(PERMISSIONS.PROPERTY_UPDATE)
+  @UseInterceptors(
+    FileInterceptor('file', {
+      limits: { fileSize: 10 * 1024 * 1024 },
+    }),
+  )
+  uploadDocument(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id') id: string,
+    @UploadedFile()
+    file:
+      | { buffer: Buffer; mimetype: string; size: number; originalname: string }
+      | undefined,
+    @Query('title') title?: string,
+  ) {
+    if (!file) {
+      throw new BadRequestException('No document provided');
+    }
+    return this.leases.uploadResidentDocument(
+      tenant.tenantId!,
+      id,
+      file,
+      title,
+    );
+  }
+
+  @Delete(':id/documents/:documentId')
+  @RequirePermissions(PERMISSIONS.PROPERTY_UPDATE)
+  removeDocument(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id') id: string,
+    @Param('documentId') documentId: string,
+  ) {
+    return this.leases.deleteResidentDocument(tenant.tenantId!, id, documentId);
+  }
+
+  @Get('maintenance/board')
+  @RequirePermissions(PERMISSIONS.PROPERTY_READ)
+  maintenanceBoard(
+    @CurrentTenant() tenant: TenantContextData,
+    @Query('search') search?: string,
+  ) {
+    return this.portal.maintenanceBoard(tenant.tenantId!, search);
+  }
+
+  @Get('maintenance/schedules')
+  @RequirePermissions(PERMISSIONS.PROPERTY_READ)
+  maintenanceSchedules(@CurrentTenant() tenant: TenantContextData) {
+    return this.portal.listSchedules(tenant.tenantId!);
+  }
+
+  @Post('maintenance/schedules')
+  @RequirePermissions(PERMISSIONS.PROPERTY_UPDATE)
+  createMaintenanceSchedule(
+    @CurrentTenant() tenant: TenantContextData,
+    @Body(ZodBody(maintenanceScheduleSchema))
+    body: ReturnType<typeof maintenanceScheduleSchema.parse>,
+  ) {
+    return this.portal.createSchedule(tenant.tenantId!, body);
+  }
+
+  @Patch('maintenance/schedules/:scheduleId')
+  @RequirePermissions(PERMISSIONS.PROPERTY_UPDATE)
+  updateMaintenanceSchedule(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('scheduleId') scheduleId: string,
+    @Body(ZodBody(updateMaintenanceScheduleSchema))
+    body: ReturnType<typeof updateMaintenanceScheduleSchema.parse>,
+  ) {
+    return this.portal.updateSchedule(tenant.tenantId!, scheduleId, body);
+  }
+
+  @Get(':id/maintenance')
+  @RequirePermissions(PERMISSIONS.PROPERTY_READ)
+  listMaintenance(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id') id: string,
+  ) {
+    return this.portal.listMaintenance(tenant.tenantId!, id);
+  }
+
+  @Patch(':id/maintenance/:requestId')
+  @RequirePermissions(PERMISSIONS.PROPERTY_UPDATE)
+  updateMaintenance(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id') id: string,
+    @Param('requestId') requestId: string,
+    @Body(ZodBody(updateMaintenanceRequestSchema))
+    body: ReturnType<typeof updateMaintenanceRequestSchema.parse>,
+  ) {
+    return this.portal.updateMaintenanceStatus(
+      tenant.tenantId!,
+      id,
+      requestId,
+      body,
+    );
+  }
+
+  @Get(':id/maintenance/:requestId')
+  @RequirePermissions(PERMISSIONS.PROPERTY_READ)
+  maintenanceThread(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id') id: string,
+    @Param('requestId') requestId: string,
+  ) {
+    return this.portal.maintenanceThread(tenant.tenantId!, id, requestId);
+  }
+
+  @Post(':id/maintenance/:requestId/messages')
+  @RequirePermissions(PERMISSIONS.PROPERTY_UPDATE)
+  addMaintenanceMessage(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id') id: string,
+    @Param('requestId') requestId: string,
+    @Body(ZodBody(maintenanceMessageSchema))
+    body: ReturnType<typeof maintenanceMessageSchema.parse>,
+  ) {
+    return this.portal.addMaintenanceMessage(
+      tenant.tenantId!,
+      id,
+      requestId,
+      'staff',
+      body,
+    );
   }
 
   @Post(':id/reminders')

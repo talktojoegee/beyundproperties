@@ -20,13 +20,7 @@ import {
 import { Copy, KeyRound } from 'lucide-react';
 import { FormEvent, useState } from 'react';
 
-export function TenantPortalAccessCard({
-  residentId,
-  email,
-}: {
-  residentId: string;
-  email: string | null;
-}) {
+export function TenantPortalAccessCard({ residentId }: { residentId: string }) {
   const { data, isLoading } = useResidentPortalStatus(residentId);
   const enablePortal = useEnableResidentPortal();
   const disablePortal = useDisableResidentPortal();
@@ -105,15 +99,30 @@ export function TenantPortalAccessCard({
           Gives this tenant a login to view their lease, payment history, and
           request a renewal. They cannot record payments themselves.
         </p>
-        {!email ? (
-          <p className="text-sm text-amber-700 dark:text-amber-300">
-            Add an email address on this profile before enabling portal access.
-          </p>
-        ) : null}
         {isLoading ? (
           <p className="text-sm text-slate-500">Loading portal status…</p>
         ) : (
           <>
+            {data?.portalCode ? (
+              <div className="rounded-lg border border-slate-200/80 px-3 py-2 text-sm dark:border-slate-700">
+                <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                  Tenant ID
+                </p>
+                <div className="mt-1 flex items-center justify-between gap-2">
+                  <code className="font-semibold tracking-wide">
+                    {data.portalCode}
+                  </code>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => copyText(data.portalCode, 'Tenant ID')}
+                  >
+                    <Copy className="h-3.5 w-3.5" />
+                  </Button>
+                </div>
+              </div>
+            ) : null}
             <div className="rounded-lg border border-slate-200/80 px-3 py-2 text-sm dark:border-slate-700">
               <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
                 Login link
@@ -162,17 +171,13 @@ export function TenantPortalAccessCard({
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 placeholder="Leave blank to generate one"
-                disabled={!email}
               />
               <p className="text-xs text-slate-500">
                 If you set a password, it needs 8+ characters with upper, lower,
                 and a number.
               </p>
               <div className="flex flex-wrap gap-2">
-                <Button
-                  type="submit"
-                  disabled={!email || enablePortal.isPending}
-                >
+                <Button type="submit" disabled={enablePortal.isPending}>
                   {data?.portalEnabled
                     ? enablePortal.isPending
                       ? 'Resetting…'

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { LandingPage } from '../components/marketing/landing-page';
+import { DeskHome } from '../components/desk/desk-home';
 import { fetchLandingAddonPrices } from '../lib/landing-addon-prices';
 import {
   fetchPlatformPublicSettings,
@@ -12,23 +12,24 @@ const siteUrl =
   process.env['NEXT_PUBLIC_APP_URL'] ?? 'https://saasproperties.com';
 
 const FALLBACK_DESCRIPTION =
-  'Manage your business from one powerful platform. Choose the features you need, add powerful addons as you grow, and pay only for what you use.';
+  'Property and real estate software for listings, tenancy, ownership, rent collection, CRM, and portfolio ops — in one connected workspace.';
 
 const FALLBACK_KEYWORDS = [
-  'business management software',
-  'modular SaaS',
-  'property management',
-  'logistics software',
-  'workflow approvals',
-  'HR payroll',
-  'CRM',
-  'Nigeria business software',
+  'property management software',
+  'real estate software Nigeria',
+  'tenancy management',
+  'rent collection software',
+  'estate management',
+  'property CRM',
+  'landlord software',
+  'portfolio management',
 ];
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await fetchPlatformPublicSettings();
   const title =
-    settings.metaTitle?.trim() || `Your Business. Your Way. | ${settings.name}`;
+    settings.metaTitle?.trim() ||
+    `Property & Real Estate Workspace | ${settings.name}`;
   const description = settings.metaDescription?.trim() || FALLBACK_DESCRIPTION;
   const keywords = splitKeywords(settings.keywords);
   const images = settings.ogImageUrl ? [settings.ogImageUrl] : undefined;
@@ -76,19 +77,11 @@ export default async function HomePage() {
   ]);
   const structuredData = {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: settings.name,
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web',
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: settings.defaultCurrency || 'NGN',
-      description: 'Modular addons with pay-for-what-you-use pricing',
-    },
+    '@type': 'RealEstateAgent',
+    name: settings.name || 'Beyund',
     description:
       settings.metaDescription?.trim() ||
-      'Modular business management platform with addons for property, HR, CRM, logistics, workflow, accounting, and AI.',
+      'Melbourne homes for rent, longer lease, and private sale, with a resident desk that stays after the keys change hands.',
     ...(settings.logoUrl ? { image: settings.logoUrl } : {}),
   };
 
@@ -98,7 +91,7 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <LandingPage
+      <DeskHome
         currencyCode={settings.defaultCurrency || 'NGN'}
         priceOverrides={livePrices}
       />

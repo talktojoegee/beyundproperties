@@ -17,6 +17,10 @@ export interface LeaseReceiptPaymentItem {
 export interface LeaseReceiptPdfInput {
   tenantName: string;
   receiptNumber: string;
+  documentTitle?: string;
+  numberLabel?: string;
+  watermarkName?: string;
+  watermarkLogo?: Buffer | null;
   issuedAt: Date;
   unitNumber: string;
   residentName: string;
@@ -72,6 +76,36 @@ function drawSectionTitle(
   return y + 16;
 }
 
+function drawWatermark(doc: PDFKit.PDFDocument, input: LeaseReceiptPdfInput) {
+  const name = (input.watermarkName || input.tenantName || '').trim();
+  doc.save();
+  doc.translate(doc.page.width / 2, doc.page.height / 2);
+  doc.rotate(-32);
+  let drewLogo = false;
+  if (input.watermarkLogo?.length) {
+    try {
+      doc.opacity(0.14);
+      doc.image(input.watermarkLogo, -120, -120, {
+        fit: [240, 240],
+        align: 'center',
+        valign: 'center',
+      });
+      drewLogo = true;
+    } catch {
+      drewLogo = false;
+    }
+  }
+  if (!drewLogo && name) {
+    doc.opacity(0.1);
+    doc
+      .font('Helvetica-Bold')
+      .fontSize(34)
+      .fillColor('#c00000')
+      .text(name, -250, -16, { width: 500, align: 'center' });
+  }
+  doc.restore();
+}
+
 function ensureSpace(
   doc: PDFKit.PDFDocument,
   y: number,
@@ -95,6 +129,8 @@ export function buildLeaseReceiptPdf(
     doc.on('data', (chunk: Buffer) => chunks.push(chunk));
     doc.on('end', () => resolve(Buffer.concat(chunks)));
     doc.on('error', reject);
+    doc.on('pageAdded', () => drawWatermark(doc, input));
+    drawWatermark(doc, input);
 
     const left = doc.page.margins.left;
     const pageWidth =
@@ -111,11 +147,15 @@ export function buildLeaseReceiptPdf(
       .fontSize(22)
       .fillColor('#0f172a')
       .font('Helvetica-Bold')
-      .text('Lease payment receipt', left, y);
+      .text(input.documentTitle ?? 'Lease payment receipt', left, y);
     y += 28;
 
     doc.font('Helvetica').fontSize(10).fillColor('#64748b');
-    doc.text(`Receipt No: ${input.receiptNumber}`, left, y);
+    doc.text(
+      `${input.numberLabel ?? 'Receipt No'}: ${input.receiptNumber}`,
+      left,
+      y,
+    );
     doc.text(
       `Date: ${formatPdfDate(input.issuedAt)}`,
       left + pageWidth / 2,

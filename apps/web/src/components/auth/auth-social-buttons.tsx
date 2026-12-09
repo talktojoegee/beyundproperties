@@ -45,17 +45,24 @@ function startOAuth(provider: OAuthProvider, mode: 'signin' | 'signup') {
 
 export function AuthSocialButtons({
   mode = 'signin',
+  appearance = 'default',
 }: {
   mode?: 'signin' | 'signup';
+  appearance?: 'default' | 'desk';
 }) {
   const action = mode === 'signup' ? 'Sign up' : 'Sign in';
+  const desk = appearance === 'desk';
 
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div className={desk ? 'grid gap-2' : 'grid grid-cols-2 gap-3'}>
       <button
         type="button"
         onClick={() => startOAuth('google', mode)}
-        className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-2 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-900 sm:px-3 sm:text-sm"
+        className={
+          desk
+            ? 'inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line bg-white/80 px-4 text-sm font-semibold text-ink transition hover:bg-white'
+            : 'inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-2 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-900 sm:px-3 sm:text-sm'
+        }
       >
         <GoogleIcon />
         {action} with Google
@@ -63,7 +70,11 @@ export function AuthSocialButtons({
       <button
         type="button"
         onClick={() => startOAuth('facebook', mode)}
-        className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-2 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-900 sm:px-3 sm:text-sm"
+        className={
+          desk
+            ? 'inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line bg-white/80 px-4 text-sm font-semibold text-ink transition hover:bg-white'
+            : 'inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-2 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-900 sm:px-3 sm:text-sm'
+        }
       >
         <FacebookIcon />
         {action} with Facebook

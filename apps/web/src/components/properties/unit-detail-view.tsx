@@ -512,10 +512,7 @@ export function UnitDetailView({ unit }: { unit: UnitDetailDto }) {
             canNotify={occupyingLeases.length > 0}
           />
           {occupyingResidentId ? (
-            <TenantPortalAccessCard
-              residentId={occupyingResidentId}
-              email={occupyingTenant?.email ?? null}
-            />
+            <TenantPortalAccessCard residentId={occupyingResidentId} />
           ) : null}
         </div>
 

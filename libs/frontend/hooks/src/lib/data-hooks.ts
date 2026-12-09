@@ -144,6 +144,10 @@ import {
   GeoLgaDto,
   ResidentDto,
   ResidentPortalInviteDto,
+  TenantPortalDocumentDto,
+  MaintenanceScheduleDto,
+  TenantPortalMaintenanceDetailDto,
+  TenantPortalMaintenanceDto,
   LeaseDto,
   LeasePaymentDto,
   LeaseRenewalRequestDto,
@@ -646,6 +650,211 @@ export function useDeleteResidentPhoto() {
       getApiClient().delete<ResidentDto>(`/residents/${residentId}/photo`),
     onSuccess: (_, residentId) => {
       invalidateResidentQueries(queryClient, residentId);
+    },
+  });
+}
+
+export function useResidentDocuments(residentId: string) {
+  const canFetch = useAuthQueryEnabled(Boolean(residentId));
+  return useQuery({
+    queryKey: ['residents', residentId, 'documents'],
+    queryFn: () =>
+      getApiClient().get<TenantPortalDocumentDto[]>(
+        `/residents/${residentId}/documents`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useUploadResidentDocument() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({
+      residentId,
+      file,
+      title,
+    }: {
+      residentId: string;
+      file: File;
+      title?: string;
+    }) => {
+      const formData = new FormData();
+      formData.append('file', file);
+      const query = title?.trim()
+        ? `?title=${encodeURIComponent(title.trim())}`
+        : '';
+      return getApiClient().postForm<TenantPortalDocumentDto>(
+        `/residents/${residentId}/documents${query}`,
+        formData,
+      );
+    },
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({
+        queryKey: ['residents', variables.residentId, 'documents'],
+      });
+    },
+  });
+}
+
+export function useDeleteResidentDocument() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      residentId,
+      documentId,
+    }: {
+      residentId: string;
+      documentId: string;
+    }) =>
+      getApiClient().delete<{ success: boolean }>(
+        `/residents/${residentId}/documents/${documentId}`,
+      ),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({
+        queryKey: ['residents', variables.residentId, 'documents'],
+      });
+    },
+  });
+}
+
+export function useMaintenanceBoard(search: string) {
+  const canFetch = useAuthQueryEnabled(true);
+  const query = search.trim();
+  return useQuery({
+    queryKey: ['maintenance-board', query],
+    queryFn: () =>
+      getApiClient().get<TenantPortalMaintenanceDto[]>(
+        `/residents/maintenance/board${query ? `?search=${encodeURIComponent(query)}` : ''}`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useMaintenanceSchedules() {
+  const canFetch = useAuthQueryEnabled(true);
+  return useQuery({
+    queryKey: ['maintenance-schedules'],
+    queryFn: () =>
+      getApiClient().get<MaintenanceScheduleDto[]>(
+        '/residents/maintenance/schedules',
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useCreateMaintenanceSchedule() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: {
+      residentId: string;
+      title: string;
+      category: string;
+      description?: string;
+      priority: 'low' | 'normal' | 'urgent';
+      frequency: 'weekly' | 'monthly' | 'quarterly' | 'yearly';
+      nextDueOn: string;
+    }) =>
+      getApiClient().post<MaintenanceScheduleDto>(
+        '/residents/maintenance/schedules',
+        input,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['maintenance-schedules'] });
+    },
+  });
+}
+
+export function useUpdateMaintenanceSchedule() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, active }: { id: string; active: boolean }) =>
+      getApiClient().patch<MaintenanceScheduleDto>(
+        `/residents/maintenance/schedules/${id}`,
+        { active },
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['maintenance-schedules'] });
+    },
+  });
+}
+
+export function useResidentMaintenance(residentId: string) {
+  const canFetch = useAuthQueryEnabled(Boolean(residentId));
+  return useQuery({
+    queryKey: ['residents', residentId, 'maintenance'],
+    queryFn: () =>
+      getApiClient().get<TenantPortalMaintenanceDto[]>(
+        `/residents/${residentId}/maintenance`,
+      ),
+    enabled: canFetch,
+  });
+}
+
+export function useUpdateResidentMaintenance() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      residentId,
+      requestId,
+      status,
+    }: {
+      residentId: string;
+      requestId: string;
+      status: TenantPortalMaintenanceDto['status'];
+    }) =>
+      getApiClient().patch<TenantPortalMaintenanceDto>(
+        `/residents/${residentId}/maintenance/${requestId}`,
+        { status },
+      ),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({
+        queryKey: ['residents', variables.residentId, 'maintenance'],
+      });
+      queryClient.invalidateQueries({ queryKey: ['maintenance-board'] });
+    },
+  });
+}
+
+export function useResidentMaintenanceThread(
+  residentId: string,
+  requestId: string | null,
+) {
+  const canFetch = useAuthQueryEnabled(Boolean(residentId && requestId));
+  return useQuery({
+    queryKey: ['residents', residentId, 'maintenance', requestId],
+    queryFn: () =>
+      getApiClient().get<TenantPortalMaintenanceDetailDto>(
+        `/residents/${residentId}/maintenance/${requestId}`,
+      ),
+    enabled: canFetch,
+    refetchInterval: 8000,
+  });
+}
+
+export function usePostResidentMaintenanceMessage() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      residentId,
+      requestId,
+      body,
+    }: {
+      residentId: string;
+      requestId: string;
+      body: string;
+    }) =>
+      getApiClient().post<TenantPortalMaintenanceDetailDto>(
+        `/residents/${residentId}/maintenance/${requestId}/messages`,
+        { body },
+      ),
+    onSuccess: (detail, variables) => {
+      queryClient.setQueryData(
+        ['residents', variables.residentId, 'maintenance', variables.requestId],
+        detail,
+      );
+      queryClient.invalidateQueries({
+        queryKey: ['residents', variables.residentId, 'maintenance'],
+      });
     },
   });
 }
@@ -2619,20 +2828,51 @@ export function useAddonAccess(slug: string, enabled = true) {
   };
 }
 
-export function useHasAccountingAddon(_enabled = true) {
-  return { hasAccounting: true, isLoading: false };
+export function useHasAccountingAddon(enabled = true) {
+  const { data: installed, isLoading } = useInstalledAddons(enabled);
+  const hasAccounting =
+    installed?.some(
+      (addon) =>
+        addon.addonSlug === ADDON_SLUGS.ACCOUNTING &&
+        isReadableAddonEntitlement(addon),
+    ) ?? false;
+
+  return { hasAccounting, isLoading };
 }
 
-export function useHasCrmAddon(_enabled = true) {
-  return { hasCrm: true, isLoading: false };
+export function useHasCrmAddon(enabled = true) {
+  const { data: installed, isLoading } = useInstalledAddons(enabled);
+  const hasCrm =
+    installed?.some(
+      (addon) =>
+        addon.addonSlug === ADDON_SLUGS.CRM &&
+        isReadableAddonEntitlement(addon),
+    ) ?? false;
+
+  return { hasCrm, isLoading };
 }
 
-export function useHasHrAddon(_enabled = true) {
-  return { hasHr: true, isLoading: false };
+export function useHasHrAddon(enabled = true) {
+  const { data: installed, isLoading } = useInstalledAddons(enabled);
+  const hasHr =
+    installed?.some(
+      (addon) =>
+        addon.addonSlug === ADDON_SLUGS.HR && isReadableAddonEntitlement(addon),
+    ) ?? false;
+
+  return { hasHr, isLoading };
 }
 
-export function useHasLeaveAddon(_enabled = true) {
-  return { hasLeave: true, isLoading: false };
+export function useHasLeaveAddon(enabled = true) {
+  const { data: installed, isLoading } = useInstalledAddons(enabled);
+  const hasLeave =
+    installed?.some(
+      (addon) =>
+        addon.addonSlug === ADDON_SLUGS.LEAVE &&
+        isReadableAddonEntitlement(addon),
+    ) ?? false;
+
+  return { hasLeave, isLoading };
 }
 
 export function useLeaveOverview(enabled = true) {

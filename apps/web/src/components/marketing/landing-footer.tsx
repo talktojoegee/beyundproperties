@@ -30,9 +30,9 @@ const FOOTER_COLUMNS = [
     title: 'Solutions',
     links: [
       { href: '/#solutions', label: 'Use cases' },
-      { href: '/#addons', label: 'Property' },
-      { href: '/#addons', label: 'CRM' },
-      { href: '/#addons', label: 'Finance & HR' },
+      { href: '/#addons', label: 'Portfolio & listings' },
+      { href: '/#addons', label: 'Tenancy & rent' },
+      { href: '/#addons', label: 'CRM & agents' },
     ],
   },
   {

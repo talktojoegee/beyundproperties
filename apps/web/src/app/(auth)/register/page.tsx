@@ -104,7 +104,7 @@ export default function RegisterPage() {
           Sign Up
         </h1>
         <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-          Create your workspace and start with the modules you need
+          Create your property workspace and start managing your portfolio
         </p>
       </div>
 
@@ -169,8 +169,8 @@ export default function RegisterPage() {
 
         <Input
           id="tenantName"
-          label="Organization name"
-          placeholder="Acme Property Group"
+          label="Company name"
+          placeholder="e.g. Lekki Homes Ltd"
           disabled={busy}
           error={errors.tenantName?.message}
           className={authFieldClassName}
@@ -202,7 +202,7 @@ export default function RegisterPage() {
             </p>
           ) : (
             <p className="text-xs text-slate-400 dark:text-slate-500">
-              Choose the sector that best describes your organization.
+              Defaults to real estate — change if your firm spans other sectors.
             </p>
           )}
         </div>
@@ -222,7 +222,7 @@ export default function RegisterPage() {
             organizationName={tenantName ?? ''}
           />
           <p className="text-xs text-slate-400 dark:text-slate-500">
-            Optional. Leave blank to generate from your organization name.
+            Optional. Leave blank to generate from your company name.
           </p>
         </div>
 

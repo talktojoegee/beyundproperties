@@ -17,6 +17,7 @@ import {
   ProjectsNavItem,
   PROPERTIES_NESTED_ADDON_SLUGS,
   PROPERTIES_NAV_OPERATIONS,
+  PROPERTIES_SECTION_NAV_ID,
   PropertiesNavItem,
   SUPPRESSED_ADDON_NAV_SLUGS,
 } from '@saas/constants';
@@ -70,6 +71,7 @@ import {
   Sigma,
   SlidersHorizontal,
   Sparkles,
+  Store,
   Target,
   UserCheck,
   UserPlus,
@@ -217,7 +219,13 @@ export function filterNavByAddonEntitlements(
 
     const slug = item.addonSlug;
     if (slug && !isCoreAddonSlug(slug) && !activeAddonSlugs.has(slug)) {
-      if (isNestedPremiumAddonSlug(slug) || item.id === slug) {
+      // Keep an inactive parent when it still has visible children (e.g. core
+      // Property Settings under Properties without the PROPERTIES premium addon).
+      const hasVisibleChildren = (children?.length ?? 0) > 0;
+      if (
+        !hasVisibleChildren &&
+        (isNestedPremiumAddonSlug(slug) || item.id === slug)
+      ) {
         continue;
       }
     }
@@ -372,6 +380,14 @@ export function enrichCalendarNavigation(
   });
 }
 
+function isPropertiesSectionNavItem(item: RegistryNavItemDto): boolean {
+  return (
+    item.id === PROPERTIES_SECTION_NAV_ID ||
+    item.id === ADDON_SLUGS.PROPERTIES ||
+    item.addonSlug === ADDON_SLUGS.PROPERTY_SETTINGS
+  );
+}
+
 /** Ensures Properties always exposes its full operations sub-menu from constants */
 export function enrichPropertiesNavigation(
   items: RegistryNavItemDto[],
@@ -392,14 +408,17 @@ export function enrichPropertiesNavigation(
   });
 
   return items.map((item) => {
-    if (item.id !== ADDON_SLUGS.PROPERTIES) {
+    if (!isPropertiesSectionNavItem(item)) {
       return item;
     }
 
     return {
       ...item,
+      // Section shell stays readable via core Property Settings; children carry
+      // their own premium/free addon slugs from PROPERTIES_NAV_OPERATIONS.
+      addonSlug: ADDON_SLUGS.PROPERTY_SETTINGS,
       children: PROPERTIES_NAV_OPERATIONS.map((nav) =>
-        mapNav(nav, item.permission, item.addonSlug),
+        mapNav(nav, item.permission, ADDON_SLUGS.PROPERTY_SETTINGS),
       ),
     };
   });
@@ -455,11 +474,17 @@ export function enrichAddonNavigation(
     ...PROJECTS_NESTED_ADDON_SLUGS,
     ...SUPPRESSED_ADDON_NAV_SLUGS,
   ]);
-  return enriched.filter(
-    (item) =>
+  return enriched.filter((item) => {
+    // Core Property Settings owns the Properties section; keep it even when
+    // the section id matches the nested PROPERTIES premium slug.
+    if (isPropertiesSectionNavItem(item)) {
+      return true;
+    }
+    return (
       !nestedOnly.has(item.id) &&
-      (!item.addonSlug || !nestedOnly.has(item.addonSlug)),
-  );
+      (!item.addonSlug || !nestedOnly.has(item.addonSlug))
+    );
+  });
 }
 
 const DEDICATED_ADDON_NAV_OVERRIDES: Record<string, RegistryNavItemDto> = {
@@ -546,6 +571,20 @@ const auditTrailNavItem: AppNavItem = {
   icon: ScrollText,
 };
 
+const marketplaceNavItem: AppNavItem = {
+  id: 'marketplace',
+  href: '/dashboard/marketplace',
+  label: 'Marketplace',
+  icon: Store,
+};
+
+const billingNavItem: AppNavItem = {
+  id: 'billing',
+  href: '/dashboard/billing',
+  label: 'Billing',
+  icon: CreditCard,
+};
+
 const supportNavItem: AppNavItem = {
   id: 'support',
   href: '/dashboard/support',
@@ -579,6 +618,8 @@ const settingsNavItem: AppNavItem = {
 
 export const coreNavItems: AppNavItem[] = [
   dashboardNavItem,
+  marketplaceNavItem,
+  billingNavItem,
   auditTrailNavItem,
   supportNavItem,
   settingsNavItem,
@@ -691,7 +732,13 @@ export function buildNavSections(addonItems: AppNavItem[]): AppNavSection[] {
   sections.push({
     id: 'manage',
     title: 'Manage',
-    items: [supportNavItem, auditTrailNavItem, settingsNavItem],
+    items: [
+      marketplaceNavItem,
+      billingNavItem,
+      supportNavItem,
+      auditTrailNavItem,
+      settingsNavItem,
+    ],
   });
 
   return sections.filter((section) => section.items.length > 0);

@@ -4,13 +4,49 @@ export interface AddonMarketingContent {
 }
 
 export const ADDON_MARKETING: Record<string, AddonMarketingContent> = {
+  'property-settings': {
+    longDescription:
+      'Configure property statuses, lookup options, and portfolio defaults. Included free for every workspace so your team can set up the foundation before installing premium property modules.',
+    businessBenefits: [
+      'Always-on property configuration for every workspace',
+      'Customize status labels and lookup lists',
+      'Foundation for listings, tenancy, and ownership addons',
+    ],
+  },
   properties: {
     longDescription:
-      'Manage your full property portfolio — buildings, units, owners, amenities, and status workflows — from one workspace.',
+      'Manage your full property portfolio — buildings, units, amenities, and status workflows — from one workspace.',
     businessBenefits: [
       'Single source of truth for every asset in your portfolio',
-      'Track units, owners, and property details in structured records',
-      'Customize status labels to match your leasing workflow',
+      'Track units and property details in structured records',
+      'Scale from one building to multi-site operations',
+    ],
+  },
+  'property-listings': {
+    longDescription:
+      'Publish and manage property listings for sale or rent with media, SEO-friendly URLs, and lead capture.',
+    businessBenefits: [
+      'Keep every listing structured and searchable',
+      'Publish faster with shared property records',
+      'Connect inquiries straight into CRM',
+    ],
+  },
+  estates: {
+    longDescription:
+      'Group properties into estates and communities for clearer portfolio navigation and reporting.',
+    businessBenefits: [
+      'Organize mixed-use and multi-block developments',
+      'Give managers a community-level view',
+      'Free addon that builds on Properties',
+    ],
+  },
+  'property-reports': {
+    longDescription:
+      'Occupancy, collections, and portfolio analytics under the Properties section — free once Properties is active.',
+    businessBenefits: [
+      'See vacancy and collections at a glance',
+      'Jump from a KPI into the right property screen',
+      'Share a clear snapshot with owners and managers',
     ],
   },
   hr: {
@@ -89,14 +125,14 @@ export const ADDON_MARKETING: Record<string, AddonMarketingContent> = {
     longDescription:
       'Send SMS rent reminders, renewal notices, and announcements to tenants. Free to install — fund an NGN wallet, manage phone groups and sender IDs, then compose, schedule, and track delivery.',
     businessBenefits: [
+      'Install free, then pay only for messages you send',
       'Top up your SMS wallet with Paystack and pay per message page',
       'Reuse phone groups and approved sender IDs across campaigns',
-      'Schedule one-off or weekly sends with full history',
     ],
   },
   calendar: {
     longDescription:
-      'Share calendars for viewings, maintenance windows, and team meetings across properties.',
+      'Share calendars for viewings, maintenance windows, and team meetings across properties — part of the Communications suite.',
     businessBenefits: [
       'Avoid double-booked viewings',
       'Coordinate contractors and staff in real time',

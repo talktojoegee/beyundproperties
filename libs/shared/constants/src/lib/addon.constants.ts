@@ -181,14 +181,26 @@ export function getAddonCatalogBilling(
 }
 
 export const ADDON_SLUGS = {
+  /** Portfolio management (buildings, units, manage properties). */
   PROPERTIES: 'properties',
+  /** Public/private listing channels and publishing. */
+  PROPERTY_LISTINGS: 'property-listings',
+  /** Estates / communities / mixed-use developments. */
+  ESTATES: 'estates',
+  /** Ownership records, allocations, and transfers. */
+  OWNERSHIP: 'ownership',
+  /** Tenants, leases, occupancy, and rent workflows. */
+  TENANCY: 'tenancy',
+  /** Property-scoped reports under the Properties section. */
+  PROPERTY_REPORTS: 'property-reports',
+  /** Field agents, assignments, and commissions. */
+  AGENTS: 'agents',
+  /** Always-on property lookups, statuses, and settings. */
+  PROPERTY_SETTINGS: 'property-settings',
   HR: 'hr',
   PAYROLL: 'payroll',
   LEAVE: 'leave',
   CRM: 'crm',
-  AGENTS: 'agents',
-  TENANCY: 'tenancy',
-  OWNERSHIP: 'ownership',
   BULK_SMS: 'bulk-sms',
   CALENDAR: 'calendar',
   TASKS: 'tasks',
@@ -202,10 +214,14 @@ export const ADDON_SLUGS = {
 
 export type AddonSlug = (typeof ADDON_SLUGS)[keyof typeof ADDON_SLUGS];
 
-/** Every product module is included for every workspace. */
-export const CORE_ADDON_SLUGS: AddonSlug[] = Object.values(
-  ADDON_SLUGS,
-) as AddonSlug[];
+/**
+ * Core addons are auto-installed and always active. They cannot be deactivated
+ * or uninstalled. Everything else is free (price 0) or premium (price > 0).
+ */
+export const CORE_ADDON_SLUGS: AddonSlug[] = [
+  ADDON_SLUGS.HR,
+  ADDON_SLUGS.PROPERTY_SETTINGS,
+];
 
 export function isCoreAddonSlug(slug: string): slug is AddonSlug {
   return CORE_ADDON_SLUGS.includes(slug as AddonSlug);
@@ -217,12 +233,18 @@ export function isCoreAddonSlug(slug: string): slug is AddonSlug {
 export const HR_NESTED_ADDON_SLUGS: AddonSlug[] = [ADDON_SLUGS.LEAVE];
 
 /**
- * Modules that appear only under Properties navigation.
+ * Modules that appear only under the Properties sidebar section (not as
+ * top-level nav / catalog fallback). Property Settings is the section shell
+ * owner (core) and is intentionally excluded — same pattern as HR vs Leave.
  */
 export const PROPERTIES_NESTED_ADDON_SLUGS: AddonSlug[] = [
-  ADDON_SLUGS.AGENTS,
-  ADDON_SLUGS.TENANCY,
+  ADDON_SLUGS.PROPERTY_LISTINGS,
+  ADDON_SLUGS.PROPERTIES,
+  ADDON_SLUGS.ESTATES,
   ADDON_SLUGS.OWNERSHIP,
+  ADDON_SLUGS.TENANCY,
+  ADDON_SLUGS.PROPERTY_REPORTS,
+  ADDON_SLUGS.AGENTS,
 ];
 
 /**
@@ -238,11 +260,19 @@ export const SUPPRESSED_ADDON_NAV_SLUGS: AddonSlug[] = [];
 /** Where related modules appear in the sidebar. */
 export const ADDON_NAV_PARENT_LABELS: Partial<Record<AddonSlug, string>> = {
   [ADDON_SLUGS.LEAVE]: 'HR → Leave management',
+  [ADDON_SLUGS.PROPERTY_LISTINGS]: 'Properties → Property Listing',
+  [ADDON_SLUGS.PROPERTIES]: 'Properties → Properties',
+  [ADDON_SLUGS.ESTATES]: 'Properties → Estates / Communities',
+  [ADDON_SLUGS.OWNERSHIP]: 'Properties → Ownership & Allocation',
+  [ADDON_SLUGS.TENANCY]: 'Properties → Tenancy & Occupancy',
+  [ADDON_SLUGS.PROPERTY_REPORTS]: 'Properties → Reports & Analytics',
   [ADDON_SLUGS.AGENTS]: 'Properties → Agents',
-  [ADDON_SLUGS.TENANCY]: 'Properties → Tenancy',
-  [ADDON_SLUGS.OWNERSHIP]: 'Properties → Ownership',
+  [ADDON_SLUGS.PROPERTY_SETTINGS]: 'Properties → Property Settings',
   [ADDON_SLUGS.TASKS]: 'Projects → Tasks',
 };
+
+/** Sidebar section that hosts the property suite (driven by property-settings). */
+export const PROPERTIES_SECTION_NAV_ID = 'properties' as const;
 
 export function getAddonNavPlacementLabel(slug: string): string | null {
   return ADDON_NAV_PARENT_LABELS[slug as AddonSlug] ?? null;

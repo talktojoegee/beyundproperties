@@ -23,6 +23,7 @@ import { BillingModule } from '@saas/billing';
 import { AuditModule } from '@saas/audit';
 import { DatabaseModule } from '@saas/database';
 import { FeatureLeasesModule } from '@saas/feature-leases';
+import { FeaturePropertiesModule } from '@saas/feature-properties';
 import { AddonEntitlementGuard, MarketplaceModule } from '@saas/marketplace';
 import { NotificationsModule } from '@saas/notifications';
 import { InAppNotificationsHttpModule } from '@saas/notifications/http';
@@ -91,6 +92,7 @@ function resolveEnvPath(relativeFromApiDist: string): string {
     NotificationsModule,
     InAppNotificationsHttpModule,
     FeatureLeasesModule,
+    FeaturePropertiesModule,
   ],
   controllers: [AppController],
   providers: [

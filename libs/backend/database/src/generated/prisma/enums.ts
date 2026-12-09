@@ -204,6 +204,53 @@ export const LeasePaymentMethod = {
 export type LeasePaymentMethod = (typeof LeasePaymentMethod)[keyof typeof LeasePaymentMethod]
 
 
+export const MaintenancePriority = {
+  low: 'low',
+  normal: 'normal',
+  urgent: 'urgent'
+} as const
+
+export type MaintenancePriority = (typeof MaintenancePriority)[keyof typeof MaintenancePriority]
+
+
+export const MaintenanceRequestStatus = {
+  open: 'open',
+  in_progress: 'in_progress',
+  in_review: 'in_review',
+  resolved: 'resolved',
+  closed: 'closed'
+} as const
+
+export type MaintenanceRequestStatus = (typeof MaintenanceRequestStatus)[keyof typeof MaintenanceRequestStatus]
+
+
+export const MaintenanceMessageAuthor = {
+  resident: 'resident',
+  staff: 'staff'
+} as const
+
+export type MaintenanceMessageAuthor = (typeof MaintenanceMessageAuthor)[keyof typeof MaintenanceMessageAuthor]
+
+
+export const MaintenanceFrequency = {
+  weekly: 'weekly',
+  monthly: 'monthly',
+  quarterly: 'quarterly',
+  yearly: 'yearly'
+} as const
+
+export type MaintenanceFrequency = (typeof MaintenanceFrequency)[keyof typeof MaintenanceFrequency]
+
+
+export const ResidentPortalActivityKind = {
+  login: 'login',
+  logout: 'logout',
+  password_changed: 'password_changed'
+} as const
+
+export type ResidentPortalActivityKind = (typeof ResidentPortalActivityKind)[keyof typeof ResidentPortalActivityKind]
+
+
 export const LeaseRenewalRequestStatus = {
   pending: 'pending',
   approved: 'approved',

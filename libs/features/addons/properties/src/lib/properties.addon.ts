@@ -9,11 +9,7 @@ import {
   SettingsSchema,
   WidgetDefinition,
 } from '@saas/backend-core';
-import {
-  ADDON_SLUGS,
-  PERMISSIONS,
-  PROPERTIES_NAV_OPERATIONS,
-} from '@saas/constants';
+import { ADDON_SLUGS, PERMISSIONS } from '@saas/constants';
 
 export const PROPERTIES_PERMISSIONS = {
   READ: PERMISSIONS.PROPERTY_READ,
@@ -30,7 +26,7 @@ export class PropertiesAddon implements IAddonModule {
     name: 'Properties',
     version: '1.0.0',
     description:
-      'Portfolio management for buildings, units, owners, and property settings',
+      'Portfolio management for buildings, units, and property records',
   };
 
   registerPermissions(): PermissionDefinition[] {
@@ -70,29 +66,12 @@ export class PropertiesAddon implements IAddonModule {
     return [];
   }
 
+  /**
+   * Navigation is owned by Property Settings (core section shell) and enriched
+   * on the frontend from PROPERTIES_NAV_OPERATIONS with per-item addon slugs.
+   */
   registerNavigation(): NavigationItem[] {
-    const mapNav = (
-      item: (typeof PROPERTIES_NAV_OPERATIONS)[number],
-    ): NavigationItem => ({
-      id: item.id,
-      label: item.label,
-      href: item.href,
-      permission: PROPERTIES_PERMISSIONS.READ,
-      addonSlug: ADDON_SLUGS.PROPERTIES,
-      children: item.children?.map(mapNav),
-    });
-
-    return [
-      {
-        id: ADDON_SLUGS.PROPERTIES,
-        label: 'Properties',
-        href: '/properties',
-        icon: 'building',
-        permission: PROPERTIES_PERMISSIONS.READ,
-        addonSlug: ADDON_SLUGS.PROPERTIES,
-        children: PROPERTIES_NAV_OPERATIONS.map(mapNav),
-      },
-    ];
+    return [];
   }
 
   registerWidgets(): WidgetDefinition[] {
@@ -103,9 +82,13 @@ export class PropertiesAddon implements IAddonModule {
     return [];
   }
 
-  async onInstall(_tenantId: string) {}
+  async onInstall(_tenantId: string) {
+    return undefined;
+  }
 
-  async onActivate(_tenantId: string) {}
+  async onActivate(_tenantId: string) {
+    return undefined;
+  }
 }
 
 export const propertiesAddonProvider = {

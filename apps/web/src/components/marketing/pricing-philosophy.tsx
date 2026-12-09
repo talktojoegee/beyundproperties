@@ -8,8 +8,8 @@ export function PricingPhilosophy() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Pricing philosophy"
-          title="One workspace. The full platform."
-          description="Every module is included. Your team uses one account, one organization, and one connected set of tools."
+          title="Pay for the modules your portfolio needs."
+          description="Core tools are included. Free and premium addons install from the marketplace — premium modules include a 7-day trial."
         />
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
@@ -43,30 +43,31 @@ export function PricingPhilosophy() {
               This platform
             </p>
             <h3 className="mt-2 text-xl font-bold text-slate-900 dark:text-white">
-              Everything included
+              Modular by design
             </h3>
             <ul className="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-300">
-              <li>✓ Properties, tenancy, and ownership</li>
-              <li>✓ CRM, accounting, and reports</li>
-              <li>✓ HR, payroll, and leave</li>
-              <li>✓ Projects, calendar, chat, and AI</li>
+              <li>✓ Core: HR and Property Settings included</li>
+              <li>✓ Free addons: Estates, AI Assistant, and more</li>
+              <li>✓ Premium: Properties, CRM, Payroll, Communications</li>
+              <li>✓ 7-day trials on paid modules before you subscribe</li>
             </ul>
             <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
-              No marketplace. No add-on subscriptions. Your workspace already
-              has the product.
+              Browse the in-app marketplace to install, trial, and subscribe —
+              only activate what your team actually uses.
             </p>
             <p className="mt-4 text-sm font-medium text-brand-700 dark:text-brand-300">
-              Invite your team and start working from one connected platform.
+              Invite managers and agents and grow your stack as the portfolio
+              grows.
             </p>
           </article>
         </div>
 
         <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-slate-900">
           <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
-            Build the Platform Your Business Actually Needs.
+            Build the property stack your portfolio actually needs.
           </h3>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-            No unnecessary features. No unnecessary complexity.
+            Focused on real estate — without the bloat of a generic ERP.
           </p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <MarketingCtaLink href="/register" size="lg">
@@ -74,7 +75,7 @@ export function PricingPhilosophy() {
               <ArrowRight className="h-4 w-4" />
             </MarketingCtaLink>
             <MarketingCtaLink href="#addons" variant="outline" size="lg">
-              Explore modules
+              Explore property modules
             </MarketingCtaLink>
           </div>
         </div>

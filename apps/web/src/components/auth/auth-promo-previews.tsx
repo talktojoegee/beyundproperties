@@ -7,15 +7,17 @@ export function AuthDashboardPreview() {
     <div className="relative mt-8 w-full max-w-lg">
       <div className="rounded-2xl bg-white p-4 shadow-lg">
         <div className="mb-3 flex items-center justify-between">
-          <p className="text-sm font-semibold text-slate-900">Sales report</p>
+          <p className="text-sm font-semibold text-slate-900">
+            Rent collections
+          </p>
           <div className="flex items-center gap-3 text-[10px] text-slate-500">
             <span className="flex items-center gap-1">
               <span className="h-2 w-2 rounded-full bg-brand-600" />
-              Profit
+              Collected
             </span>
             <span className="flex items-center gap-1">
               <span className="h-2 w-2 rounded-full bg-slate-200" />
-              Expenses
+              Outstanding
             </span>
           </div>
         </div>
@@ -37,14 +39,14 @@ export function AuthDashboardPreview() {
       <div className="absolute -right-2 -bottom-4 w-44 sm:-right-6 sm:w-48">
         <div className="rounded-2xl bg-white p-4 shadow-lg">
           <p className="mb-3 text-sm font-semibold text-slate-900">
-            Popular categories
+            Portfolio mix
           </p>
           <div className="flex items-center gap-3">
             <div
               className="relative h-16 w-16 shrink-0 rounded-full"
               style={{
                 background:
-                  'conic-gradient(#c00000 0 42%, #e2e8f0 42% 68%, #94a3b8 68% 100%)',
+                  'conic-gradient(#c00000 0 48%, #e2e8f0 48% 72%, #94a3b8 72% 100%)',
               }}
             >
               <div className="absolute inset-2 rounded-full bg-white" />
@@ -52,15 +54,15 @@ export function AuthDashboardPreview() {
             <div className="space-y-1 text-[10px] text-slate-600">
               <p className="flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-brand-600" />
-                Properties
+                Residential
               </p>
               <p className="flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-slate-200" />
-                HR
+                Commercial
               </p>
               <p className="flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-slate-400" />
-                CRM
+                Land
               </p>
             </div>
           </div>
@@ -71,12 +73,12 @@ export function AuthDashboardPreview() {
 }
 
 export function AuthWorkflowPreview() {
-  const steps = ['Listing', 'Tenancy', 'Payroll', 'Reports'];
+  const steps = ['Listing', 'Lease', 'Tenant', 'Collections'];
 
   return (
     <div className="mt-8 w-full max-w-lg rounded-2xl bg-white p-5 shadow-lg">
       <p className="text-sm font-semibold text-slate-900">
-        Connected workspace
+        Property operations
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {steps.map((step, index) => (
@@ -92,12 +94,12 @@ export function AuthWorkflowPreview() {
       </div>
       <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
         <div className="rounded-xl bg-emerald-50 p-3 text-emerald-800">
-          <p className="font-semibold">12 listings</p>
-          <p className="mt-1 text-emerald-700/80">This week</p>
+          <p className="font-semibold">92% occupied</p>
+          <p className="mt-1 text-emerald-700/80">Across 48 units</p>
         </div>
         <div className="rounded-xl bg-amber-50 p-3 text-amber-900">
-          <p className="font-semibold">4 leases</p>
-          <p className="mt-1 text-amber-800/80">Renewing soon</p>
+          <p className="font-semibold">6 renewals</p>
+          <p className="mt-1 text-amber-800/80">Due in 30 days</p>
         </div>
       </div>
     </div>
@@ -107,17 +109,19 @@ export function AuthWorkflowPreview() {
 export function AuthAddonsPreview() {
   const addons = [
     'Properties',
-    'CRM',
-    'HR & Payroll',
-    'Projects',
+    'Tenancy',
+    'Ownership',
+    'CRM & Leads',
     'Accounting',
   ];
 
   return (
     <div className="mt-8 w-full max-w-lg rounded-2xl bg-white p-5 shadow-lg">
-      <p className="text-sm font-semibold text-slate-900">Your workspace</p>
+      <p className="text-sm font-semibold text-slate-900">
+        Your property suite
+      </p>
       <p className="mt-1 text-xs text-slate-500">
-        Every module is included for your team.
+        Core real estate tools included for your team.
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
         {addons.map((addon) => (
@@ -130,7 +134,7 @@ export function AuthAddonsPreview() {
         ))}
       </div>
       <div className="mt-4 rounded-xl border border-dashed border-slate-200 p-3 text-xs text-slate-500">
-        Properties, people, finance, and AI in one platform.
+        Listings, tenants, owners, and rent — one connected workspace.
       </div>
     </div>
   );

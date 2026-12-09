@@ -5,25 +5,43 @@ import {
   useResidentPortalSession,
 } from '../../lib/tenant-portal';
 import { ApiError } from '@saas/api-client';
+import { cn } from '@saas/ui';
 import {
   tenantPortalLoginSchema,
   TenantPortalLoginInput,
 } from '@saas/validation';
-import { Button, Input } from '@saas/ui';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useForm } from 'react-hook-form';
 import { AuthEyeIcon, AuthEyeOffIcon } from '../auth/auth-icons';
-import { AuthSplitLayout } from '../auth/auth-split-layout';
-import { authFieldClassName } from '../auth/auth-shared';
+import { SiteFrame } from '../desk/site-frame';
+import { buttonClass, controlClass } from '../desk/ui';
+
+function Field({
+  label,
+  error,
+  children,
+}: {
+  label: string;
+  error?: string;
+  children: ReactNode;
+}) {
+  return (
+    <label className="block">
+      <span className="mb-1.5 block text-sm font-medium text-ink">{label}</span>
+      {children}
+      {error ? (
+        <span className="mt-1.5 block text-xs text-orange-deep">{error}</span>
+      ) : null}
+    </label>
+  );
+}
 
 export function TenantPortalLoginPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const companyFromUrl =
-    searchParams.get('company') ?? searchParams.get('workspace') ?? '';
   const expired = searchParams.get('expired') === '1';
   const { hydrated, isAuthenticated } = useResidentPortalSession();
   const [error, setError] = useState<string | null>(
@@ -34,22 +52,14 @@ export function TenantPortalLoginPage() {
   const {
     register,
     handleSubmit,
-    setValue,
     formState: { errors, isSubmitting },
   } = useForm<TenantPortalLoginInput>({
     resolver: zodResolver(tenantPortalLoginSchema),
     defaultValues: {
-      workspaceSlug: companyFromUrl,
-      email: '',
+      tenantId: '',
       password: '',
     },
   });
-
-  useEffect(() => {
-    if (companyFromUrl) {
-      setValue('workspaceSlug', companyFromUrl);
-    }
-  }, [companyFromUrl, setValue]);
 
   useEffect(() => {
     if (hydrated && isAuthenticated) {
@@ -73,93 +83,95 @@ export function TenantPortalLoginPage() {
 
   if (hydrated && isAuthenticated) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-slate-50 dark:bg-slate-950">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+      <main className="desk-site flex min-h-screen items-center justify-center">
+        <div className="size-8 animate-spin rounded-full border-2 border-orange border-t-transparent" />
       </main>
     );
   }
 
   return (
-    <AuthSplitLayout promoVariant="login">
-      <div className="mb-8">
-        <p className="text-xs font-semibold uppercase tracking-wide text-brand-600">
-          Tenant portal
-        </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-          Sign in to your tenancy
-        </h1>
-        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-          Use your company and the email on your tenancy record. Your property
-          manager issues the first password.
-        </p>
-      </div>
+    <SiteFrame>
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 md:px-8 md:py-16 lg:grid-cols-[minmax(0,28rem)_1fr]">
+        <div className="desk-card rise rounded-[1.75rem] p-6 sm:p-8">
+          <p className="inline-flex rounded-full bg-orange-soft px-3 py-1 text-xs font-semibold text-orange-deep">
+            Resident desk
+          </p>
+          <h1 className="mt-4 font-serif text-4xl leading-tight text-ink md:text-5xl">
+            Sign in to your tenancy
+          </h1>
+          <p className="mt-3 text-sm leading-relaxed text-muted">
+            Use the tenant ID on your tenancy record. Your property manager
+            issues the first password.
+          </p>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-        {error ? (
-          <div className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:bg-rose-950/50 dark:text-rose-300">
-            {error}
-          </div>
-        ) : null}
+          <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-4">
+            {error ? (
+              <div className="rounded-2xl bg-orange-soft px-4 py-3 text-sm text-orange-deep">
+                {error}
+              </div>
+            ) : null}
 
-        <Input
-          label="Company"
-          placeholder="your-company"
-          autoComplete="organization"
-          error={errors.workspaceSlug?.message}
-          className={authFieldClassName}
-          {...register('workspaceSlug')}
-        />
-        <Input
-          label="Email"
-          type="email"
-          autoComplete="email"
-          placeholder="you@email.com"
-          error={errors.email?.message}
-          className={authFieldClassName}
-          {...register('email')}
-        />
-        <Input
-          label="Password"
-          type={showPassword ? 'text' : 'password'}
-          autoComplete="current-password"
-          error={errors.password?.message}
-          className={authFieldClassName}
-          suffix={
+            <Field label="Tenant ID" error={errors.tenantId?.message}>
+              <input
+                autoComplete="username"
+                placeholder="TN-100001"
+                className={cn(controlClass, 'uppercase')}
+                {...register('tenantId')}
+              />
+            </Field>
+            <Field label="Password" error={errors.password?.message}>
+              <span className="relative block">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  placeholder="Password"
+                  className={cn(controlClass, 'pr-12')}
+                  {...register('password')}
+                />
+                <button
+                  type="button"
+                  tabIndex={-1}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  onClick={() => setShowPassword((value) => !value)}
+                  className="absolute top-1/2 right-3 -translate-y-1/2 text-muted hover:text-ink"
+                >
+                  {showPassword ? (
+                    <AuthEyeOffIcon className="size-[18px]" />
+                  ) : (
+                    <AuthEyeIcon className="size-[18px]" />
+                  )}
+                </button>
+              </span>
+            </Field>
+
             <button
-              type="button"
-              tabIndex={-1}
-              aria-label={showPassword ? 'Hide password' : 'Show password'}
-              onClick={() => setShowPassword((value) => !value)}
-              className="rounded p-0.5 text-slate-400 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:hover:text-slate-200"
+              type="submit"
+              disabled={isSubmitting}
+              className={buttonClass('primary', 'mt-2 w-full')}
             >
-              {showPassword ? (
-                <AuthEyeOffIcon className="h-[18px] w-[18px]" />
-              ) : (
-                <AuthEyeIcon className="h-[18px] w-[18px]" />
-              )}
+              {isSubmitting ? 'Signing in…' : 'Sign in'}
             </button>
-          }
-          {...register('password')}
-        />
+          </form>
 
-        <Button
-          type="submit"
-          className="auth-submit h-11 w-full rounded-lg bg-brand-600 shadow-none hover:bg-brand-700"
-          loading={isSubmitting}
-        >
-          Sign in
-        </Button>
-      </form>
+          <p className="mt-6 text-center text-sm text-muted">
+            Property staff?{' '}
+            <Link href="/login" className="font-semibold text-orange">
+              Sign in to your account
+            </Link>
+          </p>
+        </div>
 
-      <p className="mt-8 text-center text-sm text-slate-500 dark:text-slate-400">
-        Property staff?{' '}
-        <Link
-          href="/login"
-          className="font-semibold text-slate-900 hover:text-brand-600 dark:text-white dark:hover:text-brand-400"
-        >
-          Sign in to your account
-        </Link>
-      </p>
-    </AuthSplitLayout>
+        <div className="relative hidden h-[34rem] lg:block">
+          <img
+            src="/photos/airy.jpg"
+            alt="A sunlit home in the portfolio"
+            className="h-full w-full rounded-[2rem] object-cover shadow-card"
+          />
+          <p className="absolute bottom-5 left-5 right-5 rounded-2xl bg-white/80 px-4 py-3 text-sm text-ink shadow-soft backdrop-blur">
+            Pay rent, renew a lease, and request a repair from the same desk.
+          </p>
+        </div>
+      </section>
+    </SiteFrame>
   );
 }

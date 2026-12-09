@@ -240,7 +240,7 @@ export class EmailTemplateService {
       ),
       actionLabel: 'Subscription confirmed',
       dashboardUrl: `${appUrl}/dashboard`,
-      marketplaceUrl: `${appUrl}/dashboard`,
+      marketplaceUrl: `${appUrl}/dashboard/marketplace`,
       trialDays: '7',
       appName,
       supportEmail,

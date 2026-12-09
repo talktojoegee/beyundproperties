@@ -50,13 +50,12 @@ export const updateTenancySettingsSchema = z.object({
 });
 
 export const tenantPortalLoginSchema = z.object({
-  workspaceSlug: z
+  tenantId: z
     .string()
     .trim()
-    .min(2, 'Company is required')
-    .max(63)
-    .transform((value) => value.toLowerCase()),
-  email: z.string().trim().email('Enter the email on your tenancy record'),
+    .min(4, 'Tenant ID is required')
+    .max(16)
+    .transform((value) => value.toUpperCase()),
   password: z.string().min(1, 'Password is required').max(128),
 });
 
@@ -71,9 +70,71 @@ export const tenantPortalChangePasswordSchema = z.object({
     .regex(/[0-9]/, 'Password must contain a number'),
 });
 
+const portalOptionalText = z
+  .string()
+  .trim()
+  .max(500)
+  .optional()
+  .or(z.literal(''));
+
+const portalContactSchema = z
+  .object({
+    fullName: z.string().trim().max(200).optional().or(z.literal('')),
+    relationship: z.string().trim().max(100).optional().or(z.literal('')),
+    phone: z.string().trim().max(50).optional().or(z.literal('')),
+    address: portalOptionalText,
+  })
+  .optional();
+
+const portalGuarantorSchema = z
+  .object({
+    fullName: z.string().trim().max(200).optional().or(z.literal('')),
+    phone: z.string().trim().max(50).optional().or(z.literal('')),
+    address: portalOptionalText,
+    occupation: z.string().trim().max(150).optional().or(z.literal('')),
+  })
+  .optional();
+
 export const tenantPortalUpdateProfileSchema = z.object({
   phone: z.string().trim().max(50).optional().or(z.literal('')),
   alternatePhone: z.string().trim().max(50).optional().or(z.literal('')),
+  profile: z
+    .object({
+      dateOfBirth: z.string().trim().max(10).optional().or(z.literal('')),
+      gender: z.enum(['male', 'female', 'other', '']).optional(),
+      maritalStatus: z
+        .enum(['single', 'married', 'divorced', 'widowed', 'other', ''])
+        .optional(),
+      nationality: z.string().trim().max(100).optional().or(z.literal('')),
+      stateOfOrigin: z.string().trim().max(100).optional().or(z.literal('')),
+      lga: z.string().trim().max(100).optional().or(z.literal('')),
+      currentAddress: portalOptionalText,
+      currentCity: z.string().trim().max(100).optional().or(z.literal('')),
+      currentState: z.string().trim().max(100).optional().or(z.literal('')),
+      idType: z
+        .enum([
+          'nin',
+          'passport',
+          'drivers_license',
+          'voters_card',
+          'other',
+          '',
+        ])
+        .optional(),
+      idNumber: z.string().trim().max(50).optional().or(z.literal('')),
+      occupation: z.string().trim().max(150).optional().or(z.literal('')),
+      employerName: z.string().trim().max(255).optional().or(z.literal('')),
+      employerAddress: portalOptionalText,
+      numberOfOccupants: z.preprocess(
+        (value) => (value === '' || value == null ? undefined : value),
+        z.coerce.number().int().min(1).max(50).optional(),
+      ),
+      nextOfKin: portalContactSchema,
+      emergencyContact: portalContactSchema,
+      previousLandlord: portalContactSchema,
+      guarantor: portalGuarantorSchema,
+    })
+    .optional(),
 });
 
 export const tenantPortalRenewalRequestSchema = z.object({
@@ -122,3 +183,105 @@ export type EnableResidentPortalInput = z.infer<
 export type ReviewLeaseRenewalRequestInput = z.infer<
   typeof reviewLeaseRenewalRequestSchema
 >;
+
+export const tenantPortalMaintenanceRequestSchema = z.object({
+  title: z.string().trim().min(3).max(160),
+  category: z.enum([
+    'plumbing',
+    'electrical',
+    'appliance',
+    'hvac',
+    'security',
+    'general',
+  ]),
+  description: z.string().trim().min(8).max(2000),
+  priority: z.enum(['low', 'normal', 'urgent']).default('normal'),
+});
+
+export const updateMaintenanceRequestSchema = z.object({
+  status: z.enum(['open', 'in_progress', 'in_review', 'resolved', 'closed']),
+});
+
+export const maintenanceScheduleSchema = z.object({
+  residentId: z.string().uuid(),
+  title: z.string().trim().min(3).max(160),
+  category: z.enum([
+    'plumbing',
+    'electrical',
+    'appliance',
+    'hvac',
+    'security',
+    'general',
+  ]),
+  description: z.string().trim().max(2000).optional().default(''),
+  priority: z.enum(['low', 'normal', 'urgent']).default('normal'),
+  frequency: z.enum(['weekly', 'monthly', 'quarterly', 'yearly']),
+  nextDueOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+});
+
+export const updateMaintenanceScheduleSchema = z.object({
+  active: z.boolean(),
+});
+
+export const tenantPortalInvoicePaySchema = z.object({
+  amount: z.coerce.number().positive().optional(),
+});
+
+export const tenantPortalInvoicePayConfirmSchema = z.object({
+  reference: z.string().trim().min(6).max(100),
+});
+
+export const maintenanceMessageSchema = z.object({
+  body: z.string().trim().min(1).max(2000),
+});
+
+export type TenantPortalMaintenanceRequestInput = z.infer<
+  typeof tenantPortalMaintenanceRequestSchema
+>;
+export type UpdateMaintenanceRequestInput = z.infer<
+  typeof updateMaintenanceRequestSchema
+>;
+export type MaintenanceMessageInput = z.infer<typeof maintenanceMessageSchema>;
+export type TenantPortalInvoicePayInput = z.infer<
+  typeof tenantPortalInvoicePaySchema
+>;
+export type TenantPortalInvoicePayConfirmInput = z.infer<
+  typeof tenantPortalInvoicePayConfirmSchema
+>;
+export type MaintenanceScheduleInput = z.infer<
+  typeof maintenanceScheduleSchema
+>;
+export type UpdateMaintenanceScheduleInput = z.infer<
+  typeof updateMaintenanceScheduleSchema
+>;
+
+export const tenantPortalListQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce.number().int().min(1).max(100).default(8),
+  search: z
+    .string()
+    .trim()
+    .max(120)
+    .optional()
+    .transform((value) => value || undefined),
+  from: z
+    .string()
+    .optional()
+    .transform((value) =>
+      value && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : undefined,
+    ),
+  to: z
+    .string()
+    .optional()
+    .transform((value) =>
+      value && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : undefined,
+    ),
+  status: z
+    .string()
+    .trim()
+    .max(40)
+    .optional()
+    .transform((value) => value || undefined),
+});
+
+export type TenantPortalListQuery = z.infer<typeof tenantPortalListQuerySchema>;

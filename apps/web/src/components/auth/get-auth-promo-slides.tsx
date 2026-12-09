@@ -14,23 +14,23 @@ export function getAuthPromoSlides(
     return [
       {
         id: 'register-workspace',
-        title: 'Create a workspace built around your business.',
+        title: 'Create a workspace built for your property business.',
         description:
-          'Set up your organization in minutes, invite your team, and start with the modules that matter most to you today.',
+          'Set up your portfolio in minutes, invite your team, and start managing listings, tenants, and rent from one place.',
         preview: <AuthDashboardPreview />,
       },
       {
         id: 'register-addons',
-        title: 'Every module is included from day one.',
+        title: 'Everything property teams need — included.',
         description:
-          'Properties, CRM, HR, payroll, accounting, projects, and AI are already in your workspace — ready to use.',
+          'Listings, tenancy, ownership, CRM, rent collection, HR, accounting, and AI are ready the moment you sign up.',
         preview: <AuthAddonsPreview />,
       },
       {
         id: 'register-grow',
-        title: 'Grow on one platform without switching tools.',
+        title: 'Grow your portfolio without switching tools.',
         description:
-          'As your operations expand, keep working in the same workspace instead of migrating to another system.',
+          'Add buildings, units, and staff as you scale — keep owners, tenants, and finance connected in the same workspace.',
         preview: <AuthWorkflowPreview />,
       },
     ];
@@ -39,23 +39,23 @@ export function getAuthPromoSlides(
   return [
     {
       id: 'login-welcome',
-      title: 'Welcome back! Please sign in to your workspace.',
+      title: 'Welcome back to your property workspace.',
       description:
-        'Manage properties, people, finance, and operations from one connected platform. Every module is already included.',
+        'Manage listings, tenants, rent, and operations from one connected platform built for real estate.',
       preview: <AuthDashboardPreview />,
     },
     {
       id: 'login-workflows',
-      title: 'Keep people, property, and finance in one place.',
+      title: 'Keep occupancy, leases, and collections in sync.',
       description:
-        'Run listings, tenancy, HR, payroll, and accounting together with a full audit trail.',
+        'Track units, renewals, owner records, and payments with a clear audit trail across your portfolio.',
       preview: <AuthWorkflowPreview />,
     },
     {
       id: 'login-modular',
-      title: 'One account. The full product. Your team.',
+      title: 'One account for your whole property team.',
       description:
-        'Properties, CRM, HR, accounting, projects, and AI are part of the application — no marketplace or add-on billing.',
+        'Start with core modules, then install free and premium addons from the marketplace as your portfolio grows.',
       preview: <AuthAddonsPreview />,
     },
   ];

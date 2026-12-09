@@ -1,7 +1,5 @@
-'use client';
-
-import { TenantPortalRenewPage } from '../../../../components/tenant-portal/portal-renew';
+import { redirect } from 'next/navigation';
 
 export default function TenantPortalRenewRoute() {
-  return <TenantPortalRenewPage />;
+  redirect('/portal');
 }

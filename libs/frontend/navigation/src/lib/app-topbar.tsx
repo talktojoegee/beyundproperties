@@ -2,14 +2,13 @@
 
 import { useMemo, useState } from 'react';
 import {
+  AlignLeft,
   CalendarPlus2,
   ChevronDown,
   FileText,
   LifeBuoy,
   LogOut,
   Menu,
-  PanelLeftClose,
-  PanelLeftOpen,
   Palette,
   User,
 } from 'lucide-react';
@@ -106,15 +105,11 @@ export function AppTopbar({
         aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         aria-expanded={!sidebarCollapsed || menuOpen}
       >
-        <span className="hidden lg:inline-flex">
-          {sidebarCollapsed ? (
-            <PanelLeftOpen size={20} />
-          ) : (
-            <PanelLeftClose size={20} />
-          )}
+        <span className="hidden lg:inline-flex text-slate-500 dark:text-slate-400">
+          <AlignLeft size={20} strokeWidth={1.75} absoluteStrokeWidth />
         </span>
-        <span className="inline-flex lg:hidden">
-          <Menu size={20} />
+        <span className="inline-flex text-slate-500 lg:hidden dark:text-slate-400">
+          <Menu size={20} strokeWidth={1.75} absoluteStrokeWidth />
         </span>
       </button>
 

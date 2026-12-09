@@ -3,6 +3,7 @@
 import { PropertySectionNavItem } from '@saas/constants';
 import { Card, CardBody } from '@saas/ui';
 import Link from 'next/link';
+import { ComponentType, ReactNode } from 'react';
 import { PropertiesCrmAddonGate } from './properties-crm-addon-gate';
 import { PropertiesSetupPage } from './properties-setup-page';
 
@@ -18,6 +19,12 @@ function buildSectionLabels(
   );
 }
 
+type SubsectionGate = ComponentType<{
+  title: string;
+  description: string;
+  children: ReactNode;
+}>;
+
 export function PropertiesSubsectionPage({
   navItems,
   baseHref,
@@ -25,6 +32,7 @@ export function PropertiesSubsectionPage({
   groupDescription,
   requiresCrm = false,
   crmFeatureLabel,
+  Gate = PropertiesSetupPage,
 }: {
   navItems: PropertySectionNavItem[];
   baseHref: string;
@@ -32,6 +40,7 @@ export function PropertiesSubsectionPage({
   groupDescription: string;
   requiresCrm?: boolean;
   crmFeatureLabel?: string;
+  Gate?: SubsectionGate;
 }) {
   const labels = buildSectionLabels(navItems, baseHref);
   const overviewItem = navItems.find((item) => item.href === baseHref);
@@ -73,16 +82,14 @@ export function PropertiesSubsectionPage({
     );
 
   return (
-    <PropertiesSetupPage title={title} description={description}>
+    <Gate title={title} description={description}>
       {requiresCrm ? (
-        <PropertiesCrmAddonGate
-          featureLabel={crmFeatureLabel ?? title}
-        >
+        <PropertiesCrmAddonGate featureLabel={crmFeatureLabel ?? title}>
           {content}
         </PropertiesCrmAddonGate>
       ) : (
         content
       )}
-    </PropertiesSetupPage>
+    </Gate>
   );
 }
