@@ -473,16 +473,18 @@ export class PropertyService {
     };
   }
 
-  async listUnits(tenantId: string, buildingId: string): Promise<UnitDetail[]> {
+  async listUnits(
+    tenantId: string,
+    buildingId: string,
+    query: ListUnitsQuery = { page: 1, limit: 100 },
+  ): Promise<PaginatedResult<UnitDetail>> {
     await this.requireBuilding(tenantId, buildingId);
-
-    const units = await this.prisma.unit.findMany({
-      where: { buildingId, tenantId, deletedAt: null },
-      orderBy: { unitNumber: 'asc' },
-      include: this.unitDetailInclude,
+    return this.listTenantUnits(tenantId, {
+      ...query,
+      buildingId,
+      page: query.page ?? 1,
+      limit: Math.min(query.limit ?? 100, 100),
     });
-
-    return units.map((unit) => this.toUnitDetail(unit));
   }
 
   async listTenantUnits(

@@ -373,13 +373,20 @@ export function useProperty(id: string) {
   });
 }
 
-export function useBuildingUnits(buildingId: string, enabled = true) {
+export function useBuildingUnits(
+  buildingId: string,
+  enabled = true,
+  page = 1,
+  limit = 100,
+) {
   const canFetch = useAuthQueryEnabled(Boolean(buildingId) && enabled);
 
   return useQuery({
-    queryKey: ['building-units', buildingId],
+    queryKey: ['building-units', buildingId, page, limit],
     queryFn: () =>
-      getApiClient().get<UnitDetailDto[]>(`/buildings/${buildingId}/units`),
+      getApiClient().get<PaginatedDto<UnitDetailDto>>(
+        `/buildings/${buildingId}/units?page=${page}&limit=${limit}`,
+      ),
     enabled: canFetch,
   });
 }
@@ -7391,9 +7398,13 @@ export function useChatRooms(enabled = true) {
   const canFetch = useAuthQueryEnabled(enabled);
   return useQuery({
     queryKey: ['chat', 'rooms'],
-    queryFn: () => getApiClient().get<ChatRoomDto[]>('/chat/rooms'),
+    queryFn: () =>
+      getApiClient().get<ChatRoomDto[]>('/chat/rooms', {
+        trackProgress: false,
+      }),
     enabled: canFetch,
-    refetchInterval: 2500,
+    refetchInterval: 15_000,
+    refetchOnWindowFocus: false,
   });
 }
 
@@ -7410,9 +7421,13 @@ export function useChatUnreadSummary(enabled = true) {
   const canFetch = useAuthQueryEnabled(enabled);
   return useQuery({
     queryKey: ['chat', 'unread'],
-    queryFn: () => getApiClient().get<ChatUnreadSummaryDto>('/chat/unread'),
+    queryFn: () =>
+      getApiClient().get<ChatUnreadSummaryDto>('/chat/unread', {
+        trackProgress: false,
+      }),
     enabled: canFetch,
-    refetchInterval: 5000,
+    refetchInterval: 20_000,
+    refetchOnWindowFocus: false,
   });
 }
 
@@ -7423,9 +7438,11 @@ export function useChatMessages(roomId: string | null, enabled = true) {
     queryFn: () =>
       getApiClient().get<ChatMessageDto[]>(
         `/chat/rooms/${roomId}/messages?limit=80`,
+        { trackProgress: false },
       ),
     enabled: canFetch,
-    refetchInterval: 2000,
+    refetchInterval: 10_000,
+    refetchOnWindowFocus: false,
   });
 }
 
@@ -7507,9 +7524,12 @@ export function useInAppNotifications(enabled = true) {
   return useQuery({
     queryKey: ['notifications', 'list'],
     queryFn: () =>
-      getApiClient().get<InAppNotificationListDto>('/notifications?limit=40'),
+      getApiClient().get<InAppNotificationListDto>('/notifications?limit=40', {
+        trackProgress: false,
+      }),
     enabled: canFetch,
-    refetchInterval: 15_000,
+    refetchInterval: 30_000,
+    refetchOnWindowFocus: false,
   });
 }
 
@@ -7520,9 +7540,11 @@ export function useInAppUnreadCount(enabled = true) {
     queryFn: () =>
       getApiClient().get<{ unreadCount: number }>(
         '/notifications/unread-count',
+        { trackProgress: false },
       ),
     enabled: canFetch,
-    refetchInterval: 15_000,
+    refetchInterval: 30_000,
+    refetchOnWindowFocus: false,
   });
 }
 

@@ -5,10 +5,14 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '@saas/database';
 import { PaginatedResult } from '@saas/domain-property';
+import { TtlCache } from '@saas/utils';
 import {
   CreatePropertyAgentInput,
   UpdatePropertyAgentInput,
 } from '@saas/validation';
+
+const OVERVIEW_TTL_MS = 45_000;
+const ANALYTICS_TTL_MS = 60_000;
 
 function formatAgentName(firstName: string, lastName: string) {
   return `${firstName} ${lastName}`.trim();
@@ -215,6 +219,9 @@ function sumAmounts(
 
 @Injectable()
 export class PropertyAgentService {
+  private readonly overviewCache = new TtlCache<unknown>(OVERVIEW_TTL_MS);
+  private readonly analyticsCache = new TtlCache<unknown>(ANALYTICS_TTL_MS);
+
   constructor(private readonly prisma: PrismaService) {}
 
   private toDto(
@@ -704,46 +711,63 @@ export class PropertyAgentService {
   }
 
   private async buildCalendarYearTrends(tenantId: string, now: Date) {
-    const buckets = this.buildCalendarYearMonthBuckets(now.getFullYear());
+    const year = now.getFullYear();
+    const buckets = this.buildCalendarYearMonthBuckets(year);
+    const yearStart = buckets[0]?.start;
+    const yearEnd = buckets[buckets.length - 1]?.end;
+    if (!yearStart || !yearEnd) {
+      return { monthlyPaidTrend: [], monthlyEarnedTrend: [] };
+    }
 
-    const [paidAggregates, earnedAggregates] = await Promise.all([
-      Promise.all(
-        buckets.map((bucket) =>
-          this.prisma.propertyAgentCommission.aggregate({
-            where: {
-              tenantId,
-              status: 'paid',
-              paidAt: { gte: bucket.start, lte: bucket.end },
-            },
-            _sum: { commissionAmount: true },
-          }),
-        ),
-      ),
-      Promise.all(
-        buckets.map((bucket) =>
-          this.prisma.propertyAgentCommission.aggregate({
-            where: {
-              tenantId,
-              status: { not: 'void' },
-              accruedAt: { gte: bucket.start, lte: bucket.end },
-            },
-            _sum: { commissionAmount: true },
-          }),
-        ),
-      ),
+    const [paidRows, earnedRows] = await Promise.all([
+      this.prisma.propertyAgentCommission.findMany({
+        where: {
+          tenantId,
+          status: 'paid',
+          paidAt: { gte: yearStart, lte: yearEnd },
+        },
+        select: { paidAt: true, commissionAmount: true },
+      }),
+      this.prisma.propertyAgentCommission.findMany({
+        where: {
+          tenantId,
+          status: { not: 'void' },
+          accruedAt: { gte: yearStart, lte: yearEnd },
+        },
+        select: { accruedAt: true, commissionAmount: true },
+      }),
     ]);
 
+    const paidByMonth = new Map<string, number>();
+    for (const row of paidRows) {
+      if (!row.paidAt) continue;
+      const key = `${row.paidAt.getFullYear()}-${String(row.paidAt.getMonth() + 1).padStart(2, '0')}`;
+      paidByMonth.set(
+        key,
+        (paidByMonth.get(key) ?? 0) + Number(row.commissionAmount),
+      );
+    }
+
+    const earnedByMonth = new Map<string, number>();
+    for (const row of earnedRows) {
+      if (!row.accruedAt) continue;
+      const key = `${row.accruedAt.getFullYear()}-${String(row.accruedAt.getMonth() + 1).padStart(2, '0')}`;
+      earnedByMonth.set(
+        key,
+        (earnedByMonth.get(key) ?? 0) + Number(row.commissionAmount),
+      );
+    }
+
     return {
-      monthlyPaidTrend: buckets.map((bucket, index) => ({
+      monthlyPaidTrend: buckets.map((bucket) => ({
         key: bucket.key,
         label: bucket.label,
-        amount: paidAggregates[index]._sum.commissionAmount?.toString() ?? '0',
+        amount: String(paidByMonth.get(bucket.key) ?? 0),
       })),
-      monthlyEarnedTrend: buckets.map((bucket, index) => ({
+      monthlyEarnedTrend: buckets.map((bucket) => ({
         key: bucket.key,
         label: bucket.label,
-        amount:
-          earnedAggregates[index]._sum.commissionAmount?.toString() ?? '0',
+        amount: String(earnedByMonth.get(bucket.key) ?? 0),
       })),
     };
   }
@@ -980,20 +1004,40 @@ export class PropertyAgentService {
   }
 
   async getCommissionAnalytics(tenantId: string) {
+    const cacheKey = `agents-analytics:${tenantId}`;
+    const cached = this.analyticsCache.get(cacheKey);
+    if (cached) {
+      return cached;
+    }
+
     const now = new Date();
     const [calendarYearTrends, commissionSummaryByAgent] = await Promise.all([
       this.buildCalendarYearTrends(tenantId, now),
       this.buildCommissionSummaryByAgent(tenantId),
     ]);
     const { monthlyPaidTrend, monthlyEarnedTrend } = calendarYearTrends;
-    return {
+    const payload = {
       monthlyPaidTrend,
       monthlyEarnedTrend,
       commissionSummaryByAgent,
     };
+    this.analyticsCache.set(cacheKey, payload);
+    return payload;
   }
 
   async getOverview(tenantId: string) {
+    const cacheKey = `agents-overview:${tenantId}`;
+    const cached = this.overviewCache.get(cacheKey);
+    if (cached) {
+      return cached;
+    }
+
+    const overview = await this.computeOverview(tenantId);
+    this.overviewCache.set(cacheKey, overview);
+    return overview;
+  }
+
+  private async computeOverview(tenantId: string) {
     const now = new Date();
     const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
     const yearStart = new Date(now.getFullYear(), 0, 1);

@@ -6,12 +6,28 @@ import { Pool, type PoolConfig } from 'pg';
 import { PrismaClient, Prisma } from '../generated/prisma/client';
 import { createTenantScopingExtension } from './extensions/tenant-scoping.extension';
 
+function poolMax(): number {
+  const raw = process.env.DATABASE_POOL_MAX;
+  const parsed = raw ? Number(raw) : 10;
+  if (!Number.isFinite(parsed) || parsed < 1) {
+    return 10;
+  }
+  return Math.min(50, Math.floor(parsed));
+}
+
 function buildPoolConfig(connectionString: string): PoolConfig {
+  const base: PoolConfig = {
+    connectionString,
+    max: poolMax(),
+    idleTimeoutMillis: 30_000,
+    connectionTimeoutMillis: 10_000,
+  };
+
   const wantsSsl = /([?&])sslmode=(require|verify-ca|verify-full)/i.test(
     connectionString,
   );
   if (!wantsSsl) {
-    return { connectionString };
+    return base;
   }
 
   // Amazon RDS presents a cert chain that Node/Alpine does not trust by default.
@@ -23,7 +39,7 @@ function buildPoolConfig(connectionString: string): PoolConfig {
   const ca = existsSync(caPath) ? readFileSync(caPath, 'utf8') : undefined;
 
   return {
-    connectionString,
+    ...base,
     ssl: {
       rejectUnauthorized: ca ? rejectUnauthorized : false,
       ...(ca ? { ca } : {}),

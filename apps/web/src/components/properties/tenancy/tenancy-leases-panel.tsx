@@ -468,10 +468,11 @@ function CreateLeaseDialog({
   const { data: properties } = useProperties({ page: 1, limit: 100 });
   const { data: property, isLoading: propertyLoading } =
     useProperty(propertyId);
-  const { data: units, isLoading: unitsLoading } = useBuildingUnits(
+  const { data: unitsPage, isLoading: unitsLoading } = useBuildingUnits(
     buildingId,
     Boolean(buildingId),
   );
+  const units = unitsPage?.data;
   const { data: residents } = useResidents({ page: 1, limit: 100 });
   const { data: feeTypes } = useTenancyFeeTypes();
   const createLease = useCreateLease();

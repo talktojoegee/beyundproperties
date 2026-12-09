@@ -200,8 +200,10 @@ export class BuildingsController {
   listUnits(
     @CurrentTenant() tenant: TenantContextData,
     @Param('id') buildingId: string,
+    @Query() query: Record<string, string>,
   ) {
-    return this.properties.listUnits(tenant.tenantId!, buildingId);
+    const parsed = listUnitsSchema.parse(query);
+    return this.properties.listUnits(tenant.tenantId!, buildingId, parsed);
   }
 
   @Get(':id')

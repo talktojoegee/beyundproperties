@@ -9,6 +9,19 @@ import { join } from 'path';
 import { AppModule } from './app/app.module';
 import { loadedEnvPath } from './instrument';
 
+function tryEnableCompression(app: NestExpressApplication) {
+  try {
+    // Optional dependency — install `compression` for gzip in production.
+     
+    const compression = require('compression') as typeof import('compression');
+    app.use(compression());
+  } catch {
+    Logger.warn(
+      'compression package not installed; API responses will not be gzipped',
+    );
+  }
+}
+
 if (process.env['NODE_ENV'] !== 'production') {
   const emailProvider =
     process.env['EMAIL_PROVIDER'] ||
@@ -57,13 +70,17 @@ async function bootstrap() {
     rawBody: true,
   });
 
+  app.set('trust proxy', 1);
   app.setGlobalPrefix(API_PREFIX);
+  tryEnableCompression(app);
   app.useBodyParser('json', { limit: '4mb' });
   app.useBodyParser('urlencoded', { limit: '4mb', extended: true });
   app.use(cookieParser());
-  app.useStaticAssets(join(process.cwd(), 'uploads'), {
-    prefix: `/${API_PREFIX}/uploads/`,
-  });
+  if (process.env['NODE_ENV'] !== 'production') {
+    app.useStaticAssets(join(process.cwd(), 'uploads'), {
+      prefix: `/${API_PREFIX}/uploads/`,
+    });
+  }
   app.enableCors({
     origin: (origin, callback) => {
       if (!origin || isAllowedCorsOrigin(origin)) {
@@ -77,6 +94,7 @@ async function bootstrap() {
   });
   app.useGlobalFilters(new HttpExceptionFilter());
   app.useGlobalInterceptors(new ResponseInterceptor());
+  app.enableShutdownHooks();
 
   const port = process.env['PORT'] || 3000;
   await app.listen(port);

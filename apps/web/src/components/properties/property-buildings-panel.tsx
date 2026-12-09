@@ -68,7 +68,8 @@ function BuildingUnitsSection({
   const [bedrooms, setBedrooms] = useState('');
   const [rentAmount, setRentAmount] = useState('');
 
-  const { data: units, isLoading } = useBuildingUnits(building.id, open);
+  const { data: unitsPage, isLoading } = useBuildingUnits(building.id, open);
+  const units = unitsPage?.data;
   const createUnit = useCreateUnit();
   const router = useRouter();
 

@@ -55,8 +55,6 @@ export class PropertyListingService {
     tenantId: string,
     query: ListPropertyListingsInput,
   ): Promise<PaginatedResult<ReturnType<typeof this.toSummary>>> {
-    await this.expireDueListings(tenantId);
-
     const where: Prisma.PropertyListingWhereInput = {
       tenantId,
       deletedAt: null,
@@ -136,8 +134,6 @@ export class PropertyListingService {
   }
 
   async getStats(tenantId: string) {
-    await this.expireDueListings(tenantId);
-
     const soon = new Date();
     soon.setDate(soon.getDate() + 7);
 
@@ -206,8 +202,6 @@ export class PropertyListingService {
   }
 
   async listPublic(query: ListPublicPropertyListingsInput) {
-    await this.expireAllDueListings();
-
     const now = new Date();
     const searchFilter: Prisma.PropertyListingWhereInput | undefined =
       query.search
@@ -705,8 +699,6 @@ export class PropertyListingService {
   }
 
   private async requirePublishedListingByRef(ref: string) {
-    await this.expireAllDueListings();
-
     const now = new Date();
     const listing = await this.prisma.propertyListing.findFirst({
       where: {
@@ -740,29 +732,6 @@ export class PropertyListingService {
       include: this.listingInclude(),
     });
     return this.toSummary(updated);
-  }
-
-  private async expireAllDueListings() {
-    await this.prisma.propertyListing.updateMany({
-      where: {
-        deletedAt: null,
-        status: 'published',
-        expiresAt: { lt: new Date() },
-      },
-      data: { status: 'expired' },
-    });
-  }
-
-  private async expireDueListings(tenantId: string) {
-    await this.prisma.propertyListing.updateMany({
-      where: {
-        tenantId,
-        deletedAt: null,
-        status: 'published',
-        expiresAt: { lt: new Date() },
-      },
-      data: { status: 'expired' },
-    });
   }
 
   private listingInclude() {

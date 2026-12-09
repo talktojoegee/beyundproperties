@@ -86,6 +86,7 @@ export class PropertyEstateService {
     const rows = await this.prisma.propertyEstate.findMany({
       where: { tenantId, deletedAt: null, isActive: true },
       orderBy: [{ name: 'asc' }],
+      take: 500,
       include: {
         _count: {
           select: {

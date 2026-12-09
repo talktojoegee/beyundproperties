@@ -137,7 +137,17 @@ export class PropertyImageService {
         return stored.filePath;
       }
     } catch {
-      // Fall back to local uploads (dev / transient S3 errors).
+      if (process.env.NODE_ENV === 'production') {
+        throw new BadRequestException(
+          'Could not store the image in cloud storage. Check S3 configuration and try again.',
+        );
+      }
+    }
+
+    if (process.env.NODE_ENV === 'production') {
+      throw new BadRequestException(
+        'Cloud storage is required in production. Set AWS_REGION and AWS_S3_BUCKET.',
+      );
     }
 
     const extension =

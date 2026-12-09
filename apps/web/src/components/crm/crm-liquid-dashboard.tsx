@@ -11,6 +11,7 @@ import {
   Star,
   TrendingUp,
 } from 'lucide-react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import {
@@ -20,12 +21,30 @@ import {
   getLeadSourceLabel,
   pipelineStatsHaveCounts,
 } from '../../lib/crm-utils';
-import {
-  CrmDealOutcomeDonutChart,
-  CrmFinleyPipelineChart,
-  CrmLeadSourcePieChart,
-} from './crm-dashboard-charts';
 import './crm-liquid.css';
+
+const CrmFinleyPipelineChart = dynamic(
+  () => import('./crm-dashboard-charts').then((m) => m.CrmFinleyPipelineChart),
+  {
+    ssr: false,
+    loading: () => <div className="crm-finley-shimmer h-[12rem]" />,
+  },
+);
+const CrmDealOutcomeDonutChart = dynamic(
+  () =>
+    import('./crm-dashboard-charts').then((m) => m.CrmDealOutcomeDonutChart),
+  {
+    ssr: false,
+    loading: () => <div className="crm-finley-shimmer h-[12rem]" />,
+  },
+);
+const CrmLeadSourcePieChart = dynamic(
+  () => import('./crm-dashboard-charts').then((m) => m.CrmLeadSourcePieChart),
+  {
+    ssr: false,
+    loading: () => <div className="crm-finley-shimmer h-[12rem]" />,
+  },
+);
 
 type ChartView = 'pipeline' | 'outcomes' | 'sources';
 

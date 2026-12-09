@@ -91,8 +91,13 @@ export class ApiClient {
     }
   }
 
-  get<T>(path: string) {
-    return this.request<T>(path, { method: 'GET' });
+  get<T>(path: string, options?: { trackProgress?: boolean }) {
+    return this.request<T>(
+      path,
+      { method: 'GET' },
+      true,
+      options?.trackProgress !== false,
+    );
   }
 
   post<T>(path: string, data?: unknown) {
