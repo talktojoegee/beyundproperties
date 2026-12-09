@@ -739,12 +739,31 @@ export interface PropertyListingDetailDto extends PropertyListingSummaryDto {
     bedrooms: number | null;
     bathrooms: string | null;
     areaSqft: string | null;
+    amenities: string[];
     images: PropertyImageDto[];
   };
 }
 
 export interface PublicPropertyListingDto extends PropertyListingDetailDto {
   tenantName: string | null;
+}
+
+export interface PublicPropertyListingCardDto {
+  id: string;
+  slug: string;
+  title: string;
+  headline: string | null;
+  listingType: PropertyListingType;
+  price: string | null;
+  rentalPrice: string | null;
+  currency: string;
+  isFeatured: boolean;
+  city: string | null;
+  state: string | null;
+  bedrooms: number | null;
+  primaryImageUrl: string | null;
+  tenantName: string | null;
+  publishedAt: string | null;
 }
 
 export interface PropertyListingStatsDto {

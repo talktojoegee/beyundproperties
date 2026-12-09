@@ -5,7 +5,9 @@ import { Fraunces, Outfit } from 'next/font/google';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { ChevronDown, Heart, Menu, X } from 'lucide-react';
+import { Heart, Menu, X } from 'lucide-react';
+import { DeskThemeToggle } from './desk-theme-toggle';
+import { deskThemeClass, useDeskTheme } from './desk-theme';
 import { useSavedHomes } from './saved-homes';
 import { buttonClass } from './ui';
 
@@ -22,6 +24,7 @@ const fraunces = Fraunces({
 const links = [
   { href: '/#features', label: 'Features' },
   { href: '/#addons', label: 'Modules' },
+  { href: '/listings', label: 'Property Listing' },
   { href: '/#solutions', label: 'Solutions' },
   { href: '/#pricing', label: 'Pricing' },
   { href: '/#faq', label: 'FAQ' },
@@ -56,30 +59,41 @@ function Logo({ tone = 'ink' }: { tone?: 'ink' | 'paper' }) {
 }
 
 function isActive(pathname: string, href: string) {
+  if (href.startsWith('/#')) {
+    return pathname === '/';
+  }
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function SiteFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [langOpen, setLangOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [done, setDone] = useState(false);
   const saved = useSavedHomes((state) => state.saved);
   const hydrated = useSavedHomes((state) => state.hydrated);
   const hydrate = useSavedHomes((state) => state.hydrate);
+  const themeMode = useDeskTheme((state) => state.mode);
+  const hydrateTheme = useDeskTheme((state) => state.hydrate);
 
   useEffect(() => {
     hydrate();
-  }, [hydrate]);
+    hydrateTheme();
+  }, [hydrate, hydrateTheme]);
 
   useEffect(() => {
     setOpen(false);
-    setLangOpen(false);
   }, [pathname]);
 
   return (
-    <div className={cn('desk-site', outfit.variable, fraunces.variable)}>
+    <div
+      className={cn(
+        'desk-site',
+        deskThemeClass(themeMode),
+        outfit.variable,
+        fraunces.variable,
+      )}
+    >
       <a
         href="#main"
         className="sr-only absolute left-4 top-3 z-50 rounded-full bg-ink px-4 py-2 text-paper focus:not-sr-only"
@@ -87,9 +101,9 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       <header className="desk-bar sticky top-0 z-40">
-        <div className="flex h-16 items-center gap-3 px-4 md:h-20 md:px-8">
+        <div className="mx-auto grid h-16 max-w-6xl grid-cols-[auto_1fr_auto] items-center gap-3 px-5 md:h-20 md:gap-4 md:px-8">
           <Logo />
-          <nav className="ml-6 hidden items-center gap-6 lg:flex">
+          <nav className="hidden items-center justify-center gap-5 lg:flex">
             {links.map((link) => (
               <Link
                 key={link.href}
@@ -103,25 +117,8 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
               </Link>
             ))}
           </nav>
-          <div className="ml-auto flex items-center gap-2">
-            <div className="relative hidden sm:block">
-              <button
-                type="button"
-                className="tap inline-flex h-11 items-center gap-1 rounded-full px-3 text-sm text-ink-soft"
-                aria-expanded={langOpen}
-                onClick={() => setLangOpen((value) => !value)}
-              >
-                EN <ChevronDown className="size-4" />
-              </button>
-              {langOpen ? (
-                <div className="absolute right-0 mt-2 w-52 rounded-2xl border border-line bg-paper p-3 text-sm shadow-soft">
-                  <p className="font-medium">English</p>
-                  <p className="mt-1 text-muted">
-                    The book is written in English. Other languages on request.
-                  </p>
-                </div>
-              ) : null}
-            </div>
+          <div className="flex items-center justify-end gap-1 sm:gap-2">
+            <DeskThemeToggle className="hidden sm:grid" />
             <Link
               href="/saved"
               className="tap relative grid size-11 place-items-center rounded-full text-ink"
@@ -173,14 +170,17 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
             >
               <div className="flex items-center justify-between">
                 <Logo />
-                <button
-                  type="button"
-                  className="grid size-11 place-items-center"
-                  aria-label="Close menu"
-                  onClick={() => setOpen(false)}
-                >
-                  <X className="size-5" />
-                </button>
+                <div className="flex items-center gap-1">
+                  <DeskThemeToggle />
+                  <button
+                    type="button"
+                    className="grid size-11 place-items-center"
+                    aria-label="Close menu"
+                    onClick={() => setOpen(false)}
+                  >
+                    <X className="size-5" />
+                  </button>
+                </div>
               </div>
               <nav className="mt-8 flex flex-col gap-1">
                 {links.map((link) => (
@@ -316,6 +316,14 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
               MODULES
             </p>
             <ul className="mt-3 space-y-2 text-sm">
+              <li>
+                <Link
+                  href="/listings"
+                  className="text-night-muted hover:text-paper"
+                >
+                  Property listing
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/#addons"

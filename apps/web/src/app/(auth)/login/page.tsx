@@ -96,7 +96,7 @@ export default function LoginPage() {
     <SiteFrame>
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 md:px-8 md:py-16 lg:grid-cols-[minmax(0,28rem)_1fr]">
         <div className="desk-card rise rounded-[1.75rem] p-6 sm:p-8">
-          <p className="inline-flex rounded-full bg-orange-soft px-3 py-1 text-xs font-semibold text-orange-deep">
+          <p className="inline-flex rounded-full bg-gold px-3 py-1 text-xs font-semibold text-white">
             Property workspace
           </p>
           <h1 className="mt-4 font-serif text-4xl leading-tight text-ink md:text-5xl">

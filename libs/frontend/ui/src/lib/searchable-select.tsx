@@ -34,6 +34,7 @@ export interface SearchableSelectProps {
   className?: string;
   ariaLabel?: string;
   searchable?: boolean;
+  appearance?: 'default' | 'desk';
 }
 
 export function SearchableSelect({
@@ -50,7 +51,9 @@ export function SearchableSelect({
   className,
   ariaLabel,
   searchable = true,
+  appearance = 'default',
 }: SearchableSelectProps) {
+  const desk = appearance === 'desk';
   const generatedId = useId();
   const selectId = id ?? name ?? generatedId;
   const resolvedPlaceholder = resolveSelectPlaceholder({
@@ -176,19 +179,39 @@ export function SearchableSelect({
           <div
             ref={menuRef}
             style={menuStyle}
-            className="flex flex-col overflow-hidden rounded-2xl border border-white/50 bg-white/80 shadow-2xl shadow-slate-900/10 backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/85"
+            className={cn(
+              'flex flex-col overflow-hidden',
+              desk
+                ? 'rounded-2xl border border-line bg-paper shadow-soft'
+                : 'rounded-2xl border border-white/50 bg-white/80 shadow-2xl shadow-slate-900/10 backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/85',
+            )}
           >
             {searchable ? (
-              <div className="border-b border-white/40 p-2 dark:border-white/5">
+              <div
+                className={cn(
+                  'border-b p-2',
+                  desk ? 'border-line' : 'border-white/40 dark:border-white/5',
+                )}
+              >
                 <div className="relative">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <Search
+                    className={cn(
+                      'pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2',
+                      desk ? 'text-muted' : 'text-slate-400',
+                    )}
+                  />
                   <input
                     ref={searchRef}
                     type="text"
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder={searchPlaceholder}
-                    className="h-9 w-full rounded-xl border border-white/50 bg-white/60 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 backdrop-blur-sm focus:border-brand-400/60 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-white/10 dark:bg-slate-950/50 dark:text-slate-100"
+                    className={cn(
+                      'h-10 w-full pl-9 pr-3 text-sm outline-none transition',
+                      desk
+                        ? 'rounded-full border border-line bg-cream text-ink placeholder:text-muted focus:border-orange-deep'
+                        : 'rounded-xl border border-white/50 bg-white/60 text-slate-900 placeholder:text-slate-400 backdrop-blur-sm focus:border-brand-400/60 focus:ring-2 focus:ring-brand-500/20 dark:border-white/10 dark:bg-slate-950/50 dark:text-slate-100',
+                    )}
                   />
                 </div>
               </div>
@@ -199,7 +222,12 @@ export function SearchableSelect({
               aria-labelledby={selectId}
             >
               {filtered.length === 0 ? (
-                <li className="px-3 py-6 text-center text-sm text-slate-500">
+                <li
+                  className={cn(
+                    'px-3 py-6 text-center text-sm',
+                    desk ? 'text-muted' : 'text-slate-500',
+                  )}
+                >
                   {emptyMessage}
                 </li>
               ) : (
@@ -216,10 +244,14 @@ export function SearchableSelect({
                           close();
                         }}
                         className={cn(
-                          'flex w-full cursor-pointer items-start justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm transition-all duration-300',
-                          isSelected
-                            ? 'bg-brand-500/10 text-brand-700 shadow-sm dark:bg-brand-500/15 dark:text-brand-300'
-                            : 'text-slate-700 hover:bg-white/60 dark:text-slate-200 dark:hover:bg-white/5',
+                          'flex w-full cursor-pointer items-start justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm transition-all duration-200',
+                          desk
+                            ? isSelected
+                              ? 'bg-orange-soft text-orange-deep'
+                              : 'text-ink hover:bg-cream'
+                            : isSelected
+                              ? 'bg-brand-500/10 text-brand-700 shadow-sm dark:bg-brand-500/15 dark:text-brand-300'
+                              : 'text-slate-700 hover:bg-white/60 dark:text-slate-200 dark:hover:bg-white/5',
                         )}
                       >
                         <span>
@@ -233,7 +265,12 @@ export function SearchableSelect({
                           )}
                         </span>
                         {isSelected && (
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
+                          <Check
+                            className={cn(
+                              'mt-0.5 h-4 w-4 shrink-0',
+                              desk ? 'text-orange' : 'text-brand-600',
+                            )}
+                          />
                         )}
                       </button>
                     </li>
@@ -267,11 +304,20 @@ export function SearchableSelect({
           aria-label={ariaLabel}
           onClick={() => setOpen((current) => !current)}
           className={cn(
-            'flex h-10 w-full cursor-pointer items-center justify-between rounded-xl border border-white/60 bg-white/70 px-3 py-2 text-left text-sm text-slate-900 shadow-sm backdrop-blur-sm transition-all duration-300',
-            'hover:border-white/80 hover:bg-white/85 focus-visible:border-brand-400/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/20',
+            'flex w-full cursor-pointer items-center justify-between text-left transition-all duration-200',
+            desk
+              ? cn(
+                  'h-12 rounded-full border border-line bg-paper px-4 text-base text-ink',
+                  'hover:border-orange/30 focus-visible:border-orange-deep focus-visible:outline-none',
+                  !selected && 'text-muted',
+                )
+              : cn(
+                  'h-10 rounded-xl border border-white/60 bg-white/70 px-3 py-2 text-sm text-slate-900 shadow-sm backdrop-blur-sm',
+                  'hover:border-white/80 hover:bg-white/85 focus-visible:border-brand-400/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/20',
+                  'dark:border-white/10 dark:bg-slate-900/50 dark:text-slate-100 dark:hover:bg-slate-900/70',
+                  !selected && 'text-slate-400',
+                ),
             'disabled:cursor-not-allowed disabled:opacity-50',
-            'dark:border-white/10 dark:bg-slate-900/50 dark:text-slate-100 dark:hover:bg-slate-900/70',
-            !selected && 'text-slate-400',
           )}
         >
           <span className="truncate">
@@ -279,7 +325,8 @@ export function SearchableSelect({
           </span>
           <ChevronDown
             className={cn(
-              'h-4 w-4 shrink-0 text-slate-400 transition-transform',
+              'size-4 shrink-0 transition-transform',
+              desk ? 'text-muted' : 'text-slate-400',
               open && 'rotate-180',
             )}
           />

@@ -432,8 +432,92 @@ label[for] {
 }
 
 .desk-site .bg-orange,
-.desk-site .bg-orange-deep {
+.desk-site .bg-orange-deep,
+.desk-site .bg-gold {
   color: #fff;
+}
+
+.desk-site.desk-dark {
+  background:
+    radial-gradient(
+      900px 480px at 0% -10%,
+      rgba(192, 0, 0, 0.14),
+      transparent 58%
+    ),
+    radial-gradient(
+      700px 400px at 100% 0%,
+      rgba(249, 157, 28, 0.08),
+      transparent 55%
+    ),
+    #141210;
+  color: #fafaf9;
+  --color-surround: #141210;
+  --color-cream: #1c1917;
+  --color-cream-deep: #171412;
+  --color-paper: #292524;
+  --color-ink: #fafaf9;
+  --color-ink-soft: #d6d3d1;
+  --color-muted: #a8a29e;
+  --color-line: rgba(255, 255, 255, 0.1);
+  --color-orange-soft: rgba(192, 0, 0, 0.22);
+  --shadow-card: 0 22px 48px -28px rgba(0, 0, 0, 0.55);
+  --shadow-soft: 0 14px 32px -20px rgba(0, 0, 0, 0.45);
+}
+
+.desk-site.desk-dark .desk-bar {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  background: rgba(28, 25, 23, 0.82);
+  box-shadow: 0 10px 30px -24px rgba(0, 0, 0, 0.55);
+}
+
+.desk-site.desk-dark .desk-card {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(41, 37, 36, 0.82);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 16px 36px -24px rgba(0, 0, 0, 0.45);
+}
+
+.desk-site.desk-dark .bg-white\/75,
+.desk-site.desk-dark .bg-white\/80 {
+  background-color: rgba(41, 37, 36, 0.88);
+}
+
+.desk-site.desk-dark .desk-brand-panel {
+  box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.55);
+}
+
+.desk-site.desk-dark .text-ink {
+  color: #fafaf9;
+}
+
+.desk-site.desk-dark .text-ink-soft {
+  color: #d6d3d1;
+}
+
+.desk-site.desk-dark .text-muted {
+  color: #a8a29e;
+}
+
+.desk-site.desk-dark .text-paper {
+  color: #fafaf9;
+}
+
+.desk-site.desk-dark .bg-paper {
+  background-color: #292524;
+}
+
+.desk-site.desk-dark .bg-cream,
+.desk-site.desk-dark .bg-cream-deep {
+  background-color: #1c1917;
+}
+
+.desk-site.desk-dark .border-line {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.desk-site.desk-dark .fill-cream {
+  fill: #292524;
 }
 
 .desk-site .desk-bar {
@@ -468,6 +552,20 @@ label[for] {
 
 .tenant-desk {
   color-scheme: light;
+}
+
+.tenant-desk.desk-dark {
+  color-scheme: dark;
+}
+
+.tenant-desk.desk-dark aside.desk-card {
+  background: #292524;
+}
+
+.tenant-desk.desk-dark button[aria-haspopup='dialog'],
+.tenant-desk.desk-dark button[aria-haspopup='listbox'] {
+  background: #292524;
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
 .tenant-desk button[aria-haspopup='dialog'],

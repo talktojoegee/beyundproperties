@@ -26,6 +26,7 @@ import {
   type LandingAddon,
   type LandingAddonCategory,
 } from '../../lib/landing-catalog';
+import { HeroCarousel } from './hero-carousel';
 import { SiteFrame } from './site-frame';
 import { buttonClass } from './ui';
 
@@ -121,7 +122,7 @@ export function HomeView({
 
   return (
     <SiteFrame>
-      <Hero />
+      <HeroCarousel />
       <Features />
       <How />
       <AddonBoard addons={addons} currencyCode={currencyCode} />
@@ -132,58 +133,6 @@ export function HomeView({
       <Faq />
       <Close />
     </SiteFrame>
-  );
-}
-
-function Hero() {
-  return (
-    <section>
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 md:px-8 md:py-16 lg:grid-cols-2">
-        <div className="rise">
-          <p className="inline-flex rounded-full bg-orange-soft px-3 py-1 text-xs font-semibold text-orange-deep">
-            Property and real estate platform
-          </p>
-          <h1 className="mt-4 font-serif text-5xl leading-[1.08] text-ink md:text-6xl">
-            Run your property business
-            <span className="block text-orange">in one place.</span>
-          </h1>
-          <p className="mt-5 max-w-md text-base text-muted md:text-lg">
-            Listings, tenancy, ownership, rent collection, and field agents —
-            connected with CRM, finance, and AI so landlords and property
-            managers work from one workspace.
-          </p>
-          <div className="mt-8 flex flex-col gap-2 sm:flex-row">
-            <Link href="/register" className={buttonClass()}>
-              Start managing properties
-            </Link>
-            <Link href="/#addons" className={buttonClass('line')}>
-              Explore property modules
-            </Link>
-          </div>
-          <p className="mt-4 max-w-md text-sm text-muted">
-            Built for estates, agencies, and portfolio managers. Tenants can pay
-            and renew in the portal.
-          </p>
-        </div>
-        <div className="relative mx-auto h-80 w-full max-w-xl sm:h-[28rem]">
-          <img
-            src="/photos/villa-pool.jpg"
-            alt="A managed residential property"
-            className="h-full w-[84%] rounded-[2rem] object-cover shadow-card"
-          />
-          <img
-            src="/photos/bedroom-white.jpg"
-            alt="A unit ready to lease"
-            className="absolute right-0 top-4 h-28 w-36 rounded-2xl object-cover shadow-soft ring-4 ring-paper sm:h-36 sm:w-44"
-          />
-          <img
-            src="/photos/living-beige.jpg"
-            alt="A living space in the portfolio"
-            className="absolute bottom-2 right-2 h-32 w-40 rounded-2xl object-cover shadow-soft ring-4 ring-paper sm:h-40 sm:w-52"
-          />
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -336,7 +285,7 @@ function AddonBoard({
             className={cn(
               'tap h-11 shrink-0 rounded-full px-4 text-sm font-semibold',
               category === item.id
-                ? 'bg-orange text-white shadow-[0_10px_24px_-14px_rgba(192,0,0,0.65)]'
+                ? 'bg-orange text-white'
                 : 'bg-white/75 text-ink',
             )}
           >
@@ -366,7 +315,7 @@ function AddonBoard({
                     <Icon className="size-5" />
                   </span>
                   {addon.popular ? (
-                    <span className="rounded-full bg-gold px-2 py-1 text-[11px] font-semibold text-ink">
+                    <span className="rounded-full bg-gold px-2 py-1 text-[11px] font-semibold text-white">
                       Popular
                     </span>
                   ) : null}
@@ -386,7 +335,7 @@ function AddonBoard({
         </div>
         {selected ? (
           <aside className="desk-brand-panel h-fit rounded-[1.75rem] p-6 text-white">
-            <p className="text-xs font-semibold tracking-wide text-gold-light">
+            <p className="text-xs font-semibold tracking-wide text-white/85">
               {selected.isCore
                 ? 'Included with every workspace'
                 : 'Marketplace module'}
@@ -438,7 +387,7 @@ function Workflow() {
             {WORKFLOW.map((step, index) => (
               <li
                 key={step}
-                className="rounded-full bg-white/80 px-4 py-2 text-sm font-semibold shadow-[0_8px_20px_-16px_rgba(90,24,28,0.5)]"
+                className="rounded-full bg-white/80 px-4 py-2 text-sm font-semibold ring-1 ring-line"
               >
                 <span className="text-orange">{index + 1}.</span> {step}
               </li>

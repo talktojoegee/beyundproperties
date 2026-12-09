@@ -214,7 +214,7 @@ export function PropertyListingDetailView({
     listing.expiresAt,
   );
   const expiryLabel = formatListingExpiry(listing.expiresAt);
-  const shareUrl = getListingShareUrl(listing.id);
+  const shareUrl = getListingShareUrl(listing.slug);
   const shareText = `${listing.title} — ${getListingTypeLabel(listing.listingType)}`;
   const location = [listing.property.city, listing.property.state]
     .filter(Boolean)
@@ -358,7 +358,7 @@ export function PropertyListingDetailView({
             </div>
             <div className="flex flex-wrap gap-2">
               <Link
-                href={`/listings/${listing.id}`}
+                href={`/listings/${listing.slug}`}
                 target="_blank"
                 rel="noreferrer"
               >

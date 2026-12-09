@@ -3,12 +3,19 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import {
+  turnstilePublicConfig,
+  verifyTurnstileToken,
+} from '@saas/backend-core';
 import { Prisma, PrismaService } from '@saas/database';
 import { PaginatedResult } from '@saas/domain-property';
 import {
   CreatePropertyListingInput,
   ListPropertyListingsInput,
+  ListPublicPropertyListingsInput,
   SubmitPropertyListingInquiryInput,
+  SubmitPublicPropertyListingInquiryInput,
   UpdatePropertyListingInput,
 } from '@saas/validation';
 import { PropertyImageService } from './property-image.service';
@@ -27,12 +34,22 @@ type ListingWithProperty = Prisma.PropertyListingGetPayload<{
   };
 }>;
 
+const PUBLIC_INQUIRY_MIN_MS = 2_500;
+const PUBLIC_INQUIRY_MAX_MS = 86_400_000;
+const PUBLIC_INQUIRY_OK_MESSAGE =
+  'Thanks — your message was sent. We will get back to you soon.';
+
 @Injectable()
 export class PropertyListingService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly images: PropertyImageService,
+    private readonly config: ConfigService,
   ) {}
+
+  getPublicInquiryConfig() {
+    return turnstilePublicConfig(this.config);
+  }
 
   async list(
     tenantId: string,
@@ -167,8 +184,85 @@ export class PropertyListingService {
     return this.toDetail(listing, property);
   }
 
-  async getPublicById(id: string) {
-    const listing = await this.requirePublishedListing(id);
+  async listPublic(query: ListPublicPropertyListingsInput) {
+    await this.expireAllDueListings();
+
+    const now = new Date();
+    const searchFilter: Prisma.PropertyListingWhereInput | undefined =
+      query.search
+        ? {
+            OR: [
+              { title: { contains: query.search, mode: 'insensitive' } },
+              { headline: { contains: query.search, mode: 'insensitive' } },
+              {
+                property: {
+                  name: { contains: query.search, mode: 'insensitive' },
+                },
+              },
+              {
+                property: {
+                  city: { contains: query.search, mode: 'insensitive' },
+                },
+              },
+              {
+                property: {
+                  state: { contains: query.search, mode: 'insensitive' },
+                },
+              },
+            ],
+          }
+        : undefined;
+    const where: Prisma.PropertyListingWhereInput = {
+      deletedAt: null,
+      status: 'published',
+      ...(query.listingType ? { listingType: query.listingType } : {}),
+      ...(query.featured === true ? { isFeatured: true } : {}),
+      AND: [
+        { OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] },
+        ...(searchFilter ? [searchFilter] : []),
+      ],
+    };
+
+    const [total, rows] = await Promise.all([
+      this.prisma.propertyListing.count({ where }),
+      this.prisma.propertyListing.findMany({
+        where,
+        skip: (query.page - 1) * query.limit,
+        take: query.limit,
+        orderBy: [
+          { isFeatured: 'desc' },
+          { publishedAt: 'desc' },
+          { createdAt: 'desc' },
+        ],
+        include: this.listingInclude(),
+      }),
+    ]);
+
+    const tenantIds = [...new Set(rows.map((row) => row.tenantId))];
+    const tenants =
+      tenantIds.length === 0
+        ? []
+        : await this.prisma.tenant.findMany({
+            where: { id: { in: tenantIds }, deletedAt: null },
+            select: { id: true, name: true },
+          });
+    const tenantNames = new Map(tenants.map((row) => [row.id, row.name]));
+
+    return {
+      data: rows.map((row) =>
+        this.toPublicCard(row, tenantNames.get(row.tenantId) ?? null),
+      ),
+      meta: {
+        page: query.page,
+        limit: query.limit,
+        total,
+        totalPages: Math.ceil(total / query.limit) || 1,
+      },
+    };
+  }
+
+  async getPublicByRef(ref: string) {
+    const listing = await this.requirePublishedListingByRef(ref);
     const property = await this.prisma.property.findFirst({
       where: {
         id: listing.propertyId,
@@ -198,8 +292,8 @@ export class PropertyListingService {
     };
   }
 
-  async recordPublicView(id: string) {
-    const listing = await this.requirePublishedListing(id);
+  async recordPublicView(ref: string) {
+    const listing = await this.requirePublishedListingByRef(ref);
     await this.prisma.propertyListing.update({
       where: { id: listing.id },
       data: { viewCount: { increment: 1 } },
@@ -208,11 +302,33 @@ export class PropertyListingService {
   }
 
   async submitPublicInquiry(
-    id: string,
-    input: SubmitPropertyListingInquiryInput,
+    ref: string,
+    input: SubmitPublicPropertyListingInquiryInput,
   ) {
-    const listing = await this.requirePublishedListing(id);
-    return this.submitInquiry(listing.tenantId, listing.id, input);
+    if (input.website?.trim()) {
+      return { message: PUBLIC_INQUIRY_OK_MESSAGE };
+    }
+
+    const elapsed = Date.now() - input.startedAt;
+    if (elapsed < PUBLIC_INQUIRY_MIN_MS || elapsed > PUBLIC_INQUIRY_MAX_MS) {
+      return { message: PUBLIC_INQUIRY_OK_MESSAGE };
+    }
+
+    await verifyTurnstileToken(input.turnstileToken, this.config);
+
+    const listing = await this.requirePublishedListingByRef(ref);
+    const inquiry: SubmitPropertyListingInquiryInput = {
+      name: input.name,
+      email: input.email,
+      phone: input.phone,
+      message: input.message,
+    };
+    const result = await this.submitInquiry(
+      listing.tenantId,
+      listing.id,
+      inquiry,
+    );
+    return result;
   }
 
   async create(tenantId: string, input: CreatePropertyListingInput) {
@@ -238,7 +354,9 @@ export class PropertyListingService {
         description: input.description?.trim() || null,
         listingType: input.listingType,
         price:
-          input.price != null ? new Prisma.Decimal(input.price) : property.listingPrice,
+          input.price != null
+            ? new Prisma.Decimal(input.price)
+            : property.listingPrice,
         rentalPrice:
           input.rentalPrice != null
             ? new Prisma.Decimal(input.rentalPrice)
@@ -321,7 +439,9 @@ export class PropertyListingService {
     const listing = await this.requireListing(tenantId, id);
 
     if (!['draft', 'unpublished', 'expired'].includes(listing.status)) {
-      throw new BadRequestException('Only draft or unpublished listings can be published');
+      throw new BadRequestException(
+        'Only draft or unpublished listings can be published',
+      );
     }
 
     const updated = await this.prisma.propertyListing.update({
@@ -340,7 +460,9 @@ export class PropertyListingService {
     const listing = await this.requireListing(tenantId, id);
 
     if (listing.status !== 'published') {
-      throw new BadRequestException('Only published listings can be unpublished');
+      throw new BadRequestException(
+        'Only published listings can be unpublished',
+      );
     }
 
     const updated = await this.prisma.propertyListing.update({
@@ -364,19 +486,14 @@ export class PropertyListingService {
     return this.closeListing(tenantId, id, 'archived');
   }
 
-  async renew(
-    tenantId: string,
-    id: string,
-    expiresAt: string,
-  ) {
+  async renew(tenantId: string, id: string, expiresAt: string) {
     const listing = await this.requireListing(tenantId, id);
 
     const updated = await this.prisma.propertyListing.update({
       where: { id },
       data: {
         expiresAt: new Date(expiresAt),
-        status:
-          listing.status === 'expired' ? 'published' : listing.status,
+        status: listing.status === 'expired' ? 'published' : listing.status,
         publishedAt:
           listing.status === 'expired' ? new Date() : listing.publishedAt,
       },
@@ -403,7 +520,9 @@ export class PropertyListingService {
     const listing = await this.requireListing(tenantId, id);
 
     if (listing.status !== 'published') {
-      throw new BadRequestException('Inquiries are only accepted on published listings');
+      throw new BadRequestException(
+        'Inquiries are only accepted on published listings',
+      );
     }
 
     const stage = await this.prisma.crmPipelineStage.findFirst({
@@ -539,18 +658,31 @@ export class PropertyListingService {
     return created.id;
   }
 
-  private async requirePublishedListing(id: string) {
+  private isListingUuid(ref: string) {
+    return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+      ref,
+    );
+  }
+
+  private async requirePublishedListingByRef(ref: string) {
+    await this.expireAllDueListings();
+
+    const now = new Date();
     const listing = await this.prisma.propertyListing.findFirst({
-      where: { id, deletedAt: null, status: 'published' },
+      where: {
+        deletedAt: null,
+        status: 'published',
+        OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
+        ...(this.isListingUuid(ref) ? { id: ref } : { slug: ref }),
+      },
+      orderBy: this.isListingUuid(ref)
+        ? undefined
+        : [{ publishedAt: 'desc' }, { createdAt: 'desc' }],
       include: this.listingInclude(),
     });
 
     if (!listing) {
       throw new NotFoundException('Listing not found');
-    }
-
-    if (listing.expiresAt && listing.expiresAt < new Date()) {
-      throw new NotFoundException('Listing has expired');
     }
 
     return listing;
@@ -568,6 +700,17 @@ export class PropertyListingService {
       include: this.listingInclude(),
     });
     return this.toSummary(updated);
+  }
+
+  private async expireAllDueListings() {
+    await this.prisma.propertyListing.updateMany({
+      where: {
+        deletedAt: null,
+        status: 'published',
+        expiresAt: { lt: new Date() },
+      },
+      data: { status: 'expired' },
+    });
   }
 
   private async expireDueListings(tenantId: string) {
@@ -639,6 +782,16 @@ export class PropertyListingService {
     return `${prefix}-${String(seq).padStart(4, '0')}`;
   }
 
+  private parseStringList(value: unknown): string[] {
+    if (!Array.isArray(value)) {
+      return [];
+    }
+    return value.filter(
+      (item): item is string =>
+        typeof item === 'string' && item.trim().length > 0,
+    );
+  }
+
   private async generateUniqueSlug(tenantId: string, title: string) {
     const base =
       title
@@ -660,6 +813,27 @@ export class PropertyListingService {
     }
 
     return slug;
+  }
+
+  private toPublicCard(row: ListingWithProperty, tenantName: string | null) {
+    const summary = this.toSummary(row);
+    return {
+      id: summary.id,
+      slug: summary.slug,
+      title: summary.title,
+      headline: summary.headline,
+      listingType: summary.listingType,
+      price: summary.price,
+      rentalPrice: summary.rentalPrice,
+      currency: summary.currency,
+      isFeatured: summary.isFeatured,
+      city: summary.city,
+      state: summary.state,
+      bedrooms: summary.bedrooms,
+      primaryImageUrl: summary.primaryImageUrl,
+      tenantName,
+      publishedAt: summary.publishedAt,
+    };
   }
 
   private toSummary(row: ListingWithProperty) {
@@ -748,6 +922,7 @@ export class PropertyListingService {
         bedrooms: property.bedrooms,
         bathrooms: property.bathrooms?.toString() ?? null,
         areaSqft: property.areaSqft?.toString() ?? null,
+        amenities: this.parseStringList(property.amenities),
         images: property.images.map((image) =>
           this.images.toImageSummary(image),
         ),

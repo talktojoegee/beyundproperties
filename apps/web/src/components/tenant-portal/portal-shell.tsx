@@ -26,6 +26,8 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
+import { DeskThemeToggle } from '../desk/desk-theme-toggle';
+import { deskThemeClass, useDeskTheme } from '../desk/desk-theme';
 import { ReactNode, useEffect, useState } from 'react';
 
 const NAV = [
@@ -72,6 +74,12 @@ export function TenantPortalShell({ children }: { children: ReactNode }) {
     status: '',
   });
   const [open, setOpen] = useState(false);
+  const themeMode = useDeskTheme((state) => state.mode);
+  const hydrateTheme = useDeskTheme((state) => state.hydrate);
+
+  useEffect(() => {
+    hydrateTheme();
+  }, [hydrateTheme]);
 
   useEffect(() => {
     if (useResidentPortalStore.persist.hasHydrated()) {
@@ -122,6 +130,7 @@ export function TenantPortalShell({ children }: { children: ReactNode }) {
     <div
       className={cn(
         'tenant-desk desk-site min-h-screen',
+        deskThemeClass(themeMode),
         outfit.variable,
         fraunces.variable,
       )}
@@ -243,7 +252,8 @@ export function TenantPortalShell({ children }: { children: ReactNode }) {
           <h1 className="min-w-0 truncate font-serif text-2xl tracking-tight text-ink sm:text-3xl">
             {titleFor(pathname)}
           </h1>
-          <div className="ml-auto flex items-center gap-3">
+          <div className="ml-auto flex items-center gap-2 sm:gap-3">
+            <DeskThemeToggle />
             <div className="hidden text-right sm:block">
               <p className="text-sm font-semibold text-ink">{name}</p>
               <p className="text-xs text-muted">
