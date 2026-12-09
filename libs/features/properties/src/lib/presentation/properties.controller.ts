@@ -21,7 +21,7 @@ import {
   PROPERTY_IMPORT_EXAMPLE,
 } from '@saas/constants';
 import { RequireAddon } from '@saas/marketplace';
-import { RequirePermissions } from '@saas/permissions';
+import { RequireAnyPermission, RequirePermissions } from '@saas/permissions';
 import { CurrentTenant, RequireTenant } from '@saas/tenancy';
 import { TenantContextData } from '@saas/utils';
 import {
@@ -33,6 +33,8 @@ import {
   linkPropertyOwnerSchema,
   listPropertiesSchema,
   listOwnersSchema,
+  listBuildingsSchema,
+  listUnitsSchema,
   updateOwnerSchema,
   updatePropertySchema,
   updateUnitSchema,
@@ -103,10 +105,7 @@ export class PropertiesController {
 
   @Get(':id')
   @RequirePermissions(PERMISSIONS.PROPERTY_READ)
-  getById(
-    @CurrentTenant() tenant: TenantContextData,
-    @Param('id', ParseUUIDPipe) id: string,
-  ) {
+  getById(@CurrentTenant() tenant: TenantContextData, @Param('id') id: string) {
     return this.properties.getById(tenant.tenantId!, id);
   }
 
@@ -131,7 +130,10 @@ export class PropertiesController {
   }
 
   @Post(':id/images')
-  @RequirePermissions(PERMISSIONS.PROPERTY_UPDATE)
+  @RequireAnyPermission(
+    PERMISSIONS.PROPERTY_UPDATE,
+    PERMISSIONS.PROPERTY_CREATE,
+  )
   @UseInterceptors(
     FilesInterceptor('images', MAX_PROPERTY_IMAGES, {
       limits: { fileSize: 5 * 1024 * 1024 },
@@ -183,13 +185,34 @@ export class PropertiesController {
 export class BuildingsController {
   constructor(private readonly properties: PropertyService) {}
 
+  @Get()
+  @RequirePermissions(PERMISSIONS.PROPERTY_READ)
+  list(
+    @CurrentTenant() tenant: TenantContextData,
+    @Query() query: Record<string, string>,
+  ) {
+    const parsed = listBuildingsSchema.parse(query);
+    return this.properties.listTenantBuildings(tenant.tenantId!, parsed);
+  }
+
   @Get(':id/units')
   @RequirePermissions(PERMISSIONS.PROPERTY_READ)
   listUnits(
     @CurrentTenant() tenant: TenantContextData,
     @Param('id') buildingId: string,
+    @Query() query: Record<string, string>,
   ) {
-    return this.properties.listUnits(tenant.tenantId!, buildingId);
+    const parsed = listUnitsSchema.parse(query);
+    return this.properties.listUnits(tenant.tenantId!, buildingId, parsed);
+  }
+
+  @Get(':id')
+  @RequirePermissions(PERMISSIONS.PROPERTY_READ)
+  get(
+    @CurrentTenant() tenant: TenantContextData,
+    @Param('id') buildingId: string,
+  ) {
+    return this.properties.getBuilding(tenant.tenantId!, buildingId);
   }
 
   @Post(':id/units')
@@ -209,6 +232,22 @@ export class BuildingsController {
 @RequireAddon(ADDON_SLUGS.PROPERTIES)
 export class UnitsController {
   constructor(private readonly properties: PropertyService) {}
+
+  @Get()
+  @RequirePermissions(PERMISSIONS.PROPERTY_READ)
+  list(
+    @CurrentTenant() tenant: TenantContextData,
+    @Query() query: Record<string, string>,
+  ) {
+    const parsed = listUnitsSchema.parse(query);
+    return this.properties.listTenantUnits(tenant.tenantId!, parsed);
+  }
+
+  @Get(':id')
+  @RequirePermissions(PERMISSIONS.PROPERTY_READ)
+  get(@CurrentTenant() tenant: TenantContextData, @Param('id') unitId: string) {
+    return this.properties.getUnit(tenant.tenantId!, unitId);
+  }
 
   @Patch(':id')
   @RequirePermissions(PERMISSIONS.PROPERTY_UPDATE)

@@ -6,16 +6,24 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import { useCallback, useEffect, useState } from 'react';
 import { resolveApiAssetUrl } from '../../lib/property-utils';
+import { PropertyImageWatermark } from './property-image-watermark';
 
 const AUTO_PLAY_MS = 4500;
 
 export function PropertyImageCarousel({
   images,
   className,
+  logoUrl,
+  name,
+  variant = 'card',
 }: {
   images: PropertyImageDto[];
   className?: string;
+  logoUrl?: string | null;
+  name?: string | null;
+  variant?: 'card' | 'hero';
 }) {
+  const isHero = variant === 'hero';
   const [index, setIndex] = useState(0);
   const count = images.length;
 
@@ -55,9 +63,20 @@ export function PropertyImageCarousel({
 
   return (
     <div
-      className={cn('group relative overflow-hidden rounded-2xl', className)}
+      className={cn(
+        'group relative overflow-hidden',
+        !isHero && 'rounded-2xl',
+        className,
+      )}
     >
-      <div className="relative aspect-[4/3] overflow-hidden border border-white/50 bg-slate-100 shadow-lg shadow-slate-900/10 dark:border-white/10 dark:bg-slate-900">
+      <div
+        className={cn(
+          'relative overflow-hidden bg-slate-100 dark:bg-slate-900',
+          isHero
+            ? 'h-full min-h-[14rem]'
+            : 'aspect-[4/3] border border-white/50 shadow-lg shadow-slate-900/10 dark:border-white/10',
+        )}
+      >
         {images.map((image, imageIndex) => (
           <div
             key={image.id}
@@ -78,6 +97,8 @@ export function PropertyImageCarousel({
             />
           </div>
         ))}
+
+        <PropertyImageWatermark logoUrl={logoUrl} name={name} />
 
         {count > 1 && (
           <>

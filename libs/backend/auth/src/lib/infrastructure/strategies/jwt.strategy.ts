@@ -19,6 +19,9 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     if (!payload.sub || !payload.sessionId) {
       throw new UnauthorizedException('Invalid token payload');
     }
+    if (payload.typ === 'resident_portal') {
+      throw new UnauthorizedException('Invalid token payload');
+    }
 
     return {
       userId: payload.sub,

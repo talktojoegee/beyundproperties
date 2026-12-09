@@ -63,7 +63,9 @@ export class GoogleAiProvider implements AiProviderInterface {
 
     if (!response.ok) {
       const errorBody = await response.text();
-      throw new Error(`Google AI request failed (${response.status}): ${errorBody}`);
+      throw new Error(
+        `Google AI request failed (${response.status}): ${errorBody}`,
+      );
     }
 
     const payload = (await response.json()) as {
@@ -91,7 +93,10 @@ export class GoogleAiProvider implements AiProviderInterface {
     };
 
     const parts = payload.candidates?.[0]?.content?.parts ?? [];
-    const text = parts.map((part) => part.text ?? '').join('\n').trim();
+    const text = parts
+      .map((part) => part.text ?? '')
+      .join('\n')
+      .trim();
     const toolCalls = parts
       .filter((part) => part.functionCall?.name)
       .map((part, index) => ({
@@ -115,12 +120,17 @@ export class GoogleAiProvider implements AiProviderInterface {
 
   private getApiKey(): string | undefined {
     const apiKey = this.config.get('GOOGLE_AI_API_KEY', { infer: true });
-    return typeof apiKey === 'string' && apiKey.trim() ? apiKey.trim() : undefined;
+    return typeof apiKey === 'string' && apiKey.trim()
+      ? apiKey.trim()
+      : undefined;
   }
 }
 
 function toGeminiContents(messages: AiCompletionOptions['messages']) {
-  const contents: Array<{ role: 'user' | 'model'; parts: Record<string, unknown>[] }> = [];
+  const contents: Array<{
+    role: 'user' | 'model';
+    parts: Record<string, unknown>[];
+  }> = [];
 
   const hasFunctionPart = (parts: Record<string, unknown>[]) =>
     parts.some((part) => 'functionCall' in part || 'functionResponse' in part);
@@ -183,8 +193,20 @@ function toGeminiContents(messages: AiCompletionOptions['messages']) {
       continue;
     }
 
+    const parts: Record<string, unknown>[] = [];
     if (message.content.trim()) {
-      push('user', [{ text: message.content }]);
+      parts.push({ text: message.content });
+    }
+    for (const image of message.images ?? []) {
+      parts.push({
+        inline_data: {
+          mime_type: image.mimeType,
+          data: image.dataBase64,
+        },
+      });
+    }
+    if (parts.length) {
+      push('user', parts);
     }
   }
 
@@ -226,18 +248,23 @@ function parseToolResponse(content: string): Record<string, unknown> {
   }
 }
 
-function sanitizeGeminiSchema(schema: Record<string, unknown>): Record<string, unknown> {
+function sanitizeGeminiSchema(
+  schema: Record<string, unknown>,
+): Record<string, unknown> {
   const next: Record<string, unknown> = { ...schema };
   delete next.additionalProperties;
   delete next.format;
 
   const properties = next.properties;
-  if (properties && typeof properties === 'object' && !Array.isArray(properties)) {
+  if (
+    properties &&
+    typeof properties === 'object' &&
+    !Array.isArray(properties)
+  ) {
     next.properties = Object.fromEntries(
-      Object.entries(properties as Record<string, Record<string, unknown>>).map(([key, value]) => [
-        key,
-        sanitizeGeminiSchema(value),
-      ]),
+      Object.entries(properties as Record<string, Record<string, unknown>>).map(
+        ([key, value]) => [key, sanitizeGeminiSchema(value)],
+      ),
     );
   }
 

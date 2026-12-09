@@ -78,18 +78,17 @@ export function getHrTaxStatusLabel(value: string | null | undefined) {
 }
 
 import { LEAVE_NAV_OPERATIONS } from './leave.constants';
-import { TIMESHEET_NAV_OPERATIONS } from './timesheet.constants';
 
 export type HrNavItem = {
   id: string;
   label: string;
   href: string;
   children?: HrNavItem[];
-  /** When set, this item is a paid addon feature (shown under Premium) */
+  /** Related module shown as a sub-menu under this parent. */
   premiumAddonSlug?: string;
 };
 
-/** HR sidebar — core HR plus paid add-on links (Media is a separate top-level add-on). */
+/** HR sidebar — people operations, including leave. */
 export const HR_NAV_OPERATIONS: HrNavItem[] = [
   { id: 'hr-overview', label: 'Dashboard', href: '/hr' },
   { id: 'hr-employees', label: 'Employees', href: '/hr/employees' },
@@ -100,15 +99,9 @@ export const HR_NAV_OPERATIONS: HrNavItem[] = [
     href: '/hr/public-holidays',
   },
   {
-    id: 'hr-timesheet',
-    label: 'Timesheet',
-    href: '/timesheet',
-    premiumAddonSlug: 'timesheet',
-    children: TIMESHEET_NAV_OPERATIONS.map((item) => ({
-      id: item.id,
-      label: item.label,
-      href: item.href,
-    })),
+    id: 'hr-attendance',
+    label: 'Attendance',
+    href: '/hr/attendance',
   },
   {
     id: 'hr-leave',

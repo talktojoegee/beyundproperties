@@ -75,7 +75,6 @@
         "./libs/features/addons/properties/src/index.ts"
       ],
       "@saas/addon-leave": ["./libs/features/addons/leave/src/index.ts"],
-      "@saas/addon-workflow": ["./libs/features/addons/workflow/src/index.ts"],
       "@saas/addon-media": ["./libs/features/addons/media/src/index.ts"],
       "@saas/addon-crm": ["./libs/features/addons/crm/src/index.ts"],
       "@saas/addon-accounting": [
@@ -84,24 +83,12 @@
       "@saas/addon-hr": ["./libs/features/addons/hr/src/index.ts"],
       "@saas/addon-agents": ["./libs/features/addons/agents/src/index.ts"],
       "@saas/addon-bulk-sms": ["./libs/features/addons/bulk-sms/src/index.ts"],
-      "@saas/addon-visitors": ["./libs/features/addons/timesheet/src/index.ts"],
-      "@saas/addon-timesheet": [
-        "./libs/features/addons/timesheet/src/index.ts"
-      ],
-      "@saas/addon-memo": ["./libs/features/addons/memo/src/index.ts"],
-      "@saas/addon-messaging": ["./libs/features/addons/memo/src/index.ts"],
       "@saas/addon-calendar": ["./libs/features/addons/calendar/src/index.ts"],
-      "@saas/addon-logistics": [
-        "./libs/features/addons/logistics/src/index.ts"
-      ],
       "@saas/addon-tasks": ["./libs/features/addons/tasks/src/index.ts"],
       "@saas/addon-chat": ["./libs/features/addons/chat/src/index.ts"],
       "@saas/addon-reports": ["./libs/features/addons/reports/src/index.ts"],
       "@saas/addon-ai-assistant": [
         "./libs/features/addons/ai-assistant/src/index.ts"
-      ],
-      "@saas/addon-content-creator": [
-        "./libs/features/addons/content-creator/src/index.ts"
       ],
       "@saas/ui": ["./libs/frontend/ui/src/index.ts"],
       "@saas/api-client": ["./libs/frontend/api-client/src/index.ts"],

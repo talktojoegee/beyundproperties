@@ -21,7 +21,7 @@ const FOOTER_COLUMNS = [
     title: 'Product',
     links: [
       { href: '/#features', label: 'Features' },
-      { href: '/#addons', label: 'Addons' },
+      { href: '/#addons', label: 'Modules' },
       { href: '/#pricing', label: 'Pricing' },
       { href: '/#faq', label: 'FAQ' },
     ],
@@ -30,9 +30,9 @@ const FOOTER_COLUMNS = [
     title: 'Solutions',
     links: [
       { href: '/#solutions', label: 'Use cases' },
-      { href: '/#addons', label: 'Property' },
-      { href: '/#addons', label: 'Logistics' },
-      { href: '/#addons', label: 'Finance & HR' },
+      { href: '/#addons', label: 'Portfolio & listings' },
+      { href: '/#addons', label: 'Tenancy & rent' },
+      { href: '/#addons', label: 'CRM & agents' },
     ],
   },
   {
@@ -41,6 +41,7 @@ const FOOTER_COLUMNS = [
       { href: '/contact', label: 'Contact us' },
       { href: '/register', label: 'Get started' },
       { href: '/login', label: 'Log in' },
+      { href: '/portal/login', label: 'Tenant portal' },
       { href: '/forgot-password', label: 'Forgot password' },
     ],
   },

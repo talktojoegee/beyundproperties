@@ -1,10 +1,20 @@
-import { Body, Controller, Get, Param, Patch, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Patch,
+  Put,
+  Query,
+} from '@nestjs/common';
 import { Public, ZodBody } from '@saas/backend-core';
 import { PERMISSIONS } from '@saas/constants';
 import { RequireAdminPermissions } from '@saas/permissions';
 import { SkipTenant } from '@saas/tenancy/decorators';
 import {
   listPlatformAddonCatalogSchema,
+  updateAddonDependenciesSchema,
+  updateAddonDetailsSchema,
   updateAddonPricingSchema,
 } from '@saas/validation';
 import { AddonCatalogService } from '../application/addon-catalog.service';
@@ -48,5 +58,25 @@ export class PlatformAddonCatalogController {
     body: ReturnType<typeof updateAddonPricingSchema.parse>,
   ) {
     return this.catalog.updatePricing(slug, body);
+  }
+
+  @Put(':slug/dependencies')
+  @RequireAdminPermissions(PERMISSIONS.PLATFORM_ADDON_CATALOG_WRITE)
+  updateDependencies(
+    @Param('slug') slug: string,
+    @Body(ZodBody(updateAddonDependenciesSchema))
+    body: ReturnType<typeof updateAddonDependenciesSchema.parse>,
+  ) {
+    return this.catalog.updateDependencies(slug, body);
+  }
+
+  @Patch(':slug')
+  @RequireAdminPermissions(PERMISSIONS.PLATFORM_ADDON_CATALOG_WRITE)
+  updateDetails(
+    @Param('slug') slug: string,
+    @Body(ZodBody(updateAddonDetailsSchema))
+    body: ReturnType<typeof updateAddonDetailsSchema.parse>,
+  ) {
+    return this.catalog.updateDetails(slug, body);
   }
 }

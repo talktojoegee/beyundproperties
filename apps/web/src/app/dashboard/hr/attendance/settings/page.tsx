@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
 
 export default function HrAttendanceSettingsRedirectPage() {
-  redirect('/dashboard/timesheet/settings');
+  redirect('/dashboard/hr/attendance?tab=settings');
 }

@@ -4,6 +4,7 @@ export * from './lib/input';
 export * from './lib/label';
 export * from './lib/card';
 export * from './lib/checkbox';
+export * from './lib/switch';
 export * from './lib/badge';
 export * from './lib/table';
 export * from './lib/currency';

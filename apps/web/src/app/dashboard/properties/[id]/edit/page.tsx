@@ -1,8 +1,6 @@
 'use client';
 
-import {
-  PROPERTY_COUNTRY_OPTIONS,
-} from '../../../../../lib/property-constants';
+import { PROPERTY_COUNTRY_OPTIONS } from '../../../../../lib/property-constants';
 import {
   useNextPropertyCode,
   useProperty,
@@ -30,15 +28,20 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
+import {
+  optionalAiNumber,
+  PropertyDescriptionAiButton,
+} from '../../../../../components/properties/property-description-ai-button';
 import { PropertyAmenitiesSection } from '../../../../../components/properties/property-amenities-section';
 import { PropertyImagesCard } from '../../../../../components/properties/property-image-gallery';
+import { PropertyImageWatermark } from '../../../../../components/properties/property-image-watermark';
 import { PropertyKindCategoryFields } from '../../../../../components/properties/property-kind-category-fields';
 import { PropertyEstateField } from '../../../../../components/properties/property-estate-field';
-import { PropertySeoUrlPreview } from '../../../../../components/properties/property-seo-url-preview';
 import {
-  formatPropertySlug,
+  propertyHref,
   resolveApiAssetUrl,
 } from '../../../../../lib/property-utils';
+import { useCanonicalPropertyUrl } from '../../../../../lib/use-canonical-property-url';
 
 function numberOrUndefined(value: unknown) {
   if (value === '' || value === null || value === undefined) {
@@ -59,6 +62,7 @@ export default function EditPropertyPage() {
   const router = useRouter();
   const params = useParams<{ id: string }>();
   const { data: property, isLoading } = useProperty(params.id);
+  useCanonicalPropertyUrl(property);
   const { data: nextCode } = useNextPropertyCode(
     Boolean(property && !property.propertyCode),
   );
@@ -122,13 +126,19 @@ export default function EditPropertyPage() {
   }, [property?.propertyCode, nextCode?.propertyCode, setValue]);
 
   const titleValue = watch('name');
-  const seoSlug = useMemo(() => {
-    if (titleValue?.trim()) {
-      return formatPropertySlug(titleValue);
-    }
-    return property?.slug ?? '';
-  }, [titleValue, property?.slug]);
-
+  const kindValue = watch('kind');
+  const categoryValue = watch('category');
+  const descriptionValue = watch('description');
+  const addressValue = watch('addressLine1');
+  const cityValue = watch('city');
+  const stateValue = watch('state');
+  const countryValue = watch('country');
+  const bedroomsValue = watch('bedrooms');
+  const bathroomsValue = watch('bathrooms');
+  const areaValue = watch('areaSqft');
+  const yearBuiltValue = watch('yearBuilt');
+  const listingPriceValue = watch('listingPrice');
+  const rentalPriceValue = watch('rentalPrice');
   const statusSelectOptions = useMemo(
     () =>
       (tenantStatuses ?? []).map((status) => ({
@@ -142,10 +152,14 @@ export default function EditPropertyPage() {
     isSubmitting || updateProperty.isPending || uploadImages.isPending;
 
   async function onSubmit(data: CreatePropertyInput) {
+    if (!property) {
+      return;
+    }
+
     setError(null);
     try {
       await updateProperty.mutateAsync({
-        id: params.id,
+        id: property.id,
         input: {
           ...data,
           propertyCode: data.propertyCode || undefined,
@@ -164,12 +178,12 @@ export default function EditPropertyPage() {
 
       if (imageFiles.length > 0) {
         await uploadImages.mutateAsync({
-          propertyId: params.id,
+          propertyId: property.id,
           files: imageFiles,
         });
       }
 
-      router.push(`/dashboard/properties/${params.id}`);
+      router.push(propertyHref(property));
     } catch (err) {
       setError(
         err instanceof ApiError ? err.message : 'Failed to update property.',
@@ -193,7 +207,7 @@ export default function EditPropertyPage() {
           title="Edit Property"
           description={`Update details for ${property.name}`}
         />
-        <Link href={`/dashboard/properties/${params.id}`}>
+        <Link href={propertyHref(property)}>
           <Button type="button" variant="outline" size="sm">
             <ArrowLeft className="h-4 w-4" />
             Back
@@ -238,7 +252,6 @@ export default function EditPropertyPage() {
                   error={errors.name?.message}
                   {...register('name')}
                 />
-                <PropertySeoUrlPreview slug={seoSlug} />
                 <Controller
                   name="description"
                   control={control}
@@ -250,6 +263,35 @@ export default function EditPropertyPage() {
                       placeholder="Describe the property — features, condition, neighborhood highlights…"
                       disabled={busy}
                       error={errors.description?.message}
+                      toolbarEnd={
+                        <PropertyDescriptionAiButton
+                          facts={{
+                            purpose: 'property',
+                            title: titleValue,
+                            kind: kindValue,
+                            category: categoryValue,
+                            estate: property.estateName ?? undefined,
+                            addressLine1: addressValue,
+                            city: cityValue,
+                            state: stateValue,
+                            country: countryValue,
+                            bedrooms: optionalAiNumber(bedroomsValue),
+                            bathrooms: optionalAiNumber(bathroomsValue),
+                            areaSqft: optionalAiNumber(areaValue),
+                            yearBuilt: optionalAiNumber(yearBuiltValue),
+                            listingPrice: optionalAiNumber(listingPriceValue),
+                            rentalPrice: optionalAiNumber(rentalPriceValue),
+                            amenities,
+                          }}
+                          files={imageFiles}
+                          existingImageUrls={property.images.map((image) =>
+                            resolveApiAssetUrl(image.url),
+                          )}
+                          currentDescription={descriptionValue}
+                          disabled={busy}
+                          onGenerated={field.onChange}
+                        />
+                      }
                     />
                   )}
                 />
@@ -405,6 +447,7 @@ export default function EditPropertyPage() {
                           unoptimized
                           className="object-cover"
                         />
+                        <PropertyImageWatermark size="sm" />
                       </div>
                     ))}
                   </div>
@@ -431,7 +474,7 @@ export default function EditPropertyPage() {
         )}
 
         <div className="flex gap-2">
-          <Link href={`/dashboard/properties/${params.id}`}>
+          <Link href={propertyHref(property)}>
             <Button type="button" variant="outline" disabled={busy}>
               Cancel
             </Button>

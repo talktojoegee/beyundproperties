@@ -39,13 +39,7 @@ import { PropertyListingPropertyPreview } from './property-listing-property-prev
 import { PropertyOwnershipOverviewPanel } from './property-ownership-overview-panel';
 import { formatContactName, getContactTypeAccent } from '../../lib/crm-utils';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  ArrowRightLeft,
-  Plus,
-  Search,
-  Sparkles,
-  Users,
-} from 'lucide-react';
+import { ArrowRightLeft, Plus, Search, Users } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -115,16 +109,17 @@ export function PropertyAllocationPanel() {
     }
     const selectedIds = new Set(selectedContactIds);
     return selectedProperty.owners
-      .filter(
-        (owner) => !owner.contactId || !selectedIds.has(owner.contactId),
-      )
+      .filter((owner) => !owner.contactId || !selectedIds.has(owner.contactId))
       .reduce(
         (sum, owner) => sum + (Number.parseFloat(owner.ownershipPct) || 0),
         0,
       );
   }, [selectedProperty?.owners, selectedContactIds, isFullyAllocated]);
 
-  const maxBatchOwnership = Math.max(0, MAX_OWNERSHIP_PCT - existingOtherOwnership);
+  const maxBatchOwnership = Math.max(
+    0,
+    MAX_OWNERSHIP_PCT - existingOtherOwnership,
+  );
   const ownershipExceedsLimit = totalOwnership > maxBatchOwnership;
 
   useEffect(() => {
@@ -202,7 +197,8 @@ export function PropertyAllocationPanel() {
       (row) => row.documentType && row.file,
     );
     const incompleteDocuments = documentRows.filter(
-      (row) => (row.documentType && !row.file) || (!row.documentType && row.file),
+      (row) =>
+        (row.documentType && !row.file) || (!row.documentType && row.file),
     );
 
     if (incompleteDocuments.length > 0) {
@@ -253,320 +249,318 @@ export function PropertyAllocationPanel() {
         return;
       }
       setError(
-        err instanceof ApiError ? err.message : 'Failed to submit allocation request.',
+        err instanceof ApiError
+          ? err.message
+          : 'Failed to submit allocation request.',
       );
     }
   }
 
   return (
     <div className="space-y-6">
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 via-brand-700 to-brand-800 p-6 text-white shadow-xl shadow-brand-600/25 sm:p-8">
-        <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
-        <div className="pointer-events-none absolute -bottom-8 -left-8 h-32 w-32 rounded-full bg-brand-400/20 blur-2xl" />
-        <div className="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <div className="mb-2 flex items-center gap-2 text-brand-100">
-              <Sparkles className="h-5 w-5" />
-              <span className="text-sm font-medium uppercase tracking-wide">
-                New allocation
-              </span>
-            </div>
-            <h2 className="text-2xl font-bold sm:text-3xl">
-              Allocate property ownership
-            </h2>
-            <p className="mt-2 max-w-xl text-sm text-brand-100/90">
-              Select a property, choose CRM contacts, attach documents, and
-              submit for approval. Owners are created automatically from contacts.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <div className="rounded-2xl bg-white/15 px-4 py-3 backdrop-blur-sm">
-              <p className="text-xs uppercase tracking-wide text-brand-100">
-                Selected
-              </p>
-              <p className="text-2xl font-bold tabular-nums">
-                {selectedContactIds.length}
-              </p>
-            </div>
-            <div className="rounded-2xl bg-white/15 px-4 py-3 backdrop-blur-sm">
-              <p className="text-xs uppercase tracking-wide text-brand-100">
-                Total share
-              </p>
-              <p
-                className={cn(
-                  'text-2xl font-bold tabular-nums',
-                  ownershipExceedsLimit && 'text-rose-200',
-                )}
-              >
-                {totalOwnership.toFixed(1)}%
-              </p>
-            </div>
-            <div className="rounded-2xl bg-white/15 px-4 py-3 backdrop-blur-sm">
-              <p className="text-xs uppercase tracking-wide text-brand-100">
-                Available
-              </p>
-              <p className="text-2xl font-bold tabular-nums">
-                {maxBatchOwnership.toFixed(1)}%
-              </p>
-            </div>
-          </div>
+      <section className="grid gap-3 sm:grid-cols-3">
+        <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 dark:border-white/10 dark:bg-slate-900/60">
+          <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+            Selected
+          </p>
+          <p className="mt-1 text-xl font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+            {selectedContactIds.length}
+          </p>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 dark:border-white/10 dark:bg-slate-900/60">
+          <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+            Total share
+          </p>
+          <p
+            className={cn(
+              'mt-1 text-xl font-semibold tabular-nums',
+              ownershipExceedsLimit
+                ? 'text-rose-600 dark:text-rose-400'
+                : 'text-slate-900 dark:text-slate-100',
+            )}
+          >
+            {totalOwnership.toFixed(1)}%
+          </p>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 dark:border-white/10 dark:bg-slate-900/60">
+          <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+            Available
+          </p>
+          <p className="mt-1 text-xl font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+            {maxBatchOwnership.toFixed(1)}%
+          </p>
         </div>
       </section>
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1.65fr)_minmax(300px,1fr)]">
-      <Card className="overflow-hidden border-brand-200/60 shadow-lg dark:border-brand-500/20">
-        <CardHeader
-          title="Allocation details"
-          description="Select a property, choose CRM contacts to allocate, and attach supporting ownership documents."
-        />
-        <CardBody>
-          <form onSubmit={onSubmit} className="space-y-6">
-            <div className="space-y-1.5">
-              <Label>Property</Label>
-              <SearchableSelect
-                options={propertyOptions}
-                value={propertyId}
-                onChange={setPropertyId}
-                placeholder="Select property"
-                disabled={busy}
-              />
-            </div>
-
-            {propertyId && isFullyAllocated ? (
-              <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-950/30 dark:text-amber-100">
-                This property is fully allocated ({totalExistingOwnership.toFixed(2)}%).
-                No additional ownership can be assigned. Use transfer of ownership
-                or request removal of an existing owner before allocating again.
-              </div>
-            ) : null}
-
-            <div
-              className={cn(
-                'overflow-hidden rounded-2xl border border-brand-200/60 bg-gradient-to-br from-brand-50/30 to-brand-50/10 dark:border-brand-500/20 dark:from-brand-950/20 dark:to-brand-950/10',
-                isFullyAllocated && 'pointer-events-none opacity-60',
-              )}
-            >
-              <div className="border-b border-brand-200/60 bg-gradient-to-r from-brand-500/10 to-brand-500/5 px-4 py-3 dark:border-brand-500/20">
-                <div className="flex items-center gap-2">
-                  <Users className="h-4 w-4 text-brand-600" />
-                  <Label>CRM contacts</Label>
-                </div>
-                <p className="mt-1 text-xs text-slate-500">
-                  Select one or more contacts. Owners are created automatically
-                  from CRM when needed.
-                </p>
-              </div>
-              <div className="border-b border-slate-200 px-4 py-3 dark:border-slate-700">
-                <div className="relative">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                  <Input
-                    type="search"
-                    placeholder="Search by name, email, phone, or company…"
-                    value={contactSearch}
-                    onChange={(event) => setContactSearch(event.target.value)}
-                    className="pl-9"
-                    disabled={busy}
-                  />
-                </div>
+        <Card className="overflow-hidden">
+          <CardHeader
+            title="Allocation details"
+            description="Select a property, choose CRM contacts to allocate, and attach supporting ownership documents."
+          />
+          <CardBody>
+            <form onSubmit={onSubmit} className="space-y-6">
+              <div className="space-y-1.5">
+                <Label>Property</Label>
+                <SearchableSelect
+                  options={propertyOptions}
+                  value={propertyId}
+                  onChange={setPropertyId}
+                  placeholder="Select property"
+                  disabled={busy}
+                />
               </div>
 
-              {contactsLoading ? (
-                <p className="p-4 text-sm text-slate-500">Loading contacts…</p>
-              ) : !contacts?.data.length ? (
-                <p className="p-4 text-sm text-slate-500">No contacts found.</p>
-              ) : (
-                <div className="max-h-80 overflow-y-auto">
-                  <Table>
-                    <thead className="sticky top-0 z-10 bg-white/90 backdrop-blur dark:bg-slate-900/90">
-                      <tr>
-                        <Th className="w-10" />
-                        <Th>Contact</Th>
-                        <Th>Type</Th>
-                        <Th className="w-40">Ownership %</Th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {contacts.data.map((contact) => {
-                        const isSelected =
-                          selectedContacts[contact.id] !== undefined;
-                        const remainingCapacity =
-                          maxBatchOwnership - totalOwnership;
-                        const cannotAddMore =
-                          !isSelected && remainingCapacity <= 0;
-                        const accent = getContactTypeAccent(contact.type);
-                        const initials = formatContactName(
-                          contact.firstName,
-                          contact.lastName,
-                        )
-                          .split(' ')
-                          .filter(Boolean)
-                          .map((part) => part[0])
-                          .join('')
-                          .slice(0, 2)
-                          .toUpperCase();
-
-                        return (
-                          <tr
-                            key={contact.id}
-                            className={cn(
-                              isSelected &&
-                                'bg-gradient-to-r from-brand-50/70 to-transparent dark:from-brand-950/25',
-                            )}
-                          >
-                            <Td>
-                              <input
-                                type="checkbox"
-                                className="h-4 w-4 rounded border-slate-300 text-brand-600"
-                                checked={isSelected}
-                                disabled={busy || cannotAddMore}
-                                onChange={() => toggleContact(contact.id)}
-                              />
-                            </Td>
-                            <Td>
-                              <div className="flex min-w-0 items-start gap-3">
-                                <span
-                                  className={cn(
-                                    'mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xs font-bold text-white shadow-sm',
-                                    accent.avatar,
-                                  )}
-                                >
-                                  {initials || '?'}
-                                </span>
-                                <div className="min-w-0">
-                                  <p className="truncate font-medium text-slate-900 dark:text-slate-100">
-                                    {formatContactName(
-                                      contact.firstName,
-                                      contact.lastName,
-                                    )}
-                                  </p>
-                                  <p className="mt-0.5 truncate text-xs text-slate-500">
-                                    {[contact.email, contact.phone, contact.company]
-                                      .filter(Boolean)
-                                      .join(' · ') || 'No contact details'}
-                                  </p>
-                                </div>
-                              </div>
-                            </Td>
-                            <Td>
-                              <Badge tone={accent.badge} className="capitalize">
-                                {contact.type}
-                              </Badge>
-                            </Td>
-                            <Td>
-                              {isSelected ? (
-                                <Input
-                                  label=" "
-                                  type="number"
-                                  min={0}
-                                  max={100}
-                                  step="0.01"
-                                  value={selectedContacts[contact.id] ?? 0}
-                                  disabled={busy}
-                                  onChange={(event) =>
-                                    updateContactPct(
-                                      contact.id,
-                                      Number.parseFloat(event.target.value) || 0,
-                                    )
-                                  }
-                                />
-                              ) : (
-                                <span className="text-sm text-slate-400">—</span>
-                              )}
-                            </Td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </Table>
-                </div>
-              )}
-
-              {selectedContactIds.length > 0 ? (
-                <div
-                  className={cn(
-                    'border-t border-slate-200 px-4 py-2.5 text-xs dark:border-slate-700',
-                    ownershipExceedsLimit
-                      ? 'bg-rose-50/80 text-rose-700 dark:bg-rose-950/30'
-                      : 'bg-slate-50/50 text-slate-500 dark:bg-slate-900/30',
-                  )}
-                >
-                  {selectedContactIds.length} selected · Total ownership{' '}
-                  <span
-                    className={cn(
-                      'font-medium',
-                      ownershipExceedsLimit
-                        ? 'text-rose-700'
-                        : 'text-slate-700 dark:text-slate-300',
-                    )}
-                  >
-                    {totalOwnership.toFixed(2)}%
-                  </span>
-                  {existingOtherOwnership > 0 ? (
-                    <span>
-                      {' '}
-                      · {existingOtherOwnership.toFixed(2)}% already held by
-                      other owners ({maxBatchOwnership.toFixed(2)}% available)
-                    </span>
-                  ) : null}
-                  {ownershipExceedsLimit ? (
-                    <span className="mt-1 block font-medium">
-                      Total ownership cannot exceed 100%.
-                    </span>
-                  ) : null}
+              {propertyId && isFullyAllocated ? (
+                <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-950/30 dark:text-amber-100">
+                  This property is fully allocated (
+                  {totalExistingOwnership.toFixed(2)}%). No additional ownership
+                  can be assigned. Use transfer of ownership or request removal
+                  of an existing owner before allocating again.
                 </div>
               ) : null}
-            </div>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="allocation-notes">Notes</Label>
-              <Textarea
-                id="allocation-notes"
-                rows={3}
+              <div
+                className={cn(
+                  'overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700',
+                  isFullyAllocated && 'pointer-events-none opacity-60',
+                )}
+              >
+                <div className="border-b border-slate-200 px-4 py-3 dark:border-slate-700">
+                  <div className="flex items-center gap-2">
+                    <Users className="h-4 w-4 text-brand-600" />
+                    <Label>CRM contacts</Label>
+                  </div>
+                  <p className="mt-1 text-xs text-slate-500">
+                    Select one or more contacts. Owners are created
+                    automatically from CRM when needed.
+                  </p>
+                </div>
+                <div className="border-b border-slate-200 px-4 py-3 dark:border-slate-700">
+                  <div className="relative">
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                    <Input
+                      type="search"
+                      placeholder="Search by name, email, phone, or company…"
+                      value={contactSearch}
+                      onChange={(event) => setContactSearch(event.target.value)}
+                      className="pl-9"
+                      disabled={busy}
+                    />
+                  </div>
+                </div>
+
+                {contactsLoading ? (
+                  <p className="p-4 text-sm text-slate-500">
+                    Loading contacts…
+                  </p>
+                ) : !contacts?.data.length ? (
+                  <p className="p-4 text-sm text-slate-500">
+                    No contacts found.
+                  </p>
+                ) : (
+                  <div className="max-h-80 overflow-y-auto">
+                    <Table>
+                      <thead className="sticky top-0 z-10 bg-white/90 backdrop-blur dark:bg-slate-900/90">
+                        <tr>
+                          <Th className="w-10" />
+                          <Th>Contact</Th>
+                          <Th>Type</Th>
+                          <Th className="w-40">Ownership %</Th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {contacts.data.map((contact) => {
+                          const isSelected =
+                            selectedContacts[contact.id] !== undefined;
+                          const remainingCapacity =
+                            maxBatchOwnership - totalOwnership;
+                          const cannotAddMore =
+                            !isSelected && remainingCapacity <= 0;
+                          const accent = getContactTypeAccent(contact.type);
+                          const initials = formatContactName(
+                            contact.firstName,
+                            contact.lastName,
+                          )
+                            .split(' ')
+                            .filter(Boolean)
+                            .map((part) => part[0])
+                            .join('')
+                            .slice(0, 2)
+                            .toUpperCase();
+
+                          return (
+                            <tr
+                              key={contact.id}
+                              className={cn(
+                                isSelected &&
+                                  'bg-slate-50 dark:bg-slate-800/40',
+                              )}
+                            >
+                              <Td>
+                                <input
+                                  type="checkbox"
+                                  className="h-4 w-4 rounded border-slate-300 text-brand-600"
+                                  checked={isSelected}
+                                  disabled={busy || cannotAddMore}
+                                  onChange={() => toggleContact(contact.id)}
+                                />
+                              </Td>
+                              <Td>
+                                <div className="flex min-w-0 items-start gap-3">
+                                  <span
+                                    className={cn(
+                                      'mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xs font-bold text-white shadow-sm',
+                                      accent.avatar,
+                                    )}
+                                  >
+                                    {initials || '?'}
+                                  </span>
+                                  <div className="min-w-0">
+                                    <p className="truncate font-medium text-slate-900 dark:text-slate-100">
+                                      {formatContactName(
+                                        contact.firstName,
+                                        contact.lastName,
+                                      )}
+                                    </p>
+                                    <p className="mt-0.5 truncate text-xs text-slate-500">
+                                      {[
+                                        contact.email,
+                                        contact.phone,
+                                        contact.company,
+                                      ]
+                                        .filter(Boolean)
+                                        .join(' · ') || 'No contact details'}
+                                    </p>
+                                  </div>
+                                </div>
+                              </Td>
+                              <Td>
+                                <Badge
+                                  tone={accent.badge}
+                                  className="capitalize"
+                                >
+                                  {contact.type}
+                                </Badge>
+                              </Td>
+                              <Td>
+                                {isSelected ? (
+                                  <Input
+                                    label=" "
+                                    type="number"
+                                    min={0}
+                                    max={100}
+                                    step="0.01"
+                                    value={selectedContacts[contact.id] ?? 0}
+                                    disabled={busy}
+                                    onChange={(event) =>
+                                      updateContactPct(
+                                        contact.id,
+                                        Number.parseFloat(event.target.value) ||
+                                          0,
+                                      )
+                                    }
+                                  />
+                                ) : (
+                                  <span className="text-sm text-slate-400">
+                                    —
+                                  </span>
+                                )}
+                              </Td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </Table>
+                  </div>
+                )}
+
+                {selectedContactIds.length > 0 ? (
+                  <div
+                    className={cn(
+                      'border-t border-slate-200 px-4 py-2.5 text-xs dark:border-slate-700',
+                      ownershipExceedsLimit
+                        ? 'bg-rose-50/80 text-rose-700 dark:bg-rose-950/30'
+                        : 'bg-slate-50/50 text-slate-500 dark:bg-slate-900/30',
+                    )}
+                  >
+                    {selectedContactIds.length} selected · Total ownership{' '}
+                    <span
+                      className={cn(
+                        'font-medium',
+                        ownershipExceedsLimit
+                          ? 'text-rose-700'
+                          : 'text-slate-700 dark:text-slate-300',
+                      )}
+                    >
+                      {totalOwnership.toFixed(2)}%
+                    </span>
+                    {existingOtherOwnership > 0 ? (
+                      <span>
+                        {' '}
+                        · {existingOtherOwnership.toFixed(2)}% already held by
+                        other owners ({maxBatchOwnership.toFixed(2)}% available)
+                      </span>
+                    ) : null}
+                    {ownershipExceedsLimit ? (
+                      <span className="mt-1 block font-medium">
+                        Total ownership cannot exceed 100%.
+                      </span>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+
+              <div className="space-y-1.5">
+                <Label htmlFor="allocation-notes">Notes</Label>
+                <Textarea
+                  id="allocation-notes"
+                  rows={3}
+                  disabled={busy}
+                  value={notes}
+                  onChange={(event) => setNotes(event.target.value)}
+                  placeholder="Add context, follow-up dates, or budget details…"
+                />
+              </div>
+
+              <PropertyAllocationDocumentsFields
+                rows={documentRows}
+                onChange={setDocumentRows}
                 disabled={busy}
-                value={notes}
-                onChange={(event) => setNotes(event.target.value)}
-                placeholder="Add context, follow-up dates, or budget details…"
               />
-            </div>
 
-            <PropertyAllocationDocumentsFields
-              rows={documentRows}
-              onChange={setDocumentRows}
-              disabled={busy}
-            />
+              {error ? (
+                <div className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">
+                  {error}
+                </div>
+              ) : null}
+              {success ? (
+                <div className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+                  {success}
+                </div>
+              ) : null}
 
-            {error ? (
-              <div className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">
-                {error}
-              </div>
-            ) : null}
-            {success ? (
-              <div className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
-                {success}
-              </div>
-            ) : null}
+              <Button
+                type="submit"
+                loading={busy}
+                disabled={
+                  !propertyId ||
+                  isFullyAllocated ||
+                  selectedContactIds.length === 0 ||
+                  ownershipExceedsLimit
+                }
+              >
+                <Plus className="h-4 w-4" />
+                Submit for approval
+              </Button>
+            </form>
+          </CardBody>
+        </Card>
 
-            <Button
-              type="submit"
-              loading={busy}
-              disabled={
-                !propertyId ||
-                isFullyAllocated ||
-                selectedContactIds.length === 0 ||
-                ownershipExceedsLimit
-              }
-            >
-              <Plus className="h-4 w-4" />
-              Submit for approval
-            </Button>
-          </form>
-        </CardBody>
-      </Card>
-
-      <PropertyListingPropertyPreview
-        property={selectedProperty}
-        isLoading={Boolean(propertyId) && propertyLoading}
-      />
+        <PropertyListingPropertyPreview
+          property={selectedProperty}
+          isLoading={Boolean(propertyId) && propertyLoading}
+        />
       </div>
     </div>
   );
@@ -609,8 +603,9 @@ export function PropertyOwnershipTransferPanel() {
   const propertyId = watch('propertyId');
   const fromOwnerId = watch('fromOwnerId');
   const toContactId = watch('toContactId');
-  const { data: selectedProperty, isLoading: propertyLoading } =
-    useProperty(propertyId ?? '');
+  const { data: selectedProperty, isLoading: propertyLoading } = useProperty(
+    propertyId ?? '',
+  );
 
   const propertyOwnerOptions = useMemo(
     () =>
@@ -672,7 +667,9 @@ export function PropertyOwnershipTransferPanel() {
   }, [fromOwnerId, setValue]);
 
   async function onSubmit(
-    values: ReturnType<typeof createPropertyOwnershipTransferRequestSchema.parse>,
+    values: ReturnType<
+      typeof createPropertyOwnershipTransferRequestSchema.parse
+    >,
   ) {
     setError(null);
     setSuccess(null);
@@ -718,7 +715,9 @@ export function PropertyOwnershipTransferPanel() {
                 disabled={busy || !propertyId}
               />
               {!propertyId ? (
-                <p className="text-xs text-slate-500">Select a property first</p>
+                <p className="text-xs text-slate-500">
+                  Select a property first
+                </p>
               ) : null}
               {fromOwnerShare != null ? (
                 <p className="text-xs text-slate-500">
@@ -782,7 +781,8 @@ export function PropertyOwnershipTransferPanel() {
                   if (typeof value !== 'number' || Number.isNaN(value)) {
                     return 'Enter a valid transfer percentage.';
                   }
-                  if (value <= 0) return 'Transfer percentage must be greater than 0%.';
+                  if (value <= 0)
+                    return 'Transfer percentage must be greater than 0%.';
                   if (value > fromOwnerShare) {
                     return `Transfer percentage must be ${fromOwnerShare.toFixed(2)}% or less (the current owner share).`;
                   }
@@ -792,7 +792,10 @@ export function PropertyOwnershipTransferPanel() {
             />
             {fromOwnerShare != null ? (
               <p className="text-xs text-slate-500">
-                Max transferable: <span className="font-medium">{fromOwnerShare.toFixed(2)}%</span>
+                Max transferable:{' '}
+                <span className="font-medium">
+                  {fromOwnerShare.toFixed(2)}%
+                </span>
               </p>
             ) : null}
             <div className="space-y-1.5">
@@ -818,7 +821,11 @@ export function PropertyOwnershipTransferPanel() {
                 {success}
               </div>
             )}
-            <Button type="submit" loading={busy} disabled={!propertyId || !fromOwnerId}>
+            <Button
+              type="submit"
+              loading={busy}
+              disabled={!propertyId || !fromOwnerId}
+            >
               <ArrowRightLeft className="h-4 w-4" />
               Submit transfer for approval
             </Button>

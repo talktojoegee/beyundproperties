@@ -56,10 +56,22 @@ export class AgentsController {
     private readonly territories: PropertyAgentTerritoryService,
   ) {}
 
+  @Get('stats')
+  @RequirePermissions(AGENTS_PERMISSIONS.READ)
+  stats(@CurrentTenant() tenant: TenantContextData) {
+    return this.agents.getStats(tenant.tenantId!);
+  }
+
   @Get('overview')
   @RequirePermissions(AGENTS_PERMISSIONS.READ)
   overview(@CurrentTenant() tenant: TenantContextData) {
     return this.agents.getOverview(tenant.tenantId!);
+  }
+
+  @Get('overview/commission-analytics')
+  @RequirePermissions(AGENTS_PERMISSIONS.READ)
+  commissionAnalytics(@CurrentTenant() tenant: TenantContextData) {
+    return this.agents.getCommissionAnalytics(tenant.tenantId!);
   }
 
   @Get('all')
@@ -130,10 +142,7 @@ export class AgentsController {
     @Body(ZodBody(accrueAgentCommissionFromPaymentSchema))
     body: ReturnType<typeof accrueAgentCommissionFromPaymentSchema.parse>,
   ) {
-    return this.commissions.accrueFromPayment(
-      tenant.tenantId!,
-      body.paymentId,
-    );
+    return this.commissions.accrueFromPayment(tenant.tenantId!, body.paymentId);
   }
 
   @Post('commissions/accrue-sale')

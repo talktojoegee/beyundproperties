@@ -4,10 +4,10 @@ import { cn } from '@saas/ui';
 import {
   ArrowUpRight,
   Bell,
+  Building2,
   CheckCircle2,
-  Package,
+  Home,
   TrendingUp,
-  Users,
 } from 'lucide-react';
 
 function MiniBar({ height }: { height: string }) {
@@ -33,7 +33,7 @@ export function DashboardMockup({ className }: { className?: string }) {
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
           </div>
           <div className="mx-auto rounded-full bg-slate-100 px-4 py-1 text-[10px] font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-            hello.myworkspace.ng
+            portfolio.myworkspace.ng
           </div>
         </div>
 
@@ -43,7 +43,7 @@ export function DashboardMockup({ className }: { className?: string }) {
               <div className="mb-3 flex items-center justify-between">
                 <div>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Revenue overview
+                    Rent collected this month
                   </p>
                   <p className="text-2xl font-bold text-slate-900 dark:text-white">
                     ₦12.4M
@@ -66,18 +66,18 @@ export function DashboardMockup({ className }: { className?: string }) {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-2xl border border-slate-200/80 bg-white p-3 dark:border-slate-700 dark:bg-slate-950/50">
-                <Users className="mb-2 h-4 w-4 text-brand-600" />
+                <Home className="mb-2 h-4 w-4 text-brand-600" />
                 <p className="text-lg font-bold text-slate-900 dark:text-white">
-                  148
+                  92%
                 </p>
-                <p className="text-xs text-slate-500">Active users</p>
+                <p className="text-xs text-slate-500">Occupancy</p>
               </div>
               <div className="rounded-2xl border border-slate-200/80 bg-white p-3 dark:border-slate-700 dark:bg-slate-950/50">
-                <Package className="mb-2 h-4 w-4 text-indigo-600" />
+                <Building2 className="mb-2 h-4 w-4 text-indigo-600" />
                 <p className="text-lg font-bold text-slate-900 dark:text-white">
-                  326
+                  48
                 </p>
-                <p className="text-xs text-slate-500">Open shipments</p>
+                <p className="text-xs text-slate-500">Active units</p>
               </div>
             </div>
           </div>
@@ -86,15 +86,15 @@ export function DashboardMockup({ className }: { className?: string }) {
             <div className="rounded-2xl border border-slate-200/80 bg-white p-4 dark:border-slate-700 dark:bg-slate-950/50">
               <div className="mb-3 flex items-center justify-between">
                 <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                  Pending approvals
+                  Needs attention
                 </p>
                 <Bell className="h-4 w-4 text-amber-500" />
               </div>
               <div className="space-y-2">
                 {[
-                  'Expense claim — Operations',
-                  'Leave request — HR',
-                  'Payment request — Finance',
+                  'Lease renewal — Unit B4',
+                  'Rent overdue — Lekki Court',
+                  'Vacancy — 2-bed duplex',
                 ].map((item) => (
                   <div
                     key={item}
@@ -114,10 +114,10 @@ export function DashboardMockup({ className }: { className?: string }) {
                 <CheckCircle2 className="mt-0.5 h-4 w-4 text-emerald-600" />
                 <div>
                   <p className="text-sm font-semibold text-emerald-900 dark:text-emerald-100">
-                    Workflow completed
+                    Tenant onboarded
                   </p>
                   <p className="mt-1 text-xs text-emerald-800/80 dark:text-emerald-200/80">
-                    Procurement request approved across 4 steps.
+                    Lease signed and portal access sent for Unit A12.
                   </p>
                 </div>
               </div>
@@ -128,12 +128,12 @@ export function DashboardMockup({ className }: { className?: string }) {
 
       <div className="absolute -left-6 top-16 hidden w-40 rounded-xl border border-slate-200 bg-white p-3 shadow-md dark:border-slate-700 dark:bg-slate-900 lg:block">
         <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-          Active addons
+          Property modules
         </p>
         <div className="mt-2 space-y-1 text-xs font-medium text-slate-800 dark:text-slate-100">
-          <p>CRM</p>
-          <p>Workflow</p>
-          <p>Logistics</p>
+          <p>Listings</p>
+          <p>Tenancy</p>
+          <p>Collections</p>
         </div>
       </div>
 

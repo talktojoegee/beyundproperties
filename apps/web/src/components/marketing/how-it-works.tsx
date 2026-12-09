@@ -3,21 +3,21 @@ import { SectionHeading } from './section-heading';
 const STEPS = [
   {
     step: '01',
-    title: 'Create Your Workspace',
+    title: 'Create Your Property Workspace',
     description:
-      'Set up your organization, invite your team, and start managing operations from one place.',
+      'Set up your company, invite managers and agents, and open a workspace ready for your portfolio.',
   },
   {
     step: '02',
-    title: 'Choose Your Capabilities',
+    title: 'Add Buildings, Units & Tenants',
     description:
-      'Activate the addons that fit your business today — CRM, HR, logistics, property, finance, and more.',
+      'Capture listings and occupancy, register tenants, and keep leases, ownership, and CRM leads connected.',
   },
   {
     step: '03',
-    title: 'Grow Without Switching Platforms',
+    title: 'Collect Rent & Scale the Portfolio',
     description:
-      'As your organization expands, add more capabilities without migrating to another system.',
+      'Send invoices, track payments, open the tenant portal, and grow without migrating to another system.',
   },
 ] as const;
 
@@ -27,8 +27,8 @@ export function HowItWorks() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="How it works"
-          title="From workspace to full business platform in three steps"
-          description="Simple to start. Powerful as you scale."
+          title="From empty portfolio to live operations in three steps"
+          description="Simple to start. Ready for estates, agencies, and multi-site managers."
         />
 
         <div className="relative mt-12 grid gap-6 lg:grid-cols-3">

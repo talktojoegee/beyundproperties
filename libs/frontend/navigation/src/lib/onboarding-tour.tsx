@@ -14,7 +14,7 @@ export const dashboardTourSteps: DriveStep[] = [
     popover: {
       title: 'Your workspace',
       description:
-        'This sidebar is your command center. Jump between dashboard, properties, marketplace, and installed addons.',
+        'The sidebar is grouped by area. Expand a feature to open its sub-menu, then jump to the screen you need.',
       side: 'right',
       align: 'start',
     },
@@ -29,20 +29,11 @@ export const dashboardTourSteps: DriveStep[] = [
     },
   },
   {
-    element: '[data-tour="nav-properties"]',
+    element: '[data-tour="nav-properties-listing"]',
     popover: {
       title: 'Manage properties',
       description:
-        'Add buildings, track units, and organize your entire property portfolio.',
-      side: 'right',
-    },
-  },
-  {
-    element: '[data-tour="nav-marketplace"]',
-    popover: {
-      title: 'Extend with addons',
-      description:
-        'Browse CRM, rent collection, maintenance, and more. Install trials and subscribe when ready.',
+        'Property tools sit in this section. Expand a sub-menu such as Listing, Ownership, Tenancy, or Agents to open the screen you need.',
       side: 'right',
     },
   },
@@ -50,8 +41,7 @@ export const dashboardTourSteps: DriveStep[] = [
     element: '[data-tour="nav-support-header"]',
     popover: {
       title: 'Support is one click away',
-      description:
-        'Open a ticket for billing, addons, Creative Studio, or account help — right from the header.',
+      description: 'Open a ticket for account help right from the header.',
       side: 'bottom',
     },
   },

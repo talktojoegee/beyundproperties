@@ -40,7 +40,7 @@ export function ChatAvatar({
   return (
     <div
       className={cn(
-        'flex shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br font-semibold text-white shadow-sm ring-2 ring-white/80 dark:ring-slate-900/80',
+        'flex shrink-0 items-center justify-center rounded-2xl font-semibold text-white ring-2 ring-white/80 dark:ring-slate-900/80',
         sizeClass,
         avatarTone(member.membershipId || member.userId || member.email),
         className,
@@ -80,7 +80,7 @@ export function ChatRoomAvatar({
   return (
     <div
       className={cn(
-        'flex shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br font-semibold text-white shadow-sm ring-2 ring-white/70 dark:ring-slate-900/70',
+        'flex shrink-0 items-center justify-center rounded-2xl font-semibold text-white ring-2 ring-white/70 dark:ring-slate-900/70',
         sizeClass,
         avatarTone(seed),
         className,

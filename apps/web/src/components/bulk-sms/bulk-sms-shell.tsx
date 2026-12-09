@@ -1,13 +1,9 @@
 'use client';
 
-import { ADDON_SLUGS } from '@saas/constants';
-import { useAddonAccess } from '@saas/hooks';
 import { PageHeader } from '@saas/navigation';
-import { Card, CardBody, cn } from '@saas/ui';
-import { MessageSquare } from 'lucide-react';
+import { cn } from '@saas/ui';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import { useCallback } from 'react';
-import { AddonSubscriptionPrompt } from '../marketplace/addon-subscription-prompt';
 import { ComposeTab } from './compose-tab';
 import { HistoryTab } from './history-tab';
 import { PhoneGroupsTab } from './phone-groups-tab';
@@ -31,9 +27,6 @@ function isTabId(value: string | null): value is TabId {
 }
 
 export function BulkSmsShell() {
-  const { hasAccess, needsRenewal, isLoading } = useAddonAccess(
-    ADDON_SLUGS.BULK_SMS,
-  );
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -55,40 +48,6 @@ export function BulkSmsShell() {
     },
     [pathname, router, searchParams],
   );
-
-  if (isLoading) {
-    return (
-      <>
-        <PageHeader
-          title="Bulk SMS"
-          description="Send SMS reminders and announcements to tenants."
-        />
-        <Card>
-          <CardBody>
-            <p className="text-sm text-slate-500">Loading…</p>
-          </CardBody>
-        </Card>
-      </>
-    );
-  }
-
-  if (!hasAccess) {
-    return (
-      <>
-        <PageHeader
-          title="Bulk SMS"
-          description="Send SMS reminders and announcements to tenants."
-        />
-        <AddonSubscriptionPrompt
-          name="Bulk SMS"
-          description="Install the free Bulk SMS addon to compose messages, manage phone groups, and top up your SMS wallet."
-          needsRenewal={needsRenewal}
-          addonSlug={ADDON_SLUGS.BULK_SMS}
-          icon={<MessageSquare className="h-5 w-5" />}
-        />
-      </>
-    );
-  }
 
   return (
     <>

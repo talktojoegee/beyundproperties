@@ -11,7 +11,8 @@
       "cache": true,
       "options": {
         "cwd": "apps/web",
-        "command": "NODE_ENV=production next build"
+        "commands": ["NODE_ENV=production next build"],
+        "parallel": false
       },
       "outputs": ["{projectRoot}/.next"]
     }

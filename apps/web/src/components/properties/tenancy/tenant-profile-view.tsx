@@ -7,7 +7,13 @@ import {
   RESIDENT_TITLES,
   formatNigeriaFriendlyDate,
 } from '@saas/constants';
-import { useLeases, useResident, useUpdateResident } from '@saas/hooks';
+import {
+  useDeleteResidentPhoto,
+  useLeases,
+  useResident,
+  useUpdateResident,
+  useUploadResidentPhoto,
+} from '@saas/hooks';
 import { LeaseDto, ResidentProfileDto } from '@saas/types';
 import {
   CreateResidentInput,
@@ -43,7 +49,11 @@ import { useMemo, useState } from 'react';
 import { LeaseInvoicePanel } from './lease-payment-history';
 import { RecordLeasePaymentDialog } from './record-lease-payment-dialog';
 import { SendTenantReminderDialog } from './send-tenant-reminder-dialog';
+import { TenantDocumentsCard } from './tenant-documents-card';
+import { TenantMaintenanceCard } from './tenant-maintenance-card';
+import { TenantPortalAccessCard } from './tenant-portal-access-card';
 import { TenantRegistrationForm } from './tenant-registration-form';
+import { resolveTenantPhotoUrl } from '../../../lib/property-utils';
 import {
   LeaseStatusBadge,
   formatLeaseAmount,
@@ -165,6 +175,8 @@ export function TenantProfileView({ tenantId }: { tenantId: string }) {
     limit: 50,
   });
   const updateResident = useUpdateResident();
+  const uploadPhoto = useUploadResidentPhoto();
+  const deletePhoto = useDeleteResidentPhoto();
   const [paymentLease, setPaymentLease] = useState<LeaseDto | null>(null);
   const [reminderOpen, setReminderOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
@@ -198,12 +210,20 @@ export function TenantProfileView({ tenantId }: { tenantId: string }) {
   const selectedLease =
     leases.find((lease) => lease.id === selectedLeaseId) ?? null;
 
-  async function handleUpdate(values: CreateResidentInput) {
+  async function handleUpdate(
+    values: CreateResidentInput,
+    photo?: File | null,
+  ) {
     try {
       await updateResident.mutateAsync({
         id: tenantId,
         input: values,
       });
+      if (photo) {
+        await uploadPhoto.mutateAsync({ residentId: tenantId, file: photo });
+      } else if (photo === null && tenant?.profile.photoUrl) {
+        await deletePhoto.mutateAsync(tenantId);
+      }
       notifyTransactionSuccess(
         'Tenant updated',
         `${values.firstName} ${values.lastName}’s profile was saved.`,
@@ -269,9 +289,17 @@ export function TenantProfileView({ tenantId }: { tenantId: string }) {
       <Card>
         <CardBody className="p-6 sm:p-8">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-lg font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
-              {initials || '?'}
-            </div>
+            {resolveTenantPhotoUrl(profile.photoUrl) ? (
+              <img
+                src={resolveTenantPhotoUrl(profile.photoUrl) ?? ''}
+                alt={name}
+                className="h-16 w-16 shrink-0 rounded-xl object-cover"
+              />
+            ) : (
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-lg font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                {initials || '?'}
+              </div>
+            )}
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
@@ -331,6 +359,12 @@ export function TenantProfileView({ tenantId }: { tenantId: string }) {
           </div>
         </CardBody>
       </Card>
+
+      <TenantPortalAccessCard residentId={tenantId} />
+
+      <TenantDocumentsCard residentId={tenantId} />
+
+      <TenantMaintenanceCard residentId={tenantId} />
 
       <div className="grid gap-6 xl:grid-cols-2">
         <ProfileSection title="Personal information">
@@ -586,8 +620,13 @@ export function TenantProfileView({ tenantId }: { tenantId: string }) {
         <TenantRegistrationForm
           key={tenant.id}
           initialValues={residentDtoToRegistrationForm(tenant)}
+          existingPhotoUrl={tenant.profile.photoUrl}
           onSubmit={handleUpdate}
-          isSubmitting={updateResident.isPending}
+          isSubmitting={
+            updateResident.isPending ||
+            uploadPhoto.isPending ||
+            deletePhoto.isPending
+          }
           onCancel={() => setEditOpen(false)}
           submitLabel="Save changes"
           submittingLabel="Saving…"

@@ -30,3 +30,12 @@ export function subscribeRequestProgress(listener: RequestProgressListener) {
 export function getActiveRequestCount() {
   return activeRequestCount;
 }
+
+/** Clears a stuck in-flight counter (e.g. aborted or timed-out fetches). */
+export function resetRequestProgress() {
+  if (activeRequestCount === 0) {
+    return;
+  }
+  activeRequestCount = 0;
+  notifyListeners();
+}

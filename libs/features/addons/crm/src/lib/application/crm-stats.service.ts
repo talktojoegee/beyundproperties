@@ -1,10 +1,15 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '@saas/database';
+import { TtlCache } from '@saas/utils';
 import { CrmLeadService } from './crm-lead.service';
 import { CrmPipelineStageService } from './crm-pipeline-stage.service';
 
+const STATS_TTL_MS = 60_000;
+
 @Injectable()
 export class CrmStatsService {
+  private readonly statsCache = new TtlCache<unknown>(STATS_TTL_MS);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly leads: CrmLeadService,
@@ -12,6 +17,18 @@ export class CrmStatsService {
   ) {}
 
   async getStats(tenantId: string) {
+    const cacheKey = `crm-stats:${tenantId}`;
+    const cached = this.statsCache.get(cacheKey);
+    if (cached) {
+      return cached;
+    }
+
+    const stats = await this.computeStats(tenantId);
+    this.statsCache.set(cacheKey, stats);
+    return stats;
+  }
+
+  private async computeStats(tenantId: string) {
     await this.pipelineStages.ensureDefaults(tenantId);
 
     const startOfMonth = new Date();

@@ -63,8 +63,25 @@ const nextConfig = {
   turbopack: {
     root: workspaceRoot,
   },
+  // Next 16.2 restores Turbopack's dev cache and then leaks PostCSS workers
+  // until the machine runs out of memory. Keep this off in dev.
+  experimental: {
+    turbopackFileSystemCacheForDev: false,
+  },
   images: {
     remotePatterns: buildImageRemotePatterns(),
+  },
+  async rewrites() {
+    return [
+      {
+        source: '/properties',
+        destination: '/dashboard/properties',
+      },
+      {
+        source: '/properties/:path*',
+        destination: '/dashboard/properties/:path*',
+      },
+    ];
   },
   // Temporary escape hatch for production Docker images while UI type debt is cleaned up.
   // Set NEXT_IGNORE_BUILD_ERRORS=1 in the image build only — keep local `next build` strict by default.

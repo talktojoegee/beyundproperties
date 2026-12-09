@@ -86,6 +86,16 @@ export const createUnitSchema = z.object({
 
 export const updateUnitSchema = createUnitSchema.partial();
 
+export const listBuildingsSchema = paginationSchema.extend({
+  propertyId: z.string().uuid().optional(),
+});
+
+export const listUnitsSchema = paginationSchema.extend({
+  status: z.enum(['vacant', 'occupied', 'maintenance']).optional(),
+  propertyId: z.string().uuid().optional(),
+  buildingId: z.string().uuid().optional(),
+});
+
 export const createOwnerSchema = z.object({
   firstName: z.string().min(1).max(100),
   lastName: z.string().min(1).max(100),
@@ -411,6 +421,9 @@ export type BulkImportPropertiesInput = z.infer<
 >;
 export type CreateBuildingInput = z.infer<typeof createBuildingSchema>;
 export type CreateUnitInput = z.infer<typeof createUnitSchema>;
+export type UpdateUnitInput = z.infer<typeof updateUnitSchema>;
+export type ListBuildingsQuery = z.infer<typeof listBuildingsSchema>;
+export type ListUnitsQuery = z.infer<typeof listUnitsSchema>;
 export type CreateOwnerInput = z.infer<typeof createOwnerSchema>;
 export type CreateLeaseInput = z.infer<typeof createLeaseSchema>;
 export type UpdateLeaseInput = z.infer<typeof updateLeaseSchema>;

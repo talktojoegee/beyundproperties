@@ -32,12 +32,20 @@ import {
   updatePropertyEstateSchema,
 } from '@saas/validation';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Building2, Eye, MapPin, Pencil, Plus, Search, Trash2 } from 'lucide-react';
+import {
+  Building2,
+  Eye,
+  MapPin,
+  Pencil,
+  Plus,
+  Search,
+  Trash2,
+} from 'lucide-react';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { PropertyEstatesEmptyState } from '../../../../components/properties/property-estates-empty-state';
-import { PropertiesAddonGate } from '../../../../components/properties/properties-addon-gate';
+import { EstatesAddonGate } from '../../../../components/properties/estates-addon-gate';
 
 type EstateModalMode = 'create' | 'edit';
 
@@ -166,7 +174,7 @@ export default function PropertyEstatesPage() {
   }
 
   return (
-    <PropertiesAddonGate
+    <EstatesAddonGate
       title="Estates / Communities"
       description="Group properties into estates, communities, and developments"
       action={
@@ -270,7 +278,10 @@ export default function PropertyEstatesPage() {
               </thead>
               <tbody>
                 {(data?.data.length ?? 0) === 0 ? (
-                  <EmptyRow colSpan={6} message="No estates match your search." />
+                  <EmptyRow
+                    colSpan={6}
+                    message="No estates match your search."
+                  />
                 ) : (
                   data?.data.map((estate, index) => (
                     <tr key={estate.id}>
@@ -302,7 +313,9 @@ export default function PropertyEstatesPage() {
                       </Td>
                       <Td>
                         <div className="flex items-center gap-1">
-                          <Link href={`/dashboard/properties/estates/${estate.id}`}>
+                          <Link
+                            href={`/dashboard/properties/estates/${estate.id}`}
+                          >
                             <Button
                               variant="ghost"
                               size="sm"
@@ -398,9 +411,7 @@ export default function PropertyEstatesPage() {
             <Button
               type="submit"
               disabled={
-                isSubmitting ||
-                createEstate.isPending ||
-                updateEstate.isPending
+                isSubmitting || createEstate.isPending || updateEstate.isPending
               }
             >
               {modalMode === 'create' ? 'Create estate' : 'Save changes'}
@@ -411,6 +422,6 @@ export default function PropertyEstatesPage() {
           </div>
         </form>
       </Dialog>
-    </PropertiesAddonGate>
+    </EstatesAddonGate>
   );
 }

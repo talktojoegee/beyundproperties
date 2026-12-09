@@ -18,9 +18,11 @@ export function CalendarAddonGate({
   children: ReactNode;
   action?: ReactNode;
 }) {
-  const { hasAccess: hasCalendar, needsRenewal, isLoading } = useAddonAccess(
-    ADDON_SLUGS.CALENDAR,
-  );
+  const {
+    hasAccess: hasCalendar,
+    needsRenewal,
+    isLoading,
+  } = useAddonAccess(ADDON_SLUGS.CALENDAR);
 
   if (isLoading) {
     return (

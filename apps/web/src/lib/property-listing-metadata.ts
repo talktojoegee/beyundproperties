@@ -185,11 +185,11 @@ export function getVideoEmbedUrl(url: string): string | null {
   return null;
 }
 
-export function getListingShareUrl(listingId: string): string {
+export function getListingShareUrl(slug: string): string {
   if (typeof window === 'undefined') {
-    return `/listings/${listingId}`;
+    return `/listings/${slug}`;
   }
-  return `${window.location.origin}/listings/${listingId}`;
+  return `${window.location.origin}/listings/${slug}`;
 }
 
 export function getExpiryProgress(
@@ -213,7 +213,10 @@ export function getExpiryProgress(
   return Math.min(100, Math.max(0, ((now - start) / (end - start)) * 100));
 }
 
-export function formatInspectionSlot(when: string, durationMinutes = 60): string {
+export function formatInspectionSlot(
+  when: string,
+  durationMinutes = 60,
+): string {
   const start = new Date(when);
   const end = new Date(start.getTime() + durationMinutes * 60 * 1000);
   const date = start.toLocaleDateString(undefined, {

@@ -4,9 +4,7 @@ import { ADDON_SLUGS, type AddonSlug } from './addon.constants';
 export const AUDIT_TRAIL_SOURCE_KEYS = [
   'property_ownership',
   'hr_employee',
-  'workflow',
   'ai_assistant',
-  'content_creator',
   'accounting_journal',
   'bulk_sms',
 ] as const;
@@ -16,9 +14,7 @@ export type AuditTrailSourceKey = (typeof AUDIT_TRAIL_SOURCE_KEYS)[number];
 export const AUDIT_TRAIL_SOURCE_LABELS: Record<AuditTrailSourceKey, string> = {
   property_ownership: 'Properties',
   hr_employee: 'HR',
-  workflow: 'Workflow',
   ai_assistant: 'AI Assistant',
-  content_creator: 'Content Creator',
   accounting_journal: 'Accounting',
   bulk_sms: 'Bulk SMS',
 };
@@ -38,9 +34,7 @@ export const ADDON_SLUG_TO_AUDIT_SOURCES: Partial<
   [ADDON_SLUGS.HR]: ['hr_employee'],
   [ADDON_SLUGS.LEAVE]: ['hr_employee'],
   [ADDON_SLUGS.PAYROLL]: ['hr_employee'],
-  [ADDON_SLUGS.WORKFLOW]: ['workflow'],
   [ADDON_SLUGS.AI_ASSISTANT]: ['ai_assistant'],
-  [ADDON_SLUGS.CONTENT_CREATOR]: ['content_creator'],
   [ADDON_SLUGS.ACCOUNTING]: ['accounting_journal'],
   [ADDON_SLUGS.BULK_SMS]: ['bulk_sms'],
 };
@@ -61,9 +55,7 @@ export function getDefaultAuditSourceLabel(
 export const LEGACY_MODULE_TO_ADDON_SLUG: Record<string, AddonSlug> = {
   properties: ADDON_SLUGS.PROPERTIES,
   hr: ADDON_SLUGS.HR,
-  workflow: ADDON_SLUGS.WORKFLOW,
   ai_assistant: ADDON_SLUGS.AI_ASSISTANT,
-  content_creator: ADDON_SLUGS.CONTENT_CREATOR,
   accounting: ADDON_SLUGS.ACCOUNTING,
 };
 

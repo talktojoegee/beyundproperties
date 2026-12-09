@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  useAgentsStats,
   useCreatePropertyAgentAssignment,
   usePropertyAgentAssignments,
   usePropertyAgentsAll,
@@ -38,6 +39,7 @@ import {
   CommissionTriggerLabel,
   formatCommissionTerms,
 } from './agents-shared';
+import { AgentsAssignmentsStatCards } from './agents-section-stat-cards';
 
 function FormField({
   label,
@@ -88,6 +90,12 @@ export function AgentsAssignmentsPanel() {
   const { data: properties } = useProperties({ page: 1, limit: 100 });
   const createAssignment = useCreatePropertyAgentAssignment();
   const updateAssignment = useUpdatePropertyAgentAssignment();
+  const { data: stats, isPending: statsPending } = useAgentsStats();
+
+  function selectStatus(next: string) {
+    setStatus(next);
+    setPage(1);
+  }
 
   async function handleCreate() {
     await createAssignment.mutateAsync({
@@ -121,6 +129,12 @@ export function AgentsAssignmentsPanel() {
 
   return (
     <>
+      <AgentsAssignmentsStatCards
+        stats={stats}
+        loading={statsPending && !stats}
+        activeFilter={status}
+        onFilterChange={selectStatus}
+      />
       <Card>
         <CardBody className="border-b border-slate-200/80 dark:border-slate-700/80">
           <div className="flex flex-wrap items-end justify-between gap-3">

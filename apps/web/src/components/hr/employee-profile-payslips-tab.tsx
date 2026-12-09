@@ -16,33 +16,7 @@ import {
   Td,
   Th,
 } from '@saas/ui';
-import Link from 'next/link';
 import { useState } from 'react';
-
-function PremiumPlaceholder({
-  title,
-  description,
-}: {
-  title: string;
-  description: string;
-}) {
-  return (
-    <Card className="border-dashed border-slate-200 dark:border-slate-700">
-      <CardBody className="flex flex-col items-center justify-center py-14 text-center">
-        <p className="font-medium text-slate-900 dark:text-slate-100">
-          {title}
-        </p>
-        <p className="mt-2 max-w-md text-sm text-slate-500">{description}</p>
-        <Link
-          href="/dashboard/marketplace"
-          className="mt-4 text-sm font-medium text-brand-600"
-        >
-          View in marketplace
-        </Link>
-      </CardBody>
-    </Card>
-  );
-}
 
 function formatMoney(amount: number, currency: string) {
   return new Intl.NumberFormat(undefined, {
@@ -68,7 +42,7 @@ export function EmployeeProfilePayslipsTab({
   const { data, isLoading } = useHrEmployeePayslips(
     profile.id,
     { page, limit },
-    profile.entitlements.payroll,
+    true,
   );
 
   async function handleDownload(payslipId: string) {
@@ -78,15 +52,6 @@ export function EmployeeProfilePayslipsTab({
     } finally {
       setDownloadingPayslipId(null);
     }
-  }
-
-  if (!profile.entitlements.payroll) {
-    return (
-      <PremiumPlaceholder
-        title="Payroll add-on required"
-        description="Subscribe to Payroll to access payslips for this employee."
-      />
-    );
   }
 
   const rows = data?.data ?? [];
@@ -106,7 +71,9 @@ export function EmployeeProfilePayslipsTab({
           </div>
 
           {isLoading ? (
-            <p className="px-5 py-8 text-sm text-slate-500">Loading payslips…</p>
+            <p className="px-5 py-8 text-sm text-slate-500">
+              Loading payslips…
+            </p>
           ) : rows.length === 0 ? (
             <p className="px-5 py-10 text-center text-sm text-slate-500">
               No payslips yet.
@@ -135,9 +102,7 @@ export function EmployeeProfilePayslipsTab({
                       </Td>
                       <Td>{formatDisplayDate(row.payDate)}</Td>
                       <Td>{formatMoney(row.grossAmount, row.currency)}</Td>
-                      <Td>
-                        {formatMoney(row.payeAmount ?? 0, row.currency)}
-                      </Td>
+                      <Td>{formatMoney(row.payeAmount ?? 0, row.currency)}</Td>
                       <Td className="font-medium">
                         {formatMoney(row.netAmount, row.currency)}
                       </Td>
@@ -207,7 +172,8 @@ export function EmployeeProfilePayslipsTab({
                   {profile.firstName} {profile.lastName}
                 </p>
                 <p className="mt-1 text-sm text-slate-500">
-                  {profile.employeeNumber ?? profile.id.slice(0, 8).toUpperCase()}
+                  {profile.employeeNumber ??
+                    profile.id.slice(0, 8).toUpperCase()}
                 </p>
               </div>
               <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">

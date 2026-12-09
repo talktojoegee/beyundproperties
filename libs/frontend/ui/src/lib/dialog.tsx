@@ -12,7 +12,7 @@ export interface DialogProps {
   description?: string;
   children: ReactNode;
   className?: string;
-  size?: 'md' | 'lg' | 'xl' | '2xl';
+  size?: 'md' | 'lg' | 'xl' | '2xl' | '3xl';
 }
 
 const sizeClasses = {
@@ -20,6 +20,7 @@ const sizeClasses = {
   lg: 'max-w-2xl',
   xl: 'max-w-3xl',
   '2xl': 'max-w-4xl',
+  '3xl': 'max-w-5xl',
 };
 
 export function Dialog({

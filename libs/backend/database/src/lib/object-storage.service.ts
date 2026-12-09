@@ -177,6 +177,43 @@ export class ObjectStorageService {
     };
   }
 
+  /**
+   * Presigned PUT URL so clients can upload directly to S3 (no API memory buffer).
+   */
+  async createUploadPresignedUrl(
+    key: string,
+    contentType: string,
+    expiresIn = this.presignExpiresSeconds,
+  ): Promise<{
+    key: string;
+    filePath: string;
+    uploadUrl: string;
+    contentType: string;
+    expiresIn: number;
+    publicUrl: string;
+  }> {
+    this.assertConfigured();
+    const normalizedKey = key.replace(/^\//, '');
+    const uploadUrl = await getSignedUrl(
+      this.client!,
+      new PutObjectCommand({
+        Bucket: this.bucket!,
+        Key: normalizedKey,
+        ContentType: contentType,
+      }),
+      { expiresIn },
+    );
+    const filePath = this.toStoredFilePath(normalizedKey);
+    return {
+      key: normalizedKey,
+      filePath,
+      uploadUrl,
+      contentType,
+      expiresIn,
+      publicUrl: this.resolvePublicUrl(filePath),
+    };
+  }
+
   async putTenantObject(
     tenantId: string,
     category: string,

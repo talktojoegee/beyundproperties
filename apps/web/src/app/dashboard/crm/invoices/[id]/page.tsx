@@ -285,8 +285,7 @@ export default function CrmInvoiceDetailPage() {
               <Table>
                 <thead>
                   <tr>
-                    <Th>Item</Th>
-                    <Th className="hidden sm:table-cell">Description</Th>
+                    <Th>Description</Th>
                     <Th>Qty</Th>
                     <Th>Unit</Th>
                     <Th className="hidden md:table-cell">Disc.</Th>
@@ -296,31 +295,14 @@ export default function CrmInvoiceDetailPage() {
                 </thead>
                 <tbody>
                   {(invoice.lineItems?.length ?? 0) === 0 ? (
-                    <EmptyRow colSpan={7} message="No line items" />
+                    <EmptyRow colSpan={6} message="No line items" />
                   ) : (
                     invoice.lineItems?.map((item) => (
                       <tr key={item.id}>
                         <Td>
-                          {item.productId ? (
-                            <Link
-                              href={`/dashboard/crm/inventory/products/${item.productId}`}
-                              className="font-medium text-brand-600 hover:text-brand-700"
-                            >
-                              {item.productName ?? item.description}
-                            </Link>
-                          ) : (
-                            <span className="font-medium">
-                              {item.description}
-                            </span>
-                          )}
-                          {item.productSku ? (
-                            <p className="text-xs text-slate-500">
-                              {item.productSku}
-                            </p>
-                          ) : null}
-                        </Td>
-                        <Td className="hidden sm:table-cell">
-                          {item.description}
+                          <span className="font-medium">
+                            {item.description}
+                          </span>
                         </Td>
                         <Td>{item.quantity}</Td>
                         <Td>
@@ -409,10 +391,6 @@ export default function CrmInvoiceDetailPage() {
               <div>
                 <p className="text-xs text-slate-500">Raised by</p>
                 <p className="font-medium">{invoice.createdByName ?? '—'}</p>
-              </div>
-              <div>
-                <p className="text-xs text-slate-500">Location</p>
-                <p className="font-medium">{invoice.locationName ?? '—'}</p>
               </div>
               <div>
                 <p className="text-xs text-slate-500">Created</p>

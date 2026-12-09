@@ -22,6 +22,6 @@ import { PayrollController } from './presentation/payroll.controller';
     PayrollService,
     SalaryStructureService,
   ],
-  exports: [payrollAddonProvider],
+  exports: [payrollAddonProvider, PayrollService],
 })
 export class AddonPayrollModule {}

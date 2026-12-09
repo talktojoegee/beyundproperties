@@ -8,11 +8,13 @@ import {
 import { PasswordService } from '@saas/auth';
 import { Prisma, PrismaService } from '@saas/database';
 import {
+  CompleteTenantMediaFilesInput,
   CreateEmployeeMediaFolderInput,
   CreateTenantMediaShareInput,
   ListEmployeeMediaInput,
   ListTenantMediaSharesInput,
   LockEmployeeMediaInput,
+  PresignTenantMediaFilesInput,
   UpdateEmployeeMediaFolderInput,
 } from '@saas/validation';
 import {
@@ -425,6 +427,66 @@ export class TenantMediaService {
       created.push(this.fileToDto(row, undefined, tenantId));
     }
 
+    return created;
+  }
+
+  async presignUploads(
+    tenantId: string,
+    input: PresignTenantMediaFilesInput,
+    permissions: MediaPermissions,
+  ) {
+    this.assertUpload(permissions);
+    if (input.folderId) {
+      await this.requireFolder(tenantId, input.folderId);
+    }
+
+    const uploads = [];
+    for (const file of input.files) {
+      uploads.push(
+        await this.storage.createTenantPresignedUpload(
+          tenantId,
+          file.fileName,
+          file.contentType,
+          file.size,
+        ),
+      );
+    }
+    return { folderId: input.folderId ?? null, uploads };
+  }
+
+  async completePresignedUploads(
+    tenantId: string,
+    viewerUserId: string,
+    input: CompleteTenantMediaFilesInput,
+    permissions: MediaPermissions,
+  ) {
+    this.assertUpload(permissions);
+    const folderId = input.folderId ?? null;
+    if (folderId) {
+      await this.requireFolder(tenantId, folderId);
+    }
+
+    const created = [];
+    for (const file of input.files) {
+      this.storage.assertTenantMediaPath(tenantId, file.filePath);
+      const mimeType = this.storage.validateMeta(
+        file.fileName,
+        file.contentType,
+        file.size,
+      );
+      const row = await this.prisma.tenantMediaFile.create({
+        data: {
+          tenantId,
+          folderId,
+          uploadedByUserId: viewerUserId,
+          fileName: file.fileName.trim(),
+          filePath: file.filePath,
+          mimeType,
+          fileSize: file.size,
+        },
+      });
+      created.push(this.fileToDto(row, undefined, tenantId));
+    }
     return created;
   }
 

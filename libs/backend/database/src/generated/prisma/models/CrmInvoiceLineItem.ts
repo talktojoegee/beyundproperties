@@ -47,7 +47,6 @@ export type CrmInvoiceLineItemSumAggregateOutputType = {
 export type CrmInvoiceLineItemMinAggregateOutputType = {
   id: string | null
   invoiceId: string | null
-  productId: string | null
   description: string | null
   quantity: runtime.Decimal | null
   unitPrice: runtime.Decimal | null
@@ -60,7 +59,6 @@ export type CrmInvoiceLineItemMinAggregateOutputType = {
 export type CrmInvoiceLineItemMaxAggregateOutputType = {
   id: string | null
   invoiceId: string | null
-  productId: string | null
   description: string | null
   quantity: runtime.Decimal | null
   unitPrice: runtime.Decimal | null
@@ -73,7 +71,6 @@ export type CrmInvoiceLineItemMaxAggregateOutputType = {
 export type CrmInvoiceLineItemCountAggregateOutputType = {
   id: number
   invoiceId: number
-  productId: number
   description: number
   quantity: number
   unitPrice: number
@@ -106,7 +103,6 @@ export type CrmInvoiceLineItemSumAggregateInputType = {
 export type CrmInvoiceLineItemMinAggregateInputType = {
   id?: true
   invoiceId?: true
-  productId?: true
   description?: true
   quantity?: true
   unitPrice?: true
@@ -119,7 +115,6 @@ export type CrmInvoiceLineItemMinAggregateInputType = {
 export type CrmInvoiceLineItemMaxAggregateInputType = {
   id?: true
   invoiceId?: true
-  productId?: true
   description?: true
   quantity?: true
   unitPrice?: true
@@ -132,7 +127,6 @@ export type CrmInvoiceLineItemMaxAggregateInputType = {
 export type CrmInvoiceLineItemCountAggregateInputType = {
   id?: true
   invoiceId?: true
-  productId?: true
   description?: true
   quantity?: true
   unitPrice?: true
@@ -232,7 +226,6 @@ export type CrmInvoiceLineItemGroupByArgs<ExtArgs extends runtime.Types.Extensio
 export type CrmInvoiceLineItemGroupByOutputType = {
   id: string
   invoiceId: string
-  productId: string | null
   description: string
   quantity: runtime.Decimal
   unitPrice: runtime.Decimal
@@ -268,7 +261,6 @@ export type CrmInvoiceLineItemWhereInput = {
   NOT?: Prisma.CrmInvoiceLineItemWhereInput | Prisma.CrmInvoiceLineItemWhereInput[]
   id?: Prisma.UuidFilter<"CrmInvoiceLineItem"> | string
   invoiceId?: Prisma.UuidFilter<"CrmInvoiceLineItem"> | string
-  productId?: Prisma.UuidNullableFilter<"CrmInvoiceLineItem"> | string | null
   description?: Prisma.StringFilter<"CrmInvoiceLineItem"> | string
   quantity?: Prisma.DecimalFilter<"CrmInvoiceLineItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFilter<"CrmInvoiceLineItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -277,13 +269,11 @@ export type CrmInvoiceLineItemWhereInput = {
   lineTotal?: Prisma.DecimalFilter<"CrmInvoiceLineItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   sortOrder?: Prisma.IntFilter<"CrmInvoiceLineItem"> | number
   invoice?: Prisma.XOR<Prisma.CrmInvoiceScalarRelationFilter, Prisma.CrmInvoiceWhereInput>
-  product?: Prisma.XOR<Prisma.CrmProductNullableScalarRelationFilter, Prisma.CrmProductWhereInput> | null
 }
 
 export type CrmInvoiceLineItemOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   invoiceId?: Prisma.SortOrder
-  productId?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
@@ -292,7 +282,6 @@ export type CrmInvoiceLineItemOrderByWithRelationInput = {
   lineTotal?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   invoice?: Prisma.CrmInvoiceOrderByWithRelationInput
-  product?: Prisma.CrmProductOrderByWithRelationInput
 }
 
 export type CrmInvoiceLineItemWhereUniqueInput = Prisma.AtLeast<{
@@ -301,7 +290,6 @@ export type CrmInvoiceLineItemWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.CrmInvoiceLineItemWhereInput[]
   NOT?: Prisma.CrmInvoiceLineItemWhereInput | Prisma.CrmInvoiceLineItemWhereInput[]
   invoiceId?: Prisma.UuidFilter<"CrmInvoiceLineItem"> | string
-  productId?: Prisma.UuidNullableFilter<"CrmInvoiceLineItem"> | string | null
   description?: Prisma.StringFilter<"CrmInvoiceLineItem"> | string
   quantity?: Prisma.DecimalFilter<"CrmInvoiceLineItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFilter<"CrmInvoiceLineItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -310,13 +298,11 @@ export type CrmInvoiceLineItemWhereUniqueInput = Prisma.AtLeast<{
   lineTotal?: Prisma.DecimalFilter<"CrmInvoiceLineItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   sortOrder?: Prisma.IntFilter<"CrmInvoiceLineItem"> | number
   invoice?: Prisma.XOR<Prisma.CrmInvoiceScalarRelationFilter, Prisma.CrmInvoiceWhereInput>
-  product?: Prisma.XOR<Prisma.CrmProductNullableScalarRelationFilter, Prisma.CrmProductWhereInput> | null
 }, "id">
 
 export type CrmInvoiceLineItemOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   invoiceId?: Prisma.SortOrder
-  productId?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
@@ -337,7 +323,6 @@ export type CrmInvoiceLineItemScalarWhereWithAggregatesInput = {
   NOT?: Prisma.CrmInvoiceLineItemScalarWhereWithAggregatesInput | Prisma.CrmInvoiceLineItemScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"CrmInvoiceLineItem"> | string
   invoiceId?: Prisma.UuidWithAggregatesFilter<"CrmInvoiceLineItem"> | string
-  productId?: Prisma.UuidNullableWithAggregatesFilter<"CrmInvoiceLineItem"> | string | null
   description?: Prisma.StringWithAggregatesFilter<"CrmInvoiceLineItem"> | string
   quantity?: Prisma.DecimalWithAggregatesFilter<"CrmInvoiceLineItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalWithAggregatesFilter<"CrmInvoiceLineItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -357,13 +342,11 @@ export type CrmInvoiceLineItemCreateInput = {
   lineTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   sortOrder?: number
   invoice: Prisma.CrmInvoiceCreateNestedOneWithoutLineItemsInput
-  product?: Prisma.CrmProductCreateNestedOneWithoutLineItemsInput
 }
 
 export type CrmInvoiceLineItemUncheckedCreateInput = {
   id?: string
   invoiceId: string
-  productId?: string | null
   description: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -383,13 +366,11 @@ export type CrmInvoiceLineItemUpdateInput = {
   lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   invoice?: Prisma.CrmInvoiceUpdateOneRequiredWithoutLineItemsNestedInput
-  product?: Prisma.CrmProductUpdateOneWithoutLineItemsNestedInput
 }
 
 export type CrmInvoiceLineItemUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceId?: Prisma.StringFieldUpdateOperationsInput | string
-  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -402,7 +383,6 @@ export type CrmInvoiceLineItemUncheckedUpdateInput = {
 export type CrmInvoiceLineItemCreateManyInput = {
   id?: string
   invoiceId: string
-  productId?: string | null
   description: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -426,7 +406,6 @@ export type CrmInvoiceLineItemUpdateManyMutationInput = {
 export type CrmInvoiceLineItemUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceId?: Prisma.StringFieldUpdateOperationsInput | string
-  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -449,7 +428,6 @@ export type CrmInvoiceLineItemOrderByRelationAggregateInput = {
 export type CrmInvoiceLineItemCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   invoiceId?: Prisma.SortOrder
-  productId?: Prisma.SortOrder
   description?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
@@ -471,7 +449,6 @@ export type CrmInvoiceLineItemAvgOrderByAggregateInput = {
 export type CrmInvoiceLineItemMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   invoiceId?: Prisma.SortOrder
-  productId?: Prisma.SortOrder
   description?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
@@ -484,7 +461,6 @@ export type CrmInvoiceLineItemMaxOrderByAggregateInput = {
 export type CrmInvoiceLineItemMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   invoiceId?: Prisma.SortOrder
-  productId?: Prisma.SortOrder
   description?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
@@ -545,48 +521,6 @@ export type CrmInvoiceLineItemUncheckedUpdateManyWithoutInvoiceNestedInput = {
   deleteMany?: Prisma.CrmInvoiceLineItemScalarWhereInput | Prisma.CrmInvoiceLineItemScalarWhereInput[]
 }
 
-export type CrmInvoiceLineItemCreateNestedManyWithoutProductInput = {
-  create?: Prisma.XOR<Prisma.CrmInvoiceLineItemCreateWithoutProductInput, Prisma.CrmInvoiceLineItemUncheckedCreateWithoutProductInput> | Prisma.CrmInvoiceLineItemCreateWithoutProductInput[] | Prisma.CrmInvoiceLineItemUncheckedCreateWithoutProductInput[]
-  connectOrCreate?: Prisma.CrmInvoiceLineItemCreateOrConnectWithoutProductInput | Prisma.CrmInvoiceLineItemCreateOrConnectWithoutProductInput[]
-  createMany?: Prisma.CrmInvoiceLineItemCreateManyProductInputEnvelope
-  connect?: Prisma.CrmInvoiceLineItemWhereUniqueInput | Prisma.CrmInvoiceLineItemWhereUniqueInput[]
-}
-
-export type CrmInvoiceLineItemUncheckedCreateNestedManyWithoutProductInput = {
-  create?: Prisma.XOR<Prisma.CrmInvoiceLineItemCreateWithoutProductInput, Prisma.CrmInvoiceLineItemUncheckedCreateWithoutProductInput> | Prisma.CrmInvoiceLineItemCreateWithoutProductInput[] | Prisma.CrmInvoiceLineItemUncheckedCreateWithoutProductInput[]
-  connectOrCreate?: Prisma.CrmInvoiceLineItemCreateOrConnectWithoutProductInput | Prisma.CrmInvoiceLineItemCreateOrConnectWithoutProductInput[]
-  createMany?: Prisma.CrmInvoiceLineItemCreateManyProductInputEnvelope
-  connect?: Prisma.CrmInvoiceLineItemWhereUniqueInput | Prisma.CrmInvoiceLineItemWhereUniqueInput[]
-}
-
-export type CrmInvoiceLineItemUpdateManyWithoutProductNestedInput = {
-  create?: Prisma.XOR<Prisma.CrmInvoiceLineItemCreateWithoutProductInput, Prisma.CrmInvoiceLineItemUncheckedCreateWithoutProductInput> | Prisma.CrmInvoiceLineItemCreateWithoutProductInput[] | Prisma.CrmInvoiceLineItemUncheckedCreateWithoutProductInput[]
-  connectOrCreate?: Prisma.CrmInvoiceLineItemCreateOrConnectWithoutProductInput | Prisma.CrmInvoiceLineItemCreateOrConnectWithoutProductInput[]
-  upsert?: Prisma.CrmInvoiceLineItemUpsertWithWhereUniqueWithoutProductInput | Prisma.CrmInvoiceLineItemUpsertWithWhereUniqueWithoutProductInput[]
-  createMany?: Prisma.CrmInvoiceLineItemCreateManyProductInputEnvelope
-  set?: Prisma.CrmInvoiceLineItemWhereUniqueInput | Prisma.CrmInvoiceLineItemWhereUniqueInput[]
-  disconnect?: Prisma.CrmInvoiceLineItemWhereUniqueInput | Prisma.CrmInvoiceLineItemWhereUniqueInput[]
-  delete?: Prisma.CrmInvoiceLineItemWhereUniqueInput | Prisma.CrmInvoiceLineItemWhereUniqueInput[]
-  connect?: Prisma.CrmInvoiceLineItemWhereUniqueInput | Prisma.CrmInvoiceLineItemWhereUniqueInput[]
-  update?: Prisma.CrmInvoiceLineItemUpdateWithWhereUniqueWithoutProductInput | Prisma.CrmInvoiceLineItemUpdateWithWhereUniqueWithoutProductInput[]
-  updateMany?: Prisma.CrmInvoiceLineItemUpdateManyWithWhereWithoutProductInput | Prisma.CrmInvoiceLineItemUpdateManyWithWhereWithoutProductInput[]
-  deleteMany?: Prisma.CrmInvoiceLineItemScalarWhereInput | Prisma.CrmInvoiceLineItemScalarWhereInput[]
-}
-
-export type CrmInvoiceLineItemUncheckedUpdateManyWithoutProductNestedInput = {
-  create?: Prisma.XOR<Prisma.CrmInvoiceLineItemCreateWithoutProductInput, Prisma.CrmInvoiceLineItemUncheckedCreateWithoutProductInput> | Prisma.CrmInvoiceLineItemCreateWithoutProductInput[] | Prisma.CrmInvoiceLineItemUncheckedCreateWithoutProductInput[]
-  connectOrCreate?: Prisma.CrmInvoiceLineItemCreateOrConnectWithoutProductInput | Prisma.CrmInvoiceLineItemCreateOrConnectWithoutProductInput[]
-  upsert?: Prisma.CrmInvoiceLineItemUpsertWithWhereUniqueWithoutProductInput | Prisma.CrmInvoiceLineItemUpsertWithWhereUniqueWithoutProductInput[]
-  createMany?: Prisma.CrmInvoiceLineItemCreateManyProductInputEnvelope
-  set?: Prisma.CrmInvoiceLineItemWhereUniqueInput | Prisma.CrmInvoiceLineItemWhereUniqueInput[]
-  disconnect?: Prisma.CrmInvoiceLineItemWhereUniqueInput | Prisma.CrmInvoiceLineItemWhereUniqueInput[]
-  delete?: Prisma.CrmInvoiceLineItemWhereUniqueInput | Prisma.CrmInvoiceLineItemWhereUniqueInput[]
-  connect?: Prisma.CrmInvoiceLineItemWhereUniqueInput | Prisma.CrmInvoiceLineItemWhereUniqueInput[]
-  update?: Prisma.CrmInvoiceLineItemUpdateWithWhereUniqueWithoutProductInput | Prisma.CrmInvoiceLineItemUpdateWithWhereUniqueWithoutProductInput[]
-  updateMany?: Prisma.CrmInvoiceLineItemUpdateManyWithWhereWithoutProductInput | Prisma.CrmInvoiceLineItemUpdateManyWithWhereWithoutProductInput[]
-  deleteMany?: Prisma.CrmInvoiceLineItemScalarWhereInput | Prisma.CrmInvoiceLineItemScalarWhereInput[]
-}
-
 export type CrmInvoiceLineItemCreateWithoutInvoiceInput = {
   id?: string
   description: string
@@ -596,12 +530,10 @@ export type CrmInvoiceLineItemCreateWithoutInvoiceInput = {
   taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   sortOrder?: number
-  product?: Prisma.CrmProductCreateNestedOneWithoutLineItemsInput
 }
 
 export type CrmInvoiceLineItemUncheckedCreateWithoutInvoiceInput = {
   id?: string
-  productId?: string | null
   description: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -643,7 +575,6 @@ export type CrmInvoiceLineItemScalarWhereInput = {
   NOT?: Prisma.CrmInvoiceLineItemScalarWhereInput | Prisma.CrmInvoiceLineItemScalarWhereInput[]
   id?: Prisma.UuidFilter<"CrmInvoiceLineItem"> | string
   invoiceId?: Prisma.UuidFilter<"CrmInvoiceLineItem"> | string
-  productId?: Prisma.UuidNullableFilter<"CrmInvoiceLineItem"> | string | null
   description?: Prisma.StringFilter<"CrmInvoiceLineItem"> | string
   quantity?: Prisma.DecimalFilter<"CrmInvoiceLineItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFilter<"CrmInvoiceLineItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -653,59 +584,8 @@ export type CrmInvoiceLineItemScalarWhereInput = {
   sortOrder?: Prisma.IntFilter<"CrmInvoiceLineItem"> | number
 }
 
-export type CrmInvoiceLineItemCreateWithoutProductInput = {
-  id?: string
-  description: string
-  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  lineTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
-  sortOrder?: number
-  invoice: Prisma.CrmInvoiceCreateNestedOneWithoutLineItemsInput
-}
-
-export type CrmInvoiceLineItemUncheckedCreateWithoutProductInput = {
-  id?: string
-  invoiceId: string
-  description: string
-  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  lineTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
-  sortOrder?: number
-}
-
-export type CrmInvoiceLineItemCreateOrConnectWithoutProductInput = {
-  where: Prisma.CrmInvoiceLineItemWhereUniqueInput
-  create: Prisma.XOR<Prisma.CrmInvoiceLineItemCreateWithoutProductInput, Prisma.CrmInvoiceLineItemUncheckedCreateWithoutProductInput>
-}
-
-export type CrmInvoiceLineItemCreateManyProductInputEnvelope = {
-  data: Prisma.CrmInvoiceLineItemCreateManyProductInput | Prisma.CrmInvoiceLineItemCreateManyProductInput[]
-  skipDuplicates?: boolean
-}
-
-export type CrmInvoiceLineItemUpsertWithWhereUniqueWithoutProductInput = {
-  where: Prisma.CrmInvoiceLineItemWhereUniqueInput
-  update: Prisma.XOR<Prisma.CrmInvoiceLineItemUpdateWithoutProductInput, Prisma.CrmInvoiceLineItemUncheckedUpdateWithoutProductInput>
-  create: Prisma.XOR<Prisma.CrmInvoiceLineItemCreateWithoutProductInput, Prisma.CrmInvoiceLineItemUncheckedCreateWithoutProductInput>
-}
-
-export type CrmInvoiceLineItemUpdateWithWhereUniqueWithoutProductInput = {
-  where: Prisma.CrmInvoiceLineItemWhereUniqueInput
-  data: Prisma.XOR<Prisma.CrmInvoiceLineItemUpdateWithoutProductInput, Prisma.CrmInvoiceLineItemUncheckedUpdateWithoutProductInput>
-}
-
-export type CrmInvoiceLineItemUpdateManyWithWhereWithoutProductInput = {
-  where: Prisma.CrmInvoiceLineItemScalarWhereInput
-  data: Prisma.XOR<Prisma.CrmInvoiceLineItemUpdateManyMutationInput, Prisma.CrmInvoiceLineItemUncheckedUpdateManyWithoutProductInput>
-}
-
 export type CrmInvoiceLineItemCreateManyInvoiceInput = {
   id?: string
-  productId?: string | null
   description: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -724,12 +604,10 @@ export type CrmInvoiceLineItemUpdateWithoutInvoiceInput = {
   taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
-  product?: Prisma.CrmProductUpdateOneWithoutLineItemsNestedInput
 }
 
 export type CrmInvoiceLineItemUncheckedUpdateWithoutInvoiceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -741,55 +619,6 @@ export type CrmInvoiceLineItemUncheckedUpdateWithoutInvoiceInput = {
 
 export type CrmInvoiceLineItemUncheckedUpdateManyWithoutInvoiceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
-}
-
-export type CrmInvoiceLineItemCreateManyProductInput = {
-  id?: string
-  invoiceId: string
-  description: string
-  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  lineTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
-  sortOrder?: number
-}
-
-export type CrmInvoiceLineItemUpdateWithoutProductInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
-  invoice?: Prisma.CrmInvoiceUpdateOneRequiredWithoutLineItemsNestedInput
-}
-
-export type CrmInvoiceLineItemUncheckedUpdateWithoutProductInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceId?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
-}
-
-export type CrmInvoiceLineItemUncheckedUpdateManyWithoutProductInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  invoiceId?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -804,7 +633,6 @@ export type CrmInvoiceLineItemUncheckedUpdateManyWithoutProductInput = {
 export type CrmInvoiceLineItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   invoiceId?: boolean
-  productId?: boolean
   description?: boolean
   quantity?: boolean
   unitPrice?: boolean
@@ -813,13 +641,11 @@ export type CrmInvoiceLineItemSelect<ExtArgs extends runtime.Types.Extensions.In
   lineTotal?: boolean
   sortOrder?: boolean
   invoice?: boolean | Prisma.CrmInvoiceDefaultArgs<ExtArgs>
-  product?: boolean | Prisma.CrmInvoiceLineItem$productArgs<ExtArgs>
 }, ExtArgs["result"]["crmInvoiceLineItem"]>
 
 export type CrmInvoiceLineItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   invoiceId?: boolean
-  productId?: boolean
   description?: boolean
   quantity?: boolean
   unitPrice?: boolean
@@ -828,13 +654,11 @@ export type CrmInvoiceLineItemSelectCreateManyAndReturn<ExtArgs extends runtime.
   lineTotal?: boolean
   sortOrder?: boolean
   invoice?: boolean | Prisma.CrmInvoiceDefaultArgs<ExtArgs>
-  product?: boolean | Prisma.CrmInvoiceLineItem$productArgs<ExtArgs>
 }, ExtArgs["result"]["crmInvoiceLineItem"]>
 
 export type CrmInvoiceLineItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   invoiceId?: boolean
-  productId?: boolean
   description?: boolean
   quantity?: boolean
   unitPrice?: boolean
@@ -843,13 +667,11 @@ export type CrmInvoiceLineItemSelectUpdateManyAndReturn<ExtArgs extends runtime.
   lineTotal?: boolean
   sortOrder?: boolean
   invoice?: boolean | Prisma.CrmInvoiceDefaultArgs<ExtArgs>
-  product?: boolean | Prisma.CrmInvoiceLineItem$productArgs<ExtArgs>
 }, ExtArgs["result"]["crmInvoiceLineItem"]>
 
 export type CrmInvoiceLineItemSelectScalar = {
   id?: boolean
   invoiceId?: boolean
-  productId?: boolean
   description?: boolean
   quantity?: boolean
   unitPrice?: boolean
@@ -859,30 +681,25 @@ export type CrmInvoiceLineItemSelectScalar = {
   sortOrder?: boolean
 }
 
-export type CrmInvoiceLineItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "invoiceId" | "productId" | "description" | "quantity" | "unitPrice" | "discountAmount" | "taxAmount" | "lineTotal" | "sortOrder", ExtArgs["result"]["crmInvoiceLineItem"]>
+export type CrmInvoiceLineItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "invoiceId" | "description" | "quantity" | "unitPrice" | "discountAmount" | "taxAmount" | "lineTotal" | "sortOrder", ExtArgs["result"]["crmInvoiceLineItem"]>
 export type CrmInvoiceLineItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   invoice?: boolean | Prisma.CrmInvoiceDefaultArgs<ExtArgs>
-  product?: boolean | Prisma.CrmInvoiceLineItem$productArgs<ExtArgs>
 }
 export type CrmInvoiceLineItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   invoice?: boolean | Prisma.CrmInvoiceDefaultArgs<ExtArgs>
-  product?: boolean | Prisma.CrmInvoiceLineItem$productArgs<ExtArgs>
 }
 export type CrmInvoiceLineItemIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   invoice?: boolean | Prisma.CrmInvoiceDefaultArgs<ExtArgs>
-  product?: boolean | Prisma.CrmInvoiceLineItem$productArgs<ExtArgs>
 }
 
 export type $CrmInvoiceLineItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "CrmInvoiceLineItem"
   objects: {
     invoice: Prisma.$CrmInvoicePayload<ExtArgs>
-    product: Prisma.$CrmProductPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     invoiceId: string
-    productId: string | null
     description: string
     quantity: runtime.Decimal
     unitPrice: runtime.Decimal
@@ -1285,7 +1102,6 @@ readonly fields: CrmInvoiceLineItemFieldRefs;
 export interface Prisma__CrmInvoiceLineItemClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   invoice<T extends Prisma.CrmInvoiceDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CrmInvoiceDefaultArgs<ExtArgs>>): Prisma.Prisma__CrmInvoiceClient<runtime.Types.Result.GetResult<Prisma.$CrmInvoicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  product<T extends Prisma.CrmInvoiceLineItem$productArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CrmInvoiceLineItem$productArgs<ExtArgs>>): Prisma.Prisma__CrmProductClient<runtime.Types.Result.GetResult<Prisma.$CrmProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1317,7 +1133,6 @@ export interface Prisma__CrmInvoiceLineItemClient<T, Null = never, ExtArgs exten
 export interface CrmInvoiceLineItemFieldRefs {
   readonly id: Prisma.FieldRef<"CrmInvoiceLineItem", 'String'>
   readonly invoiceId: Prisma.FieldRef<"CrmInvoiceLineItem", 'String'>
-  readonly productId: Prisma.FieldRef<"CrmInvoiceLineItem", 'String'>
   readonly description: Prisma.FieldRef<"CrmInvoiceLineItem", 'String'>
   readonly quantity: Prisma.FieldRef<"CrmInvoiceLineItem", 'Decimal'>
   readonly unitPrice: Prisma.FieldRef<"CrmInvoiceLineItem", 'Decimal'>
@@ -1723,25 +1538,6 @@ export type CrmInvoiceLineItemDeleteManyArgs<ExtArgs extends runtime.Types.Exten
    * Limit how many CrmInvoiceLineItems to delete.
    */
   limit?: number
-}
-
-/**
- * CrmInvoiceLineItem.product
- */
-export type CrmInvoiceLineItem$productArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CrmProduct
-   */
-  select?: Prisma.CrmProductSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the CrmProduct
-   */
-  omit?: Prisma.CrmProductOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CrmProductInclude<ExtArgs> | null
-  where?: Prisma.CrmProductWhereInput
 }
 
 /**

@@ -1,11 +1,14 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import {
   AddonEntitlementStatus,
-  ADDON_SLUGS,
   addAddonBillingMonths,
   CORE_ADDON_SLUGS,
-  EXPIRED_ADDON_STATUSES,
   getAddonMarketing,
+  isCoreAddonSlug,
   isReadableAddonEntitlement,
   isWritableAddonEntitlement,
   parseAddonBillingConfig,
@@ -16,6 +19,8 @@ import { Prisma, PrismaService } from '@saas/database';
 import { AddonCatalogItem, TenantAddonSummary } from '@saas/domain-marketplace';
 import {
   ListPlatformAddonCatalogQuery,
+  UpdateAddonDependenciesInput,
+  UpdateAddonDetailsInput,
   UpdateAddonPricingInput,
 } from '@saas/validation';
 
@@ -74,7 +79,7 @@ export class AddonCatalogService {
     return addons.map((addon) => ({
       slug: addon.slug,
       name: addon.name,
-      price: addon.isCore ? 0 : Number(addon.price) || 0,
+      price: Number(addon.price) || 0,
       isCore: addon.isCore,
     }));
   }
@@ -155,18 +160,16 @@ export class AddonCatalogService {
     await this.persistExpiredAddonStatuses(rows);
     await this.persistMissingPaidPeriodEnds(rows);
 
-    return rows
-      .filter((row) => {
-        if (
-          CORE_ADDON_SLUGS.includes(
-            row.addon.slug as (typeof CORE_ADDON_SLUGS)[number],
-          )
-        ) {
-          return !EXPIRED_ADDON_STATUSES.has(row.status);
-        }
-        return isReadableAddonEntitlement(this.toEntitlementDates(row));
-      })
-      .map((row) => row.addon.slug);
+    const slugs = new Set<string>(CORE_ADDON_SLUGS);
+    for (const row of rows) {
+      if (isCoreAddonSlug(row.addon.slug)) {
+        continue;
+      }
+      if (isReadableAddonEntitlement(this.toEntitlementDates(row))) {
+        slugs.add(row.addon.slug);
+      }
+    }
+    return Array.from(slugs);
   }
 
   isReadableStatus(
@@ -355,9 +358,6 @@ export class AddonCatalogService {
       ...new Set([...dependencySlugs, ...dependentSlugs]),
     ].filter((slug) => slug !== addon.slug);
     const billing = parseAddonBillingConfig(metadata);
-    const payFirst =
-      addon.slug === ADDON_SLUGS.TENANCY ||
-      addon.slug === ADDON_SLUGS.OWNERSHIP;
 
     return {
       id: addon.id,
@@ -373,7 +373,7 @@ export class AddonCatalogService {
       dependencies: dependencySlugs,
       relatedAddons,
       billingInterval: billing.interval,
-      trialDays: payFirst ? 0 : billing.trialDays,
+      trialDays: billing.trialDays,
       annualDiscountType: billing.annualDiscountType,
       annualDiscount: billing.annualDiscount,
     };
@@ -624,6 +624,92 @@ export class AddonCatalogService {
             annualDiscount: addon.isCore ? 0 : input.annualDiscount,
           },
         } as Prisma.InputJsonValue,
+      },
+      include: this.catalogIncludes(),
+    });
+
+    return this.toCatalogItem(updated);
+  }
+
+  async updateDependencies(slug: string, input: UpdateAddonDependenciesInput) {
+    const addon = await this.prisma.addon.findUnique({ where: { slug } });
+    if (!addon) {
+      throw new NotFoundException(`Addon "${slug}" not found`);
+    }
+
+    const dependsOn = [...new Set(input.dependsOn)];
+
+    if (dependsOn.includes(slug)) {
+      throw new BadRequestException('An addon cannot depend on itself');
+    }
+
+    const targets = await this.prisma.addon.findMany({
+      where: { slug: { in: dependsOn } },
+      select: { id: true, slug: true },
+    });
+    const foundSlugs = new Set(targets.map((target) => target.slug));
+    const missing = dependsOn.filter((dep) => !foundSlugs.has(dep));
+    if (missing.length > 0) {
+      throw new BadRequestException(
+        `Unknown addon slug(s): ${missing.join(', ')}`,
+      );
+    }
+
+    // Cycle check: no requested dependency may (transitively) depend on `slug`.
+    const edges = await this.prisma.addonDependency.findMany({
+      where: { addonId: { not: addon.id } },
+      select: { addonId: true, dependsOnId: true },
+    });
+    const graph = new Map<string, string[]>();
+    for (const edge of edges) {
+      const list = graph.get(edge.addonId) ?? [];
+      list.push(edge.dependsOnId);
+      graph.set(edge.addonId, list);
+    }
+    const visited = new Set<string>();
+    const stack = targets.map((target) => target.id);
+    while (stack.length > 0) {
+      const current = stack.pop() as string;
+      if (current === addon.id) {
+        throw new BadRequestException(
+          'Circular dependency detected: a selected addon already depends on this addon',
+        );
+      }
+      if (visited.has(current)) {
+        continue;
+      }
+      visited.add(current);
+      stack.push(...(graph.get(current) ?? []));
+    }
+
+    await this.prisma.$transaction([
+      this.prisma.addonDependency.deleteMany({ where: { addonId: addon.id } }),
+      this.prisma.addonDependency.createMany({
+        data: targets.map((target) => ({
+          addonId: addon.id,
+          dependsOnId: target.id,
+        })),
+        skipDuplicates: true,
+      }),
+    ]);
+
+    return this.getCatalogItem(slug);
+  }
+
+  async updateDetails(slug: string, input: UpdateAddonDetailsInput) {
+    const addon = await this.prisma.addon.findUnique({ where: { slug } });
+    if (!addon) {
+      throw new NotFoundException(`Addon "${slug}" not found`);
+    }
+
+    const updated = await this.prisma.addon.update({
+      where: { slug },
+      data: {
+        ...(input.visibility !== undefined && { visibility: input.visibility }),
+        ...(input.name !== undefined && { name: input.name }),
+        ...(input.description !== undefined && {
+          description: input.description,
+        }),
       },
       include: this.catalogIncludes(),
     });

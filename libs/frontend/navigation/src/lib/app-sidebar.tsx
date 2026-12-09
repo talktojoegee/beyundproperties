@@ -6,13 +6,13 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
-  useMemo,
   useRef,
   useState,
 } from 'react';
 import { createPortal } from 'react-dom';
+import { consumeSidebarExpandItems } from '@saas/constants';
 import { cn } from '@saas/ui';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Package } from 'lucide-react';
 import { AppLogo } from './app-logo';
 import { AppNavChild, AppNavItem, AppNavSection } from './nav-utils';
 
@@ -20,7 +20,90 @@ function resolveNavTourId(itemId: string): string {
   return `nav-${itemId}`;
 }
 
+function isSectionItemActive(
+  item: AppNavItem,
+  pathname: string,
+  siblings: AppNavItem[],
+): boolean {
+  if (item.id === 'dashboard' || item.href === '/dashboard') {
+    return pathname === '/dashboard';
+  }
+
+  const self: AppNavChild = {
+    id: item.id,
+    href: item.href,
+    label: item.label,
+    children: item.children,
+  };
+
+  if (!isChildNavActive(self, pathname)) {
+    return false;
+  }
+
+  return !siblings.some((other) => {
+    if (other.id === item.id) {
+      return false;
+    }
+
+    const candidate: AppNavChild = {
+      id: other.id,
+      href: other.href,
+      label: other.label,
+      children: other.children,
+    };
+
+    return (
+      isChildNavActive(candidate, pathname) &&
+      (other.href?.length ?? 0) > (item.href?.length ?? 0)
+    );
+  });
+}
+
+const PROPERTY_CONSOLE_SEGMENTS = new Set([
+  'manage',
+  'new',
+  'listing',
+  'listings',
+  'buildings',
+  'units',
+  'estates',
+  'settings',
+  'types',
+  'categories',
+  'ownership',
+  'owners',
+  'allocation',
+  'tenancy',
+  'reports',
+  'maintenance',
+  'ownership-records',
+]);
+
+function withDashboardPrefix(pathname: string): string {
+  if (pathname === '/properties' || pathname.startsWith('/properties/')) {
+    return `/dashboard${pathname}`;
+  }
+  if (pathname === '/agents' || pathname.startsWith('/agents/')) {
+    return `/dashboard${pathname}`;
+  }
+  return pathname;
+}
+
+function isSeoPropertyPath(pathname: string): boolean {
+  const match = pathname.match(
+    /^\/(?:dashboard\/)?properties\/([^/]+)(\/.*)?$/,
+  );
+  if (!match) {
+    return false;
+  }
+  if (PROPERTY_CONSOLE_SEGMENTS.has(match[1])) {
+    return false;
+  }
+  return !match[2]?.startsWith('/units');
+}
+
 function isChildNavActive(child: AppNavChild, pathname: string): boolean {
+  pathname = withDashboardPrefix(pathname);
   if (child.children?.length) {
     return child.children.some((nested) => isChildNavActive(nested, pathname));
   }
@@ -45,14 +128,45 @@ function isChildNavActive(child: AppNavChild, pathname: string): boolean {
     );
   }
 
+  if (child.id === 'properties-portfolio') {
+    return (
+      pathname === '/dashboard/properties/manage' ||
+      pathname === '/dashboard/properties/new' ||
+      pathname.startsWith('/dashboard/properties/new/') ||
+      pathname === '/dashboard/properties/buildings' ||
+      pathname.startsWith('/dashboard/properties/buildings/') ||
+      pathname === '/dashboard/properties/units' ||
+      pathname.startsWith('/dashboard/properties/units/') ||
+      /\/dashboard\/properties\/[^/]+\/units\//.test(pathname) ||
+      isSeoPropertyPath(pathname)
+    );
+  }
+
   if (child.id === 'properties-manage') {
-    return pathname === '/dashboard/properties/manage';
+    return (
+      pathname === '/dashboard/properties/manage' || isSeoPropertyPath(pathname)
+    );
   }
 
   if (child.id === 'properties-new') {
     return (
       pathname === '/dashboard/properties/new' ||
       pathname.startsWith('/dashboard/properties/new/')
+    );
+  }
+
+  if (child.id === 'properties-buildings') {
+    return (
+      pathname === '/dashboard/properties/buildings' ||
+      pathname.startsWith('/dashboard/properties/buildings/')
+    );
+  }
+
+  if (child.id === 'properties-units') {
+    return (
+      pathname === '/dashboard/properties/units' ||
+      pathname.startsWith('/dashboard/properties/units/') ||
+      /\/(?:dashboard\/)?properties\/[^/]+\/units\//.test(pathname)
     );
   }
 
@@ -169,55 +283,6 @@ function isChildNavActive(child: AppNavChild, pathname: string): boolean {
     return pathname.startsWith('/dashboard/crm/payments');
   }
 
-  if (child.id === 'crm-inventory-overview') {
-    return pathname === '/dashboard/crm/inventory';
-  }
-
-  if (child.id === 'crm-inventory-products') {
-    return (
-      pathname === '/dashboard/crm/inventory/products' ||
-      (pathname.startsWith('/dashboard/crm/inventory/products/') &&
-        !pathname.startsWith('/dashboard/crm/inventory/products/new'))
-    );
-  }
-
-  if (child.id === 'crm-inventory-products-new') {
-    return pathname.startsWith('/dashboard/crm/inventory/products/new');
-  }
-
-  if (child.id === 'crm-inventory-movements') {
-    return pathname.startsWith('/dashboard/crm/inventory/movements');
-  }
-
-  if (child.id === 'crm-inventory-alerts') {
-    return pathname.startsWith('/dashboard/crm/inventory/alerts');
-  }
-
-  if (child.id === 'crm-inventory-categories') {
-    return pathname.startsWith('/dashboard/crm/inventory/categories');
-  }
-
-  if (child.id === 'crm-locations-manage') {
-    return (
-      pathname === '/dashboard/crm/locations/manage' ||
-      pathname === '/dashboard/crm/locations' ||
-      (pathname.startsWith('/dashboard/crm/locations/') &&
-        !pathname.startsWith('/dashboard/crm/locations/new'))
-    );
-  }
-
-  if (child.id === 'crm-locations-new') {
-    return pathname.startsWith('/dashboard/crm/locations/new');
-  }
-
-  if (child.id === 'crm-locations') {
-    return pathname.startsWith('/dashboard/crm/locations');
-  }
-
-  if (child.id === 'crm-inventory') {
-    return pathname.startsWith('/dashboard/crm/inventory');
-  }
-
   if (child.id === 'crm-settings') {
     return pathname.startsWith('/dashboard/crm/settings');
   }
@@ -310,38 +375,6 @@ function isChildNavActive(child: AppNavChild, pathname: string): boolean {
     return pathname.startsWith('/dashboard/leave/calendar');
   }
 
-  if (child.id === 'hr-timesheet') {
-    return pathname.startsWith('/dashboard/timesheet');
-  }
-
-  if (child.id === 'timesheet-overview') {
-    return pathname === '/dashboard/timesheet';
-  }
-
-  if (child.id === 'timesheet-my-time') {
-    return pathname.startsWith('/dashboard/timesheet/my');
-  }
-
-  if (child.id === 'timesheet-entries') {
-    return pathname.startsWith('/dashboard/timesheet/entries');
-  }
-
-  if (child.id === 'timesheet-approvals') {
-    return pathname.startsWith('/dashboard/timesheet/approvals');
-  }
-
-  if (child.id === 'timesheet-team') {
-    return pathname.startsWith('/dashboard/timesheet/team');
-  }
-
-  if (child.id === 'timesheet-reports') {
-    return pathname.startsWith('/dashboard/timesheet/reports');
-  }
-
-  if (child.id === 'timesheet-settings') {
-    return pathname.startsWith('/dashboard/timesheet/settings');
-  }
-
   if (child.id === 'payroll-overview' || child.id === 'payroll') {
     return (
       pathname === '/dashboard/payroll' || pathname === '/dashboard/payroll/'
@@ -414,95 +447,6 @@ function isChildNavActive(child: AppNavChild, pathname: string): boolean {
     );
   }
 
-  if (child.id === 'workflow-overview' || child.id === 'workflow') {
-    return pathname === '/dashboard/workflow';
-  }
-
-  if (child.id === 'logistics-overview') {
-    return pathname === '/dashboard/logistics';
-  }
-
-  if (child.id === 'logistics-create') {
-    return pathname.startsWith('/dashboard/logistics/shipments/new');
-  }
-
-  if (
-    child.id === 'logistics-shipments' ||
-    child.id === 'logistics-shipments-manage'
-  ) {
-    return (
-      (pathname === '/dashboard/logistics/shipments' ||
-        pathname.startsWith('/dashboard/logistics/shipments/')) &&
-      !pathname.startsWith('/dashboard/logistics/shipments/new')
-    );
-  }
-
-  if (child.id === 'logistics-reports-overview') {
-    return pathname === '/dashboard/logistics/reports';
-  }
-
-  if (child.id === 'logistics-reports') {
-    return pathname.startsWith('/dashboard/logistics/reports');
-  }
-
-  if (child.id === 'logistics-settings-general') {
-    return pathname === '/dashboard/logistics/settings';
-  }
-
-  if (child.id === 'logistics-settings') {
-    return (
-      pathname === '/dashboard/logistics/settings' ||
-      pathname.startsWith('/dashboard/logistics/hubs') ||
-      pathname.startsWith('/dashboard/logistics/zones')
-    );
-  }
-
-  if (child.id === 'workflow-my-requests') {
-    return pathname.startsWith('/dashboard/workflow/my-requests');
-  }
-
-  if (child.id === 'workflow-manage-requests') {
-    return pathname.startsWith('/dashboard/workflow/manage');
-  }
-
-  if (child.id === 'workflow-new-request') {
-    return pathname.startsWith('/dashboard/workflow/requests/new');
-  }
-
-  if (child.id === 'workflow-type-pr') {
-    return pathname.startsWith(
-      '/dashboard/workflow/types/purchase-requisition',
-    );
-  }
-
-  if (child.id === 'workflow-type-exp') {
-    return pathname.startsWith('/dashboard/workflow/types/expense-claim');
-  }
-
-  if (child.id === 'workflow-type-pay') {
-    return pathname.startsWith('/dashboard/workflow/types/payment-request');
-  }
-
-  if (child.id === 'workflow-type-gen') {
-    return pathname.startsWith('/dashboard/workflow/types/general-request');
-  }
-
-  if (child.id === 'workflow-request-types') {
-    return pathname.startsWith('/dashboard/workflow/types');
-  }
-
-  if (child.id === 'workflow-admin-types') {
-    return pathname.startsWith('/dashboard/workflow/admin/types');
-  }
-
-  if (child.id === 'workflow-administration') {
-    return pathname.startsWith('/dashboard/workflow/admin');
-  }
-
-  if (child.id === 'workflow') {
-    return pathname.startsWith('/dashboard/workflow');
-  }
-
   if (child.id === 'hr') {
     return pathname.startsWith('/dashboard/hr');
   }
@@ -519,7 +463,8 @@ function isChildNavActive(child: AppNavChild, pathname: string): boolean {
     return pathname.startsWith('/dashboard/settings/roles');
   }
 
-  return pathname === child.href || pathname.startsWith(`${child.href}/`);
+  const href = withDashboardPrefix(child.href);
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 function NavChildList({
@@ -533,33 +478,7 @@ function NavChildList({
   onNavigate?: () => void;
   depth?: number;
 }) {
-  /** Keep HR premium addon groups expanded by default (Leave, Timesheet). */
-  const defaultOpenIds = useMemo(
-    () => new Set(['hr-leave', 'hr-timesheet']),
-    [],
-  );
-
-  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => {
-    const initial: Record<string, boolean> = {};
-    for (const child of items) {
-      if (child.children?.length && defaultOpenIds.has(child.id)) {
-        initial[child.id] = true;
-      }
-    }
-    return initial;
-  });
-
-  useEffect(() => {
-    const next: Record<string, boolean> = {};
-    for (const child of items) {
-      if (child.children?.length && isChildNavActive(child, pathname)) {
-        next[child.id] = true;
-      }
-    }
-    if (Object.keys(next).length > 0) {
-      setOpenGroups((current) => ({ ...current, ...next }));
-    }
-  }, [items, pathname]);
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
 
   return (
     <ul
@@ -571,8 +490,7 @@ function NavChildList({
       {items.map((child) => {
         const hasNested = Boolean(child.children?.length);
         const childActive = isChildNavActive(child, pathname);
-        const isOpen =
-          openGroups[child.id] ?? (childActive || defaultOpenIds.has(child.id));
+        const isOpen = openGroups[child.id] ?? childActive;
 
         if (hasNested) {
           return (
@@ -748,7 +666,7 @@ function CollapsedNavItem({
   onNavigate?: () => void;
 }) {
   const hasChildren = Boolean(item.children?.length);
-  const Icon = item.icon;
+  const Icon = item.icon ?? Package;
   const itemRef = useRef<HTMLLIElement>(null);
   const [open, setOpen] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -837,40 +755,36 @@ export function AppSidebar({
   tenantName,
   logoUrl,
   collapsed = false,
+  translucent = false,
   onNavigate,
 }: {
   sections: AppNavSection[];
   tenantName?: string;
   logoUrl?: string | null;
   collapsed?: boolean;
+  translucent?: boolean;
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
-  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
-    properties: pathname.startsWith('/dashboard/properties'),
-    'properties-ownership': pathname.startsWith(
-      '/dashboard/properties/ownership',
-    ),
-    'properties-maintenance': pathname.startsWith(
-      '/dashboard/properties/maintenance',
-    ),
-    'properties-tenancy': pathname.startsWith('/dashboard/properties/tenancy'),
-    'properties-reports': pathname.startsWith('/dashboard/properties/reports'),
-    'properties-agents': pathname.startsWith('/dashboard/agents'),
-    crm: pathname.startsWith('/dashboard/crm'),
-    accounting: pathname.startsWith('/dashboard/accounting'),
-    hr: pathname.startsWith('/dashboard/hr'),
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => {
+    const expandIds = consumeSidebarExpandItems();
+    if (expandIds.length === 0) {
+      return {};
+    }
+    return Object.fromEntries(expandIds.map((id) => [id, true]));
   });
 
   return (
     <aside
       className={cn(
-        'relative flex h-full flex-col border-r border-white/5 bg-gradient-to-b from-slate-900 via-slate-900/95 to-slate-950 shadow-[4px_0_32px_-8px_rgba(0,0,0,0.4)] backdrop-blur-xl transition-[width] duration-300 ease-out',
+        'relative flex h-full flex-col border-r backdrop-blur-xl transition-[width] duration-300 ease-out',
+        translucent
+          ? 'border-white/10 bg-black/28 shadow-[4px_0_32px_-8px_rgba(0,0,0,0.35)]'
+          : 'border-white/5 bg-gradient-to-b from-slate-900 via-slate-900/95 to-slate-950 shadow-[4px_0_32px_-8px_rgba(0,0,0,0.4)]',
         collapsed ? 'w-[4.5rem]' : 'w-64',
       )}
       data-tour="sidebar"
     >
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand-600/10 via-transparent to-indigo-600/10" />
       <div
         className={cn(
           'relative flex h-16 items-center border-b border-white/5',
@@ -896,7 +810,7 @@ export function AppSidebar({
           if (section.items.length === 0) return null;
 
           return (
-            <div key={section.title}>
+            <div key={section.id}>
               {!collapsed ? (
                 <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
                   {section.title}
@@ -910,13 +824,13 @@ export function AppSidebar({
               <ul className="space-y-1">
                 {section.items.map((item) => {
                   const hasChildren = Boolean(item.children?.length);
-                  const groupActive =
-                    item.href === '/dashboard'
-                      ? pathname === '/dashboard'
-                      : pathname === item.href ||
-                        pathname.startsWith(`${item.href}/`);
+                  const groupActive = isSectionItemActive(
+                    item,
+                    pathname,
+                    section.items,
+                  );
                   const isOpen = openGroups[item.id] ?? groupActive;
-                  const Icon = item.icon;
+                  const Icon = item.icon ?? Package;
 
                   const tourId = resolveNavTourId(item.id);
 

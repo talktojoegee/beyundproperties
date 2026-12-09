@@ -8,7 +8,6 @@ export {
   BulkSmsStatus,
   SmsSenderIdStatus,
   SmsWalletTxType,
-  CreatorAuditAction,
 } from './generated/prisma/client';
 export { seedPermissionsAndRoles } from '../prisma/seed/rbac.seed';
 export { seedAddonCatalog } from '../prisma/seed/addons.seed';

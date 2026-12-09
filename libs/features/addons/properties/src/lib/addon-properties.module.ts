@@ -1,10 +1,17 @@
 import { Module } from '@nestjs/common';
-import { FeaturePropertiesModule } from '@saas/feature-properties';
 import { PropertiesAddon, propertiesAddonProvider } from './properties.addon';
+import {
+  PropertySettingsAddon,
+  propertySettingsAddonProvider,
+} from './property-settings.addon';
 
 @Module({
-  imports: [FeaturePropertiesModule],
-  providers: [PropertiesAddon, propertiesAddonProvider],
-  exports: [propertiesAddonProvider],
+  providers: [
+    PropertiesAddon,
+    PropertySettingsAddon,
+    propertiesAddonProvider,
+    propertySettingsAddonProvider,
+  ],
+  exports: [propertiesAddonProvider, propertySettingsAddonProvider],
 })
 export class AddonPropertiesModule {}

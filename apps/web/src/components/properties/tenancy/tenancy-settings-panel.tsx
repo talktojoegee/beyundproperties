@@ -1,11 +1,6 @@
 'use client';
 
-import { ADDON_SLUGS } from '@saas/constants';
-import {
-  useAddonAccess,
-  useTenancySettings,
-  useUpdateTenancySettings,
-} from '@saas/hooks';
+import { useTenancySettings, useUpdateTenancySettings } from '@saas/hooks';
 import {
   Button,
   Card,
@@ -87,9 +82,6 @@ function SettingsSection({
 export function TenancySettingsPanel() {
   const { data, isLoading } = useTenancySettings();
   const updateSettings = useUpdateTenancySettings();
-  const { hasAccess: hasBulkSms, isLoading: bulkSmsLoading } = useAddonAccess(
-    ADDON_SLUGS.BULK_SMS,
-  );
   const [form, setForm] = useState<SettingsFormState>(EMPTY_FORM);
 
   useEffect(() => {
@@ -321,31 +313,18 @@ export function TenancySettingsPanel() {
 
       <SettingsSection
         title="SMS templates"
-        description="Short message templates for renewals, rent due, and welcome notices. Sending requires the free Bulk SMS addon and a positive SMS wallet balance."
+        description="Short message templates for renewals, rent due, and welcome notices. Sending requires a positive SMS wallet balance."
       >
-        {!bulkSmsLoading && !hasBulkSms ? (
-          <p className="rounded-lg border border-amber-200/80 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-100">
-            Bulk SMS is not installed yet.{' '}
-            <Link
-              href="/dashboard/marketplace"
-              className="font-semibold underline underline-offset-2"
-            >
-              Install the free Bulk SMS addon
-            </Link>{' '}
-            from the marketplace, then top up under Bulk SMS → Wallet.
-          </p>
-        ) : (
-          <p className="rounded-lg border border-slate-200/80 bg-slate-50 px-3 py-2 text-xs text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400">
-            Bulk SMS is installed. Top up your SMS wallet under{' '}
-            <Link
-              href="/dashboard/bulk-sms?tab=wallet"
-              className="font-semibold text-brand-600 underline underline-offset-2"
-            >
-              Bulk SMS → Wallet
-            </Link>{' '}
-            before messages can be sent (balance &gt; 0).
-          </p>
-        )}
+        <p className="rounded-lg border border-slate-200/80 bg-slate-50 px-3 py-2 text-xs text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400">
+          Top up your SMS wallet under{' '}
+          <Link
+            href="/dashboard/bulk-sms?tab=wallet"
+            className="font-semibold text-brand-600 underline underline-offset-2"
+          >
+            Bulk SMS → Wallet
+          </Link>{' '}
+          before messages can be sent (balance &gt; 0).
+        </p>
         <p className="rounded-lg border border-slate-200/80 bg-slate-50 px-3 py-2 text-xs text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400">
           Available variables: {TEMPLATE_VARIABLES}
         </p>

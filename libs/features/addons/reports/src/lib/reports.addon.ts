@@ -58,7 +58,7 @@ export class ReportsAddon implements IAddonModule {
         id: ADDON_SLUGS.REPORTS,
         label: 'Reports',
         href: '/reports',
-        icon: 'dashboard',
+        icon: 'reports',
         permission: REPORTS_PERMISSIONS.READ,
         addonSlug: ADDON_SLUGS.REPORTS,
       },

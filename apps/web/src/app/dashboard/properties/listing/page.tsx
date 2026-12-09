@@ -5,7 +5,10 @@ import {
   usePropertyListingStats,
   usePropertyListings,
 } from '@saas/hooks';
-import { PROPERTY_LISTING_STATUS_OPTIONS, PROPERTY_LISTING_TYPE_OPTIONS } from '@saas/constants';
+import {
+  PROPERTY_LISTING_STATUS_OPTIONS,
+  PROPERTY_LISTING_TYPE_OPTIONS,
+} from '@saas/constants';
 import { ApiError } from '@saas/api-client';
 import {
   Button,
@@ -19,7 +22,7 @@ import { LayoutGrid, Megaphone, Plus, Search, Table2 } from 'lucide-react';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { PropertyListingCard } from '../../../../components/properties/property-listing-card';
-import { PropertiesAddonGate } from '../../../../components/properties/properties-addon-gate';
+import { PropertyListingsAddonGate } from '../../../../components/properties/property-listings-addon-gate';
 
 function getErrorMessage(error: unknown): string {
   if (error instanceof ApiError) {
@@ -103,7 +106,7 @@ export default function PropertyListingPage() {
   }
 
   return (
-    <PropertiesAddonGate
+    <PropertyListingsAddonGate
       title="Property Listing"
       description="Marketing listings for discovery — publish ads, feature properties, and track performance."
       action={
@@ -287,6 +290,6 @@ export default function PropertyListingPage() {
             </CardBody>
           </Card>
         )}
-    </PropertiesAddonGate>
+    </PropertyListingsAddonGate>
   );
 }

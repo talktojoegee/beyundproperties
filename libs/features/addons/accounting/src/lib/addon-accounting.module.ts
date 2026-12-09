@@ -40,6 +40,8 @@ import { AccountingSettingsController } from './presentation/accounting-settings
     accountingAddonProvider,
     AccountingJournalLookupService,
     AccountingJournalService,
+    AccountingReportsService,
+    AccountingPostingsService,
   ],
 })
 export class AddonAccountingModule {}

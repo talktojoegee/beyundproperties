@@ -9,6 +9,7 @@ import { PropertyOwnershipRequestService } from './application/property-ownershi
 import { PropertyOwnershipService } from './application/property-ownership.service';
 import { PropertyStatusOptionService } from './application/property-status-option.service';
 import { PropertyService } from './application/property.service';
+import { PropertyListingExpiryJob } from './application/property-listing-expiry.job';
 import { PropertyListingService } from './application/property-listing.service';
 import { PropertyEstatesController } from './presentation/property-estates.controller';
 import {
@@ -52,6 +53,7 @@ import {
     PropertyImageService,
     PropertyStatusOptionService,
     PropertyListingService,
+    PropertyListingExpiryJob,
   ],
   exports: [
     PropertyService,

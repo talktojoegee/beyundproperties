@@ -20,9 +20,11 @@ export function HrAddonGate({
   action?: ReactNode;
   hideHeader?: boolean;
 }) {
-  const { hasAccess: hasHr, needsRenewal, isLoading } = useAddonAccess(
-    ADDON_SLUGS.HR,
-  );
+  const {
+    hasAccess: hasHr,
+    needsRenewal,
+    isLoading,
+  } = useAddonAccess(ADDON_SLUGS.HR);
 
   if (isLoading) {
     return (

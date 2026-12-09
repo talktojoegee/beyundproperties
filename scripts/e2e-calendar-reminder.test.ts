@@ -65,6 +65,9 @@ async function main() {
       lastName: 'E2E',
       tenantName: 'Calendar Reminder E2E',
       tenantSlug: slug,
+      industryId: 'real_estate',
+      startedAt: Date.now() - 10_000,
+      turnstileToken: 'XXXX.DUMMY.TOKEN.XXXX',
     }),
   });
 
@@ -81,7 +84,9 @@ async function main() {
   const startAt = new Date(Date.now() + 2 * 60_000);
   const endAt = new Date(startAt.getTime() + 60 * 60_000);
 
-  console.log('3/5 Creating calendar entry (5 min email reminder, starts in 2 min)…');
+  console.log(
+    '3/5 Creating calendar entry (5 min email reminder, starts in 2 min)…',
+  );
   const entry = await api<{ id: string; title: string }>('/calendar/entries', {
     method: 'POST',
     tenantSlug,
@@ -132,13 +137,17 @@ async function main() {
   await pool.end();
 
   if (!sentAt) {
-    console.error('FAIL: reminder_email_sent_at was not set within 90 seconds.');
+    console.error(
+      'FAIL: reminder_email_sent_at was not set within 90 seconds.',
+    );
     process.exit(1);
   }
 
   console.log('5/5 Reminder dispatched at:', sentAt.toISOString());
   console.log('PASS: Calendar email reminder end-to-end test succeeded.');
-  console.log(`Check Mailtrap sandbox inbox ${process.env.MAILTRAP_INBOX_ID ?? '(configured)'} for "${email}".`);
+  console.log(
+    `Check Mailtrap sandbox inbox ${process.env.MAILTRAP_INBOX_ID ?? '(configured)'} for "${email}".`,
+  );
 }
 
 main().catch((error) => {

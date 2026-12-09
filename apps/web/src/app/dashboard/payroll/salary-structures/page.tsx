@@ -1,9 +1,6 @@
 'use client';
 
-import {
-  useDeleteSalaryStructure,
-  useSalaryStructures,
-} from '@saas/hooks';
+import { useDeleteSalaryStructure, useSalaryStructures } from '@saas/hooks';
 import {
   Badge,
   Button,
@@ -58,12 +55,11 @@ export default function SalaryStructuresPage() {
             Search
           </Button>
         </form>
-        <Link
-          href="/dashboard/payroll/salary-structures/new"
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 px-4 py-2 text-sm font-medium text-white shadow-lg"
-        >
-          <Plus className="h-4 w-4" />
-          New Structure
+        <Link href="/dashboard/payroll/salary-structures/new">
+          <Button size="sm">
+            <Plus className="h-4 w-4" />
+            New Structure
+          </Button>
         </Link>
       </div>
 
@@ -89,17 +85,25 @@ export default function SalaryStructuresPage() {
                 data.data.map((structure) => (
                   <tr key={structure.id}>
                     <Td>
-                      <div className="font-semibold">{structure.employeeName}</div>
+                      <div className="font-semibold">
+                        {structure.employeeName}
+                      </div>
                       <div className="text-xs text-slate-500">
                         {structure.employeeNumber ?? '—'}
                       </div>
                     </Td>
                     <Td>{structure.departmentName ?? '—'}</Td>
                     <Td>
-                      <CurrencyDisplay amount={structure.basicSalary} currency="NGN" />
+                      <CurrencyDisplay
+                        amount={structure.basicSalary}
+                        currency="NGN"
+                      />
                     </Td>
                     <Td className="text-emerald-600">
-                      <CurrencyDisplay amount={structure.grossSalary} currency="NGN" />
+                      <CurrencyDisplay
+                        amount={structure.grossSalary}
+                        currency="NGN"
+                      />
                     </Td>
                     <Td>{formatDisplayDate(structure.effectiveDate)}</Td>
                     <Td>

@@ -1,30 +1,30 @@
-import { Layers, Puzzle, Scale, Wallet } from 'lucide-react';
+import { Building2, ClipboardList, KeyRound, Wallet } from 'lucide-react';
 import { SectionHeading } from './section-heading';
 
 const CARDS = [
   {
-    icon: Puzzle,
-    title: 'Start With What You Need',
+    icon: Building2,
+    title: 'Manage Your Full Portfolio',
     description:
-      'Choose the capabilities that matter to your business today — not a bloated suite you will never fully use.',
+      'Buildings, units, amenities, and status workflows in one structured property record — residential, commercial, or mixed-use.',
   },
   {
-    icon: Layers,
-    title: 'Add As You Grow',
+    icon: KeyRound,
+    title: 'Tenancy Without Spreadsheets',
     description:
-      'Activate additional addons whenever your operations, teams, or departments need them.',
+      'Onboard tenants, track leases and renewals, and see occupancy across every unit without chasing files or WhatsApp threads.',
   },
   {
     icon: Wallet,
-    title: 'Pay for What You Use',
+    title: 'Collect Rent With Clarity',
     description:
-      'Avoid paying for an entire software package when you only need specific capabilities.',
+      'Invoices, payments, reminders, and outstanding balances stay linked to the right lease, tenant, and property.',
   },
   {
-    icon: Scale,
-    title: 'One Connected Platform',
+    icon: ClipboardList,
+    title: 'Owners, Agents & Ops Together',
     description:
-      'Keep people, processes, data, and operations connected in one workspace instead of scattered tools.',
+      'Ownership shares, sale agents, CRM leads, and day-to-day operations share the same people, permissions, and audit trail.',
   },
 ] as const;
 
@@ -33,9 +33,9 @@ export function ValueProposition() {
     <section id="features" className="py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Why it is different"
-          title="Everything Your Business Needs. Nothing You Don't."
-          description="A modular business platform where your workspace grows with you — one account, one organization, and addons you control."
+          eyebrow="Why property teams choose us"
+          title="Built for how real estate actually runs."
+          description="One workspace for portfolio, tenancy, collections, and the teams that keep properties occupied and paid."
         />
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">

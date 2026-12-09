@@ -15,7 +15,9 @@ function makeTool(overrides: Partial<AiRegisteredTool> = {}): AiRegisteredTool {
   };
 }
 
-function makeContext(overrides: Partial<AiRequestContext> = {}): AiRequestContext {
+function makeContext(
+  overrides: Partial<AiRequestContext> = {},
+): AiRequestContext {
   return {
     tenantId: 'tenant-a',
     tenantName: 'Acme',
@@ -72,7 +74,7 @@ describe('AiPermissionGuardService', () => {
 
   it('rejects tools that require an uninstalled addon', async () => {
     await expect(
-      guard.assertToolAllowed(makeTool(), makeContext(), ['workflow']),
+      guard.assertToolAllowed(makeTool(), makeContext(), ['leave']),
     ).rejects.toThrow('addon');
   });
 

@@ -4,12 +4,20 @@ export type PayrollNavItem = {
   href: string;
 };
 
-/** Standalone payroll navigation (Extensions sidebar). */
+/** Payroll sidebar section. */
 export const PAYROLL_NAV_OPERATIONS: PayrollNavItem[] = [
   { id: 'payroll-settings', label: 'Settings', href: '/payroll/settings' },
   { id: 'payroll-tax-bands', label: 'Tax Bands', href: '/payroll/tax-bands' },
-  { id: 'payroll-tax-reliefs', label: 'Tax Reliefs', href: '/payroll/tax-reliefs' },
-  { id: 'payroll-deductions', label: 'Deductions', href: '/payroll/deductions' },
+  {
+    id: 'payroll-tax-reliefs',
+    label: 'Tax Reliefs',
+    href: '/payroll/tax-reliefs',
+  },
+  {
+    id: 'payroll-deductions',
+    label: 'Deductions',
+    href: '/payroll/deductions',
+  },
   {
     id: 'payroll-salary-structures',
     label: 'Salary Structures',

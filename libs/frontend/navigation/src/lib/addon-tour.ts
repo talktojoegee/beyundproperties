@@ -3,6 +3,7 @@
 import { type DriveStep } from 'driver.js';
 import { useCallback, useEffect, useRef } from 'react';
 import {
+  ADDON_ACTIVATED_SIDEBAR_ITEM_IDS,
   ADDON_SLUGS,
   ANALYTICS_EVENTS,
   type AddonSlug,
@@ -17,12 +18,8 @@ import {
 } from '@saas/constants';
 import { createSaasTourDriver } from './tour-driver';
 
-const ADDON_TOUR_NAV_PARENT: Partial<Record<AddonSlug, AddonSlug>> = {
-  [ADDON_SLUGS.LEAVE]: ADDON_SLUGS.HR,
-  [ADDON_SLUGS.AGENTS]: ADDON_SLUGS.PROPERTIES,
-  [ADDON_SLUGS.TENANCY]: ADDON_SLUGS.PROPERTIES,
-  [ADDON_SLUGS.OWNERSHIP]: ADDON_SLUGS.PROPERTIES,
-  [ADDON_SLUGS.TASKS]: ADDON_SLUGS.PROJECTS,
+const ADDON_TOUR_NAV_ITEM: Partial<Record<AddonSlug, string>> = {
+  ...ADDON_ACTIVATED_SIDEBAR_ITEM_IDS,
 };
 
 function titleCaseSlug(slug: string): string {
@@ -83,7 +80,7 @@ export function buildAddonTourSteps(
   const marketing = getAddonMarketing(slug);
   const displayName = addonName?.trim() || titleCaseSlug(slug);
   const placement = getAddonNavPlacementLabel(slug);
-  const parentSlug = ADDON_TOUR_NAV_PARENT[slug as AddonSlug];
+  const navItemId = ADDON_TOUR_NAV_ITEM[slug as AddonSlug] ?? slug;
   const highlights = formatHighlights(slug);
   const intro = marketing.longDescription
     ? `${marketing.longDescription}${highlights ? `\n\n${highlights}` : ''}`
@@ -100,46 +97,22 @@ export function buildAddonTourSteps(
     },
   ];
 
-  if (parentSlug) {
-    steps.push({
-      element: `[data-tour="nav-${parentSlug}"]`,
-      popover: {
-        title: 'Find it in the sidebar',
-        description:
-          placement ??
-          `Expand ${titleCaseSlug(parentSlug)} in the sidebar to reach ${displayName}.`,
-        side: 'right',
-        align: 'start',
-      },
-    });
-
-    steps.push({
-      element: `[data-tour="nav-${slug}"]`,
-      popover: {
-        title: displayName,
-        description: `Your ${displayName} tools are listed here. Click to open the module.`,
-        side: 'right',
-        align: 'start',
-      },
-    });
-  } else {
-    steps.push({
-      element: `[data-tour="nav-${slug}"]`,
-      popover: {
-        title: 'Your new sidebar shortcut',
-        description: `${displayName} lives here. Expand sub-menus to reach every screen in the module.`,
-        side: 'right',
-        align: 'start',
-      },
-    });
-  }
+  steps.push({
+    element: `[data-tour="nav-${navItemId}"]`,
+    popover: {
+      title: placement ?? displayName,
+      description: `${displayName} lives in this sidebar group. Expand the sub-menu to open its screens.`,
+      side: 'right',
+      align: 'start',
+    },
+  });
 
   steps.push({
     element: '[data-tour="nav-support-header"]',
     popover: {
       title: 'Need help?',
       description:
-        'Reach platform support anytime from this icon — billing, Creative Studio, addons, or account questions.',
+        'Reach platform support anytime from this icon for account questions.',
       side: 'bottom',
       align: 'end',
     },
@@ -148,7 +121,7 @@ export function buildAddonTourSteps(
   steps.push({
     popover: {
       title: 'You are set',
-      description: `Explore ${displayName} at your pace. Deactivate from Marketplace anytime without losing your data.`,
+      description: `Explore ${displayName} at your pace. It is part of your workspace and ready to use.`,
       side: 'bottom',
       align: 'center',
     },

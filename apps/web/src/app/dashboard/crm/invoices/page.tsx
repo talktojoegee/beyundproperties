@@ -124,9 +124,6 @@ function StatCard({
 export default function CrmInvoicesOverviewPage() {
   const [preset, setPreset] = useState<DatePreset>('30d');
   const [status, setStatus] = useState('');
-  const [productTab, setProductTab] = useState<
-    'physical' | 'service' | 'virtual'
-  >('physical');
 
   const range = useMemo(() => getPresetRange(preset), [preset]);
   const { data: overview, isLoading } = useCrmInvoiceOverview({
@@ -135,7 +132,6 @@ export default function CrmInvoicesOverviewPage() {
   });
 
   const stats = overview?.stats;
-  const topProducts = overview?.topProducts[productTab] ?? [];
 
   const presetOptions = useMemo(
     () => [
@@ -158,12 +154,6 @@ export default function CrmInvoicesOverviewPage() {
     ],
     [],
   );
-
-  const productTabs = [
-    { id: 'physical' as const, label: 'Physical' },
-    { id: 'service' as const, label: 'Services' },
-    { id: 'virtual' as const, label: 'Virtual' },
-  ];
 
   return (
     <>
@@ -402,73 +392,6 @@ export default function CrmInvoicesOverviewPage() {
           </CardBody>
         </Card>
       </div>
-
-      <Card className="mt-6">
-        <CardBody className="p-0">
-          <div className="flex flex-col gap-4 border-b border-slate-200 px-6 py-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-                Top products
-              </h2>
-              <p className="mt-1 text-sm text-slate-500">
-                Ranked by sale movements; catalog highlights when no sales yet
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {productTabs.map((tab) => (
-                <Button
-                  key={tab.id}
-                  size="sm"
-                  variant={productTab === tab.id ? 'default' : 'outline'}
-                  onClick={() => setProductTab(tab.id)}
-                >
-                  {tab.label}
-                </Button>
-              ))}
-            </div>
-          </div>
-          <Table>
-            <thead>
-              <tr>
-                <SerialTh />
-                <Th>Product</Th>
-                <Th>SKU</Th>
-                <Th>Units sold</Th>
-                <Th>Revenue</Th>
-              </tr>
-            </thead>
-            <tbody>
-              {isLoading ? (
-                <EmptyRow colSpan={5} message="Loading products…" />
-              ) : topProducts.length === 0 ? (
-                <EmptyRow
-                  colSpan={5}
-                  message={`No ${productTab} products yet`}
-                />
-              ) : (
-                topProducts.map((product, index) => (
-                  <tr key={product.id}>
-                    <SerialTd index={index} page={1} limit={5} />
-                    <Td>
-                      <Link
-                        href={`/dashboard/crm/inventory/products/${product.id}`}
-                        className="font-medium text-brand-600 hover:text-brand-700"
-                      >
-                        {product.name}
-                      </Link>
-                    </Td>
-                    <Td>{product.sku}</Td>
-                    <Td>{product.unitsSold}</Td>
-                    <Td>
-                      <CurrencyDisplay value={product.revenue} />
-                    </Td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </Table>
-        </CardBody>
-      </Card>
     </>
   );
 }

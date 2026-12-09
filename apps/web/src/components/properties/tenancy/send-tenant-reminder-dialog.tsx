@@ -39,15 +39,17 @@ export function SendTenantReminderDialog({
   leases,
   open,
   onOpenChange,
+  initialChannel = 'email',
 }: {
   residentId: string;
   tenantName: string;
   leases: LeaseDto[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  initialChannel?: ReminderChannel;
 }) {
   const [type, setType] = useState<ReminderType>('rent_due');
-  const [channel, setChannel] = useState<ReminderChannel>('email');
+  const [channel, setChannel] = useState<ReminderChannel>(initialChannel);
   const [leaseId, setLeaseId] = useState('');
   const [senderId, setSenderId] = useState('');
 
@@ -80,12 +82,12 @@ export function SendTenantReminderDialog({
   useEffect(() => {
     if (!open) return;
     setType('rent_due');
-    setChannel('email');
+    setChannel(initialChannel);
     setSenderId('');
     const preferred =
       leases.find((lease) => lease.status === 'active') ?? leases[0];
     setLeaseId(preferred?.id ?? '');
-  }, [open, leases]);
+  }, [open, leases, initialChannel]);
 
   useEffect(() => {
     if (smsBlocked && smsChannel) {
@@ -179,15 +181,14 @@ export function SendTenantReminderDialog({
         />
         {smsBlocked ? (
           <p className="rounded-lg border border-amber-200/80 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-100">
-            SMS needs the free{' '}
+            SMS needs a positive wallet balance. Top up under{' '}
             <Link
-              href="/dashboard/marketplace"
+              href="/dashboard/bulk-sms?tab=wallet"
               className="font-semibold underline underline-offset-2"
             >
-              Bulk SMS addon
-            </Link>{' '}
-            and a positive SMS wallet balance (top up under Bulk SMS → Wallet).
-            Email reminders still work now.
+              Bulk SMS → Wallet
+            </Link>
+            . Email reminders still work now.
           </p>
         ) : (
           <p className="text-xs text-slate-500 dark:text-slate-400">

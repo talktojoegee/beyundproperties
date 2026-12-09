@@ -12,7 +12,7 @@ import { MarketingCtaLink } from './marketing-cta-link';
 
 const NAV_LINKS = [
   { href: '/#features', label: 'Features' },
-  { href: '/#addons', label: 'Addons' },
+  { href: '/#addons', label: 'Modules' },
   { href: '/#solutions', label: 'Solutions' },
   { href: '/#pricing', label: 'Pricing' },
   { href: '/#faq', label: 'FAQ' },

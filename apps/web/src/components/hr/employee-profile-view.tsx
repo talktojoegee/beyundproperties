@@ -179,7 +179,7 @@ function ProfileTabButton({
       <button
         type="button"
         onClick={onClick}
-        className="shrink-0 rounded-full bg-gradient-to-br from-brand-500 to-brand-700 px-4 py-2 text-sm font-medium text-white shadow-sm shadow-brand-600/25"
+        className="shrink-0 rounded-full bg-brand-600 px-4 py-2 text-sm font-medium text-white"
       >
         {label}
       </button>
@@ -223,24 +223,7 @@ function ProfileSidebar({
 
   return (
     <Card className="overflow-hidden border-slate-200/80 shadow-sm dark:border-slate-800">
-      <div className="relative h-28 bg-gradient-to-br from-violet-100 via-sky-50 to-rose-100 dark:from-violet-950/40 dark:via-slate-900 dark:to-sky-950/30">
-        <svg
-          className="absolute inset-0 h-full w-full text-white/40"
-          viewBox="0 0 400 120"
-          preserveAspectRatio="none"
-          aria-hidden
-        >
-          <path
-            d="M0,80 C80,40 120,100 200,60 C280,20 320,90 400,50 L400,0 L0,0 Z"
-            fill="currentColor"
-          />
-          <path
-            d="M0,120 C100,90 150,110 250,75 C330,45 360,100 400,85 L400,120 Z"
-            fill="currentColor"
-            opacity="0.5"
-          />
-        </svg>
-      </div>
+      <div className="relative h-28 bg-slate-100 dark:bg-slate-800" />
 
       <CardBody className="relative px-5 pb-6 pt-0">
         <div className="-mt-14 flex flex-col items-center text-center">
@@ -499,7 +482,10 @@ function JobTab({
           label="Account name"
           value={displayValue(profile.accountName ?? undefined)}
         />
-        <DetailRow label="Bank" value={displayValue(profile.bankName ?? undefined)} />
+        <DetailRow
+          label="Bank"
+          value={displayValue(profile.bankName ?? undefined)}
+        />
         <DetailRow
           label="Account number"
           value={displayValue(profile.accountNumber ?? undefined)}
@@ -562,7 +548,9 @@ export function EmployeeProfileView({
       params.set('tab', tab);
     }
     const query = params.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    router.replace(query ? `${pathname}?${query}` : pathname, {
+      scroll: false,
+    });
   }
 
   return (

@@ -11,6 +11,7 @@ export interface AccessTokenPayload {
   tenantId?: string;
   tenantSlug?: string;
   membershipId?: string;
+  typ?: 'staff' | 'resident_portal';
 }
 
 @Injectable()
@@ -32,11 +33,25 @@ export class TokenService {
     return this.configService.get<string>('JWT_REMEMBER_ME_EXPIRES_IN', '14d');
   }
 
+  get portalExpiresIn(): string {
+    return this.configService.get<string>('JWT_PORTAL_EXPIRES_IN', '7d');
+  }
+
   createAccessToken(payload: AccessTokenPayload): string {
     return this.jwtService.sign(payload, {
       secret: this.configService.getOrThrow<string>('JWT_ACCESS_SECRET'),
       expiresIn: this.getAccessExpiresInSeconds(),
     });
+  }
+
+  createPortalAccessToken(payload: AccessTokenPayload): string {
+    return this.jwtService.sign(
+      { ...payload, typ: 'resident_portal' },
+      {
+        secret: this.configService.getOrThrow<string>('JWT_ACCESS_SECRET'),
+        expiresIn: this.getPortalExpiresInSeconds(),
+      },
+    );
   }
 
   createRefreshToken(payload: AccessTokenPayload): string {
@@ -71,6 +86,10 @@ export class TokenService {
 
   getRefreshExpiresInSeconds(): number {
     return Math.floor(parseDurationToMs(this.refreshExpiresIn) / 1000);
+  }
+
+  getPortalExpiresInSeconds(): number {
+    return Math.floor(parseDurationToMs(this.portalExpiresIn) / 1000);
   }
 
   toAuthenticatedUser(payload: AccessTokenPayload): AuthenticatedUser {

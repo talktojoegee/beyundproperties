@@ -39,9 +39,18 @@ testem.log
 
 uploads/
 
+# PDF.js viewer assets (copied from pdfjs-dist on web build / postinstall)
+apps/web/public/pdf.worker.min.mjs
+apps/web/public/pdfjs/
+
 # Reference source for the YouTube Thumbnail studio; the shipped implementation
 # lives in libs/features/addons/content-creator/src/lib/youtube-thumbnail
 youtube-thumbnail-portable/
+
+# Grok/Vite landing scaffold (only public/photos is linked into the Next app)
+landing-page-beyund-properties/*
+!landing-page-beyund-properties/public/
+!landing-page-beyund-properties/public/**
 
 # Local platform seed export (contains password hashes — bake into images locally, do not commit)
 libs/backend/database/prisma/seed/data/platform-seed.json

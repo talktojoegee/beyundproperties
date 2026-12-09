@@ -17,6 +17,7 @@ import {
   Button,
   Card,
   CardBody,
+  DatePicker,
   Dialog,
   EmptyRow,
   Input,
@@ -33,6 +34,12 @@ import {
 import { ChevronRight, Plus, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
+import {
+  ENTITY_NAME_LINK_CLASS,
+  leaseUnitHref,
+  propertyHref,
+  tenantProfileHref,
+} from '../../../lib/property-utils';
 import { LeaseInvoicePanel } from './lease-payment-history';
 import { RecordLeasePaymentDialog } from './record-lease-payment-dialog';
 import {
@@ -291,6 +298,7 @@ export function TenancyLeasesPanel({
               ) : (
                 rows.map((lease, index) => {
                   const daysLeft = daysUntilDate(lease.endDate);
+                  const unitHref = leaseUnitHref(lease);
 
                   return (
                     <tr
@@ -299,8 +307,29 @@ export function TenancyLeasesPanel({
                       onClick={() => setSelectedLease(lease)}
                     >
                       <SerialTd index={index} page={page} pageSize={limit} />
-                      <Td className="font-medium">{lease.unitNumber}</Td>
-                      <Td>{lease.residentName}</Td>
+                      <Td
+                        className="font-medium"
+                        onClick={(event) => event.stopPropagation()}
+                      >
+                        {unitHref ? (
+                          <Link
+                            href={unitHref}
+                            className={ENTITY_NAME_LINK_CLASS}
+                          >
+                            {lease.unitNumber}
+                          </Link>
+                        ) : (
+                          lease.unitNumber
+                        )}
+                      </Td>
+                      <Td onClick={(event) => event.stopPropagation()}>
+                        <Link
+                          href={tenantProfileHref(lease.residentId)}
+                          className={ENTITY_NAME_LINK_CLASS}
+                        >
+                          {lease.residentName}
+                        </Link>
+                      </Td>
                       <Td>
                         <div>{formatLeaseDate(lease.startDate)}</div>
                         <div className="text-xs text-slate-500">
@@ -377,7 +406,7 @@ export function TenancyLeasesPanel({
           </Table>
         </CardBody>
 
-        {totalPages > 1 ? (
+        {data?.meta ? (
           <CardBody className="border-t border-slate-200/80 py-3 dark:border-slate-700/80">
             <Pagination
               page={page}
@@ -439,10 +468,11 @@ function CreateLeaseDialog({
   const { data: properties } = useProperties({ page: 1, limit: 100 });
   const { data: property, isLoading: propertyLoading } =
     useProperty(propertyId);
-  const { data: units, isLoading: unitsLoading } = useBuildingUnits(
+  const { data: unitsPage, isLoading: unitsLoading } = useBuildingUnits(
     buildingId,
     Boolean(buildingId),
   );
+  const units = unitsPage?.data;
   const { data: residents } = useResidents({ page: 1, limit: 100 });
   const { data: feeTypes } = useTenancyFeeTypes();
   const createLease = useCreateLease();
@@ -703,7 +733,10 @@ function CreateLeaseDialog({
               <FieldHint message={buildingHint} />
               {propertyId && !propertyLoading && buildings.length === 0 ? (
                 <Link
-                  href={`/dashboard/properties/${propertyId}`}
+                  href={propertyHref({
+                    id: propertyId,
+                    slug: property?.slug,
+                  })}
                   className="mt-1 inline-block text-xs font-medium text-brand-600 hover:underline"
                 >
                   Open property to add buildings
@@ -776,18 +809,18 @@ function CreateLeaseDialog({
             Lease terms
           </h3>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Input
+            <DatePicker
               label="Start date"
-              type="date"
               value={startDate}
-              onChange={(event) => setStartDate(event.target.value)}
-              required
+              onChange={setStartDate}
+              placeholder="dd/mm/yyyy"
             />
-            <Input
+            <DatePicker
               label="End date"
-              type="date"
               value={endDate}
-              onChange={(event) => setEndDate(event.target.value)}
+              onChange={setEndDate}
+              min={startDate || undefined}
+              placeholder="dd/mm/yyyy"
             />
           </div>
           <Input

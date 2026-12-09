@@ -16,19 +16,19 @@ export function BusinessFitSection() {
     <section className="py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Built for real businesses"
-          title="Built Around Your Business — Not the Other Way Around."
-          description="Whether you're running a growing business, professional organization, enterprise team, or multi-department operation, your workspace adapts to how you work."
+          eyebrow="Built for real estate"
+          title="Built around how property businesses work."
+          description="Whether you manage one block or a multi-estate portfolio, your workspace adapts to landlords, agencies, developers, and on-site teams."
         />
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            'Flexible workflows and approval chains',
-            'Role-based access across teams',
-            'Multi-user organization workspaces',
-            'Centralized business information',
-            'Modular addons you control',
-            'Scales from small teams to structured operations',
+            'Portfolio, tenancy, and ownership in one record model',
+            'Role-based access for managers, agents, and finance',
+            'Multi-user company workspaces',
+            'Tenant portal for rent and renewals',
+            'CRM leads linked to listings and deals',
+            'Scales from a single building to multi-site ops',
           ].map((item) => (
             <div
               key={item}
@@ -44,13 +44,7 @@ export function BusinessFitSection() {
 }
 
 export function WorkflowShowcase() {
-  const steps = [
-    'Employee',
-    'Manager',
-    'Department Head',
-    'Finance',
-    'Final Approval',
-  ];
+  const steps = ['Lead', 'Viewing', 'Lease', 'Move-in', 'Collections'];
 
   return (
     <section className="py-16 sm:py-20">
@@ -59,17 +53,17 @@ export function WorkflowShowcase() {
           <div>
             <SectionHeading
               align="left"
-              eyebrow="Workflows"
-              title="Turn Business Processes Into Simple Workflows."
-              description="Create approval processes that move requests from one authorized officer to the next until the final decision is made — with accountability, transparency, and a complete audit trail."
+              eyebrow="Property workflows"
+              title="From inquiry to occupied unit — without the chaos."
+              description="Move prospects and tenants through a clear path: listing interest, viewing, lease, move-in, and rent — with accountability and a complete audit trail."
             />
             <ul className="mt-6 space-y-2 text-sm text-slate-600 dark:text-slate-300">
               {[
-                'Purchase approvals',
-                'Expense claims',
-                'Leave requests',
-                'Payment requests',
-                'Administrative requests',
+                'Lead follow-ups in CRM',
+                'Lease renewals',
+                'Rent reminders & invoices',
+                'Ownership allocations',
+                'Agent commission tracking',
               ].map((item) => (
                 <li key={item} className="flex items-center gap-2">
                   <GitBranch className="h-4 w-4 text-brand-600" />
@@ -78,7 +72,7 @@ export function WorkflowShowcase() {
               ))}
             </ul>
             <MarketingCtaLink href="/register" className="mt-6">
-              Automate your workflows
+              Streamline property ops
               <ArrowRight className="h-4 w-4" />
             </MarketingCtaLink>
           </div>
@@ -97,9 +91,9 @@ export function WorkflowShowcase() {
               ))}
             </div>
             <p className="mt-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              Route requests through the right people, enforce authorization
-              limits, and keep every decision traceable — without email chains
-              or manual follow-ups.
+              Keep agents, managers, and finance on the same timeline so units
+              fill faster and rent stays visible — without email chains or
+              scattered spreadsheets.
             </p>
           </div>
         </div>
@@ -120,16 +114,15 @@ export function AIShowcase() {
                 AI Assistant
               </div>
               <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-                Your business, with an AI assistant.
+                Your portfolio, with an AI assistant.
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-                Ask questions about your workspace, discover insights, get help
-                navigating modules, and surface trends without leaving your
-                flow. Sensitive actions respect your permissions and
-                confirmation settings.
+                Ask about occupancy, renewals, and rent performance — surface
+                insights and navigate property data without leaving your flow.
+                Sensitive actions still respect your permissions.
               </p>
               <MarketingCtaLink href="/register" className="mt-6">
-                Explore AI capabilities
+                Explore AI for property
                 <ArrowRight className="h-4 w-4" />
               </MarketingCtaLink>
             </div>
@@ -139,10 +132,8 @@ export function AIShowcase() {
               </p>
               <div className="mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-200">
                 <p>&quot;Which leases are due for renewal this month?&quot;</p>
-                <p>
-                  &quot;Summarize open workflow approvals for finance.&quot;
-                </p>
-                <p>&quot;What shipments are delayed in Lagos today?&quot;</p>
+                <p>&quot;Show vacant units in Lekki with 3+ bedrooms.&quot;</p>
+                <p>&quot;Who still owes rent for March?&quot;</p>
               </div>
             </div>
           </div>
@@ -160,7 +151,7 @@ export function AnalyticsShowcase() {
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div className="mb-4 flex items-center justify-between">
               <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                Operations dashboard
+                Portfolio dashboard
               </p>
               <LineChart className="h-4 w-4 text-brand-600" />
             </div>
@@ -168,8 +159,8 @@ export function AnalyticsShowcase() {
               {[
                 ['Occupancy', '92%'],
                 ['Collections', '₦8.2M'],
-                ['Open tasks', '47'],
-                ['Approvals', '12'],
+                ['Vacant units', '4'],
+                ['Renewals due', '6'],
               ].map(([label, value]) => (
                 <div
                   key={label}
@@ -186,8 +177,8 @@ export function AnalyticsShowcase() {
           <SectionHeading
             align="left"
             eyebrow="Reporting"
-            title="Turn Business Data Into Decisions."
-            description="See what's happening across your organization without digging through spreadsheets or disconnected systems — with dashboards, reports, and operational KPIs."
+            title="Turn property data into decisions."
+            description="See occupancy, collections, and vacancies without digging through spreadsheets — with dashboards and KPIs built for real estate."
           />
         </div>
       </div>
@@ -197,20 +188,20 @@ export function AnalyticsShowcase() {
 
 export function IntegrationsSection() {
   const items = [
-    'Paystack payments (NGN checkout)',
-    'Email notifications and templates',
-    'Bulk SMS wallet and delivery tracking',
-    'Public parcel tracking links',
-    'Role-based API access across modules',
+    'Paystack payments for rent & invoices',
+    'Email & SMS rent reminders',
+    'Bulk SMS to tenants and leads',
+    'Tenant portal for pay & renew',
+    'Role-based access across property modules',
   ];
 
   return (
     <section className="py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Connected business"
-          title="Connect the tools your business already relies on"
-          description="Payments, messaging, notifications, and operational workflows work together inside one workspace."
+          eyebrow="Connected property ops"
+          title="Connect payments, messaging, and your tenant portal"
+          description="Collections, reminders, and tenant self-service work together inside one property workspace."
         />
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
@@ -235,11 +226,11 @@ export function SecuritySection() {
           <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 lg:col-span-1">
             <ShieldCheck className="h-6 w-6 text-brand-600" />
             <h2 className="mt-4 text-2xl font-bold text-slate-900 dark:text-white">
-              Your Business Data. Your Control.
+              Your portfolio data. Your control.
             </h2>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-              Tenant-isolated workspaces, role-based permissions, secure
-              authentication, and audit trails help your team work confidently.
+              Company-isolated workspaces, role-based permissions, secure
+              authentication, and audit trails keep property records safe.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-2">
@@ -257,7 +248,7 @@ export function SecuritySection() {
               {
                 icon: Building2,
                 title: 'Tenant isolation',
-                text: 'Each workspace keeps its users, addons, and data scoped.',
+                text: 'Each workspace keeps its users, modules, and data scoped.',
               },
               {
                 icon: ShieldCheck,

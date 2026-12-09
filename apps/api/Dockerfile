@@ -13,7 +13,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 COPY prisma.config.ts ./
 COPY libs/backend/database/prisma ./libs/backend/database/prisma
 # Cache pnpm store across builds (requires DOCKER_BUILDKIT=1)
-RUN --mount=type=cache,id=workspace-engine-pnpm,target=/pnpm/store \
+RUN --mount=type=cache,id=smart-property-ai-pnpm,target=/pnpm/store \
     pnpm config set store-dir /pnpm/store \
     && pnpm install --frozen-lockfile
 

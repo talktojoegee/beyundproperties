@@ -153,6 +153,7 @@ export class PrismaAuthRepository implements IAuthRepository {
     firstName: string | null;
     lastName: string | null;
     emailVerified: boolean;
+    uiPreferences?: unknown;
   }): AuthUser {
     return {
       id: user.id,
@@ -160,6 +161,35 @@ export class PrismaAuthRepository implements IAuthRepository {
       firstName: user.firstName,
       lastName: user.lastName,
       emailVerified: user.emailVerified,
+      uiPreferences: this.toUiPreferences(user.uiPreferences),
+    };
+  }
+
+  private toUiPreferences(value: unknown): AuthUser['uiPreferences'] {
+    const raw =
+      value && typeof value === 'object'
+        ? (value as Record<string, unknown>)
+        : {};
+    const wallpaperRaw =
+      raw['wallpaper'] && typeof raw['wallpaper'] === 'object'
+        ? (raw['wallpaper'] as Record<string, unknown>)
+        : raw;
+    const source =
+      wallpaperRaw['source'] === 'preset' || wallpaperRaw['source'] === 'custom'
+        ? wallpaperRaw['source']
+        : 'none';
+    return {
+      wallpaper: {
+        source,
+        presetId:
+          typeof wallpaperRaw['presetId'] === 'string'
+            ? wallpaperRaw['presetId']
+            : null,
+        customUrl:
+          typeof wallpaperRaw['customUrl'] === 'string'
+            ? wallpaperRaw['customUrl']
+            : null,
+      },
     };
   }
 

@@ -4,3 +4,4 @@ export {
   PayrollAddon,
   payrollAddonProvider,
 } from './lib/payroll.addon';
+export { PayrollService } from './lib/application/payroll.service';

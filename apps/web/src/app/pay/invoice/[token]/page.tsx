@@ -302,9 +302,7 @@ export default function PublicInvoicePayPage() {
                 className="flex items-start justify-between gap-4 border-b border-slate-100 pb-3 last:border-0 last:pb-0"
               >
                 <div>
-                  <p className="font-medium">
-                    {item.productName ?? item.description}
-                  </p>
+                  <p className="font-medium">{item.description}</p>
                   <p className="text-xs text-slate-500">
                     Qty {item.quantity} ×{' '}
                     <CurrencyDisplay value={item.unitPrice} />

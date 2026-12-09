@@ -8,17 +8,19 @@ import {
 } from '@saas/hooks';
 import { ApiError } from '@saas/api-client';
 import { Button } from '@saas/ui';
-import { ArrowLeft, Trash2 } from 'lucide-react';
-import Link from 'next/link';
+import { Trash2 } from 'lucide-react';
 import { useParams, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { PropertyDetailView } from '../../../../components/properties/property-detail-view';
+import { PropertyDetailSkeleton } from '../../../../components/properties/property-detail-skeleton';
 import { PropertiesAddonGate } from '../../../../components/properties/properties-addon-gate';
+import { useCanonicalPropertyUrl } from '../../../../lib/use-canonical-property-url';
 
 export default function PropertyDetailPage() {
   const router = useRouter();
   const params = useParams<{ id: string }>();
   const { data: property, isLoading, error } = useProperty(params.id);
+  useCanonicalPropertyUrl(property);
   const { data: statuses } = usePropertyStatusOptions();
   const updateProperty = useUpdateProperty();
   const deleteProperty = useDeleteProperty();
@@ -68,22 +70,12 @@ export default function PropertyDetailPage() {
 
   return (
     <PropertiesAddonGate
+      hideHeader
       title={property?.name ?? 'Property'}
       description="Property details, units, owners, and media"
-      action={
-        <Link href="/dashboard/properties/listing">
-          <Button variant="outline" size="sm" className="cursor-pointer">
-            <ArrowLeft className="h-4 w-4" />
-            Back to properties
-          </Button>
-        </Link>
-      }
     >
       {isLoading ? (
-        <div className="flex flex-col items-center justify-center py-16">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
-          <p className="mt-3 text-sm text-slate-500">Loading property...</p>
-        </div>
+        <PropertyDetailSkeleton />
       ) : error || !property ? (
         <div className="space-y-4">
           <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
@@ -105,16 +97,16 @@ export default function PropertyDetailPage() {
             </div>
           ) : null}
 
-          <div className="mt-8 border-t border-slate-200 pt-4 dark:border-slate-800">
+          <div className="mt-10 rounded-2xl border border-dashed border-slate-200 px-4 py-4 dark:border-slate-800">
             <Button
               variant="ghost"
               size="sm"
-              className="cursor-pointer text-rose-600 hover:text-rose-700"
+              className="text-rose-600 hover:text-rose-700"
               loading={deleteProperty.isPending}
               onClick={handleDelete}
             >
               <Trash2 className="h-4 w-4" />
-              Delete property
+              Archive property
             </Button>
           </div>
         </>

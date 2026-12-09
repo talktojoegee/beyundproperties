@@ -7,12 +7,16 @@ import {
   useUpdateProjectTaskStatus,
 } from '@saas/hooks';
 import { ApiError } from '@saas/api-client';
-import {
-  getProjectStatusLabel,
-  PROJECT_TASK_STATUSES,
-} from '@saas/constants';
+import { getProjectStatusLabel, PROJECT_TASK_STATUSES } from '@saas/constants';
 import type { ProjectBoardColumnDto, ProjectTaskDto } from '@saas/types';
-import { Badge, Button, Label, SearchableSelect, cn, formatDisplayDate } from '@saas/ui';
+import {
+  Badge,
+  Button,
+  Label,
+  SearchableSelect,
+  cn,
+  formatDisplayDate,
+} from '@saas/ui';
 import { useQueryClient } from '@tanstack/react-query';
 import { FolderKanban, GripVertical, Inbox, X } from 'lucide-react';
 import Link from 'next/link';
@@ -85,7 +89,8 @@ export default function ProjectBoardPage() {
   const [projectId, setProjectId] = useState('');
   const [dateFrom, setDateFrom] = useState(defaultYearRange.dateFrom);
   const [dateTo, setDateTo] = useState(defaultYearRange.dateTo);
-  const [yearPreset, setYearPreset] = useState<ProjectYearPreset>('current-year');
+  const [yearPreset, setYearPreset] =
+    useState<ProjectYearPreset>('current-year');
   const [columnLimit, setColumnLimit] = useState(20);
   const boardProjectId = projectId || undefined;
   const boardParams = {
@@ -131,7 +136,11 @@ export default function ProjectBoardPage() {
   );
 
   const visibleTaskCount = useMemo(
-    () => board?.reduce((total, column) => total + (column.total ?? column.tasks.length), 0) ?? 0,
+    () =>
+      board?.reduce(
+        (total, column) => total + (column.total ?? column.tasks.length),
+        0,
+      ) ?? 0,
     [board],
   );
   const canLoadMore = board?.some((column) => column.hasMore) ?? false;
@@ -251,7 +260,9 @@ export default function ProjectBoardPage() {
                 type="button"
                 variant="outline"
                 className="shrink-0"
-                onClick={() => setColumnLimit((current) => Math.min(100, current + 20))}
+                onClick={() =>
+                  setColumnLimit((current) => Math.min(100, current + 20))
+                }
               >
                 Load more
               </Button>
@@ -334,14 +345,6 @@ export default function ProjectBoardPage() {
                       'ring-2 ring-brand-500/60 shadow-[0_0_0_4px_rgba(192,0,0,0.08)]',
                   )}
                 >
-                  <div
-                    className={cn(
-                      'pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b to-transparent opacity-80',
-                      accent.glow,
-                    )}
-                  />
-                  <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/30 blur-2xl dark:bg-white/5" />
-
                   <div className="relative shrink-0 border-b border-white/40 px-5 py-4 dark:border-white/5">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex min-w-0 items-center gap-2.5">
@@ -366,9 +369,7 @@ export default function ProjectBoardPage() {
                       'relative min-h-0 flex-1 overflow-y-auto overscroll-y-contain p-4 transition-colors',
                       isDropTarget && 'bg-brand-500/5',
                     )}
-                    onDragOver={(event) =>
-                      handleDragOver(event, column.status)
-                    }
+                    onDragOver={(event) => handleDragOver(event, column.status)}
                     onDragEnter={(event) =>
                       handleDragOver(event, column.status)
                     }
@@ -454,7 +455,9 @@ export default function ProjectBoardPage() {
                                 </div>
 
                                 <div className="flex flex-wrap items-center gap-2">
-                                  <ProjectPriorityBadge priority={task.priority} />
+                                  <ProjectPriorityBadge
+                                    priority={task.priority}
+                                  />
                                   {task.milestoneName ? (
                                     <span className="text-xs text-slate-500">
                                       {task.milestoneName}
@@ -501,7 +504,10 @@ export default function ProjectBoardPage() {
                                     {PROJECT_TASK_STATUSES.filter(
                                       (item) => item.value !== 'cancelled',
                                     ).map((item) => (
-                                      <option key={item.value} value={item.value}>
+                                      <option
+                                        key={item.value}
+                                        value={item.value}
+                                      >
                                         {item.label}
                                       </option>
                                     ))}

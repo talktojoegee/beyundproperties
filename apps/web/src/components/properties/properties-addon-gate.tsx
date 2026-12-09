@@ -12,14 +12,19 @@ export function PropertiesAddonGate({
   description,
   children,
   action,
+  hideHeader = false,
 }: {
   title: string;
   description: string;
   children: ReactNode;
   action?: ReactNode;
+  hideHeader?: boolean;
 }) {
-  const { hasAccess: hasProperties, needsRenewal, isLoading } =
-    useAddonAccess(ADDON_SLUGS.PROPERTIES);
+  const {
+    hasAccess: hasProperties,
+    needsRenewal,
+    isLoading,
+  } = useAddonAccess(ADDON_SLUGS.PROPERTIES);
 
   if (isLoading) {
     return (
@@ -47,7 +52,9 @@ export function PropertiesAddonGate({
 
   return (
     <>
-      <PageHeader title={title} description={description} action={action} />
+      {hideHeader ? null : (
+        <PageHeader title={title} description={description} action={action} />
+      )}
       {children}
     </>
   );

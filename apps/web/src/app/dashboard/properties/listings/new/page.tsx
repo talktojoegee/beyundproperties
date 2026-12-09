@@ -31,8 +31,13 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
+import {
+  optionalAiNumber,
+  PropertyDescriptionAiButton,
+} from '../../../../../components/properties/property-description-ai-button';
 import { PropertyListingPropertyPreview } from '../../../../../components/properties/property-listing-property-preview';
-import { PropertiesAddonGate } from '../../../../../components/properties/properties-addon-gate';
+import { resolveApiAssetUrl } from '../../../../../lib/property-utils';
+import { PropertyListingsAddonGate } from '../../../../../components/properties/property-listings-addon-gate';
 import {
   getListingTypeLabel,
   getListingPriceFieldLabels,
@@ -97,6 +102,8 @@ function CreatePropertyListingPage() {
 
   const propertyId = watch('propertyId');
   const listingType = watch('listingType');
+  const listingTitle = watch('title');
+  const listingDescription = watch('description');
   const expiresAtDate = watch('expiresAt');
   const formPrice = watch('price');
   const formRentalPrice = watch('rentalPrice');
@@ -204,7 +211,7 @@ function CreatePropertyListingPage() {
   }
 
   return (
-    <PropertiesAddonGate
+    <PropertyListingsAddonGate
       title="Create Listing"
       description="Turn a property into a marketing advertisement"
       action={
@@ -298,6 +305,47 @@ function CreatePropertyListingPage() {
                     placeholder="Marketing copy for this listing..."
                     disabled={busy}
                     error={errors.description?.message}
+                    toolbarEnd={
+                      <PropertyDescriptionAiButton
+                        facts={{
+                          purpose: 'listing',
+                          title: listingTitle,
+                          kind: selectedProperty?.kind ?? undefined,
+                          category: selectedProperty?.category ?? undefined,
+                          estate: selectedProperty?.estateName ?? undefined,
+                          addressLine1:
+                            selectedProperty?.addressLine1 ?? undefined,
+                          city: selectedProperty?.city ?? undefined,
+                          state: selectedProperty?.state ?? undefined,
+                          country: selectedProperty?.country,
+                          bedrooms: optionalAiNumber(
+                            selectedProperty?.bedrooms,
+                          ),
+                          bathrooms: optionalAiNumber(
+                            selectedProperty?.bathrooms,
+                          ),
+                          areaSqft: optionalAiNumber(
+                            selectedProperty?.areaSqft,
+                          ),
+                          yearBuilt: optionalAiNumber(
+                            selectedProperty?.yearBuilt,
+                          ),
+                          listingPrice: optionalAiNumber(
+                            formPrice ?? selectedProperty?.listingPrice,
+                          ),
+                          rentalPrice: optionalAiNumber(
+                            formRentalPrice ?? selectedProperty?.rentalPrice,
+                          ),
+                          amenities: selectedProperty?.amenities,
+                        }}
+                        existingImageUrls={selectedProperty?.images?.map(
+                          (image) => resolveApiAssetUrl(image.url),
+                        )}
+                        currentDescription={listingDescription}
+                        disabled={busy || propertyLoading}
+                        onGenerated={field.onChange}
+                      />
+                    }
                   />
                 )}
               />
@@ -452,7 +500,7 @@ function CreatePropertyListingPage() {
           listingRentalPrice={formRentalPrice}
         />
       </form>
-    </PropertiesAddonGate>
+    </PropertyListingsAddonGate>
   );
 }
 

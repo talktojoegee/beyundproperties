@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: workspace-engine-postgres
+    container_name: smart-property-ai-postgres
     restart: unless-stopped
     ports:
       - '5433:5432'
@@ -19,7 +19,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: workspace-engine-redis
+    container_name: smart-property-ai-redis
     restart: unless-stopped
     ports:
       - '6379:6379'
@@ -33,7 +33,7 @@ services:
 
   mailhog:
     image: mailhog/mailhog:latest
-    container_name: workspace-engine-mailhog
+    container_name: smart-property-ai-mailhog
     restart: unless-stopped
     ports:
       - '1025:1025'

@@ -102,44 +102,36 @@ export function StatCard({
 
 const COLOR_SCHEMES = {
   brand: {
-    bg: 'from-brand-700 to-brand-500',
-    ring: 'ring-brand-200',
-    icon: 'bg-white/20 text-white',
+    ring: 'ring-brand-500/30',
+    icon: 'bg-brand-50 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300',
   },
   violet: {
-    bg: 'from-brand-800 to-brand-600',
-    ring: 'ring-brand-200',
-    icon: 'bg-white/20 text-white',
+    ring: 'ring-slate-400/40',
+    icon: 'bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300',
   },
   blue: {
-    bg: 'from-brand-700 to-flame-orange',
-    ring: 'ring-orange-200',
-    icon: 'bg-white/20 text-white',
+    ring: 'ring-slate-400/40',
+    icon: 'bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-slate-200',
   },
   emerald: {
-    bg: 'from-emerald-500 to-teal-600',
-    ring: 'ring-emerald-200',
-    icon: 'bg-white/20 text-white',
+    ring: 'ring-emerald-500/30',
+    icon: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300',
   },
   amber: {
-    bg: 'from-amber-500 to-orange-500',
-    ring: 'ring-amber-200',
-    icon: 'bg-white/20 text-white',
+    ring: 'ring-amber-500/30',
+    icon: 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300',
   },
   rose: {
-    bg: 'from-rose-500 to-pink-600',
-    ring: 'ring-rose-200',
-    icon: 'bg-white/20 text-white',
+    ring: 'ring-rose-500/30',
+    icon: 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300',
   },
   indigo: {
-    bg: 'from-brand-900 to-brand-700',
-    ring: 'ring-brand-200',
-    icon: 'bg-white/20 text-white',
+    ring: 'ring-slate-400/40',
+    icon: 'bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-slate-200',
   },
   gray: {
-    bg: 'from-slate-500 to-slate-600',
-    ring: 'ring-slate-200',
-    icon: 'bg-white/20 text-white',
+    ring: 'ring-slate-400/40',
+    icon: 'bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300',
   },
 } as const;
 
@@ -154,7 +146,7 @@ export function ColorStatCard({
   dense = false,
 }: {
   label: string;
-  value: string | number;
+  value: ReactNode;
   hint?: string;
   icon?: ReactNode;
   color?: keyof typeof COLOR_SCHEMES;
@@ -164,25 +156,27 @@ export function ColorStatCard({
 }) {
   const scheme = COLOR_SCHEMES[color] ?? COLOR_SCHEMES.violet;
   const Tag = onClick ? 'button' : 'div';
+  const figureValue =
+    typeof value === 'string' || typeof value === 'number' ? value : 0;
 
   return (
     <Tag
       type={onClick ? 'button' : undefined}
       onClick={onClick}
       className={cn(
-        'relative h-full overflow-hidden rounded-2xl bg-gradient-to-br text-left text-white shadow-xl transition-all duration-500 ease-out',
+        'relative h-full min-w-0 w-full rounded-2xl border border-slate-200 bg-white text-left shadow-sm transition dark:border-white/10 dark:bg-slate-900/60',
         dense ? 'p-3' : 'p-4 sm:p-5',
-        scheme.bg,
         onClick &&
-          'cursor-pointer hover:-translate-y-0.5 hover:shadow-2xl active:scale-[0.98]',
-        active && `ring-4 ${scheme.ring}`,
+          'cursor-pointer hover:border-slate-300 hover:shadow-md active:scale-[0.99] dark:hover:border-white/20',
+        active &&
+          `ring-2 ring-offset-1 dark:ring-offset-slate-950 ${scheme.ring}`,
       )}
     >
-      <div className="relative z-10 flex h-full items-start justify-between gap-3">
+      <div className="flex h-full items-start justify-between gap-3">
         <div className="flex min-w-0 flex-1 flex-col">
           <p
             className={cn(
-              'min-h-[2.5rem] line-clamp-2 font-medium text-white/80',
+              'line-clamp-2 font-medium text-slate-500 dark:text-slate-400',
               dense ? 'text-xs' : 'text-sm',
             )}
           >
@@ -190,17 +184,20 @@ export function ColorStatCard({
           </p>
           <p
             className={cn(
-              'flex min-h-[2.5rem] items-center font-bold tabular-nums leading-none tracking-tight',
+              'mt-2 flex items-center font-semibold leading-none text-slate-900 dark:text-slate-100',
+              typeof value === 'string' || typeof value === 'number'
+                ? 'tabular-nums tracking-tight'
+                : 'tracking-normal',
               dense
-                ? responsiveFigureClass(value, 'donut')
-                : responsiveFigureClass(value, 'colorStat'),
+                ? responsiveFigureClass(figureValue, 'donut')
+                : responsiveFigureClass(figureValue, 'colorStat'),
             )}
           >
             {value}
           </p>
           <p
             className={cn(
-              'mt-1 min-h-[1rem] truncate text-xs text-white/70',
+              'mt-1 min-h-[1rem] truncate text-xs text-slate-400',
               !hint && 'invisible',
             )}
           >
@@ -210,7 +207,7 @@ export function ColorStatCard({
         {icon && (
           <div
             className={cn(
-              'flex shrink-0 items-center justify-center rounded-xl backdrop-blur-sm',
+              'flex shrink-0 items-center justify-center rounded-xl',
               dense ? 'h-9 w-9' : 'h-11 w-11',
               scheme.icon,
             )}
@@ -219,8 +216,6 @@ export function ColorStatCard({
           </div>
         )}
       </div>
-      <div className="pointer-events-none absolute -right-4 -top-4 h-24 w-24 rounded-full bg-white/10" />
-      <div className="pointer-events-none absolute -bottom-6 -left-6 h-28 w-28 rounded-full bg-white/5" />
     </Tag>
   );
 }

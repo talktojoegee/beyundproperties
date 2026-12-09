@@ -5,8 +5,10 @@ import {
   Injectable,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
+import { isCoreAddonSlug } from '@saas/constants';
 import { TenantContext } from '@saas/utils';
 import { AddonEntitlementService } from '../application/addon-entitlement.service';
+import { AddonLifecycleService } from '../application/addon-lifecycle.service';
 import {
   ADDON_KEY,
   ADDON_WRITE_KEY,
@@ -17,6 +19,7 @@ export class AddonEntitlementGuard implements CanActivate {
   constructor(
     private readonly reflector: Reflector,
     private readonly entitlement: AddonEntitlementService,
+    private readonly lifecycle: AddonLifecycleService,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -43,16 +46,25 @@ export class AddonEntitlementGuard implements CanActivate {
       throw new ForbiddenException('Tenant context required for addon access');
     }
 
-    const access = await this.entitlement.describeAddonAccess(tenantId, slug);
-    const allowed = writeSlug ? access.writable : access.readable;
+    let access = await this.entitlement.describeAddonAccess(tenantId, slug);
+    let allowed = writeSlug ? access.writable : access.readable;
+
+    if (!allowed && isCoreAddonSlug(slug)) {
+      await this.lifecycle.ensureCoreAddonsForTenant(tenantId);
+      access = await this.entitlement.describeAddonAccess(tenantId, slug);
+      allowed = writeSlug ? access.writable : access.readable;
+      if (!allowed) {
+        return true;
+      }
+    }
 
     if (!allowed) {
       if (access.expired) {
         throw new ForbiddenException(
-          `Your ${access.name} subscription has expired. Renew it from Billing to continue.`,
+          `${access.name} is not available for this workspace.`,
         );
       }
-      throw new ForbiddenException(`Addon "${slug}" is not available`);
+      throw new ForbiddenException(`Module "${slug}" is not available`);
     }
 
     return true;

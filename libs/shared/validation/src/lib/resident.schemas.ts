@@ -1,3 +1,8 @@
+import {
+  DEFAULT_NATIONALITY,
+  isNigerianNationality,
+  normalizeResidentNationality,
+} from '@saas/constants';
 import { z } from 'zod';
 
 const optionalText = z.string().max(500).optional().or(z.literal(''));
@@ -58,32 +63,57 @@ export const residentPreviousLandlordSchema = z.object({
   address: optionalText,
 });
 
-export const residentProfileSchema = z.object({
-  title: z.string().max(20).optional().or(z.literal('')),
-  dateOfBirth: z.string().max(10).optional().or(z.literal('')),
-  gender: residentGenderEnum,
-  maritalStatus: residentMaritalStatusEnum.optional(),
-  nationality: z.string().max(100).optional().or(z.literal('')),
-  stateOfOriginId: z.string().min(1, 'State of origin is required').max(10),
-  lgaId: z.string().min(1, 'LGA of origin is required').max(10),
-  stateOfOrigin: z.string().max(100).optional().or(z.literal('')),
-  lga: z.string().max(100).optional().or(z.literal('')),
-  currentAddress: z.string().min(1, 'Residential address is required').max(500),
-  currentCity: z.string().max(100).optional().or(z.literal('')),
-  currentStateId: z.string().min(1, 'State is required').max(10),
-  currentState: z.string().max(100).optional().or(z.literal('')),
-  idType: residentIdTypeEnum,
-  idNumber: z.string().min(1, 'ID number is required').max(50),
-  occupation: z.string().min(1, 'Occupation is required').max(150),
-  employerName: z.string().max(255).optional().or(z.literal('')),
-  employerAddress: optionalText,
-  monthlyIncome: z.coerce.number().min(0).optional(),
-  numberOfOccupants: z.coerce.number().int().min(1).max(50).optional(),
-  nextOfKin: residentContactPersonSchema,
-  emergencyContact: optionalResidentContactPersonSchema,
-  previousLandlord: residentPreviousLandlordSchema.optional(),
-  guarantor: optionalResidentGuarantorSchema,
-});
+export const residentProfileSchema = z
+  .object({
+    title: z.string().max(20).optional().or(z.literal('')),
+    dateOfBirth: z.string().max(10).optional().or(z.literal('')),
+    gender: residentGenderEnum,
+    maritalStatus: residentMaritalStatusEnum.optional(),
+    nationality: z.string().min(1, 'Nationality is required').max(100),
+    stateOfOriginId: z.string().max(10).optional().or(z.literal('')),
+    lgaId: z.string().max(10).optional().or(z.literal('')),
+    stateOfOrigin: z.string().max(100).optional().or(z.literal('')),
+    lga: z.string().max(100).optional().or(z.literal('')),
+    currentAddress: z
+      .string()
+      .min(1, 'Residential address is required')
+      .max(500),
+    currentCity: z.string().max(100).optional().or(z.literal('')),
+    currentStateId: z.string().min(1, 'State is required').max(10),
+    currentState: z.string().max(100).optional().or(z.literal('')),
+    idType: residentIdTypeEnum,
+    idNumber: z.string().min(1, 'ID number is required').max(50),
+    occupation: z.string().min(1, 'Occupation is required').max(150),
+    employerName: z.string().max(255).optional().or(z.literal('')),
+    employerAddress: optionalText,
+    monthlyIncome: z.coerce.number().min(0).optional(),
+    numberOfOccupants: z.coerce.number().int().min(1).max(50).optional(),
+    nextOfKin: residentContactPersonSchema,
+    emergencyContact: optionalResidentContactPersonSchema,
+    previousLandlord: residentPreviousLandlordSchema.optional(),
+    guarantor: optionalResidentGuarantorSchema,
+  })
+  .superRefine((data, ctx) => {
+    if (!isNigerianNationality(data.nationality)) {
+      return;
+    }
+
+    if (!data.stateOfOriginId?.trim()) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'State of origin is required',
+        path: ['stateOfOriginId'],
+      });
+    }
+
+    if (!data.lgaId?.trim()) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'LGA of origin is required',
+        path: ['lgaId'],
+      });
+    }
+  });
 
 function refineResidentNin(
   data: { profile?: { idType?: string; idNumber?: string } },
@@ -135,7 +165,7 @@ export const defaultResidentRegistrationForm = (): CreateResidentInput => ({
     dateOfBirth: '',
     gender: 'male',
     maritalStatus: 'single',
-    nationality: 'Nigerian',
+    nationality: DEFAULT_NATIONALITY,
     stateOfOriginId: '',
     lgaId: '',
     stateOfOrigin: '',
@@ -178,9 +208,9 @@ export function residentRegistrationToCreateInput(
       ...values.profile,
       title: strip(values.profile.title),
       dateOfBirth: strip(values.profile.dateOfBirth),
-      nationality: strip(values.profile.nationality) ?? 'Nigerian',
-      stateOfOriginId: values.profile.stateOfOriginId.trim(),
-      lgaId: values.profile.lgaId.trim(),
+      nationality: normalizeResidentNationality(values.profile.nationality),
+      stateOfOriginId: values.profile.stateOfOriginId?.trim() ?? '',
+      lgaId: values.profile.lgaId?.trim() ?? '',
       stateOfOrigin: strip(values.profile.stateOfOrigin),
       lga: strip(values.profile.lga),
       currentAddress: values.profile.currentAddress.trim(),
@@ -311,7 +341,7 @@ export function residentDtoToRegistrationForm(resident: {
       dateOfBirth,
       gender: profile.gender ?? 'male',
       maritalStatus: profile.maritalStatus ?? 'single',
-      nationality: profile.nationality ?? 'Nigerian',
+      nationality: normalizeResidentNationality(profile.nationality),
       stateOfOriginId: profile.stateOfOriginId ?? '',
       lgaId: profile.lgaId ?? '',
       stateOfOrigin: profile.stateOfOrigin ?? '',

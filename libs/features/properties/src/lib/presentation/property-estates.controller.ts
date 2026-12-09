@@ -25,7 +25,7 @@ import { PropertyEstateService } from '../application/property-estate.service';
 
 @Controller('properties/estates')
 @RequireTenant()
-@RequireAddon(ADDON_SLUGS.PROPERTIES)
+@RequireAddon(ADDON_SLUGS.ESTATES)
 export class PropertyEstatesController {
   constructor(private readonly estates: PropertyEstateService) {}
 

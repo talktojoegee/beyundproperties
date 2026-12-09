@@ -13,14 +13,9 @@ import { AddonProjectsModule } from '@saas/addon-projects';
 import { AddonPropertiesModule } from '@saas/addon-properties';
 import { AddonCalendarModule } from '@saas/addon-calendar';
 import { AddonChatModule } from '@saas/addon-chat';
-import { AddonMemoModule } from '@saas/addon-memo';
-import { AddonTimesheetModule } from '@saas/addon-timesheet';
 import { AddonAgentsModule } from '@saas/addon-agents';
 import { AddonBulkSmsModule } from '@saas/addon-bulk-sms';
-import { AddonLogisticsModule } from '@saas/addon-logistics';
-import { AddonWorkflowModule } from '@saas/addon-workflow';
 import { AddonAiAssistantModule } from '@saas/addon-ai-assistant';
-import { AddonContentCreatorModule } from '@saas/addon-content-creator';
 import { AddonReportsModule } from '@saas/addon-reports';
 import { AuthModule, JwtAuthGuard } from '@saas/auth';
 import { AnalyticsModule } from '@saas/analytics';
@@ -28,6 +23,7 @@ import { BillingModule } from '@saas/billing';
 import { AuditModule } from '@saas/audit';
 import { DatabaseModule } from '@saas/database';
 import { FeatureLeasesModule } from '@saas/feature-leases';
+import { FeaturePropertiesModule } from '@saas/feature-properties';
 import { AddonEntitlementGuard, MarketplaceModule } from '@saas/marketplace';
 import { NotificationsModule } from '@saas/notifications';
 import { InAppNotificationsHttpModule } from '@saas/notifications/http';
@@ -43,6 +39,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { SentryContextInterceptor } from './sentry-context.interceptor';
+import { WorkspaceModule } from '../workspace/workspace.module';
 
 function resolveEnvPath(relativeFromApiDist: string): string {
   if (require.main?.filename) {
@@ -85,14 +82,9 @@ function resolveEnvPath(relativeFromApiDist: string): string {
         AddonPropertiesModule,
         AddonCalendarModule,
         AddonChatModule,
-        AddonMemoModule,
-        AddonTimesheetModule,
         AddonAgentsModule,
         AddonBulkSmsModule,
-        AddonLogisticsModule,
-        AddonWorkflowModule,
         AddonAiAssistantModule,
-        AddonContentCreatorModule,
         AddonReportsModule,
       ],
     }),
@@ -101,6 +93,8 @@ function resolveEnvPath(relativeFromApiDist: string): string {
     NotificationsModule,
     InAppNotificationsHttpModule,
     FeatureLeasesModule,
+    FeaturePropertiesModule,
+    WorkspaceModule,
   ],
   controllers: [AppController],
   providers: [

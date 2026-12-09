@@ -1,13 +1,7 @@
 'use client';
 
 import type { PropertyListingSummaryDto } from '@saas/types';
-import {
-  Badge,
-  Card,
-  CardBody,
-  cn,
-  CurrencyDisplay,
-} from '@saas/ui';
+import { Badge, Card, CardBody, cn, CurrencyDisplay } from '@saas/ui';
 import { Building2, MapPin, Star } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -19,6 +13,7 @@ import {
   getListingTypeLabel,
 } from '../../lib/property-listing-utils';
 import { resolveApiAssetUrl } from '../../lib/property-utils';
+import { PropertyImageWatermark } from './property-image-watermark';
 
 export function PropertyListingCard({
   listing,
@@ -45,14 +40,17 @@ export function PropertyListingCard({
       >
         <div className="relative aspect-[16/10] bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900">
           {imageUrl ? (
-            <Image
-              src={imageUrl}
-              alt={listing.title}
-              fill
-              unoptimized
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 33vw"
-            />
+            <>
+              <Image
+                src={imageUrl}
+                alt={listing.title}
+                fill
+                unoptimized
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 33vw"
+              />
+              <PropertyImageWatermark size="sm" />
+            </>
           ) : (
             <div className="flex h-full items-center justify-center">
               <Building2 className="h-12 w-12 text-slate-400" />
@@ -81,7 +79,8 @@ export function PropertyListingCard({
               {listing.title}
             </h3>
             <p className="mt-0.5 text-xs text-slate-500">
-              {getListingTypeLabel(listing.listingType)} · {listing.propertyName}
+              {getListingTypeLabel(listing.listingType)} ·{' '}
+              {listing.propertyName}
             </p>
           </div>
 
@@ -109,7 +108,9 @@ export function PropertyListingCard({
                     className="font-semibold text-slate-900 dark:text-slate-100"
                   />
                   {priceDisplay.period ? (
-                    <p className="text-xs text-slate-500">{priceDisplay.period}</p>
+                    <p className="text-xs text-slate-500">
+                      {priceDisplay.period}
+                    </p>
                   ) : null}
                 </>
               ) : (

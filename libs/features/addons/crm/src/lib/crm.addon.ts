@@ -10,7 +10,6 @@ import {
   WidgetDefinition,
 } from '@saas/backend-core';
 import { ADDON_SLUGS, CRM_NAV_OPERATIONS, CrmNavItem } from '@saas/constants';
-import { CrmDefaultsService } from './application/crm-defaults.service';
 import { CrmLeadService } from './application/crm-lead.service';
 import { CrmPipelineStageService } from './application/crm-pipeline-stage.service';
 
@@ -26,7 +25,6 @@ export class CrmAddon implements IAddonModule {
   constructor(
     private readonly pipelineStages: CrmPipelineStageService,
     private readonly leads: CrmLeadService,
-    private readonly defaults: CrmDefaultsService,
   ) {}
 
   readonly metadata = {
@@ -127,7 +125,6 @@ export class CrmAddon implements IAddonModule {
   async onInstall(tenantId: string) {
     await this.pipelineStages.ensureDefaults(tenantId);
     await this.leads.backfillLeadContacts(tenantId);
-    await this.defaults.ensureTenantDefaults(tenantId);
   }
 }
 

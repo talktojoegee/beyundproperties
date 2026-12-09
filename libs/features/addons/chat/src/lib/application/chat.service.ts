@@ -146,18 +146,21 @@ export class ChatService {
       orderBy: { room: { updatedAt: 'desc' } },
     });
 
+    const unreadByRoom = await this.countUnreadBatch(
+      membershipId,
+      memberships.map((row) => ({
+        roomId: row.roomId,
+        lastReadAt: row.lastReadAt,
+      })),
+    );
+
     const rooms: ChatRoomDto[] = [];
     for (const row of memberships) {
-      const unreadCount = await this.countUnread(
-        row.roomId,
-        row.lastReadAt,
-        membershipId,
-      );
       rooms.push(
         await this.toRoomDto(
           row.room,
           membershipId,
-          unreadCount,
+          unreadByRoom.get(row.roomId) ?? 0,
           row.room.messages[0] ?? null,
         ),
       );
@@ -646,16 +649,13 @@ export class ChatService {
       select: { roomId: true, lastReadAt: true },
     });
 
+    const unreadByRoom = await this.countUnreadBatch(membershipId, memberships);
+
     const rooms: ChatUnreadSummaryDto['rooms'] = [];
     let totalUnread = 0;
-    for (const row of memberships) {
-      const unreadCount = await this.countUnread(
-        row.roomId,
-        row.lastReadAt,
-        membershipId,
-      );
+    for (const [roomId, unreadCount] of unreadByRoom) {
       if (unreadCount > 0) {
-        rooms.push({ roomId: row.roomId, unreadCount });
+        rooms.push({ roomId, unreadCount });
         totalUnread += unreadCount;
       }
     }
@@ -679,14 +679,65 @@ export class ChatService {
     lastReadAt: Date | null,
     membershipId: string,
   ): Promise<number> {
-    return this.prisma.chatMessage.count({
+    const batch = await this.countUnreadBatch(membershipId, [
+      { roomId, lastReadAt },
+    ]);
+    return batch.get(roomId) ?? 0;
+  }
+
+  /**
+   * Single-query unread counts for many rooms (avoids N+1 on room list / badge).
+   */
+  private async countUnreadBatch(
+    membershipId: string,
+    rooms: Array<{ roomId: string; lastReadAt: Date | null }>,
+  ): Promise<Map<string, number>> {
+    const result = new Map<string, number>();
+    if (rooms.length === 0) {
+      return result;
+    }
+
+    for (const room of rooms) {
+      result.set(room.roomId, 0);
+    }
+
+    const roomIds = rooms.map((room) => room.roomId);
+    const earliestRead = rooms.reduce<Date | null>((min, room) => {
+      if (!room.lastReadAt) {
+        return null;
+      }
+      if (min === null) {
+        return room.lastReadAt;
+      }
+      return room.lastReadAt < min ? room.lastReadAt : min;
+    }, rooms[0]?.lastReadAt ?? null);
+
+    const neverRead = rooms.some((room) => !room.lastReadAt);
+    const messages = await this.prisma.chatMessage.findMany({
       where: {
-        roomId,
+        roomId: { in: roomIds },
         deletedAt: null,
         senderMembershipId: { not: membershipId },
-        ...(lastReadAt ? { createdAt: { gt: lastReadAt } } : {}),
+        ...(neverRead || !earliestRead
+          ? {}
+          : { createdAt: { gt: earliestRead } }),
       },
+      select: { roomId: true, createdAt: true },
     });
+
+    const lastReadByRoom = new Map(
+      rooms.map((room) => [room.roomId, room.lastReadAt] as const),
+    );
+
+    for (const message of messages) {
+      const lastReadAt = lastReadByRoom.get(message.roomId) ?? null;
+      if (lastReadAt && message.createdAt <= lastReadAt) {
+        continue;
+      }
+      result.set(message.roomId, (result.get(message.roomId) ?? 0) + 1);
+    }
+
+    return result;
   }
 
   private async requireRoomMember(

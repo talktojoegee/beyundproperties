@@ -255,7 +255,7 @@ export function RolesPermissionsPanel() {
 
   const moduleSelectOptions = useMemo(
     () => [
-      { value: '', label: 'All active addons' },
+      { value: '', label: 'All modules' },
       ...activeAddons.map((addon) => ({
         value: addon.slug,
         label: addon.name,
@@ -454,7 +454,7 @@ export function RolesPermissionsPanel() {
             <div className="flex items-center gap-2">
               <Shield className="h-4 w-4 text-slate-400" />
               <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
-                Permission catalog scoped to active addons
+                Permission catalog scoped to workspace modules
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -465,7 +465,7 @@ export function RolesPermissionsPanel() {
               ))}
             </div>
             <p className="text-xs text-slate-500">
-              Core workspace permissions (users, roles, billing, etc.) are
+              Core workspace permissions (users, roles, settings, etc.) are
               always available. Platform-only permissions are excluded.
             </p>
           </CardBody>
@@ -620,13 +620,13 @@ export function RolesPermissionsPanel() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="perm-module">Addon</Label>
+                    <Label htmlFor="perm-module">Module</Label>
                     <SearchableSelect
                       id="perm-module"
                       value={moduleFilter}
-                      placeholder="All active addons"
-                      searchPlaceholder="Search addons…"
-                      emptyMessage="No active addons"
+                      placeholder="All modules"
+                      searchPlaceholder="Search modules…"
+                      emptyMessage="No modules"
                       options={moduleSelectOptions}
                       onChange={setModuleFilter}
                     />

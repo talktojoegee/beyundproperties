@@ -97,6 +97,64 @@ export class MediaStorageService {
     };
   }
 
+  validateMeta(fileName: string, contentType: string, size: number) {
+    const mimeType = this.resolveMimeType({
+      buffer: Buffer.alloc(0),
+      mimetype: contentType,
+      size,
+      originalname: fileName,
+    });
+    if (!MEDIA_ALLOWED_MIME_TYPES.has(mimeType)) {
+      throw new BadRequestException(`Unsupported file type: ${mimeType}`);
+    }
+    if (MEDIA_AUDIO_MIME_TYPES.has(mimeType)) {
+      if (size > MEDIA_AUDIO_MAX_FILE_SIZE) {
+        throw new BadRequestException('Audio files must be 10MB or smaller');
+      }
+    } else if (size > MEDIA_MAX_FILE_SIZE) {
+      throw new BadRequestException('File must be 25MB or smaller');
+    }
+    return mimeType;
+  }
+
+  async createTenantPresignedUpload(
+    tenantId: string,
+    fileName: string,
+    contentType: string,
+    size: number,
+  ) {
+    const mimeType = this.validateMeta(fileName, contentType, size);
+    this.objectStorage.assertConfigured();
+    const storedName = this.objectStorage.uniqueFileName(fileName);
+    const key = this.objectStorage.buildTenantKey(
+      tenantId,
+      'media',
+      storedName,
+    );
+    const presigned = await this.objectStorage.createUploadPresignedUrl(
+      key,
+      mimeType,
+    );
+    return {
+      fileName,
+      mimeType,
+      fileSize: size,
+      key: presigned.key,
+      filePath: presigned.filePath,
+      uploadUrl: presigned.uploadUrl,
+      expiresIn: presigned.expiresIn,
+      publicUrl: presigned.publicUrl,
+    };
+  }
+
+  assertTenantMediaPath(tenantId: string, filePath: string) {
+    const key = this.objectStorage.parseStoredFilePath(filePath);
+    const prefix = `tenants/${tenantId}/media/`;
+    if (!key || !key.startsWith(prefix)) {
+      throw new BadRequestException('Invalid storage path for this tenant');
+    }
+  }
+
   async removeTenantFile(relativePath: string) {
     if (this.objectStorage.isS3FilePath(relativePath)) {
       await this.objectStorage.deleteObject(relativePath);

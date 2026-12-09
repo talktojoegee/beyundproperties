@@ -14,12 +14,6 @@ import {
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 
-const CARD_ACCENTS = [
-  'border-l-brand-500 from-brand-500/[0.05] to-white dark:to-slate-900',
-  'border-l-sky-500 from-sky-500/[0.05] to-white dark:to-slate-900',
-  'border-l-slate-400 from-slate-400/[0.06] to-white dark:to-slate-900',
-];
-
 const SHARE_SEGMENT_COLORS = [
   'bg-brand-600',
   'bg-brand-400',
@@ -45,24 +39,12 @@ function shareSegmentColor(index: number) {
   return SHARE_SEGMENT_COLORS[index % SHARE_SEGMENT_COLORS.length];
 }
 
-function CoOwnershipPropertyCard({
-  item,
-  index,
-}: {
-  item: PropertyCoOwnershipDto;
-  index: number;
-}) {
+function CoOwnershipPropertyCard({ item }: { item: PropertyCoOwnershipDto }) {
   const totalPct = parsePct(item.totalOwnershipPct);
   const isFullyAllocated = totalPct >= 100;
-  const cardAccent = CARD_ACCENTS[index % CARD_ACCENTS.length];
 
   return (
-    <article
-      className={cn(
-        'overflow-hidden rounded-2xl border border-slate-200 border-l-4 bg-gradient-to-br shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-700',
-        cardAccent,
-      )}
-    >
+    <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-slate-300 dark:border-white/10 dark:bg-slate-900/60 dark:hover:border-white/20">
       <div className="p-5">
         <div className="flex items-start justify-between gap-3">
           <Link
@@ -210,32 +192,41 @@ export function PropertyCoOwnershipPanel() {
 
   return (
     <div className="space-y-6">
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-700 via-brand-600 to-slate-700 px-6 py-5 text-white shadow-md sm:px-8 sm:py-6">
-        <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/10 blur-2xl" />
-        <div className="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <section className="rounded-2xl border border-slate-200 bg-white px-5 py-4 dark:border-white/10 dark:bg-slate-900/60">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <div className="mb-1 flex items-center gap-2 text-brand-100">
+            <div className="mb-1 flex items-center gap-2 text-slate-500 dark:text-slate-400">
               <UsersRound className="h-4 w-4" />
-              <span className="text-sm font-medium">Joint ownership</span>
+              <span className="text-xs font-medium uppercase tracking-wide">
+                Joint ownership
+              </span>
             </div>
-            <h2 className="text-2xl font-semibold sm:text-3xl">
+            <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
               {data?.meta.total ?? 0} co-owned propert
               {(data?.meta.total ?? 0) === 1 ? 'y' : 'ies'}
             </h2>
-            <p className="mt-1 max-w-2xl text-sm text-brand-100/90">
+            <p className="mt-1 max-w-2xl text-sm text-slate-500 dark:text-slate-400">
               Properties shared by multiple owners with a visual breakdown of
               each partner&apos;s share.
             </p>
           </div>
           {!isLoading && data?.data.length ? (
             <div className="flex gap-3">
-              <div className="rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 backdrop-blur-sm">
-                <p className="text-xs text-brand-100">Owners on page</p>
-                <p className="text-xl font-semibold">{stats.ownerTotal}</p>
+              <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 dark:border-white/10 dark:bg-white/5">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Owners on page
+                </p>
+                <p className="text-xl font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+                  {stats.ownerTotal}
+                </p>
               </div>
-              <div className="rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 backdrop-blur-sm">
-                <p className="text-xs text-brand-100">Fully allocated</p>
-                <p className="text-xl font-semibold">{stats.fullyAllocated}</p>
+              <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 dark:border-white/10 dark:bg-white/5">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Fully allocated
+                </p>
+                <p className="text-xl font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+                  {stats.fullyAllocated}
+                </p>
               </div>
             </div>
           ) : null}
@@ -285,12 +276,8 @@ export function PropertyCoOwnershipPanel() {
       ) : (
         <>
           <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
-            {data.data.map((item, index) => (
-              <CoOwnershipPropertyCard
-                key={item.propertyId}
-                item={item}
-                index={index}
-              />
+            {data.data.map((item) => (
+              <CoOwnershipPropertyCard key={item.propertyId} item={item} />
             ))}
           </div>
           {data.meta.totalPages > 1 ? (

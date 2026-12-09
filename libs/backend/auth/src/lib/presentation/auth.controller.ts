@@ -4,12 +4,16 @@ import {
   Delete,
   Get,
   Param,
+  Patch,
   Post,
   Query,
   Req,
   Res,
   UnauthorizedException,
+  UploadedFile,
+  UseInterceptors,
 } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { Throttle } from '@nestjs/throttler';
 import { Public, ZodBody } from '@saas/backend-core';
 import { SkipTenant } from '@saas/tenancy/decorators';
@@ -17,14 +21,20 @@ import {
   forgotPasswordSchema,
   loginSchema,
   refreshTokenSchema,
-  registerSchema,
+  registerApiSchema,
   resendVerificationSchema,
+  toRegisterInput,
   resetPasswordSchema,
   changePasswordSchema,
   verifyEmailSchema,
+  updateUiPreferencesSchema,
 } from '@saas/validation';
 import { Request, Response } from 'express';
 import { AuthService } from '../application/auth.service';
+import {
+  UploadedWallpaperFile,
+  UserPreferencesService,
+} from '../application/user-preferences.service';
 import { OAuthService } from '../application/oauth.service';
 import { parseOAuthProvider } from '../application/oauth-state.util';
 import {
@@ -44,17 +54,28 @@ export class AuthController {
   constructor(
     private readonly authService: AuthService,
     private readonly oauthService: OAuthService,
+    private readonly preferences: UserPreferencesService,
   ) {}
+
+  @Public()
+  @Get('register-config')
+  getRegisterConfig() {
+    return this.authService.getRegisterConfig();
+  }
 
   @Public()
   @Post('register')
   async register(
-    @Body(ZodBody(registerSchema))
-    body: ReturnType<typeof registerSchema.parse>,
+    @Body(ZodBody(registerApiSchema))
+    body: ReturnType<typeof registerApiSchema.parse>,
     @RequestContext() context: AuthContext,
     @Res({ passthrough: true }) res: Response,
   ) {
-    const result = await this.authService.register(body, context);
+    await this.authService.assertPublicRegistrationAllowed(body);
+    const result = await this.authService.register(
+      toRegisterInput(body),
+      context,
+    );
     this.setRefreshCookie(res, result.tokens.refreshToken, false);
     return this.toAuthResponse(result);
   }
@@ -169,6 +190,36 @@ export class AuthController {
   @Get('me')
   async me(@CurrentUser() user: AuthenticatedUser) {
     return this.authService.getMe(user.userId);
+  }
+
+  @Patch('me/preferences')
+  async updatePreferences(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body(ZodBody(updateUiPreferencesSchema))
+    body: ReturnType<typeof updateUiPreferencesSchema.parse>,
+  ) {
+    const uiPreferences = await this.preferences.updatePreferences(
+      user.userId,
+      body,
+    );
+    return { uiPreferences };
+  }
+
+  @Post('me/wallpaper')
+  @UseInterceptors(
+    FileInterceptor('file', {
+      limits: { fileSize: 5 * 1024 * 1024 },
+    }),
+  )
+  async uploadWallpaper(
+    @CurrentUser() user: AuthenticatedUser,
+    @UploadedFile() file: UploadedWallpaperFile,
+  ) {
+    const uiPreferences = await this.preferences.uploadWallpaper(
+      user.userId,
+      file,
+    );
+    return { uiPreferences };
   }
 
   @Get('permissions')

@@ -1,4 +1,4 @@
-import { Page } from '@playwright/test';
+import { Page, expect } from '@playwright/test';
 
 export interface TestUser {
   email: string;
@@ -21,13 +21,16 @@ export async function registerUser(page: Page): Promise<TestUser> {
   const tenantName = `E2E Org ${slug}`;
 
   await page.goto('/register');
+  await page.waitForTimeout(3_000);
   await page.locator('#firstName').fill('E2E');
   await page.locator('#lastName').fill('Tester');
   await page.locator('#email').fill(email);
   await page.locator('#password').fill(password);
   await page.locator('#tenantName').fill(tenantName);
   await page.locator('#tenantSlug').fill(slug);
-  await page.getByRole('button', { name: 'Create account' }).click();
+  const createAccount = page.getByRole('button', { name: 'Create account' });
+  await expect(createAccount).toBeEnabled({ timeout: 30_000 });
+  await createAccount.click();
   await page.waitForURL('**/dashboard');
 
   return { email, password, slug };

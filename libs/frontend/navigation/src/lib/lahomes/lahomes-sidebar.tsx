@@ -39,9 +39,7 @@ export function LahomesSidebar({ items }: { items: LahomesNavItem[] }) {
                 : item.href === '/dashboard/properties' ||
                     item.href === '/dashboard/properties/listing'
                   ? 'nav-properties'
-                  : item.href === '/dashboard/marketplace'
-                    ? 'nav-marketplace'
-                    : undefined;
+                  : undefined;
 
             return (
               <li key={item.id} className="nav-item">

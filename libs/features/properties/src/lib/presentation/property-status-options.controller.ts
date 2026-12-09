@@ -24,7 +24,7 @@ import { PropertyStatusOptionService } from '../application/property-status-opti
 
 @Controller('property-status-options')
 @RequireTenant()
-@RequireAddon(ADDON_SLUGS.PROPERTIES)
+@RequireAddon(ADDON_SLUGS.PROPERTY_SETTINGS)
 export class PropertyStatusOptionsController {
   constructor(private readonly statusOptions: PropertyStatusOptionService) {}
 

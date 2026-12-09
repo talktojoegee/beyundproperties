@@ -4,12 +4,20 @@ export type AgentsNavItem = {
   href: string;
 };
 
-/** Agents sub-menu (nested under Properties → Agents). */
+/** Agents sub-menu under Properties. */
 export const AGENTS_NAV_OPERATIONS: AgentsNavItem[] = [
   { id: 'agents-overview', label: 'Dashboard', href: '/agents' },
   { id: 'agents-field', label: 'Agents', href: '/agents/field' },
-  { id: 'agents-assignments', label: 'Assignments', href: '/agents/assignments' },
-  { id: 'agents-commissions', label: 'Commissions', href: '/agents/commissions' },
+  {
+    id: 'agents-assignments',
+    label: 'Assignments',
+    href: '/agents/assignments',
+  },
+  {
+    id: 'agents-commissions',
+    label: 'Commissions',
+    href: '/agents/commissions',
+  },
   { id: 'agents-payouts', label: 'Payouts', href: '/agents/payouts' },
 ];
 
@@ -20,8 +28,16 @@ export const AGENT_STATUSES = [
 ] as const;
 
 export const AGENT_COMMISSION_CALC_METHODS = [
-  { value: 'flat', label: 'Flat amount', description: 'Fixed commission per sale or payment' },
-  { value: 'rate', label: 'Percentage rate', description: '% of sale price or payment received' },
+  {
+    value: 'flat',
+    label: 'Flat amount',
+    description: 'Fixed commission per sale or payment',
+  },
+  {
+    value: 'rate',
+    label: 'Percentage rate',
+    description: '% of sale price or payment received',
+  },
 ] as const;
 
 export const AGENT_COMMISSION_TRIGGERS = [

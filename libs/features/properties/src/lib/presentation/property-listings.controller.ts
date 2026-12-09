@@ -26,7 +26,7 @@ import { PropertyListingService } from '../application/property-listing.service'
 
 @Controller('property-listings')
 @RequireTenant()
-@RequireAddon(ADDON_SLUGS.PROPERTIES)
+@RequireAddon(ADDON_SLUGS.PROPERTY_LISTINGS)
 export class PropertyListingsController {
   constructor(private readonly listings: PropertyListingService) {}
 

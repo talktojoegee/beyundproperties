@@ -4,6 +4,13 @@ export interface AuthUser {
   firstName: string | null;
   lastName: string | null;
   emailVerified: boolean;
+  uiPreferences?: {
+    wallpaper: {
+      source: 'none' | 'preset' | 'custom';
+      presetId?: string | null;
+      customUrl?: string | null;
+    };
+  };
 }
 
 export interface AuthTenant {

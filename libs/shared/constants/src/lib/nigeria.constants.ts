@@ -43,6 +43,49 @@ export const RESIDENT_RELATIONSHIPS = [
   'Other',
 ] as const;
 
+export const DEFAULT_NATIONALITY = 'Nigeria';
+
+function englishCountryNames(): string[] {
+  const display = new Intl.DisplayNames(['en'], { type: 'region' });
+  const names = new Set<string>();
+
+  for (let first = 65; first <= 90; first += 1) {
+    for (let second = 65; second <= 90; second += 1) {
+      const code = String.fromCharCode(first, second);
+      const name = display.of(code);
+      if (name && name !== code) {
+        names.add(name);
+      }
+    }
+  }
+
+  return [...names].sort((left, right) => left.localeCompare(right, 'en'));
+}
+
+export const COUNTRY_SELECT_OPTIONS = (() => {
+  const countries = englishCountryNames().filter(
+    (name) => name !== DEFAULT_NATIONALITY,
+  );
+
+  return [
+    { value: DEFAULT_NATIONALITY, label: DEFAULT_NATIONALITY },
+    ...countries.map((name) => ({ value: name, label: name })),
+  ];
+})();
+
+export function isNigerianNationality(value?: string | null): boolean {
+  const normalized = value?.trim().toLowerCase();
+  return normalized === 'nigeria' || normalized === 'nigerian';
+}
+
+export function normalizeResidentNationality(value?: string | null): string {
+  if (!value?.trim() || isNigerianNationality(value)) {
+    return DEFAULT_NATIONALITY;
+  }
+
+  return value.trim();
+}
+
 const NIGERIA_MONTH_NAMES = [
   'January',
   'February',

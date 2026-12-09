@@ -6,3 +6,4 @@ export * from './lib/filters/http-exception.filter';
 export * from './lib/interceptors/response.interceptor';
 export * from './lib/pipes/zod-validation.pipe';
 export * from './lib/decorators/public.decorator';
+export * from './lib/turnstile';

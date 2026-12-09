@@ -41,6 +41,23 @@ export class OpenAiProvider implements AiProviderInterface {
           };
         }
 
+        if (message.role === 'user' && message.images?.length) {
+          return {
+            role: 'user',
+            content: [
+              ...(message.content.trim()
+                ? [{ type: 'text', text: message.content }]
+                : []),
+              ...message.images.map((image) => ({
+                type: 'image_url',
+                image_url: {
+                  url: `data:${image.mimeType};base64,${image.dataBase64}`,
+                },
+              })),
+            ],
+          };
+        }
+
         return {
           role: message.role,
           content: message.content,
@@ -75,7 +92,9 @@ export class OpenAiProvider implements AiProviderInterface {
 
     if (!response.ok) {
       const errorBody = await response.text();
-      throw new Error(`OpenAI request failed (${response.status}): ${errorBody}`);
+      throw new Error(
+        `OpenAI request failed (${response.status}): ${errorBody}`,
+      );
     }
 
     const payload = (await response.json()) as {
@@ -118,7 +137,9 @@ export class OpenAiProvider implements AiProviderInterface {
 
   private getApiKey(): string | undefined {
     const apiKey = this.config.get('OPENAI_API_KEY', { infer: true });
-    return typeof apiKey === 'string' && apiKey.trim() ? apiKey.trim() : undefined;
+    return typeof apiKey === 'string' && apiKey.trim()
+      ? apiKey.trim()
+      : undefined;
   }
 }
 

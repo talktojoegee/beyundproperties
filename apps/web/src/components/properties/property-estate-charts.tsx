@@ -31,7 +31,7 @@ const STATUS_COLORS = [
 
 function ChartEmpty({ message }: { message: string }) {
   return (
-    <div className="flex h-[240px] items-center justify-center rounded-2xl border border-dashed border-slate-200/80 bg-white/30 dark:border-slate-700 dark:bg-white/5">
+    <div className="flex h-[240px] items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white/60 dark:border-white/10 dark:bg-slate-900/40">
       <p className="text-sm text-slate-500">{message}</p>
     </div>
   );
@@ -64,7 +64,8 @@ function CurrencyTooltip({
             className="mr-2 inline-block h-2 w-2 rounded-full"
             style={{ backgroundColor: item.color }}
           />
-          {item.name}: {Number(item.value ?? 0).toLocaleString(undefined, {
+          {item.name}:{' '}
+          {Number(item.value ?? 0).toLocaleString(undefined, {
             minimumFractionDigits: 2,
             maximumFractionDigits: 2,
           })}
@@ -183,7 +184,9 @@ export function PropertyEstateAccountingTrendChart({
   }));
 
   if (!data.some((item) => item.revenue > 0)) {
-    return <ChartEmpty message="No posted ledger revenue in the last 6 months" />;
+    return (
+      <ChartEmpty message="No posted ledger revenue in the last 6 months" />
+    );
   }
 
   return (
@@ -231,7 +234,12 @@ export function PropertyEstateOccupancyChart({
       <BarChart data={data} layout="vertical">
         <CartesianGrid strokeDasharray="3 3" className="stroke-slate-200/70" />
         <XAxis type="number" allowDecimals={false} tick={{ fontSize: 12 }} />
-        <YAxis type="category" dataKey="name" tick={{ fontSize: 12 }} width={90} />
+        <YAxis
+          type="category"
+          dataKey="name"
+          tick={{ fontSize: 12 }}
+          width={90}
+        />
         <Tooltip />
         <Bar dataKey="value" name="Units" radius={[0, 6, 6, 0]}>
           {data.map((entry) => (

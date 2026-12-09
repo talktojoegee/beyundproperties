@@ -7,12 +7,23 @@ import {
   useUnassignPropertyEstateProperty,
 } from '@saas/hooks';
 import { ApiError } from '@saas/api-client';
-import { Button, Dialog } from '@saas/ui';
-import { ArrowLeft, Link2 } from 'lucide-react';
+import { Button, Card, CardBody, Dialog, Switch } from '@saas/ui';
+import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { use, useMemo, useState } from 'react';
-import { PropertiesAddonGate } from '../../../../../components/properties/properties-addon-gate';
+import { EstatesAddonGate } from '../../../../../components/properties/estates-addon-gate';
 import { PropertyEstateOverviewPanel } from '../../../../../components/properties/property-estate-overview-panel';
+
+function formatLocationSubtitle(
+  city: string | null,
+  state: string | null,
+  country: string,
+): string {
+  const parts = [city, state, country].filter(Boolean);
+  return parts.length > 0
+    ? parts.join(', ')
+    : 'Estate details and assigned properties';
+}
 
 export default function PropertyEstateDetailPage({
   params,
@@ -33,18 +44,37 @@ export default function PropertyEstateDetailPage({
   const unassignProperty = useUnassignPropertyEstateProperty();
 
   const unassignedProperties = useMemo(() => {
-    const assignedIds = new Set(estate?.properties.map((property) => property.id));
+    const assignedIds = new Set(
+      estate?.properties.map((property) => property.id),
+    );
     return (availableProperties?.data ?? []).filter(
       (property) => !assignedIds.has(property.id),
     );
   }, [availableProperties?.data, estate?.properties]);
 
-  function togglePropertySelection(propertyId: string) {
-    setSelectedPropertyIds((current) =>
-      current.includes(propertyId)
-        ? current.filter((item) => item !== propertyId)
-        : [...current, propertyId],
+  const unassignedPropertyIds = useMemo(
+    () => unassignedProperties.map((property) => property.id),
+    [unassignedProperties],
+  );
+
+  const allUnassignedSelected =
+    unassignedPropertyIds.length > 0 &&
+    unassignedPropertyIds.every((propertyId) =>
+      selectedPropertyIds.includes(propertyId),
     );
+
+  function setPropertySelected(propertyId: string, selected: boolean) {
+    setSelectedPropertyIds((current) =>
+      selected
+        ? current.includes(propertyId)
+          ? current
+          : [...current, propertyId]
+        : current.filter((item) => item !== propertyId),
+    );
+  }
+
+  function setSelectAllUnassigned(selected: boolean) {
+    setSelectedPropertyIds(selected ? [...unassignedPropertyIds] : []);
   }
 
   async function handleAssign() {
@@ -84,32 +114,39 @@ export default function PropertyEstateDetailPage({
     }
   }
 
+  const description = estate
+    ? formatLocationSubtitle(estate.city, estate.state, estate.country)
+    : 'Estate details and assigned properties';
+
   return (
-    <PropertiesAddonGate
+    <EstatesAddonGate
       title={estate?.name ?? 'Estate'}
-      description="Portfolio overview, revenue insights, and assigned properties"
+      description={description}
       action={
-        <div className="flex gap-2">
-          <Link href="/dashboard/properties/estates">
-            <Button variant="outline">
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to estates
-            </Button>
-          </Link>
-          <Button onClick={() => setAssignOpen(true)}>
-            <Link2 className="mr-2 h-4 w-4" />
-            Assign properties
+        <Link href="/dashboard/properties/estates">
+          <Button variant="outline" size="sm">
+            <ArrowLeft className="h-4 w-4" />
+            Back to estates
           </Button>
-        </div>
+        </Link>
       }
     >
-      {error ? <p className="mb-4 text-sm text-red-600">{error}</p> : null}
+      {error ? (
+        <div className="mb-5 rounded-2xl border border-rose-200/80 bg-rose-50/90 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300">
+          {error}
+        </div>
+      ) : null}
 
       {isLoading ? (
-        <p className="text-sm text-slate-500">Loading estate…</p>
+        <Card className="rounded-2xl border-slate-200/80 dark:border-white/10">
+          <CardBody>
+            <p className="text-sm text-slate-500">Loading estate…</p>
+          </CardBody>
+        </Card>
       ) : estate ? (
         <PropertyEstateOverviewPanel
           estate={estate}
+          onAssignProperties={() => setAssignOpen(true)}
           onUnassignProperty={handleUnassign}
           unassignPending={unassignProperty.isPending}
         />
@@ -133,45 +170,63 @@ export default function PropertyEstateDetailPage({
               All available properties are already assigned or none exist yet.
             </p>
           ) : (
-            <div className="max-h-72 space-y-2 overflow-y-auto rounded-lg border border-slate-200 p-3 dark:border-slate-700">
-              {unassignedProperties.map((property) => (
-                <label
-                  key={property.id}
-                  className="flex cursor-pointer items-start gap-3 rounded-md p-2 hover:bg-slate-50 dark:hover:bg-slate-800/50"
-                >
-                  <input
-                    type="checkbox"
-                    checked={selectedPropertyIds.includes(property.id)}
-                    onChange={() => togglePropertySelection(property.id)}
-                  />
-                  <span>
-                    <span className="block font-medium text-slate-900 dark:text-slate-100">
-                      {property.name}
-                    </span>
-                    <span className="text-xs text-slate-500">
-                      {[property.propertyCode, property.city]
-                        .filter(Boolean)
-                        .join(' · ') || 'No code or city'}
-                    </span>
-                  </span>
-                </label>
-              ))}
+            <div className="rounded-2xl border border-slate-200/80 dark:border-white/10">
+              <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-3 py-2.5 dark:border-slate-700">
+                <div>
+                  <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                    Select all
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    {selectedPropertyIds.length} of{' '}
+                    {unassignedProperties.length} selected
+                  </p>
+                </div>
+                <Switch
+                  id="estate-assign-select-all"
+                  checked={allUnassignedSelected}
+                  aria-label="Select all properties"
+                  onChange={setSelectAllUnassigned}
+                />
+              </div>
+              <div className="max-h-64 space-y-1 overflow-y-auto p-2">
+                {unassignedProperties.map((property) => {
+                  const switchId = `estate-assign-${property.id}`;
+                  const checked = selectedPropertyIds.includes(property.id);
+                  return (
+                    <div
+                      key={property.id}
+                      className="flex items-center justify-between gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50"
+                    >
+                      <label
+                        htmlFor={switchId}
+                        className="min-w-0 flex-1 cursor-pointer"
+                      >
+                        <span className="block truncate font-medium text-slate-900 dark:text-slate-100">
+                          {property.name}
+                        </span>
+                        <span className="text-xs text-slate-500">
+                          {[property.propertyCode, property.city]
+                            .filter(Boolean)
+                            .join(' · ') || 'No code or city'}
+                        </span>
+                      </label>
+                      <Switch
+                        id={switchId}
+                        checked={checked}
+                        aria-label={`Assign ${property.name}`}
+                        onChange={(on) => setPropertySelected(property.id, on)}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           )}
 
-          {error ? <p className="text-sm text-red-600">{error}</p> : null}
-
-          <div className="flex gap-2">
+          <div className="flex justify-end gap-2 pt-2">
             <Button
-              disabled={
-                selectedPropertyIds.length === 0 || assignProperties.isPending
-              }
-              onClick={handleAssign}
-            >
-              Assign selected
-            </Button>
-            <Button
-              variant="outline"
+              type="button"
+              variant="secondary"
               onClick={() => {
                 setAssignOpen(false);
                 setSelectedPropertyIds([]);
@@ -179,9 +234,17 @@ export default function PropertyEstateDetailPage({
             >
               Cancel
             </Button>
+            <Button
+              disabled={
+                selectedPropertyIds.length === 0 || assignProperties.isPending
+              }
+              onClick={handleAssign}
+            >
+              {assignProperties.isPending ? 'Assigning…' : 'Assign selected'}
+            </Button>
           </div>
         </div>
       </Dialog>
-    </PropertiesAddonGate>
+    </EstatesAddonGate>
   );
 }

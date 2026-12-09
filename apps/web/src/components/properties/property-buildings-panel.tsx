@@ -12,6 +12,7 @@ import {
   Card,
   CardBody,
   CardHeader,
+  cn,
   Dialog,
   EmptyRow,
   Input,
@@ -23,8 +24,16 @@ import {
   notifyTransactionSuccess,
 } from '@saas/ui';
 import { CreateBuildingInput, CreateUnitInput } from '@saas/validation';
-import { Building2, Plus } from 'lucide-react';
+import { Building2, ChevronDown, Plus } from 'lucide-react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { FormEvent, useState } from 'react';
+import {
+  buildingHref,
+  ENTITY_NAME_LINK_CLASS,
+  propertyUnitHref,
+  tenantProfileHref,
+} from '../../lib/property-utils';
 
 type BuildingSummary = PropertyDetailDto['buildings'][number];
 
@@ -43,19 +52,26 @@ function unitStatusTone(status: string): 'gray' | 'green' | 'amber' | 'red' {
 
 function BuildingUnitsSection({
   propertyId,
+  propertySlug,
   building,
+  defaultOpen,
 }: {
   propertyId: string;
+  propertySlug?: string | null;
   building: BuildingSummary;
+  defaultOpen: boolean;
 }) {
+  const [open, setOpen] = useState(defaultOpen);
   const [unitDialogOpen, setUnitDialogOpen] = useState(false);
   const [unitNumber, setUnitNumber] = useState('');
   const [floor, setFloor] = useState('');
   const [bedrooms, setBedrooms] = useState('');
   const [rentAmount, setRentAmount] = useState('');
 
-  const { data: units, isLoading } = useBuildingUnits(building.id);
+  const { data: unitsPage, isLoading } = useBuildingUnits(building.id, open);
+  const units = unitsPage?.data;
   const createUnit = useCreateUnit();
+  const router = useRouter();
 
   async function handleAddUnit(event: FormEvent) {
     event.preventDefault();
@@ -90,17 +106,42 @@ function BuildingUnitsSection({
 
   return (
     <div className="rounded-xl border border-slate-200/80 dark:border-slate-700/80">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 px-4 py-3 dark:border-slate-700/80">
-        <div>
-          <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-            {building.name}
-          </h3>
-          <p className="text-xs text-slate-500">
-            {building.unitCount === 1
-              ? '1 unit'
-              : `${building.unitCount} units`}
-            {building.floors ? ` · ${building.floors} floors` : ''}
-          </p>
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <div className="flex min-w-0 flex-1 items-center gap-3">
+          <button
+            type="button"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+            aria-expanded={open}
+            aria-label={
+              open ? `Collapse ${building.name}` : `Expand ${building.name}`
+            }
+            onClick={() => setOpen((value) => !value)}
+          >
+            <ChevronDown
+              className={cn(
+                'h-4 w-4 transition-transform',
+                open ? 'rotate-0' : '-rotate-90',
+              )}
+            />
+          </button>
+          <div className="min-w-0">
+            <Link
+              href={buildingHref(building.id)}
+              className="text-sm font-semibold text-brand-700 hover:underline dark:text-brand-400"
+            >
+              {building.name}
+            </Link>
+            <button
+              type="button"
+              className="mt-0.5 block text-left text-xs text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
+              onClick={() => setOpen((value) => !value)}
+            >
+              {building.unitCount === 1
+                ? '1 unit'
+                : `${building.unitCount} units`}
+              {building.floors ? ` · ${building.floors} floors` : ''}
+            </button>
+          </div>
         </div>
         <Button
           size="sm"
@@ -112,48 +153,86 @@ function BuildingUnitsSection({
         </Button>
       </div>
 
-      <Table>
-        <thead>
-          <tr>
-            <Th>Unit</Th>
-            <Th>Floor</Th>
-            <Th>Bedrooms</Th>
-            <Th>Monthly rent</Th>
-            <Th>Status</Th>
-          </tr>
-        </thead>
-        <tbody>
-          {isLoading ? (
-            <EmptyRow colSpan={5} message="Loading units…" />
-          ) : !units?.length ? (
-            <EmptyRow
-              colSpan={5}
-              message="No units yet. Add a unit to make this building available for leasing."
-            />
-          ) : (
-            units.map((unit) => (
-              <tr key={unit.id}>
-                <Td className="font-medium">{unit.unitNumber}</Td>
-                <Td>{unit.floor ?? '—'}</Td>
-                <Td>{unit.bedrooms ?? '—'}</Td>
-                <Td>
-                  {unit.rentAmount
-                    ? formatCurrency(Number(unit.rentAmount))
-                    : '—'}
-                </Td>
-                <Td>
-                  <Badge
-                    tone={unitStatusTone(unit.status)}
-                    className="capitalize"
-                  >
-                    {unit.status}
-                  </Badge>
-                </Td>
+      {open ? (
+        <div className="border-t border-slate-200/80 dark:border-slate-700/80">
+          <Table>
+            <thead>
+              <tr>
+                <Th>Unit</Th>
+                <Th>Floor</Th>
+                <Th>Bedrooms</Th>
+                <Th>Monthly rent</Th>
+                <Th>Status</Th>
+                <Th>Tenant</Th>
               </tr>
-            ))
-          )}
-        </tbody>
-      </Table>
+            </thead>
+            <tbody>
+              {isLoading ? (
+                <EmptyRow colSpan={6} message="Loading units…" />
+              ) : !units?.length ? (
+                <EmptyRow
+                  colSpan={6}
+                  message="No units yet. Add a unit to make this building available for leasing."
+                />
+              ) : (
+                units.map((unit) => {
+                  const unitHref = propertyUnitHref(
+                    { id: propertyId, slug: propertySlug },
+                    unit.id,
+                  );
+                  return (
+                    <tr
+                      key={unit.id}
+                      className="cursor-pointer hover:bg-slate-50/80 dark:hover:bg-slate-800/40"
+                      onClick={() => router.push(unitHref)}
+                    >
+                      <Td className="font-medium">
+                        <Link
+                          href={unitHref}
+                          className={ENTITY_NAME_LINK_CLASS}
+                          onClick={(event) => event.stopPropagation()}
+                        >
+                          {unit.unitNumber}
+                        </Link>
+                      </Td>
+                      <Td>{unit.floor ?? '—'}</Td>
+                      <Td>{unit.bedrooms ?? '—'}</Td>
+                      <Td>
+                        {unit.rentAmount
+                          ? formatCurrency(Number(unit.rentAmount))
+                          : '—'}
+                      </Td>
+                      <Td>
+                        <Badge
+                          tone={unitStatusTone(unit.status)}
+                          className="capitalize"
+                        >
+                          {unit.status}
+                        </Badge>
+                      </Td>
+                      <Td>
+                        {unit.currentLease ? (
+                          <Link
+                            href={tenantProfileHref(
+                              unit.currentLease.residentId,
+                            )}
+                            className={ENTITY_NAME_LINK_CLASS}
+                            onClick={(event) => event.stopPropagation()}
+                          >
+                            {unit.currentLease.residentName}
+                          </Link>
+                        ) : (
+                          '—'
+                        )}
+                      </Td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </Table>
+        </div>
+      ) : null}
 
       <Dialog
         open={unitDialogOpen}
@@ -219,9 +298,11 @@ function BuildingUnitsSection({
 
 export function PropertyBuildingsPanel({
   propertyId,
+  propertySlug,
   buildings,
 }: {
   propertyId: string;
+  propertySlug?: string | null;
   buildings: BuildingSummary[];
 }) {
   const [buildingDialogOpen, setBuildingDialogOpen] = useState(false);
@@ -291,11 +372,13 @@ export function PropertyBuildingsPanel({
               </Button>
             </div>
           ) : (
-            buildings.map((building) => (
+            buildings.map((building, index) => (
               <BuildingUnitsSection
                 key={building.id}
                 propertyId={propertyId}
+                propertySlug={propertySlug}
                 building={building}
+                defaultOpen={index === 0}
               />
             ))
           )}

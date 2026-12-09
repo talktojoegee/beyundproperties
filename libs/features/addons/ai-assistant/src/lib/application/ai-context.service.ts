@@ -72,7 +72,8 @@ export class AiContextService {
       currentModule: pageContext?.module ?? null,
       currentRecordType: pageContext?.recordType ?? null,
       currentRecordId: pageContext?.recordId ?? null,
-      currency: typeof config['currency'] === 'string' ? config['currency'] : 'NGN',
+      currency:
+        typeof config['currency'] === 'string' ? config['currency'] : 'NGN',
       country: typeof config['country'] === 'string' ? config['country'] : 'NG',
     };
   }
@@ -92,12 +93,10 @@ export class AiContextService {
       'Only use tools for addons this workspace currently has. If a requested module is not listed, say it is not available.',
       'After a tool returns data, reply with the actual fields. Never say you completed a lookup without showing the result.',
       'If the user asks a follow-up with pronouns (he, she, they, his/her) or "this employee", reuse the currently discussed record.',
-      'For recent activity, attendance, login, leave, workflow, or audit questions about a person, call get_employee_activity with their employeeId. Do not search using pronouns or the word activity as a name.',
-      'You can approve or reject workflow requests on behalf of the user. Use approve_workflow_requests to approve pending requests assigned to the user. Use reject_workflow_request with a reason to reject. These actions require user confirmation before execution.',
+      'For recent activity, attendance, login, leave, or audit questions about a person, call get_employee_activity with their employeeId. Do not search using pronouns or the word activity as a name.',
       'You can create CRM contacts (create_contact), add leads (add_lead), and create invoices (create_invoice). For invoices, accept natural language dates like "today" or "7 days from today".',
       'You can create projects (create_project) and analyse project performance (analyse_project_performance). When analysing, you can target a specific project by name or show a portfolio overview.',
       'You can submit leave applications (submit_leave_application) for the current user with leave type, start/end dates.',
-      'You can create workflow requests (create_workflow_request) by specifying a workflow type name and title.',
       'All write actions that create or modify records require user confirmation before execution. Always present a clear summary of what will be created before proceeding.',
       '',
       `Tenant: ${context.tenantName}`,

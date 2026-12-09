@@ -4,11 +4,13 @@ import { TENANCY_NAV_OPERATIONS } from '@saas/constants';
 import { use } from 'react';
 import { PropertiesTenancyShell } from '../../../../../components/properties/properties-tenancy-shell';
 import { TenancyLeasesPanel } from '../../../../../components/properties/tenancy/tenancy-leases-panel';
+import { TenancyRenewalRequestsPanel } from '../../../../../components/properties/tenancy/tenancy-renewal-requests-panel';
 import { TenancyOccupancyPanel } from '../../../../../components/properties/tenancy/tenancy-occupancy-panel';
 import { TenancyOverviewPanel } from '../../../../../components/properties/tenancy/tenancy-overview-panel';
 import { TenancySettingsPanel } from '../../../../../components/properties/tenancy/tenancy-settings-panel';
 import { TenancyTenantsPanel } from '../../../../../components/properties/tenancy/tenancy-tenants-panel';
 import { TenancyVacantUnitsPanel } from '../../../../../components/properties/tenancy/tenancy-vacant-units-panel';
+import { MaintenanceBoard } from '../../../../../components/properties/tenancy/maintenance-board';
 
 const GROUP_DESCRIPTION =
   'Tenants, leases, occupancy, move-in/out, renewals, and notices.';
@@ -40,9 +42,16 @@ function resolveSectionContent(sectionPath: string) {
     case 'vacant-units':
       return <TenancyVacantUnitsPanel />;
     case 'renewals':
-      return <TenancyLeasesPanel view="renewals" />;
+      return (
+        <div className="space-y-6">
+          <TenancyRenewalRequestsPanel />
+          <TenancyLeasesPanel view="renewals" />
+        </div>
+      );
     case 'evictions':
       return <TenancyLeasesPanel view="evictions" />;
+    case 'maintenance':
+      return <MaintenanceBoard />;
     case 'settings':
       return <TenancySettingsPanel />;
     default:

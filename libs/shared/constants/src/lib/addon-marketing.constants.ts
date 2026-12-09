@@ -4,13 +4,49 @@ export interface AddonMarketingContent {
 }
 
 export const ADDON_MARKETING: Record<string, AddonMarketingContent> = {
+  'property-settings': {
+    longDescription:
+      'Configure property statuses, lookup options, and portfolio defaults. Included free for every workspace so your team can set up the foundation before installing premium property modules.',
+    businessBenefits: [
+      'Always-on property configuration for every workspace',
+      'Customize status labels and lookup lists',
+      'Foundation for listings, tenancy, and ownership addons',
+    ],
+  },
   properties: {
     longDescription:
-      'Manage your full property portfolio — buildings, units, owners, amenities, and status workflows — from one workspace.',
+      'Manage your full property portfolio — buildings, units, amenities, and status workflows — from one workspace.',
     businessBenefits: [
       'Single source of truth for every asset in your portfolio',
-      'Track units, owners, and property details in structured records',
-      'Customize status labels to match your leasing workflow',
+      'Track units and property details in structured records',
+      'Scale from one building to multi-site operations',
+    ],
+  },
+  'property-listings': {
+    longDescription:
+      'Publish and manage property listings for sale or rent with media, SEO-friendly URLs, and lead capture.',
+    businessBenefits: [
+      'Keep every listing structured and searchable',
+      'Publish faster with shared property records',
+      'Connect inquiries straight into CRM',
+    ],
+  },
+  estates: {
+    longDescription:
+      'Group properties into estates and communities for clearer portfolio navigation and reporting.',
+    businessBenefits: [
+      'Organize mixed-use and multi-block developments',
+      'Give managers a community-level view',
+      'Free addon that builds on Properties',
+    ],
+  },
+  'property-reports': {
+    longDescription:
+      'Occupancy, collections, and portfolio analytics under the Properties section — free once Properties is active.',
+    businessBenefits: [
+      'See vacancy and collections at a glance',
+      'Jump from a KPI into the right property screen',
+      'Share a clear snapshot with owners and managers',
     ],
   },
   hr: {
@@ -85,49 +121,22 @@ export const ADDON_MARKETING: Record<string, AddonMarketingContent> = {
       'Reduce disputes with ownership records and document history',
     ],
   },
-  timesheet: {
-    longDescription:
-      'Capture employee time with clock in/out, weekly timesheet periods, overtime rules, manager approvals, and payroll-ready summaries.',
-    businessBenefits: [
-      'Replace informal WhatsApp time logs with an auditable weekly timesheet',
-      'Calculate regular and overtime hours against your policy automatically',
-      'Give managers a clear approval queue before hours reach payroll',
-    ],
-  },
-  memo: {
-    longDescription:
-      'Issue formal internal memos, circulars, notices, and directives  — with reference numbers, distribution lists, and acknowledgement tracking.',
-    businessBenefits: [
-      'Replace scattered WhatsApp announcements with an auditable memo trail',
-      'Target all staff, departments, or named recipients with one publish action',
-      'Track who has read and acknowledged policy or operational directives',
-    ],
-  },
   'bulk-sms': {
     longDescription:
       'Send SMS rent reminders, renewal notices, and announcements to tenants. Free to install — fund an NGN wallet, manage phone groups and sender IDs, then compose, schedule, and track delivery.',
     businessBenefits: [
+      'Install free, then pay only for messages you send',
       'Top up your SMS wallet with Paystack and pay per message page',
       'Reuse phone groups and approved sender IDs across campaigns',
-      'Schedule one-off or weekly sends with full history',
     ],
   },
   calendar: {
     longDescription:
-      'Share calendars for viewings, maintenance windows, and team meetings across properties.',
+      'Share calendars for viewings, maintenance windows, and team meetings across properties — part of the Communications suite.',
     businessBenefits: [
       'Avoid double-booked viewings',
       'Coordinate contractors and staff in real time',
       'Give everyone one source of truth for schedules',
-    ],
-  },
-  logistics: {
-    longDescription:
-      'Run a courier or parcel delivery business from your SaaS workspace — create shipments, assign riders, track parcels publicly, collect COD, and manage hubs and zones built for Nigerian logistics realities.',
-    businessBenefits: [
-      'End-to-end shipment lifecycle with immutable tracking history',
-      'Public parcel tracking for customers without exposing sensitive data',
-      'COD, dispatch, and rider-ready workflows designed for local operations',
     ],
   },
   tasks: {
@@ -176,15 +185,6 @@ export const ADDON_MARKETING: Record<string, AddonMarketingContent> = {
       'See which CRM transactions are already in the books',
     ],
   },
-  workflow: {
-    longDescription:
-      'Configurable approval workflows for purchase requisitions, expense claims, payment requests, and general requests with full audit trails.',
-    businessBenefits: [
-      'Route requests through multi-step approval chains',
-      'Enforce segregation of duties and authorization limits',
-      'Maintain immutable audit history for compliance',
-    ],
-  },
   'ai-assistant': {
     longDescription:
       'Your insightful tool to a productive day. Ask questions, reopen past chats, and get workspace-aware answers without leaving your flow.',
@@ -192,15 +192,6 @@ export const ADDON_MARKETING: Record<string, AddonMarketingContent> = {
       'Get instant answers from portfolio data',
       'Surface anomalies and opportunities early',
       'Automate repetitive analysis tasks',
-    ],
-  },
-  'content-creator': {
-    longDescription:
-      'Create once, adapt intelligently, and publish everywhere. AI-assisted content creation, multi-platform publishing, scheduling, engagement, and analytics in one workspace.',
-    businessBenefits: [
-      'Publish to all major social platforms from one composer',
-      'Repurpose long-form content into platform-native posts with AI',
-      'Schedule, engage, and analyze performance without switching tools',
     ],
   },
 };

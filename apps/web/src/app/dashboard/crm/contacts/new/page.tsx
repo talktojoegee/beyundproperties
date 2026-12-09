@@ -1,6 +1,9 @@
 'use client';
 
-import { useCreateCrmContact } from '@saas/hooks';
+import {
+  useCreateCrmContact,
+  useUploadCrmContactProfilePicture,
+} from '@saas/hooks';
 import { ApiError } from '@saas/api-client';
 import { PageHeader } from '@saas/navigation';
 import { Button, Card, CardBody } from '@saas/ui';
@@ -13,11 +16,14 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { CrmContactFormFields } from '../../../../../components/crm/crm-contact-form-fields';
+import { CrmContactPhotoPicker } from '../../../../../components/crm/crm-contact-photo-picker';
 
 export default function NewCrmContactPage() {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
   const createContact = useCreateCrmContact();
+  const uploadPhoto = useUploadCrmContactProfilePicture();
 
   const {
     register,
@@ -37,6 +43,12 @@ export default function NewCrmContactPage() {
         ...values,
         email: values.email || undefined,
       });
+      if (photoFile) {
+        await uploadPhoto.mutateAsync({
+          contactId: contact.id,
+          file: photoFile,
+        });
+      }
       router.push(`/dashboard/crm/contacts/${contact.id}`);
     } catch (submitError) {
       setError(
@@ -57,19 +69,28 @@ export default function NewCrmContactPage() {
       <Card>
         <CardBody>
           <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
+            <CrmContactPhotoPicker
+              file={photoFile}
+              onChange={setPhotoFile}
+              disabled={
+                isSubmitting || createContact.isPending || uploadPhoto.isPending
+              }
+            />
             <CrmContactFormFields
               register={register}
               errors={errors}
               setValue={setValue}
               watch={watch}
-              busy={isSubmitting || createContact.isPending}
+              busy={
+                isSubmitting || createContact.isPending || uploadPhoto.isPending
+              }
             />
-            {error ? (
-              <p className="text-sm text-red-600">{error}</p>
-            ) : null}
+            {error ? <p className="text-sm text-red-600">{error}</p> : null}
             <Button
               type="submit"
-              loading={isSubmitting || createContact.isPending}
+              loading={
+                isSubmitting || createContact.isPending || uploadPhoto.isPending
+              }
             >
               Create contact
             </Button>

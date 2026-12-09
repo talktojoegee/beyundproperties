@@ -560,7 +560,7 @@ export class EmailService {
       loginUrl: `${appUrl}/login`,
       dashboardUrl: `${appUrl}/dashboard`,
       marketplaceUrl: `${appUrl}/dashboard/marketplace`,
-      billingUrl: `${appUrl}/dashboard/billing`,
+      billingUrl: `${appUrl}/dashboard`,
       trialDays: '7',
       appName,
       supportEmail,

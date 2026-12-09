@@ -1,8 +1,6 @@
 'use client';
 
-import {
-  PROPERTY_COUNTRY_OPTIONS,
-} from '../../../../lib/property-constants';
+import { PROPERTY_COUNTRY_OPTIONS } from '../../../../lib/property-constants';
 import {
   useNextPropertyCode,
   useCreateProperty,
@@ -27,12 +25,15 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
+import {
+  optionalAiNumber,
+  PropertyDescriptionAiButton,
+} from '../../../../components/properties/property-description-ai-button';
 import { PropertyAmenitiesSection } from '../../../../components/properties/property-amenities-section';
 import { PropertyImagesCard } from '../../../../components/properties/property-image-gallery';
 import { PropertyKindCategoryFields } from '../../../../components/properties/property-kind-category-fields';
 import { PropertyEstateField } from '../../../../components/properties/property-estate-field';
-import { PropertySeoUrlPreview } from '../../../../components/properties/property-seo-url-preview';
-import { formatPropertySlug } from '../../../../lib/property-utils';
+import { propertyHref } from '../../../../lib/property-utils';
 import { PropertiesAddonGate } from '../../../../components/properties/properties-addon-gate';
 
 function emptyToUndefined(value: string) {
@@ -120,11 +121,19 @@ export default function NewPropertyPage() {
   }, [tenantStatuses, setValue]);
 
   const titleValue = watch('name');
-  const seoSlug = useMemo(
-    () => (titleValue ? formatPropertySlug(titleValue) : ''),
-    [titleValue],
-  );
-
+  const kindValue = watch('kind');
+  const categoryValue = watch('category');
+  const descriptionValue = watch('description');
+  const addressValue = watch('addressLine1');
+  const cityValue = watch('city');
+  const stateValue = watch('state');
+  const countryValue = watch('country');
+  const bedroomsValue = watch('bedrooms');
+  const bathroomsValue = watch('bathrooms');
+  const areaValue = watch('areaSqft');
+  const yearBuiltValue = watch('yearBuilt');
+  const listingPriceValue = watch('listingPrice');
+  const rentalPriceValue = watch('rentalPrice');
   const busy =
     isSubmitting || createProperty.isPending || uploadImages.isPending;
 
@@ -153,7 +162,7 @@ export default function NewPropertyPage() {
         });
       }
 
-      router.push(`/dashboard/properties/${property.id}`);
+      router.push(propertyHref(property));
     } catch (err) {
       setError(
         err instanceof ApiError ? err.message : 'Failed to create property.',
@@ -220,8 +229,6 @@ export default function NewPropertyPage() {
                   {...register('name')}
                 />
 
-                <PropertySeoUrlPreview slug={seoSlug} />
-
                 <Controller
                   name="description"
                   control={control}
@@ -233,6 +240,31 @@ export default function NewPropertyPage() {
                       placeholder="Provide a detailed description of the property, including special features and condition..."
                       disabled={busy}
                       error={errors.description?.message}
+                      toolbarEnd={
+                        <PropertyDescriptionAiButton
+                          facts={{
+                            purpose: 'property',
+                            title: titleValue,
+                            kind: kindValue,
+                            category: categoryValue,
+                            addressLine1: addressValue,
+                            city: cityValue,
+                            state: stateValue,
+                            country: countryValue,
+                            bedrooms: optionalAiNumber(bedroomsValue),
+                            bathrooms: optionalAiNumber(bathroomsValue),
+                            areaSqft: optionalAiNumber(areaValue),
+                            yearBuilt: optionalAiNumber(yearBuiltValue),
+                            listingPrice: optionalAiNumber(listingPriceValue),
+                            rentalPrice: optionalAiNumber(rentalPriceValue),
+                            amenities,
+                          }}
+                          files={imageFiles}
+                          currentDescription={descriptionValue}
+                          disabled={busy}
+                          onGenerated={field.onChange}
+                        />
+                      }
                     />
                   )}
                 />

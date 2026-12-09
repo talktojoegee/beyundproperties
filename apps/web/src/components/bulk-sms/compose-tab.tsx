@@ -171,7 +171,7 @@ export function ComposeTab({ onGoWallet }: { onGoWallet: () => void }) {
 
   return (
     <div className="space-y-4">
-      <Card className="border-brand-100 bg-gradient-to-br from-brand-50 to-white dark:from-brand-950/30 dark:to-slate-900">
+      <Card>
         <CardBody className="flex items-center gap-4 py-4">
           <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-600 text-white">
             <Wallet className="h-5 w-5" />

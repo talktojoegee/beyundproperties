@@ -6,12 +6,28 @@ import { Pool, type PoolConfig } from 'pg';
 import { PrismaClient, Prisma } from '../generated/prisma/client';
 import { createTenantScopingExtension } from './extensions/tenant-scoping.extension';
 
+function poolMax(): number {
+  const raw = process.env.DATABASE_POOL_MAX;
+  const parsed = raw ? Number(raw) : 10;
+  if (!Number.isFinite(parsed) || parsed < 1) {
+    return 10;
+  }
+  return Math.min(50, Math.floor(parsed));
+}
+
 function buildPoolConfig(connectionString: string): PoolConfig {
+  const base: PoolConfig = {
+    connectionString,
+    max: poolMax(),
+    idleTimeoutMillis: 30_000,
+    connectionTimeoutMillis: 10_000,
+  };
+
   const wantsSsl = /([?&])sslmode=(require|verify-ca|verify-full)/i.test(
     connectionString,
   );
   if (!wantsSsl) {
-    return { connectionString };
+    return base;
   }
 
   // Amazon RDS presents a cert chain that Node/Alpine does not trust by default.
@@ -23,7 +39,7 @@ function buildPoolConfig(connectionString: string): PoolConfig {
   const ca = existsSync(caPath) ? readFileSync(caPath, 'utf8') : undefined;
 
   return {
-    connectionString,
+    ...base,
     ssl: {
       rejectUnauthorized: ca ? rejectUnauthorized : false,
       ...(ca ? { ca } : {}),
@@ -212,6 +228,26 @@ export class PrismaService implements OnModuleDestroy, OnModuleInit {
     return this.db.resident;
   }
 
+  get residentDocument() {
+    return this.db.residentDocument;
+  }
+
+  get maintenanceRequest() {
+    return this.db.maintenanceRequest;
+  }
+
+  get maintenanceMessage() {
+    return this.db.maintenanceMessage;
+  }
+
+  get maintenanceSchedule() {
+    return this.db.maintenanceSchedule;
+  }
+
+  get residentPortalActivity() {
+    return this.db.residentPortalActivity;
+  }
+
   get lease() {
     return this.db.lease;
   }
@@ -230,6 +266,14 @@ export class PrismaService implements OnModuleDestroy, OnModuleInit {
 
   get tenancySettings() {
     return this.db.tenancySettings;
+  }
+
+  get residentPortalAccess() {
+    return this.db.residentPortalAccess;
+  }
+
+  get leaseRenewalRequest() {
+    return this.db.leaseRenewalRequest;
   }
 
   get crmPipelineStage() {
@@ -260,36 +304,8 @@ export class PrismaService implements OnModuleDestroy, OnModuleInit {
     return this.db.crmPayment;
   }
 
-  get crmProductCategory() {
-    return this.db.crmProductCategory;
-  }
-
-  get crmProduct() {
-    return this.db.crmProduct;
-  }
-
-  get crmStockMovement() {
-    return this.db.crmStockMovement;
-  }
-
-  get crmInventoryAlert() {
-    return this.db.crmInventoryAlert;
-  }
-
-  get crmLocation() {
-    return this.db.crmLocation;
-  }
-
   get crmInvoiceLineItem() {
     return this.db.crmInvoiceLineItem;
-  }
-
-  get crmProductImage() {
-    return this.db.crmProductImage;
-  }
-
-  get crmProductLocationStock() {
-    return this.db.crmProductLocationStock;
   }
 
   get accountingAccount() {
@@ -376,18 +392,6 @@ export class PrismaService implements OnModuleDestroy, OnModuleInit {
     return this.db.hrAttendanceSettings;
   }
 
-  get timesheetSettings() {
-    return this.db.timesheetSettings;
-  }
-
-  get timesheetPeriod() {
-    return this.db.timesheetPeriod;
-  }
-
-  get timesheetManualEntry() {
-    return this.db.timesheetManualEntry;
-  }
-
   get hrPayslip() {
     return this.db.hrPayslip;
   }
@@ -468,56 +472,8 @@ export class PrismaService implements OnModuleDestroy, OnModuleInit {
     return this.db.chatMessageAttachment;
   }
 
-  get officeMemo() {
-    return this.db.officeMemo;
-  }
-
-  get officeMemoDepartment() {
-    return this.db.officeMemoDepartment;
-  }
-
-  get officeMemoRecipient() {
-    return this.db.officeMemoRecipient;
-  }
-
   get inAppNotification() {
     return this.db.inAppNotification;
-  }
-
-  get workflowType() {
-    return this.db.workflowType;
-  }
-
-  get workflowRequest() {
-    return this.db.workflowRequest;
-  }
-
-  get workflowStep() {
-    return this.db.workflowStep;
-  }
-
-  get workflowAction() {
-    return this.db.workflowAction;
-  }
-
-  get workflowAttachment() {
-    return this.db.workflowAttachment;
-  }
-
-  get workflowDelegation() {
-    return this.db.workflowDelegation;
-  }
-
-  get workflowAuthorizationLimit() {
-    return this.db.workflowAuthorizationLimit;
-  }
-
-  get workflowFinancialLink() {
-    return this.db.workflowFinancialLink;
-  }
-
-  get workflowSequence() {
-    return this.db.workflowSequence;
   }
 
   get aiTenantSettings() {
@@ -686,130 +642,6 @@ export class PrismaService implements OnModuleDestroy, OnModuleInit {
 
   get bulkSmsSchedule() {
     return this.db.bulkSmsSchedule;
-  }
-
-  get logisticsSettings() {
-    return this.db.logisticsSettings;
-  }
-
-  get logisticsShipment() {
-    return this.db.logisticsShipment;
-  }
-
-  get logisticsShipmentItem() {
-    return this.db.logisticsShipmentItem;
-  }
-
-  get logisticsTrackingEvent() {
-    return this.db.logisticsTrackingEvent;
-  }
-
-  get logisticsRider() {
-    return this.db.logisticsRider;
-  }
-
-  get logisticsDeliveryAttempt() {
-    return this.db.logisticsDeliveryAttempt;
-  }
-
-  get logisticsHub() {
-    return this.db.logisticsHub;
-  }
-
-  get logisticsZone() {
-    return this.db.logisticsZone;
-  }
-
-  get logisticsDeliveryRun() {
-    return this.db.logisticsDeliveryRun;
-  }
-
-  get logisticsDeliveryRunShipment() {
-    return this.db.logisticsDeliveryRunShipment;
-  }
-
-  get logisticsPricingRule() {
-    return this.db.logisticsPricingRule;
-  }
-
-  get logisticsCodTransaction() {
-    return this.db.logisticsCodTransaction;
-  }
-
-  get logisticsRiderCommission() {
-    return this.db.logisticsRiderCommission;
-  }
-
-  get logisticsContact() {
-    return this.db.logisticsContact;
-  }
-
-  get creatorSettings() {
-    return this.db.creatorSettings;
-  }
-
-  get creatorBrandKit() {
-    return this.db.creatorBrandKit;
-  }
-
-  get creatorSocialAccount() {
-    return this.db.creatorSocialAccount;
-  }
-
-  get creatorSocialAccountGroup() {
-    return this.db.creatorSocialAccountGroup;
-  }
-
-  get creatorSocialAccountGroupMember() {
-    return this.db.creatorSocialAccountGroupMember;
-  }
-
-  get creatorPost() {
-    return this.db.creatorPost;
-  }
-
-  get creatorPostVariant() {
-    return this.db.creatorPostVariant;
-  }
-
-  get creatorPostMedia() {
-    return this.db.creatorPostMedia;
-  }
-
-  get creatorPostTarget() {
-    return this.db.creatorPostTarget;
-  }
-
-  get creatorPublishJob() {
-    return this.db.creatorPublishJob;
-  }
-
-  get creatorOAuthState() {
-    return this.db.creatorOAuthState;
-  }
-
-  get creatorAuditLog() {
-    return this.db.creatorAuditLog;
-  }
-
-  get creatorScheduleSlot() {
-    return this.db.creatorScheduleSlot;
-  }
-
-  get creatorEngagementItem() {
-    return this.db.creatorEngagementItem;
-  }
-
-  get creatorCampaign() {
-    return this.db.creatorCampaign;
-  }
-
-  get creatorAutomation() {
-    return this.db.creatorAutomation;
-  }
-
-  get creatorGenerationJob() {
-    return this.db.creatorGenerationJob;
   }
 
   get supportTicket() {

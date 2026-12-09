@@ -131,6 +131,11 @@ export const TENANCY_NAV_OPERATIONS: PropertySectionNavItem[] = [
     href: '/properties/tenancy/evictions',
   },
   {
+    id: 'tenancy-maintenance',
+    label: 'Maintenance',
+    href: '/properties/tenancy/maintenance',
+  },
+  {
     id: 'tenancy-settings',
     label: 'Settings',
     href: '/properties/tenancy/settings',

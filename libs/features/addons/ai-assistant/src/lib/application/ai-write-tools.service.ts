@@ -4,9 +4,6 @@ import type { AiToolContext } from '../domain/ai.types';
 
 const CRM_CREATE = 'crm:create';
 const LEAVE_READ = 'leave:read';
-const WORKFLOW_READ = 'workflow:read';
-const WORKFLOW_APPROVE = 'workflow:approve';
-const WORKFLOW_CREATE = 'workflow:create';
 const PROJECTS_READ = 'projects:read';
 const PROJECTS_MANAGE = 'projects:manage';
 
@@ -74,7 +71,11 @@ export class AiWriteToolsService {
         email: str(input['email']) || null,
         phone: str(input['phone']) || null,
         company: str(input['company']) || null,
-        type: str(input['type'], 'client') as 'client' | 'lead' | 'vendor' | 'other',
+        type: str(input['type'], 'client') as
+          | 'client'
+          | 'lead'
+          | 'vendor'
+          | 'other',
         notes: str(input['notes']) || null,
       },
     });
@@ -144,7 +145,10 @@ export class AiWriteToolsService {
           select: { id: true },
         });
         if (!firstStage) {
-          return { error: 'No pipeline stages found. Please set up CRM pipeline stages first.' };
+          return {
+            error:
+              'No pipeline stages found. Please set up CRM pipeline stages first.',
+          };
         }
         pipelineStageId = firstStage.id;
       } else {
@@ -164,7 +168,10 @@ export class AiWriteToolsService {
         phone: str(input['phone']) || null,
         company: str(input['company']) || null,
         source: (str(input['source']) || 'other') as never,
-        value: num(input['value']) != null ? new Prisma.Decimal(num(input['value'])!) : null,
+        value:
+          num(input['value']) != null
+            ? new Prisma.Decimal(num(input['value'])!)
+            : null,
         notes: str(input['notes']) || null,
       },
     });
@@ -184,59 +191,27 @@ export class AiWriteToolsService {
       return { error: 'You do not have CRM create permission.' };
     }
 
-    const title = str(input['title']) || str(input['product']) || str(input['description']);
+    const title = str(input['title']) || str(input['description']);
     if (!title) {
-      return { error: 'Invoice title or product name is required.' };
+      return { error: 'Invoice title or description is required.' };
     }
 
     let contactId = str(input['contactId']) || null;
     const customerEmail = str(input['customerEmail']) || str(input['email']);
     if (!contactId && customerEmail) {
       const contact = await this.prisma.crmContact.findFirst({
-        where: { tenantId: context.tenantId, email: customerEmail, deletedAt: null },
+        where: {
+          tenantId: context.tenantId,
+          email: customerEmail,
+          deletedAt: null,
+        },
         select: { id: true },
       });
       contactId = contact?.id ?? null;
     }
 
-    let locationId = str(input['locationId']) || null;
-    const locationName = str(input['location']);
-    if (!locationId && locationName) {
-      const location = await this.prisma.crmLocation.findFirst({
-        where: {
-          tenantId: context.tenantId,
-          name: { contains: locationName, mode: 'insensitive' },
-        },
-        select: { id: true },
-      });
-      locationId = location?.id ?? null;
-    }
-
-    // Look up product by name to get its price
-    let productId: string | null = str(input['productId']) || null;
-    let productPrice = 0;
-    const productName = str(input['product']) || str(input['title']);
-    if (!productId && productName) {
-      const product = await this.prisma.crmProduct.findFirst({
-        where: {
-          tenantId: context.tenantId,
-          deletedAt: null,
-          isActive: true,
-          OR: [
-            { name: { contains: productName, mode: 'insensitive' } },
-            { sku: { contains: productName, mode: 'insensitive' } },
-          ],
-        },
-        select: { id: true, name: true, price: true },
-      });
-      if (product) {
-        productId = product.id;
-        productPrice = Number(product.price);
-      }
-    }
-
     const quantity = num(input['quantity']) ?? 1;
-    const unitPrice = num(input['unitPrice']) ?? num(input['amount']) ?? productPrice;
+    const unitPrice = num(input['unitPrice']) ?? num(input['amount']) ?? 0;
     const discountAmount = num(input['discountAmount']) ?? 0;
     const taxAmount = num(input['taxAmount']) ?? 0;
     const totalAmount = quantity * unitPrice - discountAmount + taxAmount;
@@ -250,7 +225,6 @@ export class AiWriteToolsService {
       data: {
         tenantId: context.tenantId,
         contactId,
-        locationId,
         invoiceNumber: nextNumber,
         title,
         invoiceDate: new Date(invoiceDate),
@@ -264,7 +238,6 @@ export class AiWriteToolsService {
         lineItems: {
           create: [
             {
-              productId: productId ?? undefined,
               description: title,
               quantity: new Prisma.Decimal(quantity),
               unitPrice: new Prisma.Decimal(unitPrice),
@@ -312,11 +285,23 @@ export class AiWriteToolsService {
         tenantId: context.tenantId,
         name,
         description: str(input['description']) || null,
-        status: (str(input['status'], 'planning') as 'planning' | 'active' | 'on_hold' | 'completed' | 'cancelled'),
-        priority: (str(input['priority'], 'medium') as 'low' | 'medium' | 'high' | 'urgent'),
+        status: str(input['status'], 'planning') as
+          | 'planning'
+          | 'active'
+          | 'on_hold'
+          | 'completed'
+          | 'cancelled',
+        priority: str(input['priority'], 'medium') as
+          | 'low'
+          | 'medium'
+          | 'high'
+          | 'urgent',
         startDate: dateFromStr(input['startDate']) ?? null,
         dueDate: dateFromStr(input['dueDate']) ?? null,
-        budget: num(input['budget']) != null ? new Prisma.Decimal(num(input['budget'])!) : null,
+        budget:
+          num(input['budget']) != null
+            ? new Prisma.Decimal(num(input['budget'])!)
+            : null,
         currency: str(input['currency'], 'NGN'),
         createdByMembershipId: membership?.id ?? null,
       },
@@ -333,7 +318,10 @@ export class AiWriteToolsService {
 
   // ── Projects: Analyse Performance ────────────────────────────────────
 
-  async analyseProjectPerformance(context: AiToolContext, input: Record<string, unknown>) {
+  async analyseProjectPerformance(
+    context: AiToolContext,
+    input: Record<string, unknown>,
+  ) {
     if (!has(context, PROJECTS_READ)) {
       return { error: 'You do not have projects permission.' };
     }
@@ -395,7 +383,10 @@ export class AiWriteToolsService {
         totalTasks,
         completedTasks,
         overdueTasks,
-        completionRate: totalTasks > 0 ? `${Math.round((completedTasks / totalTasks) * 100)}%` : 'N/A',
+        completionRate:
+          totalTasks > 0
+            ? `${Math.round((completedTasks / totalTasks) * 100)}%`
+            : 'N/A',
         items: projects.map((p) => ({
           name: p.name,
           status: p.status,
@@ -411,30 +402,40 @@ export class AiWriteToolsService {
       };
     }
 
-    const [totalTasks, completedTasks, overdueTasks, inProgressTasks, members, milestones] =
-      await Promise.all([
-        this.prisma.projectTask.count({ where: { projectId: project.id } }),
-        this.prisma.projectTask.count({ where: { projectId: project.id, status: 'done' } }),
-        this.prisma.projectTask.count({
-          where: {
-            projectId: project.id,
-            status: { notIn: ['done', 'cancelled'] },
-            dueDate: { lt: new Date() },
-          },
-        }),
-        this.prisma.projectTask.count({
-          where: { projectId: project.id, status: 'in_progress' },
-        }),
-        this.prisma.projectMember.count({ where: { projectId: project.id } }),
-        this.prisma.projectMilestone.findMany({
-          where: { projectId: project.id },
-          select: { name: true, status: true, dueDate: true },
-          orderBy: { dueDate: 'asc' },
-        }),
-      ]);
+    const [
+      totalTasks,
+      completedTasks,
+      overdueTasks,
+      inProgressTasks,
+      members,
+      milestones,
+    ] = await Promise.all([
+      this.prisma.projectTask.count({ where: { projectId: project.id } }),
+      this.prisma.projectTask.count({
+        where: { projectId: project.id, status: 'done' },
+      }),
+      this.prisma.projectTask.count({
+        where: {
+          projectId: project.id,
+          status: { notIn: ['done', 'cancelled'] },
+          dueDate: { lt: new Date() },
+        },
+      }),
+      this.prisma.projectTask.count({
+        where: { projectId: project.id, status: 'in_progress' },
+      }),
+      this.prisma.projectMember.count({ where: { projectId: project.id } }),
+      this.prisma.projectMilestone.findMany({
+        where: { projectId: project.id },
+        select: { name: true, status: true, dueDate: true },
+        orderBy: { dueDate: 'asc' },
+      }),
+    ]);
 
     const isOverdue =
-      project.dueDate && project.status !== 'completed' && project.dueDate < new Date();
+      project.dueDate &&
+      project.status !== 'completed' &&
+      project.dueDate < new Date();
     const budgetUsed =
       project.budget && project.actualCost
         ? `${Math.round((Number(project.actualCost) / Number(project.budget)) * 100)}%`
@@ -457,7 +458,10 @@ export class AiWriteToolsService {
       completedTasks,
       inProgressTasks,
       overdueTasks,
-      completionRate: totalTasks > 0 ? `${Math.round((completedTasks / totalTasks) * 100)}%` : 'N/A',
+      completionRate:
+        totalTasks > 0
+          ? `${Math.round((completedTasks / totalTasks) * 100)}%`
+          : 'N/A',
       teamSize: members,
       milestones: milestones.map((m) => ({
         name: m.name,
@@ -469,7 +473,10 @@ export class AiWriteToolsService {
 
   // ── Leave: Submit Application ────────────────────────────────────────
 
-  async submitLeaveApplication(context: AiToolContext, input: Record<string, unknown>) {
+  async submitLeaveApplication(
+    context: AiToolContext,
+    input: Record<string, unknown>,
+  ) {
     if (!has(context, LEAVE_READ)) {
       return { error: 'You do not have leave permission.' };
     }
@@ -493,7 +500,8 @@ export class AiWriteToolsService {
       return { error: 'End date cannot be before start date.' };
     }
 
-    const diffDays = Math.ceil((end.getTime() - start.getTime()) / (86400000)) + 1;
+    const diffDays =
+      Math.ceil((end.getTime() - start.getTime()) / 86400000) + 1;
 
     const application = await this.prisma.hrLeaveApplication.create({
       data: {
@@ -521,244 +529,9 @@ export class AiWriteToolsService {
 
   // ── Workflow: Create Request ──────────────────────────────────────────
 
-  async createWorkflowRequest(context: AiToolContext, input: Record<string, unknown>) {
-    if (!has(context, WORKFLOW_CREATE)) {
-      return { error: 'You do not have workflow create permission.' };
-    }
-
-    const title = str(input['title']);
-    if (!title) {
-      return { error: 'Request title is required.' };
-    }
-
-    let workflowTypeId = str(input['workflowTypeId']);
-    const typeName = str(input['typeName']) || str(input['workflowType']);
-
-    if (!workflowTypeId && typeName) {
-      const type = await this.prisma.workflowType.findFirst({
-        where: {
-          tenantId: context.tenantId,
-          isActive: true,
-          OR: [
-            { name: { contains: typeName, mode: 'insensitive' } },
-            { code: { contains: typeName, mode: 'insensitive' } },
-          ],
-        },
-        select: { id: true, name: true, referencePrefix: true },
-      });
-      if (type) {
-        workflowTypeId = type.id;
-      }
-    }
-
-    if (!workflowTypeId) {
-      const types = await this.prisma.workflowType.findMany({
-        where: { tenantId: context.tenantId, isActive: true },
-        select: { id: true, name: true, code: true },
-        take: 10,
-      });
-      return {
-        error: 'Please specify the workflow type.',
-        availableTypes: types.map((t) => ({ name: t.name, code: t.code })),
-      };
-    }
-
-    const workflowType = await this.prisma.workflowType.findFirst({
-      where: { id: workflowTypeId, tenantId: context.tenantId, isActive: true },
-      select: { id: true, referencePrefix: true },
-    });
-
-    if (!workflowType) {
-      return { error: 'Workflow type not found or inactive.' };
-    }
-
-    const membership = await this.prisma.tenantMembership.findFirst({
-      where: { tenantId: context.tenantId, userId: context.userId },
-      select: { id: true },
-    });
-
-    if (!membership) {
-      return { error: 'Membership not found.' };
-    }
-
-    const count = await this.prisma.workflowRequest.count({
-      where: { tenantId: context.tenantId, workflowTypeId },
-    });
-
-    const referenceNumber = `${workflowType.referencePrefix}-${new Date().getFullYear()}-${String(count + 1).padStart(5, '0')}`;
-
-    const request = await this.prisma.workflowRequest.create({
-      data: {
-        tenantId: context.tenantId,
-        workflowTypeId,
-        requesterMembershipId: membership.id,
-        requesterEmployeeId: context.employeeId,
-        title,
-        description: str(input['description']) || null,
-        referenceNumber,
-        status: 'draft',
-        amount: num(input['amount']) != null ? new Prisma.Decimal(num(input['amount'])!) : null,
-        currency: str(input['currency'], 'NGN'),
-        departmentId: str(input['departmentId']) || context.departmentId || null,
-        payload: input['payload'] && typeof input['payload'] === 'object'
-          ? input['payload'] as Prisma.InputJsonValue
-          : {},
-      },
-    });
-
-    return {
-      created: true,
-      id: request.id,
-      referenceNumber,
-      title,
-      status: 'draft',
-      message: 'Workflow request created as a draft. Submit it through the Workflow module or ask me to submit it.',
-    };
-  }
-
   // ── Workflow: Approve Requests ────────────────────────────────────────
 
-  async approveWorkflowRequests(context: AiToolContext, input: Record<string, unknown>) {
-    if (!has(context, WORKFLOW_APPROVE)) {
-      return { error: 'You do not have workflow approval permission.' };
-    }
-
-    const scope = str(input['scope'], 'all');
-    const requestIds = Array.isArray(input['requestIds']) ? (input['requestIds'] as string[]) : [];
-    const comment = str(input['comment']) || null;
-
-    const employee = context.employeeId
-      ? await this.prisma.hrEmployee.findFirst({
-          where: { id: context.employeeId, tenantId: context.tenantId, deletedAt: null },
-          select: { id: true },
-        })
-      : null;
-
-    if (!employee) {
-      return { error: 'An employee profile is required to approve workflow requests.' };
-    }
-
-    const where: Record<string, unknown> = {
-      tenantId: context.tenantId,
-      status: 'pending_approval',
-      currentAssigneeEmployeeId: employee.id,
-    };
-
-    if (scope === 'selected' && requestIds.length > 0) {
-      where.id = { in: requestIds };
-    }
-
-    const requests = await this.prisma.workflowRequest.findMany({
-      where: where as never,
-      include: {
-        workflowType: { select: { name: true, rules: true } },
-        currentStep: true,
-      },
-      orderBy: { createdAt: 'asc' },
-      take: 20,
-    });
-
-    if (requests.length === 0) {
-      return {
-        found: true,
-        approved: 0,
-        message: 'You have no pending workflow requests assigned to you.',
-        items: [],
-      };
-    }
-
-    const results: Array<Record<string, unknown>> = [];
-    let approvedCount = 0;
-    let failedCount = 0;
-
-    for (const request of requests) {
-      try {
-        if (!request.currentStepId || !request.currentStep) {
-          results.push({ referenceNumber: request.referenceNumber, title: request.title, status: 'skipped', reason: 'No active step' });
-          failedCount += 1;
-          continue;
-        }
-
-        const rules = parseRules(request.workflowType.rules);
-        if (rules.requiresSegregation && request.requesterEmployeeId === employee.id) {
-          results.push({ referenceNumber: request.referenceNumber, title: request.title, status: 'skipped', reason: 'Cannot approve your own request' });
-          failedCount += 1;
-          continue;
-        }
-
-        await this.prisma.$transaction(async (tx) => {
-          await tx.workflowStep.update({ where: { id: request.currentStepId! }, data: { status: 'completed', completedAt: new Date() } });
-          await tx.workflowRequest.update({
-            where: { id: request.id },
-            data: { status: 'finally_approved', finallyApprovedAt: new Date(), currentStepId: null, currentAssigneeEmployeeId: null, lockVersion: { increment: 1 } },
-          });
-          const membership = await tx.tenantMembership.findFirst({ where: { tenantId: context.tenantId, userId: context.userId }, select: { id: true } });
-          if (membership) {
-            await tx.workflowAction.create({
-              data: { tenantId: context.tenantId, requestId: request.id, stepId: request.currentStepId!, actionType: 'final_approve', actorMembershipId: membership.id, actorEmployeeId: employee.id, previousStatus: 'pending_approval', newStatus: 'finally_approved', comment },
-            });
-          }
-        });
-
-        results.push({ referenceNumber: request.referenceNumber, title: request.title, status: 'approved', amount: request.amount?.toString() ?? null });
-        approvedCount += 1;
-      } catch (error) {
-        const message = error instanceof Error ? error.message : 'Unknown error';
-        this.logger.warn(`AI approval failed for ${request.referenceNumber}: ${message}`);
-        results.push({ referenceNumber: request.referenceNumber, title: request.title, status: 'failed', reason: message });
-        failedCount += 1;
-      }
-    }
-
-    return { found: true, approved: approvedCount, failed: failedCount, total: requests.length, items: results };
-  }
-
   // ── Workflow: Reject Request ──────────────────────────────────────────
-
-  async rejectWorkflowRequest(context: AiToolContext, input: Record<string, unknown>) {
-    if (!has(context, WORKFLOW_APPROVE)) {
-      return { error: 'You do not have workflow approval permission.' };
-    }
-
-    const requestId = str(input['requestId']);
-    const referenceNumber = str(input['referenceNumber']);
-    const reason = str(input['reason']);
-
-    if (!reason) return { error: 'A rejection reason is required.' };
-
-    const employee = context.employeeId
-      ? await this.prisma.hrEmployee.findFirst({ where: { id: context.employeeId, tenantId: context.tenantId, deletedAt: null }, select: { id: true } })
-      : null;
-
-    if (!employee) return { error: 'An employee profile is required.' };
-
-    const request = await this.prisma.workflowRequest.findFirst({
-      where: {
-        tenantId: context.tenantId,
-        status: 'pending_approval',
-        currentAssigneeEmployeeId: employee.id,
-        ...(requestId ? { id: requestId } : {}),
-        ...(referenceNumber ? { referenceNumber } : {}),
-      },
-      include: { currentStep: true },
-    });
-
-    if (!request) return { found: false, error: 'No matching pending request assigned to you.' };
-    if (!request.currentStepId) return { found: true, error: 'No active approval step.' };
-
-    await this.prisma.$transaction(async (tx) => {
-      await tx.workflowStep.update({ where: { id: request.currentStepId! }, data: { status: 'rejected', completedAt: new Date() } });
-      await tx.workflowRequest.update({ where: { id: request.id }, data: { status: 'rejected', currentStepId: null, currentAssigneeEmployeeId: null, lockVersion: { increment: 1 } } });
-      const membership = await tx.tenantMembership.findFirst({ where: { tenantId: context.tenantId, userId: context.userId }, select: { id: true } });
-      if (membership) {
-        await tx.workflowAction.create({
-          data: { tenantId: context.tenantId, requestId: request.id, stepId: request.currentStepId!, actionType: 'reject', actorMembershipId: membership.id, actorEmployeeId: employee.id, previousStatus: 'pending_approval', newStatus: 'rejected', reason },
-        });
-      }
-    });
-
-    return { found: true, rejected: true, referenceNumber: request.referenceNumber, title: request.title };
-  }
 
   // ── Helpers ───────────────────────────────────────────────────────────
 
@@ -774,7 +547,11 @@ export class AiWriteToolsService {
 function parseRules(rules: unknown): { requiresSegregation: boolean } {
   if (rules && typeof rules === 'object' && !Array.isArray(rules)) {
     const obj = rules as Record<string, unknown>;
-    return { requiresSegregation: obj['segregationOfDuties'] === true || obj['preventSelfApproval'] === true };
+    return {
+      requiresSegregation:
+        obj['segregationOfDuties'] === true ||
+        obj['preventSelfApproval'] === true,
+    };
   }
   return { requiresSegregation: false };
 }

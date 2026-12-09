@@ -1,11 +1,14 @@
 'use client';
 
 import {
+  COUNTRY_SELECT_OPTIONS,
   RESIDENT_GENDERS,
   RESIDENT_ID_TYPES,
   RESIDENT_MARITAL_STATUSES,
   RESIDENT_RELATIONSHIPS,
   RESIDENT_TITLES,
+  isNigerianNationality,
+  normalizeResidentNationality,
 } from '@saas/constants';
 import { useGeoLgas, useGeoStates } from '@saas/hooks';
 import {
@@ -15,10 +18,18 @@ import {
   defaultResidentRegistrationForm,
   residentRegistrationToCreateInput,
 } from '@saas/validation';
-import { Button, Input, SearchableSelect, Select, Textarea } from '@saas/ui';
+import {
+  Button,
+  DatePicker,
+  Input,
+  SearchableSelect,
+  Select,
+  Textarea,
+} from '@saas/ui';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { TenantPhotoPicker } from './tenant-photo-picker';
 
 function FormSection({
   title,
@@ -132,21 +143,27 @@ export function TenantRegistrationForm({
   isSubmitting,
   onCancel,
   initialValues,
+  existingPhotoUrl,
   submitLabel = 'Register tenant',
   submittingLabel = 'Registering…',
 }: {
-  onSubmit: (values: CreateResidentInput) => Promise<void>;
+  onSubmit: (values: CreateResidentInput, photo?: File | null) => Promise<void>;
   isSubmitting?: boolean;
   onCancel: () => void;
   initialValues?: CreateResidentInput;
+  existingPhotoUrl?: string | null;
   submitLabel?: string;
   submittingLabel?: string;
 }) {
+  const [photoFile, setPhotoFile] = useState<File | null | undefined>(
+    undefined,
+  );
   const {
     register,
     handleSubmit,
     setValue,
     watch,
+    trigger,
     formState: { errors },
   } = useForm<CreateResidentFormInput>({
     resolver: zodResolver(createResidentSchema),
@@ -154,6 +171,7 @@ export function TenantRegistrationForm({
   });
 
   const profile = watch('profile');
+  const nigerianNationality = isNigerianNationality(profile?.nationality);
   const { data: states = [] } = useGeoStates();
   const stateOptions = useMemo(
     () => states.map((state) => ({ value: state.id, label: state.name })),
@@ -165,6 +183,7 @@ export function TenantRegistrationForm({
       onSubmit={handleSubmit(async (values) => {
         await onSubmit(
           residentRegistrationToCreateInput(values as CreateResidentInput),
+          photoFile,
         );
       })}
       className="space-y-5"
@@ -173,6 +192,12 @@ export function TenantRegistrationForm({
         title="Personal information"
         description="Legal name and biodata as on official identification."
       >
+        <TenantPhotoPicker
+          existingUrl={existingPhotoUrl}
+          file={photoFile}
+          onChange={setPhotoFile}
+          disabled={isSubmitting}
+        />
         <div className="grid gap-4 sm:grid-cols-3">
           <SearchableSelect
             label="Title"
@@ -205,10 +230,14 @@ export function TenantRegistrationForm({
             error={fieldError(errors.lastName?.message)}
             required
           />
-          <Input
+          <DatePicker
             label="Date of birth"
-            type="date"
-            {...register('profile.dateOfBirth')}
+            value={profile?.dateOfBirth ?? ''}
+            onChange={(value) =>
+              setValue('profile.dateOfBirth', value, { shouldValidate: true })
+            }
+            max={new Date().toISOString().slice(0, 10)}
+            placeholder="dd/mm/yyyy"
             error={fieldError(errors.profile?.dateOfBirth?.message)}
           />
           <Select
@@ -236,11 +265,24 @@ export function TenantRegistrationForm({
               </option>
             ))}
           </Select>
-          <Input
-            label="Nationality"
-            {...register('profile.nationality')}
-            error={fieldError(errors.profile?.nationality?.message)}
-          />
+          <div className="min-w-0">
+            <SearchableSelect
+              label="Nationality"
+              value={normalizeResidentNationality(profile?.nationality)}
+              onChange={(value) => {
+                setValue('profile.nationality', value, {
+                  shouldDirty: true,
+                  shouldValidate: true,
+                });
+                void trigger(['profile.stateOfOriginId', 'profile.lgaId']);
+              }}
+              searchPlaceholder="Search country"
+              options={COUNTRY_SELECT_OPTIONS}
+            />
+            <FieldMessage
+              message={fieldError(errors.profile?.nationality?.message)}
+            />
+          </div>
           <Input
             label="Number of occupants"
             type="number"
@@ -252,8 +294,14 @@ export function TenantRegistrationForm({
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <StateLgaFields
-            stateLabel="State of origin"
-            lgaLabel="LGA of origin"
+            stateLabel={
+              nigerianNationality
+                ? 'State of origin'
+                : 'State of origin (optional)'
+            }
+            lgaLabel={
+              nigerianNationality ? 'LGA of origin' : 'LGA of origin (optional)'
+            }
             stateValue={profile?.stateOfOriginId ?? ''}
             lgaValue={profile?.lgaId ?? ''}
             onStateChange={(stateId, stateName) => {

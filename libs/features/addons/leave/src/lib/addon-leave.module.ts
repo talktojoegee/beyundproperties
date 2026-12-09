@@ -15,6 +15,6 @@ import { LeaveController } from './presentation/leave.controller';
     LeaveDefaultsService,
     LeaveService,
   ],
-  exports: [leaveAddonProvider],
+  exports: [leaveAddonProvider, LeaveService],
 })
 export class AddonLeaveModule {}

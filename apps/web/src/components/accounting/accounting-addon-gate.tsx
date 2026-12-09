@@ -18,9 +18,11 @@ export function AccountingAddonGate({
   children: ReactNode;
   action?: ReactNode;
 }) {
-  const { hasAccess: hasAccounting, needsRenewal, isLoading } = useAddonAccess(
-    ADDON_SLUGS.ACCOUNTING,
-  );
+  const {
+    hasAccess: hasAccounting,
+    needsRenewal,
+    isLoading,
+  } = useAddonAccess(ADDON_SLUGS.ACCOUNTING);
 
   if (isLoading) {
     return (

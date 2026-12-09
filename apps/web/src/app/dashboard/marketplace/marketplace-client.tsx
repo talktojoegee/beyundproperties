@@ -154,7 +154,11 @@ export function MarketplaceClient() {
       return;
     }
     setSelectedAddonSlug(checkoutAddon);
-  }, [checkoutStatus, checkoutAddon]);
+    const item = catalogBySlug.get(checkoutAddon);
+    if (item) {
+      setPricingTab(Number(item.price) > 0 ? 'premium' : 'free');
+    }
+  }, [checkoutStatus, checkoutAddon, catalogBySlug]);
 
   useEffect(() => {
     if (checkoutStatus !== 'success' || !checkoutAddon) {

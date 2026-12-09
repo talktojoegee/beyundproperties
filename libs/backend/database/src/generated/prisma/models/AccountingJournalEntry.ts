@@ -257,7 +257,6 @@ export type AccountingJournalEntryWhereInput = {
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   createdBy?: Prisma.XOR<Prisma.TenantMembershipNullableScalarRelationFilter, Prisma.TenantMembershipWhereInput> | null
   lines?: Prisma.AccountingJournalEntryLineListRelationFilter
-  workflowFinancialLinks?: Prisma.WorkflowFinancialLinkListRelationFilter
 }
 
 export type AccountingJournalEntryOrderByWithRelationInput = {
@@ -278,7 +277,6 @@ export type AccountingJournalEntryOrderByWithRelationInput = {
   tenant?: Prisma.TenantOrderByWithRelationInput
   createdBy?: Prisma.TenantMembershipOrderByWithRelationInput
   lines?: Prisma.AccountingJournalEntryLineOrderByRelationAggregateInput
-  workflowFinancialLinks?: Prisma.WorkflowFinancialLinkOrderByRelationAggregateInput
 }
 
 export type AccountingJournalEntryWhereUniqueInput = Prisma.AtLeast<{
@@ -303,7 +301,6 @@ export type AccountingJournalEntryWhereUniqueInput = Prisma.AtLeast<{
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   createdBy?: Prisma.XOR<Prisma.TenantMembershipNullableScalarRelationFilter, Prisma.TenantMembershipWhereInput> | null
   lines?: Prisma.AccountingJournalEntryLineListRelationFilter
-  workflowFinancialLinks?: Prisma.WorkflowFinancialLinkListRelationFilter
 }, "id" | "tenantId_sourceType_sourceId">
 
 export type AccountingJournalEntryOrderByWithAggregationInput = {
@@ -362,7 +359,6 @@ export type AccountingJournalEntryCreateInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutAccountingJournalEntriesInput
   createdBy?: Prisma.TenantMembershipCreateNestedOneWithoutAccountingJournalEntriesCreatedInput
   lines?: Prisma.AccountingJournalEntryLineCreateNestedManyWithoutEntryInput
-  workflowFinancialLinks?: Prisma.WorkflowFinancialLinkCreateNestedManyWithoutJournalEntryInput
 }
 
 export type AccountingJournalEntryUncheckedCreateInput = {
@@ -381,7 +377,6 @@ export type AccountingJournalEntryUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lines?: Prisma.AccountingJournalEntryLineUncheckedCreateNestedManyWithoutEntryInput
-  workflowFinancialLinks?: Prisma.WorkflowFinancialLinkUncheckedCreateNestedManyWithoutJournalEntryInput
 }
 
 export type AccountingJournalEntryUpdateInput = {
@@ -400,7 +395,6 @@ export type AccountingJournalEntryUpdateInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutAccountingJournalEntriesNestedInput
   createdBy?: Prisma.TenantMembershipUpdateOneWithoutAccountingJournalEntriesCreatedNestedInput
   lines?: Prisma.AccountingJournalEntryLineUpdateManyWithoutEntryNestedInput
-  workflowFinancialLinks?: Prisma.WorkflowFinancialLinkUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type AccountingJournalEntryUncheckedUpdateInput = {
@@ -419,7 +413,6 @@ export type AccountingJournalEntryUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.AccountingJournalEntryLineUncheckedUpdateManyWithoutEntryNestedInput
-  workflowFinancialLinks?: Prisma.WorkflowFinancialLinkUncheckedUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type AccountingJournalEntryCreateManyInput = {
@@ -543,11 +536,6 @@ export type AccountingJournalEntryScalarRelationFilter = {
   isNot?: Prisma.AccountingJournalEntryWhereInput
 }
 
-export type AccountingJournalEntryNullableScalarRelationFilter = {
-  is?: Prisma.AccountingJournalEntryWhereInput | null
-  isNot?: Prisma.AccountingJournalEntryWhereInput | null
-}
-
 export type AccountingJournalEntryCreateNestedManyWithoutTenantInput = {
   create?: Prisma.XOR<Prisma.AccountingJournalEntryCreateWithoutTenantInput, Prisma.AccountingJournalEntryUncheckedCreateWithoutTenantInput> | Prisma.AccountingJournalEntryCreateWithoutTenantInput[] | Prisma.AccountingJournalEntryUncheckedCreateWithoutTenantInput[]
   connectOrCreate?: Prisma.AccountingJournalEntryCreateOrConnectWithoutTenantInput | Prisma.AccountingJournalEntryCreateOrConnectWithoutTenantInput[]
@@ -654,22 +642,6 @@ export type AccountingJournalEntryUpdateOneRequiredWithoutLinesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AccountingJournalEntryUpdateToOneWithWhereWithoutLinesInput, Prisma.AccountingJournalEntryUpdateWithoutLinesInput>, Prisma.AccountingJournalEntryUncheckedUpdateWithoutLinesInput>
 }
 
-export type AccountingJournalEntryCreateNestedOneWithoutWorkflowFinancialLinksInput = {
-  create?: Prisma.XOR<Prisma.AccountingJournalEntryCreateWithoutWorkflowFinancialLinksInput, Prisma.AccountingJournalEntryUncheckedCreateWithoutWorkflowFinancialLinksInput>
-  connectOrCreate?: Prisma.AccountingJournalEntryCreateOrConnectWithoutWorkflowFinancialLinksInput
-  connect?: Prisma.AccountingJournalEntryWhereUniqueInput
-}
-
-export type AccountingJournalEntryUpdateOneWithoutWorkflowFinancialLinksNestedInput = {
-  create?: Prisma.XOR<Prisma.AccountingJournalEntryCreateWithoutWorkflowFinancialLinksInput, Prisma.AccountingJournalEntryUncheckedCreateWithoutWorkflowFinancialLinksInput>
-  connectOrCreate?: Prisma.AccountingJournalEntryCreateOrConnectWithoutWorkflowFinancialLinksInput
-  upsert?: Prisma.AccountingJournalEntryUpsertWithoutWorkflowFinancialLinksInput
-  disconnect?: Prisma.AccountingJournalEntryWhereInput | boolean
-  delete?: Prisma.AccountingJournalEntryWhereInput | boolean
-  connect?: Prisma.AccountingJournalEntryWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.AccountingJournalEntryUpdateToOneWithWhereWithoutWorkflowFinancialLinksInput, Prisma.AccountingJournalEntryUpdateWithoutWorkflowFinancialLinksInput>, Prisma.AccountingJournalEntryUncheckedUpdateWithoutWorkflowFinancialLinksInput>
-}
-
 export type AccountingJournalEntryCreateWithoutTenantInput = {
   id?: string
   entryNumber: string
@@ -685,7 +657,6 @@ export type AccountingJournalEntryCreateWithoutTenantInput = {
   updatedAt?: Date | string
   createdBy?: Prisma.TenantMembershipCreateNestedOneWithoutAccountingJournalEntriesCreatedInput
   lines?: Prisma.AccountingJournalEntryLineCreateNestedManyWithoutEntryInput
-  workflowFinancialLinks?: Prisma.WorkflowFinancialLinkCreateNestedManyWithoutJournalEntryInput
 }
 
 export type AccountingJournalEntryUncheckedCreateWithoutTenantInput = {
@@ -703,7 +674,6 @@ export type AccountingJournalEntryUncheckedCreateWithoutTenantInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lines?: Prisma.AccountingJournalEntryLineUncheckedCreateNestedManyWithoutEntryInput
-  workflowFinancialLinks?: Prisma.WorkflowFinancialLinkUncheckedCreateNestedManyWithoutJournalEntryInput
 }
 
 export type AccountingJournalEntryCreateOrConnectWithoutTenantInput = {
@@ -767,7 +737,6 @@ export type AccountingJournalEntryCreateWithoutCreatedByInput = {
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutAccountingJournalEntriesInput
   lines?: Prisma.AccountingJournalEntryLineCreateNestedManyWithoutEntryInput
-  workflowFinancialLinks?: Prisma.WorkflowFinancialLinkCreateNestedManyWithoutJournalEntryInput
 }
 
 export type AccountingJournalEntryUncheckedCreateWithoutCreatedByInput = {
@@ -785,7 +754,6 @@ export type AccountingJournalEntryUncheckedCreateWithoutCreatedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lines?: Prisma.AccountingJournalEntryLineUncheckedCreateNestedManyWithoutEntryInput
-  workflowFinancialLinks?: Prisma.WorkflowFinancialLinkUncheckedCreateNestedManyWithoutJournalEntryInput
 }
 
 export type AccountingJournalEntryCreateOrConnectWithoutCreatedByInput = {
@@ -829,7 +797,6 @@ export type AccountingJournalEntryCreateWithoutLinesInput = {
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutAccountingJournalEntriesInput
   createdBy?: Prisma.TenantMembershipCreateNestedOneWithoutAccountingJournalEntriesCreatedInput
-  workflowFinancialLinks?: Prisma.WorkflowFinancialLinkCreateNestedManyWithoutJournalEntryInput
 }
 
 export type AccountingJournalEntryUncheckedCreateWithoutLinesInput = {
@@ -847,7 +814,6 @@ export type AccountingJournalEntryUncheckedCreateWithoutLinesInput = {
   voidReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  workflowFinancialLinks?: Prisma.WorkflowFinancialLinkUncheckedCreateNestedManyWithoutJournalEntryInput
 }
 
 export type AccountingJournalEntryCreateOrConnectWithoutLinesInput = {
@@ -881,7 +847,6 @@ export type AccountingJournalEntryUpdateWithoutLinesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutAccountingJournalEntriesNestedInput
   createdBy?: Prisma.TenantMembershipUpdateOneWithoutAccountingJournalEntriesCreatedNestedInput
-  workflowFinancialLinks?: Prisma.WorkflowFinancialLinkUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type AccountingJournalEntryUncheckedUpdateWithoutLinesInput = {
@@ -899,95 +864,6 @@ export type AccountingJournalEntryUncheckedUpdateWithoutLinesInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  workflowFinancialLinks?: Prisma.WorkflowFinancialLinkUncheckedUpdateManyWithoutJournalEntryNestedInput
-}
-
-export type AccountingJournalEntryCreateWithoutWorkflowFinancialLinksInput = {
-  id?: string
-  entryNumber: string
-  entryDate: Date | string
-  description: string
-  sourceType?: $Enums.AccountingJournalSourceType | null
-  sourceId?: string | null
-  status?: $Enums.AccountingJournalEntryStatus
-  postedAt?: Date | string | null
-  voidedAt?: Date | string | null
-  voidReason?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  tenant: Prisma.TenantCreateNestedOneWithoutAccountingJournalEntriesInput
-  createdBy?: Prisma.TenantMembershipCreateNestedOneWithoutAccountingJournalEntriesCreatedInput
-  lines?: Prisma.AccountingJournalEntryLineCreateNestedManyWithoutEntryInput
-}
-
-export type AccountingJournalEntryUncheckedCreateWithoutWorkflowFinancialLinksInput = {
-  id?: string
-  tenantId: string
-  createdByMembershipId?: string | null
-  entryNumber: string
-  entryDate: Date | string
-  description: string
-  sourceType?: $Enums.AccountingJournalSourceType | null
-  sourceId?: string | null
-  status?: $Enums.AccountingJournalEntryStatus
-  postedAt?: Date | string | null
-  voidedAt?: Date | string | null
-  voidReason?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  lines?: Prisma.AccountingJournalEntryLineUncheckedCreateNestedManyWithoutEntryInput
-}
-
-export type AccountingJournalEntryCreateOrConnectWithoutWorkflowFinancialLinksInput = {
-  where: Prisma.AccountingJournalEntryWhereUniqueInput
-  create: Prisma.XOR<Prisma.AccountingJournalEntryCreateWithoutWorkflowFinancialLinksInput, Prisma.AccountingJournalEntryUncheckedCreateWithoutWorkflowFinancialLinksInput>
-}
-
-export type AccountingJournalEntryUpsertWithoutWorkflowFinancialLinksInput = {
-  update: Prisma.XOR<Prisma.AccountingJournalEntryUpdateWithoutWorkflowFinancialLinksInput, Prisma.AccountingJournalEntryUncheckedUpdateWithoutWorkflowFinancialLinksInput>
-  create: Prisma.XOR<Prisma.AccountingJournalEntryCreateWithoutWorkflowFinancialLinksInput, Prisma.AccountingJournalEntryUncheckedCreateWithoutWorkflowFinancialLinksInput>
-  where?: Prisma.AccountingJournalEntryWhereInput
-}
-
-export type AccountingJournalEntryUpdateToOneWithWhereWithoutWorkflowFinancialLinksInput = {
-  where?: Prisma.AccountingJournalEntryWhereInput
-  data: Prisma.XOR<Prisma.AccountingJournalEntryUpdateWithoutWorkflowFinancialLinksInput, Prisma.AccountingJournalEntryUncheckedUpdateWithoutWorkflowFinancialLinksInput>
-}
-
-export type AccountingJournalEntryUpdateWithoutWorkflowFinancialLinksInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  entryNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  sourceType?: Prisma.NullableEnumAccountingJournalSourceTypeFieldUpdateOperationsInput | $Enums.AccountingJournalSourceType | null
-  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumAccountingJournalEntryStatusFieldUpdateOperationsInput | $Enums.AccountingJournalEntryStatus
-  postedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  tenant?: Prisma.TenantUpdateOneRequiredWithoutAccountingJournalEntriesNestedInput
-  createdBy?: Prisma.TenantMembershipUpdateOneWithoutAccountingJournalEntriesCreatedNestedInput
-  lines?: Prisma.AccountingJournalEntryLineUpdateManyWithoutEntryNestedInput
-}
-
-export type AccountingJournalEntryUncheckedUpdateWithoutWorkflowFinancialLinksInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
-  createdByMembershipId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  entryNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  sourceType?: Prisma.NullableEnumAccountingJournalSourceTypeFieldUpdateOperationsInput | $Enums.AccountingJournalSourceType | null
-  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumAccountingJournalEntryStatusFieldUpdateOperationsInput | $Enums.AccountingJournalEntryStatus
-  postedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  lines?: Prisma.AccountingJournalEntryLineUncheckedUpdateManyWithoutEntryNestedInput
 }
 
 export type AccountingJournalEntryCreateManyTenantInput = {
@@ -1021,7 +897,6 @@ export type AccountingJournalEntryUpdateWithoutTenantInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.TenantMembershipUpdateOneWithoutAccountingJournalEntriesCreatedNestedInput
   lines?: Prisma.AccountingJournalEntryLineUpdateManyWithoutEntryNestedInput
-  workflowFinancialLinks?: Prisma.WorkflowFinancialLinkUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type AccountingJournalEntryUncheckedUpdateWithoutTenantInput = {
@@ -1039,7 +914,6 @@ export type AccountingJournalEntryUncheckedUpdateWithoutTenantInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.AccountingJournalEntryLineUncheckedUpdateManyWithoutEntryNestedInput
-  workflowFinancialLinks?: Prisma.WorkflowFinancialLinkUncheckedUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type AccountingJournalEntryUncheckedUpdateManyWithoutTenantInput = {
@@ -1089,7 +963,6 @@ export type AccountingJournalEntryUpdateWithoutCreatedByInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutAccountingJournalEntriesNestedInput
   lines?: Prisma.AccountingJournalEntryLineUpdateManyWithoutEntryNestedInput
-  workflowFinancialLinks?: Prisma.WorkflowFinancialLinkUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type AccountingJournalEntryUncheckedUpdateWithoutCreatedByInput = {
@@ -1107,7 +980,6 @@ export type AccountingJournalEntryUncheckedUpdateWithoutCreatedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.AccountingJournalEntryLineUncheckedUpdateManyWithoutEntryNestedInput
-  workflowFinancialLinks?: Prisma.WorkflowFinancialLinkUncheckedUpdateManyWithoutJournalEntryNestedInput
 }
 
 export type AccountingJournalEntryUncheckedUpdateManyWithoutCreatedByInput = {
@@ -1133,12 +1005,10 @@ export type AccountingJournalEntryUncheckedUpdateManyWithoutCreatedByInput = {
 
 export type AccountingJournalEntryCountOutputType = {
   lines: number
-  workflowFinancialLinks: number
 }
 
 export type AccountingJournalEntryCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lines?: boolean | AccountingJournalEntryCountOutputTypeCountLinesArgs
-  workflowFinancialLinks?: boolean | AccountingJournalEntryCountOutputTypeCountWorkflowFinancialLinksArgs
 }
 
 /**
@@ -1156,13 +1026,6 @@ export type AccountingJournalEntryCountOutputTypeDefaultArgs<ExtArgs extends run
  */
 export type AccountingJournalEntryCountOutputTypeCountLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AccountingJournalEntryLineWhereInput
-}
-
-/**
- * AccountingJournalEntryCountOutputType without action
- */
-export type AccountingJournalEntryCountOutputTypeCountWorkflowFinancialLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.WorkflowFinancialLinkWhereInput
 }
 
 
@@ -1184,7 +1047,6 @@ export type AccountingJournalEntrySelect<ExtArgs extends runtime.Types.Extension
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.AccountingJournalEntry$createdByArgs<ExtArgs>
   lines?: boolean | Prisma.AccountingJournalEntry$linesArgs<ExtArgs>
-  workflowFinancialLinks?: boolean | Prisma.AccountingJournalEntry$workflowFinancialLinksArgs<ExtArgs>
   _count?: boolean | Prisma.AccountingJournalEntryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["accountingJournalEntry"]>
 
@@ -1248,7 +1110,6 @@ export type AccountingJournalEntryInclude<ExtArgs extends runtime.Types.Extensio
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.AccountingJournalEntry$createdByArgs<ExtArgs>
   lines?: boolean | Prisma.AccountingJournalEntry$linesArgs<ExtArgs>
-  workflowFinancialLinks?: boolean | Prisma.AccountingJournalEntry$workflowFinancialLinksArgs<ExtArgs>
   _count?: boolean | Prisma.AccountingJournalEntryCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AccountingJournalEntryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1266,7 +1127,6 @@ export type $AccountingJournalEntryPayload<ExtArgs extends runtime.Types.Extensi
     tenant: Prisma.$TenantPayload<ExtArgs>
     createdBy: Prisma.$TenantMembershipPayload<ExtArgs> | null
     lines: Prisma.$AccountingJournalEntryLinePayload<ExtArgs>[]
-    workflowFinancialLinks: Prisma.$WorkflowFinancialLinkPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1680,7 +1540,6 @@ export interface Prisma__AccountingJournalEntryClient<T, Null = never, ExtArgs e
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.AccountingJournalEntry$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AccountingJournalEntry$createdByArgs<ExtArgs>>): Prisma.Prisma__TenantMembershipClient<runtime.Types.Result.GetResult<Prisma.$TenantMembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   lines<T extends Prisma.AccountingJournalEntry$linesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AccountingJournalEntry$linesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountingJournalEntryLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  workflowFinancialLinks<T extends Prisma.AccountingJournalEntry$workflowFinancialLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AccountingJournalEntry$workflowFinancialLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkflowFinancialLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2165,30 +2024,6 @@ export type AccountingJournalEntry$linesArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.AccountingJournalEntryLineScalarFieldEnum | Prisma.AccountingJournalEntryLineScalarFieldEnum[]
-}
-
-/**
- * AccountingJournalEntry.workflowFinancialLinks
- */
-export type AccountingJournalEntry$workflowFinancialLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the WorkflowFinancialLink
-   */
-  select?: Prisma.WorkflowFinancialLinkSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the WorkflowFinancialLink
-   */
-  omit?: Prisma.WorkflowFinancialLinkOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.WorkflowFinancialLinkInclude<ExtArgs> | null
-  where?: Prisma.WorkflowFinancialLinkWhereInput
-  orderBy?: Prisma.WorkflowFinancialLinkOrderByWithRelationInput | Prisma.WorkflowFinancialLinkOrderByWithRelationInput[]
-  cursor?: Prisma.WorkflowFinancialLinkWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.WorkflowFinancialLinkScalarFieldEnum | Prisma.WorkflowFinancialLinkScalarFieldEnum[]
 }
 
 /**

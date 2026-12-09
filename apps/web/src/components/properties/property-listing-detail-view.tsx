@@ -59,6 +59,7 @@ import {
   getListingStatusLabel,
   getListingTypeLabel,
 } from '../../lib/property-listing-utils';
+import { propertyHref } from '../../lib/property-utils';
 import {
   createInspectionSlot,
   createListingVideo,
@@ -92,7 +93,7 @@ function TabButton({
       className={cn(
         'flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all',
         active
-          ? 'bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-sm shadow-brand-600/25'
+          ? 'bg-brand-600 text-white'
           : 'text-slate-600 hover:bg-white/70 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-slate-100',
       )}
     >
@@ -213,7 +214,7 @@ export function PropertyListingDetailView({
     listing.expiresAt,
   );
   const expiryLabel = formatListingExpiry(listing.expiresAt);
-  const shareUrl = getListingShareUrl(listing.id);
+  const shareUrl = getListingShareUrl(listing.slug);
   const shareText = `${listing.title} — ${getListingTypeLabel(listing.listingType)}`;
   const location = [listing.property.city, listing.property.state]
     .filter(Boolean)
@@ -319,7 +320,7 @@ export function PropertyListingDetailView({
   }
 
   const tourEmbed = metadata.virtualTourUrl
-    ? getVideoEmbedUrl(metadata.virtualTourUrl) ?? metadata.virtualTourUrl
+    ? (getVideoEmbedUrl(metadata.virtualTourUrl) ?? metadata.virtualTourUrl)
     : null;
 
   return (
@@ -345,7 +346,9 @@ export function PropertyListingDetailView({
               <Badge tone={getListingStatusBadgeTone(listing.status)}>
                 {getListingStatusLabel(listing.status)}
               </Badge>
-              <Badge tone="brand">{getListingTypeLabel(listing.listingType)}</Badge>
+              <Badge tone="brand">
+                {getListingTypeLabel(listing.listingType)}
+              </Badge>
               {listing.isFeatured ? (
                 <Badge tone="amber">
                   <Sparkles className="mr-1 h-3 w-3" />
@@ -355,7 +358,7 @@ export function PropertyListingDetailView({
             </div>
             <div className="flex flex-wrap gap-2">
               <Link
-                href={`/listings/${listing.id}`}
+                href={`/listings/${listing.slug}`}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -464,12 +467,18 @@ export function PropertyListingDetailView({
                 />
               ) : null}
               {listing.property.bathrooms ? (
-                <SpecChip icon={Bath} label={`${listing.property.bathrooms} bath`} />
+                <SpecChip
+                  icon={Bath}
+                  label={`${listing.property.bathrooms} bath`}
+                />
               ) : null}
-              {location ? (
-                <SpecChip icon={MapPin} label={location} />
-              ) : null}
-              <Link href={`/dashboard/properties/${listing.propertyId}`}>
+              {location ? <SpecChip icon={MapPin} label={location} /> : null}
+              <Link
+                href={propertyHref({
+                  id: listing.propertyId,
+                  slug: listing.property.slug,
+                })}
+              >
                 <SpecChip icon={Building2} label={listing.property.name} />
               </Link>
             </div>
@@ -574,7 +583,10 @@ export function PropertyListingDetailView({
                     Property
                   </p>
                   <Link
-                    href={`/dashboard/properties/${listing.propertyId}`}
+                    href={propertyHref({
+                      id: listing.propertyId,
+                      slug: listing.property.slug,
+                    })}
                     className="mt-1 block font-medium text-brand-600 hover:underline"
                   >
                     {listing.property.name}
@@ -639,7 +651,7 @@ export function PropertyListingDetailView({
                     </div>
                     <div className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-brand-500 to-amber-400 transition-all duration-700"
+                        className="h-full rounded-full bg-brand-600 transition-all duration-700"
                         style={{ width: `${expiryProgress}%` }}
                       />
                     </div>
@@ -1021,7 +1033,9 @@ export function PropertyListingDetailView({
 
           {listing.property.images.length > 0 ? (
             <Card className="lg:col-span-2">
-              <CardHeader title={`Property gallery (${listing.property.images.length})`} />
+              <CardHeader
+                title={`Property gallery (${listing.property.images.length})`}
+              />
               <CardBody>
                 <PropertyImageCarousel images={listing.property.images} />
               </CardBody>
@@ -1127,7 +1141,10 @@ export function PropertyListingDetailView({
                       {slot.label}
                     </p>
                     <p className="mt-1 text-xs text-slate-500">
-                      {formatInspectionSlot(slot.startsAt, slot.durationMinutes)}
+                      {formatInspectionSlot(
+                        slot.startsAt,
+                        slot.durationMinutes,
+                      )}
                     </p>
                   </button>
                 ))
@@ -1146,14 +1163,20 @@ export function PropertyListingDetailView({
             />
             <CardBody className="space-y-4">
               <div className="rounded-xl border border-brand-200 bg-brand-50/60 px-4 py-3 text-sm text-brand-800 dark:border-brand-900/40 dark:bg-brand-950/30 dark:text-brand-200">
-                Share the public URL below. The dashboard link requires staff login.
+                Share the public URL below. The dashboard link requires staff
+                login.
               </div>
               <div className="flex items-center gap-2 rounded-xl bg-slate-50 p-3 dark:bg-slate-800/50">
                 <Link2 className="h-4 w-4 shrink-0 text-slate-400" />
                 <p className="min-w-0 flex-1 truncate text-sm text-slate-600 dark:text-slate-300">
                   {shareUrl}
                 </p>
-                <Button type="button" size="sm" variant="outline" onClick={copyShareLink}>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={copyShareLink}
+                >
                   {copied ? (
                     <Check className="h-4 w-4 text-emerald-600" />
                   ) : (
@@ -1225,7 +1248,8 @@ export function PropertyListingDetailView({
               </p>
               <p className="flex items-start gap-2">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-violet-600" />
-                Every inquiry creates a CRM lead and contact linked to this listing.
+                Every inquiry creates a CRM lead and contact linked to this
+                listing.
               </p>
               <Link
                 href="/dashboard/crm/leads"

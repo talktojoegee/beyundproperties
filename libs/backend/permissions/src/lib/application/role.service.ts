@@ -10,6 +10,7 @@ import {
   PLATFORM_PERMISSION_MODULE,
   SYSTEM_ROLES,
   addonSlugFromRoleSlug,
+  CORE_ADDON_SLUGS,
   isAddonRoleSlug,
   isAssignableSystemRoleSlug,
   isCorePermissionModule,
@@ -25,11 +26,14 @@ import {
   PermissionDefinition,
   RoleSummary,
 } from '@saas/domain-identity';
+import { TtlCache } from '@saas/utils';
 import {
   CreateRoleInput,
   SetRolePermissionsInput,
   UpdateRoleInput,
 } from '@saas/validation';
+
+const MEMBERSHIP_AUTH_TTL_MS = 45_000;
 
 type RoleWithPermissions = Prisma.RoleGetPayload<{
   include: { permissions: { include: { permission: true } } };
@@ -37,6 +41,9 @@ type RoleWithPermissions = Prisma.RoleGetPayload<{
 
 @Injectable()
 export class RoleService implements OnModuleInit {
+  private readonly membershipAuthCache = new TtlCache<MembershipAuthorization>(
+    MEMBERSHIP_AUTH_TTL_MS,
+  );
   constructor(private readonly prisma: PrismaService) {}
 
   async onModuleInit(): Promise<void> {
@@ -119,6 +126,11 @@ export class RoleService implements OnModuleInit {
   async getMembershipAuthorization(
     membershipId: string,
   ): Promise<MembershipAuthorization> {
+    const cached = this.membershipAuthCache.get(membershipId);
+    if (cached) {
+      return cached;
+    }
+
     const userRoles = await this.prisma.userRole.findMany({
       where: { membershipId },
       include: {
@@ -145,11 +157,17 @@ export class RoleService implements OnModuleInit {
       }
     }
 
-    return {
+    const auth: MembershipAuthorization = {
       membershipId,
       roleSlugs,
       permissions: [...permissionSet].sort(),
     };
+    this.membershipAuthCache.set(membershipId, auth);
+    return auth;
+  }
+
+  invalidateMembershipAuthorization(membershipId: string): void {
+    this.membershipAuthCache.delete(membershipId);
   }
 
   async hasPermissions(
@@ -164,11 +182,38 @@ export class RoleService implements OnModuleInit {
     const auth = await this.getMembershipAuthorization(membershipId);
     const granted = new Set(auth.permissions);
 
-    if (mode === 'any') {
-      return required.some((p) => granted.has(p));
+    const satisfies = (permissions: Set<string>) =>
+      mode === 'any'
+        ? required.some((slug) => permissions.has(slug))
+        : required.every((slug) => permissions.has(slug));
+
+    if (satisfies(granted)) {
+      return true;
     }
 
-    return required.every((p) => granted.has(p));
+    // Tenant owners should have every permission for core modules and active
+    // addons, even when addon roles were not linked (e.g. addon installed after
+    // signup, or role links out of sync).
+    if (auth.roleSlugs.includes(SYSTEM_ROLES.TENANT_OWNER)) {
+      const membership = await this.prisma.tenantMembership.findFirst({
+        where: { id: membershipId, deletedAt: null },
+        select: { tenantId: true },
+      });
+      if (membership) {
+        const assignable = await this.listAssignablePermissionCatalog(
+          membership.tenantId,
+        );
+        const ownerEffective = new Set([
+          ...granted,
+          ...assignable.map((permission) => permission.slug),
+        ]);
+        if (satisfies(ownerEffective)) {
+          return true;
+        }
+      }
+    }
+
+    return false;
   }
 
   async listPermissionCatalog(): Promise<PermissionDefinition[]> {
@@ -799,7 +844,7 @@ export class RoleService implements OnModuleInit {
       await this.assignSystemRoleBySlug(membershipId, SYSTEM_ROLES.EMPLOYEE);
     }
 
-    if (options?.grantActiveAddons) {
+    if (owner || options?.grantActiveAddons) {
       await this.grantActiveAddonRolesToMembership(membershipId, tenantId);
     }
   }
@@ -970,6 +1015,7 @@ export class RoleService implements OnModuleInit {
       create: { membershipId, roleId: effectiveRole.id },
       update: {},
     });
+    this.invalidateMembershipAuthorization(membershipId);
   }
 
   async unassignRoleFromMembership(
@@ -1024,6 +1070,7 @@ export class RoleService implements OnModuleInit {
     await this.prisma.userRole.delete({
       where: { membershipId_roleId: { membershipId, roleId } },
     });
+    this.invalidateMembershipAuthorization(membershipId);
   }
 
   private async assignRoleToActiveMemberships(
@@ -1054,7 +1101,7 @@ export class RoleService implements OnModuleInit {
       include: { addon: { select: { slug: true } } },
     });
 
-    const slugs = new Set<string>();
+    const slugs = new Set<string>(CORE_ADDON_SLUGS);
     for (const row of rows) {
       if (
         isReadableAddonEntitlement({

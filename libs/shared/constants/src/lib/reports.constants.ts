@@ -51,17 +51,6 @@ export const REPORT_MODULES: ReportModuleDef[] = [
     ],
   },
   {
-    slug: ADDON_SLUGS.TIMESHEET,
-    title: 'Timesheet',
-    description: 'Weekly periods and overtime exposure',
-    href: '/dashboard/timesheet/reports',
-    metrics: [
-      { key: 'periods', label: 'Periods' },
-      { key: 'submitted', label: 'Submitted' },
-      { key: 'open', label: 'Open' },
-    ],
-  },
-  {
     slug: ADDON_SLUGS.PAYROLL,
     title: 'Payroll',
     description: 'Payroll runs and payslip output',
@@ -131,16 +120,6 @@ export const REPORT_MODULES: ReportModuleDef[] = [
     ],
   },
   {
-    slug: ADDON_SLUGS.WORKFLOW,
-    title: 'Workflow',
-    description: 'Approval requests in flight',
-    href: '/dashboard/workflow',
-    metrics: [
-      { key: 'requests', label: 'Requests' },
-      { key: 'pending', label: 'Pending' },
-    ],
-  },
-  {
     slug: ADDON_SLUGS.CALENDAR,
     title: 'Calendar',
     description: 'Scheduled team events',
@@ -155,13 +134,6 @@ export const REPORT_MODULES: ReportModuleDef[] = [
     metrics: [{ key: 'rooms', label: 'Rooms' }],
   },
   {
-    slug: ADDON_SLUGS.MEMO,
-    title: 'Memo',
-    description: 'Internal correspondence volume',
-    href: '/dashboard/memo',
-    metrics: [{ key: 'memos', label: 'Memos' }],
-  },
-  {
     slug: ADDON_SLUGS.BULK_SMS,
     title: 'Bulk SMS',
     description: 'Outbound SMS activity',
@@ -169,25 +141,11 @@ export const REPORT_MODULES: ReportModuleDef[] = [
     metrics: [{ key: 'messages', label: 'Messages' }],
   },
   {
-    slug: ADDON_SLUGS.LOGISTICS,
-    title: 'Logistics',
-    description: 'Shipment operations',
-    href: '/dashboard/logistics/reports',
-    metrics: [{ key: 'shipments', label: 'Shipments' }],
-  },
-  {
     slug: ADDON_SLUGS.MEDIA,
     title: 'Media',
     description: 'Library file volume',
     href: '/dashboard/media',
     metrics: [{ key: 'files', label: 'Files' }],
-  },
-  {
-    slug: ADDON_SLUGS.CONTENT_CREATOR,
-    title: 'Content Creator',
-    description: 'Published and draft content',
-    href: '/dashboard/content-creator',
-    metrics: [{ key: 'posts', label: 'Posts' }],
   },
   {
     slug: ADDON_SLUGS.AI_ASSISTANT,

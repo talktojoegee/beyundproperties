@@ -34,6 +34,11 @@ export const listPropertyListingsSchema = paginationSchema.extend({
   featured: optionalQueryBoolean,
 });
 
+export const listPublicPropertyListingsSchema = paginationSchema.extend({
+  listingType: propertyListingTypeEnum.optional(),
+  featured: optionalQueryBoolean,
+});
+
 export const createPropertyListingSchema = z.object({
   propertyId: z.string().uuid(),
   title: z.string().min(1).max(255),
@@ -60,6 +65,13 @@ export const submitPropertyListingInquirySchema = z.object({
   message: z.string().max(5000).optional(),
 });
 
+export const submitPublicPropertyListingInquirySchema =
+  submitPropertyListingInquirySchema.extend({
+    website: z.string().max(200).optional(),
+    startedAt: z.coerce.number().int().positive(),
+    turnstileToken: z.string().trim().optional(),
+  });
+
 export const renewPropertyListingSchema = z.object({
   expiresAt: z.string().min(1),
 });
@@ -73,6 +85,12 @@ export type UpdatePropertyListingInput = z.infer<
 export type ListPropertyListingsInput = z.infer<
   typeof listPropertyListingsSchema
 >;
+export type ListPublicPropertyListingsInput = z.infer<
+  typeof listPublicPropertyListingsSchema
+>;
 export type SubmitPropertyListingInquiryInput = z.infer<
   typeof submitPropertyListingInquirySchema
+>;
+export type SubmitPublicPropertyListingInquiryInput = z.infer<
+  typeof submitPublicPropertyListingInquirySchema
 >;

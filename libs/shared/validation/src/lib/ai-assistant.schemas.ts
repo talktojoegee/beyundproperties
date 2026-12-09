@@ -38,8 +38,61 @@ export const updateAiSettingsSchema = z.object({
   retentionDays: z.number().int().min(1).max(3650).optional(),
 });
 
+export const generatePropertyDescriptionImageSchema = z.object({
+  mimeType: z.enum(['image/jpeg', 'image/png', 'image/webp']),
+  dataBase64: z.string().min(1).max(1_800_000),
+});
+
+export const generatePropertyDescriptionSchema = z
+  .object({
+    purpose: z.enum(['property', 'listing']).optional(),
+    title: z.string().max(255).optional(),
+    kind: z.string().max(120).optional(),
+    category: z.string().max(120).optional(),
+    estate: z.string().max(255).optional(),
+    addressLine1: z.string().max(255).optional(),
+    city: z.string().max(120).optional(),
+    state: z.string().max(120).optional(),
+    country: z.string().max(8).optional(),
+    bedrooms: z.number().min(0).max(50).optional(),
+    bathrooms: z.number().min(0).max(50).optional(),
+    areaSqft: z.number().min(0).max(1_000_000).optional(),
+    yearBuilt: z.number().int().min(1800).max(2100).optional(),
+    listingPrice: z.number().min(0).optional(),
+    rentalPrice: z.number().min(0).optional(),
+    amenities: z.array(z.string().max(80)).max(40).optional(),
+    existingDescription: z.string().max(8000).optional(),
+    images: z.array(generatePropertyDescriptionImageSchema).max(3).optional(),
+  })
+  .refine(
+    (value) =>
+      Boolean(
+        value.title?.trim() ||
+          value.kind?.trim() ||
+          value.category?.trim() ||
+          value.addressLine1?.trim() ||
+          value.city?.trim() ||
+          value.amenities?.length ||
+          value.images?.length ||
+          value.bedrooms != null ||
+          value.listingPrice != null ||
+          value.rentalPrice != null,
+      ),
+    {
+      message:
+        'Add a title, photos, amenities, or other property details before generating a description.',
+    },
+  );
+
 export type AiChatInput = z.infer<typeof aiChatSchema>;
-export type CreateAiConversationInput = z.infer<typeof createAiConversationSchema>;
-export type UpdateAiConversationInput = z.infer<typeof updateAiConversationSchema>;
+export type CreateAiConversationInput = z.infer<
+  typeof createAiConversationSchema
+>;
+export type UpdateAiConversationInput = z.infer<
+  typeof updateAiConversationSchema
+>;
 export type ConfirmAiActionInput = z.infer<typeof confirmAiActionSchema>;
 export type UpdateAiSettingsInput = z.infer<typeof updateAiSettingsSchema>;
+export type GeneratePropertyDescriptionInput = z.infer<
+  typeof generatePropertyDescriptionSchema
+>;

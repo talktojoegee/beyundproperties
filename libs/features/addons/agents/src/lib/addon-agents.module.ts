@@ -25,6 +25,6 @@ import { AgentsController } from './presentation/agents.controller';
     PropertyAgentVisitService,
     PropertyAgentTerritoryService,
   ],
-  exports: [agentsAddonProvider],
+  exports: [agentsAddonProvider, PropertyAgentService],
 })
 export class AddonAgentsModule {}

@@ -20,6 +20,7 @@ import {
 import { Download, FileText } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
+import { propertyHref } from '../../lib/property-utils';
 
 export function CrmContactOwnedPropertiesPanel({
   contactId,
@@ -62,7 +63,7 @@ export function CrmContactOwnedPropertiesPanel({
                 <tr key={`${property.propertyId}-${property.ownerId}`}>
                   <Td>
                     <Link
-                      href={`/dashboard/properties/${property.propertyId}`}
+                      href={propertyHref({ id: property.propertyId })}
                       className="font-medium text-brand-600 hover:underline"
                     >
                       {property.propertyName}
@@ -74,8 +75,9 @@ export function CrmContactOwnedPropertiesPanel({
                     ) : null}
                   </Td>
                   <Td>
-                    {[property.city, property.state].filter(Boolean).join(', ') ||
-                      '—'}
+                    {[property.city, property.state]
+                      .filter(Boolean)
+                      .join(', ') || '—'}
                   </Td>
                   <Td>
                     <Badge tone="brand">{property.ownershipPct}%</Badge>

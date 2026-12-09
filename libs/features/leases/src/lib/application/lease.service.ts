@@ -3,7 +3,11 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { Prisma, PrismaService } from '@saas/database';
+import { randomUUID } from 'crypto';
+import { mkdir, unlink, writeFile } from 'fs/promises';
+import * as path from 'path';
+import { ObjectStorageService, Prisma, PrismaService } from '@saas/database';
+import { TenantPortalDocumentDto } from '@saas/types';
 import {
   LeaseFeeLineItemSummary,
   LeasePaymentSummary,
@@ -19,7 +23,33 @@ import {
   UpdateLeaseInput,
   UpdateResidentInput,
 } from '@saas/validation';
+import { allocatePortalCode } from './portal-code';
 import { TenancyFeeTypeService } from './tenancy-fee-type.service';
+
+const RESIDENT_PHOTO_MIME_TYPES = new Set([
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+]);
+
+const RESIDENT_DOCUMENT_MIME_TYPES = new Set([
+  'application/pdf',
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+]);
+
+const MAX_RESIDENT_DOCUMENT_BYTES = 10 * 1024 * 1024;
+const MAX_RESIDENT_PHOTO_BYTES = 5 * 1024 * 1024;
+
+export interface UploadedResidentPhotoFile {
+  buffer: Buffer;
+  mimetype: string;
+  size: number;
+  originalname: string;
+}
 
 type LeaseWithRelations = {
   id: string;
@@ -31,7 +61,19 @@ type LeaseWithRelations = {
   depositAmount: Prisma.Decimal | null;
   status: string;
   signedAt: Date | null;
-  unit: { unitNumber: string };
+  unit: {
+    unitNumber: string;
+    buildingId?: string;
+    building?: {
+      id: string;
+      name: string;
+      property?: {
+        id: string;
+        slug: string;
+        name: string;
+      } | null;
+    } | null;
+  };
   resident: { firstName: string; lastName: string };
   payments?: Array<{
     type: string;
@@ -54,11 +96,22 @@ export class LeaseService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly feeTypes: TenancyFeeTypeService,
+    private readonly objectStorage: ObjectStorageService,
   ) {}
 
   private leaseInclude() {
     return {
-      unit: true,
+      unit: {
+        include: {
+          building: {
+            include: {
+              property: {
+                select: { id: true, slug: true, name: true },
+              },
+            },
+          },
+        },
+      },
       resident: true,
       payments: {
         where: { deletedAt: null },
@@ -103,6 +156,7 @@ export class LeaseService {
         take: query.limit,
         orderBy: { lastName: 'asc' },
         include: {
+          portalAccess: { select: { enabled: true, lastLoginAt: true } },
           _count: {
             select: {
               leases: { where: { status: 'active', deletedAt: null } },
@@ -127,6 +181,7 @@ export class LeaseService {
     const resident = await this.prisma.resident.findFirst({
       where: { id, tenantId, deletedAt: null },
       include: {
+        portalAccess: { select: { enabled: true, lastLoginAt: true } },
         _count: {
           select: {
             leases: { where: { status: 'active', deletedAt: null } },
@@ -143,16 +198,24 @@ export class LeaseService {
   }
 
   async createResident(tenantId: string, input: CreateResidentInput) {
+    const portalCode = await allocatePortalCode(async (code) => {
+      const existing = await this.prisma.resident.findFirst({
+        where: { portalCode: code },
+        select: { id: true },
+      });
+      return Boolean(existing);
+    });
     const resident = await this.prisma.resident.create({
       data: {
         tenantId,
+        portalCode,
         firstName: input.firstName,
         middleName: input.middleName,
         lastName: input.lastName,
         email: input.email,
         phone: input.phone,
         alternatePhone: input.alternatePhone,
-        profile: (input.profile ?? {}) as Prisma.InputJsonValue,
+        profile: this.withoutPhotoUrl(input.profile) as Prisma.InputJsonValue,
       },
     });
 
@@ -164,7 +227,8 @@ export class LeaseService {
     id: string,
     input: UpdateResidentInput,
   ) {
-    await this.requireResident(tenantId, id);
+    const existing = await this.requireResident(tenantId, id);
+    const existingProfile = this.parseResidentProfile(existing.profile);
 
     await this.prisma.resident.update({
       where: { id },
@@ -182,8 +246,87 @@ export class LeaseService {
           ? { alternatePhone: input.alternatePhone ?? null }
           : {}),
         ...(input.profile !== undefined
-          ? { profile: input.profile as Prisma.InputJsonValue }
+          ? {
+              profile: {
+                ...existingProfile,
+                ...this.withoutPhotoUrl(input.profile),
+                photoUrl: existingProfile.photoUrl ?? null,
+              } as Prisma.InputJsonValue,
+            }
           : {}),
+      },
+    });
+
+    return this.getResident(tenantId, id);
+  }
+
+  async uploadResidentPhoto(
+    tenantId: string,
+    id: string,
+    file: UploadedResidentPhotoFile,
+  ) {
+    const resident = await this.requireResident(tenantId, id);
+    const mimeType = this.resolvePhotoMime(file);
+
+    if (!file?.buffer?.length) {
+      throw new BadRequestException('No photo provided');
+    }
+    if (!RESIDENT_PHOTO_MIME_TYPES.has(mimeType)) {
+      throw new BadRequestException(
+        'Photo must be a JPEG, PNG, WebP, or GIF image',
+      );
+    }
+    if (file.size > MAX_RESIDENT_PHOTO_BYTES) {
+      throw new BadRequestException('Photo must be 5MB or smaller');
+    }
+
+    const existingProfile = this.parseResidentProfile(resident.profile);
+    if (existingProfile.photoUrl) {
+      await this.objectStorage.deleteObject(existingProfile.photoUrl);
+    }
+
+    const stored = await this.objectStorage.putTenantObject(
+      tenantId,
+      'residents',
+      {
+        buffer: file.buffer,
+        contentType: mimeType,
+        originalName: file.originalname,
+      },
+      {
+        extraSegments: [id],
+        fallbackExt: '.jpg',
+      },
+    );
+
+    await this.prisma.resident.update({
+      where: { id },
+      data: {
+        profile: {
+          ...existingProfile,
+          photoUrl: stored.filePath,
+        } as Prisma.InputJsonValue,
+      },
+    });
+
+    return this.getResident(tenantId, id);
+  }
+
+  async removeResidentPhoto(tenantId: string, id: string) {
+    const resident = await this.requireResident(tenantId, id);
+    const existingProfile = this.parseResidentProfile(resident.profile);
+
+    if (existingProfile.photoUrl) {
+      await this.objectStorage.deleteObject(existingProfile.photoUrl);
+    }
+
+    await this.prisma.resident.update({
+      where: { id },
+      data: {
+        profile: {
+          ...existingProfile,
+          photoUrl: null,
+        } as Prisma.InputJsonValue,
       },
     });
 
@@ -273,7 +416,9 @@ export class LeaseService {
         where,
         skip: (query.page - 1) * query.limit,
         take: query.limit,
-        orderBy: { createdAt: 'desc' },
+        orderBy: query.unitId
+          ? [{ status: 'asc' as const }, { startDate: 'desc' as const }]
+          : { createdAt: 'desc' as const },
         include: this.leaseInclude(),
       }),
     ]);
@@ -316,6 +461,209 @@ export class LeaseService {
     }
 
     return this.toLeaseSummary(lease);
+  }
+
+  async getOverview(tenantId: string) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const renewalEnd = new Date(today);
+    renewalEnd.setDate(renewalEnd.getDate() + 90);
+    const trendStart = new Date(today);
+    trendStart.setDate(trendStart.getDate() - 13);
+
+    const leaseBase = { tenantId, deletedAt: null as null };
+
+    const [
+      tenantCount,
+      tenantsWithLeases,
+      statusGroups,
+      totalUnits,
+      monthlyRentAgg,
+      renewalsDue,
+      recentLeaseRows,
+      upcomingRows,
+    ] = await Promise.all([
+      this.prisma.resident.count({
+        where: { tenantId, deletedAt: null },
+      }),
+      this.prisma.resident.count({
+        where: {
+          tenantId,
+          deletedAt: null,
+          leases: { some: { status: 'active', deletedAt: null } },
+        },
+      }),
+      this.prisma.lease.groupBy({
+        by: ['status'],
+        where: leaseBase,
+        _count: { status: true },
+      }),
+      this.prisma.unit.count({
+        where: {
+          tenantId,
+          deletedAt: null,
+          building: { deletedAt: null, property: { deletedAt: null } },
+        },
+      }),
+      this.prisma.lease.aggregate({
+        where: { ...leaseBase, status: 'active' },
+        _sum: { rentAmount: true },
+      }),
+      this.prisma.lease.count({
+        where: {
+          ...leaseBase,
+          status: 'active',
+          endDate: { gte: today, lte: renewalEnd },
+        },
+      }),
+      this.prisma.lease.findMany({
+        where: leaseBase,
+        orderBy: { updatedAt: 'desc' },
+        take: 80,
+        include: this.leaseInclude(),
+      }),
+      this.prisma.lease.findMany({
+        where: {
+          ...leaseBase,
+          status: 'active',
+          endDate: { gte: today, lte: renewalEnd },
+        },
+        orderBy: { endDate: 'asc' },
+        take: 6,
+        include: this.leaseInclude(),
+      }),
+    ]);
+
+    const statusMap = new Map(
+      statusGroups.map((row) => [row.status, row._count.status]),
+    );
+    const occupiedUnits = statusMap.get('active') ?? 0;
+    const pendingMoveIns = statusMap.get('draft') ?? 0;
+    const vacantEstimate = Math.max(totalUnits - occupiedUnits, 0);
+    const monthlyRent = Number(monthlyRentAgg._sum.rentAmount ?? 0);
+    const occupancyRate =
+      totalUnits > 0 ? Math.round((occupiedUnits / totalUnits) * 100) : null;
+
+    const statuses = ['draft', 'active', 'expired', 'terminated'] as const;
+    const statusCounts = statuses.map((status) => ({
+      status,
+      count: statusMap.get(status) ?? 0,
+    }));
+
+    const occupancyBreakdown = [
+      { name: 'Occupied', count: occupiedUnits, fill: '#16a34a' },
+      { name: 'Pending move-in', count: pendingMoveIns, fill: '#f59e0b' },
+      { name: 'Vacant', count: vacantEstimate, fill: '#94a3b8' },
+    ];
+
+    const trendBuckets: Array<{ date: string; label: string; count: number }> =
+      [];
+    for (let offset = 13; offset >= 0; offset -= 1) {
+      const date = new Date(today);
+      date.setDate(today.getDate() - offset);
+      const iso = date.toISOString().slice(0, 10);
+      trendBuckets.push({
+        date: iso,
+        label: date.toLocaleDateString(undefined, {
+          month: 'short',
+          day: 'numeric',
+        }),
+        count: 0,
+      });
+    }
+    const trendLookup = new Map(
+      trendBuckets.map((bucket) => [bucket.date, bucket]),
+    );
+
+    const recentActivities: Array<{
+      id: string;
+      at: string;
+      kind: 'activated' | 'draft' | 'terminated' | 'renewal';
+      title: string;
+      detail: string;
+    }> = [];
+
+    for (const lease of recentLeaseRows) {
+      const summary = this.toLeaseSummary(lease as LeaseWithRelations);
+      const detail = `${summary.residentName} · Unit ${summary.unitNumber}`;
+
+      if (summary.signedAt) {
+        const day = new Date(summary.signedAt).toISOString().slice(0, 10);
+        const bucket = trendLookup.get(day);
+        if (bucket) bucket.count += 1;
+        recentActivities.push({
+          id: `${summary.id}-activated`,
+          at: summary.signedAt,
+          kind: 'activated',
+          title: 'Lease activated',
+          detail,
+        });
+      }
+      if (summary.status === 'draft') {
+        const bucket = trendLookup.get(summary.startDate);
+        if (bucket) bucket.count += 1;
+        recentActivities.push({
+          id: `${summary.id}-draft`,
+          at: `${summary.startDate}T12:00:00.000Z`,
+          kind: 'draft',
+          title: 'Draft lease created',
+          detail,
+        });
+      }
+      if (summary.status === 'terminated') {
+        const at = summary.endDate
+          ? `${summary.endDate}T12:00:00.000Z`
+          : `${summary.startDate}T12:00:00.000Z`;
+        if (summary.endDate) {
+          const bucket = trendLookup.get(summary.endDate);
+          if (bucket) bucket.count += 1;
+        }
+        recentActivities.push({
+          id: `${summary.id}-terminated`,
+          at,
+          kind: 'terminated',
+          title: 'Lease terminated',
+          detail,
+        });
+      }
+      if (
+        summary.status === 'active' &&
+        summary.endDate &&
+        summary.endDate >= today.toISOString().slice(0, 10) &&
+        summary.endDate <= renewalEnd.toISOString().slice(0, 10)
+      ) {
+        recentActivities.push({
+          id: `${summary.id}-renewal`,
+          at: `${summary.endDate}T12:00:00.000Z`,
+          kind: 'renewal',
+          title: 'Renewal due soon',
+          detail,
+        });
+      }
+    }
+
+    recentActivities.sort(
+      (a, b) => new Date(b.at).getTime() - new Date(a.at).getTime(),
+    );
+
+    return {
+      tenantCount,
+      tenantsWithLeases,
+      totalUnits,
+      occupiedUnits,
+      pendingMoveIns,
+      vacantEstimate,
+      renewalsDue,
+      monthlyRent,
+      occupancyRate,
+      statusCounts,
+      occupancyBreakdown,
+      activityTrend: trendBuckets,
+      recentActivities: recentActivities.slice(0, 12),
+      upcomingRenewals: upcomingRows.map((lease) =>
+        this.toLeaseSummary(lease as LeaseWithRelations),
+      ),
+    };
   }
 
   async createLease(tenantId: string, input: CreateLeaseInput) {
@@ -633,7 +981,17 @@ export class LeaseService {
     const lease = await this.prisma.lease.findFirst({
       where: { id: leaseId, tenantId, deletedAt: null },
       include: {
-        unit: { select: { unitNumber: true } },
+        unit: {
+          include: {
+            building: {
+              include: {
+                property: {
+                  select: { id: true, slug: true, name: true },
+                },
+              },
+            },
+          },
+        },
         resident: {
           select: {
             firstName: true,
@@ -959,6 +1317,7 @@ export class LeaseService {
 
   private toResidentSummary(resident: {
     id: string;
+    portalCode: string;
     firstName: string;
     middleName: string | null;
     lastName: string;
@@ -966,18 +1325,23 @@ export class LeaseService {
     phone: string | null;
     alternatePhone: string | null;
     profile: unknown;
+    portalAccess?: { enabled: boolean; lastLoginAt?: Date | null } | null;
     _count: { leases: number };
   }): ResidentSummary {
     return {
       id: resident.id,
+      portalCode: resident.portalCode,
       firstName: resident.firstName,
       middleName: resident.middleName,
       lastName: resident.lastName,
       email: resident.email,
       phone: resident.phone,
       alternatePhone: resident.alternatePhone,
-      profile: this.parseResidentProfile(resident.profile),
+      profile: this.toResidentProfileDto(resident.profile),
       activeLeases: resident._count.leases,
+      portalEnabled: Boolean(resident.portalAccess?.enabled),
+      portalLastLoginAt:
+        resident.portalAccess?.lastLoginAt?.toISOString() ?? null,
     };
   }
 
@@ -986,6 +1350,40 @@ export class LeaseService {
       return {};
     }
     return profile as ResidentSummary['profile'];
+  }
+
+  private toResidentProfileDto(profile: unknown): ResidentSummary['profile'] {
+    const parsed = this.parseResidentProfile(profile);
+    return {
+      ...parsed,
+      photoUrl: parsed.photoUrl
+        ? this.objectStorage.resolveFileUrl(parsed.photoUrl, 'residents')
+        : null,
+    };
+  }
+
+  private withoutPhotoUrl(
+    profile?: CreateResidentInput['profile'] | UpdateResidentInput['profile'],
+  ) {
+    if (!profile) {
+      return {};
+    }
+    const { photoUrl: _ignored, ...rest } = profile as typeof profile & {
+      photoUrl?: unknown;
+    };
+    return rest;
+  }
+
+  private resolvePhotoMime(file: UploadedResidentPhotoFile) {
+    if (RESIDENT_PHOTO_MIME_TYPES.has(file.mimetype)) {
+      return file.mimetype;
+    }
+    const name = file.originalname.toLowerCase();
+    if (name.endsWith('.png')) return 'image/png';
+    if (name.endsWith('.webp')) return 'image/webp';
+    if (name.endsWith('.gif')) return 'image/gif';
+    if (name.endsWith('.jpg') || name.endsWith('.jpeg')) return 'image/jpeg';
+    return file.mimetype;
   }
 
   private paymentTotals(lease: LeaseWithRelations) {
@@ -1051,6 +1449,11 @@ export class LeaseService {
       unitId: lease.unitId,
       residentId: lease.residentId,
       unitNumber: lease.unit.unitNumber,
+      propertyId: lease.unit.building?.property?.id ?? '',
+      propertySlug: lease.unit.building?.property?.slug ?? '',
+      propertyName: lease.unit.building?.property?.name ?? '',
+      buildingId: lease.unit.buildingId ?? lease.unit.building?.id ?? '',
+      buildingName: lease.unit.building?.name ?? '',
       residentName: `${lease.resident.firstName} ${lease.resident.lastName}`,
       startDate: lease.startDate.toISOString().slice(0, 10),
       endDate: lease.endDate?.toISOString().slice(0, 10) ?? null,
@@ -1067,6 +1470,119 @@ export class LeaseService {
       status: lease.status as LeaseSummary['status'],
       signedAt: lease.signedAt?.toISOString() ?? null,
     };
+  }
+
+  async listResidentDocuments(
+    tenantId: string,
+    residentId: string,
+  ): Promise<TenantPortalDocumentDto[]> {
+    await this.requireResident(tenantId, residentId);
+    const rows = await this.prisma.residentDocument.findMany({
+      where: { tenantId, residentId },
+      orderBy: { createdAt: 'desc' },
+    });
+    return rows.map((row) => ({
+      id: row.id,
+      title: row.title,
+      fileName: row.fileName,
+      mimeType: row.mimeType,
+      fileSize: row.fileSize,
+      createdAt: row.createdAt.toISOString(),
+    }));
+  }
+
+  async uploadResidentDocument(
+    tenantId: string,
+    residentId: string,
+    file: UploadedResidentPhotoFile,
+    title?: string,
+  ): Promise<TenantPortalDocumentDto> {
+    await this.requireResident(tenantId, residentId);
+    const mimeType = (file?.mimetype || '').toLowerCase();
+    if (!file?.buffer?.length) {
+      throw new BadRequestException('No document provided');
+    }
+    if (!RESIDENT_DOCUMENT_MIME_TYPES.has(mimeType)) {
+      throw new BadRequestException('Document must be a PDF or an image');
+    }
+    if (file.size > MAX_RESIDENT_DOCUMENT_BYTES) {
+      throw new BadRequestException('Document must be 10MB or smaller');
+    }
+
+    const originalName = path.basename(file.originalname || 'document');
+    const extension = path.extname(originalName).slice(0, 8) || '.pdf';
+    const fileName = originalName.slice(0, 255);
+    const documentTitle =
+      title?.trim().slice(0, 160) ||
+      path.basename(fileName, path.extname(fileName)).slice(0, 160) ||
+      'Document';
+
+    let filePath: string;
+    try {
+      const stored = await this.objectStorage.putTenantObject(
+        tenantId,
+        'resident-documents',
+        {
+          buffer: file.buffer,
+          contentType: mimeType,
+          originalName: fileName,
+        },
+        { extraSegments: [residentId], fallbackExt: extension },
+      );
+      filePath = stored.filePath;
+    } catch {
+      const relative = path
+        .join('resident-documents', `${randomUUID()}${extension}`)
+        .replace(/\\/g, '/');
+      const absolute = path.resolve(process.cwd(), 'uploads', relative);
+      await mkdir(path.dirname(absolute), { recursive: true });
+      await writeFile(absolute, file.buffer);
+      filePath = relative;
+    }
+
+    const row = await this.prisma.residentDocument.create({
+      data: {
+        tenantId,
+        residentId,
+        title: documentTitle,
+        fileName,
+        filePath,
+        mimeType,
+        fileSize: file.size,
+      },
+    });
+    return {
+      id: row.id,
+      title: row.title,
+      fileName: row.fileName,
+      mimeType: row.mimeType,
+      fileSize: row.fileSize,
+      createdAt: row.createdAt.toISOString(),
+    };
+  }
+
+  async deleteResidentDocument(
+    tenantId: string,
+    residentId: string,
+    documentId: string,
+  ) {
+    const row = await this.prisma.residentDocument.findFirst({
+      where: { id: documentId, tenantId, residentId },
+    });
+    if (!row) {
+      throw new NotFoundException('Document not found');
+    }
+    if (row.filePath.startsWith('s3:')) {
+      await this.objectStorage.deleteObject(row.filePath);
+    } else {
+      const root = path.resolve(process.cwd(), 'uploads');
+      const resolved = path.resolve(root, row.filePath);
+      if (resolved.startsWith(`${root}${path.sep}`)) {
+        await unlink(resolved).catch(() => undefined);
+      }
+    }
+    await this.prisma.residentDocument.delete({ where: { id: row.id } });
+    return { success: true };
   }
 
   private toPaymentSummary(row: {

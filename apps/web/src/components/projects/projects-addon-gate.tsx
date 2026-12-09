@@ -18,9 +18,11 @@ export function ProjectsAddonGate({
   children: ReactNode;
   action?: ReactNode;
 }) {
-  const { hasAccess: hasProjects, needsRenewal, isLoading } = useAddonAccess(
-    ADDON_SLUGS.PROJECTS,
-  );
+  const {
+    hasAccess: hasProjects,
+    needsRenewal,
+    isLoading,
+  } = useAddonAccess(ADDON_SLUGS.PROJECTS);
 
   if (isLoading) {
     return (

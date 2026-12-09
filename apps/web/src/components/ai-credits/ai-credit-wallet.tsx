@@ -123,7 +123,7 @@ export function AiCreditTopUpDialog({
               className="relative flex flex-col rounded-xl border border-slate-200 p-4 text-left transition hover:border-brand-500 hover:shadow-md dark:border-slate-700 dark:hover:border-brand-500"
             >
               {pack.badge ? (
-                <span className="absolute -top-2.5 right-3 rounded-full bg-gradient-to-r from-brand-500 to-violet-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow">
+                <span className="absolute -top-2.5 right-3 rounded-full bg-brand-600 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
                   {pack.badge}
                 </span>
               ) : null}

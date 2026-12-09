@@ -1,25 +1,19 @@
 'use client';
 
-import { CRM_PRODUCT_TYPES } from '@saas/constants';
-import { CrmProductForm } from '../../../../../components/crm/crm-product-form';
 import {
   useCreateCrmInvoice,
   useCrmContacts,
   useCrmLeads,
-  useCrmLocations,
-  useCrmProducts,
   useNextCrmInvoiceNumber,
 } from '@saas/hooks';
 import { ApiError } from '@saas/api-client';
 import { PageHeader } from '@saas/navigation';
-import { CrmProductDto } from '@saas/types';
 import {
   Button,
   Card,
   CardBody,
   CurrencyDisplay,
   DatePicker,
-  Dialog,
   EmptyRow,
   Input,
   Label,
@@ -52,10 +46,6 @@ function lineTotal(item: DraftLineItem) {
   );
 }
 
-const TYPE_LABELS = Object.fromEntries(
-  CRM_PRODUCT_TYPES.map((item) => [item.value, item.label]),
-);
-
 function NewCrmInvoicePage() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -64,18 +54,14 @@ function NewCrmInvoicePage() {
   const [error, setError] = useState<string | null>(null);
   const [invoiceDate, setInvoiceDate] = useState(todayIsoDate());
   const [dueDate, setDueDate] = useState('');
-  const [locationId, setLocationId] = useState('');
   const [contactId, setContactId] = useState(preselectedContactId);
   const [leadId, setLeadId] = useState(preselectedLeadId);
   const [invoiceDiscount, setInvoiceDiscount] = useState(0);
   const [invoiceTax, setInvoiceTax] = useState(0);
   const [lineItems, setLineItems] = useState<DraftLineItem[]>([]);
-  const [productPickerValue, setProductPickerValue] = useState('');
-  const [showProductModal, setShowProductModal] = useState(false);
 
   const createInvoice = useCreateCrmInvoice();
   const { data: nextNumber } = useNextCrmInvoiceNumber();
-  const { data: locations } = useCrmLocations({ page: 1, limit: 100 });
   const {
     data: contacts,
     isLoading: contactsLoading,
@@ -92,10 +78,6 @@ function NewCrmInvoicePage() {
     page: 1,
     limit: 100,
   });
-  const { data: products, isLoading: productsLoading } = useCrmProducts({
-    page: 1,
-    limit: 100,
-  });
 
   useEffect(() => {
     if (preselectedContactId) {
@@ -109,19 +91,6 @@ function NewCrmInvoicePage() {
       setContactId('');
     }
   }, [preselectedContactId, preselectedLeadId]);
-
-  const locationOptions = useMemo(
-    () => [
-      { value: '', label: 'Select location' },
-      ...(locations?.data ?? []).map((location) => ({
-        value: location.id,
-        label: location.isDefault
-          ? `${location.name} (default)`
-          : location.name,
-      })),
-    ],
-    [locations?.data],
-  );
 
   const contactOptions = useMemo(
     () => [
@@ -156,18 +125,6 @@ function NewCrmInvoicePage() {
     [leads?.data],
   );
 
-  const productOptions = useMemo(
-    () =>
-      (products?.data ?? [])
-        .filter((product) => product.isActive)
-        .map((product) => ({
-          value: product.id,
-          label: product.name,
-          description: `${TYPE_LABELS[product.type] ?? product.type} · ${product.sku} · ₦${Number(product.price).toLocaleString()}`,
-        })),
-    [products?.data],
-  );
-
   const subtotal = useMemo(
     () => lineItems.reduce((sum, item) => sum + lineSubtotal(item), 0),
     [lineItems],
@@ -193,28 +150,18 @@ function NewCrmInvoicePage() {
     [subtotal, lineDiscountTotal, invoiceDiscount, lineTaxTotal, invoiceTax],
   );
 
-  function addProductLine(product: CrmProductDto) {
+  function addBlankLine() {
     setLineItems((current) => [
       ...current,
       {
         key: crypto.randomUUID(),
-        productId: product.id,
-        description: product.name,
+        description: '',
         quantity: 1,
-        unitPrice: Number(product.price),
+        unitPrice: 0,
         discountAmount: 0,
         taxAmount: 0,
       },
     ]);
-    setProductPickerValue('');
-  }
-
-  function handleProductPick(productId: string) {
-    const product = products?.data.find((entry) => entry.id === productId);
-    if (product) {
-      addProductLine(product);
-    }
-    setProductPickerValue('');
   }
 
   function updateLineItem(
@@ -236,6 +183,11 @@ function NewCrmInvoicePage() {
 
     if (lineItems.length === 0) {
       setError('Add at least one line item');
+      return;
+    }
+
+    if (lineItems.some((item) => !item.description.trim())) {
+      setError('Each line item needs a description');
       return;
     }
 
@@ -262,7 +214,6 @@ function NewCrmInvoicePage() {
         title,
         invoiceDate,
         dueDate: dueDate || undefined,
-        locationId: locationId || undefined,
         contactId: contactId || undefined,
         leadId: leadId || undefined,
         amount: subtotal,
@@ -320,16 +271,6 @@ function NewCrmInvoicePage() {
                 min={invoiceDate || undefined}
                 placeholder="Select due date"
                 onChange={setDueDate}
-              />
-            </div>
-            <div>
-              <Label>Location</Label>
-              <SearchableSelect
-                value={locationId}
-                onChange={setLocationId}
-                options={locationOptions}
-                placeholder="Select a location"
-                disabled={busy}
               />
             </div>
             <div>
@@ -413,45 +354,22 @@ function NewCrmInvoicePage() {
 
         <Card>
           <CardBody className="space-y-4">
-            <div>
-              <Label>Add product</Label>
-              <p className="mt-1 text-sm text-slate-500">
-                Search for a physical product, service, or virtual item below,
-                then select it to add a line to this invoice. You can also
-                create a new product without leaving this page.
-              </p>
-            </div>
-
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div className="flex-1">
-                <SearchableSelect
-                  value={productPickerValue}
-                  onChange={(value) => {
-                    setProductPickerValue(value);
-                    if (value) {
-                      handleProductPick(value);
-                    }
-                  }}
-                  options={productOptions}
-                  placeholder={
-                    productsLoading
-                      ? 'Loading products…'
-                      : 'Search products, services, or virtual items…'
-                  }
-                  emptyMessage={
-                    productsLoading ? 'Loading products…' : 'No products found'
-                  }
-                  disabled={busy || productsLoading}
-                />
+              <div>
+                <Label>Line items</Label>
+                <p className="mt-1 text-sm text-slate-500">
+                  Add descriptions, quantities, and prices. Invoice totals
+                  update as you type.
+                </p>
               </div>
               <Button
                 type="button"
                 variant="outline"
                 disabled={busy}
-                onClick={() => setShowProductModal(true)}
+                onClick={addBlankLine}
               >
                 <Plus className="mr-2 h-4 w-4" />
-                Add new product
+                Add line
               </Button>
             </div>
 
@@ -642,23 +560,6 @@ function NewCrmInvoicePage() {
           </Button>
         </div>
       </form>
-
-      <Dialog
-        open={showProductModal}
-        onClose={() => setShowProductModal(false)}
-        title="Add new product"
-        description="Create a product and add it to this invoice"
-        size="xl"
-      >
-        <CrmProductForm
-          variant="modal"
-          onSuccess={(product) => {
-            addProductLine(product);
-            setShowProductModal(false);
-          }}
-          onCancel={() => setShowProductModal(false)}
-        />
-      </Dialog>
     </>
   );
 }

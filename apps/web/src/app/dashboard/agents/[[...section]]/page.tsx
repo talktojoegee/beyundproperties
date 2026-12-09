@@ -57,7 +57,11 @@ export default function AgentsSectionPage({
     `Manage ${title.toLowerCase()} across your property portfolio.`;
 
   return (
-    <AgentsAddonGate title={title} description={description}>
+    <AgentsAddonGate
+      hideHeader={sectionPath === ''}
+      title={title}
+      description={description}
+    >
       <AgentsSectionContent sectionPath={sectionPath} />
     </AgentsAddonGate>
   );

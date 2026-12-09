@@ -259,7 +259,6 @@ export class PlatformEnvConfigService implements OnModuleInit {
 
   private deriveKey(): Buffer {
     const secret =
-      platformEnvRuntime.get('CREATOR_TOKEN_ENCRYPTION_KEY') ??
       this.config.get<string>('JWT_ACCESS_SECRET') ??
       process.env['JWT_ACCESS_SECRET'] ??
       'development-only-secret-key-32chars!!';

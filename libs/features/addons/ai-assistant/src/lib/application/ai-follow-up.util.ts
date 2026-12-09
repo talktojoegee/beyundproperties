@@ -14,7 +14,6 @@ const EMPLOYEE_TOOLS = new Set([
 
 const ACTIVITY_REDIRECT_TOOLS = new Set([
   'search_records',
-  'search_workflow_requests',
   'get_employee',
   'get_employee_activity',
 ]);
@@ -46,19 +45,29 @@ export function looksLikePersonIdentifier(value: string): boolean {
   if (/\b(his\/her|him\/her|he\/she)\b/i.test(query)) {
     return false;
   }
-  if (isActivityFollowUp(query) || /\b(what|where|when|how|recent)\b/i.test(query)) {
+  if (
+    isActivityFollowUp(query) ||
+    /\b(what|where|when|how|recent)\b/i.test(query)
+  ) {
     return false;
   }
   return query.length >= 2 && query.length <= 80;
 }
 
-export function formatConversationFocus(focus: ConversationRecordFocus | null): string | null {
+export function formatConversationFocus(
+  focus: ConversationRecordFocus | null,
+): string | null {
   if (!focus) {
     return null;
   }
 
   if (focus.type === 'employee') {
-    const details = [focus.name, focus.email, focus.employeeNumber, `id ${focus.id}`]
+    const details = [
+      focus.name,
+      focus.email,
+      focus.employeeNumber,
+      `id ${focus.id}`,
+    ]
       .filter(Boolean)
       .join(', ');
     return `Currently discussing employee: ${details}. Pronouns such as he, she, they, his/her, and "this employee" refer to this person unless the user names someone else.`;
@@ -76,8 +85,11 @@ export function resolveFollowUpToolCall(
     return call;
   }
 
-  const query = String(call.arguments['query'] ?? call.arguments['email'] ?? '').trim();
-  const activityIntent = isActivityFollowUp(userMessage) || isActivityFollowUp(query);
+  const query = String(
+    call.arguments['query'] ?? call.arguments['email'] ?? '',
+  ).trim();
+  const activityIntent =
+    isActivityFollowUp(userMessage) || isActivityFollowUp(query);
 
   if (activityIntent && ACTIVITY_REDIRECT_TOOLS.has(call.name)) {
     return {
@@ -127,12 +139,16 @@ export function employeeFocusFromToolOutput(
       name: typeof output['name'] === 'string' ? output['name'] : null,
       email: typeof output['email'] === 'string' ? output['email'] : null,
       employeeNumber:
-        typeof output['employeeNumber'] === 'string' ? output['employeeNumber'] : null,
+        typeof output['employeeNumber'] === 'string'
+          ? output['employeeNumber']
+          : null,
     };
   }
 
   if (toolName === 'search_records' && Array.isArray(output['items'])) {
-    const employees = (output['items'] as Array<Record<string, unknown>>).filter(
+    const employees = (
+      output['items'] as Array<Record<string, unknown>>
+    ).filter(
       (item) => item['type'] === 'employee' && typeof item['id'] === 'string',
     );
     if (employees.length === 1) {

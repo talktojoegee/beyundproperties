@@ -55,6 +55,24 @@ export const registerSchema = registerBaseSchema.extend({
   tenantSlug: tenantSlugSchema.optional(),
 });
 
+export const registerApiSchema = registerSchema.extend({
+  website: z.string().max(200).optional(),
+  startedAt: z.coerce.number().int().positive(),
+  turnstileToken: z.string().trim().max(2048).optional(),
+});
+
+export function toRegisterInput(
+  api: z.infer<typeof registerApiSchema>,
+): RegisterInput {
+  const {
+    website: _website,
+    startedAt: _startedAt,
+    turnstileToken: _token,
+    ...rest
+  } = api;
+  return registerSchema.parse(rest);
+}
+
 export function resolveTenantSlug(input: {
   tenantName: string;
   tenantSlug?: string;
@@ -128,8 +146,19 @@ export const changePasswordSchema = z.object({
   newPassword: passwordSchema,
 });
 
+export const wallpaperPreferenceSchema = z.object({
+  source: z.enum(['none', 'preset', 'custom']),
+  presetId: z.string().max(64).nullable().optional(),
+  customUrl: z.string().max(2048).nullable().optional(),
+});
+
+export const updateUiPreferencesSchema = z.object({
+  wallpaper: wallpaperPreferenceSchema,
+});
+
 export type RegisterFormInput = z.infer<typeof registerFormSchema>;
 export type RegisterInput = z.infer<typeof registerSchema>;
+export type RegisterApiInput = z.infer<typeof registerApiSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type RefreshTokenInput = z.infer<typeof refreshTokenSchema>;
 export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
@@ -138,3 +167,9 @@ export type ResetPasswordFormInput = z.infer<typeof resetPasswordFormSchema>;
 export type VerifyEmailInput = z.infer<typeof verifyEmailSchema>;
 export type ResendVerificationInput = z.infer<typeof resendVerificationSchema>;
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
+export type WallpaperPreferenceInput = z.infer<
+  typeof wallpaperPreferenceSchema
+>;
+export type UpdateUiPreferencesInput = z.infer<
+  typeof updateUiPreferencesSchema
+>;

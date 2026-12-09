@@ -1,9 +1,9 @@
 'use client';
 
+import { PageHeader } from '@saas/navigation';
 import { cn } from '@saas/ui';
 import { Layers, Shapes, Tags } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { PropertiesAddonGate } from './properties-addon-gate';
 import { PropertyStatusSettingsPanel } from './property-status-settings-panel';
 import {
   PropertyCategoryOptionsPanel,
@@ -40,7 +40,7 @@ function SettingsTabButton({
       className={cn(
         'flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all',
         active
-          ? 'bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-sm shadow-brand-600/25'
+          ? 'bg-brand-600 text-white'
           : 'text-slate-600 hover:bg-white/70 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-slate-100',
       )}
     >
@@ -72,10 +72,11 @@ export function PropertySettingsView() {
   }
 
   return (
-    <PropertiesAddonGate
-      title="Property settings"
-      description="Statuses, types, and categories for your property portfolio"
-    >
+    <>
+      <PageHeader
+        title="Property settings"
+        description="Statuses, types, and categories for your property portfolio"
+      />
       <div className="mb-6 flex gap-2 overflow-x-auto rounded-2xl border border-white/50 bg-white/50 p-2 backdrop-blur-md dark:border-white/10 dark:bg-white/5">
         {TABS.map((item) => (
           <SettingsTabButton
@@ -89,12 +90,8 @@ export function PropertySettingsView() {
       </div>
 
       {tab === 'status' ? <PropertyStatusSettingsPanel /> : null}
-      {tab === 'types' ? (
-        <PropertyKindOptionsPanel />
-      ) : null}
-      {tab === 'categories' ? (
-        <PropertyCategoryOptionsPanel />
-      ) : null}
-    </PropertiesAddonGate>
+      {tab === 'types' ? <PropertyKindOptionsPanel /> : null}
+      {tab === 'categories' ? <PropertyCategoryOptionsPanel /> : null}
+    </>
   );
 }

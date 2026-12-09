@@ -13,7 +13,11 @@ import {
 } from '@saas/hooks';
 import type { ProjectDetailDto, ProjectTaskDto } from '@saas/types';
 import { ApiError } from '@saas/api-client';
-import { PROJECT_PRIORITIES, PROJECT_STATUSES, PROJECT_TASK_STATUSES } from '@saas/constants';
+import {
+  PROJECT_PRIORITIES,
+  PROJECT_STATUSES,
+  PROJECT_TASK_STATUSES,
+} from '@saas/constants';
 import {
   Badge,
   Button,
@@ -32,10 +36,7 @@ import {
 import { Calendar, ListTodo, Milestone, Users } from 'lucide-react';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import {
-  ProjectPriorityBadge,
-  ProjectStatusBadge,
-} from './project-shared';
+import { ProjectPriorityBadge, ProjectStatusBadge } from './project-shared';
 import { ProjectTaskCard } from './project-task-card';
 import { ProjectFinancePanel } from './project-finance-panel';
 import { ProjectTeamPanel } from './project-team-panel';
@@ -44,7 +45,13 @@ import { ProjectGanttChart } from './project-gantt';
 const selectClass =
   'w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-900';
 
-type TabKey = 'overview' | 'tasks' | 'milestones' | 'team' | 'gantt' | 'financing';
+type TabKey =
+  | 'overview'
+  | 'tasks'
+  | 'milestones'
+  | 'team'
+  | 'gantt'
+  | 'financing';
 
 function ProjectTabButton({
   active,
@@ -64,7 +71,7 @@ function ProjectTabButton({
       className={cn(
         'flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all',
         active
-          ? 'bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-sm shadow-brand-600/25'
+          ? 'bg-brand-600 text-white'
           : 'text-slate-600 hover:bg-white/60 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-slate-100',
       )}
     >
@@ -117,7 +124,8 @@ function TaskCreateForm({
     () =>
       project.members.filter(
         (member): member is typeof member & { employeeId: string } =>
-          Boolean(member.employeeId) && (member.status ?? 'active') === 'active',
+          Boolean(member.employeeId) &&
+          (member.status ?? 'active') === 'active',
       ),
     [project.members],
   );
@@ -179,7 +187,7 @@ function TaskCreateForm({
   }
 
   return (
-    <Card className="border-dashed border-brand-200/80 bg-brand-50/30 dark:border-brand-900/50 dark:bg-brand-950/20">
+    <Card className="border-dashed border-slate-200 dark:border-white/10">
       <CardBody className="space-y-4">
         <div>
           <h3 className="font-semibold text-slate-900 dark:text-slate-100">
@@ -224,7 +232,9 @@ function TaskCreateForm({
             <div className="max-h-48 space-y-2 overflow-y-auto rounded-xl border border-slate-200 p-3 dark:border-slate-700">
               {filteredTeamMembers.length ? (
                 filteredTeamMembers.map((member) => {
-                  const checked = assigneeEmployeeIds.includes(member.employeeId);
+                  const checked = assigneeEmployeeIds.includes(
+                    member.employeeId,
+                  );
                   return (
                     <label
                       key={member.employeeId}
@@ -250,7 +260,9 @@ function TaskCreateForm({
                   );
                 })
               ) : (
-                <p className="text-sm text-slate-500">No team members available.</p>
+                <p className="text-sm text-slate-500">
+                  No team members available.
+                </p>
               )}
             </div>
             {assigneeEmployeeIds.length ? (
@@ -399,10 +411,7 @@ export function ProjectDetailView({ project }: { project: ProjectDetailDto }) {
       ).length,
     [project.members],
   );
-  const openTasks = Math.max(
-    0,
-    project.taskCount - project.completedTaskCount,
-  );
+  const openTasks = Math.max(0, project.taskCount - project.completedTaskCount);
 
   function refreshProjectData() {
     if (tab === 'tasks') {
@@ -417,9 +426,14 @@ export function ProjectDetailView({ project }: { project: ProjectDetailDto }) {
   async function handleStatusChange(status: string) {
     setError(null);
     try {
-      await updateProject.mutateAsync({ id: project.id, input: { status: status as never } });
+      await updateProject.mutateAsync({
+        id: project.id,
+        input: { status: status as never },
+      });
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Failed to update project');
+      setError(
+        err instanceof ApiError ? err.message : 'Failed to update project',
+      );
     }
   }
 
@@ -434,14 +448,20 @@ export function ProjectDetailView({ project }: { project: ProjectDetailDto }) {
       setMilestoneName('');
       void refetchProject();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Failed to add milestone');
+      setError(
+        err instanceof ApiError ? err.message : 'Failed to add milestone',
+      );
     }
   }
 
   const tabs: { key: TabKey; label: string; count?: number }[] = [
     { key: 'overview', label: 'Overview' },
     { key: 'tasks', label: 'Tasks', count: project.taskCount },
-    { key: 'milestones', label: 'Milestones', count: project.milestones.length },
+    {
+      key: 'milestones',
+      label: 'Milestones',
+      count: project.milestones.length,
+    },
     { key: 'team', label: 'Team', count: activeMemberCount },
     { key: 'gantt', label: 'Gantt' },
     ...(hasAccounting
@@ -468,13 +488,17 @@ export function ProjectDetailView({ project }: { project: ProjectDetailDto }) {
               </div>
               <div className="flex flex-wrap gap-4 text-sm text-slate-600 dark:text-slate-300">
                 {project.managerName ? (
-                  <span>Manager: <strong>{project.managerName}</strong></span>
+                  <span>
+                    Manager: <strong>{project.managerName}</strong>
+                  </span>
                 ) : null}
                 {project.startDate ? (
                   <span className="inline-flex items-center gap-1.5">
                     <Calendar className="h-4 w-4" />
                     {formatDisplayDate(project.startDate)}
-                    {project.dueDate ? ` → ${formatDisplayDate(project.dueDate)}` : ''}
+                    {project.dueDate
+                      ? ` → ${formatDisplayDate(project.dueDate)}`
+                      : ''}
                   </span>
                 ) : project.dueDate ? (
                   <span>Due {formatDisplayDate(project.dueDate)}</span>
@@ -499,7 +523,8 @@ export function ProjectDetailView({ project }: { project: ProjectDetailDto }) {
           <div className="space-y-2">
             <div className="flex justify-between text-sm text-slate-500">
               <span>
-                {project.completedTaskCount} of {project.taskCount} tasks complete
+                {project.completedTaskCount} of {project.taskCount} tasks
+                complete
               </span>
               <span>{openTasks} open</span>
             </div>
@@ -572,7 +597,9 @@ export function ProjectDetailView({ project }: { project: ProjectDetailDto }) {
                   className="prose prose-sm max-w-none text-slate-600 dark:prose-invert dark:text-slate-400"
                 />
               ) : (
-                <p className="text-sm text-slate-500">No description provided.</p>
+                <p className="text-sm text-slate-500">
+                  No description provided.
+                </p>
               )}
             </CardBody>
           </Card>
@@ -622,7 +649,9 @@ export function ProjectDetailView({ project }: { project: ProjectDetailDto }) {
                   className={selectClass}
                   value={project.status}
                   disabled={updateProject.isPending}
-                  onChange={(event) => void handleStatusChange(event.target.value)}
+                  onChange={(event) =>
+                    void handleStatusChange(event.target.value)
+                  }
                 >
                   {PROJECT_STATUSES.map((item) => (
                     <option key={item.value} value={item.value}>
@@ -652,10 +681,7 @@ export function ProjectDetailView({ project }: { project: ProjectDetailDto }) {
 
       {tab === 'tasks' ? (
         <div className="space-y-4">
-          <TaskCreateForm
-            project={project}
-            onCreated={refreshProjectData}
-          />
+          <TaskCreateForm project={project} onCreated={refreshProjectData} />
           {tasks.length ? (
             <div className="max-h-[32rem] space-y-3 overflow-y-auto pr-1">
               {tasks.map((task) => (
@@ -737,24 +763,26 @@ export function ProjectDetailView({ project }: { project: ProjectDetailDto }) {
                           View tasks
                         </Link>
                         <Button
-                        type="button"
-                        size="sm"
-                        variant="outline"
-                        loading={updateMilestone.isPending}
-                        onClick={() =>
-                          void updateMilestone.mutateAsync({
-                            id: milestone.id,
-                            input: {
-                              status:
-                                milestone.status === 'completed'
-                                  ? 'pending'
-                                  : 'completed',
-                            },
-                          })
-                        }
-                      >
-                        {milestone.status === 'completed' ? 'Reopen' : 'Complete'}
-                      </Button>
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          loading={updateMilestone.isPending}
+                          onClick={() =>
+                            void updateMilestone.mutateAsync({
+                              id: milestone.id,
+                              input: {
+                                status:
+                                  milestone.status === 'completed'
+                                    ? 'pending'
+                                    : 'completed',
+                              },
+                            })
+                          }
+                        >
+                          {milestone.status === 'completed'
+                            ? 'Reopen'
+                            : 'Complete'}
+                        </Button>
                       </div>
                     </div>
                   </div>

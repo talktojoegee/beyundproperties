@@ -2,33 +2,34 @@ import { SectionHeading } from './section-heading';
 
 const USE_CASES = [
   {
-    title: 'Small & Growing Businesses',
+    title: 'Property managers',
     description:
-      'Manage operations without stitching together multiple disconnected applications.',
+      'Run multi-unit buildings with occupancy, leases, maintenance follow-ups, and rent collections in one view.',
   },
   {
-    title: 'Professional Services',
+    title: 'Estate developers',
     description:
-      'Manage clients, workflows, documents, and internal operations from one workspace.',
+      'Track plots, allocations, ownership documents, and sales agents from first inquiry to handover.',
   },
   {
-    title: 'Enterprises & Institutions',
+    title: 'Letting & sales agencies',
     description:
-      'Connect departments, automate approvals, and centralize business processes.',
+      'Capture leads in CRM, link them to listings, and move prospects through viewings to signed deals.',
   },
   {
-    title: 'Property Businesses',
-    description: 'Manage properties, tenancy, ownership, and field agents.',
+    title: 'Landlords & portfolio owners',
+    description:
+      'See rent performance, vacant units, and renewals across every property without juggling spreadsheets.',
   },
   {
-    title: 'Logistics Businesses',
+    title: 'Facility & ops teams',
     description:
-      'Track deliveries, riders, hubs, COD, and customer-facing parcel status.',
+      'Coordinate projects, attendance, and day-to-day site work alongside the same property records.',
   },
   {
-    title: 'Operations-Heavy Teams',
+    title: 'Finance & admin',
     description:
-      'Coordinate projects, tasks, calendars, messaging, and reporting in one place.',
+      'Connect invoices, payroll for property staff, and accounting to the leases and units that drive revenue.',
   },
 ] as const;
 
@@ -38,8 +39,8 @@ export function UseCasesSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Solutions"
-          title="Built for the way businesses actually work"
-          description="From lean teams to multi-department operations, activate the modules that match your business model."
+          title="Built for every side of real estate"
+          description="From single-building landlords to multi-estate operators — use the modules that match how your property business works."
         />
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

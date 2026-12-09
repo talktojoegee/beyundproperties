@@ -1,6 +1,7 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import {
   ADDON_SLUGS,
+  CORE_ADDON_SLUGS,
   REPORT_MODULES,
   isReadableAddonEntitlement,
   type AddonSlug,
@@ -438,15 +439,19 @@ export class ReportsService {
       include: { addon: true, subscription: true },
     });
 
-    return rows
-      .filter((row) =>
+    const slugs = new Set<string>(CORE_ADDON_SLUGS);
+    for (const row of rows) {
+      if (
         isReadableAddonEntitlement({
           status: row.status,
           trialEndsAt: row.trialEndsAt,
           graceEndsAt: row.graceEndsAt,
-        }),
-      )
-      .map((row) => row.addon.slug);
+        })
+      ) {
+        slugs.add(row.addon.slug);
+      }
+    }
+    return Array.from(slugs);
   }
 
   private async collectActivityByDay(
@@ -484,13 +489,6 @@ export class ReportsService {
       }
       case ADDON_SLUGS.LEAVE: {
         const rows = await this.prisma.hrLeaveApplication.findMany({
-          where,
-          select,
-        });
-        return rows.map((row) => row.createdAt);
-      }
-      case ADDON_SLUGS.TIMESHEET: {
-        const rows = await this.prisma.timesheetPeriod.findMany({
           where,
           select,
         });
@@ -547,13 +545,6 @@ export class ReportsService {
         ]);
         return [...projects, ...tasks].map((row) => row.createdAt);
       }
-      case ADDON_SLUGS.WORKFLOW: {
-        const rows = await this.prisma.workflowRequest.findMany({
-          where,
-          select,
-        });
-        return rows.map((row) => row.createdAt);
-      }
       case ADDON_SLUGS.CALENDAR: {
         const rows = await this.prisma.calendarEntry.findMany({
           where,
@@ -565,19 +556,8 @@ export class ReportsService {
         const rows = await this.prisma.chatRoom.findMany({ where, select });
         return rows.map((row) => row.createdAt);
       }
-      case ADDON_SLUGS.MEMO: {
-        const rows = await this.prisma.officeMemo.findMany({ where, select });
-        return rows.map((row) => row.createdAt);
-      }
       case ADDON_SLUGS.BULK_SMS: {
         const rows = await this.prisma.bulkSmsMessage.findMany({
-          where,
-          select,
-        });
-        return rows.map((row) => row.createdAt);
-      }
-      case ADDON_SLUGS.LOGISTICS: {
-        const rows = await this.prisma.logisticsShipment.findMany({
           where,
           select,
         });
@@ -588,10 +568,6 @@ export class ReportsService {
           where,
           select,
         });
-        return rows.map((row) => row.createdAt);
-      }
-      case ADDON_SLUGS.CONTENT_CREATOR: {
-        const rows = await this.prisma.creatorPost.findMany({ where, select });
         return rows.map((row) => row.createdAt);
       }
       case ADDON_SLUGS.AI_ASSISTANT: {
@@ -633,18 +609,6 @@ export class ReportsService {
             }),
           ]);
           return { applications, pending, approved };
-        }
-        case ADDON_SLUGS.TIMESHEET: {
-          const [periods, submitted, open] = await Promise.all([
-            this.prisma.timesheetPeriod.count({ where: { tenantId } }),
-            this.prisma.timesheetPeriod.count({
-              where: { tenantId, status: 'submitted' },
-            }),
-            this.prisma.timesheetPeriod.count({
-              where: { tenantId, status: 'open' },
-            }),
-          ]);
-          return { periods, submitted, open };
         }
         case ADDON_SLUGS.PAYROLL: {
           const payslips = await this.prisma.hrPayslip.count({
@@ -697,15 +661,6 @@ export class ReportsService {
           ]);
           return { projects, tasks };
         }
-        case ADDON_SLUGS.WORKFLOW: {
-          const [requests, pending] = await Promise.all([
-            this.prisma.workflowRequest.count({ where: { tenantId } }),
-            this.prisma.workflowRequest.count({
-              where: { tenantId, status: 'pending_approval' },
-            }),
-          ]);
-          return { requests, pending };
-        }
         case ADDON_SLUGS.CALENDAR: {
           const events = await this.prisma.calendarEntry.count({
             where: { tenantId },
@@ -718,35 +673,17 @@ export class ReportsService {
           });
           return { rooms };
         }
-        case ADDON_SLUGS.MEMO: {
-          const memos = await this.prisma.officeMemo.count({
-            where: { tenantId },
-          });
-          return { memos };
-        }
         case ADDON_SLUGS.BULK_SMS: {
           const messages = await this.prisma.bulkSmsMessage.count({
             where: { tenantId },
           });
           return { messages };
         }
-        case ADDON_SLUGS.LOGISTICS: {
-          const shipments = await this.prisma.logisticsShipment.count({
-            where: { tenantId },
-          });
-          return { shipments };
-        }
         case ADDON_SLUGS.MEDIA: {
           const files = await this.prisma.tenantMediaFile.count({
             where: { tenantId },
           });
           return { files };
-        }
-        case ADDON_SLUGS.CONTENT_CREATOR: {
-          const posts = await this.prisma.creatorPost.count({
-            where: { tenantId },
-          });
-          return { posts };
         }
         case ADDON_SLUGS.AI_ASSISTANT: {
           const conversations = await this.prisma.aiConversation.count({

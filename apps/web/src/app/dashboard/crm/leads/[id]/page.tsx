@@ -1,8 +1,6 @@
 'use client';
 
 import {
-  useCreateCrmActivity,
-  useCrmActivities,
   useCrmLead,
   useCrmPipelineStages,
   useDeleteCrmLead,
@@ -17,58 +15,31 @@ import {
   CardBody,
   CardHeader,
   CurrencyDisplay,
-  EmptyRow,
-  Input,
-  Label,
   SearchableSelect,
-  Table,
-  Td,
-  Th,
-  Textarea,
 } from '@saas/ui';
-import {
-  CreateCrmActivityInput,
-  createCrmActivitySchema,
-} from '@saas/validation';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Trash2 } from 'lucide-react';
+import { Mail, Smartphone, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { CrmActivityLog } from '../../../../../components/crm/crm-activity-log';
 import {
-  getActivityTypeLabel,
   getLeadSourceLabel,
   getStageBadgeTone,
 } from '../../../../../lib/crm-utils';
+import { propertyHref } from '../../../../../lib/property-utils';
 
 export default function CrmLeadDetailPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
+  const [messageChannel, setMessageChannel] = useState<'email' | 'sms' | null>(
+    null,
+  );
 
   const { data: lead, isLoading } = useCrmLead(params.id);
   const { data: stages } = useCrmPipelineStages();
-  const { data: activities } = useCrmActivities({
-    leadId: params.id,
-    limit: 20,
-  });
   const moveStage = useMoveCrmLeadStage();
   const deleteLead = useDeleteCrmLead();
-  const createActivity = useCreateCrmActivity();
-
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { isSubmitting },
-  } = useForm<CreateCrmActivityInput>({
-    resolver: zodResolver(createCrmActivitySchema),
-    defaultValues: {
-      type: 'note',
-      leadId: params.id,
-    },
-  });
 
   const stageOptions = useMemo(
     () =>
@@ -102,23 +73,6 @@ export default function CrmLeadDetailPage() {
     router.push('/dashboard/crm/leads');
   }
 
-  async function onAddActivity(values: CreateCrmActivityInput) {
-    setError(null);
-    try {
-      await createActivity.mutateAsync({
-        ...values,
-        leadId: params.id,
-      });
-      reset({ type: 'note', leadId: params.id, subject: '', body: '' });
-    } catch (activityError) {
-      setError(
-        activityError instanceof ApiError
-          ? activityError.message
-          : 'Failed to add activity',
-      );
-    }
-  }
-
   if (isLoading) {
     return <p className="text-sm text-slate-500">Loading lead…</p>;
   }
@@ -134,6 +88,24 @@ export default function CrmLeadDetailPage() {
         description={lead.contactName ?? 'Lead details'}
         action={
           <div className="flex flex-wrap gap-2">
+            <Button
+              variant="outline"
+              disabled={!lead.email}
+              title={lead.email ? `Email ${lead.email}` : 'No email on file'}
+              onClick={() => setMessageChannel('email')}
+            >
+              <Mail className="mr-2 h-4 w-4" />
+              Email
+            </Button>
+            <Button
+              variant="outline"
+              disabled={!lead.phone}
+              title={lead.phone ? `SMS ${lead.phone}` : 'No phone on file'}
+              onClick={() => setMessageChannel('sms')}
+            >
+              <Smartphone className="mr-2 h-4 w-4" />
+              SMS
+            </Button>
             <Link href={`/dashboard/crm/invoices/new?leadId=${lead.id}`}>
               <Button>Create invoice</Button>
             </Link>
@@ -145,8 +117,10 @@ export default function CrmLeadDetailPage() {
         }
       />
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
+      {error ? <p className="mb-4 text-sm text-red-600">{error}</p> : null}
+
+      <div className="grid gap-6">
+        <Card>
           <CardHeader title="Lead information" />
           <CardBody className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -181,7 +155,7 @@ export default function CrmLeadDetailPage() {
               <p className="mt-1 font-medium">
                 {lead.propertyId ? (
                   <Link
-                    href={`/dashboard/properties/${lead.propertyId}`}
+                    href={propertyHref({ id: lead.propertyId })}
                     className="text-brand-600 hover:text-brand-700"
                   >
                     {lead.propertyName}
@@ -208,92 +182,20 @@ export default function CrmLeadDetailPage() {
           </CardBody>
         </Card>
 
-        <Card>
-          <CardHeader title="Add activity" />
-          <CardBody>
-            <form className="space-y-3" onSubmit={handleSubmit(onAddActivity)}>
-              <div>
-                <Label htmlFor="subject">Subject</Label>
-                <Input id="subject" {...register('subject')} />
-              </div>
-              <div>
-                <Label htmlFor="body">Details</Label>
-                <Textarea id="body" rows={4} {...register('body')} />
-              </div>
-              {error ? <p className="text-sm text-red-600">{error}</p> : null}
-              <Button
-                type="submit"
-                disabled={isSubmitting || createActivity.isPending}
-              >
-                Add note
-              </Button>
-            </form>
-          </CardBody>
-        </Card>
+        <CrmActivityLog
+          leadId={lead.id}
+          contactId={lead.contactId ?? undefined}
+          recipientName={
+            lead.contactName ||
+            [lead.firstName, lead.lastName].filter(Boolean).join(' ').trim() ||
+            lead.title
+          }
+          email={lead.email}
+          phone={lead.phone}
+          messageChannel={messageChannel}
+          onMessageChannelChange={setMessageChannel}
+        />
       </div>
-
-      <Card className="mt-6">
-        <CardHeader title="Activity timeline" />
-        <CardBody className="p-0">
-          <Table>
-            <thead>
-              <tr>
-                <Th>Subject</Th>
-                <Th>Type</Th>
-                <Th>Logged by</Th>
-                <Th>Date</Th>
-              </tr>
-            </thead>
-            <tbody>
-              {(activities?.data.length ?? 0) === 0 ? (
-                <EmptyRow colSpan={4} message="No activities yet" />
-              ) : (
-                activities?.data.map((activity) => (
-                  <tr key={activity.id}>
-                    <Td>
-                      <p className="font-medium">{activity.subject}</p>
-                      {activity.body ? (
-                        <p className="text-sm text-slate-500">
-                          {activity.body}
-                        </p>
-                      ) : null}
-                      {activity.dueAt ? (
-                        <p className="mt-1 text-xs text-slate-400">
-                          Due {new Date(activity.dueAt).toLocaleString()}
-                        </p>
-                      ) : null}
-                    </Td>
-                    <Td>
-                      <Badge tone="gray">
-                        {getActivityTypeLabel(activity.type)}
-                      </Badge>
-                    </Td>
-                    <Td>
-                      <p className="font-medium">
-                        {activity.createdByName ?? 'Unknown'}
-                      </p>
-                      {activity.createdByEmail ? (
-                        <p className="text-xs text-slate-500">
-                          {activity.createdByEmail}
-                        </p>
-                      ) : null}
-                    </Td>
-                    <Td>
-                      <p>{new Date(activity.createdAt).toLocaleString()}</p>
-                      {activity.completedAt ? (
-                        <p className="text-xs text-emerald-600">
-                          Completed{' '}
-                          {new Date(activity.completedAt).toLocaleString()}
-                        </p>
-                      ) : null}
-                    </Td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </Table>
-        </CardBody>
-      </Card>
     </>
   );
 }

@@ -11,7 +11,12 @@ import { ProjectsController } from './presentation/projects.controller';
 @Module({
   imports: [AuthModule, TenancyModule, AddonAccountingModule],
   controllers: [ProjectsController, ProjectFinanceController],
-  providers: [ProjectsAddon, projectsAddonProvider, ProjectsService, ProjectFinanceService],
-  exports: [projectsAddonProvider],
+  providers: [
+    ProjectsAddon,
+    projectsAddonProvider,
+    ProjectsService,
+    ProjectFinanceService,
+  ],
+  exports: [projectsAddonProvider, ProjectsService],
 })
 export class AddonProjectsModule {}

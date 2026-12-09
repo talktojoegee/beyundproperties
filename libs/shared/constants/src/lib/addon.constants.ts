@@ -181,16 +181,26 @@ export function getAddonCatalogBilling(
 }
 
 export const ADDON_SLUGS = {
+  /** Portfolio management (buildings, units, manage properties). */
   PROPERTIES: 'properties',
+  /** Public/private listing channels and publishing. */
+  PROPERTY_LISTINGS: 'property-listings',
+  /** Estates / communities / mixed-use developments. */
+  ESTATES: 'estates',
+  /** Ownership records, allocations, and transfers. */
+  OWNERSHIP: 'ownership',
+  /** Tenants, leases, occupancy, and rent workflows. */
+  TENANCY: 'tenancy',
+  /** Property-scoped reports under the Properties section. */
+  PROPERTY_REPORTS: 'property-reports',
+  /** Field agents, assignments, and commissions. */
+  AGENTS: 'agents',
+  /** Always-on property lookups, statuses, and settings. */
+  PROPERTY_SETTINGS: 'property-settings',
   HR: 'hr',
   PAYROLL: 'payroll',
   LEAVE: 'leave',
   CRM: 'crm',
-  AGENTS: 'agents',
-  TENANCY: 'tenancy',
-  OWNERSHIP: 'ownership',
-  TIMESHEET: 'timesheet',
-  MEMO: 'memo',
   BULK_SMS: 'bulk-sms',
   CALENDAR: 'calendar',
   TASKS: 'tasks',
@@ -200,38 +210,45 @@ export const ADDON_SLUGS = {
   AI_ASSISTANT: 'ai-assistant',
   ACCOUNTING: 'accounting',
   MEDIA: 'media',
-  WORKFLOW: 'workflow',
-  LOGISTICS: 'logistics',
-  CONTENT_CREATOR: 'content-creator',
 } as const;
 
 export type AddonSlug = (typeof ADDON_SLUGS)[keyof typeof ADDON_SLUGS];
 
-/** Free addons auto-installed for every tenant (sidebar + API access). */
-export const CORE_ADDON_SLUGS: AddonSlug[] = [ADDON_SLUGS.HR];
-
 /**
- * HR-dependent add-ons that appear only under HR navigation (not as top-level
- * Extensions items). Catalog fallback nav is suppressed for these slugs.
+ * Core addons are auto-installed and always active. They cannot be deactivated
+ * or uninstalled. Everything else is free (price 0) or premium (price > 0).
  */
-export const HR_NESTED_ADDON_SLUGS: AddonSlug[] = [
-  ADDON_SLUGS.LEAVE,
-  ADDON_SLUGS.TIMESHEET,
+export const CORE_ADDON_SLUGS: AddonSlug[] = [
+  ADDON_SLUGS.HR,
+  ADDON_SLUGS.PROPERTY_SETTINGS,
 ];
 
+export function isCoreAddonSlug(slug: string): slug is AddonSlug {
+  return CORE_ADDON_SLUGS.includes(slug as AddonSlug);
+}
+
 /**
- * Property portfolio add-ons that appear only under Properties navigation
- * (not as top-level Extensions items).
+ * Modules that appear only under HR navigation (not as top-level items).
+ */
+export const HR_NESTED_ADDON_SLUGS: AddonSlug[] = [ADDON_SLUGS.LEAVE];
+
+/**
+ * Modules that appear only under the Properties sidebar section (not as
+ * top-level nav / catalog fallback). Property Settings is the section shell
+ * owner (core) and is intentionally excluded — same pattern as HR vs Leave.
  */
 export const PROPERTIES_NESTED_ADDON_SLUGS: AddonSlug[] = [
-  ADDON_SLUGS.AGENTS,
-  ADDON_SLUGS.TENANCY,
+  ADDON_SLUGS.PROPERTY_LISTINGS,
+  ADDON_SLUGS.PROPERTIES,
+  ADDON_SLUGS.ESTATES,
   ADDON_SLUGS.OWNERSHIP,
+  ADDON_SLUGS.TENANCY,
+  ADDON_SLUGS.PROPERTY_REPORTS,
+  ADDON_SLUGS.AGENTS,
 ];
 
 /**
- * Project add-ons that appear only under Projects navigation
- * (not as top-level Extensions items).
+ * Modules that appear only under Projects navigation.
  */
 export const PROJECTS_NESTED_ADDON_SLUGS: AddonSlug[] = [ADDON_SLUGS.TASKS];
 
@@ -240,15 +257,22 @@ export const PROJECTS_NESTED_ADDON_SLUGS: AddonSlug[] = [ADDON_SLUGS.TASKS];
  */
 export const SUPPRESSED_ADDON_NAV_SLUGS: AddonSlug[] = [];
 
-/** Where nested premium addons appear in the sidebar (marketplace + docs). */
+/** Where related modules appear in the sidebar. */
 export const ADDON_NAV_PARENT_LABELS: Partial<Record<AddonSlug, string>> = {
   [ADDON_SLUGS.LEAVE]: 'HR → Leave management',
-  [ADDON_SLUGS.TIMESHEET]: 'HR → Timesheet',
+  [ADDON_SLUGS.PROPERTY_LISTINGS]: 'Properties → Property Listing',
+  [ADDON_SLUGS.PROPERTIES]: 'Properties → Properties',
+  [ADDON_SLUGS.ESTATES]: 'Properties → Estates / Communities',
+  [ADDON_SLUGS.OWNERSHIP]: 'Properties → Ownership & Allocation',
+  [ADDON_SLUGS.TENANCY]: 'Properties → Tenancy & Occupancy',
+  [ADDON_SLUGS.PROPERTY_REPORTS]: 'Properties → Reports & Analytics',
   [ADDON_SLUGS.AGENTS]: 'Properties → Agents',
-  [ADDON_SLUGS.TENANCY]: 'Properties → Tenancy',
-  [ADDON_SLUGS.OWNERSHIP]: 'Properties → Ownership',
+  [ADDON_SLUGS.PROPERTY_SETTINGS]: 'Properties → Property Settings',
   [ADDON_SLUGS.TASKS]: 'Projects → Tasks',
 };
+
+/** Sidebar section that hosts the property suite (driven by property-settings). */
+export const PROPERTIES_SECTION_NAV_ID = 'properties' as const;
 
 export function getAddonNavPlacementLabel(slug: string): string | null {
   return ADDON_NAV_PARENT_LABELS[slug as AddonSlug] ?? null;
@@ -262,10 +286,8 @@ export function isNestedPremiumAddonSlug(slug: string): boolean {
   );
 }
 
-/**
- * Add-ons that appear under the Portfolio sidebar section (not Extensions).
- */
-export const PORTFOLIO_ADDON_SLUGS: AddonSlug[] = [ADDON_SLUGS.PROPERTIES];
+/** @deprecated All modules now appear as core sidebar sections. */
+export const PORTFOLIO_ADDON_SLUGS: AddonSlug[] = [];
 
 export const WRITABLE_ADDON_STATUSES = new Set(['trial', 'active', 'grace']);
 
@@ -339,6 +361,39 @@ export function isReadableAddonEntitlement(
     resolveEffectiveAddonStatus(entitlement, now),
   );
 }
+
+export type TenantAddonEntitlementRow = {
+  addonSlug: string;
+} & AddonEntitlementDates;
+
+/** Matches marketplace registry entitlement resolution (core modules always on). */
+export function buildActiveAddonSlugSet(
+  installed: ReadonlyArray<TenantAddonEntitlementRow>,
+  now = new Date(),
+): Set<string> {
+  const slugs = new Set<string>(CORE_ADDON_SLUGS);
+  for (const row of installed) {
+    if (isReadableAddonEntitlement(row, now)) {
+      slugs.add(row.addonSlug);
+    }
+  }
+  return slugs;
+}
+
+/** Sidebar item ids to expand after activation (nested property modules). */
+export const ADDON_ACTIVATED_SIDEBAR_ITEM_IDS: Partial<
+  Record<AddonSlug, string>
+> = {
+  [ADDON_SLUGS.PROPERTY_LISTINGS]: 'properties-listing',
+  [ADDON_SLUGS.PROPERTIES]: 'properties-portfolio',
+  [ADDON_SLUGS.ESTATES]: 'properties-estates',
+  [ADDON_SLUGS.OWNERSHIP]: 'properties-ownership',
+  [ADDON_SLUGS.TENANCY]: 'properties-tenancy',
+  [ADDON_SLUGS.PROPERTY_REPORTS]: 'properties-reports',
+  [ADDON_SLUGS.AGENTS]: 'properties-agents',
+  [ADDON_SLUGS.LEAVE]: 'hr-leave',
+  [ADDON_SLUGS.TASKS]: 'projects-tasks',
+};
 
 export function isWritableAddonEntitlement(
   entitlement: AddonEntitlementDates,
