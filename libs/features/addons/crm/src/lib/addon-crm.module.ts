@@ -58,6 +58,11 @@ import { CrmPublicInvoicesController } from './presentation/crm-public-invoices.
     CrmPaymentService,
     CrmPaystackService,
   ],
-  exports: [crmAddonProvider, CrmPipelineStageService],
+  exports: [
+    crmAddonProvider,
+    CrmPipelineStageService,
+    CrmStatsService,
+    CrmInvoiceService,
+  ],
 })
 export class AddonCrmModule {}

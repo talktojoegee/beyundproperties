@@ -6,7 +6,8 @@ import {
   splitKeywords,
 } from '../lib/platform-public-settings';
 
-export const dynamic = 'force-dynamic';
+/** Cache marketing home; platform settings/prices refresh periodically. */
+export const revalidate = 300;
 
 const siteUrl =
   process.env['NEXT_PUBLIC_APP_URL'] ?? 'https://saasproperties.com';

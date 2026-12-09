@@ -410,7 +410,14 @@ export class TenancySettingsController {
     private readonly settings: TenancySettingsService,
     private readonly feeTypes: TenancyFeeTypeService,
     private readonly portal: TenantPortalService,
+    private readonly leases: LeaseService,
   ) {}
+
+  @Get('overview')
+  @RequirePermissions(PERMISSIONS.PROPERTY_READ)
+  overview(@CurrentTenant() tenant: TenantContextData) {
+    return this.leases.getOverview(tenant.tenantId!);
+  }
 
   @Get('settings')
   @RequirePermissions(PERMISSIONS.PROPERTY_READ)

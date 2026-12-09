@@ -10,7 +10,11 @@ export const mediaMimeCategoryEnum = z.enum([
   'presentation',
 ]);
 
-export const mediaFileSortByEnum = z.enum(['createdAt', 'fileSize', 'fileName']);
+export const mediaFileSortByEnum = z.enum([
+  'createdAt',
+  'fileSize',
+  'fileName',
+]);
 
 export const mediaSortOrderEnum = z.enum(['asc', 'desc']);
 
@@ -35,15 +39,11 @@ export const updateEmployeeMediaFolderSchema = z.object({
 });
 
 export const lockEmployeeMediaSchema = z.object({
-  pin: z
-    .string()
-    .regex(/^\d{4,8}$/, 'PIN must be 4 to 8 digits'),
+  pin: z.string().regex(/^\d{4,8}$/, 'PIN must be 4 to 8 digits'),
 });
 
 export const unlockEmployeeMediaSchema = z.object({
-  pin: z
-    .string()
-    .regex(/^\d{4,8}$/, 'PIN must be 4 to 8 digits'),
+  pin: z.string().regex(/^\d{4,8}$/, 'PIN must be 4 to 8 digits'),
 });
 
 export const createEmployeeMediaShareSchema = z
@@ -73,8 +73,7 @@ export const createTenantMediaShareSchema = z
       Boolean(value.sharedWithMembershipId) !==
       Boolean(value.sharedWithEmployeeId),
     {
-      message:
-        'Provide either sharedWithMembershipId or sharedWithEmployeeId',
+      message: 'Provide either sharedWithMembershipId or sharedWithEmployeeId',
     },
   );
 
@@ -95,7 +94,9 @@ export type UpdateEmployeeMediaFolderInput = z.infer<
   typeof updateEmployeeMediaFolderSchema
 >;
 export type LockEmployeeMediaInput = z.infer<typeof lockEmployeeMediaSchema>;
-export type UnlockEmployeeMediaInput = z.infer<typeof unlockEmployeeMediaSchema>;
+export type UnlockEmployeeMediaInput = z.infer<
+  typeof unlockEmployeeMediaSchema
+>;
 export type CreateEmployeeMediaShareInput = z.infer<
   typeof createEmployeeMediaShareSchema
 >;
@@ -104,4 +105,48 @@ export type CreateTenantMediaShareInput = z.infer<
 >;
 export type ListTenantMediaSharesInput = z.infer<
   typeof listTenantMediaSharesSchema
+>;
+
+export const presignTenantMediaFilesSchema = z.object({
+  folderId: z.string().uuid().optional().nullable(),
+  files: z
+    .array(
+      z.object({
+        fileName: z.string().trim().min(1).max(255),
+        contentType: z.string().trim().min(1).max(120),
+        size: z
+          .number()
+          .int()
+          .positive()
+          .max(25 * 1024 * 1024),
+      }),
+    )
+    .min(1)
+    .max(10),
+});
+
+export const completeTenantMediaFilesSchema = z.object({
+  folderId: z.string().uuid().optional().nullable(),
+  files: z
+    .array(
+      z.object({
+        filePath: z.string().trim().min(1).max(500),
+        fileName: z.string().trim().min(1).max(255),
+        contentType: z.string().trim().min(1).max(120),
+        size: z
+          .number()
+          .int()
+          .positive()
+          .max(25 * 1024 * 1024),
+      }),
+    )
+    .min(1)
+    .max(10),
+});
+
+export type PresignTenantMediaFilesInput = z.infer<
+  typeof presignTenantMediaFilesSchema
+>;
+export type CompleteTenantMediaFilesInput = z.infer<
+  typeof completeTenantMediaFilesSchema
 >;

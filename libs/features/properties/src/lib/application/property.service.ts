@@ -98,17 +98,40 @@ export class PropertyService {
         orderBy: { createdAt: 'desc' },
         include: {
           estate: { select: { name: true } },
-          _count: { select: { buildings: true } },
-          buildings: {
-            where: { deletedAt: null },
-            include: { _count: { select: { units: true } } },
+          _count: {
+            select: { buildings: { where: { deletedAt: null } } },
           },
         },
       }),
     ]);
 
+    const propertyIds = rows.map((row) => row.id);
+    const unitCountByProperty = new Map<string, number>();
+    if (propertyIds.length > 0) {
+      const buildingCounts = await this.prisma.building.findMany({
+        where: { propertyId: { in: propertyIds }, deletedAt: null },
+        select: {
+          propertyId: true,
+          _count: { select: { units: { where: { deletedAt: null } } } },
+        },
+      });
+      for (const building of buildingCounts) {
+        unitCountByProperty.set(
+          building.propertyId,
+          (unitCountByProperty.get(building.propertyId) ?? 0) +
+            building._count.units,
+        );
+      }
+    }
+
     return {
-      data: rows.map((row) => this.toPropertySummary(row)),
+      data: rows.map((row) =>
+        this.toPropertySummary({
+          ...row,
+          buildings: [],
+          unitCountOverride: unitCountByProperty.get(row.id) ?? 0,
+        }),
+      ),
       meta: {
         page: query.page,
         limit: query.limit,
@@ -985,6 +1008,7 @@ export class PropertyService {
     updatedAt: Date;
     _count: { buildings: number };
     buildings: Array<{ _count: { units: number } }>;
+    unitCountOverride?: number;
   }): PropertySummary {
     return {
       id: row.id,
@@ -1006,10 +1030,9 @@ export class PropertyService {
       estateId: row.estateId ?? null,
       estateName: row.estate?.name ?? null,
       buildingCount: row._count.buildings,
-      unitCount: row.buildings.reduce(
-        (sum, building) => sum + building._count.units,
-        0,
-      ),
+      unitCount:
+        row.unitCountOverride ??
+        row.buildings.reduce((sum, building) => sum + building._count.units, 0),
       createdAt: row.createdAt.toISOString(),
       updatedAt: row.updatedAt.toISOString(),
     };

@@ -340,6 +340,58 @@ export interface TenancyFeeTypeOptionDto {
   isRefundable: boolean;
 }
 
+export interface TenancyOverviewActivityDto {
+  id: string;
+  at: string;
+  kind: 'activated' | 'draft' | 'terminated' | 'renewal';
+  title: string;
+  detail: string;
+}
+
+export interface TenancyOverviewDto {
+  tenantCount: number;
+  tenantsWithLeases: number;
+  totalUnits: number;
+  occupiedUnits: number;
+  pendingMoveIns: number;
+  vacantEstimate: number;
+  renewalsDue: number;
+  monthlyRent: number;
+  occupancyRate: number | null;
+  statusCounts: Array<{ status: LeaseStatusDto; count: number }>;
+  occupancyBreakdown: Array<{ name: string; count: number; fill: string }>;
+  activityTrend: Array<{ date: string; label: string; count: number }>;
+  recentActivities: TenancyOverviewActivityDto[];
+  upcomingRenewals: LeaseDto[];
+}
+
+export interface WorkspaceOverviewAddonsDto {
+  properties: boolean;
+  crm: boolean;
+  hr: boolean;
+  leave: boolean;
+  accounting: boolean;
+  projects: boolean;
+  payroll: boolean;
+  agents: boolean;
+}
+
+export interface WorkspaceOverviewDto {
+  addons: WorkspaceOverviewAddonsDto;
+  properties: PropertyStatusStatsDto | null;
+  listings: PropertyListingStatsDto | null;
+  ownership: PropertyOwnershipOverviewDto | null;
+  crm: CrmStatsDto | null;
+  invoices: CrmInvoiceStatsDto | null;
+  hr: HrOverviewDto | null;
+  leave: LeaveOverviewDto | null;
+  accounting: AccountingOverviewDto | null;
+  pendingPostings: AccountingPendingPostingsSummaryDto | null;
+  projects: ProjectsOverviewDto | null;
+  payroll: PayrollOverviewDto | null;
+  agents: PropertyAgentOverviewDto | null;
+}
+
 export interface LeasePaymentDto {
   id: string;
   leaseId: string;

@@ -463,6 +463,209 @@ export class LeaseService {
     return this.toLeaseSummary(lease);
   }
 
+  async getOverview(tenantId: string) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const renewalEnd = new Date(today);
+    renewalEnd.setDate(renewalEnd.getDate() + 90);
+    const trendStart = new Date(today);
+    trendStart.setDate(trendStart.getDate() - 13);
+
+    const leaseBase = { tenantId, deletedAt: null as null };
+
+    const [
+      tenantCount,
+      tenantsWithLeases,
+      statusGroups,
+      totalUnits,
+      monthlyRentAgg,
+      renewalsDue,
+      recentLeaseRows,
+      upcomingRows,
+    ] = await Promise.all([
+      this.prisma.resident.count({
+        where: { tenantId, deletedAt: null },
+      }),
+      this.prisma.resident.count({
+        where: {
+          tenantId,
+          deletedAt: null,
+          leases: { some: { status: 'active', deletedAt: null } },
+        },
+      }),
+      this.prisma.lease.groupBy({
+        by: ['status'],
+        where: leaseBase,
+        _count: { status: true },
+      }),
+      this.prisma.unit.count({
+        where: {
+          tenantId,
+          deletedAt: null,
+          building: { deletedAt: null, property: { deletedAt: null } },
+        },
+      }),
+      this.prisma.lease.aggregate({
+        where: { ...leaseBase, status: 'active' },
+        _sum: { rentAmount: true },
+      }),
+      this.prisma.lease.count({
+        where: {
+          ...leaseBase,
+          status: 'active',
+          endDate: { gte: today, lte: renewalEnd },
+        },
+      }),
+      this.prisma.lease.findMany({
+        where: leaseBase,
+        orderBy: { updatedAt: 'desc' },
+        take: 80,
+        include: this.leaseInclude(),
+      }),
+      this.prisma.lease.findMany({
+        where: {
+          ...leaseBase,
+          status: 'active',
+          endDate: { gte: today, lte: renewalEnd },
+        },
+        orderBy: { endDate: 'asc' },
+        take: 6,
+        include: this.leaseInclude(),
+      }),
+    ]);
+
+    const statusMap = new Map(
+      statusGroups.map((row) => [row.status, row._count.status]),
+    );
+    const occupiedUnits = statusMap.get('active') ?? 0;
+    const pendingMoveIns = statusMap.get('draft') ?? 0;
+    const vacantEstimate = Math.max(totalUnits - occupiedUnits, 0);
+    const monthlyRent = Number(monthlyRentAgg._sum.rentAmount ?? 0);
+    const occupancyRate =
+      totalUnits > 0 ? Math.round((occupiedUnits / totalUnits) * 100) : null;
+
+    const statuses = ['draft', 'active', 'expired', 'terminated'] as const;
+    const statusCounts = statuses.map((status) => ({
+      status,
+      count: statusMap.get(status) ?? 0,
+    }));
+
+    const occupancyBreakdown = [
+      { name: 'Occupied', count: occupiedUnits, fill: '#16a34a' },
+      { name: 'Pending move-in', count: pendingMoveIns, fill: '#f59e0b' },
+      { name: 'Vacant', count: vacantEstimate, fill: '#94a3b8' },
+    ];
+
+    const trendBuckets: Array<{ date: string; label: string; count: number }> =
+      [];
+    for (let offset = 13; offset >= 0; offset -= 1) {
+      const date = new Date(today);
+      date.setDate(today.getDate() - offset);
+      const iso = date.toISOString().slice(0, 10);
+      trendBuckets.push({
+        date: iso,
+        label: date.toLocaleDateString(undefined, {
+          month: 'short',
+          day: 'numeric',
+        }),
+        count: 0,
+      });
+    }
+    const trendLookup = new Map(
+      trendBuckets.map((bucket) => [bucket.date, bucket]),
+    );
+
+    const recentActivities: Array<{
+      id: string;
+      at: string;
+      kind: 'activated' | 'draft' | 'terminated' | 'renewal';
+      title: string;
+      detail: string;
+    }> = [];
+
+    for (const lease of recentLeaseRows) {
+      const summary = this.toLeaseSummary(lease as LeaseWithRelations);
+      const detail = `${summary.residentName} · Unit ${summary.unitNumber}`;
+
+      if (summary.signedAt) {
+        const day = new Date(summary.signedAt).toISOString().slice(0, 10);
+        const bucket = trendLookup.get(day);
+        if (bucket) bucket.count += 1;
+        recentActivities.push({
+          id: `${summary.id}-activated`,
+          at: summary.signedAt,
+          kind: 'activated',
+          title: 'Lease activated',
+          detail,
+        });
+      }
+      if (summary.status === 'draft') {
+        const bucket = trendLookup.get(summary.startDate);
+        if (bucket) bucket.count += 1;
+        recentActivities.push({
+          id: `${summary.id}-draft`,
+          at: `${summary.startDate}T12:00:00.000Z`,
+          kind: 'draft',
+          title: 'Draft lease created',
+          detail,
+        });
+      }
+      if (summary.status === 'terminated') {
+        const at = summary.endDate
+          ? `${summary.endDate}T12:00:00.000Z`
+          : `${summary.startDate}T12:00:00.000Z`;
+        if (summary.endDate) {
+          const bucket = trendLookup.get(summary.endDate);
+          if (bucket) bucket.count += 1;
+        }
+        recentActivities.push({
+          id: `${summary.id}-terminated`,
+          at,
+          kind: 'terminated',
+          title: 'Lease terminated',
+          detail,
+        });
+      }
+      if (
+        summary.status === 'active' &&
+        summary.endDate &&
+        summary.endDate >= today.toISOString().slice(0, 10) &&
+        summary.endDate <= renewalEnd.toISOString().slice(0, 10)
+      ) {
+        recentActivities.push({
+          id: `${summary.id}-renewal`,
+          at: `${summary.endDate}T12:00:00.000Z`,
+          kind: 'renewal',
+          title: 'Renewal due soon',
+          detail,
+        });
+      }
+    }
+
+    recentActivities.sort(
+      (a, b) => new Date(b.at).getTime() - new Date(a.at).getTime(),
+    );
+
+    return {
+      tenantCount,
+      tenantsWithLeases,
+      totalUnits,
+      occupiedUnits,
+      pendingMoveIns,
+      vacantEstimate,
+      renewalsDue,
+      monthlyRent,
+      occupancyRate,
+      statusCounts,
+      occupancyBreakdown,
+      activityTrend: trendBuckets,
+      recentActivities: recentActivities.slice(0, 12),
+      upcomingRenewals: upcomingRows.map((lease) =>
+        this.toLeaseSummary(lease as LeaseWithRelations),
+      ),
+    };
+  }
+
   async createLease(tenantId: string, input: CreateLeaseInput) {
     await this.requireUnit(tenantId, input.unitId);
     await this.requireResident(tenantId, input.residentId);

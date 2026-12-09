@@ -3,6 +3,11 @@
 import { useMemo } from 'react';
 
 import {
+  chatMessagesPollInterval,
+  chatRoomsPollInterval,
+  chatUnreadPollInterval,
+} from './chat-realtime';
+import {
   AddonCatalogItemDto,
   AddonRegistrySnapshotDto,
   AddonSubscriptionDto,
@@ -12,6 +17,8 @@ import {
   ChatMessageDto,
   ChatRoomDto,
   ChatUnreadSummaryDto,
+  TenancyOverviewDto,
+  WorkspaceOverviewDto,
   InAppNotificationDto,
   InAppNotificationListDto,
   PropertyAgentAssignmentDto,
@@ -968,6 +975,7 @@ export function useCreateLease() {
       getApiClient().post<LeaseDto>('/leases', input),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['leases'] });
+      queryClient.invalidateQueries({ queryKey: ['tenancy', 'overview'] });
       queryClient.invalidateQueries({ queryKey: ['residents'] });
       queryClient.invalidateQueries({ queryKey: ['building-units'] });
     },
@@ -982,6 +990,7 @@ export function useUpdateLease() {
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: ['leases'] });
       queryClient.invalidateQueries({ queryKey: ['leases', variables.id] });
+      queryClient.invalidateQueries({ queryKey: ['tenancy', 'overview'] });
     },
   });
 }
@@ -993,6 +1002,7 @@ export function useActivateLease() {
       getApiClient().post<LeaseDto>(`/leases/${id}/activate`, {}),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['leases'] });
+      queryClient.invalidateQueries({ queryKey: ['tenancy', 'overview'] });
       queryClient.invalidateQueries({ queryKey: ['residents'] });
       queryClient.invalidateQueries({ queryKey: ['building-units'] });
       queryClient.invalidateQueries({ queryKey: ['properties'] });
@@ -1007,6 +1017,7 @@ export function useTerminateLease() {
       getApiClient().post<LeaseDto>(`/leases/${id}/terminate`, {}),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['leases'] });
+      queryClient.invalidateQueries({ queryKey: ['tenancy', 'overview'] });
       queryClient.invalidateQueries({ queryKey: ['residents'] });
       queryClient.invalidateQueries({ queryKey: ['building-units'] });
       queryClient.invalidateQueries({ queryKey: ['properties'] });
@@ -1021,6 +1032,7 @@ export function useCancelLease() {
       getApiClient().post<LeaseDto>(`/leases/${id}/cancel`, {}),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['leases'] });
+      queryClient.invalidateQueries({ queryKey: ['tenancy', 'overview'] });
     },
   });
 }
@@ -1068,6 +1080,27 @@ export function useCreateLeasePayment() {
       });
       queryClient.invalidateQueries({ queryKey: ['accounting-postings'] });
     },
+  });
+}
+
+export function useTenancyOverview(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['tenancy', 'overview'],
+    queryFn: () => getApiClient().get<TenancyOverviewDto>('/tenancy/overview'),
+    enabled: canFetch,
+    staleTime: 30_000,
+  });
+}
+
+export function useWorkspaceOverview(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['workspace', 'overview'],
+    queryFn: () =>
+      getApiClient().get<WorkspaceOverviewDto>('/workspace/overview'),
+    enabled: canFetch,
+    staleTime: 30_000,
   });
 }
 
@@ -6234,28 +6267,95 @@ export function useUploadTenantMediaFiles() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (input: {
+    mutationFn: async (input: {
       files: File[];
       folderId?: string | null;
       fileNames?: string[];
       onUploadProgress?: (percent: number) => void;
     }) => {
-      const formData = new FormData();
-      for (const file of input.files) {
-        formData.append('files', file);
+      const client = getApiClient();
+      const displayNames =
+        input.fileNames?.map((name) => name.trim()).filter(Boolean) ?? [];
+
+      let prepared: {
+        folderId: string | null;
+        uploads: Array<{
+          fileName: string;
+          mimeType: string;
+          fileSize: number;
+          filePath: string;
+          uploadUrl: string;
+        }>;
+      } | null = null;
+
+      try {
+        prepared = await client.post('/media/storage/files/presign', {
+          folderId: input.folderId ?? null,
+          files: input.files.map((file, index) => ({
+            fileName: displayNames[index] || file.name,
+            contentType: file.type || 'application/octet-stream',
+            size: file.size,
+          })),
+        });
+      } catch {
+        prepared = null;
       }
-      if (input.fileNames?.length) {
-        formData.append('fileNames', JSON.stringify(input.fileNames));
+
+      if (!prepared) {
+        const formData = new FormData();
+        for (const file of input.files) {
+          formData.append('files', file);
+        }
+        if (displayNames.length) {
+          formData.append('fileNames', JSON.stringify(displayNames));
+        }
+        const params = new URLSearchParams();
+        if (input.folderId) {
+          params.set('folderId', input.folderId);
+        }
+        const query = params.toString();
+        return client.postForm<HrEmployeeMediaFileDto[]>(
+          `/media/storage/files${query ? `?${query}` : ''}`,
+          formData,
+          { onUploadProgress: input.onUploadProgress },
+        );
       }
-      const params = new URLSearchParams();
-      if (input.folderId) {
-        params.set('folderId', input.folderId);
-      }
-      const query = params.toString();
-      return getApiClient().postForm<HrEmployeeMediaFileDto[]>(
-        `/media/storage/files${query ? `?${query}` : ''}`,
-        formData,
-        { onUploadProgress: input.onUploadProgress },
+
+      let completed = 0;
+      await Promise.all(
+        prepared.uploads.map(async (upload, index) => {
+          const file = input.files[index];
+          if (!file) {
+            throw new Error('Missing file for presigned upload');
+          }
+          const response = await fetch(upload.uploadUrl, {
+            method: 'PUT',
+            body: file,
+            headers: {
+              'Content-Type': upload.mimeType,
+            },
+          });
+          if (!response.ok) {
+            throw new Error(`Direct upload failed (${response.status})`);
+          }
+          completed += 1;
+          input.onUploadProgress?.(
+            Math.round((completed / prepared!.uploads.length) * 100),
+          );
+        }),
+      );
+
+      return client.post<HrEmployeeMediaFileDto[]>(
+        '/media/storage/files/complete',
+        {
+          folderId: input.folderId ?? null,
+          files: prepared.uploads.map((upload, index) => ({
+            filePath: upload.filePath,
+            fileName: displayNames[index] || upload.fileName,
+            contentType: upload.mimeType,
+            size: upload.fileSize,
+          })),
+        },
       );
     },
     onSuccess: async () => {
@@ -7403,7 +7503,7 @@ export function useChatRooms(enabled = true) {
         trackProgress: false,
       }),
     enabled: canFetch,
-    refetchInterval: 15_000,
+    refetchInterval: () => chatRoomsPollInterval(),
     refetchOnWindowFocus: false,
   });
 }
@@ -7426,7 +7526,7 @@ export function useChatUnreadSummary(enabled = true) {
         trackProgress: false,
       }),
     enabled: canFetch,
-    refetchInterval: 20_000,
+    refetchInterval: () => chatUnreadPollInterval(),
     refetchOnWindowFocus: false,
   });
 }
@@ -7441,7 +7541,7 @@ export function useChatMessages(roomId: string | null, enabled = true) {
         { trackProgress: false },
       ),
     enabled: canFetch,
-    refetchInterval: 10_000,
+    refetchInterval: () => chatMessagesPollInterval(),
     refetchOnWindowFocus: false,
   });
 }

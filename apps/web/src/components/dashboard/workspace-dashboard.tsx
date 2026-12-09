@@ -1,11 +1,6 @@
 'use client';
 
 import {
-  useAccountingOverview,
-  useAccountingPendingPostingsSummary,
-  useAgentsOverview,
-  useCrmInvoiceStats,
-  useCrmStats,
   useHasAccountingAddon,
   useHasAgentsAddon,
   useHasCrmAddon,
@@ -14,13 +9,7 @@ import {
   useHasPayrollAddon,
   useHasProjectsAddon,
   useHasPropertiesAddon,
-  useHrOverview,
-  useLeaveOverview,
-  usePayrollOverview,
-  usePropertyListingStats,
-  usePropertyOwnershipOverview,
-  usePropertyStatusStats,
-  useProjectsOverview,
+  useWorkspaceOverview,
 } from '@saas/hooks';
 import { PageHeader } from '@saas/navigation';
 import { useAuth } from '@saas/web-auth';
@@ -136,20 +125,20 @@ export function WorkspaceDashboard() {
   const { hasPayroll } = useHasPayrollAddon();
   const { hasLeave } = useHasLeaveAddon();
   const { hasAgents } = useHasAgentsAddon();
+  const { data, isLoading } = useWorkspaceOverview();
 
-  const propertiesQuery = usePropertyStatusStats(hasProperties);
-  const listingsQuery = usePropertyListingStats(hasProperties);
-  const ownershipQuery = usePropertyOwnershipOverview();
-  const crmQuery = useCrmStats(hasCrm);
-  const invoicesQuery = useCrmInvoiceStats(undefined, hasCrm);
-  const hrQuery = useHrOverview(hasHr);
-  const leaveQuery = useLeaveOverview(hasLeave);
-  const accountingQuery = useAccountingOverview(hasAccounting);
-  const pendingPostingsQuery =
-    useAccountingPendingPostingsSummary(hasAccounting);
-  const projectsQuery = useProjectsOverview(undefined, hasProjects);
-  const payrollQuery = usePayrollOverview(hasPayroll);
-  const agentsQuery = useAgentsOverview(hasAgents);
+  const properties = data?.properties;
+  const listings = data?.listings;
+  const ownership = data?.ownership;
+  const crm = data?.crm;
+  const invoices = data?.invoices;
+  const hr = data?.hr;
+  const leave = data?.leave;
+  const accounting = data?.accounting;
+  const pendingPostings = data?.pendingPostings;
+  const projects = data?.projects;
+  const payroll = data?.payroll;
+  const agents = data?.agents;
 
   const displayName = user?.firstName
     ? `${user.firstName} ${user.lastName ?? ''}`.trim()
@@ -162,24 +151,17 @@ export function WorkspaceDashboard() {
   });
   const greeting = `${greetingForHour(new Date().getHours())}, ${displayName}`;
 
-  const propertiesLoading =
-    propertiesQuery.isLoading || listingsQuery.isLoading;
-  const crmLoading = crmQuery.isLoading || invoicesQuery.isLoading;
-  const peopleLoading = hrQuery.isLoading || leaveQuery.isLoading;
-  const financeLoading =
-    accountingQuery.isLoading || pendingPostingsQuery.isLoading;
-
-  const publishedListings = listingsQuery.data?.published ?? 0;
-  const openLeads = crmQuery.data?.openLeads ?? 0;
-  const overdueInvoices = invoicesQuery.data?.overdueCount ?? 0;
-  const onLeaveToday = leaveQuery.data?.onLeaveToday ?? 0;
+  const publishedListings = listings?.published ?? 0;
+  const openLeads = crm?.openLeads ?? 0;
+  const overdueInvoices = invoices?.overdueCount ?? 0;
+  const onLeaveToday = leave?.onLeaveToday ?? 0;
 
   const attention = [
-    hasLeave && (leaveQuery.data?.pendingCount ?? 0) > 0
+    hasLeave && (leave?.pendingCount ?? 0) > 0
       ? {
           href: '/dashboard/leave/approvals',
           label: 'Leave waiting for approval',
-          value: leaveQuery.data?.pendingCount ?? 0,
+          value: leave?.pendingCount ?? 0,
         }
       : null,
     hasCrm && overdueInvoices > 0
@@ -189,51 +171,51 @@ export function WorkspaceDashboard() {
           value: overdueInvoices,
         }
       : null,
-    hasProjects && (projectsQuery.data?.overdueTasks ?? 0) > 0
+    hasProjects && (projects?.overdueTasks ?? 0) > 0
       ? {
           href: '/dashboard/projects/board',
           label: 'Overdue project tasks',
-          value: projectsQuery.data?.overdueTasks ?? 0,
+          value: projects?.overdueTasks ?? 0,
         }
       : null,
-    hasAccounting && (accountingQuery.data?.unmatchedBankTransactions ?? 0) > 0
+    hasAccounting && (accounting?.unmatchedBankTransactions ?? 0) > 0
       ? {
           href: '/dashboard/accounting/reconciliation',
           label: 'Unmatched bank transactions',
-          value: accountingQuery.data?.unmatchedBankTransactions ?? 0,
+          value: accounting?.unmatchedBankTransactions ?? 0,
         }
       : null,
-    hasAccounting && (pendingPostingsQuery.data?.totalCount ?? 0) > 0
+    hasAccounting && (pendingPostings?.totalCount ?? 0) > 0
       ? {
           href: '/dashboard/accounting/postings',
           label: 'Pending ledger postings',
-          value: pendingPostingsQuery.data?.totalCount ?? 0,
+          value: pendingPostings?.totalCount ?? 0,
         }
       : null,
-    hasPayroll && (payrollQuery.data?.pendingRuns ?? 0) > 0
+    hasPayroll && (payroll?.pendingRuns ?? 0) > 0
       ? {
           href: '/dashboard/payroll/runs',
           label: 'Payroll runs to process',
-          value: payrollQuery.data?.pendingRuns ?? 0,
+          value: payroll?.pendingRuns ?? 0,
         }
       : null,
-    hasProperties && (listingsQuery.data?.expiringSoon ?? 0) > 0
+    hasProperties && (listings?.expiringSoon ?? 0) > 0
       ? {
           href: '/dashboard/properties/listing',
           label: 'Listings expiring soon',
-          value: listingsQuery.data?.expiringSoon ?? 0,
+          value: listings?.expiringSoon ?? 0,
         }
       : null,
-    hasProperties && (ownershipQuery.data?.pendingRequests ?? 0) > 0
+    hasProperties && (ownership?.pendingRequests ?? 0) > 0
       ? {
           href: '/dashboard/properties/ownership',
           label: 'Ownership requests pending',
-          value: ownershipQuery.data?.pendingRequests ?? 0,
+          value: ownership?.pendingRequests ?? 0,
         }
       : null,
   ].filter((item): item is NonNullable<typeof item> => Boolean(item));
 
-  const recentLeads = crmQuery.data?.recentLeads?.slice(0, 6) ?? [];
+  const recentLeads = crm?.recentLeads?.slice(0, 6) ?? [];
 
   return (
     <>
@@ -295,7 +277,7 @@ export function WorkspaceDashboard() {
           <Link href="/dashboard/properties" className="block h-full">
             <ColorStatCard
               label="Properties"
-              value={dash(propertiesQuery.data?.total, propertiesLoading)}
+              value={dash(properties?.total, isLoading)}
               hint={`${publishedListings} published listings`}
               color="blue"
               icon={<Building2 className="h-5 w-5" />}
@@ -307,10 +289,10 @@ export function WorkspaceDashboard() {
             <ColorStatCard
               label="Pipeline value"
               value={
-                crmLoading ? (
+                isLoading ? (
                   '—'
                 ) : (
-                  <CurrencyDisplay amount={crmQuery.data?.pipelineValue ?? 0} />
+                  <CurrencyDisplay amount={crm?.pipelineValue ?? 0} />
                 )
               }
               hint={`${openLeads} open leads`}
@@ -324,12 +306,10 @@ export function WorkspaceDashboard() {
             <ColorStatCard
               label="Outstanding invoices"
               value={
-                crmLoading ? (
+                isLoading ? (
                   '—'
                 ) : (
-                  <CurrencyDisplay
-                    amount={invoicesQuery.data?.outstandingAmount ?? 0}
-                  />
+                  <CurrencyDisplay amount={invoices?.outstandingAmount ?? 0} />
                 )
               }
               hint={`${overdueInvoices} overdue`}
@@ -342,11 +322,11 @@ export function WorkspaceDashboard() {
           <Link href="/dashboard/hr" className="block h-full">
             <ColorStatCard
               label="Active employees"
-              value={dash(hrQuery.data?.activeEmployees, peopleLoading)}
+              value={dash(hr?.activeEmployees, isLoading)}
               hint={
                 hasLeave
                   ? `${onLeaveToday} on leave today`
-                  : `${hrQuery.data?.totalDepartments ?? 0} departments`
+                  : `${hr?.totalDepartments ?? 0} departments`
               }
               color="emerald"
               icon={<Users className="h-5 w-5" />}
@@ -418,25 +398,19 @@ export function WorkspaceDashboard() {
             stats={[
               {
                 label: 'Portfolio',
-                value: dash(propertiesQuery.data?.total, propertiesLoading),
+                value: dash(properties?.total, isLoading),
               },
               {
                 label: 'Listings',
-                value: dash(listingsQuery.data?.total, listingsQuery.isLoading),
+                value: dash(listings?.total, isLoading),
               },
               {
                 label: 'Owners',
-                value: dash(
-                  ownershipQuery.data?.ownerCount,
-                  ownershipQuery.isLoading,
-                ),
+                value: dash(ownership?.ownerCount, isLoading),
               },
               {
                 label: 'Co-owned',
-                value: dash(
-                  ownershipQuery.data?.coOwnedProperties,
-                  ownershipQuery.isLoading,
-                ),
+                value: dash(ownership?.coOwnedProperties, isLoading),
               },
             ]}
           />
@@ -450,24 +424,19 @@ export function WorkspaceDashboard() {
             stats={[
               {
                 label: 'Open leads',
-                value: dash(crmQuery.data?.openLeads, crmQuery.isLoading),
+                value: dash(crm?.openLeads, isLoading),
               },
               {
                 label: 'Contacts',
-                value: dash(crmQuery.data?.totalContacts, crmQuery.isLoading),
+                value: dash(crm?.totalContacts, isLoading),
               },
               {
                 label: 'Win rate',
-                value: crmQuery.isLoading
-                  ? '—'
-                  : `${crmQuery.data?.winRate ?? 0}%`,
+                value: isLoading ? '—' : `${crm?.winRate ?? 0}%`,
               },
               {
                 label: 'Invoices',
-                value: dash(
-                  invoicesQuery.data?.totalInvoices,
-                  invoicesQuery.isLoading,
-                ),
+                value: dash(invoices?.totalInvoices, isLoading),
               },
             ]}
           />
@@ -481,22 +450,19 @@ export function WorkspaceDashboard() {
             stats={[
               {
                 label: 'Employees',
-                value: dash(hrQuery.data?.totalEmployees, hrQuery.isLoading),
+                value: dash(hr?.totalEmployees, isLoading),
               },
               {
                 label: 'Active',
-                value: dash(hrQuery.data?.activeEmployees, hrQuery.isLoading),
+                value: dash(hr?.activeEmployees, isLoading),
               },
               {
                 label: 'Departments',
-                value: dash(hrQuery.data?.totalDepartments, hrQuery.isLoading),
+                value: dash(hr?.totalDepartments, isLoading),
               },
               {
                 label: 'On leave',
-                value: dash(
-                  leaveQuery.data?.onLeaveToday,
-                  leaveQuery.isLoading,
-                ),
+                value: dash(leave?.onLeaveToday, isLoading),
               },
             ]}
           />
@@ -510,37 +476,27 @@ export function WorkspaceDashboard() {
             stats={[
               {
                 label: 'Assets',
-                value: financeLoading ? (
+                value: isLoading ? (
                   '—'
                 ) : (
-                  <CurrencyDisplay
-                    amount={accountingQuery.data?.totalAssets ?? 0}
-                  />
+                  <CurrencyDisplay amount={accounting?.totalAssets ?? 0} />
                 ),
               },
               {
                 label: 'Net income',
-                value: financeLoading ? (
+                value: isLoading ? (
                   '—'
                 ) : (
-                  <CurrencyDisplay
-                    amount={accountingQuery.data?.netIncome ?? 0}
-                  />
+                  <CurrencyDisplay amount={accounting?.netIncome ?? 0} />
                 ),
               },
               {
                 label: 'Posted',
-                value: dash(
-                  accountingQuery.data?.postedEntries,
-                  accountingQuery.isLoading,
-                ),
+                value: dash(accounting?.postedEntries, isLoading),
               },
               {
                 label: 'Pending',
-                value: dash(
-                  pendingPostingsQuery.data?.totalCount,
-                  pendingPostingsQuery.isLoading,
-                ),
+                value: dash(pendingPostings?.totalCount, isLoading),
               },
             ]}
           />
@@ -554,32 +510,23 @@ export function WorkspaceDashboard() {
             stats={[
               {
                 label: 'Projects',
-                value: dash(
-                  projectsQuery.data?.totalProjects,
-                  projectsQuery.isLoading,
-                ),
+                value: dash(projects?.totalProjects, isLoading),
               },
               {
                 label: 'Open tasks',
-                value: dash(
-                  projectsQuery.data?.openTasks,
-                  projectsQuery.isLoading,
-                ),
+                value: dash(projects?.openTasks, isLoading),
               },
               {
                 label: 'Overdue',
                 value: dash(
-                  (projectsQuery.data?.overdueTasks ?? 0) +
-                    (projectsQuery.data?.overdueProjects ?? 0),
-                  projectsQuery.isLoading,
+                  (projects?.overdueTasks ?? 0) +
+                    (projects?.overdueProjects ?? 0),
+                  isLoading,
                 ),
               },
               {
                 label: 'My tasks',
-                value: dash(
-                  projectsQuery.data?.myOpenTasks,
-                  projectsQuery.isLoading,
-                ),
+                value: dash(projects?.myOpenTasks, isLoading),
               },
             ]}
           />
@@ -593,33 +540,22 @@ export function WorkspaceDashboard() {
             stats={[
               {
                 label: 'Eligible',
-                value: dash(
-                  payrollQuery.data?.activeEmployees,
-                  payrollQuery.isLoading,
-                ),
+                value: dash(payroll?.activeEmployees, isLoading),
               },
               {
                 label: 'Pending runs',
-                value: dash(
-                  payrollQuery.data?.pendingRuns,
-                  payrollQuery.isLoading,
-                ),
+                value: dash(payroll?.pendingRuns, isLoading),
               },
               {
                 label: 'Paid this month',
-                value: dash(
-                  payrollQuery.data?.paidThisMonth.count,
-                  payrollQuery.isLoading,
-                ),
+                value: dash(payroll?.paidThisMonth.count, isLoading),
               },
               {
                 label: 'Net paid',
-                value: payrollQuery.isLoading ? (
+                value: isLoading ? (
                   '—'
                 ) : (
-                  <CurrencyDisplay
-                    amount={payrollQuery.data?.paidThisMonth.net ?? 0}
-                  />
+                  <CurrencyDisplay amount={payroll?.paidThisMonth.net ?? 0} />
                 ),
               },
             ]}
@@ -634,31 +570,19 @@ export function WorkspaceDashboard() {
             stats={[
               {
                 label: 'Pending',
-                value: dash(
-                  leaveQuery.data?.pendingCount,
-                  leaveQuery.isLoading,
-                ),
+                value: dash(leave?.pendingCount, isLoading),
               },
               {
                 label: 'Approved',
-                value: dash(
-                  leaveQuery.data?.approvedCount,
-                  leaveQuery.isLoading,
-                ),
+                value: dash(leave?.approvedCount, isLoading),
               },
               {
                 label: 'On leave today',
-                value: dash(
-                  leaveQuery.data?.onLeaveToday,
-                  leaveQuery.isLoading,
-                ),
+                value: dash(leave?.onLeaveToday, isLoading),
               },
               {
                 label: 'Applications',
-                value: dash(
-                  leaveQuery.data?.totalApplications,
-                  leaveQuery.isLoading,
-                ),
+                value: dash(leave?.totalApplications, isLoading),
               },
             ]}
           />
@@ -672,36 +596,28 @@ export function WorkspaceDashboard() {
             stats={[
               {
                 label: 'Active agents',
-                value: dash(
-                  agentsQuery.data?.activeAgents,
-                  agentsQuery.isLoading,
-                ),
+                value: dash(agents?.activeAgents, isLoading),
               },
               {
                 label: 'Assignments',
-                value: dash(
-                  agentsQuery.data?.activeAssignments,
-                  agentsQuery.isLoading,
-                ),
+                value: dash(agents?.activeAssignments, isLoading),
               },
               {
                 label: 'Accrued',
-                value: agentsQuery.isLoading ? (
+                value: isLoading ? (
                   '—'
                 ) : (
                   <CurrencyDisplay
-                    amount={agentsQuery.data?.accruedCommissions.total ?? 0}
+                    amount={agents?.accruedCommissions.total ?? 0}
                   />
                 ),
               },
               {
                 label: 'Paid this month',
-                value: agentsQuery.isLoading ? (
+                value: isLoading ? (
                   '—'
                 ) : (
-                  <CurrencyDisplay
-                    amount={agentsQuery.data?.paidThisMonth.total ?? 0}
-                  />
+                  <CurrencyDisplay amount={agents?.paidThisMonth.total ?? 0} />
                 ),
               },
             ]}
@@ -740,7 +656,7 @@ export function WorkspaceDashboard() {
                   </tr>
                 </thead>
                 <tbody>
-                  {crmQuery.isLoading ? (
+                  {isLoading ? (
                     <EmptyRow colSpan={4} message="Loading leads…" />
                   ) : recentLeads.length === 0 ? (
                     <EmptyRow colSpan={4} message="No leads yet" />

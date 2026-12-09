@@ -2,11 +2,13 @@ import {
   Body,
   Controller,
   Get,
+  MessageEvent,
   Param,
   ParseUUIDPipe,
   Patch,
   Post,
   Query,
+  Sse,
 } from '@nestjs/common';
 import { CurrentUser } from '@saas/auth';
 import { ZodBody } from '@saas/backend-core';
@@ -23,6 +25,8 @@ import {
   sendChatMessageSchema,
   updateChatRoomSchema,
 } from '@saas/validation';
+import { Observable } from 'rxjs';
+import { ChatRealtimeHub } from '../application/chat-realtime.hub';
 import { ChatService } from '../application/chat.service';
 import { CHAT_PERMISSIONS } from '../chat.addon';
 
@@ -30,7 +34,10 @@ import { CHAT_PERMISSIONS } from '../chat.addon';
 @RequireTenant()
 @RequireAddon(ADDON_SLUGS.CHAT)
 export class ChatController {
-  constructor(private readonly chat: ChatService) {}
+  constructor(
+    private readonly chat: ChatService,
+    private readonly realtime: ChatRealtimeHub,
+  ) {}
 
   @Get('directory')
   @RequirePermissions(CHAT_PERMISSIONS.READ)
@@ -48,6 +55,27 @@ export class ChatController {
     @CurrentUser() user: AuthenticatedUser,
   ) {
     return this.chat.unreadSummary(tenant.tenantId!, user.membershipId!);
+  }
+
+  @Sse('events')
+  @RequirePermissions(CHAT_PERMISSIONS.READ)
+  streamEvents(
+    @CurrentTenant() tenant: TenantContextData,
+  ): Observable<MessageEvent> {
+    const tenantId = tenant.tenantId!;
+    return new Observable<MessageEvent>((subscriber) => {
+      const unsubscribe = this.realtime.subscribeTenant(tenantId, (event) => {
+        subscriber.next({ data: event });
+      });
+      subscriber.next({ data: { type: 'connected', tenantId } });
+      const heartbeat = setInterval(() => {
+        subscriber.next({ type: 'ping', data: { type: 'ping' } });
+      }, 25_000);
+      return () => {
+        clearInterval(heartbeat);
+        unsubscribe();
+      };
+    });
   }
 
   @Get('rooms')

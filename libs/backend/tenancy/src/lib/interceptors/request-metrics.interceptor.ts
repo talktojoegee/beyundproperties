@@ -56,7 +56,8 @@ export class RequestMetricsInterceptor implements NestInterceptor {
           typeof (error as { status?: unknown }).status === 'number'
             ? (error as { status: number }).status
             : 500;
-        this.record(req, path, status, Date.now() - started, true);
+        // Force-log server failures only; 4xx stay on the sample rate.
+        this.record(req, path, status, Date.now() - started, status >= 500);
         return throwError(() => error);
       }),
     );
@@ -68,6 +69,7 @@ export class RequestMetricsInterceptor implements NestInterceptor {
     if (path.endsWith('/platform/health')) return true;
     if (path.includes('/platform/ops')) return true;
     if (path.includes('/platform/reports')) return true;
+    if (path.includes('/chat/events')) return true;
     return false;
   }
 

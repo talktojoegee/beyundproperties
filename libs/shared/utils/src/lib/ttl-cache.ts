@@ -31,4 +31,12 @@ export class TtlCache<T> {
       }
     }
   }
+
+  deleteWhere(predicate: (key: string) => boolean): void {
+    for (const key of this.store.keys()) {
+      if (predicate(key)) {
+        this.store.delete(key);
+      }
+    }
+  }
 }

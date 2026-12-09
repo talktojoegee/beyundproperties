@@ -26,11 +26,14 @@ import {
   PermissionDefinition,
   RoleSummary,
 } from '@saas/domain-identity';
+import { TtlCache } from '@saas/utils';
 import {
   CreateRoleInput,
   SetRolePermissionsInput,
   UpdateRoleInput,
 } from '@saas/validation';
+
+const MEMBERSHIP_AUTH_TTL_MS = 45_000;
 
 type RoleWithPermissions = Prisma.RoleGetPayload<{
   include: { permissions: { include: { permission: true } } };
@@ -38,6 +41,9 @@ type RoleWithPermissions = Prisma.RoleGetPayload<{
 
 @Injectable()
 export class RoleService implements OnModuleInit {
+  private readonly membershipAuthCache = new TtlCache<MembershipAuthorization>(
+    MEMBERSHIP_AUTH_TTL_MS,
+  );
   constructor(private readonly prisma: PrismaService) {}
 
   async onModuleInit(): Promise<void> {
@@ -120,6 +126,11 @@ export class RoleService implements OnModuleInit {
   async getMembershipAuthorization(
     membershipId: string,
   ): Promise<MembershipAuthorization> {
+    const cached = this.membershipAuthCache.get(membershipId);
+    if (cached) {
+      return cached;
+    }
+
     const userRoles = await this.prisma.userRole.findMany({
       where: { membershipId },
       include: {
@@ -146,11 +157,17 @@ export class RoleService implements OnModuleInit {
       }
     }
 
-    return {
+    const auth: MembershipAuthorization = {
       membershipId,
       roleSlugs,
       permissions: [...permissionSet].sort(),
     };
+    this.membershipAuthCache.set(membershipId, auth);
+    return auth;
+  }
+
+  invalidateMembershipAuthorization(membershipId: string): void {
+    this.membershipAuthCache.delete(membershipId);
   }
 
   async hasPermissions(
@@ -998,6 +1015,7 @@ export class RoleService implements OnModuleInit {
       create: { membershipId, roleId: effectiveRole.id },
       update: {},
     });
+    this.invalidateMembershipAuthorization(membershipId);
   }
 
   async unassignRoleFromMembership(
@@ -1052,6 +1070,7 @@ export class RoleService implements OnModuleInit {
     await this.prisma.userRole.delete({
       where: { membershipId_roleId: { membershipId, roleId } },
     });
+    this.invalidateMembershipAuthorization(membershipId);
   }
 
   private async assignRoleToActiveMemberships(

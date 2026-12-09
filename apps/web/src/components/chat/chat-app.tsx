@@ -5,6 +5,7 @@ import {
   useAddChatRoomMembers,
   useChatDirectory,
   useChatMessages,
+  useChatRealtime,
   useChatRooms,
   useCreateChatRoom,
   useMarkChatRead,
@@ -1073,6 +1074,7 @@ function ConversationPane({
 }
 
 export function ChatApp() {
+  useChatRealtime(true);
   const { data: rooms = [], isLoading } = useChatRooms();
   const { data: directory = [] } = useChatDirectory();
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);

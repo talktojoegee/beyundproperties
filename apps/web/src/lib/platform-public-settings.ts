@@ -87,7 +87,7 @@ export async function fetchPlatformPublicSettings(): Promise<PlatformPublicSetti
     const response = await fetch(
       `${base.replace(/\/$/, '')}/platform/settings`,
       {
-        cache: 'no-store',
+        next: { revalidate: 300 },
       },
     );
     if (!response.ok) {

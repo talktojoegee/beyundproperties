@@ -5,7 +5,11 @@ import {
 } from '@nestjs/common';
 import { TenantStatus } from '@saas/constants';
 import { Prisma, PrismaService } from '@saas/database';
+import { TtlCache } from '@saas/utils';
 import { UpdateTenantSettingsInput } from '@saas/validation';
+
+const TENANT_CACHE_TTL_MS = 60_000;
+const MEMBERSHIP_CACHE_TTL_MS = 45_000;
 
 export interface ResolvedTenant {
   id: string;
@@ -50,18 +54,34 @@ export interface TenantSettingsResponse {
 
 @Injectable()
 export class TenantService {
+  private readonly tenantById = new TtlCache<ResolvedTenant | null>(
+    TENANT_CACHE_TTL_MS,
+  );
+  private readonly tenantBySlug = new TtlCache<ResolvedTenant | null>(
+    TENANT_CACHE_TTL_MS,
+  );
+  private readonly membershipCache = new TtlCache<boolean>(
+    MEMBERSHIP_CACHE_TTL_MS,
+  );
+
   constructor(private readonly prisma: PrismaService) {}
 
   async findById(id: string): Promise<ResolvedTenant | null> {
+    const cached = this.tenantById.get(id);
+    if (cached !== undefined) {
+      return cached;
+    }
+
     const tenant = await this.prisma.tenant.findFirst({
       where: { id, deletedAt: null },
     });
 
-    if (!tenant) {
-      return null;
+    const resolved = tenant ? this.toResolvedTenant(tenant) : null;
+    this.tenantById.set(id, resolved);
+    if (resolved) {
+      this.tenantBySlug.set(resolved.slug, resolved);
     }
-
-    return this.toResolvedTenant(tenant);
+    return resolved;
   }
 
   async resolveById(id: string): Promise<ResolvedTenant> {
@@ -75,15 +95,22 @@ export class TenantService {
   }
 
   async findBySlug(slug: string): Promise<ResolvedTenant | null> {
-    const tenant = await this.prisma.tenant.findFirst({
-      where: { slug: slug.toLowerCase(), deletedAt: null },
-    });
-
-    if (!tenant) {
-      return null;
+    const key = slug.toLowerCase();
+    const cached = this.tenantBySlug.get(key);
+    if (cached !== undefined) {
+      return cached;
     }
 
-    return this.toResolvedTenant(tenant);
+    const tenant = await this.prisma.tenant.findFirst({
+      where: { slug: key, deletedAt: null },
+    });
+
+    const resolved = tenant ? this.toResolvedTenant(tenant) : null;
+    this.tenantBySlug.set(key, resolved);
+    if (resolved) {
+      this.tenantById.set(resolved.id, resolved);
+    }
+    return resolved;
   }
 
   async resolveForRequest(slug: string): Promise<ResolvedTenant> {
@@ -97,6 +124,12 @@ export class TenantService {
   }
 
   async verifyMembership(userId: string, tenantId: string): Promise<boolean> {
+    const key = `${userId}:${tenantId}`;
+    const cached = this.membershipCache.get(key);
+    if (cached !== undefined) {
+      return cached;
+    }
+
     const membership = await this.prisma.tenantMembership.findFirst({
       where: {
         userId,
@@ -104,9 +137,21 @@ export class TenantService {
         status: 'active',
         deletedAt: null,
       },
+      select: { id: true },
     });
 
-    return Boolean(membership);
+    const ok = Boolean(membership);
+    this.membershipCache.set(key, ok);
+    return ok;
+  }
+
+  /** Drop hot caches after tenant settings / membership mutations. */
+  invalidateTenantCache(tenantId: string, slug?: string): void {
+    this.tenantById.delete(tenantId);
+    if (slug) {
+      this.tenantBySlug.delete(slug.toLowerCase());
+    }
+    this.membershipCache.deleteWhere((key) => key.endsWith(`:${tenantId}`));
   }
 
   async getSettings(tenantId: string): Promise<TenantSettingsResponse> {
@@ -197,7 +242,11 @@ export class TenantService {
       },
     });
 
-    return this.toSettingsResponse(this.toResolvedTenant(updated));
+    const resolved = this.toResolvedTenant(updated);
+    this.invalidateTenantCache(tenantId, resolved.slug);
+    this.tenantById.set(tenantId, resolved);
+    this.tenantBySlug.set(resolved.slug, resolved);
+    return this.toSettingsResponse(resolved);
   }
 
   private toSettingsResponse(tenant: ResolvedTenant): TenantSettingsResponse {

@@ -14,7 +14,7 @@ export async function fetchLandingAddonPrices(): Promise<LandingAddonPrice[]> {
   try {
     const response = await fetch(
       `${base.replace(/\/$/, '')}/platform/addons/public`,
-      { cache: 'no-store' },
+      { next: { revalidate: 300 } },
     );
     if (!response.ok) {
       return [];

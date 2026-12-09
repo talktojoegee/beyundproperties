@@ -21,16 +21,20 @@ import { RequirePermissions, RoleService } from '@saas/permissions';
 import { CurrentTenant, RequireTenant } from '@saas/tenancy';
 import { TenantContextData } from '@saas/utils';
 import {
+  CompleteTenantMediaFilesInput,
   CreateEmployeeMediaFolderInput,
   CreateTenantMediaShareInput,
   ListTenantMediaSharesInput,
   LockEmployeeMediaInput,
+  PresignTenantMediaFilesInput,
   UpdateEmployeeMediaFolderInput,
+  completeTenantMediaFilesSchema,
   createEmployeeMediaFolderSchema,
   createTenantMediaShareSchema,
   listEmployeeMediaSchema,
   listTenantMediaSharesSchema,
   lockEmployeeMediaSchema,
+  presignTenantMediaFilesSchema,
   updateEmployeeMediaFolderSchema,
 } from '@saas/validation';
 import { TenantMediaService } from '../application/tenant-media.service';
@@ -165,6 +169,37 @@ export class TenantMediaController {
     );
   }
 
+  @Post('files/presign')
+  @RequirePermissions(MEDIA_PERMISSIONS.UPLOAD)
+  async presignFiles(
+    @CurrentTenant() tenant: TenantContextData,
+    @CurrentUser() user: AuthenticatedUser,
+    @Body(ZodBody(presignTenantMediaFilesSchema))
+    body: PresignTenantMediaFilesInput,
+  ) {
+    return this.storage.presignUploads(
+      tenant.tenantId!,
+      body,
+      await this.mediaPermissions(user),
+    );
+  }
+
+  @Post('files/complete')
+  @RequirePermissions(MEDIA_PERMISSIONS.UPLOAD)
+  async completePresignedFiles(
+    @CurrentTenant() tenant: TenantContextData,
+    @CurrentUser() user: AuthenticatedUser,
+    @Body(ZodBody(completeTenantMediaFilesSchema))
+    body: CompleteTenantMediaFilesInput,
+  ) {
+    return this.storage.completePresignedUploads(
+      tenant.tenantId!,
+      user.userId,
+      body,
+      await this.mediaPermissions(user),
+    );
+  }
+
   @Post('files')
   @RequirePermissions(MEDIA_PERMISSIONS.UPLOAD)
   @UseInterceptors(
@@ -175,7 +210,8 @@ export class TenantMediaController {
   async uploadFiles(
     @CurrentTenant() tenant: TenantContextData,
     @CurrentUser() user: AuthenticatedUser,
-    @UploadedFiles() files: Array<{
+    @UploadedFiles()
+    files: Array<{
       buffer: Buffer;
       mimetype: string;
       size: number;
@@ -249,12 +285,7 @@ export class TenantMediaController {
     @Body(ZodBody(lockEmployeeMediaSchema)) body: LockEmployeeMediaInput,
     @Query('unlockToken') unlockToken?: string,
   ) {
-    return this.storage.unlockFile(
-      tenant.tenantId!,
-      fileId,
-      body,
-      unlockToken,
-    );
+    return this.storage.unlockFile(tenant.tenantId!, fileId, body, unlockToken);
   }
 
   @Delete('files/:fileId/lock')
@@ -294,7 +325,9 @@ export class TenantMediaController {
     @CurrentUser() user: AuthenticatedUser,
     @Query() query: Record<string, string>,
   ) {
-    const parsed = listTenantMediaSharesSchema.parse(query) as ListTenantMediaSharesInput;
+    const parsed = listTenantMediaSharesSchema.parse(
+      query,
+    ) as ListTenantMediaSharesInput;
     return this.storage.listShares(
       tenant.tenantId!,
       parsed,

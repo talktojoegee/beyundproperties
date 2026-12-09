@@ -1,6 +1,7 @@
 'use client';
 
-import { useLeases, useProperties, useResidents } from '@saas/hooks';
+import { useTenancyOverview } from '@saas/hooks';
+import type { TenancyOverviewActivityDto } from '@saas/types';
 import {
   Button,
   Card,
@@ -23,33 +24,25 @@ import {
   Users,
 } from 'lucide-react';
 import Link from 'next/link';
-import { useMemo } from 'react';
 import {
   TenancyLeaseActivityLineChart,
   TenancyLeaseStatusDonutChart,
   TenancyOccupancyBarChart,
 } from './tenancy-overview-charts';
-import {
-  TenancyActivityItem,
-  buildLeaseActivityTrend,
-  buildLeaseStatusCounts,
-  buildOccupancyBreakdown,
-  buildTenancyActivities,
-  buildUpcomingRenewals,
-  formatRelativeTime,
-  sumActiveLeaseRent,
-} from './tenancy-overview-utils';
-import { daysUntilDate, formatLeaseDate, isRenewalDue } from './tenancy-shared';
+import { formatRelativeTime } from './tenancy-overview-utils';
+import { daysUntilDate, formatLeaseDate } from './tenancy-shared';
 
-const ACTIVITY_ICONS: Record<TenancyActivityItem['kind'], typeof CheckCircle2> =
-  {
-    activated: CheckCircle2,
-    draft: Clock3,
-    terminated: LogOut,
-    renewal: CalendarClock,
-  };
+const ACTIVITY_ICONS: Record<
+  TenancyOverviewActivityDto['kind'],
+  typeof CheckCircle2
+> = {
+  activated: CheckCircle2,
+  draft: Clock3,
+  terminated: LogOut,
+  renewal: CalendarClock,
+};
 
-const ACTIVITY_COLORS: Record<TenancyActivityItem['kind'], string> = {
+const ACTIVITY_COLORS: Record<TenancyOverviewActivityDto['kind'], string> = {
   activated: 'text-green-600 bg-green-50 dark:bg-green-950/40',
   draft: 'text-amber-600 bg-amber-50 dark:bg-amber-950/40',
   terminated: 'text-red-600 bg-red-50 dark:bg-red-950/40',
@@ -97,110 +90,9 @@ function OverviewSkeleton() {
 }
 
 export function TenancyOverviewPanel() {
-  const { data: residents, isLoading: residentsLoading } = useResidents({
-    page: 1,
-    limit: 100,
-  });
-  const { data: activeLeases, isLoading: activeLoading } = useLeases({
-    page: 1,
-    limit: 100,
-    status: 'active',
-  });
-  const { data: draftLeases, isLoading: draftLoading } = useLeases({
-    page: 1,
-    limit: 1,
-    status: 'draft',
-  });
-  const { data: expiredLeases, isLoading: expiredLoading } = useLeases({
-    page: 1,
-    limit: 1,
-    status: 'expired',
-  });
-  const { data: terminatedLeases, isLoading: terminatedLoading } = useLeases({
-    page: 1,
-    limit: 1,
-    status: 'terminated',
-  });
-  const { data: allLeases, isLoading: allLeasesLoading } = useLeases({
-    page: 1,
-    limit: 100,
-  });
-  const { data: properties, isLoading: propertiesLoading } = useProperties({
-    page: 1,
-    limit: 100,
-  });
+  const { data, isLoading } = useTenancyOverview();
 
-  const isLoading =
-    residentsLoading ||
-    activeLoading ||
-    draftLoading ||
-    expiredLoading ||
-    terminatedLoading ||
-    allLeasesLoading ||
-    propertiesLoading;
-
-  const metrics = useMemo(() => {
-    const tenantCount = residents?.meta.total ?? 0;
-    const occupiedUnits = activeLeases?.meta.total ?? 0;
-    const pendingMoveIns = draftLeases?.meta.total ?? 0;
-    const totalUnits =
-      properties?.data.reduce((sum, property) => sum + property.unitCount, 0) ??
-      0;
-    const vacantEstimate = Math.max(totalUnits - occupiedUnits, 0);
-    const renewalsDue =
-      activeLeases?.data.filter((lease) => isRenewalDue(lease)).length ?? 0;
-    const monthlyRent = sumActiveLeaseRent(activeLeases?.data ?? []);
-    const occupancyRate =
-      totalUnits > 0 ? Math.round((occupiedUnits / totalUnits) * 100) : null;
-
-    const statusCounts = buildLeaseStatusCounts({
-      draft: draftLeases?.meta.total ?? 0,
-      active: occupiedUnits,
-      expired: expiredLeases?.meta.total ?? 0,
-      terminated: terminatedLeases?.meta.total ?? 0,
-    });
-
-    const occupancyBreakdown = buildOccupancyBreakdown({
-      occupied: occupiedUnits,
-      pendingMoveIn: pendingMoveIns,
-      vacant: vacantEstimate,
-    });
-
-    const activityTrend = buildLeaseActivityTrend(allLeases?.data ?? []);
-    const recentActivities = buildTenancyActivities(allLeases?.data ?? []);
-    const upcomingRenewals = buildUpcomingRenewals(activeLeases?.data ?? []);
-
-    const tenantsWithLeases =
-      residents?.data.filter((resident) => resident.activeLeases > 0).length ??
-      0;
-
-    return {
-      tenantCount,
-      occupiedUnits,
-      pendingMoveIns,
-      vacantEstimate,
-      renewalsDue,
-      monthlyRent,
-      occupancyRate,
-      statusCounts,
-      occupancyBreakdown,
-      activityTrend,
-      recentActivities,
-      upcomingRenewals,
-      tenantsWithLeases,
-      totalUnits,
-    };
-  }, [
-    residents,
-    activeLeases,
-    draftLeases,
-    expiredLeases,
-    terminatedLeases,
-    allLeases,
-    properties,
-  ]);
-
-  if (isLoading) {
+  if (isLoading || !data) {
     return <OverviewSkeleton />;
   }
 
@@ -219,7 +111,7 @@ export function TenancyOverviewPanel() {
     upcomingRenewals,
     tenantsWithLeases,
     totalUnits,
-  } = metrics;
+  } = data;
 
   return (
     <div className="space-y-6">

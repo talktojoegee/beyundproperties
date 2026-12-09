@@ -39,6 +39,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { SentryContextInterceptor } from './sentry-context.interceptor';
+import { WorkspaceModule } from '../workspace/workspace.module';
 
 function resolveEnvPath(relativeFromApiDist: string): string {
   if (require.main?.filename) {
@@ -93,6 +94,7 @@ function resolveEnvPath(relativeFromApiDist: string): string {
     InAppNotificationsHttpModule,
     FeatureLeasesModule,
     FeaturePropertiesModule,
+    WorkspaceModule,
   ],
   controllers: [AppController],
   providers: [
