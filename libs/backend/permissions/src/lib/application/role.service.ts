@@ -165,11 +165,38 @@ export class RoleService implements OnModuleInit {
     const auth = await this.getMembershipAuthorization(membershipId);
     const granted = new Set(auth.permissions);
 
-    if (mode === 'any') {
-      return required.some((p) => granted.has(p));
+    const satisfies = (permissions: Set<string>) =>
+      mode === 'any'
+        ? required.some((slug) => permissions.has(slug))
+        : required.every((slug) => permissions.has(slug));
+
+    if (satisfies(granted)) {
+      return true;
     }
 
-    return required.every((p) => granted.has(p));
+    // Tenant owners should have every permission for core modules and active
+    // addons, even when addon roles were not linked (e.g. addon installed after
+    // signup, or role links out of sync).
+    if (auth.roleSlugs.includes(SYSTEM_ROLES.TENANT_OWNER)) {
+      const membership = await this.prisma.tenantMembership.findFirst({
+        where: { id: membershipId, deletedAt: null },
+        select: { tenantId: true },
+      });
+      if (membership) {
+        const assignable = await this.listAssignablePermissionCatalog(
+          membership.tenantId,
+        );
+        const ownerEffective = new Set([
+          ...granted,
+          ...assignable.map((permission) => permission.slug),
+        ]);
+        if (satisfies(ownerEffective)) {
+          return true;
+        }
+      }
+    }
+
+    return false;
   }
 
   async listPermissionCatalog(): Promise<PermissionDefinition[]> {
@@ -800,7 +827,7 @@ export class RoleService implements OnModuleInit {
       await this.assignSystemRoleBySlug(membershipId, SYSTEM_ROLES.EMPLOYEE);
     }
 
-    if (options?.grantActiveAddons) {
+    if (owner || options?.grantActiveAddons) {
       await this.grantActiveAddonRolesToMembership(membershipId, tenantId);
     }
   }

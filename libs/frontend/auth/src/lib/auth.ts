@@ -15,7 +15,7 @@ import { ApiErrorResponse, ApiSuccessResponse, AuthSession } from '@saas/types';
 import {
   ForgotPasswordInput,
   LoginInput,
-  RegisterInput,
+  RegisterApiInput,
   ResetPasswordInput,
 } from '@saas/validation';
 import {
@@ -168,7 +168,7 @@ export async function login(input: LoginInput): Promise<AuthSession> {
   return applied;
 }
 
-export async function register(input: RegisterInput): Promise<AuthSession> {
+export async function register(input: RegisterApiInput): Promise<AuthSession> {
   const session = await getApiClient().post<AuthSession>(
     '/auth/register',
     input,

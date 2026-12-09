@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  useAgentsStats,
   useCreatePropertyAgentPayout,
   useMarkPropertyAgentPayoutPaid,
   usePropertyAgentCommissions,
@@ -13,6 +14,7 @@ import { Plus, Wallet } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { AgentPayoutCard } from './agent-payout-card';
 import { formatAgentMoney } from './agents-shared';
+import { AgentsPayoutsStatCards } from './agents-section-stat-cards';
 
 export function AgentsPayoutsPanel() {
   const [page, setPage] = useState(1);
@@ -34,6 +36,12 @@ export function AgentsPayoutsPanel() {
   );
   const createPayout = useCreatePropertyAgentPayout();
   const markPaid = useMarkPropertyAgentPayoutPaid();
+  const { data: stats, isPending: statsPending } = useAgentsStats();
+
+  function selectStatus(next: string) {
+    setStatus(next);
+    setPage(1);
+  }
 
   const approvedForAgent = useMemo(
     () =>
@@ -63,6 +71,13 @@ export function AgentsPayoutsPanel() {
 
   return (
     <div className="space-y-6">
+      <AgentsPayoutsStatCards
+        stats={stats}
+        loading={statsPending && !stats}
+        activeFilter={status}
+        onFilterChange={selectStatus}
+        formatMoney={(value) => formatAgentMoney(value)}
+      />
       <div className="flex flex-wrap items-end gap-3">
         <div className="w-44">
           <SearchableSelect

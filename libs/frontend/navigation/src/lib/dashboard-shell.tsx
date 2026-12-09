@@ -19,6 +19,7 @@ import {
   AppNavChild,
   AppNavItem,
   buildNavSections,
+  ensurePropertiesSectionNavigation,
   enrichAddonNavigation,
   enrichInstalledDedicatedAddonNavigation,
   filterNavByAddonEntitlements,
@@ -27,6 +28,7 @@ import {
   resolveNavIcon,
 } from './nav-utils';
 import {
+  buildActiveAddonSlugSet,
   clearPendingAddonTour,
   getPendingAddonTour,
   isReadableAddonEntitlement,
@@ -183,12 +185,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   }, [registry?.navigation, refetchPermissions]);
 
   const installedAddonSlugs = useMemo(
-    () =>
-      new Set(
-        (installedAddons ?? [])
-          .filter((addon) => isReadableAddonEntitlement(addon))
-          .map((addon) => addon.addonSlug),
-      ),
+    () => buildActiveAddonSlugSet(installedAddons ?? []),
     [installedAddons],
   );
 
@@ -227,9 +224,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
 
     const activeAddon = (installedAddons ?? []).find(
       (addon) =>
-        addon.addonSlug === pendingSlug &&
-        isReadableAddonEntitlement(addon) &&
-        addon.status === 'active',
+        addon.addonSlug === pendingSlug && isReadableAddonEntitlement(addon),
     );
 
     if (!activeAddon) {
@@ -266,10 +261,14 @@ export function DashboardShell({ children }: { children: ReactNode }) {
 
   const addonItems = useMemo<AppNavItem[]>(() => {
     try {
+      const navigationBase = ensurePropertiesSectionNavigation(
+        registry?.navigation ?? [],
+        installedAddonSlugs,
+      );
       const filtered = filterNavByPermissions(
         filterNavByAddonEntitlements(
           enrichInstalledDedicatedAddonNavigation(
-            enrichAddonNavigation(registry?.navigation ?? []),
+            enrichAddonNavigation(navigationBase),
             installedAddonSlugs,
           ),
           installedAddonSlugs,

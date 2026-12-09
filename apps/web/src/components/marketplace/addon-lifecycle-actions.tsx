@@ -123,7 +123,11 @@ export function AddonLifecycleActions({
     }
     try {
       await activateAddon.mutateAsync(addon.slug);
-      onBanner(`${addon.name} activated — it will appear in your sidebar.`);
+      onBanner(
+        placement
+          ? `${addon.name} activated — in the sidebar, open Properties → ${placement.split(' → ').pop()?.trim() ?? addon.name}.`
+          : `${addon.name} activated — it will appear in your sidebar.`,
+      );
     } catch (err) {
       onError(err instanceof ApiError ? err.message : 'Activation failed.');
     }

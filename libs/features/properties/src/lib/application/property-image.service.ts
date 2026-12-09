@@ -8,16 +8,22 @@ import {
   MAX_PROPERTY_IMAGE_SIZE_BYTES,
   MAX_PROPERTY_IMAGES,
 } from '@saas/constants';
+import { randomUUID } from 'crypto';
+import { mkdir, readFile, writeFile } from 'fs/promises';
+import * as path from 'path';
 
 const ALLOWED_MIME_TYPES = new Set([
   'image/jpeg',
+  'image/jpg',
+  'image/pjpeg',
   'image/png',
   'image/webp',
   'image/gif',
 ]);
 
 export interface UploadedImageFile {
-  buffer: Buffer;
+  buffer?: Buffer;
+  path?: string;
   mimetype: string;
   size: number;
   originalname: string;
@@ -71,25 +77,19 @@ export class PropertyImageService {
         );
       }
 
-      const stored = await this.objectStorage.putTenantObject(
+      const buffer = await this.readUploadBuffer(file);
+      const filePath = await this.persistPropertyImage(
         tenantId,
-        'properties',
-        {
-          buffer: file.buffer,
-          contentType: file.mimetype,
-          originalName: file.originalname,
-        },
-        {
-          extraSegments: [propertyId],
-          fallbackExt: '.jpg',
-        },
+        propertyId,
+        file,
+        buffer,
       );
 
       const image = await this.prisma.propertyImage.create({
         data: {
           tenantId,
           propertyId,
-          filePath: stored.filePath,
+          filePath,
           fileName: file.originalname,
           sortOrder,
           isPrimary: existingCount === 0 && sortOrder === 0,
@@ -101,6 +101,73 @@ export class PropertyImageService {
     }
 
     return created;
+  }
+
+  private async readUploadBuffer(file: UploadedImageFile): Promise<Buffer> {
+    if (file.buffer?.length) {
+      return file.buffer;
+    }
+    if (file.path) {
+      return readFile(file.path);
+    }
+    throw new BadRequestException('Empty file upload');
+  }
+
+  private async persistPropertyImage(
+    tenantId: string,
+    propertyId: string,
+    file: UploadedImageFile,
+    buffer: Buffer,
+  ): Promise<string> {
+    try {
+      if (this.objectStorage.isConfigured()) {
+        const stored = await this.objectStorage.putTenantObject(
+          tenantId,
+          'properties',
+          {
+            buffer,
+            contentType: file.mimetype,
+            originalName: file.originalname,
+          },
+          {
+            extraSegments: [propertyId],
+            fallbackExt: '.jpg',
+          },
+        );
+        return stored.filePath;
+      }
+    } catch {
+      // Fall back to local uploads (dev / transient S3 errors).
+    }
+
+    const extension =
+      path.extname(file.originalname).slice(0, 8) ||
+      this.extensionForMime(file.mimetype);
+    const relative = path
+      .join(tenantId, propertyId, `${randomUUID()}${extension}`)
+      .replace(/\\/g, '/');
+    const absolute = path.resolve(
+      process.cwd(),
+      'uploads',
+      'properties',
+      relative,
+    );
+    await mkdir(path.dirname(absolute), { recursive: true });
+    await writeFile(absolute, buffer);
+    return relative;
+  }
+
+  private extensionForMime(mimetype: string): string {
+    switch (mimetype) {
+      case 'image/png':
+        return '.png';
+      case 'image/webp':
+        return '.webp';
+      case 'image/gif':
+        return '.gif';
+      default:
+        return '.jpg';
+    }
   }
 
   toImageSummary(image: {

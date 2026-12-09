@@ -1,7 +1,9 @@
 'use client';
 
 import { ApiError } from '@saas/api-client';
+import { ADDON_SLUGS } from '@saas/constants';
 import {
+  useAddonAccess,
   useCreatePropertyEstate,
   usePropertyEstatesAll,
 } from '@saas/hooks';
@@ -157,24 +159,35 @@ export function PropertyEstateField({
   setValue: UseFormSetValue<CreatePropertyInput>;
 }) {
   const queryClient = useQueryClient();
+  const { hasAccess: hasEstatesAddon, isLoading: estatesAccessLoading } =
+    useAddonAccess(ADDON_SLUGS.ESTATES);
   const {
     data: estates,
     isLoading: estatesLoading,
     isError: estatesError,
     error: estatesLoadError,
     refetch: refetchEstates,
-  } = usePropertyEstatesAll();
+  } = usePropertyEstatesAll(hasEstatesAddon);
   const createEstate = useCreatePropertyEstate();
   const [dialogOpen, setDialogOpen] = useState(false);
 
+  if (!estatesAccessLoading && !hasEstatesAddon) {
+    return null;
+  }
+
   const estateSelectOptions = [
-    { value: '', label: 'No estate / community', description: 'Leave unassigned' },
+    {
+      value: '',
+      label: 'No estate / community',
+      description: 'Leave unassigned',
+    },
     ...(estates ?? [])
       .filter((estate) => estate.isActive)
       .map((estate) => ({
         value: estate.id,
         label: estate.name,
-        description: [estate.city, estate.state].filter(Boolean).join(', ') || undefined,
+        description:
+          [estate.city, estate.state].filter(Boolean).join(', ') || undefined,
       })),
   ];
 
@@ -221,9 +234,7 @@ export function PropertyEstateField({
                   : 'Select estate or community'
               }
               emptyMessage={
-                estatesError
-                  ? 'Failed to load estates'
-                  : 'No estates found'
+                estatesError ? 'Failed to load estates' : 'No estates found'
               }
               disabled={busy || estatesLoading}
             />

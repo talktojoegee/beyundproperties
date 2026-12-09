@@ -184,6 +184,22 @@ body {
   transform: translateY(0) scale(0.98);
 }
 
+@keyframes property-amenity-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.property-amenity-chip {
+  animation: property-amenity-in 0.45s cubic-bezier(0.34, 1.2, 0.64, 1)
+    backwards;
+}
+
 @keyframes request-progress-slide {
   0% {
     transform: translateX(-120%);

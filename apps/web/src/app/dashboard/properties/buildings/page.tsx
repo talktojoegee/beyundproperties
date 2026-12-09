@@ -4,6 +4,7 @@ import {
   useBuildingsInventory,
   useCreateBuilding,
   useProperties,
+  useUnitStatusCounts,
 } from '@saas/hooks';
 import { ApiError } from '@saas/api-client';
 import {
@@ -24,20 +25,28 @@ import {
   notifyTransactionSuccess,
 } from '@saas/ui';
 import { CreateBuildingInput } from '@saas/validation';
-import { Building2, Eye, Plus, Search } from 'lucide-react';
+import { Building2, Eye, MapPin, Plus } from 'lucide-react';
 import Link from 'next/link';
-import { FormEvent, useMemo, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { PropertiesAddonGate } from '../../../../components/properties/properties-addon-gate';
+import { BuildingPortfolioStrip } from '../../../../components/properties/building-portfolio-strip';
 import {
-  buildingHref,
-  ENTITY_NAME_LINK_CLASS,
-  propertyHref,
-} from '../../../../lib/property-utils';
+  ManageBuildingCard,
+  ManageBuildingCardSkeleton,
+} from '../../../../components/properties/manage-building-card';
+import {
+  ManageBuildingsToolbar,
+  type ManageBuildingsView,
+} from '../../../../components/properties/manage-buildings-toolbar';
+import { buildingHref, propertyHref } from '../../../../lib/property-utils';
+
+const VIEW_STORAGE_KEY = 'saas-buildings-manage-view';
 
 export default function ManageBuildingsPage() {
   const [searchInput, setSearchInput] = useState('');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
+  const [view, setView] = useState<ManageBuildingsView>('grid');
   const [dialogOpen, setDialogOpen] = useState(false);
   const [propertyId, setPropertyId] = useState('');
   const [name, setName] = useState('');
@@ -45,6 +54,32 @@ export default function ManageBuildingsPage() {
   const [yearBuilt, setYearBuilt] = useState('');
   const limit = 20;
 
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(VIEW_STORAGE_KEY);
+      if (saved === 'grid' || saved === 'table') {
+        setView(saved);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  function changeView(next: ManageBuildingsView) {
+    setView(next);
+    try {
+      localStorage.setItem(VIEW_STORAGE_KEY, next);
+    } catch {
+      // ignore
+    }
+  }
+
+  const { data: buildingTotals } = useBuildingsInventory({
+    page: 1,
+    limit: 1,
+  });
+  const { counts: unitCounts, isLoading: unitCountsLoading } =
+    useUnitStatusCounts();
   const { data, isLoading, error } = useBuildingsInventory({
     page,
     limit,
@@ -52,6 +87,9 @@ export default function ManageBuildingsPage() {
   });
   const { data: properties } = useProperties({ page: 1, limit: 100 });
   const createBuilding = useCreateBuilding();
+
+  const portfolioLoading = unitCountsLoading || !buildingTotals;
+  const buildingCount = buildingTotals?.meta.total ?? 0;
 
   const propertyOptions = useMemo(
     () =>
@@ -63,6 +101,8 @@ export default function ManageBuildingsPage() {
       })),
     [properties?.data],
   );
+
+  const hasSearch = Boolean(search);
 
   function applySearch(event: FormEvent) {
     event.preventDefault();
@@ -101,147 +141,211 @@ export default function ManageBuildingsPage() {
   return (
     <PropertiesAddonGate
       title="Manage Buildings"
-      description="Review buildings across your portfolio and open a building to see its units."
+      description="Structures across your properties — open a building to manage its units."
       action={
-        <Button size="sm" onClick={() => setDialogOpen(true)}>
+        <Button
+          size="sm"
+          className="rounded-xl shadow-sm"
+          onClick={() => setDialogOpen(true)}
+        >
           <Plus className="h-4 w-4" />
           Add building
         </Button>
       }
     >
-      <Card className="mb-6">
-        <CardBody>
-          <form
-            onSubmit={applySearch}
-            className="flex flex-col gap-3 sm:flex-row"
+      <div className="space-y-5">
+        <BuildingPortfolioStrip
+          buildingCount={buildingCount}
+          unitCount={unitCounts.all}
+          isLoading={portfolioLoading}
+        />
+
+        <ManageBuildingsToolbar
+          searchInput={searchInput}
+          onSearchInputChange={setSearchInput}
+          onSearchSubmit={applySearch}
+          view={view}
+          onViewChange={changeView}
+          total={data?.meta.total ?? 0}
+        />
+
+        {error ? (
+          <div className="rounded-2xl border border-rose-200/80 bg-rose-50/90 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300">
+            {error instanceof ApiError
+              ? error.message
+              : 'Failed to load buildings.'}
+          </div>
+        ) : null}
+
+        {isLoading && (
+          <div
+            className={
+              view === 'grid'
+                ? 'grid gap-4 sm:grid-cols-2 xl:grid-cols-3'
+                : 'py-12 text-center'
+            }
           >
-            <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <Input
-                type="search"
-                placeholder="Search by building, property, or code..."
-                value={searchInput}
-                onChange={(event) => setSearchInput(event.target.value)}
-                className="pl-9"
-              />
-            </div>
-            <Button type="submit" variant="outline">
-              Search
-            </Button>
-          </form>
-        </CardBody>
-      </Card>
+            {view === 'grid' ? (
+              Array.from({ length: 6 }).map((_, index) => (
+                <ManageBuildingCardSkeleton key={index} />
+              ))
+            ) : (
+              <div className="flex flex-col items-center justify-center">
+                <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+                <p className="mt-3 text-sm text-slate-500">
+                  Loading buildings…
+                </p>
+              </div>
+            )}
+          </div>
+        )}
 
-      {error ? (
-        <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300">
-          {error instanceof ApiError
-            ? error.message
-            : 'Failed to load buildings.'}
-        </div>
-      ) : null}
-
-      {isLoading ? (
-        <Card>
-          <CardBody>
-            <p className="text-sm text-slate-500">Loading buildings…</p>
-          </CardBody>
-        </Card>
-      ) : data && (data.data.length > 0 || search) ? (
-        <Card>
-          <Table>
-            <thead>
-              <tr>
-                <SerialTh />
-                <Th>Building</Th>
-                <Th>Property</Th>
-                <Th>Floors</Th>
-                <Th>Units</Th>
-                <Th className="w-20">Actions</Th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.data.length === 0 ? (
-                <EmptyRow
-                  colSpan={6}
-                  message="No buildings match your search."
-                />
-              ) : (
-                data.data.map((building, index) => (
-                  <tr
-                    key={building.id}
-                    className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40"
-                  >
-                    <SerialTd page={page} pageSize={limit} index={index} />
-                    <Td>
-                      <Link
-                        href={buildingHref(building.id)}
-                        className={ENTITY_NAME_LINK_CLASS}
-                      >
-                        {building.name}
-                      </Link>
-                    </Td>
-                    <Td>
-                      <Link
-                        href={propertyHref({
-                          id: building.propertyId,
-                          slug: building.propertySlug,
-                        })}
-                        className={ENTITY_NAME_LINK_CLASS}
-                      >
-                        {building.propertyName}
-                        {building.propertyCode ? (
-                          <span className="ml-2 text-xs font-normal text-slate-500 no-underline">
-                            {building.propertyCode}
-                          </span>
-                        ) : null}
-                      </Link>
-                    </Td>
-                    <Td>{building.floors ?? '—'}</Td>
-                    <Td>{building.unitCount}</Td>
-                    <Td>
-                      <Link href={buildingHref(building.id)}>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="px-2"
-                          aria-label={`View ${building.name}`}
-                        >
-                          <Eye className="h-4 w-4" />
-                        </Button>
-                      </Link>
-                    </Td>
+        {!isLoading &&
+          !error &&
+          data &&
+          (data.data.length > 0 || hasSearch) &&
+          (view === 'grid' ? (
+            <>
+              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                {data.data.length === 0 ? (
+                  <p className="col-span-full rounded-2xl border border-dashed border-slate-200 bg-white/60 py-12 text-center text-sm text-slate-500 dark:border-white/10 dark:bg-slate-900/40">
+                    No buildings match your search.
+                  </p>
+                ) : (
+                  data.data.map((building) => (
+                    <ManageBuildingCard key={building.id} building={building} />
+                  ))
+                )}
+              </div>
+              {data.data.length > 0 ? (
+                <Card className="overflow-hidden rounded-2xl border-slate-200/80 dark:border-white/10">
+                  <Pagination
+                    page={page}
+                    totalPages={data.meta.totalPages}
+                    total={data.meta.total}
+                    pageSize={limit}
+                    onPageChange={setPage}
+                  />
+                </Card>
+              ) : null}
+            </>
+          ) : (
+            <Card className="overflow-hidden rounded-2xl border-slate-200/80 shadow-sm dark:border-white/10">
+              <Table>
+                <thead>
+                  <tr className="bg-slate-50/80 dark:bg-slate-800/40">
+                    <SerialTh />
+                    <Th>Building</Th>
+                    <Th>Units</Th>
+                    <Th className="w-20">Actions</Th>
                   </tr>
-                ))
-              )}
-            </tbody>
-          </Table>
-          <Pagination
-            page={page}
-            totalPages={data.meta.totalPages}
-            total={data.meta.total}
-            pageSize={limit}
-            onPageChange={setPage}
-          />
-        </Card>
-      ) : (
-        <Card>
-          <CardBody className="flex flex-col items-center py-12 text-center">
-            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 dark:bg-brand-950/40">
-              <Building2 className="h-7 w-7" />
-            </div>
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-              No buildings yet
-            </h3>
-            <p className="mt-1 max-w-sm text-sm text-slate-500 dark:text-slate-400">
-              Add a building to a property so you can create units and leases.
-            </p>
-            <Button className="mt-4" onClick={() => setDialogOpen(true)}>
-              <Plus className="h-4 w-4" />
-              Add building
-            </Button>
-          </CardBody>
-        </Card>
-      )}
+                </thead>
+                <tbody>
+                  {data.data.length === 0 ? (
+                    <EmptyRow
+                      colSpan={4}
+                      message="No buildings match your search."
+                    />
+                  ) : (
+                    data.data.map((building, index) => (
+                      <tr
+                        key={building.id}
+                        className="transition hover:bg-slate-50/80 dark:hover:bg-slate-800/30"
+                      >
+                        <SerialTd page={page} pageSize={limit} index={index} />
+                        <Td>
+                          <div className="max-w-md space-y-1">
+                            <Link
+                              href={buildingHref(building.id)}
+                              className="text-base font-semibold text-slate-900 hover:text-brand-600 dark:text-slate-100"
+                            >
+                              {building.name}
+                            </Link>
+                            <Link
+                              href={propertyHref({
+                                id: building.propertyId,
+                                slug: building.propertySlug,
+                              })}
+                              className="flex items-center gap-1 text-sm text-slate-500 hover:text-brand-600"
+                            >
+                              <MapPin className="h-3.5 w-3.5 shrink-0" />
+                              {building.propertyName}
+                              {building.propertyCode ? (
+                                <span className="text-xs text-slate-400">
+                                  · {building.propertyCode}
+                                </span>
+                              ) : null}
+                            </Link>
+                            {building.floors != null || building.yearBuilt ? (
+                              <p className="text-xs text-slate-400">
+                                {building.floors != null
+                                  ? `${building.floors} floors`
+                                  : null}
+                                {building.floors != null && building.yearBuilt
+                                  ? ' · '
+                                  : null}
+                                {building.yearBuilt
+                                  ? `Built ${building.yearBuilt}`
+                                  : null}
+                              </p>
+                            ) : null}
+                          </div>
+                        </Td>
+                        <Td>
+                          <span className="font-medium tabular-nums text-slate-900 dark:text-slate-100">
+                            {building.unitCount}
+                          </span>
+                        </Td>
+                        <Td>
+                          <Link href={buildingHref(building.id)}>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="px-2"
+                              aria-label={`View ${building.name}`}
+                            >
+                              <Eye className="h-4 w-4" />
+                            </Button>
+                          </Link>
+                        </Td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </Table>
+              <Pagination
+                page={page}
+                totalPages={data.meta.totalPages}
+                total={data.meta.total}
+                pageSize={limit}
+                onPageChange={setPage}
+              />
+            </Card>
+          ))}
+
+        {!isLoading && !error && data?.data.length === 0 && !hasSearch && (
+          <Card className="rounded-2xl border-slate-200/80 dark:border-white/10">
+            <CardBody className="flex flex-col items-center py-14 text-center">
+              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 dark:bg-brand-950/40">
+                <Building2 className="h-7 w-7" />
+              </div>
+              <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+                No buildings yet
+              </h3>
+              <p className="mt-2 max-w-sm text-sm text-slate-500 dark:text-slate-400">
+                Add a building to a property so you can create units and leases.
+              </p>
+              <Button
+                className="mt-6 rounded-xl"
+                onClick={() => setDialogOpen(true)}
+              >
+                <Plus className="h-4 w-4" />
+                Add building
+              </Button>
+            </CardBody>
+          </Card>
+        )}
+      </div>
 
       <Dialog
         open={dialogOpen}

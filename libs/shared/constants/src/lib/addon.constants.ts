@@ -362,6 +362,39 @@ export function isReadableAddonEntitlement(
   );
 }
 
+export type TenantAddonEntitlementRow = {
+  addonSlug: string;
+} & AddonEntitlementDates;
+
+/** Matches marketplace registry entitlement resolution (core modules always on). */
+export function buildActiveAddonSlugSet(
+  installed: ReadonlyArray<TenantAddonEntitlementRow>,
+  now = new Date(),
+): Set<string> {
+  const slugs = new Set<string>(CORE_ADDON_SLUGS);
+  for (const row of installed) {
+    if (isReadableAddonEntitlement(row, now)) {
+      slugs.add(row.addonSlug);
+    }
+  }
+  return slugs;
+}
+
+/** Sidebar item ids to expand after activation (nested property modules). */
+export const ADDON_ACTIVATED_SIDEBAR_ITEM_IDS: Partial<
+  Record<AddonSlug, string>
+> = {
+  [ADDON_SLUGS.PROPERTY_LISTINGS]: 'properties-listing',
+  [ADDON_SLUGS.PROPERTIES]: 'properties-portfolio',
+  [ADDON_SLUGS.ESTATES]: 'properties-estates',
+  [ADDON_SLUGS.OWNERSHIP]: 'properties-ownership',
+  [ADDON_SLUGS.TENANCY]: 'properties-tenancy',
+  [ADDON_SLUGS.PROPERTY_REPORTS]: 'properties-reports',
+  [ADDON_SLUGS.AGENTS]: 'properties-agents',
+  [ADDON_SLUGS.LEAVE]: 'hr-leave',
+  [ADDON_SLUGS.TASKS]: 'projects-tasks',
+};
+
 export function isWritableAddonEntitlement(
   entitlement: AddonEntitlementDates,
   now = new Date(),

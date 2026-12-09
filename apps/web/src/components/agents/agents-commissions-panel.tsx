@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  useAgentsStats,
   useApprovePropertyAgentCommission,
   usePropertyAgentCommissions,
   useVoidPropertyAgentCommission,
@@ -10,6 +11,8 @@ import { Pagination, SearchableSelect } from '@saas/ui';
 import { Banknote } from 'lucide-react';
 import { useState } from 'react';
 import { AgentCommissionCard } from './agent-commission-card';
+import { formatAgentMoney } from './agents-shared';
+import { AgentsCommissionsStatCards } from './agents-section-stat-cards';
 
 export function AgentsCommissionsPanel() {
   const [page, setPage] = useState(1);
@@ -23,11 +26,24 @@ export function AgentsCommissionsPanel() {
   });
   const approve = useApprovePropertyAgentCommission();
   const voidCommission = useVoidPropertyAgentCommission();
+  const { data: stats, isPending: statsPending } = useAgentsStats();
 
   const commissions = data?.data ?? [];
 
+  function selectStatus(next: string) {
+    setStatus(next);
+    setPage(1);
+  }
+
   return (
     <div className="space-y-6">
+      <AgentsCommissionsStatCards
+        stats={stats}
+        loading={statsPending && !stats}
+        activeFilter={status}
+        onFilterChange={selectStatus}
+        formatMoney={(value) => formatAgentMoney(value)}
+      />
       <div className="w-44">
         <SearchableSelect
           label="Status"

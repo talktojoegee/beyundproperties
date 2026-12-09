@@ -2734,13 +2734,138 @@ export interface PropertyAgentProfileDto {
   } | null;
 }
 
+export interface PropertyAgentsStatsDto {
+  agents: {
+    total: number;
+    active: number;
+    inactive: number;
+    suspended: number;
+  };
+  assignments: {
+    total: number;
+    active: number;
+    completed: number;
+    cancelled: number;
+  };
+  commissions: {
+    total: number;
+    accrued: number;
+    approved: number;
+    paid: number;
+    pendingAmount: string;
+    paidYtdAmount: string;
+  };
+  payouts: {
+    total: number;
+    draft: number;
+    paid: number;
+    draftAmount: string;
+    paidAmount: string;
+  };
+}
+
+export interface PropertyAgentCommissionMonthDto {
+  key: string;
+  label: string;
+  amount: string;
+}
+
+export interface PropertyAgentDealProgressDto {
+  id: string;
+  agentId: string;
+  agentName: string;
+  title: string;
+  subtitle: string | null;
+  amount: string | null;
+  currency: string;
+  role: string;
+  stagesCompleted: number;
+  stagesTotal: number;
+  gapStageIndex: number | null;
+}
+
+export interface PropertyAgentScheduleItemDto {
+  id: string;
+  timeLabel: string;
+  title: string;
+  subtitle: string | null;
+  kind: 'visit' | 'activity';
+  tone: 'showing' | 'photos' | 'inspection' | 'call' | 'other';
+}
+
+export interface PropertyAgentSpotlightDto {
+  agentId: string;
+  agentName: string;
+  jobTitle: string | null;
+  matchPercent: number;
+  summary: string;
+  activeAssignments: number;
+  email: string | null;
+  phone: string | null;
+}
+
+export interface PropertyAgentFollowUpItemDto {
+  id: string;
+  title: string;
+  subtitle: string | null;
+  dueAt: string | null;
+  overdue: boolean;
+  kind: 'commission' | 'activity';
+  completed: boolean;
+}
+
+export interface PropertyAgentFeaturedListingDto {
+  id: string;
+  slug: string;
+  title: string;
+  propertyName: string;
+  city: string | null;
+  price: string | null;
+  rentalPrice: string | null;
+  currency: string;
+  bedrooms: number | null;
+  viewCount: number;
+  inquiryCount: number;
+  primaryImageUrl: string | null;
+  listingType: string;
+}
+
+export interface PropertyAgentCommissionSummaryDto {
+  agentId: string;
+  agentName: string;
+  earned: string;
+  paid: string;
+  pending: string;
+  payoutsPaid: string;
+}
+
+export interface PropertyAgentCommissionAnalyticsDto {
+  monthlyPaidTrend: PropertyAgentCommissionMonthDto[];
+  monthlyEarnedTrend: PropertyAgentCommissionMonthDto[];
+  commissionSummaryByAgent: PropertyAgentCommissionSummaryDto[];
+}
+
 export interface PropertyAgentOverviewDto {
   activeAgents: number;
   activeAssignments: number;
   accruedCommissions: { count: number; total: string };
   approvedCommissions: { count: number; total: string };
   paidThisMonth: { count: number; total: string };
+  paidYtd: { total: string };
+  commissionGoal: string;
+  /** @deprecated Loaded from GET /agents/overview/commission-analytics */
+  monthlyPaidTrend: PropertyAgentCommissionMonthDto[];
+  /** @deprecated Loaded from GET /agents/overview/commission-analytics */
+  monthlyEarnedTrend: PropertyAgentCommissionMonthDto[];
+  /** @deprecated Loaded from GET /agents/overview/commission-analytics */
+  commissionSummaryByAgent: PropertyAgentCommissionSummaryDto[];
+  spotlight: PropertyAgentSpotlightDto | null;
+  dealsInProgress: PropertyAgentDealProgressDto[];
+  scheduleToday: PropertyAgentScheduleItemDto[];
+  followUps: PropertyAgentFollowUpItemDto[];
+  featuredListing: PropertyAgentFeaturedListingDto | null;
   recentCommissions: PropertyAgentCommissionDto[];
+  recentPayouts: PropertyAgentPayoutDto[];
 }
 
 export interface PropertyAgentAssignmentDto {

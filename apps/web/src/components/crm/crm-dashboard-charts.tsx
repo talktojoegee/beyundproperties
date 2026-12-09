@@ -5,6 +5,7 @@ import type {
   CrmLeadSourceStatDto,
 } from '@saas/types';
 import { formatCurrency } from '@saas/ui';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Bar,
   BarChart,
@@ -40,7 +41,7 @@ function ChartTooltip({ active, payload }: ChartTooltipProps) {
   const item = payload[0];
 
   return (
-    <div className="rounded-xl border border-white/60 bg-white/90 px-3 py-2 text-sm shadow-lg backdrop-blur-md dark:border-white/10 dark:bg-slate-900/90">
+    <div className="rounded-2xl border border-white/70 bg-white/85 px-3.5 py-2.5 text-sm shadow-[0_12px_32px_-12px_rgba(192,0,0,0.18)] backdrop-blur-xl dark:border-white/10 dark:bg-stone-900/92">
       <p className="font-medium text-slate-800 dark:text-slate-100">
         {item.name}
       </p>
@@ -69,7 +70,7 @@ function ValueChartTooltip({
   const amount = item.payload?.valueAmount;
 
   return (
-    <div className="rounded-xl border border-white/60 bg-white/90 px-3 py-2 text-sm shadow-lg backdrop-blur-md dark:border-white/10 dark:bg-slate-900/90">
+    <div className="rounded-2xl border border-white/70 bg-white/85 px-3.5 py-2.5 text-sm shadow-[0_12px_32px_-12px_rgba(192,0,0,0.18)] backdrop-blur-xl dark:border-white/10 dark:bg-stone-900/92">
       <p className="font-medium text-slate-800 dark:text-slate-100">
         {item.name}
       </p>
@@ -87,9 +88,125 @@ function ValueChartTooltip({
 
 function ChartEmpty({ message }: { message: string }) {
   return (
-    <div className="flex h-[220px] items-center justify-center rounded-2xl border border-dashed border-slate-200/80 bg-white/30 dark:border-slate-700 dark:bg-white/5">
+    <div className="flex h-[10rem] items-center justify-center rounded-xl border border-dashed border-slate-200/80 bg-white/30 dark:border-slate-700 dark:bg-white/5">
       <p className="text-sm text-slate-500">{message}</p>
     </div>
+  );
+}
+
+const CRM_FINLEY_BAR_GRADIENT_ID = 'crmFinleyBarGradient';
+
+function useChartHeight(compact = 168, comfortable = 212) {
+  const [height, setHeight] = useState(comfortable);
+
+  useEffect(() => {
+    const update = () => {
+      setHeight(window.innerWidth < 640 ? compact : comfortable);
+    };
+    update();
+    window.addEventListener('resize', update, { passive: true });
+    return () => window.removeEventListener('resize', update);
+  }, [compact, comfortable]);
+
+  return height;
+}
+
+export function CrmFinleyPipelineChart({
+  stages,
+}: {
+  stages: CrmPipelineStageStatDto[];
+}) {
+  const data = useMemo(
+    () =>
+      stages
+        .filter((stage) => stage.count > 0)
+        .map((stage) => ({
+          name:
+            stage.label.length > 10
+              ? `${stage.label.slice(0, 9)}…`
+              : stage.label,
+          fullName: stage.label,
+          count: stage.count,
+          valueAmount: Number.parseFloat(stage.value) || 0,
+        })),
+    [stages],
+  );
+
+  const maxCount = useMemo(
+    () => Math.max(0, ...data.map((d) => d.count)),
+    [data],
+  );
+
+  const chartHeight = useChartHeight(
+    data.length <= 2 ? 148 : 168,
+    data.length <= 2 ? 188 : 212,
+  );
+
+  if (data.length === 0 || maxCount === 0) {
+    return <ChartEmpty message="No open leads in pipeline yet" />;
+  }
+
+  const stageCount = data.length;
+
+  return (
+    <ResponsiveContainer width="100%" height={chartHeight} minWidth={0}>
+      <BarChart
+        data={data}
+        margin={{
+          top: 8,
+          right: 4,
+          left: stageCount > 3 ? -8 : -20,
+          bottom: 0,
+        }}
+      >
+        <defs>
+          <linearGradient
+            id={CRM_FINLEY_BAR_GRADIENT_ID}
+            x1="0"
+            y1="1"
+            x2="0"
+            y2="0"
+          >
+            <stop offset="0%" stopColor="#9a0000" />
+            <stop offset="55%" stopColor="#c00000" />
+            <stop offset="100%" stopColor="#f87171" />
+          </linearGradient>
+        </defs>
+        <XAxis
+          dataKey="name"
+          tick={{ fontSize: 11, fill: '#9ca3af' }}
+          tickLine={false}
+          axisLine={false}
+        />
+        <YAxis
+          allowDecimals={false}
+          tick={{ fontSize: 11, fill: '#9ca3af' }}
+          tickLine={false}
+          axisLine={false}
+        />
+        <Tooltip
+          content={<ValueChartTooltip />}
+          cursor={{ fill: 'rgba(192,0,0,0.04)', radius: 8 }}
+        />
+        <Bar
+          dataKey="count"
+          radius={[10, 10, 4, 4]}
+          maxBarSize={stageCount <= 2 ? 72 : 48}
+          barCategoryGap={stageCount <= 3 ? '28%' : '18%'}
+        >
+          {data.map((entry) => (
+            <Cell
+              key={entry.fullName}
+              fill={
+                entry.count === maxCount
+                  ? `url(#${CRM_FINLEY_BAR_GRADIENT_ID})`
+                  : '#e5e7eb'
+              }
+            />
+          ))}
+        </Bar>
+      </BarChart>
+    </ResponsiveContainer>
   );
 }
 
@@ -153,6 +270,7 @@ export function CrmDealOutcomeDonutChart({
   wonLeads: number;
   lostLeads: number;
 }) {
+  const chartHeight = useChartHeight();
   const data = [
     { name: 'Open', value: openLeads, fill: '#38bdf8' },
     { name: 'Won', value: wonLeads, fill: '#34d399' },
@@ -167,7 +285,7 @@ export function CrmDealOutcomeDonutChart({
 
   return (
     <div className="relative">
-      <ResponsiveContainer width="100%" height={240}>
+      <ResponsiveContainer width="100%" height={chartHeight} minWidth={0}>
         <PieChart>
           <Pie
             data={data}
@@ -175,8 +293,8 @@ export function CrmDealOutcomeDonutChart({
             nameKey="name"
             cx="50%"
             cy="50%"
-            innerRadius={62}
-            outerRadius={88}
+            innerRadius={chartHeight < 240 ? 48 : 62}
+            outerRadius={chartHeight < 240 ? 70 : 88}
             paddingAngle={3}
             stroke="transparent"
           >
@@ -213,6 +331,7 @@ export function CrmLeadSourcePieChart({
 }: {
   sources: CrmLeadSourceStatDto[];
 }) {
+  const chartHeight = useChartHeight();
   const data = sources
     .filter((item) => item.count > 0)
     .map((item, index) => ({
@@ -226,7 +345,7 @@ export function CrmLeadSourcePieChart({
   }
 
   return (
-    <ResponsiveContainer width="100%" height={240}>
+    <ResponsiveContainer width="100%" height={chartHeight} minWidth={0}>
       <PieChart>
         <Pie
           data={data}
@@ -234,7 +353,7 @@ export function CrmLeadSourcePieChart({
           nameKey="name"
           cx="50%"
           cy="50%"
-          outerRadius={88}
+          outerRadius={chartHeight < 240 ? 70 : 88}
           paddingAngle={2}
           stroke="transparent"
           label={({ name, percent }) =>

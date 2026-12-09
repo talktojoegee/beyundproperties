@@ -10,7 +10,8 @@ import {
   subscribeNavigationProgress,
 } from './navigation-progress';
 
-const SAFETY_TIMEOUT_MS = 10_000;
+const NAV_SAFETY_TIMEOUT_MS = 10_000;
+const API_SAFETY_TIMEOUT_MS = 20_000;
 
 /**
  * App-wide loading feedback: top progress bar + soft page veil while
@@ -74,9 +75,22 @@ export function AppProgress() {
 
   useEffect(() => {
     if (!navActive) return;
-    const timer = window.setTimeout(() => resetNavigation(), SAFETY_TIMEOUT_MS);
+    const timer = window.setTimeout(
+      () => resetNavigation(),
+      NAV_SAFETY_TIMEOUT_MS,
+    );
     return () => window.clearTimeout(timer);
   }, [navActive, routeKey]);
+
+  useEffect(() => {
+    if (!apiActive) return;
+    const timer = window.setTimeout(() => {
+      void import('@saas/api-client').then(({ resetRequestProgress }) => {
+        resetRequestProgress();
+      });
+    }, API_SAFETY_TIMEOUT_MS);
+    return () => window.clearTimeout(timer);
+  }, [apiActive]);
 
   useEffect(() => {
     const onPageHide = () => resetNavigation();

@@ -21,7 +21,7 @@ import {
   PROPERTY_IMPORT_EXAMPLE,
 } from '@saas/constants';
 import { RequireAddon } from '@saas/marketplace';
-import { RequirePermissions } from '@saas/permissions';
+import { RequireAnyPermission, RequirePermissions } from '@saas/permissions';
 import { CurrentTenant, RequireTenant } from '@saas/tenancy';
 import { TenantContextData } from '@saas/utils';
 import {
@@ -130,7 +130,10 @@ export class PropertiesController {
   }
 
   @Post(':id/images')
-  @RequirePermissions(PERMISSIONS.PROPERTY_UPDATE)
+  @RequireAnyPermission(
+    PERMISSIONS.PROPERTY_UPDATE,
+    PERMISSIONS.PROPERTY_CREATE,
+  )
   @UseInterceptors(
     FilesInterceptor('images', MAX_PROPERTY_IMAGES, {
       limits: { fileSize: 5 * 1024 * 1024 },

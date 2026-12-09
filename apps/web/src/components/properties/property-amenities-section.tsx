@@ -1,7 +1,7 @@
 'use client';
 
 import { PROPERTY_AMENITY_GROUPS } from '../../lib/property-constants';
-import { Checkbox, Label } from '@saas/ui';
+import { Label, Switch } from '@saas/ui';
 import { Star } from 'lucide-react';
 
 export interface PropertyAmenitiesSectionProps {
@@ -36,23 +36,31 @@ export function PropertyAmenitiesSection({
             <h4 className="mb-3 text-sm font-medium text-slate-500 dark:text-slate-400">
               {group.title}
             </h4>
-            <div className="space-y-2">
+            <div className="space-y-1">
               {group.items.map((amenity) => {
                 const id = `amenity-${amenity.replace(/\s+/g, '-').toLowerCase()}`;
+                const labelId = `${id}-label`;
+                const checked = value.includes(amenity);
                 return (
-                  <label
+                  <div
                     key={amenity}
-                    htmlFor={id}
-                    className="flex cursor-pointer items-center gap-2 text-sm text-slate-700 dark:text-slate-300"
+                    className="flex items-center justify-between gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50"
                   >
-                    <Checkbox
+                    <label
+                      id={labelId}
+                      htmlFor={id}
+                      className="flex-1 cursor-pointer text-sm text-slate-700 dark:text-slate-300"
+                    >
+                      {amenity}
+                    </label>
+                    <Switch
                       id={id}
-                      checked={value.includes(amenity)}
+                      checked={checked}
                       disabled={disabled}
+                      aria-labelledby={labelId}
                       onChange={() => toggle(amenity)}
                     />
-                    <span>{amenity}</span>
-                  </label>
+                  </div>
                 );
               })}
             </div>

@@ -17,6 +17,8 @@ import {
   PropertyAgentAssignmentDto,
   PropertyAgentCommissionDto,
   PropertyAgentDto,
+  PropertyAgentCommissionAnalyticsDto,
+  PropertyAgentsStatsDto,
   PropertyAgentOverviewDto,
   PropertyAgentPayoutDto,
   PropertyAgentProfileDto,
@@ -274,7 +276,12 @@ import {
   UpdateAiConversationInput,
   UpdateAiSettingsInput,
 } from '@saas/validation';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  useMutation,
+  useQueries,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query';
 import { ApiError } from '@saas/api-client';
 import {
   notifyPaymentTransaction,
@@ -467,6 +474,50 @@ export function useUnitsInventory(
       ),
     enabled: canFetch,
   });
+}
+
+const UNIT_STATUS_COUNT_KEYS = [
+  '',
+  'vacant',
+  'occupied',
+  'maintenance',
+] as const;
+
+export function useUnitStatusCounts(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+
+  const queries = useQueries({
+    queries: UNIT_STATUS_COUNT_KEYS.map((status) => {
+      const searchParams = new URLSearchParams({
+        page: '1',
+        limit: '1',
+      });
+      if (status) {
+        searchParams.set('status', status);
+      }
+      const query = searchParams.toString();
+
+      return {
+        queryKey: ['units', 'count', status || 'all'],
+        queryFn: () =>
+          getApiClient().get<PaginatedDto<UnitDetailDto>>(`/units?${query}`),
+        enabled: canFetch,
+        staleTime: 30_000,
+      };
+    }),
+  });
+
+  const isLoading = queries.some((result) => result.isLoading);
+
+  return {
+    counts: {
+      all: queries[0]?.data?.meta.total ?? 0,
+      vacant: queries[1]?.data?.meta.total ?? 0,
+      occupied: queries[2]?.data?.meta.total ?? 0,
+      maintenance: queries[3]?.data?.meta.total ?? 0,
+    },
+    isLoading,
+  };
 }
 
 export function useUnit(unitId: string, enabled = true) {
@@ -1444,17 +1495,41 @@ export function usePropertyEstatesAll(enabled = true) {
         if (all && Array.isArray(all.data)) {
           return all.data.filter((estate) => estate.isActive);
         }
-      } catch {
+      } catch (error) {
+        if (
+          error instanceof ApiError &&
+          (error.status === 403 || error.status === 404)
+        ) {
+          return [];
+        }
         // Fall back to paginated list below.
       }
 
-      const paginated = await getApiClient().get<
-        PaginatedDto<PropertyEstateSummaryDto>
-      >('/properties/estates?page=1&limit=100&isActive=true');
-      return paginated.data.filter((estate) => estate.isActive);
+      try {
+        const paginated = await getApiClient().get<
+          PaginatedDto<PropertyEstateSummaryDto>
+        >('/properties/estates?page=1&limit=100&isActive=true');
+        return paginated.data.filter((estate) => estate.isActive);
+      } catch (error) {
+        if (
+          error instanceof ApiError &&
+          (error.status === 403 || error.status === 404)
+        ) {
+          return [];
+        }
+        throw error;
+      }
     },
     enabled: canFetch,
-    retry: 2,
+    retry: (failureCount, error) => {
+      if (
+        error instanceof ApiError &&
+        (error.status === 403 || error.status === 404)
+      ) {
+        return false;
+      }
+      return failureCount < 2;
+    },
     refetchOnMount: 'always',
   });
 }
@@ -2520,6 +2595,7 @@ export function useTransferPropertyOwnership() {
 }
 
 export function useUploadPropertyImages() {
+  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: ({
       propertyId,
@@ -2536,6 +2612,12 @@ export function useUploadPropertyImages() {
         `/properties/${propertyId}/images`,
         formData,
       );
+    },
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['properties'] });
+      queryClient.invalidateQueries({
+        queryKey: ['property', variables.propertyId],
+      });
     },
   });
 }
@@ -4198,8 +4280,10 @@ export function useActivateAddon() {
       getApiClient().post(`/marketplace/addons/${slug}/activate`),
     onSuccess: async (_data, slug) => {
       queueAddonTour(slug);
+      await queryClient.invalidateQueries({ queryKey: ['marketplace'] });
       await Promise.all([
-        queryClient.refetchQueries({ queryKey: ['marketplace'] }),
+        queryClient.refetchQueries({ queryKey: ['marketplace', 'installed'] }),
+        queryClient.refetchQueries({ queryKey: ['marketplace', 'registry'] }),
         queryClient.refetchQueries({ queryKey: ['auth', 'permissions'] }),
       ]);
     },
@@ -4457,6 +4541,7 @@ export function useCrmStats(enabled = true) {
     queryKey: ['crm', 'stats'],
     queryFn: () => getApiClient().get<CrmStatsDto>('/crm/stats'),
     enabled: canFetch,
+    staleTime: 60_000,
   });
 }
 
@@ -6846,6 +6931,16 @@ export function useHasAgentsAddon(_enabled = true) {
   return { hasAgents: true, isLoading: false };
 }
 
+export function useAgentsStats(enabled = true) {
+  const canFetch = useAuthQueryEnabled(enabled);
+  return useQuery({
+    queryKey: ['agents', 'stats'],
+    queryFn: () => getApiClient().get<PropertyAgentsStatsDto>('/agents/stats'),
+    enabled: canFetch,
+    staleTime: 30_000,
+  });
+}
+
 export function useAgentsOverview(enabled = true) {
   const canFetch = useAuthQueryEnabled(enabled);
   return useQuery({
@@ -6853,6 +6948,25 @@ export function useAgentsOverview(enabled = true) {
     queryFn: () =>
       getApiClient().get<PropertyAgentOverviewDto>('/agents/overview'),
     enabled: canFetch,
+    staleTime: 60_000,
+    refetchOnWindowFocus: false,
+  });
+}
+
+export function useAgentsCommissionAnalytics(
+  enabled = true,
+  overviewReady = false,
+) {
+  const canFetch = useAuthQueryEnabled(enabled && overviewReady);
+  return useQuery({
+    queryKey: ['agents', 'overview', 'commission-analytics'],
+    queryFn: () =>
+      getApiClient().get<PropertyAgentCommissionAnalyticsDto>(
+        '/agents/overview/commission-analytics',
+      ),
+    enabled: canFetch,
+    staleTime: 60_000,
+    refetchOnWindowFocus: false,
   });
 }
 

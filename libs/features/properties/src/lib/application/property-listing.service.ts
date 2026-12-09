@@ -70,17 +70,38 @@ export class PropertyListingService {
       ...(query.search
         ? {
             OR: [
-              { title: { contains: query.search, mode: 'insensitive' } },
-              { listingCode: { contains: query.search, mode: 'insensitive' } },
-              { slug: { contains: query.search, mode: 'insensitive' } },
               {
-                property: {
-                  name: { contains: query.search, mode: 'insensitive' },
+                title: {
+                  contains: query.search,
+                  mode: Prisma.QueryMode.insensitive,
+                },
+              },
+              {
+                listingCode: {
+                  contains: query.search,
+                  mode: Prisma.QueryMode.insensitive,
+                },
+              },
+              {
+                slug: {
+                  contains: query.search,
+                  mode: Prisma.QueryMode.insensitive,
                 },
               },
               {
                 property: {
-                  propertyCode: { contains: query.search, mode: 'insensitive' },
+                  name: {
+                    contains: query.search,
+                    mode: Prisma.QueryMode.insensitive,
+                  },
+                },
+              },
+              {
+                property: {
+                  propertyCode: {
+                    contains: query.search,
+                    mode: Prisma.QueryMode.insensitive,
+                  },
                 },
               },
             ],
@@ -192,21 +213,40 @@ export class PropertyListingService {
       query.search
         ? {
             OR: [
-              { title: { contains: query.search, mode: 'insensitive' } },
-              { headline: { contains: query.search, mode: 'insensitive' } },
               {
-                property: {
-                  name: { contains: query.search, mode: 'insensitive' },
+                title: {
+                  contains: query.search,
+                  mode: Prisma.QueryMode.insensitive,
+                },
+              },
+              {
+                headline: {
+                  contains: query.search,
+                  mode: Prisma.QueryMode.insensitive,
                 },
               },
               {
                 property: {
-                  city: { contains: query.search, mode: 'insensitive' },
+                  name: {
+                    contains: query.search,
+                    mode: Prisma.QueryMode.insensitive,
+                  },
                 },
               },
               {
                 property: {
-                  state: { contains: query.search, mode: 'insensitive' },
+                  city: {
+                    contains: query.search,
+                    mode: Prisma.QueryMode.insensitive,
+                  },
+                },
+              },
+              {
+                property: {
+                  state: {
+                    contains: query.search,
+                    mode: Prisma.QueryMode.insensitive,
+                  },
                 },
               },
             ],
@@ -622,7 +662,7 @@ export class PropertyListingService {
         where: {
           tenantId,
           deletedAt: null,
-          email: { equals: email, mode: 'insensitive' },
+          email: { equals: email, mode: Prisma.QueryMode.insensitive },
         },
       });
       if (existingByEmail) {

@@ -27,6 +27,7 @@ import {
 } from '@saas/domain-identity';
 import {
   ForgotPasswordInput,
+  RegisterApiInput,
   RegisterInput,
   ResendVerificationInput,
   ResetPasswordInput,
@@ -35,6 +36,10 @@ import {
   resolveTenantSlug,
 } from '@saas/validation';
 import { PrismaService, Prisma } from '@saas/database';
+import {
+  turnstilePublicConfig,
+  verifyTurnstileToken,
+} from '@saas/backend-core';
 import { addDuration, generateSecureToken, hashToken } from '@saas/utils';
 import { RoleService } from '@saas/permissions';
 import { AddonLifecycleService } from '@saas/marketplace/lifecycle';
@@ -52,6 +57,11 @@ export interface AuthResult {
 export interface ForgotPasswordResult {
   message: string;
 }
+
+const PUBLIC_REGISTER_MIN_MS = 2_500;
+const PUBLIC_REGISTER_MAX_MS = 86_400_000;
+const PUBLIC_REGISTER_REJECT_MESSAGE =
+  'Registration could not be completed. Please try again.';
 
 @Injectable()
 export class AuthService {
@@ -72,6 +82,25 @@ export class AuthService {
     private readonly addonLifecycle: AddonLifecycleService,
     private readonly analytics: PostHogService,
   ) {}
+
+  getRegisterConfig() {
+    return turnstilePublicConfig(this.configService);
+  }
+
+  async assertPublicRegistrationAllowed(
+    input: RegisterApiInput,
+  ): Promise<void> {
+    if (input.website?.trim()) {
+      throw new BadRequestException(PUBLIC_REGISTER_REJECT_MESSAGE);
+    }
+
+    const elapsed = Date.now() - input.startedAt;
+    if (elapsed < PUBLIC_REGISTER_MIN_MS || elapsed > PUBLIC_REGISTER_MAX_MS) {
+      throw new BadRequestException(PUBLIC_REGISTER_REJECT_MESSAGE);
+    }
+
+    await verifyTurnstileToken(input.turnstileToken, this.configService);
+  }
 
   async register(
     input: RegisterInput,
@@ -203,6 +232,13 @@ export class AuthService {
     }
 
     await this.addonLifecycle.ensureCoreAddonsForTenant(account.tenant.id);
+
+    await this.roleService.syncMembershipAccess(
+      account.membershipId,
+      account.tenant.id,
+      true,
+      { grantActiveAddons: true },
+    );
 
     const industryName = await this.resolveIndustryName(account.tenant.id);
 

@@ -10,6 +10,7 @@ import {
   useState,
 } from 'react';
 import { createPortal } from 'react-dom';
+import { consumeSidebarExpandItems } from '@saas/constants';
 import { cn } from '@saas/ui';
 import { ChevronDown, Package } from 'lucide-react';
 import { AppLogo } from './app-logo';
@@ -765,7 +766,13 @@ export function AppSidebar({
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
-  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => {
+    const expandIds = consumeSidebarExpandItems();
+    if (expandIds.length === 0) {
+      return {};
+    }
+    return Object.fromEntries(expandIds.map((id) => [id, true]));
+  });
 
   return (
     <aside

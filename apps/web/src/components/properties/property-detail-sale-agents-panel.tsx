@@ -36,6 +36,16 @@ import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { AgentStatusBadge, AssignmentRoleLabel } from '../agents/agents-shared';
 
+function formatAgentActionError(error: unknown): string {
+  if (error instanceof ApiError) {
+    if (error.message === 'Insufficient permissions') {
+      return 'You need Agents access to register or assign field agents. Open Marketplace → activate the Agents addon, then sign out and back in. Workspace owners should have access automatically after a refresh.';
+    }
+    return error.message;
+  }
+  return 'Could not complete this agent action.';
+}
+
 function SectionTitle({ title }: { title: string }) {
   return (
     <span className="flex items-center gap-2">
@@ -139,9 +149,7 @@ export function PropertyDetailSaleAgentsPanel({
         'Could not assign agent',
         error instanceof ApiError ? error.message : undefined,
       );
-      setFormError(
-        error instanceof ApiError ? error.message : 'Could not assign agent',
-      );
+      setFormError(formatAgentActionError(error));
     }
   }
 
@@ -163,9 +171,7 @@ export function PropertyDetailSaleAgentsPanel({
         'Could not register agent',
         error instanceof ApiError ? error.message : undefined,
       );
-      setFormError(
-        error instanceof ApiError ? error.message : 'Could not register agent',
-      );
+      setFormError(formatAgentActionError(error));
     }
   }
 

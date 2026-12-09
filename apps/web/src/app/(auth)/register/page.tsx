@@ -19,16 +19,22 @@ import { cn, SearchableSelect } from '@saas/ui';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import {
   AuthEyeIcon,
   AuthEyeOffIcon,
 } from '../../../components/auth/auth-icons';
-import { AuthSocialButtons } from '../../../components/auth/auth-social-buttons';
 import { WorkspaceUrlPreview } from '../../../components/auth/workspace-url-preview';
 import { SiteFrame } from '../../../components/desk/site-frame';
 import { buttonClass, controlClass } from '../../../components/desk/ui';
+import { TurnstileWidget } from '../../../components/marketing/turnstile-widget';
+import { publicApiRequest } from '../../../lib/public-api';
+
+type RegisterConfig = {
+  turnstileSiteKey: string | null;
+  captchaRequired: boolean;
+};
 
 function Field({
   label,
@@ -60,6 +66,13 @@ export default function RegisterPage() {
   const [error, setError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
   const [isRedirecting, setIsRedirecting] = useState(false);
+  const formStartedAt = useRef(Date.now());
+  const [honeypot, setHoneypot] = useState('');
+  const [registerConfig, setRegisterConfig] = useState<RegisterConfig | null>(
+    null,
+  );
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
 
   const industryOptions = useMemo(
     () =>
@@ -86,6 +99,15 @@ export default function RegisterPage() {
 
   const tenantName = watch('tenantName');
   const tenantSlug = watch('tenantSlug');
+  const captchaRequired = registerConfig?.captchaRequired === true;
+
+  useEffect(() => {
+    void publicApiRequest<RegisterConfig>('/auth/register-config')
+      .then(setRegisterConfig)
+      .catch(() =>
+        setRegisterConfig({ turnstileSiteKey: null, captchaRequired: false }),
+      );
+  }, []);
 
   useEffect(() => {
     if (hydrated && isAuthenticated) {
@@ -96,11 +118,24 @@ export default function RegisterPage() {
 
   async function onSubmit(data: RegisterFormInput) {
     setError(null);
+
+    if (captchaRequired && !turnstileToken) {
+      setError('Complete the security check before creating your account.');
+      return;
+    }
+
     try {
-      await registerUser(buildRegisterInput(data));
+      await registerUser({
+        ...buildRegisterInput(data),
+        website: honeypot,
+        startedAt: formStartedAt.current,
+        turnstileToken: turnstileToken ?? undefined,
+      });
       setIsRedirecting(true);
       navigateAfterAuth(router);
     } catch (err) {
+      setTurnstileToken(null);
+      setTurnstileResetKey((value) => value + 1);
       const message =
         err instanceof ApiError
           ? err.message
@@ -111,6 +146,7 @@ export default function RegisterPage() {
     }
   }
 
+  const submitBlocked = captchaRequired && !turnstileToken;
   const busy = isSubmitting || isRedirecting;
 
   if (isRedirecting) {
@@ -136,7 +172,21 @@ export default function RegisterPage() {
             need them.
           </p>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-4">
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="relative mt-8 space-y-4"
+          >
+            <label className="sr-only" aria-hidden>
+              Leave blank
+              <input
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(event) => setHoneypot(event.target.value)}
+                className="pointer-events-none absolute -left-[9999px] h-0 w-0 opacity-0"
+              />
+            </label>
+
             {error ? (
               <div className="rounded-2xl bg-orange-soft px-4 py-3 text-sm text-orange-deep">
                 <p>{error}</p>
@@ -154,6 +204,7 @@ export default function RegisterPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="First name" error={errors.firstName?.message}>
                 <input
+                  id="firstName"
                   placeholder="Jane"
                   disabled={busy}
                   className={controlClass}
@@ -162,6 +213,7 @@ export default function RegisterPage() {
               </Field>
               <Field label="Last name" error={errors.lastName?.message}>
                 <input
+                  id="lastName"
                   placeholder="Doe"
                   disabled={busy}
                   className={controlClass}
@@ -172,6 +224,7 @@ export default function RegisterPage() {
 
             <Field label="Email" error={errors.email?.message}>
               <input
+                id="email"
                 type="email"
                 autoComplete="email"
                 placeholder="you@email.com"
@@ -184,6 +237,7 @@ export default function RegisterPage() {
             <Field label="Password" error={errors.password?.message}>
               <span className="relative block">
                 <input
+                  id="password"
                   type={showPassword ? 'text' : 'password'}
                   autoComplete="new-password"
                   placeholder="At least 8 characters"
@@ -209,6 +263,7 @@ export default function RegisterPage() {
 
             <Field label="Company name" error={errors.tenantName?.message}>
               <input
+                id="tenantName"
                 placeholder="e.g. Lekki Homes Ltd"
                 disabled={busy}
                 className={controlClass}
@@ -246,6 +301,7 @@ export default function RegisterPage() {
               hint="Optional. Leave blank to generate from your company name."
             >
               <input
+                id="tenantSlug"
                 placeholder="acme-properties"
                 disabled={busy}
                 className={controlClass}
@@ -257,21 +313,22 @@ export default function RegisterPage() {
               />
             </Field>
 
+            {registerConfig?.turnstileSiteKey ? (
+              <TurnstileWidget
+                key={turnstileResetKey}
+                siteKey={registerConfig.turnstileSiteKey}
+                onToken={setTurnstileToken}
+                onExpire={() => setTurnstileToken(null)}
+              />
+            ) : null}
+
             <button
               type="submit"
-              disabled={busy}
+              disabled={busy || submitBlocked}
               className={buttonClass('primary', 'mt-2 w-full')}
             >
               {busy ? 'Creating account…' : 'Create account'}
             </button>
-
-            <div className="flex items-center gap-3 py-1 text-xs font-medium tracking-wide text-muted">
-              <span className="h-px flex-1 bg-line" />
-              or
-              <span className="h-px flex-1 bg-line" />
-            </div>
-
-            <AuthSocialButtons mode="signup" appearance="desk" />
           </form>
 
           <p className="mt-6 text-center text-sm text-muted">

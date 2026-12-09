@@ -3,6 +3,7 @@ import {
   ACCOUNTING_NAV_OPERATIONS,
   AccountingNavItem,
   ADDON_SLUGS,
+  PERMISSIONS,
   CRM_NAV_OPERATIONS,
   CrmNavItem,
   HR_NAV_OPERATIONS,
@@ -386,6 +387,31 @@ function isPropertiesSectionNavItem(item: RegistryNavItemDto): boolean {
     item.id === ADDON_SLUGS.PROPERTIES ||
     item.addonSlug === ADDON_SLUGS.PROPERTY_SETTINGS
   );
+}
+
+const PROPERTIES_SECTION_NAV_SHELL: RegistryNavItemDto = {
+  id: PROPERTIES_SECTION_NAV_ID,
+  label: 'Properties',
+  href: '/properties/settings',
+  icon: 'building',
+  permission: PERMISSIONS.PROPERTY_READ,
+  addonSlug: ADDON_SLUGS.PROPERTY_SETTINGS,
+};
+
+/** Core Property Settings owns the sidebar section even if registry payload omits it. */
+export function ensurePropertiesSectionNavigation(
+  items: RegistryNavItemDto[],
+  activeAddonSlugs: Set<string>,
+): RegistryNavItemDto[] {
+  if (!activeAddonSlugs.has(ADDON_SLUGS.PROPERTY_SETTINGS)) {
+    return items;
+  }
+
+  if (items.some((item) => isPropertiesSectionNavItem(item))) {
+    return items;
+  }
+
+  return [...items, PROPERTIES_SECTION_NAV_SHELL];
 }
 
 /** Ensures Properties always exposes its full operations sub-menu from constants */

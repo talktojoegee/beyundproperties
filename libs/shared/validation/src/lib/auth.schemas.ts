@@ -55,6 +55,24 @@ export const registerSchema = registerBaseSchema.extend({
   tenantSlug: tenantSlugSchema.optional(),
 });
 
+export const registerApiSchema = registerSchema.extend({
+  website: z.string().max(200).optional(),
+  startedAt: z.coerce.number().int().positive(),
+  turnstileToken: z.string().trim().max(2048).optional(),
+});
+
+export function toRegisterInput(
+  api: z.infer<typeof registerApiSchema>,
+): RegisterInput {
+  const {
+    website: _website,
+    startedAt: _startedAt,
+    turnstileToken: _token,
+    ...rest
+  } = api;
+  return registerSchema.parse(rest);
+}
+
 export function resolveTenantSlug(input: {
   tenantName: string;
   tenantSlug?: string;
@@ -140,6 +158,7 @@ export const updateUiPreferencesSchema = z.object({
 
 export type RegisterFormInput = z.infer<typeof registerFormSchema>;
 export type RegisterInput = z.infer<typeof registerSchema>;
+export type RegisterApiInput = z.infer<typeof registerApiSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type RefreshTokenInput = z.infer<typeof refreshTokenSchema>;
 export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;

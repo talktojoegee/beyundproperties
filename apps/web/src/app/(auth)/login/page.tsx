@@ -18,7 +18,6 @@ import {
   AuthEyeIcon,
   AuthEyeOffIcon,
 } from '../../../components/auth/auth-icons';
-import { AuthSocialButtons } from '../../../components/auth/auth-social-buttons';
 import { SiteFrame } from '../../../components/desk/site-frame';
 import { buttonClass, controlClass } from '../../../components/desk/ui';
 
@@ -76,8 +75,14 @@ export default function LoginPage() {
       setIsRedirecting(true);
       navigateAfterAuth(router);
     } catch (err) {
+      if (err instanceof ApiError) {
+        setError(err.message);
+        return;
+      }
       setError(
-        err instanceof ApiError ? err.message : 'Login failed. Try again.',
+        err instanceof TypeError
+          ? 'Cannot reach the server. Start the API (pnpm dev:api) and try again.'
+          : 'Login failed. Try again.',
       );
     }
   }
@@ -177,14 +182,6 @@ export default function LoginPage() {
             >
               {busy ? 'Signing in…' : 'Sign in'}
             </button>
-
-            <div className="flex items-center gap-3 py-1 text-xs font-medium tracking-wide text-muted">
-              <span className="h-px flex-1 bg-line" />
-              or
-              <span className="h-px flex-1 bg-line" />
-            </div>
-
-            <AuthSocialButtons mode="signin" appearance="desk" />
           </form>
 
           <p className="mt-6 text-center text-sm text-muted">

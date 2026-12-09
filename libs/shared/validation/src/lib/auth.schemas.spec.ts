@@ -1,10 +1,13 @@
+import { DEFAULT_TENANT_INDUSTRY_ID } from '@saas/constants';
 import {
   buildRegisterInput,
   forgotPasswordSchema,
   loginSchema,
+  registerApiSchema,
   registerSchema,
   resetPasswordFormSchema,
   resolveTenantSlug,
+  toRegisterInput,
 } from './auth.schemas';
 
 describe('auth schemas', () => {
@@ -16,6 +19,7 @@ describe('auth schemas', () => {
       lastName: 'Doe',
       tenantName: 'Acme Properties',
       tenantSlug: 'acme',
+      industryId: DEFAULT_TENANT_INDUSTRY_ID,
     });
 
     expect(result.success).toBe(true);
@@ -29,6 +33,7 @@ describe('auth schemas', () => {
       lastName: 'Doe',
       tenantName: 'Hello World',
       tenantSlug: '',
+      industryId: DEFAULT_TENANT_INDUSTRY_ID,
     });
 
     expect(result.tenantSlug).toBeUndefined();
@@ -42,6 +47,7 @@ describe('auth schemas', () => {
       lastName: 'Doe',
       tenantName: 'Hello World',
       tenantSlug: 'craft',
+      industryId: DEFAULT_TENANT_INDUSTRY_ID,
     });
 
     expect(result.tenantSlug).toBe('craft');
@@ -55,9 +61,30 @@ describe('auth schemas', () => {
       lastName: 'Doe',
       tenantName: 'Acme Properties',
       tenantSlug: 'acme',
+      industryId: DEFAULT_TENANT_INDUSTRY_ID,
     });
 
     expect(result.success).toBe(false);
+  });
+
+  it('strips bot-protection fields for register persistence', () => {
+    const parsed = registerApiSchema.parse({
+      email: 'owner@example.com',
+      password: 'Password1',
+      firstName: 'Jane',
+      lastName: 'Doe',
+      tenantName: 'Acme Properties',
+      tenantSlug: 'acme',
+      industryId: DEFAULT_TENANT_INDUSTRY_ID,
+      website: '',
+      startedAt: Date.now() - 10_000,
+      turnstileToken: 'test-token',
+    });
+
+    const input = toRegisterInput(parsed);
+    expect(input).not.toHaveProperty('startedAt');
+    expect(input).not.toHaveProperty('website');
+    expect(input.email).toBe('owner@example.com');
   });
 
   it('validates login input', () => {

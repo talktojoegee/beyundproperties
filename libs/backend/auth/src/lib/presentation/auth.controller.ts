@@ -21,8 +21,9 @@ import {
   forgotPasswordSchema,
   loginSchema,
   refreshTokenSchema,
-  registerSchema,
+  registerApiSchema,
   resendVerificationSchema,
+  toRegisterInput,
   resetPasswordSchema,
   changePasswordSchema,
   verifyEmailSchema,
@@ -57,14 +58,24 @@ export class AuthController {
   ) {}
 
   @Public()
+  @Get('register-config')
+  getRegisterConfig() {
+    return this.authService.getRegisterConfig();
+  }
+
+  @Public()
   @Post('register')
   async register(
-    @Body(ZodBody(registerSchema))
-    body: ReturnType<typeof registerSchema.parse>,
+    @Body(ZodBody(registerApiSchema))
+    body: ReturnType<typeof registerApiSchema.parse>,
     @RequestContext() context: AuthContext,
     @Res({ passthrough: true }) res: Response,
   ) {
-    const result = await this.authService.register(body, context);
+    await this.authService.assertPublicRegistrationAllowed(body);
+    const result = await this.authService.register(
+      toRegisterInput(body),
+      context,
+    );
     this.setRefreshCookie(res, result.tokens.refreshToken, false);
     return this.toAuthResponse(result);
   }

@@ -3,6 +3,7 @@
 import { type DriveStep } from 'driver.js';
 import { useCallback, useEffect, useRef } from 'react';
 import {
+  ADDON_ACTIVATED_SIDEBAR_ITEM_IDS,
   ADDON_SLUGS,
   ANALYTICS_EVENTS,
   type AddonSlug,
@@ -18,11 +19,7 @@ import {
 import { createSaasTourDriver } from './tour-driver';
 
 const ADDON_TOUR_NAV_ITEM: Partial<Record<AddonSlug, string>> = {
-  [ADDON_SLUGS.LEAVE]: 'hr-leave',
-  [ADDON_SLUGS.AGENTS]: 'properties-agents',
-  [ADDON_SLUGS.TENANCY]: 'properties-tenancy',
-  [ADDON_SLUGS.OWNERSHIP]: 'properties-ownership',
-  [ADDON_SLUGS.TASKS]: 'projects-tasks',
+  ...ADDON_ACTIVATED_SIDEBAR_ITEM_IDS,
 };
 
 function titleCaseSlug(slug: string): string {

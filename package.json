@@ -24,6 +24,7 @@
     "db:seed:leave": "tsx libs/backend/database/prisma/seed/run-leave-applications.seed.ts",
     "db:seed:model-registry": "tsx libs/backend/database/prisma/seed/run-model-registry.seed.ts",
     "db:seed:ai-credits": "tsx libs/backend/database/prisma/seed/run-ai-credit-packs.seed.ts",
+    "db:seed:agents-demo": "DOTENV_CONFIG_PATH=.env tsx --env-file=.env libs/backend/database/prisma/seed/run-agents-demo.seed.ts",
     "db:migrate:deploy": "prisma migrate deploy && prisma generate",
     "docker:prod:build": "docker compose -f docker/docker-compose.prod.yml --env-file .env build",
     "docker:prod:up": "docker compose -f docker/docker-compose.prod.yml --env-file .env up -d",
